@@ -3480,9 +3480,108 @@ def proof_only(text):
   if ':=' in text: return False
   return (any(k in text for k in PROVES)
           and not any(k in text for k in INTRODUCES))
+# the conjuncts of the induction theorem of wordSem's evaluate that
+# two statements of wordProps pick out by the constructor they are
+# about, each the goal at one pattern of evaluate
+def word_clock_goals(vs, goal):
+  pats = ['Skip', 'Alloc n names',
+          'StoreConsts t1 t2 addr offset words', 'Move pri moves',
+          'Inst i', 'Assign v exp', 'Get v name', 'Set v exp',
+          'OpCurrHeap b dst src', 'Store exp v', 'Return n ms',
+          'Raise n', 'wordLang$Break k', 'wordLang$Continue k',
+          'LocValue r l1', 'Install ptr len dptr dlen names',
+          'CodeBufferWrite r1 r2', 'DataBufferWrite r1 r2',
+          'FFI ffi_index ptr1 len1 ptr2 len2 names',
+          'ShareInst op v exp']
+  return ' /\\ '.join(
+    '(!%s. %s)' % (' '.join(p.split()[1:] + ['s'] + vs),
+                   goal.replace('%s', '(' + p + ')'))
+    for p in pats)
+
+
+CONFIG_FIXED = [
+  '%s.source_conf.pattern_cfg = %s.source_conf.pattern_cfg',
+  '%s.clos_conf.max_app = %s.clos_conf.max_app',
+  '%s.clos_conf.do_call = %s.clos_conf.do_call',
+  'IS_SOME %s.clos_conf.known_conf = '
+  'IS_SOME %s.clos_conf.known_conf',
+  'known_static_conf %s.clos_conf.known_conf = '
+  'known_static_conf %s.clos_conf.known_conf',
+  '%s.clos_conf.do_mti = %s.clos_conf.do_mti',
+  '%s.bvl_conf.inline_size_limit = %s.bvl_conf.inline_size_limit',
+  '%s.bvl_conf.split_main_at_seq = %s.bvl_conf.split_main_at_seq',
+  '%s.bvl_conf.exp_cut = %s.bvl_conf.exp_cut',
+  '%s.bvl_conf.do_tailrec = %s.bvl_conf.do_tailrec',
+  '%s.bvl_conf.do_tmc = %s.bvl_conf.do_tmc',
+  '%s.data_conf = %s.data_conf',
+  '%s.word_to_word_conf.reg_alg = %s.word_to_word_conf.reg_alg',
+  '%s.stack_conf = %s.stack_conf',
+]
+
+
+# the programs of cfDiv,
+#
+#   fun tailrec f x = case f x of Inl x => tailrec f x | Inr y => y
+#   fun repeat f x = repeat f (f x)
+#
+# as its process_topdecs parses and normalises them: what is not a
+# variable gets a name, and the first name of cfNormaliseLib is " v0"
+CFDIV_FX = 'Let (SOME « v0») (App Opapp [Var(Short «f»); Var(Short «x»)]) '
+CFDIV_TAILREC = CFDIV_FX + (
+  '(Mat (Var(Short « v0»)) '
+  '[(Pcon (SOME(Short «Inl»)) [Pvar «x»], '
+  'App Opapp [App Opapp [Var(Short «tailrec»); Var(Short «f»)]; '
+  'Var(Short «x»)]); '
+  '(Pcon (SOME(Short «Inr»)) [Pvar «y»], Var(Short «y»))])')
+CFDIV_REPEAT = CFDIV_FX + (
+  '(App Opapp [App Opapp [Var(Short «repeat»); Var(Short «f»)]; '
+  'Var(Short « v0»)])')
 
 
 ANTIQUOTE = {
+  ('cfDiv', 'tailrec_clos'):
+    '[(«tailrec», «f», Fun «x» (' + CFDIV_TAILREC + '))]',
+  ('cfDiv', 'tailrec_body'): '(' + CFDIV_TAILREC + ')',
+  ('cfDiv', 'repeat_clos'):
+    '[(«repeat», «f», Fun «x» (' + CFDIV_REPEAT + '))]',
+  ('cfDiv', 'repeat_body'): '(' + CFDIV_REPEAT + ')',
+  # instances of an induction theorem, at the goal that the source
+  # writes just before it
+  ('wordProps',
+     'let fun sel s = first (can (find_term (can (match_term (Term '
+     '[QUOTE s]))))) ind_goals in list_mk_conj (map sel ["Skip", '
+     '"Alloc", "StoreConsts", "Move", "Inst", "Assign", "Get", '
+     '"Set", "OpCurrHeap", "Store", "Return", "Raise", '
+     '"wordLang$Break", "wordLang$Continue", "LocValue", "Install", '
+     '"CodeBufferWrite", "DataBufferWrite", "FFI", "ShareInst"]) end'):
+    word_clock_goals(["r", "s'"],
+      "evaluate (%s, s) = (r, s') ==> s'.clock = s.clock"),
+  ('wordProps',
+     'let fun sel s = first (can (find_term (can (match_term (Term '
+     '[QUOTE s]))))) ind_goals2 in list_mk_conj (map sel ["Skip", '
+     '"Alloc", "StoreConsts", "Move", "Inst", "Assign", "Get", '
+     '"Set", "OpCurrHeap", "Store", "Return", "Raise", '
+     '"wordLang$Break", "wordLang$Continue", "LocValue", "Install", '
+     '"CodeBufferWrite", "DataBufferWrite", "FFI", "ShareInst"]) end'):
+    word_clock_goals(['k'],
+      'evaluate (%s, s with clock := k) = '
+      '(\\(r,s). (r,s with clock := k)) (evaluate (%s,s))'),
+  ('bvi_to_dataProof', 'compile_exp_lemma |> concl |> dest_imp |> fst'):
+    'evaluate ([exp],env,s1) = (res,s2) /\\ '
+    'res <> Rerr (Rabort Rtype_error) /\\ '
+    'var_corr env (GENLIST I n) (map data_to_bvi_v t1.locals) /\\ '
+    '(!k. n <= k ==> lookup k t1.locals = NONE) /\\ '
+    'state_rel s1 t1 /\\ '
+    '(isException res ==> jump_exc t1 <> NONE)',
+  # cake_configs_eq at the parts of a configuration that no
+  # compilation changes
+  ('backendProof', 'orac_eq_prop'):
+    "compile asm_conf c prog = SOME (b,bm,c') ==> " +
+    ' /\\ '.join(
+      f % ("c'", 'c') for f in CONFIG_FIXED) + ' /\\ ' +
+    ' /\\ '.join(
+      f % ("(cake_configs asm_conf c' src x)", 'c')
+      for f in CONFIG_FIXED),
   # the call of main that these two make with an ML function
   ('cfMain', 'main_call'):
     'Dlet unknown_loc (Pcon NONE []) '
@@ -4475,6 +4574,17 @@ let fp64_mul_add_def = new_definition
 # a list is list_size of the size of its elements, and the size of
 # a pair is pair_size of the sizes of its halves (ml/lib/hol4.ml).
 AUX_SIZE = {
+  ('crepLang', 'exp1_size'): '(list_size o crep_exp_size)',
+  ('loopLang', 'exp1_size'): '(list_size o loop_exp_size)',
+  ('ml_translator', 'v1_size'): 'list_size semanticPrimitives_v_size',
+  ('holSyntaxExtra', 'type1_size'): 'list_size holSyntax_type_size',
+  # flatSem's v1_size is the size of the record of an environment,
+  # and v2, v3 and v4 those of what is in one and of a v list
+  ('flatProps', 'v1_size'): 'flatSem_environment_size',
+  ('flatProps', 'v2_size'):
+    'list_size (pair_size mlstring_size flatSem_v_size)',
+  ('flatProps', 'v3_size'): 'pair_size mlstring_size flatSem_v_size',
+  ('flatProps', 'v4_size'): 'list_size flatSem_v_size',
   # closLang's exp1_size is the size of a (num # exp) list, which
   # the source itself writes out in the measure of pure_op
   # (closLangScript.sml:163)

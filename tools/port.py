@@ -5053,6 +5053,23 @@ class Porter:
       if m.group(1) in hterm.ANTIQ: continue
       r = self.def_rhs(m.group(2), m.group(3))
       if r: hterm.ANTIQ[m.group(1)] = r
+    for m in self.ELSE_DEF.finditer(text):
+      r = self.def_rhs(None, m.group(2))
+      if r: hterm.ANTIQ[m.group(1)] = r.split('else', 1)[1]
+    for m in self.GOAL_OF.finditer(text):
+      # the conclusion of an induction theorem at a goal, which is
+      # the ML value that the source writes before it
+      g = re.match(r'\s*(?:\u03bb|\\)\((.*?),(\w+:.*?)\)\.(.*)$',
+                   hterm.ANTIQ.get('goal', ''), re.S)
+      if g: hterm.ANTIQ[m.group(1)] = '!(%s) (%s). %s' % g.groups()
+    if '^tm' in text:
+      # the pmatch version of a definition that the source makes
+      # out of the quotation of the definition itself
+      src = open(self.db.thy_of_file[self.thy], encoding='utf-8').read()
+      m = re.search(r'val tm = \((\w+_quotation) \|>', src)
+      q = m and re.search('val ' + m.group(1) + r'\s*=\s*`(.*?)`', src,
+                          re.S)
+      if q: hterm.ANTIQ['tm'] = q.group(1)
     for m in self.FETCH_V.finditer(text):
       # the value of a function of the ML program so far, which is a
       # constant that HOL4's translator makes and names (pick_name of
@@ -5079,6 +5096,9 @@ class Porter:
         out = m.group(1) or ''
     return out
 
+  ELSE_DEF = re.compile(r"\^\((#3\(dest_cond\(rhs\(concl\("
+                        r"SPEC_ALL (\w+)\)\)\)\))\)")
+  GOAL_OF = re.compile(r'\^\((ind_thm \|> concl \|> rand)\)')
   FETCH_V = re.compile(r'\^\((fetch_v\s+"([^"]+)"\s+'
                        r'(?:\w+|\(\w+\s*\(\)\)))\)')
   PICK_NAME = {'!': 'deref', ':=': 'assign'}
