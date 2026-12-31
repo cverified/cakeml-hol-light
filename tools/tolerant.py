@@ -152,6 +152,12 @@ def tolerant_value(phrase, name):
           ' Printexc.to_string e); TRUTH);;' % name)
 
 
+def SKIP(name):
+  """is this a theorem that another session reads?  Set by
+     tools/mkdriver.py"""
+  return False
+
+
 def main():
   src, out = sys.argv[1], sys.argv[2]
   mark = len(sys.argv) > 3 and sys.argv[3] == 'mark'
@@ -167,7 +173,9 @@ def main():
     # the comments of the source stand before the `let', so the
     # head of a theorem is not at the start of the phrase
     m = HEAD.search(p)
-    if m:
+    if m and SKIP(m.group(1)):
+      q = 'let %s = TRUTH;;\n' % m.group(1)
+    elif m:
       q = tolerant(p, m.group(1)) + '\n'
     else:
       v = VALUE.search(p)

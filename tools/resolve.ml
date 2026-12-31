@@ -79,12 +79,17 @@ let cake_res_read_wanted () =
 
 cake_res_read_wanted ();;
 
+(* a round goes on in several sessions, and each has its own log *)
+
+let cake_res_part = ref "";;
+
 let cake_res_ch = ref None;;
 
 let cake_res_out () =
   match !cake_res_ch with
     Some ch -> ch
-  | None -> let ch = open_out (cake_res_dir ^ "resolve.txt") in
+  | None -> let ch = open_out (cake_res_dir ^ "resolve" ^
+                                 !cake_res_part ^ ".txt") in
             cake_res_ch := Some ch; ch;;
 
 let cake_res_now = ref ("","");;
@@ -107,11 +112,101 @@ let cake_res_note tm =
                (thy ^ "\t" ^ nm ^ "\t" ^ c ^ "\n")))
     cs;;
 
+(* -------------------------------------------------------------------- *)
+(*  Which occurrence of the name.  The port writes a name that has to   *)
+(*  be resolved as Var__<key>, where the key says which token of which  *)
+(*  text of the source it is.  Such a name is given the overloads of    *)
+(*  Var for the time of the parse, so that each occurrence is resolved  *)
+(*  on its own, and the preterm before and after the typechecking,      *)
+(*  which have the same shape, say what each of them became.            *)
+(* -------------------------------------------------------------------- *)
+
+let cake_tag s =
+  let n = String.length s in
+  let rec go i =
+    if i < 1 then None
+    else if s.[i] = '_' && s.[i+1] = '_' && n - i - 2 >= 10 &&
+            s.[i+10] = '_'
+    then Some (String.sub s 0 i, String.sub s (i+2) (n-i-2))
+    else go (i - 1) in
+  go (n - 12);;
+
+let rec cake_preterm_tags p l =
+  match p with
+    Varp (s,_) when cake_tag s <> None -> if mem s l then l else s :: l
+  | Combp (f,x) -> cake_preterm_tags f (cake_preterm_tags x l)
+  | Absp (v,b) -> cake_preterm_tags v (cake_preterm_tags b l)
+  | Typing (t,_) -> cake_preterm_tags t l
+  | _ -> l;;
+
+let rec cake_preterm_pairs p q l =
+  match p,q with
+    Typing (t,_),_ -> cake_preterm_pairs t q l
+  | _,Typing (t,_) -> cake_preterm_pairs p t l
+  | Varp (s,_),(Constp (c,_) | Varp (c,_)) when cake_tag s <> None ->
+      (s,c) :: l
+  | Combp (f,x),Combp (g,y) ->
+      cake_preterm_pairs f g (cake_preterm_pairs x y l)
+  | Absp (v,b),Absp (w,c) ->
+      cake_preterm_pairs v w (cake_preterm_pairs b c l)
+  | _ -> l;;
+
+(* what the typechecker says of a preterm with the tags in it: the
+   interface has the pairs of each tag, but for the ones in out *)
+
+let cake_with_tags tags out f =
+  let ifc = !the_interface and skel = !the_overload_skeletons in
+  let fin () = the_interface := ifc; the_overload_skeletons := skel in
+  let one t =
+    let n = match cake_tag t with Some (n,_) -> n | None -> t in
+    let ps = map snd (filter (fun (m,_) -> m = n) ifc) in
+    let ps = if ps <> [] then ps else
+             (try [n,get_const_type n] with Failure _ -> []) in
+    map (fun p -> t,p) (filter (fun (c,_) -> not (mem (n,c) out)) ps),
+    (try [t,assoc n skel] with Failure _ -> []) in
+  let l = map one tags in
+  the_interface := flat (map fst l) @ ifc;
+  the_overload_skeletons := flat (map snd l) @ skel;
+  try let r = f () in fin (); r with e -> (fin (); raise e);;
+
+let cake_res_occ s c flag =
+  let thy,nm = !cake_res_now in
+  match cake_tag s with
+    Some (n,key) ->
+      output_string (cake_res_out ())
+        (String.concat "\t" ["OCC";thy;nm;n;key;c;flag] ^ "\n")
+  | None -> ();;
+
 let cake_res_parse_term = parse_term;;
 
 let parse_term s =
-  let tm = cake_res_parse_term s in
-  (try cake_res_note tm with _ -> ()); tm;;
+  let before = !cake_wild_counter in
+  let ptm,l =
+    (parse_preterm o flat o map cake_wild_tokens o lex o explode) s in
+  if l <> [] then failwith "Unparsed input following term" else
+  let tags = cake_preterm_tags ptm [] in
+  let ptm' = cake_with_tags tags [] (fun () -> retypecheck [] ptm) in
+  let tm = term_of_preterm ptm' in
+  (try
+     let prs = setify (cake_preterm_pairs ptm ptm' []) in
+     let base s = match cake_tag s with Some (n,_) -> n | None -> s in
+     (* a choice that nothing decided: without the constant that was
+        taken the term typechecks all the same, with another one *)
+     let used = setify (map (fun (s,c) -> base s,c) prs) in
+     let loose =
+       filter (fun u ->
+         try let _ = cake_with_tags tags [u]
+                       (fun () -> retypecheck [] ptm) in
+             (* what is left without a constant is a variable *)
+             length (filter (fun (m,_) -> m = fst u) (!the_interface))
+               > 1
+         with _ -> false) used in
+     do_list (fun (s,c) ->
+       cake_res_occ s c (if mem (base s,c) loose then "loose" else "ok"))
+       prs
+   with _ -> ());
+  (try cake_res_note tm with _ -> ());
+  if !cake_wild_counter = before then tm else cake_name_wildcards tm;;
 
 cake_base_ovl ();;
 

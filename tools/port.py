@@ -268,6 +268,26 @@ def read_resolved():
 RESOLVED = read_resolved()
 
 
+def read_occurs():
+  """the same of one occurrence of a name: a block may mean two
+     constants by one name (Var of crepLang in a pattern of
+     crep_to_loop and Var of loopLang on its other side), and the
+     typechecker says it of each (hterm.Occ, tools/resolve.ml)"""
+  out = {}
+  try:
+    f = open(os.environ.get('CAKE_OCCURS') or T + 'occurs.txt')
+  except IOError:
+    return out
+  with f:
+    for l in f:
+      v = l.rstrip('\n').split('\t')
+      if len(v) == 4: out[(v[0], v[1], v[2])] = v[3]
+  return out
+
+
+if not RESOLVE: hterm.OCCURS.update(read_occurs())
+
+
 def dbg(where, old, new):
   """with CAKE_DEBUG_NAMES set, say which pass of the port wrote
      a name out, which is how a wrong one is found"""
@@ -405,6 +425,7 @@ class Porter:
     # block, which beats every rule but the one that a block
     # defining a name writes that name
     self.ctx.resolved = self.resolved_name
+    self.ctx.libcand = db.lib_candidates()
     self.ctx.arm_thys = self.arm_thys
     self.ctx.body_pr = self.pr_body
     # HOL4's auxiliary size functions of a datatype family
@@ -3115,6 +3136,7 @@ class Porter:
        the arguments that are there, and of those the one that
        comes last among the ones in scope, which is the one HOL4's
        overload resolution takes"""
+    if getattr(nm, 'thy', None) not in (None, '*lib*'): return nm.thy
     t, n = nm.split('$') if '$' in nm else (None, nm)
     # with CONDBG=<name> the two overrides that decide before
     # anything else say what they have, which is how an entry
@@ -3209,6 +3231,7 @@ class Porter:
     """the name that the resolution round's answer comes to here:
        the table says which theory the name means, and this is
        the name that the port gives that theory's constant"""
+    if RESOLVE: return None
     # an override of a human beats the round: the round reads the
     # types the session has, and a file that uses a constant the
     # port only declares in a later file (x64Prog's x64_enc, which
@@ -3243,7 +3266,8 @@ class Porter:
       return self.ctx.accessor_names[nm]
     r = self.resolved_name(nm)
     if r: return r
-    if RESOLVE: return None
+    if RESOLVE:
+      return self.tagged(nm) if self.taggable(nm) else None
     try:
       # a constructor first, and only that, so that con_thy can
       # narrow by the types the block is about (its contys): with
@@ -3277,12 +3301,24 @@ class Porter:
        ambiguous name means; writing it out resolves the overload
        without a type annotation, which HOL Light cannot leave
        general (a type variable that the user writes is rigid)"""
+    if RESOLVE and self.taggable(nm): return self.tagged(nm)
     t = self.con_thy(nm, arity=arity)
     n = nm.split('$')[-1]
     return self.ctx.names.get((t, n)) if t else None
 
+  def taggable(self, nm):
+    """is this a name whose meaning a round has to ask for?"""
+    return (getattr(nm, 'key', None) and nm in self.ctx.overloaded
+            and nm not in self.ctx.defining)
+
+  def tagged(self, nm):
+    """the name as a round writes it, which says which occurrence
+       it is (tools/resolve.ml)"""
+    return '%s__%s' % (nm, nm.key)
+
   def con_type(self, nm, arity=None):
     """the type of a constructor, as the port writes it"""
+    if RESOLVE and self.taggable(nm): return None
     t = self.con_thy(nm, arity=arity)
     n = nm.split('$')[-1]
     if not t: return None

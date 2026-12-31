@@ -3,7 +3,7 @@
 tokenize/parse a HOL4 term and print it as a HOL Light term,
 keeping the line structure of the original.
 """
-import os, re, sys, functools
+import os, re, sys, functools, zlib
 
 # ---------------------------------------------------------------
 # tokens
@@ -502,6 +502,44 @@ EOFPREC = 0
 # the syntax tree
 # ---------------------------------------------------------------
 
+class Occ(str):
+  """a name of the source that knows which one it is: `key' is the
+     text that it stands in (a checksum of its tokens) and the how
+     manieth token of that name it is there.  It is the name for
+     everything that reads one; what the name means here is `thy',
+     the theory whose constant HOL Light's typechecker took for
+     this very occurrence (tools/occurs.txt), or None where a
+     round has not said it"""
+  key = None
+  thy = None
+
+
+# the name of an occurrence as a resolution round writes it, so
+# that the session can say what each of them resolved to
+TAG = re.compile(r"^(.+?)__([0-9a-f]{8}_[0-9]+)$")
+
+# (theory, key) -> the theory that the occurrence means
+OCCURS = {}
+
+
+def number(toks, thy):
+  """give the names of a text their occurrences"""
+  h = '%08x' % zlib.crc32('\0'.join(
+    t.text for t in toks if t.kind != 'eof').encode())
+  seen = {}
+  for t in toks:
+    if t.kind != 'id' or isinstance(t.text, Occ): continue
+    m = TAG.match(t.text)
+    if m:
+      # the port reads its own text again
+      o = Occ(m.group(1)); o.key = m.group(2)
+    else:
+      k = seen[t.text] = seen.get(t.text, 0) + 1
+      o = Occ(t.text); o.key = '%s_%d' % (h, k)
+      o.thy = OCCURS.get((thy, t.text, o.key))
+    t.text = o
+
+
 class Node:
   def __init__(self, kind, tok=None, **kw):
     self.kind = kind
@@ -534,6 +572,7 @@ class Parser:
     self.toks = toks
     self.i = 0
     self.ctx = ctx          # the translation context (names, records)
+    number(toks, ctx.thy if ctx is not None else None)
 
   def peek(self, k=0):
     return self.toks[min(self.i + k, len(self.toks) - 1)]
@@ -1386,6 +1425,10 @@ class Ctx:
     return ty + '_CASE'
 
   def name(self, n):
+    # an occurrence that the typechecker has settled
+    if getattr(n, 'thy', None):
+      r = self.occ_name(n)
+      if r: return r
     if '$' in n:
       thy, n2 = n.split('$')
       if (thy, n2) in self.names or n2 in self.names:
@@ -1446,6 +1489,16 @@ class Ctx:
     # the record block of the theory that defines it says which
     if n in self.accessor_names: return self.accessor_names[n]
     return self.names.get((self.thy, n), self.names.get(n, n))
+
+  def occ_name(self, n):
+    """the name of the constant of the theory that an occurrence
+       was resolved to: the one the port gave it, and the source's
+       own where it gave none"""
+    n2 = str(n)
+    if n.thy == '*lib*': return self.libcand.get(n2)
+    r = self.names.get((n.thy, n2))
+    if r is None and n.thy == self.thy: r = self.names.get(n2)
+    return r or n2
 
   def tyname(self, n):
     if '$' in n:

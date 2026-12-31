@@ -28,7 +28,7 @@ blocks are the ones where the port's one choice per name cannot be
 right for both and nothing else finds them (ISSUES.md, "A
 statement that means another theory's constant").
 """
-import sys, os, collections
+import sys, os, collections, fileinput, glob
 
 T = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.insert(0, T)
@@ -96,8 +96,19 @@ def main():
   # them says nothing, and one that used none is not in the log
   got = collections.defaultdict(set)
   n = 0
-  for l in open(out + 'resolve.txt'):
+  # one occurrence of a name: what every reading of it said, where
+  # the types decided it
+  occ = collections.defaultdict(set)
+  loose = 0
+  for l in fileinput.input(sorted(glob.glob(
+      out + 'resolve[0-9].txt'))):
     v = l.rstrip('\n').split('\t')
+    if v[0] == 'OCC' and len(v) == 7:
+      _, thy, blk, nm, key, c, flag = v
+      cs = cand.get(thy, {}).get(nm, {})
+      if flag == 'loose': loose += 1
+      elif c in cs: occ[(thy, nm, key)].add(cs[c])
+      continue
     if len(v) != 3: continue
     thy, blk, c = v
     n += 1
@@ -114,6 +125,13 @@ def main():
               file=sys.stderr)
         continue
       f.write('%s\t%s\t%s\t%s\n' % (k + (v.pop(),)))
+  two = [k for k in occ if len(occ[k]) > 1]
+  for k in two: del occ[k]
+  with open(T + 'occurs.txt', 'w') as f:
+    for k in sorted(occ): f.write('%s\t%s\t%s\t%s\n'
+                                  % (k + (occ[k].pop(),)))
+  print('%d occurrences, %d that nothing decides, %d read in two'
+        ' ways' % (len(occ), loose, len(two)))
   print('%d lines of log, %d resolutions, %d names a block used'
         ' twice' % (n, len(got) - bad, bad))
   return 0

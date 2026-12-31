@@ -8,6 +8,10 @@
 # Measured: 2850s the file at a time against 2564s in one go, and
 # 2011s of that is HOL Light reading the statements.
 #
+# Two sessions share the work (SHARDS=<n>): each makes every
+# definition, and states its part of the theorems that nothing
+# else names (tools/mkdriver.py, sharing).
+#
 # The driver puts back what a file that died did not (the
 # interface, the constants it hid), so the report is the report
 # of the file-at-a-time loop and not one failure looking like
@@ -17,51 +21,73 @@ PATH=/home/freek/claude/hol-light/bin:$C/tools/bin:$PATH
 cd $C || exit 1
 . tools/holenv.sh > /dev/null 2>&1
 s=${CAKE_ABS_SESSION:-abs}
+S=${SHARDS:-2}
 python3 -I tools/loadorder.py > tools/load.txt
-CAKE_UNSTATED=abs-unstated.txt CAKE_MARK=abs-mark.txt \
-  python3 -I tools/mkdriver.py tmp/drvabs
-: > tmp/abs-unstated.txt
-: > tmp/abs-mark.txt
 t0=$(date +%s)
-repl-kill $s > /dev/null 2>&1
-rm -f /home/freek/claude/hol-light/bin/fifo/hol-$s
-TIMEOUT=300 repl-clone hol-template-cakeml $s > /dev/null 2>&1 || {
-  echo "absfast: cannot clone the template"; exit 1; }
-# fast.ml reads ml/lib/datatypes.txt and takes minutes on a busy
-# machine.  Without a timeout of its own repl-step gives up after
-# its default and the driver is sent on top of a session that is
-# still loading, which comes back in two minutes saying that
-# nothing failed and nothing is unread -- a report of a run that
-# never happened
-TIMEOUT=1800 repl-step $s "loadt \"$C/ml/lib/fast.ml\";;" \
-  > /dev/null 2>&1
-# a file to load over the abstract before the port
-[ -n "$CAKE_EXTRA" ] && TIMEOUT=900 repl-step $s \
-  "loadt \"$CAKE_EXTRA\";;" > /dev/null 2>&1
-# and wait until the session really has it: repl-step reads the
-# pane until a prompt, and a clone can show the prompt it came up
-# with before the command's own output reaches the fifo, so the
-# step can return with the file still loading.  A probe that the
-# session can only answer when it is free settles it
-i=0
-while [ $i -lt 60 ]; do
-  TIMEOUT=120 repl-step $s 'cake_abstract;;' 2>/dev/null |
-    grep -q 'bool = true' && break
-  i=$((i+1))
+# one session of the abstract: its number
+one() {
+  k=$1; s1=$s$k
+  CAKE_SHARD=$k/$S CAKE_UNSTATED=abs-unstated$k.txt \
+    CAKE_MARK=abs-mark$k.txt \
+    python3 -I tools/mkdriver.py tmp/drvabs$k > /dev/null
+  : > tmp/abs-unstated$k.txt
+  : > tmp/abs-mark$k.txt
+  # fast.ml reads ml/lib/datatypes.txt and takes minutes on a busy
+  # machine.  Without a timeout of its own repl-step gives up after
+  # its default and the driver is sent on top of a session that is
+  # still loading, which comes back in two minutes saying that
+  # nothing failed and nothing is unread -- a report of a run that
+  # never happened
+  TIMEOUT=1800 repl-step $s1 "loadt \"$C/ml/lib/fast.ml\";;" \
+    > /dev/null 2>&1
+  # a file to load over the abstract before the port
+  # (a % in its name is the number of the session)
+  [ -n "$CAKE_EXTRA" ] && TIMEOUT=900 repl-step $s1 \
+    "loadt \"$(echo "$CAKE_EXTRA" | sed "s/%/$k/")\";;" \
+    > /dev/null 2>&1
+  # and wait until the session really has it: repl-step reads the
+  # pane until a prompt, and a clone can show the prompt it came up
+  # with before the command's own output reaches the fifo, so the
+  # step can return with the file still loading.  A probe that the
+  # session can only answer when it is free settles it
+  i=0
+  while [ $i -lt 60 ]; do
+    TIMEOUT=120 repl-step $s1 'cake_abstract;;' 2>/dev/null |
+      grep -q 'bool = true' && break
+    i=$((i+1))
+  done
+  [ $i -lt 60 ] || { echo "absfast: fast.ml never loaded"; return 1; }
+  TIMEOUT=${TIMEOUT:-7200} repl-step $s1 \
+    "loadt \"$C/tmp/drvabs$k/driver.ml\";;" > tmp/abs-raw$k.out 2>&1
+  TIMEOUT=120 repl-step $s1 'flush_all ();;' > /dev/null 2>&1
+  sed -e 's/\x1b\[[0-9;?]*[a-zA-Z]//g' -e 's/\r//g' tmp/abs-raw$k.out |
+    python3 -I tools/absreport.py > tmp/abs$k.out
+}
+rm -f tmp/abs-raw[0-9].out tmp/abs[0-9].out tmp/abs-unstated[0-9].txt
+k=0
+while [ $k -lt $S ]; do
+  repl-kill $s$k > /dev/null 2>&1
+  rm -f /home/freek/claude/hol-light/bin/fifo/hol-$s$k
+  TIMEOUT=300 repl-clone hol-template-cakeml $s$k > /dev/null 2>&1 || {
+    echo "absfast: cannot clone the template"; exit 1; }
+  k=$((k+1))
 done
-[ $i -lt 60 ] || { echo "absfast: fast.ml never loaded"; exit 1; }
-TIMEOUT=${TIMEOUT:-7200} repl-step $s \
-  "loadt \"$C/tmp/drvabs/driver.ml\";;" > tmp/abs-raw.out 2>&1
+k=0
+while [ $k -lt $S ]; do one $k & k=$((k+1)); done
+wait
 t1=$(date +%s)
-# a whole port is 15,000 statements and takes half an hour.  A
-# report that came back in two minutes is a report of a load that
-# did not happen, and saying "0 files failed" then is worse than
-# saying nothing
-[ $((t1-t0)) -lt 600 ] && {
-  echo "absfast: the load took $((t1-t0))s, which is too fast to"\
-       "be a port of 492 files -- no report"; exit 1; }
-sed -e 's/\x1b\[[0-9;?]*[a-zA-Z]//g' -e 's/\r//g' tmp/abs-raw.out |
-  python3 -I tools/absreport.py > tmp/abs.out
+# the last thing a driver does is to say how long it took.  A
+# session that did not get there loaded nothing or stopped half
+# way, and saying "0 files failed" then is worse than saying
+# nothing
+k=0
+while [ $k -lt $S ]; do
+  grep -q '^DRIVER [0-9]' tmp/abs-raw$k.out || {
+    echo "absfast: session $k never reached the end -- no report"
+    exit 1; }
+  k=$((k+1))
+done
+python3 -I tools/absmerge.py
 n=$(grep -c . tools/load.txt)
 f=$(grep -c . tmp/abs.out)
 u=$(grep -c . tmp/abs-unstated.txt)

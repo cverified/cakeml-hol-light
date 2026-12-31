@@ -19,7 +19,7 @@ T = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.insert(0, T)
 import db as dbmod, port as portmod
 
-STATE = T + '../tmp/portstate.pkl'
+STATE = os.environ.get('CAKE_STATE') or T + '../tmp/portstate.pkl'
 CARRIED = [('db', n) for n in
            ('thmnames', 'thmbind', 'thmbind_thy', 'thmbind_name',
             'thmbind_many', 'ty_params')] + \
@@ -172,7 +172,7 @@ def port_all(ml=None, jobs=None):
       if off:
         print('%s adds something new: %d theories again'
               % (off[0], len(todo)), file=sys.stderr)
-  os.makedirs(os.path.dirname(STATE), exist_ok=True)
+  os.makedirs(os.path.dirname(STATE) or '.', exist_ok=True)
   with open(STATE + '.new', 'wb') as f:
     pickle.dump({t: {k: res[t][k] for k in ('added', 'time')}
                  for t in order}, f)

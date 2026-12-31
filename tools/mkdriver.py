@@ -49,6 +49,27 @@ def unhidden(path):
           % '; '.join('"%s"' % n for n in sorted(set(ns))))
 
 
+def sharing(files):
+  """CAKE_SHARD=<k>/<n>: this is one of n sessions that load the
+     port at the same time.  Each makes every definition and states
+     every theorem that something else of the port names, and of
+     the others (five in six) every session states its own n-th
+     part: together they state each of them once"""
+  k, n = map(int, os.environ.get('CAKE_SHARD', '0/1').split('/'))
+  if n == 1: return lambda name: False
+  import collections
+  count = collections.Counter()
+  for f in files:
+    text = re.sub(r'\(\*.*?\*\)', '',
+                  open(ML + f, encoding='utf-8').read(), flags=re.S)
+    count.update(re.findall(r"[A-Za-z_][A-Za-z0-9_']*", text))
+  turn = {}
+  def skip(name):
+    if count[name] != 1: return False
+    return turn.setdefault(name, len(turn)) % n != k
+  return skip
+
+
 def main():
   if not sys.argv[1:]:
     print(__doc__); return
@@ -56,6 +77,7 @@ def main():
   os.makedirs(out, exist_ok=True)
   import tolerant
   files = [l.strip() for l in open(T + 'load.txt') if l.strip()]
+  tolerant.SKIP = sharing(files)
   drv = [HEAD]
   keep = sys.stdout
   for i, f in enumerate(files):

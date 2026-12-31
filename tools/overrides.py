@@ -4343,8 +4343,8 @@ let walkstar_thm = prove
 
 let oc_RULES,oc_INDUCT,oc_CASES =
   new_inductive_definition
-  `(!s t v. v IN vars t /\ ~(v IN FDOM s) ==> oc s t v) /\
-   (!s t v u t'. u IN vars t /\ vwalk s u = t' /\ oc s t' v
+  `(!s t v. v IN term_vars t /\ ~(v IN FDOM s) ==> oc s t v) /\
+   (!s t v u t'. u IN term_vars t /\ vwalk s u = t' /\ oc s t' v
       ==> oc s t v)`;;
 ''',
   'machine_ieee': r'''
