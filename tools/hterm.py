@@ -1581,9 +1581,11 @@ class Ctx:
   def ask_field(self, fld, upd=''):
     """the accessor (or the update) of a record field, where
        several records in scope have it"""
+    # (HOL4 takes the record that was declared last where nothing
+    # says which one, so that is the first candidate)
     return self.ask('fld_' + fld + upd, fld,
-                    [r + '_' + fld + upd for r, fs in self.recs.items()
-                     if fld in fs])
+                    [r + '_' + fld + upd for r, fs in
+                     reversed(list(self.recs.items())) if fld in fs])
 
   def occ_name(self, n):
     """the name of the constant of the theory that an occurrence
