@@ -24,7 +24,7 @@ CARRIED = [('db', n) for n in
            ('thmnames', 'thmbind', 'thmbind_thy', 'thmbind_name',
             'thmbind_many', 'ty_params')] + \
           [('port', 'DEF_BODY')]
-LISTS = ('EMITTED', 'EMITTED_DEFS', 'OVERTAKEN')
+LISTS = ('EMITTED', 'EMITTED_DEFS', 'OVERTAKEN', 'MISFITS')
 
 
 def holder(db, w):

@@ -16,10 +16,13 @@
 let the_records =
   ref ([]:(string * (string * (thm * thm)) list) list);;
 
-let define_record name fields =
+(* what makes the type and what makes a function on it are arguments,
+   so that an abstract can assume both (ml/lib/fast.ml) *)
+
+let define_record_by datatype recursive name fields =
   let spec = name ^ " = mk_" ^ name ^
              itlist (fun (_,t) s -> " (" ^ t ^ ")" ^ s) fields "" in
-  let _,rth = define_datatype spec in
+  let _,rth = datatype spec in
   let cty = get_const_type ("mk_" ^ name) in
   let argtys,rty = splitlist dest_fun_ty cty in
   let vars = map2 (fun (f,_) ty -> mk_var(f,ty)) fields argtys in
@@ -29,19 +32,22 @@ let define_record name fields =
     let fld = fst(dest_var v) in
     let fty = type_of v in
     let acc = mk_var(name ^ "_" ^ fld,mk_fun_ty rty fty) in
-    let accth = new_recursive_definition rth
+    let accth = recursive rth
                   (mk_eq(mk_comb(acc,pat),v)) in
     let f = mk_var("f",mk_fun_ty fty fty) in
     let upd = mk_var(name ^ "_" ^ fld ^ "_fupd",
                      mk_fun_ty (type_of f) (mk_fun_ty rty rty)) in
     let vars' = map (fun w -> if w = v then mk_comb(f,w) else w) vars in
-    let updth = new_recursive_definition rth
+    let updth = recursive rth
                   (mk_eq(mk_comb(mk_comb(upd,f),pat),
                          list_mk_comb(con,vars'))) in
     fld,(accth,updth) in
   let l = map do_field vars in
   the_records := (name,l)::(!the_records);
   rth,map (fun (_,(a,u)) -> a,u) l;;
+
+let define_record name fields =
+  define_record_by define_datatype new_recursive_definition name fields;;
 
 (* the accessor and update theorems of a record field *)
 

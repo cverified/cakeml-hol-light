@@ -5694,6 +5694,13 @@ def near(text, ws):
   return '\n   not one word of it is in the block'
 
 
+# CAKE_SOFT=1: a patch that does not fit is written down and left
+# out, for a port that answers of a new round go into: what they
+# settle otherwise is then read as one list
+SOFT = os.environ.get('CAKE_SOFT') == '1'
+MISFITS = []
+
+
 def patch_text(text, patches, what='DEF_PATCH'):
   """apply the DEF_PATCH (or THM_PATCH) entries of a block to its
      text.  The text is laid out already, so a patch is matched
@@ -5721,6 +5728,9 @@ def patch_text(text, patches, what='DEF_PATCH'):
       if ns and re.search(r'\s+'.join(re.escape(w) for w in ns),
                           text):
         OVERTAKEN.append((what, ' '.join(ws)[:60]))
+        continue
+      if SOFT:
+        MISFITS.append((what, ' '.join(ws), ' '.join(ns)))
         continue
       raise SyntaxError('%s does not apply: %s%s'
                         % (what, ' '.join(ws)[:40], near(text, ws)))

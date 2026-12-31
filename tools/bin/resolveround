@@ -28,9 +28,8 @@ CAKE_RESOLVE=1 JOBS=1 CAKE_STATE=tmp/res/state.pkl \
   python3 -I tools/dryport.py tmp/res | tail -3
 echo "== the sessions"
 rm -f tmp/res/resolve[0-9].txt
-python3 -I tools/mkfastparse.py tmp/fastparse.ml
 for k in 0 1 2 3; do
-  echo "loadt \"$C/tmp/fastparse.ml\";; loadt \"$C/tools/resolve.ml\";;" \
+  echo "loadt \"$C/tools/resolve.ml\";;" \
     "cake_res_part := \"$k\";;" \
     > tmp/res/extra$k.ml
 done

@@ -169,9 +169,84 @@ let cake_dt_make (tys, cons, ind, rc, dis, inj) =
 
 let real_define_datatype = define_datatype;;
 
+(* a datatype that the table does not have is built for real, and
+   what that made is written down in this file, for
+   tools/bin/absfast to add to the table: the next abstract has it *)
+
+let cake_dt_new = ref "";;
+
+(* the types that a family defines, and their arity, read off the
+   constructors that the specification names *)
+
+let cake_dt_types spec =
+  map (fun (ty, alts) ->
+         let nm = dest_vartype ty in
+         let cty = get_const_type (fst (hd alts)) in
+         let res = itlist (fun _ t -> snd (dest_fun_ty t))
+                          (snd (hd alts)) cty in
+         nm, (length (snd (dest_type res)), length alts))
+      (parse_datatype_spec spec);;
+
+let cake_dt_cons spec =
+  itlist (fun (_, alts) l ->
+            map (fun (c, _) -> c, get_const_type c) alts @ l)
+         (parse_datatype_spec spec) [];;
+
+let cake_dt_record spec (ith, rth) =
+  let f = open_out_gen [Open_append; Open_creat] 0o644
+                       (!cake_dt_new) in
+  let p s = output_string f (s ^ "\n") in
+  (* a constant of the port may be printed under a name that the
+     file overloads with it, and that name would be read back as
+     whichever constant the interface resolves it to.  What is
+     recorded has to be the constant itself *)
+  let old_rev = !reverse_interface_mapping in
+  reverse_interface_mapping := false;
+  p "SPEC"; p spec; p "ENDSPEC";
+  do_list (fun (n, (a, k)) ->
+             p (Printf.sprintf "TYPE %s %d %d" n a k))
+          (cake_dt_types spec);
+  do_list (fun (c, ty) ->
+             p ("CON " ^ c); p (string_of_type ty))
+          (cake_dt_cons spec);
+  p "INDUCT"; p (string_of_term (concl ith)); p "ENDTHM";
+  p "RECURSION"; p (string_of_term (concl rth)); p "ENDTHM";
+  (* what define_type_raw leaves in HOL Light's own stores: the
+     distinctness and the injectivity of the constructors, which a
+     statement of the port asks for by the name of the type.  An
+     abstract states them and proves neither, so their statements
+     are recorded here like the other two *)
+  (* the statement is made before the header is written: a type
+     of one constructor has no distinctness theorem, and a type
+     whose constructors take no arguments has no injectivity, so
+     the lookup raises and a header already on the file would
+     leave a record that no reader can take apart *)
+  do_list (fun (n, _) ->
+             (try let st = string_of_term (concl (distinctness n)) in
+                  p ("DISTINCT " ^ n); p st; p "ENDTHM"
+              with Failure _ -> ());
+             (try let st = string_of_term (concl (injectivity n)) in
+                  p ("INJECT " ^ n); p st; p "ENDTHM"
+              with Failure _ -> ()))
+          (cake_dt_types spec);
+  p "END";
+  reverse_interface_mapping := old_rev;
+  close_out f;;
+
 let fast_datatype spec =
-  try cake_dt_make (Hashtbl.find cake_dt_table (cake_dt_key spec))
-  with Not_found -> real_define_datatype spec;;
+  let key = cake_dt_key spec in
+  if Hashtbl.mem cake_dt_table key
+  then cake_dt_make (Hashtbl.find cake_dt_table key) else
+  let r = real_define_datatype spec in
+  (if !cake_dt_new <> "" then
+     try cake_dt_record spec r with Failure _ -> ()); r;;
+
+(* the accessors and the updates of a record: the equation itself is
+   what new_recursive_definition gives back *)
+
+let fast_recursive_definition (ax:thm) tm =
+  let v = fst (strip_comb (lhand tm)) in
+  mk_thm ([], subst [fast_constant v,v] tm);;
 
 (* the statement is read off the clauses, and a real load reads it
    the same way; where it cannot be read off, a real load binds
@@ -237,6 +312,9 @@ let real_prove = prove;;
 let new_definition tm = fast_definition tm;;
 
 let define_datatype spec = fast_datatype spec;;
+
+let define_record name fields =
+  define_record_by fast_datatype fast_recursive_definition name fields;;
 
 let define_cases tm = fast_one tm;;
 let define_cases_clauses cls = fast_clauses cls;;

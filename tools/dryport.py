@@ -67,6 +67,9 @@ def main():
   with open(out + 'defbind.txt', 'w') as f:
     for thy, c, b in portmod.EMITTED_DEFS:
       f.write('%s %s %s\n' % (thy, c, b))
+  # with CAKE_SOFT=1, the patches that fit nothing
+  with open(out + 'misfits.txt', 'w') as f:
+    for m in portmod.MISFITS: f.write('\t'.join(m) + '\n')
   if portmod.OVERTAKEN:
     print('%d patches that the block says already (they can go):'
           % len(portmod.OVERTAKEN))

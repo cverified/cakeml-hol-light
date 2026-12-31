@@ -53,6 +53,8 @@ let define_shaped_wf_cheat_clauses = real_define_shaped_wf_cheat_clauses;;
 let define_shaped_wf_tac_clauses = real_define_shaped_wf_tac_clauses;;
 let assume_definition_rec_clauses = real_assume_definition_rec_clauses;;
 let define_datatype = real_define_datatype;;
+let define_record name fields =
+  define_record_by define_datatype new_recursive_definition name fields;;
 let prove = real_prove;;
 
 print_string

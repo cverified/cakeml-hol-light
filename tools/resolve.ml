@@ -30,8 +30,12 @@
    A block that the port could not write leaves its constant
    undefined, so a registration of it is let go. *)
 
+let cake_ovl_tab = Hashtbl.create 20000;;
+
 let cake_ovl l =
-  do_list (fun (n,c) -> try hol4_overload n c with _ -> ()) l;;
+  do_list (fun (n,c) ->
+    Hashtbl.replace cake_ovl_tab (n,c) ();
+    try hol4_overload n c with _ -> ()) l;;
 
 let cake_res_dir =
   try Sys.getenv "CAKE_RESDIR" with Not_found ->
@@ -163,6 +167,17 @@ let cake_sym n =
 
 let cake_is_sym n = can (assoc n) (!cake_cands);;
 
+(* what the round registers is for the tags alone.  A name that has
+   no tag is what it is in the port: the tok of a let (tok,l) = ...
+   is a variable, and with the overload of a constant tok in the
+   interface HOL Light would read that constant in the pattern *)
+
+let cake_untagged ifc =
+  filter (fun ((n,(c,_)) as p) ->
+    not (n <> "" && (isalpha (String.sub n 0 1)) &&
+         (Hashtbl.mem cake_ovl_tab (n,c) || mem p !cake_base_added)))
+    ifc;;
+
 let cake_with_tags tags out f =
   let ifc = !the_interface and skel = !the_overload_skeletons in
   let fin () = the_interface := ifc; the_overload_skeletons := skel in
@@ -177,7 +192,7 @@ let cake_with_tags tags out f =
        [t,if n = "cat" then `:A->A->A` else `:A->B`] else
      try [t,assoc n skel] with Failure _ -> []) in
   let l = map one tags in
-  the_interface := flat (map fst l) @ ifc;
+  the_interface := flat (map fst l) @ cake_untagged ifc;
   the_overload_skeletons := flat (map snd l) @ skel;
   try let r = f () in fin (); r with e -> (fin (); raise e);;
 

@@ -44,6 +44,12 @@ one() {
   # never happened
   TIMEOUT=1800 repl-step $s1 "loadt \"$C/ml/lib/fast.ml\";;" \
     > /dev/null 2>&1
+  # the parser that settles what the types leave no choice in before
+  # it searches (tools/mkfastparse.py): the same terms, in a tenth
+  # of the time
+  TIMEOUT=300 repl-step $s1 \
+    "loadt \"$C/tmp/fastparse.ml\";; cake_dt_new := \"$C/tmp/$O-dt$k.txt\";;" \
+    > /dev/null 2>&1
   # a file to load over the abstract before the port
   # (a % in its name is the number of the session)
   [ -n "$CAKE_EXTRA" ] && TIMEOUT=900 repl-step $s1 \
@@ -67,7 +73,8 @@ one() {
   sed -e 's/\x1b\[[0-9;?]*[a-zA-Z]//g' -e 's/\r//g' tmp/$O-raw$k.out |
     python3 -I tools/absreport.py > tmp/$O$k.out
 }
-rm -f tmp/$O-raw[0-9].out tmp/$O[0-9].out tmp/$O-unstated[0-9].txt
+python3 -I tools/mkfastparse.py tmp/fastparse.ml
+rm -f tmp/$O-raw[0-9].out tmp/$O-dt[0-9].txt tmp/$O[0-9].out tmp/$O-unstated[0-9].txt
 k=0
 while [ $k -lt $S ]; do
   repl-kill $s$k > /dev/null 2>&1
@@ -92,6 +99,11 @@ while [ $k -lt $S ]; do
   k=$((k+1))
 done
 python3 -I tools/absmerge.py $O
+# the datatypes that the table did not have, for the next abstract
+if [ -s tmp/$O-dt0.txt ]; then
+  python3 -I tools/mkdatatypes.py < tmp/$O-dt0.txt 2> /dev/null \
+    > tmp/$O-dt.new && cat tmp/$O-dt.new >> ml/lib/datatypes.txt
+fi
 n=$(grep -c . tools/load.txt)
 f=$(grep -c . tmp/$O.out)
 u=$(grep -c . tmp/$O-unstated.txt)
