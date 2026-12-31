@@ -1475,7 +1475,18 @@ class Porter:
     # a bound variable is not a reference to a constant, so it does
     # not make the file need the theory of a constant of that name
     self.bound |= names
-    return {n: n + "'" for n in names if self.is_const(n)}
+    # the new name is of nothing else in the statement: a source
+    # that has an x and an x' says two things, and one that names
+    # both x' says something else, and typechecks
+    used = None
+    out = {}
+    for n in sorted(names):
+      if not self.is_const(n): continue
+      if used is None: used = hterm.id_names(e)
+      m = n + "'"
+      while m in used or m in out.values() or self.is_const(m): m += "'"
+      out[n] = m
+    return out
 
   def con_overloads(self):
     """the names that HOL4 overloads with a constructor"""

@@ -67,7 +67,7 @@ SYMS = ['<=>', '==>', '>>>', '#>>', '#<<', '<=+', '>=+', '||', '!!',
         '{|', '|}', '❲', '❳',
         '##',
         "''", '--', '%%',
-        '??', '|->', '<|', '|>', ':=', '<<-', '<-', '->', '=>', '::', '++',
+        '??', '|->', '<|', '|>', ':=', '<<-', '<-', '->', '=>', ':::', '::', '++',
         '<<', '>>', '@@', '**', '|++', '|+', '/\\', '\\/', '<>',
         '<=', '>=',
         '<+', '>+', '=+', '<*>', '<<=', '≼', '«', '»', '⟪', '⟫',
@@ -331,6 +331,13 @@ def tokenize(s):
       toks.append(Tok('id', GREEK_UPPER[c] + s[i+1:j], start, nl, icol))
       i = j; col += j - i; nl = 0; continue
     if c in GREEK:
+      if i + 1 < n and s[i+1] == "'":
+        # a letter with a prime is a variable of a term
+        j = i + 1
+        while j < n and s[j] == "'": j += 1
+        toks.append(Tok('id', GREEK_NAME[c] + s[i+1:j], start, nl,
+                        icol))
+        col += j - i; i = j; nl = 0; continue
       t = Tok('tyvar', GREEK[c], start, nl, icol)
       t.greek = GREEK_NAME[c]
       toks.append(t)
@@ -429,6 +436,7 @@ INFIX = {
   # append of its own has that one, ctx.overloads)
   '++':    (480, 'l', '++',     None),
   '::':    (490, 'r', '::',     None),
+  ':::':   (490, 'r', 'LCONS',  None),
   '+':     (500, 'l', '+',      16),
   '-':     (500, 'l', '-',      18),
   'UNION': (500, 'l', 'UNION',  16),
@@ -772,7 +780,9 @@ class Parser:
   def parse_fields(self, e):
     while True:
       t = self.peek()
-      if t.text == '.' and self.peek(1).kind == 'id':
+      # (the . of a binder has a space after it)
+      if (t.text == '.' and self.peek(1).kind == 'id'
+          and self.peek(1).pos == t.pos + 1):
         self.next(); fld = self.next()
         e = Node('field', tok=t, e=e, fld=fld.text)
       # fm⟨k ↦ v⟩ is fm |+ (k,v) and fm⟨k⟩ is fm ' k (the finite
@@ -863,9 +873,9 @@ class Parser:
         if w.kind == 'infix' and w.op == '::':
           res = w.r
           v = Node('paren', tok=v.tok, e=w.l)
-      elif t.kind == 'id' or t.text == '_':
+      elif t.kind == 'id' or t.text == '_' or t.greek:
         self.next()
-        v = Node('id', tok=t, name=t.text)
+        v = Node('id', tok=t, name=t.greek or t.text)
         # a bound variable is bound: no table of the port speaks
         # for it.  holBoolSyntax overloads the names x and p and
         # binds them in the lambda that its Exists overload is,
@@ -3275,6 +3285,19 @@ class Printer:
               ' (' + rest + ')')
     return (nl + self.mname('bind') + ' ' + body + ' (\\' +
             sameline(self.pr(v, 0)) + '. ' + rest + ')')
+
+
+def id_names(e):
+  """every name in a syntax tree"""
+  out = set()
+  todo = [e]
+  while todo:
+    x = todo.pop()
+    if isinstance(x, Node):
+      if x.kind == 'id': out.add(str(x.name))
+      todo += [v for k, v in x.__dict__.items() if k != 'tok']
+    elif isinstance(x, (list, tuple)): todo += x
+  return out
 
 
 def rename_ast(e, sub):
