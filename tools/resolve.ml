@@ -49,7 +49,10 @@ let cake_res_dir =
    integer's.  They are of no theory, as the library layer's are,
    so they are in the scope of every file. *)
 
+let cake_base_added = ref ([]:(string*(string*hol_type))list);;
+
 let cake_base_ovl () =
+  let was = !the_interface in
   try
     let ch = open_in (cake_res_dir ^ "baseovl.txt") in
     (try while true do
@@ -62,7 +65,8 @@ let cake_base_ovl () =
             with Not_found -> ())
          done
      with End_of_file -> ());
-    close_in ch
+    close_in ch;
+    cake_base_added := subtract (!the_interface) was
   with Sys_error _ -> ();;
 
 let cake_res_want = Hashtbl.create 20000;;
@@ -156,7 +160,10 @@ let cake_cat = ref ["APPEND"];;
 
 let cake_sym n =
   if n = "amp" then cake_amp ()
-  else mapfilter (fun c -> c,get_const_type c) (!cake_cat);;
+  else flat (map (fun c ->
+         try [c,get_const_type c] with Failure _ ->
+         map snd (filter (fun (m,_) -> m = c) (!the_interface)))
+         (!cake_cat));;
 
 let cake_is_sym n = n = "amp" || n = "cat";;
 
@@ -188,7 +195,17 @@ let cake_res_occ s c flag =
 
 let cake_res_parse_term = parse_term;;
 
+(* a file of ml/lib is not asked about, and has to be read without
+   the overloads that the round adds to the ones of the library *)
+
+let cake_lib_parse_term s =
+  let ifc = !the_interface in
+  the_interface := filter (fun p -> not (mem p !cake_base_added)) ifc;
+  try let tm = cake_res_parse_term s in the_interface := ifc; tm
+  with e -> (the_interface := ifc; raise e);;
+
 let parse_term s =
+  if fst !cake_res_now = "*lib*" then cake_lib_parse_term s else
   let before = !cake_wild_counter in
   let toks = (flat o map cake_wild_tokens o lex o explode) s in
   let tags = setify (mapfilter

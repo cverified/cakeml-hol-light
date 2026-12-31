@@ -434,6 +434,11 @@ MAPPED_FIX = re.compile(r'fixity\s*=\s*(Infixl|Infixr|Infix)\s*'
                         r'(\d+)')
 
 
+# add_rule gives an infix words between its arguments
+RULE_FIX = re.compile(r'add_rule\s*\{\s*term_name\s*=\s*"(\w+)"\s*,\s*'
+                      r'fixity\s*=\s*Infix\s*\(\s*NONASSOC\s*,\s*(\d+)')
+
+
 def fixities(text):
   """the infixes that the ML declarations of a HOL4 source add, as
      (token, precedence, associativity, temporary); a temporary one
@@ -450,6 +455,8 @@ def fixities(text):
     a = 'l' if kind == 'Infixl' else 'r' if kind == 'Infixr' else \
         {'LEFT': 'l', 'RIGHT': 'r'}.get(ass, 'n')
     out.append((sml_string(tok), int(prec), a, bool(temp)))
+  for m in RULE_FIX.finditer(text):
+    out.append((m.group(1), int(m.group(2)), 'n', False))
   for m in ADD_INFIX.finditer(text):
     temp, tok, prec, ass = m.groups()
     out.append((sml_string(tok), int(prec),

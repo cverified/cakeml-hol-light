@@ -3754,14 +3754,6 @@ cake_declare "cunify_code"
   `:(infer_t spt)#kcunifkont ->
     ((infer_t spt)#kcunifkont) + (infer_t spt)option`;;
 """,
-  # the basis program: HOL4 computes the list of its declarations
-  # with the ML code of its translator (basisProg, which is out of
-  # the scope of the port), so the port declares the constant and
-  # says nothing about its value -- which is all that the
-  # definitions below need of it
-  ('compiler', 'compile_64_def'): r'''
-cake_declare "basis" `:dec list`;;
-''',
   # the asm configuration of a target: the one field of it that
   # is not data is the encoder, which needs a machine model of
   # HOL4 (x64_step and the five others), and those are not part
@@ -5861,6 +5853,11 @@ THM_PATCH = {
 # what the port does with the rest of it.  The port raises where
 # a patch does not apply, so a patch cannot go quietly stale.
 DEF_PATCH = {
+  # HOL4 computes the declarations of the basis with the ML code of
+  # its translator, so all that the port says of them is the type
+  ('basisProg', 'basis_def'): [
+    ("basis = basis_prog", "basis = (basis_prog:dec list)"),
+  ],
   # the C of combinTheory, which HOL Light has no constant for
   # (THM_PATCH above)
   ('misc', 'UPDATE_LIST_def'): [

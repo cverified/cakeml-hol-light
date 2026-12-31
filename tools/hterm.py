@@ -580,6 +580,16 @@ def mk_app(name, args, tok=None):
   return e
 
 
+# the words of the infixes that a source declares with add_rule
+MIXFIX = {'interprets': ['on', 'as']}
+
+
+def as_app(es):
+  e = es[0]
+  for a in es[1:]: e = Node('app', tok=e.tok, fn=e, arg=a)
+  return e
+
+
 class Parser:
   def __init__(self, toks, ctx=None):
     self.toks = toks
@@ -648,9 +658,29 @@ class Parser:
         pass
       rprec = p + 1 if assoc in ('l', 'n') else p
       r = self.parse_atoms()
+      if op in MIXFIX and self.peek().text == '\\':
+        # the last argument is a lambda without brackets
+        r = Node('app', tok=t, fn=r, arg=self.parse_atoms())
       r = self.parse_infix(r, rprec)
-      e = Node('infix', tok=t, op=op, l=e, r=r)
+      e = self.mixfix(t, e, r) if op in MIXFIX else \
+          Node('infix', tok=t, op=op, l=e, r=r)
     return e
+
+  def mixfix(self, t, l, r):
+    """an infix with words between its arguments, as holSemantics'
+       g interprets name on args as f: an application of the
+       constant to the four of them"""
+    f, args = strip_app(r)
+    args = [f] + args
+    out = [l]
+    for w in MIXFIX[t.text]:
+      i = next((i for i, a in enumerate(args)
+                if a.kind == 'id' and a.name == w), 0)
+      if i == 0: raise SyntaxError('no %s after %s' % (w, t.text))
+      out.append(as_app(args[:i]))
+      args = args[i + 1:]
+    if not args: raise SyntaxError('nothing after ' + t.text)
+    return mk_app(t.text, out + [as_app(args)], tok=t)
 
   def starts_atom(self, arg=False):
     """arg: in the position of an argument of an application, where a

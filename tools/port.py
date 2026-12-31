@@ -1638,7 +1638,8 @@ class Porter:
           # marker all the same, or the terms of it would be
           # logged under the block before it
           new = ['cake_at "%s" "%s";;'
-                 % (self.thy, (b.name or '').replace('"', ''))] \
+                 % (('*lib*' if self.kind == 'lib' else self.thy),
+                    (b.name or '').replace('"', ''))] \
                 + ['cake_cat := [%s];;' % '; '.join(
                      '"%s"' % c for c in self.ctx.cats())] \
                 + new + self.resolve_overloads(b)
