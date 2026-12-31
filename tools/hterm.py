@@ -2076,6 +2076,7 @@ BINDERS = set(['minimal'])
 # ml_translator are binders that HOL4 makes with
 # new_binder_definition in an ML block of the source
 HOL4_BINDERS = set(['LEAST', 'LEAST_INT', 'SEP_EXISTS', 'OLEAST',
+                    'FCP',
                     'POSTv', 'POSTe', 'POSTf', 'POSTd',
                     'FUN_FORALL', 'FUN_EXISTS'])
 PMATCH = [False]

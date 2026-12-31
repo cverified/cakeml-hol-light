@@ -54,6 +54,8 @@ let help_string_def = new_definition
 
 # HOL4 names of notions that HOL Light has under another name
 NAME_MAP = {
+  # (the port has FCP at a word and nowhere else)
+  'FCP': 'word_of_bits',
   # A notion that HOL Light has is written as HOL Light writes
   # it, because the port is read as a HOL Light development and
   # not as a transcript of HOL4: HOL Light has no :: and its ++
@@ -1151,6 +1153,7 @@ PROVIDED_THY = {
   'i2w': 'integer_word', 'w2i': 'integer_word',
   'word_sdiv': 'integer_word', 'UINT_MAX': 'integer_word',
   'INT_MAX': 'integer_word', 'INT_MIN': 'integer_word',
+  'word_slice_alt': 'byte',
 }
 
 EXTRA_DATATYPES = {

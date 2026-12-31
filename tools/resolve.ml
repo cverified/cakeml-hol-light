@@ -207,30 +207,23 @@ let parse_term s =
   let tags = setify (mapfilter
     (function Ident t when cake_tag t <> None -> t
      | _ -> failwith "") toks) in
+  let base s = match cake_tag s with Some (n,_) -> n | None -> s in
+  let names = map (fun t -> Ident (base t)) tags @
+              flat (map (map (fun c -> Ident c) o snd) (!cake_cands)) in
   (* which names of a pattern are variables is something that the
      parser decides, so it needs the tags as well *)
-  let ptm,l = cake_with_tags tags [] (fun () -> parse_preterm toks) in
-  if l <> [] then failwith "Unparsed input following term" else
-  let ptm' = cake_with_tags tags [] (fun () -> retypecheck [] ptm) in
-  let tm = term_of_preterm ptm' in
+  let ptm,ptm',forced =
+    cake_with_tokens (names @ toks) (fun () ->
+      cake_with_tags tags [] (fun () ->
+        let ptm,l = cake_parse_preterm toks in
+        if l <> [] then failwith "Unparsed input following term" else
+        let ptm' = cake_retypecheck [] ptm in
+        ptm,ptm',!cake_forced)) in
+  let tm = cake_term_of_preterm ptm' in
   (try
-     let prs = setify (cake_preterm_pairs ptm ptm' []) in
-     let base s = match cake_tag s with Some (n,_) -> n | None -> s in
-     (* a choice that nothing decided: without the constant that was
-        taken the term typechecks all the same, with another one *)
-     let used = setify (map (fun (s,c) -> base s,c) prs) in
-     let loose =
-       filter (fun u ->
-         try let _ = cake_with_tags tags [u]
-                       (fun () -> retypecheck [] ptm) in
-             (* what is left without a constant is a variable *)
-             cake_is_sym (fst u) ||
-             length (filter (fun (m,_) -> m = fst u) (!the_interface))
-               > 1
-         with _ -> false) used in
      do_list (fun (s,c) ->
-       cake_res_occ s c (if mem (base s,c) loose then "loose" else "ok"))
-       prs
+       cake_res_occ s c (if mem s forced then "ok" else "loose"))
+       (setify (cake_preterm_pairs ptm ptm' []))
    with _ -> ());
   (try cake_res_note tm with _ -> ());
   if !cake_wild_counter = before then tm else cake_name_wildcards tm;;
