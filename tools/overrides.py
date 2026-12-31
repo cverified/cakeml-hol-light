@@ -1230,6 +1230,7 @@ BASE_INFIX_CONST = {'++': 'APPEND'}
 # natural numbers (HOL Light writes both as &n; the exponent of pow,
 # EXP and ** stays a natural number)
 INT_NUMERALS = set([
+  ('RuntimeProg', 'fullGC_def'),
   ('multiword', 'i2mw_def'),
   ('multiword', 'int_op_def'),
   ('binary_ieee', 'float_is_zero_def'),
@@ -3479,6 +3480,21 @@ def proof_only(text):
 
 
 ANTIQUOTE = {
+  # the stamps of the exceptions of the basis, in the order in which
+  # the program declares them: the four that every program starts
+  # with (bind_stamp and the three after it) are 0 to 3
+  ('mlbasicsProg', 'Fail_'): 'ExnStamp 4',
+  ('TextIOProg', 'BadFileName'): 'ExnStamp 5',
+  ('TextIOProg', 'InvalidFD'): 'ExnStamp 6',
+  ('TextIOProg', 'EndOfFile'): 'ExnStamp 7',
+  ('TextIOProg', 'IllegalArgument'): 'ExnStamp 8',
+  # and two of a type, whose number is how many types the program has
+  # declared before it.  The ML of the translator declares those, so
+  # the port has a number of which it says nothing (EXTRA_BEFORE)
+  ('TextIOProg', 'instreambuffered_con_stamp'):
+    'SOME (4,TypeStamp «InstreamBuffered» instreambuffered_type_num)',
+  ('HashtableProg', 'hashtable_con_stamp'):
+    'SOME (4,TypeStamp «Hashtable» hashtable_type_num)',
   # the smallest positive subnormal and the positive zero of the
   # double format, which HOL4 writes as the value of its EVAL of
   # fp64_to_float: that splits a 64 bit word into the sign (bit
@@ -3584,7 +3600,12 @@ TYPE_TEXT = {
 # are put just after the needs of the file
 # EXTRA_BEFORE: text that the port writes before a definition
 EXTRA_BEFORE = {
-  # HOL4 builds the encoder and the decoder of each of these
+  ('TextIOProg', 'instreambuffered_con_stamp_def'): r"""
+cake_declare "instreambuffered_type_num" `:num`;;
+""",
+  ('HashtableProg', 'hashtable_con_stamp_def'): r"""
+cake_declare "hashtable_type_num" `:num`;;
+""",  # HOL4 builds the encoder and the decoder of each of these
   # six types with ML (enc_dec_for, backend_enc_decScript.sml:71)
   # and writes the Definition as ^e, so the port has the
   # constants and not their value -- declared, as the six

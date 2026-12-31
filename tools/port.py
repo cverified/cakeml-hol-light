@@ -3234,8 +3234,8 @@ class Porter:
     dist = self.db.distance(self.thy)
     near = min(dist.get(x, 99) for x in ts)
     ts = [x for x in ts if dist.get(x, 99) == near] or ts
-    rank = {thy: i for i, (thy, _, _) in enumerate(self.db.order)}
-    return max(ts, key=lambda x: rank.get(x, -1))
+    rank = self.db.rank()
+    return max(ts, key=lambda x: rank.get(x, (-1, 0)))
 
   def resolved_name(self, nm):
     """the name that the resolution round's answer comes to here:
@@ -3829,8 +3829,8 @@ class Porter:
     ts = [t for t, k in self.db.defs.get(nm.split('$')[-1], [])
           if k == 'con']
     if not ts: return None
-    rank = {t: i for i, (t, _, _) in enumerate(self.db.order)}
-    return max(ts, key=lambda x: rank.get(x, -1))
+    rank = self.db.rank()
+    return max(ts, key=lambda x: rank.get(x, (-1, 0)))
 
   def ty_thy(self, text):
     """the theory of a type that a constructor argument has, from
@@ -3846,8 +3846,8 @@ class Porter:
     ts = [t for (t, ty2) in self.db.datatypes
           if ty2 == nm and t in anc]
     if not ts: return None
-    rank = {t: i for i, (t, _, _) in enumerate(self.db.order)}
-    return max(ts, key=lambda x: rank.get(x, -1))
+    rank = self.db.rank()
+    return max(ts, key=lambda x: rank.get(x, (-1, 0)))
 
   def arg_cons(self, e):
     """an ambiguous constructor that is the argument of another

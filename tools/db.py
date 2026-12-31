@@ -174,6 +174,7 @@ class Db:
     # several theories of the port have
     self.thmbind_name = {}
     self._ambflds = None
+    self._rank = None
     self.ty_params = {}        # (thy,type) -> the type parameters
     # (theory or None, name) -> the fields: several theories declare
     # a monad st_ex or sum of their own
@@ -726,6 +727,16 @@ class Db:
     for t in g: out |= self.ancestors(t)
     return out
 
+  def rank(self):
+    """an order of the theories with every one after its ancestors.
+       The load order is not that: a file needs what it writes, and
+       a source can have an ancestor that it writes nothing of
+       (primSemEnv has semantics, which the port loads much later)"""
+    if self._rank is None:
+      self._rank = {t: (len(self.ancestors(t)), i)
+                    for i, (t, _, _) in enumerate(self.order)}
+    return self._rank
+
   def distance(self, thy):
     """how far every ancestor of a theory is from it: the length of
        the shortest path of the Ancestors blocks.  A name that
@@ -1061,17 +1072,17 @@ class Db:
        that HOL4 means (labSem's read_reg is s.regs of a labSem
        state, also in a theory that has stackSem's regs in scope)"""
     anc = self.scope(thy)
-    rank = {t: i for i, (t, _, _) in enumerate(self.order)}
+    rank = self.rank()
     out = {}
     for (t, nm), (txt, local) in self.overloads.items():
       if not (t == thy or (t in anc and not local)): continue
-      if nm not in out or rank.get(t, -1) > rank.get(out[nm], -1):
+      if nm not in out or rank[t] > rank[out[nm]]:
         out[nm] = t
     return out
 
   def abbrevs_for(self, thy):
     anc = self.scope(thy) | {thy}
-    rank = {t: i for i, (t, _, _) in enumerate(self.order)}
+    rank = self.rank()
     # HOL4's 'a set is HOL Light's A->bool
     out = {'set': (["'a"], hterm.parse_type_text("'a -> bool"))}
     decl = set()
@@ -1086,7 +1097,7 @@ class Db:
       # has a datatype of that name means its own type, not the
       # abbreviation (data_to_word_memoryProof's tag is a
       # datatype of its own, and bvl's tag is num)
-      if any(t2 in anc and rank.get(t2, -1) > rank.get(t, -1)
+      if any(t2 in anc and rank[t2] > rank[t]
              for (t2, ty2) in self.datatypes if ty2 == nm):
         continue
       out[nm] = (params, ty)

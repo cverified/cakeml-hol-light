@@ -67,7 +67,7 @@ SYMS = ['<=>', '==>', '>>>', '#>>', '#<<', '<=+', '>=+', '||', '!!',
         '{|', '|}', '❲', '❳',
         '##',
         "''", '--', '%%',
-        '??', '|->', '<|', '|>', ':=', '<-', '->', '=>', '::', '++',
+        '??', '|->', '<|', '|>', ':=', '<<-', '<-', '->', '=>', '::', '++',
         '<<', '>>', '@@', '**', '|++', '|+', '/\\', '\\/', '<>',
         '<=', '>=',
         '<+', '>+', '=+', '<*>', '<<=', '≼', '«', '»', '⟪', '⟫',
@@ -564,7 +564,7 @@ class Node:
 
 
 STOP = {')', ']', '}', '|', ';', '=>', 'of', 'then', 'else', 'in',
-        'od', '|>', 'and', '.', '->', ':=', '<-', '»', '⟫', ','}
+        'od', '|>', 'and', '.', '->', ':=', '<-', '<<-', '»', '⟫', ','}
 
 # where a type stops: everything that only occurs in terms
 TYPE_STOP = (STOP - {'->'}) | {'=', '<=>', '==>', '/\\', '\\/', '<',
@@ -740,6 +740,34 @@ class Parser:
         upds = self.parse_updates(single=True)
       e = Node('recupd', tok=t, e=e, upds=upds)
     return e
+
+  def parse_do(self, t):
+    """the statements of a do block, up to its od; v <<- e is a let
+       over the ones after it"""
+    stmts = []
+    while not self.at('od'):
+      # the left hand side of a <- may be a pattern
+      save = self.i
+      v = None
+      try:
+        v = self.parse_atoms()
+        if not self.at('<-') and not self.at('<<-'): v = None
+      except SyntaxError:
+        v = None
+      if v is None:
+        self.i = save
+        stmts.append((None, self.parse(0)))
+      elif self.next().text == '<<-':
+        e = self.parse(0)
+        if self.at(';'): self.next()
+        stmts.append((None, Node('let', tok=t, binds=[(v, e)],
+                                 body=self.parse_do(t))))
+        return Node('do', tok=t, stmts=stmts)
+      else:
+        stmts.append((v, self.parse(0)))
+      if self.at(';'): self.next()
+    self.expect('od')
+    return Node('do', tok=t, stmts=stmts)
 
   def parse_fields(self, e):
     while True:
@@ -997,25 +1025,7 @@ class Parser:
       if t.text == 'case':
         return self.parse_case(t)
       if t.text == 'do':
-        stmts = []
-        while not self.at('od'):
-          # the left hand side of a <- may be a pattern
-          save = self.i
-          v = None
-          try:
-            v = self.parse_atoms()
-            if not self.at('<-'): v = None
-          except SyntaxError:
-            v = None
-          if v is None:
-            self.i = save
-            stmts.append((None, self.parse(0)))
-          else:
-            self.next()
-            stmts.append((v, self.parse(0)))
-          if self.at(';'): self.next()
-        self.expect('od')
-        return Node('do', tok=t, stmts=stmts)
+        return self.parse_do(t)
     if t.kind == 'sym':
       if t.text == '(':
         if self.at(':'):
