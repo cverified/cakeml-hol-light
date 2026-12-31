@@ -1615,6 +1615,7 @@ class Porter:
             if t == self.thy: hterm.ANTIQ[nm] = v
         self.curblock = b.name or ''
         self.ctx.cands = {}
+        if b.kind in ('Theorem', 'Triviality'): self.def_antiq(b.text)
         self.block(b)
       except Exception as ex:
         self.warn.append(f'{b.kind} {b.name}: {ex}')
@@ -5028,6 +5029,39 @@ class Porter:
     self.warn.append('Overload %s' % b.name)
     self.out.append(self.at(
       b, 'the overload %s, which the port expands' % b.name))
+
+  # ^(rhs(concl(SPEC_ALL foo_def))): the right hand side of a
+  # definition, which holKernelPmatch states each of its theorems
+  # with
+  RHS_DEF = re.compile(r"\^\((rhs\s*\(\s*concl\s*\(\s*SPEC_ALL\s+"
+                       r"(?:(\w+)Theory\.)?([\w']+)\s*\)\s*\))\s*\)")
+
+  def def_antiq(self, text):
+    for m in self.RHS_DEF.finditer(text):
+      if m.group(1) in hterm.ANTIQ: continue
+      r = self.def_rhs(m.group(2), m.group(3))
+      if r: hterm.ANTIQ[m.group(1)] = r
+
+  def def_rhs(self, thy, name):
+    """the right hand side of a definition of one clause whose
+       arguments are variables, as the source writes it"""
+    anc = self.db.ancestors(self.thy)
+    rank = self.db.rank()
+    for t in ([thy] if thy else
+              sorted(anc, key=lambda t: rank.get(t, (0, 0)),
+                     reverse=True)):
+      if t not in self.db.thy_of_file: continue
+      for b in hol4.parse(self.db.thy_of_file[t]):
+        if b.kind != 'Definition' or b.name != name: continue
+        body = hol4.strip_comments(b.body).split('\nTermination')[0]
+        m = re.match(r"\s*(\w[\w']*)((?:\s+[a-zA-Z_][\w']*)*)\s*"
+                     r"(?:=|\u21d4|<=>)(.*)$", body, re.S)
+        if not m or re.search(r"(?:/\\|\u2227)\s*\(?" +
+                              re.escape(m.group(1)) + r"\b[^=]*=",
+                              m.group(3)):
+          return None
+        return m.group(3).strip()
+    return None
 
   def enable_monad(self, text):
     """the do notation of a source is the bind of the monad that it
