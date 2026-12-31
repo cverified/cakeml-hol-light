@@ -4574,6 +4574,12 @@ let fp64_mul_add_def = new_definition
 # a list is list_size of the size of its elements, and the size of
 # a pair is pair_size of the sizes of its halves (ml/lib/hol4.ml).
 AUX_SIZE = {
+  ('num_tree_enc_dec', 'num_tree1_size'): 'list_size num_tree_size',
+  ('backend_enc_dec', 'exp3_size'): 'list_size clos_exp_size',
+  ('backend_enc_dec', 'closLang$exp1_size'):
+    'list_size (pair_size (\\x. x) clos_exp_size)',
+  ('backend_enc_dec', 'bvl$exp1_size'): 'list_size bvl_exp_size',
+  ('backend_enc_dec', 'bvi$exp2_size'): 'list_size bvi_exp_size',
   ('crepLang', 'exp1_size'): '(list_size o crep_exp_size)',
   ('loopLang', 'exp1_size'): '(list_size o loop_exp_size)',
   ('ml_translator', 'v1_size'): 'list_size semanticPrimitives_v_size',

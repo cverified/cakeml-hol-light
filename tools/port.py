@@ -5070,6 +5070,17 @@ class Porter:
       q = m and re.search('val ' + m.group(1) + r'\s*=\s*`(.*?)`', src,
                           re.S)
       if q: hterm.ANTIQ['tm'] = q.group(1)
+    for m in re.finditer(r'\^\(((\w+) \(\))\)', text):
+      # an induction theorem of evaluate at the goals that the
+      # source quotes in the ML before it
+      src = open(self.db.thy_of_file[self.thy], encoding='utf-8').read()
+      f = re.search(r'full_evaluate_ind(?:(?!full_evaluate_ind).)*?fun '
+                    + m.group(2) + r' \(\) = ind_thm \|> concl \|> rand',
+                    src, re.S)
+      if not f: continue
+      gs = re.findall(r'\u2018\s*\u03bb(.*?)\u2019', f.group(0), re.S)
+      hterm.ANTIQ[m.group(1)] = ' /\\ '.join(
+        '(!%s)' % hol4.strip_comments(g) for g in gs)
     for m in self.FETCH_V.finditer(text):
       # the value of a function of the ML program so far, which is a
       # constant that HOL4's translator makes and names (pick_name of
@@ -5104,8 +5115,8 @@ class Porter:
   PICK_NAME = {'!': 'deref', ':=': 'assign'}
 
   def def_rhs(self, thy, name):
-    """the right hand side of a definition of one clause whose
-       arguments are variables, as the source writes it"""
+    """the right hand side of a definition of one clause, as the
+       source writes it"""
     anc = self.db.ancestors(self.thy)
     rank = self.db.rank()
     for t in ([thy] if thy else
@@ -5115,13 +5126,23 @@ class Porter:
       for b in hol4.parse(self.db.thy_of_file[t]):
         if b.kind != 'Definition' or b.name != name: continue
         body = hol4.strip_comments(b.body).split('\nTermination')[0]
-        m = re.match(r"\s*(\w[\w']*)((?:\s+[a-zA-Z_][\w']*)*)\s*"
-                     r"(?:=|\u21d4|<=>)(.*)$", body, re.S)
-        if not m or re.search(r"(?:/\\|\u2227)\s*\(?" +
-                              re.escape(m.group(1)) + r"\b[^=]*=",
-                              m.group(3)):
+        # the = of the clause is the first one outside brackets
+        m = re.match(r"\s*\(?\s*(\w[\w']*)", body)
+        if not m: return None
+        paren = body[:m.start(1)].count('(')
+        d, k = 0, m.end()
+        while k < len(body):
+          c = body[k]
+          if c in '([{': d += 1
+          elif c in ')]}': d -= 1
+          elif d == 0 and re.match(r'=|\u21d4|<=>', body[k:]): break
+          k += 1
+        rest = re.sub(r'^(?:<=>|=|\u21d4)', '', body[k:]).strip()
+        if paren or not rest or re.search(
+            r"(?:/\\|\u2227)\s*\(?" + re.escape(m.group(1)) +
+            r"\b[^=|]*=", rest):
           return None
-        return m.group(3).strip()
+        return rest
     return None
 
   def enable_monad(self, text):
