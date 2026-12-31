@@ -85,6 +85,7 @@ class Tok:
     self.pos = pos
     self.nl = nl         # number of newlines before this token
     self.indent = indent # the column of this token
+    self.occ = None      # which occurrence an & is (number)
     self.comments = ()   # the comments of the source before it
     self.greek = None    # the ASCII name, for a Greek letter: the
                          # type parser reads such a token as the
@@ -522,12 +523,24 @@ TAG = re.compile(r"^(.+?)__([0-9a-f]{8}_[0-9]+)$")
 OCCURS = {}
 
 
+# the symbols that HOL4 resolves by the type as well: the & of the
+# numbers is cfHeapsBase's assertion of a proposition too, and ++ is
+# the append of lists, the choice of a monad and what a source
+# overloads it with
+SYM_OCC = {'&': 'amp', '++': 'cat'}
+
+
 def number(toks, thy):
   """give the names of a text their occurrences"""
   h = '%08x' % zlib.crc32('\0'.join(
     t.text for t in toks if t.kind != 'eof').encode())
   seen = {}
   for t in toks:
+    if t.kind == 'sym' and t.text in SYM_OCC and t.occ is None:
+      nm = SYM_OCC[t.text]
+      k = seen[nm] = seen.get(nm, 0) + 1
+      t.occ = Occ(nm); t.occ.key = '%s_%d' % (h, k)
+      t.occ.thy = OCCURS.get((thy, nm, t.occ.key))
     if t.kind != 'id' or isinstance(t.text, Occ): continue
     m = TAG.match(t.text)
     if m:
@@ -1087,7 +1100,7 @@ class Parser:
         # so &LENGTH l is &(LENGTH l); a type annotation after it
         # is of the whole (mlint's int_gcd)
         e = self.parse_atoms(False)
-        return Node('prefix', tok=t, op='&', e=e)
+        return Node('prefix', tok=t, op='&', e=e, occ=t.occ)
       if t.text in ('𝕌', 'univ'):
         self.expect('(')
         self.expect(':')
@@ -1364,6 +1377,8 @@ class Ctx:
     self.tyops = set()                 # the type names in scope
     self.abbrevs = abbrevs or {}       # type abbreviation -> type
     self.auxsize = {}                  # HOL4's expN_size -> term
+    self.asking = False                # is this a resolution round?
+    self.choice = None                 # the choice of its monad
     self.head_for = None               # a head already resolved
     self.arm_thys = None               # the theories of a match
     self.armtys = None                 # ... of the one being printed
@@ -1489,6 +1504,13 @@ class Ctx:
     # the record block of the theory that defines it says which
     if n in self.accessor_names: return self.accessor_names[n]
     return self.names.get((self.thy, n), self.names.get(n, n))
+
+  def cats(self):
+    """the constants that a ++ can stand for"""
+    out = ['APPEND', self.choice, self.overloads.get('++')]
+    return [c for i, c in enumerate(out)
+            if c and re.match(r"[A-Za-z_][\w']*$", c)
+            and c not in out[:i]]
 
   def occ_name(self, n):
     """the name of the constant of the theory that an occurrence
@@ -2745,6 +2767,13 @@ class Printer:
       # where the source overloads ++ with the choice of a monad
       # and uses it for an append of two lists that nothing else
       # says the type of, the port writes the append out
+      occ = getattr(e.tok, 'occ', None) if op == '++' else None
+      if occ is not None and len(self.ctx.cats()) > 1:
+        fn = ('cat__' + occ.key if self.ctx.asking
+              else occ.thy.strip('*') if occ.thy else None)
+        if fn:
+          return self.paren(fn + ' ' + sameline(self.pr(e.l, APP)) +
+                            ' ' + self.pr(e.r, APP), PRE_APP, prec)
       if op == '++' and self.ctx is not None and self.ctx.append:
         l = self.pr(e.l, APP)
         if self.ctx.append is True or l in self.ctx.append:
@@ -2846,7 +2875,14 @@ class Printer:
         # (clos_to_bvlProof's cl_rel has Number (&(num_args - 1)))
         oldint = self.ctx.intnums
         self.ctx.intnums = False
-        s = '&' + sameline(self.pr(e.e, APP))
+        o = getattr(e, 'occ', None)
+        if o is not None and '&' in self.ctx.overloads and \
+           (self.ctx.asking or o.thy == '*cond*'):
+          op = ('amp__' + o.key if self.ctx.asking
+                else self.ctx.overloads['&']) + ' '
+        else:
+          op = '&'
+        s = op + sameline(self.pr(e.e, APP))
         self.ctx.intnums = oldint
         return self.paren(s, PRE_APP, prec)
     if k == 'some':

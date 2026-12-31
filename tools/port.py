@@ -407,6 +407,7 @@ class Porter:
                          con_argty=db.con_argty_for(thy),
                          defnames=db.defnames_for(thy))
     CTX[0] = self.ctx
+    self.ctx.asking = RESOLVE and self.kind != 'lib'
     # a name that the hand written library layer provides as well
     # as a theory of the scope is ambiguous too -- integer's Num
     # against cfFFIType's, llist's fromList against sptree's --
@@ -418,7 +419,7 @@ class Porter:
     # what makes stackProps' LPREFIX (fromList ...) llist's and
     # not sptree's.  What a plain port does read back is the
     # table, and that is a step of its own (ctx.resolved)
-    if RESOLVE:
+    if RESOLVE and self.kind != 'lib':
       self.ctx.overloaded = (set(self.ctx.overloaded) |
                              set(db.lib_ambiguous(thy)))
     # what the round read off the typechecker for a name in a
@@ -1558,6 +1559,7 @@ class Porter:
     self.hidmore = False
     self.hidnames = set()
     self.varannot = set()
+    self.monads_on = []
     self.db.base_grammar(self.thy)
     # an infix that an ancestor overloads with a constant is written
     # as an application of that constant
@@ -1585,9 +1587,12 @@ class Porter:
         # precedence of = from here on
         mode = hol4.equality_mode(b.text) if b.kind == 'ML' else None
         if mode: hterm.set_equality(mode == 'loose')
-        if b.kind == 'ML':
+        # a declaration on the line after an Overload is in the text
+        # of that block (cfHeapsBase's *+)
+        if b.kind in ('ML', 'Overload'):
           for tok, prec, ass, _ in hol4.fixities(b.text):
             hterm.add_infix(tok, prec, ass)
+        if b.kind == 'ML':
           for tok, nm, _ in hol4.mapped_names(b.text):
             hterm.set_infix_name(tok, self.ctx.name(nm))
           if hol4.pmatch_mode(b.text): hterm.enable_pmatch(True)
@@ -1634,6 +1639,8 @@ class Porter:
           # logged under the block before it
           new = ['cake_at "%s" "%s";;'
                  % (self.thy, (b.name or '').replace('"', ''))] \
+                + ['cake_cat := [%s];;' % '; '.join(
+                     '"%s"' % c for c in self.ctx.cats())] \
                 + new + self.resolve_overloads(b)
         # the needs of the port start a paragraph of their own
         blanks = max(1, b.blanks) if b.kind == 'Ancestors' else b.blanks
@@ -3231,7 +3238,7 @@ class Porter:
     """the name that the resolution round's answer comes to here:
        the table says which theory the name means, and this is
        the name that the port gives that theory's constant"""
-    if RESOLVE: return None
+    if RESOLVE and self.kind != 'lib': return None
     # an override of a human beats the round: the round reads the
     # types the session has, and a file that uses a constant the
     # port only declares in a later file (x64Prog's x64_enc, which
@@ -3267,7 +3274,8 @@ class Porter:
     r = self.resolved_name(nm)
     if r: return r
     if RESOLVE:
-      return self.tagged(nm) if self.taggable(nm) else None
+      if self.kind != 'lib':
+        return self.tagged(nm) if self.taggable(nm) else None
     try:
       # a constructor first, and only that, so that con_thy can
       # narrow by the types the block is about (its contys): with
@@ -3308,7 +3316,9 @@ class Porter:
 
   def taggable(self, nm):
     """is this a name whose meaning a round has to ask for?"""
-    return (getattr(nm, 'key', None) and nm in self.ctx.overloaded
+    # (the library layer has settled its names by hand)
+    return (getattr(nm, 'key', None) and self.kind != 'lib'
+            and nm in self.ctx.overloaded
             and nm not in self.ctx.defining)
 
   def tagged(self, nm):
@@ -4798,6 +4808,16 @@ class Porter:
                         not iscon(args[i].name)
                         for _, args, _ in cls)]
     pr = hterm.Printer(self.ctx)
+    if not pats:
+      # the first clause takes everything, so there is nothing to
+      # match on (cfDiv's mk_stepfun_closure has a second one)
+      hd_, args, r = cls[0]
+      sub = {a.name: nm for a, nm in zip(args, names) if a.name != nm}
+      text = '%s %s =\n  %s' % (pr.pr(hop, 0), ' '.join(names),
+                                self.pr_body(
+                                  pr, hterm.rename_ast(r, sub), 0))
+      self.ctx.vars = {}
+      return text
     # the theories that can provide the constructors of every
     # pattern, so that an ambiguous one is resolved as HOL4 does
     # (word_copy's 'copy_prop_inst Skip cs = (Skip,cs)' matches on
@@ -5010,8 +5030,15 @@ class Porter:
     """the do notation of a source is the bind of the monad that it
        enables; without one it is HOL4's overloaded monad_bind"""
     nm = hol4.monad_enabled(text)
+    off = hol4.monad_disabled(text)
+    if off in self.monads_on:
+      self.monads_on.remove(off)
+      hterm.set_monad(None)
+      if not nm and self.monads_on: nm = self.monads_on[-1]
     if nm is None: return
-    m = self.db.monads.get(nm)
+    if nm in self.monads_on: self.monads_on.remove(nm)
+    self.monads_on.append(nm)
+    m = self.db.monad(self.thy, nm)
     if m is None:
       self.warn.append('unknown monad ' + nm)
       return
@@ -5028,6 +5055,7 @@ class Porter:
     # says which occurrences of such a file are the list append
     # after all
     c = m.get('choice')
+    if c and IDENT.match(c): self.ctx.choice = self.ctx.name(c)
     if c and IDENT.match(c) and self.thy in overrides.MONAD_CHOICE:
       self.ctx.overloads['++'] = self.ctx.name(c)
     # HOL4's monadsyntax overloads return with the unit of the

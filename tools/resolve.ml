@@ -131,14 +131,6 @@ let cake_tag s =
     else go (i - 1) in
   go (n - 12);;
 
-let rec cake_preterm_tags p l =
-  match p with
-    Varp (s,_) when cake_tag s <> None -> if mem s l then l else s :: l
-  | Combp (f,x) -> cake_preterm_tags f (cake_preterm_tags x l)
-  | Absp (v,b) -> cake_preterm_tags v (cake_preterm_tags b l)
-  | Typing (t,_) -> cake_preterm_tags t l
-  | _ -> l;;
-
 let rec cake_preterm_pairs p q l =
   match p,q with
     Typing (t,_),_ -> cake_preterm_pairs t q l
@@ -154,16 +146,33 @@ let rec cake_preterm_pairs p q l =
 (* what the typechecker says of a preterm with the tags in it: the
    interface has the pairs of each tag, but for the ones in out *)
 
+let cake_amp () =
+  mapfilter (fun c -> c,get_const_type c)
+            ["int_of_num"; "real_of_num"; "cond"];;
+
+(* what a ++ can be, which the round says before each block *)
+
+let cake_cat = ref ["APPEND"];;
+
+let cake_sym n =
+  if n = "amp" then cake_amp ()
+  else mapfilter (fun c -> c,get_const_type c) (!cake_cat);;
+
+let cake_is_sym n = n = "amp" || n = "cat";;
+
 let cake_with_tags tags out f =
   let ifc = !the_interface and skel = !the_overload_skeletons in
   let fin () = the_interface := ifc; the_overload_skeletons := skel in
   let one t =
     let n = match cake_tag t with Some (n,_) -> n | None -> t in
-    let ps = map snd (filter (fun (m,_) -> m = n) ifc) in
+    let ps = if cake_is_sym n then cake_sym n else
+             map snd (filter (fun (m,_) -> m = n) ifc) in
     let ps = if ps <> [] then ps else
              (try [n,get_const_type n] with Failure _ -> []) in
     map (fun p -> t,p) (filter (fun (c,_) -> not (mem (n,c) out)) ps),
-    (try [t,assoc n skel] with Failure _ -> []) in
+    (if cake_is_sym n then
+       [t,if n = "amp" then `:A->B` else `:A->A->A`] else
+     try [t,assoc n skel] with Failure _ -> []) in
   let l = map one tags in
   the_interface := flat (map fst l) @ ifc;
   the_overload_skeletons := flat (map snd l) @ skel;
@@ -181,10 +190,14 @@ let cake_res_parse_term = parse_term;;
 
 let parse_term s =
   let before = !cake_wild_counter in
-  let ptm,l =
-    (parse_preterm o flat o map cake_wild_tokens o lex o explode) s in
+  let toks = (flat o map cake_wild_tokens o lex o explode) s in
+  let tags = setify (mapfilter
+    (function Ident t when cake_tag t <> None -> t
+     | _ -> failwith "") toks) in
+  (* which names of a pattern are variables is something that the
+     parser decides, so it needs the tags as well *)
+  let ptm,l = cake_with_tags tags [] (fun () -> parse_preterm toks) in
   if l <> [] then failwith "Unparsed input following term" else
-  let tags = cake_preterm_tags ptm [] in
   let ptm' = cake_with_tags tags [] (fun () -> retypecheck [] ptm) in
   let tm = term_of_preterm ptm' in
   (try
@@ -198,6 +211,7 @@ let parse_term s =
          try let _ = cake_with_tags tags [u]
                        (fun () -> retypecheck [] ptm) in
              (* what is left without a constant is a variable *)
+             cake_is_sym (fst u) ||
              length (filter (fun (m,_) -> m = fst u) (!the_interface))
                > 1
          with _ -> false) used in

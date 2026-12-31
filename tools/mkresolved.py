@@ -107,6 +107,9 @@ def main():
       _, thy, blk, nm, key, c, flag = v
       cs = cand.get(thy, {}).get(nm, {})
       if flag == 'loose': loose += 1
+      elif nm == 'amp':
+        occ[(thy, nm, key)].add('*cond*' if c == 'cond' else '*num*')
+      elif nm == 'cat': occ[(thy, nm, key)].add('*%s*' % c)
       elif c in cs: occ[(thy, nm, key)].add(cs[c])
       continue
     if len(v) != 3: continue

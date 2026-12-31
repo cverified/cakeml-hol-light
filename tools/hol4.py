@@ -93,24 +93,40 @@ def unescape_ml(s):
 DECLARE_MONAD = re.compile(
     r'declare_monad\s*\(\s*"([^"]*)"\s*,\s*\{(.*?)\}\s*\)', re.S)
 ENABLE_MONAD = re.compile(
-    r'(?:temp_)?enable_monad\s*\(?\s*"([^"]*)"')
+    r'\b(?:temp_)?enable_monad\s*\(?\s*"([^"]*)"')
 MONAD_FIELD = re.compile(
     r"(\w+)\s*=\s*(?:SOME\s*)?(?:``|\u201c)\s*\$?([^`\u201d]*?)\s*"
     r"(?:``|\u201d)")
 
 
-def monad_decls(text):
+# or with the record as an ML value of its own, before it
+DECLARE_MONAD_VAL = re.compile(
+    r'declare_monad\s*\(\s*"([^"]*)"\s*,\s*(\w+)\s*\)')
+
+
+def monad_decls(text, before=''):
   """the monads that an ML block declares: the name and the terms
-     of its fields (bind, unit, ignorebind, ...)"""
+     of its fields (bind, unit, ignorebind, ...); before is the ML
+     of the file up to here, which may have the record"""
+  recs = [m.groups() for m in DECLARE_MONAD.finditer(text)]
+  for m in DECLARE_MONAD_VAL.finditer(text):
+    r = re.search(r'val\s+%s\b[^=]*=\s*\{(.*?)\}' % m.group(2),
+                  before + text, re.S)
+    if r: recs.append((m.group(1), r.group(1)))
   out = []
-  for m in DECLARE_MONAD.finditer(text):
-    flds = dict(MONAD_FIELD.findall(m.group(2)))
-    if 'NONE' in m.group(2):
+  for nm, rec in recs:
+    flds = dict(MONAD_FIELD.findall(rec))
+    if 'NONE' in rec:
       # a field that is NONE has no term
-      for f in re.findall(r'(\w+)\s*=\s*NONE', m.group(2)):
+      for f in re.findall(r'(\w+)\s*=\s*NONE', rec):
         flds.pop(f, None)
-    out.append((m.group(1), flds))
+    out.append((nm, flds))
   return out
+
+
+def monad_disabled(text):
+  m = re.search(r'disable_monad\s*\(?\s*"([^"]*)"', text)
+  return m.group(1) if m else None
 
 
 def monad_enabled(text):

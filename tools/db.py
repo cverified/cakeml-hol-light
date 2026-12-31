@@ -175,10 +175,13 @@ class Db:
     self.thmbind_name = {}
     self._ambflds = None
     self.ty_params = {}        # (thy,type) -> the type parameters
-    self.monads = {'option': {'bind': 'OPTION_BIND',
-                              'unit': 'SOME',
-                              'ignorebind': 'OPTION_IGNORE_BIND',
-                              'choice': 'OPTION_CHOICE'}}
+    # (theory or None, name) -> the fields: several theories declare
+    # a monad st_ex or sum of their own
+    self.monads = {(None, 'option'):
+                     {'bind': 'OPTION_BIND',
+                      'unit': 'SOME',
+                      'ignorebind': 'OPTION_IGNORE_BIND',
+                      'choice': 'OPTION_CHOICE'}}
     self.thy_of_file = {}
     self.kind_of_thy = {}
     self.scan()
@@ -223,6 +226,16 @@ class Db:
       self.con_argty_thy.pop((thy, c, 0), None)
     self.defs[info['gname']].append((thy, 'def'))
 
+  def monad(self, thy, nm):
+    """the monad that a theory means by a name: the one it declares
+       itself, or else the last one that an ancestor declares"""
+    if (thy, nm) in self.monads: return self.monads[(thy, nm)]
+    anc = self.ancestors(thy)
+    for t, _, _ in reversed(self.order):
+      if t in anc and (t, nm) in self.monads:
+        return self.monads[(t, nm)]
+    return self.monads.get((None, nm))
+
   def base_grammar(self, thy):
     """put the term grammar in the state in which a theory starts:
        the infixes that its ancestors declare permanently (a temp_
@@ -248,6 +261,7 @@ class Db:
       self.kind_of_thy[thy] = kind
       self.base_grammar(thy)
       only = overrides.ONLY_NAMES.get(thy)
+      mltext = ''
       for b in hol4.parse(path):
         # of a library theory that the port only needs a part of,
         # the other blocks are not there at all: their names
@@ -260,9 +274,10 @@ class Db:
           if not any(n in only for n in nms): continue
         mode = hol4.equality_mode(b.text) if b.kind == 'ML' else None
         if mode: hterm.set_equality(mode == 'loose')
-        if b.kind == 'ML':
+        if b.kind in ('ML', 'Overload'):
           for tok, prec, ass, _ in hol4.fixities(b.text):
             hterm.add_infix(tok, prec, ass)
+        if b.kind == 'ML':
           if hol4.pmatch_mode(b.text): hterm.enable_pmatch(True)
           # the datatype of the nonterminals that HOL4's
           # mk_grammar_def makes with ML code (gram's MMLnonT)
@@ -341,8 +356,9 @@ class Db:
           if not params: self.abbrev_blocks.add((thy, b.name))
           self.defs[b.name].append((thy, 'tyabbrev'))
         elif b.kind == 'ML':
-          for nm, flds in hol4.monad_decls(b.text):
-            self.monads[nm] = flds
+          mltext += b.text + '\n'
+          for nm, flds in hol4.monad_decls(b.text, mltext):
+            self.monads[(thy, nm)] = flds
           for nm in self.monad_funs(thy, b.text):
             self.defs[nm].append((thy, 'def'))
           r = hol4.hol_reln(b.text)
