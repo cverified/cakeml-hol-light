@@ -540,7 +540,6 @@ def number(toks, thy):
       nm = SYM_OCC[t.text]
       k = seen[nm] = seen.get(nm, 0) + 1
       t.occ = Occ(nm); t.occ.key = '%s_%d' % (h, k)
-      t.occ.thy = OCCURS.get((thy, nm, t.occ.key))
     if t.kind != 'id' or isinstance(t.text, Occ): continue
     m = TAG.match(t.text)
     if m:
@@ -1409,6 +1408,7 @@ class Ctx:
     self.auxsize = {}                  # HOL4's expN_size -> term
     self.asking = False                # is this a resolution round?
     self.choice = None                 # the choice of its monad
+    self.cands = {}                    # what a round asks, by name
     self.head_for = None               # a head already resolved
     self.arm_thys = None               # the theories of a match
     self.armtys = None                 # ... of the one being printed
@@ -1470,6 +1470,9 @@ class Ctx:
     return ty + '_CASE'
 
   def name(self, n):
+    # a tag of a symbol or a field, in a text the port reads again
+    if self.asking and n in self.cands and getattr(n, 'key', None):
+      return n + '__' + n.key
     # an occurrence that the typechecker has settled
     if getattr(n, 'thy', None):
       r = self.occ_name(n)
@@ -1535,12 +1538,27 @@ class Ctx:
     if n in self.accessor_names: return self.accessor_names[n]
     return self.names.get((self.thy, n), self.names.get(n, n))
 
-  def cats(self):
-    """the constants that a ++ can stand for"""
-    out = ['APPEND', self.choice, self.overloads.get('++')]
-    return [c for i, c in enumerate(out)
-            if c and re.match(r"[A-Za-z_][\w']*$", c)
-            and c not in out[:i]]
+  def ask(self, nm, occ, cands):
+    """the constant that an occurrence of a symbol or a field
+       stands for, of the candidates: its tag in a resolution
+       round, and otherwise what a round has answered, or None"""
+    key = getattr(occ, 'key', None)
+    cands = [c for i, c in enumerate(cands)
+             if c and re.match(r"[A-Za-z_][\w']*$", c)
+             and c not in cands[:i]]
+    if key is None or len(cands) < 2: return None
+    if self.asking:
+      self.cands[nm] = cands
+      return nm + '__' + key
+    r = OCCURS.get((self.thy, nm, key))
+    return r.strip('*') if r and r.strip('*') in cands else None
+
+  def ask_field(self, fld, upd=''):
+    """the accessor (or the update) of a record field, where
+       several records in scope have it"""
+    return self.ask('fld_' + fld + upd, fld,
+                    [r + '_' + fld + upd for r, fs in self.recs.items()
+                     if fld in fs])
 
   def occ_name(self, n):
     """the name of the constant of the theory that an occurrence
@@ -2797,10 +2815,10 @@ class Printer:
       # where the source overloads ++ with the choice of a monad
       # and uses it for an append of two lists that nothing else
       # says the type of, the port writes the append out
-      occ = getattr(e.tok, 'occ', None) if op == '++' else None
-      if occ is not None and len(self.ctx.cats()) > 1:
-        fn = ('cat__' + occ.key if self.ctx.asking
-              else occ.thy.strip('*') if occ.thy else None)
+      if op == '++' and self.ctx is not None:
+        fn = self.ctx.ask('cat', getattr(e.tok, 'occ', None),
+                          ['APPEND', self.ctx.choice,
+                           self.ctx.overloads.get('++')])
         if fn:
           return self.paren(fn + ' ' + sameline(self.pr(e.l, APP)) +
                             ' ' + self.pr(e.r, APP), PRE_APP, prec)
@@ -2905,13 +2923,12 @@ class Printer:
         # (clos_to_bvlProof's cl_rel has Number (&(num_args - 1)))
         oldint = self.ctx.intnums
         self.ctx.intnums = False
-        o = getattr(e, 'occ', None)
-        if o is not None and '&' in self.ctx.overloads and \
-           (self.ctx.asking or o.thy == '*cond*'):
-          op = ('amp__' + o.key if self.ctx.asking
-                else self.ctx.overloads['&']) + ' '
-        else:
-          op = '&'
+        op = '&'
+        if '&' in self.ctx.overloads:
+          c = self.ctx.ask('amp', getattr(e, 'occ', None),
+                           ['int_of_num', 'real_of_num',
+                            self.ctx.overloads['&']])
+          if c and not c.endswith('_of_num'): op = c + ' '
         s = op + sameline(self.pr(e.e, APP))
         self.ctx.intnums = oldint
         return self.paren(s, PRE_APP, prec)
@@ -3037,6 +3054,11 @@ class Printer:
       # it of this occurrence (stack_to_labProof reads the code of
       # (s1:('a,'c,'ffi)stackSem$state), and its s is a state of
       # labSem in two statements and one of stackSem in the rest)
+      c = self.ctx.ask_field(e.fld)
+      if c:
+        if not self.ctx.asking:
+          self.ctx.recseen.add(c[:-len(e.fld) - 1])
+        return self.paren(c + ' ' + self.pr(e.e, APP), PRE_APP, prec)
       rec = self.annot_rec(e.e)
       # the field has to be one of that record: an annotation of a
       # record says the type of the term and not of the field, and
@@ -3089,8 +3111,9 @@ class Printer:
       if rec is None: rec = self.annot_rec(e.e) or self.inner_rec(e.e)
       if rec: self.ctx.recseen.add(rec)
       for i, (fld, v, fn) in enumerate(e.upds):
-        s = ((rec + '_' + fld + '_fupd' if rec
-              else self.ctx.fupd(fld)) + ' ' +
+        s = ((self.ctx.ask_field(fld, '_fupd') or
+              (rec + '_' + fld + '_fupd' if rec
+               else self.ctx.fupd(fld))) + ' ' +
              (self.updfn(v, rec, fld) if fn
               else '(K ' + self.pr(v, APP) + ')')
              + ' ' + s)

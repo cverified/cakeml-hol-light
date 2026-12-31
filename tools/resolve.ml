@@ -150,22 +150,18 @@ let rec cake_preterm_pairs p q l =
 (* what the typechecker says of a preterm with the tags in it: the
    interface has the pairs of each tag, but for the ones in out *)
 
-let cake_amp () =
-  mapfilter (fun c -> c,get_const_type c)
-            ["int_of_num"; "real_of_num"; "cond"];;
+(* what a symbol (++, &) or a record field of a block can be, which
+   the round says before the block *)
 
-(* what a ++ can be, which the round says before each block *)
-
-let cake_cat = ref ["APPEND"];;
+let cake_cands = ref ([]:(string * string list) list);;
 
 let cake_sym n =
-  if n = "amp" then cake_amp ()
-  else flat (map (fun c ->
+  flat (map (fun c ->
          try [c,get_const_type c] with Failure _ ->
          map snd (filter (fun (m,_) -> m = c) (!the_interface)))
-         (!cake_cat));;
+         (assoc n (!cake_cands)));;
 
-let cake_is_sym n = n = "amp" || n = "cat";;
+let cake_is_sym n = can (assoc n) (!cake_cands);;
 
 let cake_with_tags tags out f =
   let ifc = !the_interface and skel = !the_overload_skeletons in
@@ -178,7 +174,7 @@ let cake_with_tags tags out f =
              (try [n,get_const_type n] with Failure _ -> []) in
     map (fun p -> t,p) (filter (fun (c,_) -> not (mem (n,c) out)) ps),
     (if cake_is_sym n then
-       [t,if n = "amp" then `:A->B` else `:A->A->A`] else
+       [t,if n = "cat" then `:A->A->A` else `:A->B`] else
      try [t,assoc n skel] with Failure _ -> []) in
   let l = map one tags in
   the_interface := flat (map fst l) @ ifc;

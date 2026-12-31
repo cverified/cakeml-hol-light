@@ -1614,6 +1614,7 @@ class Porter:
           for (t, nm), v in overrides.ANTIQUOTE.items():
             if t == self.thy: hterm.ANTIQ[nm] = v
         self.curblock = b.name or ''
+        self.ctx.cands = {}
         self.block(b)
       except Exception as ex:
         self.warn.append(f'{b.kind} {b.name}: {ex}')
@@ -1640,8 +1641,9 @@ class Porter:
           new = ['cake_at "%s" "%s";;'
                  % (('*lib*' if self.kind == 'lib' else self.thy),
                     (b.name or '').replace('"', ''))] \
-                + ['cake_cat := [%s];;' % '; '.join(
-                     '"%s"' % c for c in self.ctx.cats())] \
+                + ['cake_cands := [%s];;' % ';\n  '.join(
+                     '"%s",[%s]' % (n, ';'.join('"%s"' % c for c in cs))
+                     for n, cs in sorted(self.ctx.cands.items()))] \
                 + new + self.resolve_overloads(b)
         # the needs of the port start a paragraph of their own
         blanks = max(1, b.blanks) if b.kind == 'Ancestors' else b.blanks
