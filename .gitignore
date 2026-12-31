@@ -13,6 +13,9 @@ temp*.ml
 # see README.md for how to get them.
 cakeml-src/
 hol4-src/
+
+# HOL4 built at the commit of the CakeML release, to print statements
+hol4-build/
 lightcake-src/
 
 # Written by the tools and by a run.

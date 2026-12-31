@@ -24,7 +24,7 @@ set -e
 echo "== the constants a resolution says something about"
 python3 -I tools/mkresolved.py consts tmp/res
 echo "== the port with nothing resolved"
-CAKE_RESOLVE=1 JOBS=1 CAKE_STATE=tmp/res/state.pkl \
+CAKE_RESOLVE=1 JOBS=${JOBS:-2} CAKE_STATE=tmp/res/state.pkl \
   python3 -I tools/dryport.py tmp/res | tail -3
 echo "== the sessions"
 rm -f tmp/res/resolve[0-9].txt

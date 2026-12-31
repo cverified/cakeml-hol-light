@@ -167,6 +167,16 @@ let cake_sym n =
 
 let cake_is_sym n = can (assoc n) (!cake_cands);;
 
+(* the constant that the port takes an occurrence for without a
+   round is the first candidate for it; where a term cannot be read
+   at all it is the only one, so that the constants of the block are
+   made and the file goes on, and nothing is logged *)
+
+let cake_prefs = ref ([]:(string*string)list);;
+
+let cake_only = ref false;;
+let cake_only_used = ref false;;
+
 (* what the round registers is for the tags alone.  A name that has
    no tag is what it is in the port: the tok of a let (tok,l) = ...
    is a variable, and with the overload of a constant tok in the
@@ -185,6 +195,12 @@ let cake_with_tags tags out f =
     let n = match cake_tag t with Some (n,_) -> n | None -> t in
     let ps = if cake_is_sym n then cake_sym n else
              map snd (filter (fun (m,_) -> m = n) ifc) in
+    let ps =
+      try let c = assoc t (!cake_prefs) in
+          let a,b = partition (fun (_,(d,_)) -> d = c)
+                              (map (fun p -> t,p) ps) in
+          map snd (if a <> [] && !cake_only then a else a @ b)
+      with Failure _ -> ps in
     let ps = if ps <> [] then ps else
              (try [n,get_const_type n] with Failure _ -> []) in
     map (fun p -> t,p) (filter (fun (c,_) -> not (mem (n,c) out)) ps),
@@ -211,7 +227,7 @@ let cake_res_parse_term = parse_term;;
 
 let cake_lib_parse_term s =
   let ifc = !the_interface in
-  the_interface := filter (fun p -> not (mem p !cake_base_added)) ifc;
+  the_interface := cake_untagged ifc;
   try let tm = cake_res_parse_term s in the_interface := ifc; tm
   with e -> (the_interface := ifc; raise e);;
 
@@ -223,19 +239,28 @@ let parse_term s =
     (function Ident t when cake_tag t <> None -> t
      | _ -> failwith "") toks) in
   let base s = match cake_tag s with Some (n,_) -> n | None -> s in
+  cake_only_used := false;
   let names = map (fun t -> Ident (base t)) tags @
               flat (map (map (fun c -> Ident c) o snd) (!cake_cands)) in
   (* which names of a pattern are variables is something that the
      parser decides, so it needs the tags as well *)
-  let ptm,ptm',forced =
+  let read () =
     cake_with_tokens (names @ toks) (fun () ->
       cake_with_tags tags [] (fun () ->
         let ptm,l = cake_parse_preterm toks in
         if l <> [] then failwith "Unparsed input following term" else
         let ptm' = cake_retypecheck [] ptm in
         ptm,ptm',!cake_forced)) in
+  let ptm,ptm',forced =
+    try read () with Failure m ->
+      cake_only := true;
+      (try let r = read () in cake_only := false;
+           print_string ("ONLY " ^ fst !cake_res_now ^ " " ^
+                         snd !cake_res_now ^ "\n");
+           cake_only_used := true; r
+       with _ -> (cake_only := false; failwith m)) in
   let tm = cake_term_of_preterm ptm' in
-  (try
+  (try if !cake_only_used then failwith "" else
      do_list (fun (s,c) ->
        cake_res_occ s c (if mem s forced then "ok" else "loose"))
        (setify (cake_preterm_pairs ptm ptm' []))

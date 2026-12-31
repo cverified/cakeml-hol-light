@@ -95,8 +95,12 @@ cheat, and a cheat that another cheat depends on is fine.
   https://github.com/CakeML/cakeml in `cakeml-src/`.
   That directory is read-only reference material and is not
   part of this git repo (see `.gitignore`).
-- Do **not** run HOL4 (it is installed on this machine, but the
-  port is a source-level port, not an export/import).
+- The port is a source-level port, not an export/import: no file
+  of it is made from what HOL4 prints.  HOL4 may be **run as a
+  reference** (Freek, 2027-01-01), as long as it does not use
+  excessive memory: to print a statement that HOL4 computes, and to
+  check a statement of the port.  It is built in `hol4-build/`
+  (untracked), at the commit that the CakeML release names.
 - The HOL Light sources must be _as similar in style to the
   original CakeML sources as possible_: same directory layout,
   same file names (`fooScript.sml` becomes `foo.ml`), same

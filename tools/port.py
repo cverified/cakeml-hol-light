@@ -285,7 +285,9 @@ def read_occurs():
   return out
 
 
-if not RESOLVE: hterm.OCCURS.update(read_occurs())
+# (a round has the answers of the one before as its first guess)
+hterm.OCCURS.update(read_occurs())
+hterm.ASKING[0] = RESOLVE
 
 
 def dbg(where, old, new):
@@ -1627,6 +1629,7 @@ class Porter:
             if t == self.thy: hterm.ANTIQ[nm] = v
         self.curblock = b.name or ''
         self.ctx.cands = {}
+        self.ctx.prefs = {}
         if b.kind in ('Theorem', 'Triviality'): self.def_antiq(b.text)
         self.block(b)
       except Exception as ex:
@@ -1657,6 +1660,9 @@ class Porter:
                 + ['cake_cands := [%s];;' % ';\n  '.join(
                      '"%s",[%s]' % (n, ';'.join('"%s"' % c for c in cs))
                      for n, cs in sorted(self.ctx.cands.items()))] \
+                + ['cake_prefs := [%s];;' % ';\n  '.join(
+                     '"%s","%s"' % p
+                     for p in sorted(self.ctx.prefs.items()))] \
                 + new + self.resolve_overloads(b)
         # the needs of the port start a paragraph of their own
         blanks = max(1, b.blanks) if b.kind == 'Ancestors' else b.blanks
@@ -3325,7 +3331,7 @@ class Porter:
        ambiguous name means; writing it out resolves the overload
        without a type annotation, which HOL Light cannot leave
        general (a type variable that the user writes is rigid)"""
-    if RESOLVE and self.taggable(nm): return self.tagged(nm)
+    if RESOLVE and self.taggable(nm): return self.tagged(nm, arity)
     t = self.con_thy(nm, arity=arity)
     n = nm.split('$')[-1]
     return self.ctx.names.get((t, n)) if t else None
@@ -3337,10 +3343,29 @@ class Porter:
             and nm in self.ctx.overloaded
             and nm not in self.ctx.defining)
 
-  def tagged(self, nm):
+  def tagged(self, nm, arity=None):
     """the name as a round writes it, which says which occurrence
        it is (tools/resolve.ml)"""
-    return '%s__%s' % (nm, nm.key)
+    tag = '%s__%s' % (nm, nm.key)
+    # what the port makes of the name without a round is the first
+    # candidate of this one, and what it falls back on where a term
+    # cannot be read (tools/resolve.ml): a definition that one round
+    # does not make takes the rest of its file with it
+    global RESOLVE
+    RESOLVE = False
+    self.ctx.asking = False
+    try:
+      t = hterm.OCCURS.get((self.thy, str(nm), nm.key))
+      g = self.ctx.names.get((t, str(nm))) if t else None
+      if not g:
+        t = self.con_thy(nm, arity=arity)
+        g = self.ctx.names.get((t, str(nm))) if t else self.ctx.name(nm)
+      if g and re.match(r"[A-Za-z_][\w']*$", g): self.ctx.prefs[tag] = g
+    except Exception: pass
+    finally:
+      RESOLVE = True
+      self.ctx.asking = True
+    return tag
 
   def con_type(self, nm, arity=None):
     """the type of a constructor, as the port writes it"""

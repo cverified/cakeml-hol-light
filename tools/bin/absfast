@@ -36,19 +36,7 @@ one() {
     python3 -I tools/mkdriver.py tmp/drv$O$k > /dev/null
   : > tmp/$O-unstated$k.txt
   : > tmp/$O-mark$k.txt
-  # fast.ml reads ml/lib/datatypes.txt and takes minutes on a busy
-  # machine.  Without a timeout of its own repl-step gives up after
-  # its default and the driver is sent on top of a session that is
-  # still loading, which comes back in two minutes saying that
-  # nothing failed and nothing is unread -- a report of a run that
-  # never happened
-  TIMEOUT=1800 repl-step $s1 "loadt \"$C/ml/lib/fast.ml\";;" \
-    > /dev/null 2>&1
-  # the parser that settles what the types leave no choice in before
-  # it searches (tools/mkfastparse.py): the same terms, in a tenth
-  # of the time
-  TIMEOUT=300 repl-step $s1 \
-    "loadt \"$C/tmp/fastparse.ml\";; cake_dt_new := \"$C/tmp/$O-dt$k.txt\";;" \
+  TIMEOUT=60 repl-step $s1 "cake_dt_new := \"$C/tmp/$O-dt$k.txt\";;" \
     > /dev/null 2>&1
   # a file to load over the abstract before the port
   # (a % in its name is the number of the session)
@@ -73,13 +61,40 @@ one() {
   sed -e 's/\x1b\[[0-9;?]*[a-zA-Z]//g' -e 's/\r//g' tmp/$O-raw$k.out |
     python3 -I tools/absreport.py > tmp/$O$k.out
 }
-python3 -I tools/mkfastparse.py tmp/fastparse.ml
+# the sessions are clones of one that has the abstract in it
+# (ml/lib/fast.ml, which takes two minutes to read the table of the
+# datatypes) and the parser that settles what the types leave no
+# choice in before it searches (tools/mkfastparse.py: the same terms,
+# in a tenth of the time).  It is made again when it is older than
+# what is in it
+A=template-abs
+old=$(cd ml/lib && find fast.ml datatypes.txt preamble.ml \
+  $(sed -n 's/^needs "lib\/\(.*\)";;.*/\1/p' preamble.ml) \
+  $C/tools/mkfastparse.py -newer $C/tmp/$A.stamp 2>&1)
+if [ -n "$old" ] || ! tmux has-session -t "=hol-$A" 2> /dev/null; then
+  repl-kill $A > /dev/null 2>&1
+  rm -f /home/freek/claude/hol-light/bin/fifo/hol-$A
+  touch tmp/$A.new
+  python3 -I tools/mkfastparse.py tmp/fastparse.ml
+  TIMEOUT=300 repl-clone hol-template-cakeml $A > /dev/null 2>&1 || {
+    echo "absfast: cannot clone the template"; exit 1; }
+  # without a timeout of its own repl-step gives up after its
+  # default, and what follows is sent to a session that is loading
+  TIMEOUT=1800 repl-step $A "loadt \"$C/ml/lib/fast.ml\";;" \
+    > /dev/null 2>&1
+  TIMEOUT=600 repl-step $A "loadt \"$C/tmp/fastparse.ml\";;" \
+    > /dev/null 2>&1
+  TIMEOUT=600 repl-step $A '(cake_abstract, cake_forced);;' 2>/dev/null |
+    grep -q 'bool \* string' || {
+    echo "absfast: the abstract does not load"; exit 1; }
+  mv tmp/$A.new tmp/$A.stamp
+fi
 rm -f tmp/$O-raw[0-9].out tmp/$O-dt[0-9].txt tmp/$O[0-9].out tmp/$O-unstated[0-9].txt
 k=0
 while [ $k -lt $S ]; do
   repl-kill $s$k > /dev/null 2>&1
   rm -f /home/freek/claude/hol-light/bin/fifo/hol-$s$k
-  TIMEOUT=300 repl-clone hol-template-cakeml $s$k > /dev/null 2>&1 || {
+  TIMEOUT=300 repl-clone hol-$A $s$k > /dev/null 2>&1 || {
     echo "absfast: cannot clone the template"; exit 1; }
   k=$((k+1))
 done

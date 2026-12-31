@@ -529,6 +529,8 @@ TAG = re.compile(r"^(.+?)__([0-9a-f]{8}_[0-9]+)$")
 
 # (theory, key) -> the theory that the occurrence means
 OCCURS = {}
+# a round asks for the answers and does not read them
+ASKING = [False]
 
 
 # the symbols that HOL4 resolves by the type as well: the & of the
@@ -556,7 +558,7 @@ def number(toks, thy):
     else:
       k = seen[t.text] = seen.get(t.text, 0) + 1
       o = Occ(t.text); o.key = '%s_%d' % (h, k)
-      o.thy = OCCURS.get((thy, t.text, o.key))
+      if not ASKING[0]: o.thy = OCCURS.get((thy, t.text, o.key))
     t.text = o
 
 
@@ -1427,6 +1429,7 @@ class Ctx:
     self.abbrevs = abbrevs or {}       # type abbreviation -> type
     self.auxsize = {}                  # HOL4's expN_size -> term
     self.asking = False                # is this a resolution round?
+    self.prefs = {}                    # and its first guesses
     self.choice = None                 # the choice of its monad
     self.cands = {}                    # what a round asks, by name
     self.head_for = None               # a head already resolved
@@ -1569,6 +1572,8 @@ class Ctx:
     if key is None or len(cands) < 2: return None
     if self.asking:
       self.cands[nm] = cands
+      r = OCCURS.get((self.thy, nm, key), '').strip('*')
+      if r in cands: self.prefs[nm + '__' + key] = r
       return nm + '__' + key
     r = OCCURS.get((self.thy, nm, key))
     return r.strip('*') if r and r.strip('*') in cands else None
