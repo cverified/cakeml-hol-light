@@ -21,17 +21,21 @@ PATH=/home/freek/claude/hol-light/bin:$C/tools/bin:$PATH
 cd $C || exit 1
 . tools/holenv.sh > /dev/null 2>&1
 s=${CAKE_ABS_SESSION:-abs}
+# the reports go by the name of the sessions, so that a round and
+# an abstract can be going at the same time
+O=$s
 S=${SHARDS:-2}
-python3 -I tools/loadorder.py > tools/load.txt
+python3 -I tools/loadorder.py > tmp/$O-load.txt
+cmp -s tmp/$O-load.txt tools/load.txt || cp tmp/$O-load.txt tools/load.txt
 t0=$(date +%s)
 # one session of the abstract: its number
 one() {
   k=$1; s1=$s$k
-  CAKE_SHARD=$k/$S CAKE_UNSTATED=abs-unstated$k.txt \
-    CAKE_MARK=abs-mark$k.txt \
-    python3 -I tools/mkdriver.py tmp/drvabs$k > /dev/null
-  : > tmp/abs-unstated$k.txt
-  : > tmp/abs-mark$k.txt
+  CAKE_SHARD=$k/$S CAKE_UNSTATED=$O-unstated$k.txt \
+    CAKE_MARK=$O-mark$k.txt \
+    python3 -I tools/mkdriver.py tmp/drv$O$k > /dev/null
+  : > tmp/$O-unstated$k.txt
+  : > tmp/$O-mark$k.txt
   # fast.ml reads ml/lib/datatypes.txt and takes minutes on a busy
   # machine.  Without a timeout of its own repl-step gives up after
   # its default and the driver is sent on top of a session that is
@@ -58,12 +62,12 @@ one() {
   done
   [ $i -lt 60 ] || { echo "absfast: fast.ml never loaded"; return 1; }
   TIMEOUT=${TIMEOUT:-7200} repl-step $s1 \
-    "loadt \"$C/tmp/drvabs$k/driver.ml\";;" > tmp/abs-raw$k.out 2>&1
+    "loadt \"$C/tmp/drv$O$k/driver.ml\";;" > tmp/$O-raw$k.out 2>&1
   TIMEOUT=120 repl-step $s1 'flush_all ();;' > /dev/null 2>&1
-  sed -e 's/\x1b\[[0-9;?]*[a-zA-Z]//g' -e 's/\r//g' tmp/abs-raw$k.out |
-    python3 -I tools/absreport.py > tmp/abs$k.out
+  sed -e 's/\x1b\[[0-9;?]*[a-zA-Z]//g' -e 's/\r//g' tmp/$O-raw$k.out |
+    python3 -I tools/absreport.py > tmp/$O$k.out
 }
-rm -f tmp/abs-raw[0-9].out tmp/abs[0-9].out tmp/abs-unstated[0-9].txt
+rm -f tmp/$O-raw[0-9].out tmp/$O[0-9].out tmp/$O-unstated[0-9].txt
 k=0
 while [ $k -lt $S ]; do
   repl-kill $s$k > /dev/null 2>&1
@@ -82,16 +86,16 @@ t1=$(date +%s)
 # nothing
 k=0
 while [ $k -lt $S ]; do
-  grep -q '^DRIVER [0-9]' tmp/abs-raw$k.out || {
+  grep -q '^DRIVER [0-9]' tmp/$O-raw$k.out || {
     echo "absfast: session $k never reached the end -- no report"
     exit 1; }
   k=$((k+1))
 done
-python3 -I tools/absmerge.py
+python3 -I tools/absmerge.py $O
 n=$(grep -c . tools/load.txt)
-f=$(grep -c . tmp/abs.out)
-u=$(grep -c . tmp/abs-unstated.txt)
+f=$(grep -c . tmp/$O.out)
+u=$(grep -c . tmp/$O-unstated.txt)
 echo "absfast: $n files, $f with a failure, $u unread statements,"\
      "$((t1-t0))s"
 [ "$f" = 0 ] || { echo '--- the files that failed:';
-  cut -c1-120 tmp/abs.out; }
+  cut -c1-120 tmp/$O.out; }

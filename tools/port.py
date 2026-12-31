@@ -1570,6 +1570,7 @@ class Porter:
     self.hidmore = False
     self.hidnames = set()
     self.varannot = set()
+    self.fetched = set()
     self.monads_on = []
     self.db.base_grammar(self.thy)
     # an infix that an ancestor overloads with a constant is written
@@ -5052,6 +5053,35 @@ class Porter:
       if m.group(1) in hterm.ANTIQ: continue
       r = self.def_rhs(m.group(2), m.group(3))
       if r: hterm.ANTIQ[m.group(1)] = r
+    for m in self.FETCH_V.finditer(text):
+      # the value of a function of the ML program so far, which is a
+      # constant that HOL4's translator makes and names (pick_name of
+      # its ml_progLib); the port has no translator, so it declares
+      # the constant where a statement is first about it
+      mod, _, f = m.group(2).rpartition('.')
+      f = f.split()[-1]
+      if not mod: mod = self.open_module(text)
+      v = (mod.replace('.', '_') + '_' if mod else '') + \
+          self.PICK_NAME.get(f, f) + '_v'
+      hterm.ANTIQ[m.group(1)] = v
+      if v in self.fetched: continue
+      self.fetched.add(v)
+      self.out.append('cake_declare "%s" `:%s`;;\n' % (
+        v, self.typ('semanticPrimitives$v')))
+
+  def open_module(self, text):
+    """the module of the ML program that a block stands in"""
+    out = ''
+    for b in hol4.parse(self.db.thy_of_file[self.thy]):
+      if b.text == text: break
+      for m in re.finditer(r'\bopen_module\s+"(\w+)"|\bclose_module\b',
+                           hol4.strip_comments(b.text)):
+        out = m.group(1) or ''
+    return out
+
+  FETCH_V = re.compile(r'\^\((fetch_v\s+"([^"]+)"\s+'
+                       r'(?:\w+|\(\w+\s*\(\)\)))\)')
+  PICK_NAME = {'!': 'deref', ':=': 'assign'}
 
   def def_rhs(self, thy, name):
     """the right hand side of a definition of one clause whose

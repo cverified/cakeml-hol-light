@@ -34,9 +34,10 @@ for k in 0 1 2 3; do
     "cake_res_part := \"$k\";;" \
     > tmp/res/extra$k.ml
 done
-CAKE_ML=$C/tmp/res CAKE_EXTRA=$C/tmp/res/extra%.ml absfast | head -1
-cp tmp/abs.out tmp/res/abs.out
-cp tmp/abs-unstated.txt tmp/res/unstated.txt
+CAKE_ABS_SESSION=round CAKE_ML=$C/tmp/res \
+  CAKE_EXTRA=$C/tmp/res/extra%.ml absfast | head -1
+cp tmp/round.out tmp/res/abs.out
+cp tmp/round-unstated.txt tmp/res/unstated.txt
 echo "== the table"
 python3 -I tools/mkresolved.py table tmp/res
 wc -l tools/resolved.txt tools/occurs.txt tmp/res/unstated.txt
