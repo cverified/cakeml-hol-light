@@ -51,10 +51,33 @@ def load(mlrel):
   return {k: v for k, v in out.items() if v.strip()}
 
 
+def extras():
+  """the lemmas and tactics of the port's own that a proof needs:
+     proofs/extra/<theory>.prf, where a section is headed
+       ### before <name>     (or after <name>, or head)
+     and says where in the file of the theory its text goes.  The
+     lines after the head that start with # are a comment.  Gives
+     (where, key of the override table, text)"""
+  out = []
+  d = PROOFS + 'extra/'
+  for f in sorted(os.listdir(d)):
+    thy = f[:-4]
+    text = open(d + f, encoding='utf-8').read()
+    for sec in re.split(r'^### ', text, flags=re.M)[1:]:
+      head, _, body = sec.partition('\n')
+      ls = body.split('\n')
+      while ls and ls[0].startswith('#'): ls.pop(0)
+      where, _, nm = head.strip().partition(' ')
+      out.append((where, (thy, nm) if nm else thy,
+                  '\n'.join(ls).strip('\n')))
+  return out
+
+
 def files():
   """the proof files there are, as paths relative to proofs/"""
   out = []
   for dp, ds, fs in os.walk(PROOFS):
+    if os.path.basename(dp) == 'extra': continue
     for f in fs:
       if f.endswith('.prf'):
         out.append(os.path.relpath(os.path.join(dp, f), PROOFS))
