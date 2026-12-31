@@ -3,7 +3,7 @@
 tokenize/parse a HOL4 term and print it as a HOL Light term,
 keeping the line structure of the original.
 """
-import os, re, sys
+import os, re, sys, functools
 
 # ---------------------------------------------------------------
 # tokens
@@ -178,9 +178,21 @@ NOHEAD = set([')', ']', '}', '|>', ';', ',', ':=', '.', '|', 'then',
               '(', '['])
 
 
+@functools.lru_cache(maxsize=None)
+def sym_re(syms):
+  """the symbols of a file, the first of the list that fits: a
+     file adds the infixes that it declares to SYMS (add_infix)"""
+  return re.compile('|'.join(re.escape(x) for x in syms))
+
+
+# where a comment opens or closes
+COMMENT_EDGE = re.compile(r'\(\*|\*\)')
+
+
 def tokenize(s):
   s = expand_sx(s) if '\u27ea' in s else s
   s = QUAL_SYM.sub('$', s)
+  syms = sym_re(tuple(SYMS))
   toks = []
   pend = []
   i = 0
@@ -193,21 +205,22 @@ def tokenize(s):
       nl += 1; i += 1; col = 0; continue
     if c in ' \t':
       i += 1; col += 1; continue
-    if s.startswith('(*', i):
+    if c == '(' and s.startswith('(*', i):
       depth = 1; j = i + 2
-      while j < n and depth:
-        if s.startswith('(*', j): depth += 1; j += 2
-        elif s.startswith('*)', j): depth -= 1; j += 2
-        else:
-          if s[j] == '\n': nl += 1
-          j += 1
+      while depth:
+        m = COMMENT_EDGE.search(s, j)
+        if not m:
+          nl += s.count('\n', j); j = n; break
+        nl += s.count('\n', j, m.start())
+        depth += 1 if m.group() == '(*' else -1
+        j = m.end()
       # the comment belongs to the token that follows it, which
       # is where the port writes it again (as the // comment of
       # HOL Light, which runs to the end of the line)
       pend.append((j, s[i:j]))
       i = j; continue
     # a // comment, so that the port can read its own terms again
-    if s.startswith('//', i):
+    if c == '/' and s.startswith('//', i):
       j = s.find('\n', i)
       i = n if j < 0 else j
       continue
@@ -347,15 +360,16 @@ def tokenize(s):
       while j < n and (s[j].isalnum() or s[j] in "_'"): j += 1
       toks.append(Tok('tyvar', s[i:j], start, nl, icol))
       i = j; nl = 0; continue
-    for sym in SYMS:
-      if s.startswith(sym, i):
-        # the unsigned word comparisons are <, <=, > and >= with a
-        # subscript plus
-        n2 = len(sym)
-        if sym in ('<', '<=', '>', '>=') and s.startswith('₊', i + n2):
-          sym += '+'; n2 += 1
-        toks.append(Tok('sym', sym, start, nl, icol))
-        i += n2; col += n2; nl = 0; break
+    m = syms.match(s, i)
+    if m:
+      sym = m.group()
+      # the unsigned word comparisons are <, <=, > and >= with a
+      # subscript plus
+      n2 = len(sym)
+      if sym in ('<', '<=', '>', '>=') and s.startswith('₊', i + n2):
+        sym += '+'; n2 += 1
+      toks.append(Tok('sym', sym, start, nl, icol))
+      i += n2; col += n2; nl = 0
     else:
       raise SyntaxError(f'tokenize: {s[i:i+20]!r}')
   toks.append(Tok('eof', '', n, nl, 0))

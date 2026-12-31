@@ -149,6 +149,7 @@ class Db:
     self.con_argty_thy = {}    # (thy,constructor,index) -> type text
     self._overloaded = None
     self._dist = {}
+    self._anc = {}
     self._announce = {}
     self._announced = {}
     # the OCaml bindings that the theorems of the port have taken
@@ -279,6 +280,7 @@ class Db:
           # only qualified is one all the same
           anc = [w.split('[')[0]
                  for w in hol4.strip_comments(b.body).split()]
+          self._anc = {}
           self.deps[thy] = sorted(set(self.deps.get(thy, []) +
                                       [a for a in anc if a]))
         if b.kind == 'Datatype':
@@ -732,13 +734,17 @@ class Db:
     return out
 
   def ancestors(self, thy):
-    seen = set(); st = [thy]
-    while st:
-      t = st.pop()
-      if t in seen: continue
-      seen.add(t)
-      st += self.deps.get(t, [])
-    return seen
+    """the theories a theory stands on, itself among them (a set
+       of the caller's own, which it may change)"""
+    if thy not in self._anc:
+      seen = set(); st = [thy]
+      while st:
+        t = st.pop()
+        if t in seen: continue
+        seen.add(t)
+        st += self.deps.get(t, [])
+      self._anc[thy] = seen
+    return set(self._anc[thy])
 
   def overloaded(self):
     """the names of the port's constants that HOL4 writes without a

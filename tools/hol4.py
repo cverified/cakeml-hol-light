@@ -3,35 +3,45 @@
 Splits a Script.sml file into top level blocks and extracts the
 names that each block defines.
 """
-import re, os
+import re, os, functools
 
 SRC = '/home/freek/claude/hol-light/cakeml/cakeml-src/'
 
 
+# where a string starts or a comment opens or closes
+EDGE = re.compile(r'\(\*|\*\)|"')
+
+
+@functools.lru_cache(maxsize=None)
 def strip_comments(s):
   """remove (* ... *) comments, respecting nesting and strings"""
   out = []; i = 0; depth = 0; n = len(s)
   while i < n:
-    if s.startswith('(*', i):
-      depth += 1; i += 2; continue
-    if s.startswith('*)', i) and depth:
-      depth -= 1; i += 2
+    m = EDGE.search(s, i)
+    j = m.start() if m else n
+    # inside a comment only the line breaks stay
+    out.append(s[i:j] if not depth else '\n' * s.count('\n', i, j))
+    if not m: break
+    e = m.group()
+    if e == '(*':
+      depth += 1; i = j + 2
+    elif e == '*)' and depth:
+      depth -= 1; i = j + 2
       # a comment stands between two tokens, so what is left of it
       # is a space: data_to_word_memoryProof's word_eq writes
       # `if l = 0(* \\/ ck = 0 *)then NONE', and without the space
       # the 0 and the then are one token
       if not depth: out.append(' ')
-      continue
-    if depth == 0 and s[i] == '"':
-      j = i + 1
-      while j < n and s[j] != '"':
-        j += 2 if s[j] == '\\' else 1
-      out.append(s[i:j+1]); i = j + 1; continue
-    if depth == 0:
-      out.append(s[i])
-    elif s[i] == '\n':
-      out.append('\n')
-    i += 1
+    elif e == '"' and not depth:
+      k = j + 1
+      while k < n and s[k] != '"':
+        k += 2 if s[k] == '\\' else 1
+      out.append(s[j:k+1]); i = k + 1
+    else:
+      # a quote inside a comment, or a *) that closes none: the
+      # one character of it, so that *) may still end in a (*
+      if not depth: out.append(s[j])
+      i = j + 1
   return ''.join(out)
 
 

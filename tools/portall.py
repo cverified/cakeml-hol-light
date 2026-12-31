@@ -2,9 +2,9 @@
    of ml/lib as well) into ml/"""
 import sys, os, re, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import db as dbmod, port as portmod
+import portpar, port as portmod
 
-db = dbmod.Db()
+portmod.check_no_run()
 t0 = time.time()
 n = bad = 0
 T = os.path.dirname(os.path.abspath(__file__))
@@ -12,10 +12,13 @@ T = os.path.dirname(os.path.abspath(__file__))
 # whole port's are in one place (tools/warnings.txt)
 out = open(T + '/warnings.txt', 'w')
 kinds = {}
-for thy, path, kind in dbmod.load_order():
-  p, warn, amb = portmod.port(thy, db)
+db, order, res = portpar.port_all()
+for thy in order:
+  if res[thy]['fail'] is not None:
+    sys.exit('%s FAILED %s' % (thy, res[thy]['fail']))
+  warn = res[thy]['warn']
   n += 1
-  k = open(p).read().count('PORT FAILED')
+  k = res[thy]['failed']
   bad += k
   if k: print('%-24s %d PORT FAILED' % (thy, k))
   for w in warn:
