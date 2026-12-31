@@ -456,9 +456,9 @@ let ptree_TypeAbbrevDec_def = new_definition
              OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck
                typetok tokens_TypeT /\ cmlPtreeConversion_tokcheck eqtok
                tokens_EqualsT)) (OPTION_BIND (cmlPtreeConversion_ptree_TypeName
-               tynm) (\(vars',nm). OPTION_BIND (cmlPtreeConversion_ptree_Type
+               tynm) (\(vars,nm). OPTION_BIND (cmlPtreeConversion_ptree_Type
                gram_nType typ_pt) (\typ.
-             SOME (Dtabbrev (SND nt) vars' nm typ))))
+             SOME (Dtabbrev (SND nt) vars nm typ))))
          | _ -> NONE
        else NONE`;;
 

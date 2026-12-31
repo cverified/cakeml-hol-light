@@ -386,6 +386,7 @@ class Porter:
                          ambfields=db.ambiguous_fields(),
                          con_argty=db.con_argty_for(thy),
                          defnames=db.defnames_for(thy))
+    CTX[0] = self.ctx
     # a name that the hand written library layer provides as well
     # as a theory of the scope is ambiguous too -- integer's Num
     # against cfFFIType's, llist's fromList against sptree's --
@@ -4224,8 +4225,6 @@ class Porter:
       self.warn.append('several_clauses cannot read the body: %s'
                        % str(ex)[:60])
       return False
-    global CONS
-    CONS = self.ctx.cons
     self.clause_clash(body)      # sets contys for the annotations
     return len(cls) > 1
 
@@ -4247,8 +4246,6 @@ class Porter:
                        % str(ex)[:60])
       return False
     if len(cls) < 2: return False
-    global CONS
-    CONS = self.ctx.cons
     # the type of a variable in a pattern is the type of the
     # argument of the constructor it sits in; the clause form is
     # only needed where those types can differ
@@ -4684,8 +4681,6 @@ class Porter:
              for nm in re.findall(r"[A-Za-z][A-Za-z0-9_']*",
                                   hterm.Printer(self.ctx).pr(r, 0))):
         return False
-    global CONS
-    CONS = self.ctx.cons
     pats = [args for _, args, _ in cls]
     n = min(len(a) for a in pats)
     posns = 0
@@ -4705,8 +4700,6 @@ class Porter:
     # a match is one clause, so it cannot define a family
     if len({h.name for h, _, _ in cls if h.kind == 'id'}) > 1:
       return False
-    global CONS
-    CONS = self.ctx.cons
     if len(cls) < 2: return False
     pats = [args for _, args, _ in cls]
     if any(len(a) != len(pats[0]) for a in pats): return False
@@ -4723,8 +4716,6 @@ class Porter:
        clauses of that constant alone, for a definition of a family
        in which one function has the overlapping clauses
        (overrides.MATCH_CLAUSES)"""
-    global CONS
-    CONS = self.ctx.cons
     toks = hterm.tokenize(body)
     e = self.arg_cons(self.arm_intvars(
           self.lambda_cons(hterm.Parser(toks, self.ctx).parse())))
@@ -5288,13 +5279,18 @@ class Porter:
 
 IDENT = re.compile(r"^(\w+\$)?[A-Za-z_][A-Za-z0-9_']*$")
 
-CONS = set()           # the constructors in scope, set by the porter
+CTX = [None]           # the context of the theory being ported
 
 
 def iscon(n):
   """is this the name of a constructor?  A CakeML source may write
-     it with the name of its theory (fpSem$FP_Add)"""
-  return n.split('$')[-1] in CONS
+     it with the name of its theory (fpSem$FP_Add).  A name that
+     the theory has as an overload is that overload, whichever
+     constructor there is of the name as well: Fun is a
+     constructor of ast, and in Candle it is holSyntax's overload
+     that makes a function type"""
+  if '$' in n: return n.split('$')[-1] in CTX[0].cons
+  return n in CTX[0].cons and n not in CTX[0].overloads
 
 
 # an ML block of a source that is a proof: HOL4's Resume and
@@ -5419,7 +5415,7 @@ def nested_pat(p):
     return len(p.items) > 1 or any(not vars_pat(a) for a in p.items)
   else:
     h, args = hterm.strip_app(p)
-    if not (h.kind == 'id' and h.name in CONS): return False
+    if not (h.kind == 'id' and iscon(h.name)): return False
   return any(not vars_pat(a) for a in args)
 
 
@@ -5429,8 +5425,8 @@ def overlap(p, q):
   while q.kind == 'paren': q = q.e
   if p.kind == 'typed': return overlap(p.e, q)
   if q.kind == 'typed': return overlap(p, q.e)
-  if p.kind == 'id' and p.name not in CONS: return True
-  if q.kind == 'id' and q.name not in CONS: return True
+  if p.kind == 'id' and not iscon(p.name): return True
+  if q.kind == 'id' and not iscon(q.name): return True
   if p.kind == 'id' and q.kind == 'id': return p.name == q.name
   if p.kind == 'id' or q.kind == 'id':
     h = hterm.strip_app(q if p.kind == 'id' else p)[0]

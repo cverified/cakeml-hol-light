@@ -249,7 +249,7 @@ let substR_oc = prove
    an ML expression: coc_thm *)
 
 let t_vars_def = new_definition
-  `t_vars t = vars (encode_infer_t t)`;;
+  `t_vars t = term_vars (encode_infer_t t)`;;
 
 let cunify_def = new_definition
   `cunify s t1 t2 = OPTION_MAP (sptree_map decode_infer_t)
@@ -1008,7 +1008,7 @@ let kcunifywl_tcallish = prove
 let isvars_def,isvars_ind = define_wf
   `MEASURE (\x0. infer_t_size1 x0)`
   `(isvars [] = {}) /\
-   (isvars (CONS t ts) = vars (encode_infer_t t) UNION isvars ts)`;;
+   (isvars (CONS t ts) = term_vars (encode_infer_t t) UNION isvars ts)`;;
 add_simp isvars_def;;
 
 let FINITE_isvars = prove
@@ -1091,14 +1091,15 @@ let tcwalk_EQ_Infer_Tuvar = prove
 let tcvwalk_substvars = prove
  (`cwfs s /\ tcvwalk s v = t ==>
    t = Infer_Tuvar v /\ ~(v IN sptree_domain s) \/
-   vars (encode_infer_t t) SUBSET substvars (encode_infer_t o_f sp2fm s)`,
+   term_vars (encode_infer_t t) SUBSET substvars (encode_infer_t o_f sp2fm
+     s)`,
   CHEAT_TAC);;
 
 let tcwalk_rangevars = prove
  (`cwfs s /\ tcwalk s t = u ==>
-   vars (encode_infer_t u) SUBSET rangevars (encode_infer_t o_f sp2fm s)
-     UNION
-                             vars (encode_infer_t t)`,
+   term_vars (encode_infer_t u) SUBSET rangevars (encode_infer_t o_f sp2fm
+     s) UNION
+                             term_vars (encode_infer_t t)`,
   CHEAT_TAC);;
 
 let cwfs_var2_extend = prove
@@ -1108,7 +1109,7 @@ let cwfs_var2_extend = prove
   CHEAT_TAC);;
 
 let vars_encode_infer_ts = prove
- (`vars (encode_infer_ts is) = isvars is`,
+ (`term_vars (encode_infer_ts is) = isvars is`,
   CHEAT_TAC);;
 
 let PFLAT_NIL1 = prove
@@ -1128,8 +1129,8 @@ let PFLAT_eqn = prove
 
 let vars_walkstar_encode_infer_ts = prove
  (`wfs s ==>
-   vars (walkstar s (encode_infer_ts L)) =
-   UNIONS {vars (walkstar s (encode_infer_t e)) | MEM e L}`,
+   term_vars (walkstar s (encode_infer_ts L)) =
+   UNIONS {term_vars (walkstar s (encode_infer_t e)) | MEM e L}`,
   CHEAT_TAC);;
 
 let kcunifywl_ensures_decrease = prove

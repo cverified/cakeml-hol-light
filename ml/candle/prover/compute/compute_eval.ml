@@ -177,8 +177,9 @@ let dest_cexp_def,dest_cexp_ind = define_guess
          (if holSyntax_Const n ty = (holSyntax_Const (implode "LET") ((\s t.
            holSyntax_Tyapp (implode "fun") [s; t]) ((\s t. holSyntax_Tyapp
            (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
-           (holSyntax_Tyapp (implode "cval") [])) (ast_Fun (holSyntax_Tyapp
-           (implode "cval") []) (holSyntax_Tyapp (implode "cval") [])))) then
+           (holSyntax_Tyapp (implode "cval") [])) ((\s t. holSyntax_Tyapp
+           (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+           (holSyntax_Tyapp (implode "cval") [])))) then
             (match args with [holSyntax_Abs (holSyntax_Var s ty) y; x] ->
                  if ty = (holSyntax_Tyapp (implode "cval") []) then
                    match dest_cexp x with NONE -> NONE
@@ -220,69 +221,71 @@ let dest_cexp_def,dest_cexp_ind = define_guess
             | [SOME p; SOME q] ->
                 if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_pair") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])))) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])))) then
                   SOME (compute_syntax_Pair p q)
                 else if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_add") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])))) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])))) then
                   SOME (compute_syntax_Binop compute_syntax_Add p q)
                 else if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_sub") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])))) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])))) then
                   SOME (compute_syntax_Binop compute_syntax_Sub p q)
                 else if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_mul") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])))) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])))) then
                   SOME (compute_syntax_Binop compute_syntax_Mul p q)
                 else if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_div") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])))) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])))) then
                   SOME (compute_syntax_Binop compute_syntax_Div p q)
                 else if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_mod") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])))) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])))) then
                   SOME (compute_syntax_Binop compute_syntax_Mod p q)
                 else if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_less") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])))) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])))) then
                   SOME (compute_syntax_Binop compute_syntax_Less p q)
                 else if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_eq") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])))) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])))) then
                   SOME (compute_syntax_Binop compute_syntax_Eq p q)
                 else if ty = (\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
-                  (implode "cval") [])) then
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  (holSyntax_Tyapp (implode "cval") [])) then
                   SOME (compute_syntax_App n [p; q])
                 else NONE
             | [SOME p; SOME q; SOME r] ->
                 if holSyntax_Const n ty = (holSyntax_Const (implode
                   "Cexp_if") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
                   (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
                   (implode "cval") []))))) then
                   SOME (compute_syntax_If p q r)
                 else if ty = (\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
-                  (holSyntax_Tyapp (implode "cval") []) (ast_Fun
+                  (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp
+                  (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+                  ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
                   (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
                   (implode "cval") []))) then
                   SOME (compute_syntax_App n [p; q; r])
@@ -300,8 +303,9 @@ let dest_cexp_def,dest_cexp_ind = define_guess
 let compute_eval_do_arith_def = new_definition
   `compute_eval_do_arith opn x2 x3 =
    match (x2,x3) with
-     (compute_syntax_Num m,compute_syntax_Num n) -> st_ex_return
-       ((holSyntax_Tyapp (implode "num") []) (opn m n))
+     ((holSyntax_Tyapp (implode "num") []) m,(holSyntax_Tyapp (implode
+       "num") []) n) -> st_ex_return ((holSyntax_Tyapp (implode "num") []) (opn
+       m n))
    | ((holSyntax_Tyapp (implode "num") []) m,_) -> st_ex_return
      ((holSyntax_Tyapp (implode "num") []) (opn m 0))
    | (_,(holSyntax_Tyapp (implode "num") []) n) -> st_ex_return
@@ -311,8 +315,9 @@ let compute_eval_do_arith_def = new_definition
 let do_reln_def = new_definition
   `do_reln opn x2' x3' =
    match (x2',x3') with
-     (compute_syntax_Num m,compute_syntax_Num n) -> st_ex_return
-       ((holSyntax_Tyapp (implode "num") []) (if opn m n then SUC 0 else 0))
+     ((holSyntax_Tyapp (implode "num") []) m,(holSyntax_Tyapp (implode
+       "num") []) n) -> st_ex_return ((holSyntax_Tyapp (implode "num") []) (if
+       opn m n then SUC 0 else 0))
    | (_,_) -> st_ex_return ((holSyntax_Tyapp (implode "num") []) 0)`;;
 
 let compute_eval_do_eq_def = new_definition

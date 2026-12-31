@@ -1138,16 +1138,16 @@ let new_specification_def,new_specification_ind = define_guess
                           "new_specification: type variables for ") s) (implode
                           " not contained in the type"))
                       else st_ex_return ((s,ty),r)))) eqs) (\eqs.
-        let vars' = MAP FST eqs in
-        if ~(freesin (MAP (UNCURRY holSyntax_Var) vars') p) then
+        let vars = MAP FST eqs in
+        if ~(freesin (MAP (UNCURRY holSyntax_Var) vars) p) then
           failwith (implode (APPEND
             "new_specification: specification not closed by the"
             " definitions"))
-        else st_ex_ignore_bind (add_constants vars') (
+        else st_ex_ignore_bind (add_constants vars) (
           st_ex_ignore_bind (add_def (ConstSpec (MAP (\((s,ty),r). (s,r))
             eqs) p)) (
           let ilist = MAP (\(s,ty). (holSyntax_Const s ty,holSyntax_Var s
-            ty)) vars' in
+            ty)) vars in
           let p = vsubst_aux ilist p in
           st_ex_return (holKernel_Sequent [] p))))`;;
 

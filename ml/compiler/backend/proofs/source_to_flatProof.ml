@@ -50,7 +50,7 @@ let _ = do_list hide_constant ["build"; "exps"; "gc"; "id"; "path"; "test";
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 
 (* HOL4 source_to_flatProofScript.sml:20: ML code, not ported *)
 
@@ -1455,15 +1455,15 @@ let pmatch_invariant = prove
 
 (* [local] *)
 let evaluate_make_varls = prove
- (`!n t idx vars' g g' s env vals len.
+ (`!n t idx vars g g' s env vals len.
      flatSem_state_globals
      s = APPEND (APPEND g (REPLICATE len NONE)) g' /\
      LENGTH g = idx /\
-     LENGTH vals = LENGTH vars' /\
-     len = LENGTH vars' /\
+     LENGTH vals = LENGTH vars /\
+     len = LENGTH vars /\
      (!n. n < LENGTH vals ==> ALOOKUP (flatSem_environment_v env) (EL n
-       vars') = SOME (EL n vals)) ==>
-     flatSem_evaluate env s [make_varls n t idx vars'] =
+       vars) = SOME (EL n vals)) ==>
+     flatSem_evaluate env s [make_varls n t idx vars] =
      (flatSem_state_globals_fupd (K (APPEND (APPEND g (MAP SOME vals))
        g')) s,Rval [flatSem_Conv NONE []])`,
   CHEAT_TAC);;

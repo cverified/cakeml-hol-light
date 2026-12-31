@@ -334,11 +334,11 @@ let mk_prio_def = new_definition
   fails, making the theorem vacuous.*)
 let ssa_reconcile_def = new_definition
   `ssa_reconcile cur_ssa tgt_ssa ns =
-     let vars' = MAP FST (toAList ns) in
+     let vars = MAP FST (toAList ns) in
      let moves = FILTER (\(a,b). ~(a = b))
        (FLAT (MAP (\v.
          match sptree_lookup v cur_ssa with NONE -> []
-         | SOME cur_v -> [(option_lookup tgt_ssa v,cur_v)]) vars')) in
+         | SOME cur_v -> [(option_lookup tgt_ssa v,cur_v)]) vars)) in
      if moves = [] then (word_Skip:'a word_prog) else word_Move 1 moves`;;
 
 (* Loop entry setup: refresh ssa for vars in (names ∪ exit_names) so that

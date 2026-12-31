@@ -63,7 +63,7 @@ let _ = do_list hide_constant ["ABS"; "Num"; "parts"; "test"];;
 let _ = hide_overloads
   ["code_buffer","code_buffer";
    "data_buffer","data_buffer";
-   "vars","vars"];;
+   "vars","term_vars"];;
 (* HOL4 ancestors outside the port: int_bitwise While *)
 
 (* HOL4 data_to_word_assignProofScript.sml:28-29: ML code, not ported *)
@@ -784,11 +784,11 @@ let v_to_list_EQ_SOME_NIL = prove
   CHEAT_TAC);;
 
 let InstallCode_code_thm = prove
- (`!(t:('a,'c,'ffi)wordSem_state) c hv1 v1 q1 a1 a2 ret_val bptr s1 vars' sp
+ (`!(t:('a,'c,'ffi)wordSem_state) c hv1 v1 q1 a1 a2 ret_val bptr s1 vars sp
   refs ts.
       memory_rel c (wordSem_state_be t) ts refs sp (wordSem_state_store t)
         (wordSem_state_memory t) (wordSem_state_mdomain t)
-         (CONS (hv1,a1) vars') /\
+         (CONS (hv1,a1) vars) /\
       sptree_lookup InstallCode_location (wordSem_state_code t) = SOME
         (4,InstallCode_code c) /\
       sptree_lookup InstallData_location (wordSem_state_code t) = SOME
@@ -828,11 +828,10 @@ let w2w_upper_def = new_definition
      if dimindex (:'a) = 32 then ((63 >< 32) w):'a word else w2w w`;;
 
 let InstallData_code_thm = prove
- (`!(t:('a,'c,'ffi)wordSem_state) c hv2 v1 q2 a1 a2 ret_val s1 vars' sp refs
-  ts.
+ (`!(t:('a,'c,'ffi)wordSem_state) c hv2 v1 q2 a1 a2 ret_val s1 vars sp refs ts.
       memory_rel c (wordSem_state_be t) ts refs sp (wordSem_state_store t)
         (wordSem_state_memory t) (wordSem_state_mdomain t)
-         (CONS (hv2,a2) vars') /\
+         (CONS (hv2,a2) vars) /\
       sptree_lookup InstallData_location (wordSem_state_code t) = SOME
         (4,InstallData_code c) /\
       sptree_lookup Install_location (wordSem_state_code t) = SOME
@@ -1522,12 +1521,12 @@ let assign_XorByte = prove
 
 (* [local] *)
 let evaluate_AppendMainLoop_code = prove
- (`!xs ww (t:('a,'c,'ffi)wordSem_state) vars' ptr hdr l k frame r1 r2 next_free
+ (`!xs ww (t:('a,'c,'ffi)wordSem_state) vars ptr hdr l k frame r1 r2 next_free
   ts v.
      memory_rel c (wordSem_state_be t) ts (dataSem_state_refs
        (s:('c,'ffi)dataSem_state)) sp (wordSem_state_store t)
        (wordSem_state_memory t) (wordSem_state_mdomain t)
-        (CONS (v,word_Word ww) vars') /\ ~(xs = []) /\
+        (CONS (v,word_Word ww) vars) /\ ~(xs = []) /\
      dataSem_v_to_list v = SOME xs /\
      sptree_lookup 10 (wordSem_state_locals t) = SOME (word_Word ptr) /\
      sptree_lookup 8 (wordSem_state_locals t) = SOME (word_Word
@@ -1575,7 +1574,7 @@ let evaluate_AppendMainLoop_code = prove
          (fun2set (m1,wordSem_state_mdomain t)) /\
        memory_rel c (wordSem_state_be t) ts (dataSem_state_refs s) sp
          (wordSem_state_store t) m1 (wordSem_state_mdomain t)
-         (APPEND (ZIP xs ws) vars'))`,
+         (APPEND (ZIP xs ws) vars))`,
   CHEAT_TAC);;
 
 let data_to_word_assignProof_STOP_def = new_definition
@@ -1583,12 +1582,12 @@ let data_to_word_assignProof_STOP_def = new_definition
 
 (* [local] *)
 let evaluate_AppendMainLoop_code_alt = prove
- (`!xs ww (t:('a,'c,'ffi)wordSem_state) vars' ptr hdr l k frame r1 r2 next_free
+ (`!xs ww (t:('a,'c,'ffi)wordSem_state) vars ptr hdr l k frame r1 r2 next_free
   ts v.
      memory_rel c (wordSem_state_be t) ts (dataSem_state_refs
        (s:('c,'ffi)dataSem_state)) sp (wordSem_state_store t)
        (wordSem_state_memory t) (wordSem_state_mdomain t)
-        (CONS (v,word_Word ww) vars') /\ ~(xs = []) /\
+        (CONS (v,word_Word ww) vars) /\ ~(xs = []) /\
      dataSem_v_to_list v = SOME xs /\
      sptree_lookup 10 (wordSem_state_locals t) = SOME (word_Word ptr) /\
      sptree_lookup 8 (wordSem_state_locals t) = SOME (word_Word
@@ -1636,16 +1635,16 @@ let evaluate_AppendMainLoop_code_alt = prove
                  (wordSem_state_stack_size t))))) /\
        memory_rel c (wordSem_state_be t) ts (dataSem_state_refs s) sp
          (wordSem_state_store t) m1 (wordSem_state_mdomain t)
-        (CONS (THE (block_drop ((sp - k) DIV 3) v),word_Word ww2) vars'))`,
+        (CONS (THE (block_drop ((sp - k) DIV 3) v),word_Word ww2) vars))`,
   CHEAT_TAC);;
 (* HOL4 data_to_word_assignProofScript.sml:5278-5281: ML code, not ported *)
 
 (* [local] *)
 let evaluate_AppendLenLoop_code = prove
- (`!k (t:('a,'c,'ffi)wordSem_state) c xs l1 l2 (w:'a word) vars' ts v.
+ (`!k (t:('a,'c,'ffi)wordSem_state) c xs l1 l2 (w:'a word) vars ts v.
      memory_rel c (wordSem_state_be t) ts refs sp (wordSem_state_store t)
        (wordSem_state_memory t) (wordSem_state_mdomain t)
-       (CONS (v,word_Word w) vars') /\
+       (CONS (v,word_Word w) vars) /\
      dataSem_v_to_list v = SOME xs /\
      sptree_lookup 0 (wordSem_state_locals t) = SOME (word_Loc l1 l2) /\
      sptree_lookup 2 (wordSem_state_locals t) = SOME (word_Word w) /\

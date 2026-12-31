@@ -62,7 +62,8 @@ add_simp simple_pat_def;;
 let simple_dec_def = new_definition
   `simple_dec = every_dec (\d.
        match d with
-         Dlet l p (ast_Fun n x) -> simple_pat p
+         Dlet l p ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) n x) ->
+           simple_pat p
        | Dlet l p x -> candle_basis_evaluate_simple_exp x /\ simple_pat p
        | Dletrec l f -> T
        | _ -> T)`;;

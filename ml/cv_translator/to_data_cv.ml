@@ -334,30 +334,30 @@ let flatLang_pat_size_pre = prove
 
 let naive_pattern_match_clocked_def,naive_pattern_match_clocked_ind =
   define_guess
-  `naive_pattern_match_clocked x1' t xs =
-   match (x1',xs) with
-     (0,xs) -> json_Bool t T
-   | (SUC ck,[]) -> json_Bool t T
-   | (SUC ck,CONS (flat_Pany,_) mats) -> naive_pattern_match_clocked ck t
-     mats
-   | (SUC ck,CONS (flat_Pvar _,_) mats) -> naive_pattern_match_clocked ck t
-     mats
-   | (SUC ck,CONS (flat_Plit l,v) mats) -> SmartIf t
-     (flat_App t (flat_Src ast_Equality) [v; flat_Lit t l])
-       (naive_pattern_match_clocked ck t mats) (json_Bool t F)
-   | (SUC ck,CONS (flat_Pcon NONE ps,v) mats) ->
-     naive_pattern_match_clocked ck t (APPEND (MAPi (\i p. (p,flat_App t
-       (flat_El i) [v])) ps) mats)
-   | (SUC ck,CONS (flat_Pas p i,v) mats) ->
-     naive_pattern_match_clocked ck t (CONS (p,v) mats)
-   | (SUC ck,CONS (flat_Pcon (SOME stmp) ps,v) mats) ->
-     SmartIf t (flat_App t (flat_TagLenEq (FST stmp) (LENGTH ps)) [v])
-       (naive_pattern_match_clocked ck t (APPEND (MAPi (\i p. (p,flat_App t
-         (flat_El i) [v])) ps) mats))
-       (json_Bool t F)
-   | (SUC ck,CONS (flat_Pref p,v) mats) ->
-     naive_pattern_match_clocked ck t (CONS (p,flat_App t (flat_El 0)
-       [v]) mats)`;;
+  `(naive_pattern_match_clocked 0 t xs = json_Bool t T) /\
+   (naive_pattern_match_clocked (SUC ck) t [] = json_Bool t T) /\
+   (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pany,_) mats) =
+    naive_pattern_match_clocked ck t mats) /\
+   (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pvar _,_) mats) =
+    naive_pattern_match_clocked ck t mats) /\
+   (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Plit l,v) mats) =
+    SmartIf t
+      (flat_App t (flat_Src ast_Equality) [v; flat_Lit t l])
+          (naive_pattern_match_clocked ck t mats) (json_Bool t F)) /\
+   (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pcon NONE ps,v) mats) =
+      naive_pattern_match_clocked ck t (APPEND (MAPi (\i p. (p,flat_App
+          t (flat_El i) [v])) ps) mats)) /\
+   (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pas p i,v) mats) =
+      naive_pattern_match_clocked ck t (CONS (p,v) mats)) /\
+   (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pcon (SOME stmp) ps,v)
+    mats) =
+      SmartIf t (flat_App t (flat_TagLenEq (FST stmp) (LENGTH ps)) [v])
+        (naive_pattern_match_clocked ck t (APPEND (MAPi (\i p. (p,flat_App
+            t (flat_El i) [v])) ps) mats))
+        (json_Bool t F)) /\
+   (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pref p,v) mats) =
+      naive_pattern_match_clocked ck t (CONS (p,flat_App t (flat_El 0)
+          [v]) mats))`;;
 
 (* HOL4 to_data_cvScript.sml:357: ML code, not ported *)
 

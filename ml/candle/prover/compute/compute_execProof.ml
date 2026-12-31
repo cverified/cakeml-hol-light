@@ -33,7 +33,7 @@ let _ = cake_theory "compute_execProof"
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 
 
 (* verification *)
@@ -56,40 +56,40 @@ let code_rel = cake_inductive
       compute_execProof_code_rel eqs (APPEND (APPEND v1 [n]) v2)
         ((compute_exec_Var n):compute_exp) ((compute_exec_Var (LENGTH v1)):ce))
         /\
-   (!eqs vars' n.
-      compute_execProof_code_rel eqs vars' ((holSyntax_Tyapp (implode "num")
+   (!eqs vars n.
+      compute_execProof_code_rel eqs vars ((holSyntax_Tyapp (implode "num")
         []) n) (compute_exec_Const n)) /\
-   (!eqs vars' x y x1 y1.
-      compute_execProof_code_rel eqs vars' x x1 /\
-      compute_execProof_code_rel eqs vars' y y1 ==>
-      compute_execProof_code_rel eqs vars' (compute_exec_Pair x y)
+   (!eqs vars x y x1 y1.
+      compute_execProof_code_rel eqs vars x x1 /\
+      compute_execProof_code_rel eqs vars y y1 ==>
+      compute_execProof_code_rel eqs vars (compute_exec_Pair x y)
         (compute_exec_Binop compute_exec_Pair x1 y1)) /\
-   (!eqs vars' x y z x1 y1 z1.
-      compute_execProof_code_rel eqs vars' x x1 /\
-      compute_execProof_code_rel eqs vars' y y1 /\
-      compute_execProof_code_rel eqs vars' z z1 ==>
-      compute_execProof_code_rel eqs vars' (compute_exec_If x y z)
+   (!eqs vars x y z x1 y1 z1.
+      compute_execProof_code_rel eqs vars x x1 /\
+      compute_execProof_code_rel eqs vars y y1 /\
+      compute_execProof_code_rel eqs vars z z1 ==>
+      compute_execProof_code_rel eqs vars (compute_exec_If x y z)
         (compute_exec_If x1 y1 z1)) /\
-   (!eqs vars' s x y x1 y1.
-      compute_execProof_code_rel eqs vars' x x1 /\
-      compute_execProof_code_rel eqs (CONS s vars') y y1 ==>
-      compute_execProof_code_rel eqs vars' (compute_syntax_Let s x y)
+   (!eqs vars s x y x1 y1.
+      compute_execProof_code_rel eqs vars x x1 /\
+      compute_execProof_code_rel eqs (CONS s vars) y y1 ==>
+      compute_execProof_code_rel eqs vars (compute_syntax_Let s x y)
         (compute_exec_Let x1 y1)) /\
-   (!eqs vars' xs xs1 f l body n.
-      ALL2 (compute_execProof_code_rel eqs vars') xs xs1 /\
+   (!eqs vars xs xs1 f l body n.
+      ALL2 (compute_execProof_code_rel eqs vars) xs xs1 /\
       n < LENGTH eqs /\ EL n eqs = (f,l,body) /\
       LENGTH l = LENGTH xs /\
       (!k. k < n ==> ~(FST (EL k eqs) = f)) ==>
-      compute_execProof_code_rel eqs vars' (compute_exec_App f xs)
+      compute_execProof_code_rel eqs vars (compute_exec_App f xs)
         (compute_exec_App n xs1)) /\
-   (!eqs vars' x x1 m.
-      compute_execProof_code_rel eqs vars' x x1 ==>
-      compute_execProof_code_rel eqs vars' (compute_syntax_Uop m x)
+   (!eqs vars x x1 m.
+      compute_execProof_code_rel eqs vars x x1 ==>
+      compute_execProof_code_rel eqs vars (compute_syntax_Uop m x)
         (compute_exec_Monop (monop m) x1)) /\
-   (!eqs vars' x y x1 y1 b.
-      compute_execProof_code_rel eqs vars' x x1 /\
-      compute_execProof_code_rel eqs vars' y y1 ==>
-      compute_execProof_code_rel eqs vars' (compute_exec_Binop b x y)
+   (!eqs vars x y x1 y1 b.
+      compute_execProof_code_rel eqs vars x x1 /\
+      compute_execProof_code_rel eqs vars y y1 ==>
+      compute_execProof_code_rel eqs vars (compute_exec_Binop b x y)
         (compute_exec_Binop (compute_exec_binop b) x1 y1))`;;
 
 let option_ALOOKUP = prove
@@ -209,12 +209,12 @@ let LIST_REL_MAP_lemma = prove
   CHEAT_TAC);;
 
 let code_rel_to_ce = prove
- (`!e vars' eqs.
-     cexp_vars e SUBSET set_of_list vars' /\ cexp_consts_ok eqs e /\
+ (`!e vars eqs.
+     cexp_vars e SUBSET set_of_list vars /\ cexp_consts_ok eqs e /\
      ALL (\(n,args,body). cexp_vars body SUBSET set_of_list args
        /\ cexp_consts_ok eqs body) eqs /\
      ALL_DISTINCT (MAP FST eqs) ==>
-     compute_execProof_code_rel eqs vars' e (to_ce eqs vars' e)`,
+     compute_execProof_code_rel eqs vars e (to_ce eqs vars e)`,
   CHEAT_TAC);;
 
 let compute_eval_eq_exec = prove

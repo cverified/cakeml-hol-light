@@ -32,7 +32,7 @@ let _ = do_list hide_constant ["C"; "exps"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 
 (* TODO These are the same. Put in closLang? *)
 (* HOL4 clos_callProofScript.sml:19-21: an overload that the source brings
@@ -775,11 +775,11 @@ let LIST_REL_v_rel_subg = prove
   CHEAT_TAC);;
 
 let env_rel_SUBMAP = prove
- (`!code code' g1 l1 env1 env2 n vars'.
+ (`!code code' g1 l1 env1 env2 n vars.
        clos_callProof_env_rel (clos_callProof_v_rel g1 l1 code) env1 env2 n
-         vars' /\ code SUBMAP code' ==>
+         vars /\ code SUBMAP code' ==>
        clos_callProof_env_rel (clos_callProof_v_rel g1 l1 code') env1 env2
-         n vars'`,
+         n vars`,
   CHEAT_TAC);;
 
 let env_rel_subg = prove
@@ -1050,9 +1050,9 @@ let fv_GENLIST_Var_alt = prove
   CHEAT_TAC);;
 
 let env_rel_env_exists = prove
- (`!vars'. ALL (wfv g1 l1 code) env ==>
+ (`!vars. ALL (wfv g1 l1 code) env ==>
            (?env5. clos_callProof_env_rel (clos_callProof_v_rel g1 l1 code)
-             env env5 0 vars' /\
+             env env5 0 vars /\
                   LENGTH env5 = LENGTH env)`,
   CHEAT_TAC);;
 

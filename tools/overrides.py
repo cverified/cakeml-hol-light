@@ -994,6 +994,10 @@ RENAME = {
   # of basis' CommandLineProof.  Together they were a prime on
   # six hundred variables
   ('holAxioms', 'h'): 'holAxioms_h',
+  # the variables of a term of HOL4's unification library: vars
+  # is a variable in every statement of data_to_word_memoryProof
+  # about a stack (LightCake calls it term_vars as well)
+  ('term', 'vars'): 'term_vars',
   ('CommandLineProof', 'name'): 'CommandLineProof_name',
   ('compute_eval', 'subst'): 'compute_eval_subst',
   ('compute_eval', 'check'): 'compute_eval_check',

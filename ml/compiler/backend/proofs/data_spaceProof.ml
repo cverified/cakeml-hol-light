@@ -23,7 +23,7 @@ let _ = cake_theory "data_spaceProof"
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 
 (* HOL4 data_spaceProofScript.sml:12-17: an overload that the source brings
    to the front: get_vars, written out as dataSem_get_vars *)
@@ -65,7 +65,7 @@ let do_stack_with_locals = prove
 
 (* evaluate_compile[local] *)
 let data_spaceProof_evaluate_compile = prove
- (`!c s res s2 vars' l. ~(res = SOME (Rerr (Rabort Rtype_error)))
+ (`!c s res s2 vars l. ~(res = SOME (Rerr (Rabort Rtype_error)))
   /\ (dataSem_evaluate (c,s) = (res,s2)) /\
       locals_ok (dataSem_state_locals s) l ==>
       (?w safe peak smx.

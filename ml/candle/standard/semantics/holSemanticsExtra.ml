@@ -28,7 +28,7 @@ let _ = do_list hide_constant ["Bool"; "Equal"; "Fun"; "subterm"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 
 let _ = do_list hide_constant ["mem"];;
 

@@ -357,11 +357,12 @@ let LET_VSUBST = prove
      (thy,[]) ((===) ((\t1 t2. holSyntax_Comb (holSyntax_Comb
      (holSyntax_Const (implode "LET") ((\s t. holSyntax_Tyapp (implode "fun")
      [s; t]) ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp
-     (implode "cval") []) (holSyntax_Tyapp (implode "cval") [])) (ast_Fun
-     (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp (implode "cval")
-     [])))) t1) t2) (holSyntax_Abs (holSyntax_Var s (holSyntax_Tyapp (implode
-     "cval") [])) q) p) (VSUBST [(r,holSyntax_Var s (holSyntax_Tyapp (implode
-     "cval") []))] q))`,
+     (implode "cval") []) (holSyntax_Tyapp (implode "cval") [])) ((\s t.
+     holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp (implode
+     "cval") []) (holSyntax_Tyapp (implode "cval") [])))) t1) t2)
+     (holSyntax_Abs (holSyntax_Var s (holSyntax_Tyapp (implode "cval") []))
+     q) p) (VSUBST [(r,holSyntax_Var s (holSyntax_Tyapp (implode "cval")
+     []))] q))`,
   CHEAT_TAC);;
 
 let compute_eval_thm = prove

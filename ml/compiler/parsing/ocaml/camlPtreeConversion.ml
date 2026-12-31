@@ -2665,11 +2665,10 @@ let ptree_TypeDefs_def,ptree_TypeDefs_ind = define_guess
 
 let build_rec_funs_def = new_definition
   `build_rec_funs (locs,cname,fds) =
-     let vars' = MAP (ast_Var o Short) fds in
+     let vars = MAP (ast_Var o Short) fds in
      let rhs = ast_Con (SOME (Short cname))
-                   (match vars' with CONS _ (CONS _ _) -> [ast_Con NONE
-                     vars']
-                    | _ -> vars') in
+                   (match vars with CONS _ (CONS _ _) -> [ast_Con NONE vars]
+                    | _ -> vars) in
      let constr = Dlet locs (ast_Pvar (mk_record_constr_name cname fds))
                        (ITLIST (\f x. ast_Fun f x) fds rhs) in
      let pvars = MAP ast_Pvar fds in

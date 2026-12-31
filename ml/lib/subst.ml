@@ -14,13 +14,13 @@ let _ = cake_library ();;
    prim_rec arithmetic bag list *)
 
 let rangevars_def = new_definition
-  `rangevars s = UNIONS (IMAGE vars (FRANGE s))`;;
+  `rangevars s = UNIONS (IMAGE term_vars (FRANGE s))`;;
 
 let substvars_def = new_definition
   `substvars s = FDOM s UNION rangevars s`;;
 
 let vR_def = new_definition
-  `vR s y x = match FLOOKUP s x with SOME t -> y IN vars t | _ -> F`;;
+  `vR s y x = match FLOOKUP s x with SOME t -> y IN term_vars t | _ -> F`;;
 
 let wfs_def = new_definition
   `wfs s = WF (vR s)`;;

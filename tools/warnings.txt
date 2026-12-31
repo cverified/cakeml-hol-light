@@ -247,8 +247,8 @@ data_to_word	Overload TRUE_CONST
 data_to_word	ML code skipped: val assign_defs = ref ([]:thm list); fun assign_Define q = l
 data_to_word	derive all_assign_defs: '!assign_defs'
 data_to_word	ML code skipped: val th_FF = EVAL ``full_call_graph AnyArith_location        
-data_to_word	line 2438 is 81 characters
-data_to_word	line 2458 is 81 characters
+data_to_word	line 2434 is 81 characters
+data_to_word	line 2454 is 81 characters
 clos_interp	Overload V
 clos_interp	Overload IsCase
 clos_interp	Overload GetEl
@@ -510,7 +510,7 @@ unify	derive svwalk_result_encodable': rule INST_TYPE/1
 unify	derive tcunify_thm: rule Once/0
 unify	derive t_vwalk_ind: rule UNDISCH/3
 unify	ML code skipped: val encode_walkstar_reverse = encode_walkstar |>            
-unify	line 1522 is 91 characters
+unify	line 1523 is 91 characters
 infer	ML code skipped: val type_name_check_subst_alt =   type_name_check_subst_def 
 infer	Overload Tem
 infer	derive constrain_op_case_def: conv patternMatchesLib.PMATCH_ELIM_CONV
@@ -2218,7 +2218,7 @@ camlPtreeConversion	derive ptree_Expr_ind: '++ CONJ_ss) '
 camlPtreeConversion	Overload cmlpegexec
 camlPtreeConversion	line 1377 is 80 characters
 camlPtreeConversion	line 1498 is 82 characters
-camlPtreeConversion	line 2708 is 80 characters
+camlPtreeConversion	line 2707 is 80 characters
 caml_lexProg	ML code skipped: open preamble caml_lexTheory; open parserProgTheory ml_trans
 caml_lexProg	ML code skipped: val _ = translation_extends "parserProg";
 caml_lexProg	ML code skipped: val RW = REWRITE_RULE val RW1 = ONCE_REWRITE_RULE fun list_d
@@ -5639,7 +5639,7 @@ data_to_word_gcProof	ML code skipped: val alloc_alt =   SPEC_ALL alloc_lemma   |
 data_to_word_gcProof	ML code skipped: val alloc_fail_lemma = alloc_lemma   |> Q.INST [`k`|->`dimwo
 data_to_word_gcProof	derive memory_rel_get_var_IMP: no PULL_EXISTS
 data_to_word_gcProof	derive word_ml_inv_get_var_IMP: rule Once/0
-data_to_word_gcProof	line 3223 is 81 characters
+data_to_word_gcProof	line 3222 is 81 characters
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Call]:   rpt gen_tac   \\ 
 word_depthProof	ML code skipped: \\ PairCases_on `x` \\ simp []   \\ TOP_CASE_TAC \\ simp [] 
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Loop]:   rpt gen_tac \\ si
@@ -5686,15 +5686,15 @@ data_to_word_assignProof	ML code skipped: val assign_FP_bop = SIMP_CONV (srw_ss(
 data_to_word_assignProof	ML code skipped: val assign_FP_uop = SIMP_CONV (srw_ss()) [assign_def]   ``((
 data_to_word_assignProof	ML code skipped: fun foldr1 f (x::xs) = foldr f x xs | foldr1 f [] = fail();
 data_to_word_assignProof	derive imp_assign: '"-"] “_ ==> '
-data_to_word_assignProof	line 950 is 80 characters
-data_to_word_assignProof	line 975 is 86 characters
-data_to_word_assignProof	line 1985 is 80 characters
-data_to_word_assignProof	line 1986 is 81 characters
-data_to_word_assignProof	line 1987 is 80 characters
-data_to_word_assignProof	line 2017 is 80 characters
-data_to_word_assignProof	line 2122 is 80 characters
-data_to_word_assignProof	line 2183 is 85 characters
-data_to_word_assignProof	line 2234 is 83 characters
+data_to_word_assignProof	line 949 is 80 characters
+data_to_word_assignProof	line 974 is 86 characters
+data_to_word_assignProof	line 1984 is 80 characters
+data_to_word_assignProof	line 1985 is 81 characters
+data_to_word_assignProof	line 1986 is 80 characters
+data_to_word_assignProof	line 2016 is 80 characters
+data_to_word_assignProof	line 2121 is 80 characters
+data_to_word_assignProof	line 2182 is 85 characters
+data_to_word_assignProof	line 2233 is 83 characters
 wordConvsProof	ML code skipped: fun FIRST_THEN tacs tac = FIRST (map (fn t => t \\ tac) tacs
 wordConvsProof	ML code skipped: val try_cancel_labels_rel_append =   FIRST_THEN [ALL_TAC, ir
 wordConvsProof	derive const_fp_loop_Seq: '=> total (fs'

@@ -32,7 +32,7 @@ let _ = do_list hide_constant ["all"; "parts"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 
 (* HOL4 bvi_tmcProofScript.sml:10: the ML values that the definitions below
    antiquote *)
@@ -1571,28 +1571,28 @@ let alloc_hole_has_val_def = new_definition
        FLOOKUP refs hole_ptr = SOME (bvlSem_MutBlock tag F left c right))`;;
 
 let wf_vars_list_rel = prove
- (`!vars' opt f env1 env2.
+ (`!vars opt f env1 env2.
      bvi_tmcProof_env_rel opt f env1 env2 /\
-     wf_vars (LENGTH env1) vars' ==>
-     ALL2 (bvi_tmcProof_v_rel f) (MAP (\n. EL n env1) vars') (MAP (\n. EL
-       n env2) vars')`,
+     wf_vars (LENGTH env1) vars ==>
+     ALL2 (bvi_tmcProof_v_rel f) (MAP (\n. EL n env1) vars) (MAP (\n. EL n
+       env2) vars)`,
   CHEAT_TAC);;
 
 let wf_vars_env_rel = prove
- (`!vars' opt f env1 env2.
+ (`!vars opt f env1 env2.
      bvi_tmcProof_env_rel opt f env1 env2 /\
-     wf_vars (LENGTH env1) vars' ==>
-     bvi_tmcProof_env_rel F f (MAP (\n. EL n env1) vars') (MAP (\n. EL n
-       env2) vars')`,
+     wf_vars (LENGTH env1) vars ==>
+     bvi_tmcProof_env_rel F f (MAP (\n. EL n env1) vars) (MAP (\n. EL n
+       env2) vars)`,
   CHEAT_TAC);;
 
 let wf_vars_env_rel_opt = prove
- (`!vars' opt f env1 env2 ptr idx.
+ (`!vars opt f env1 env2 ptr idx.
      bvi_tmcProof_env_rel opt f env1 env2 /\
-     wf_vars (LENGTH env1) vars' /\
+     wf_vars (LENGTH env1) vars /\
      small_enough_int idx ==>
-     bvi_tmcProof_env_rel T f (MAP (\n. EL n env1) vars') (APPEND (MAP
-       (\n. EL n env2) vars') [bvlSem_RefPtr F ptr; bvlSem_Number idx])`,
+     bvi_tmcProof_env_rel T f (MAP (\n. EL n env1) vars) (APPEND (MAP (\n.
+       EL n env2) vars) [bvlSem_RefPtr F ptr; bvlSem_Number idx])`,
   CHEAT_TAC);;
 
 let state_ref_rel_sub = prove

@@ -36,9 +36,9 @@ make_size "term";;
    what the port found for it *)
 let vars_def,vars_ind = define_wf
   `MEASURE (\x0. term_size (\x. 0) x0)`
-  `(vars (term_Var x) = {x}) /\
-   (vars (term_Pair t1 t2) = vars t1 UNION vars t2) /\
-   (vars (term_Const _) = {})`;;
+  `(term_vars (term_Var x) = {x}) /\
+   (term_vars (term_Pair t1 t2) = term_vars t1 UNION term_vars t2) /\
+   (term_vars (term_Const _) = {})`;;
 add_simp vars_def;;
 
 (* the termination relation is not in the HOL4 source; this one is

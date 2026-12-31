@@ -26,6 +26,7 @@ needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/namespaceProps.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
+needs "semantics/typeSystem.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -288,8 +289,8 @@ let do_opapp_clos = prove
   CHEAT_TAC);;
 
 let do_partial_app_clos = prove
- (`do_partial_app (semanticPrimitives_Closure env v (ast_Fun n e)) argv = SOME
-  g <=>
+ (`do_partial_app (semanticPrimitives_Closure env v ((\s t. holSyntax_Tyapp
+  (implode "fun") [s; t]) n e)) argv = SOME g <=>
    semanticPrimitives_Closure (sem_env_v_fupd (K (nsBind v argv (sem_env_v
      env))) env) n e = g`,
   CHEAT_TAC);;

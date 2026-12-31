@@ -171,20 +171,18 @@ let decode_guard_def,decode_guard_ind = define_rec
 
 let decode_dtree_def,decode_dtree_ind = define_shaped_rec
   "match"
-  `decode_dtree t br_spt v df x5 =
-   match x5 with
-     pattern_semantics_Leaf n -> (match sptree_lookup n br_spt with SOME br
-       -> br | NONE -> df)
-   | pattern_semantics_Fail -> df
-   | pattern_semantics_TypeFail -> flat_Var_local t (implode
-     "impossible-case")
-   | pattern_semantics_If guard dt1 dt2 ->
-   let guard = simp_guard guard in
-   let dec1 = decode_dtree t br_spt v df dt1 in
-   let dec2 = decode_dtree t br_spt v df dt2 in
-   if guard = pattern_semantics_True then dec1
-   else if guard = pattern_semantics_Not pattern_semantics_True then dec2
-   else SmartIf t (decode_guard t v guard) dec1 dec2`;;
+  `(decode_dtree t br_spt v df (pattern_semantics_Leaf n) = (match
+    sptree_lookup n br_spt with SOME br -> br | NONE -> df)) /\
+   (decode_dtree t br_spt v df pattern_semantics_Fail = df) /\
+   (decode_dtree t br_spt v df pattern_semantics_TypeFail = flat_Var_local
+    t (implode "impossible-case")) /\
+   (decode_dtree t br_spt v df (pattern_semantics_If guard dt1 dt2) =
+    let guard = simp_guard guard in
+    let dec1 = decode_dtree t br_spt v df dt1 in
+    let dec2 = decode_dtree t br_spt v df dt2 in
+    if guard = pattern_semantics_True then dec1
+    else if guard = pattern_semantics_Not pattern_semantics_True then dec2
+    else SmartIf t (decode_guard t v guard) dec1 dec2)`;;
 
 (* the termination relation that HOL4 gives is
      MEASURE flat_pat_size
@@ -194,17 +192,15 @@ let decode_dtree_def,decode_dtree_ind = define_shaped_rec
    termination *)
 let encode_pat_def,encode_pat_ind = define_wf
   `MEASURE (\x0. flat_pat_size x0)`
-  `encode_pat x1 =
-   match x1 with
-     flat_Pany -> pattern_semantics_Any
-   | flat_Plit l -> pattern_semantics_Lit l
-   | flat_Pvar _ -> pattern_semantics_Any
-   | flat_Pcon stmp ps -> pattern_semantics_Cons
-     (match stmp with NONE -> NONE | SOME (i,NONE) -> SOME (i,NONE)
-         | SOME (i,SOME (ty,ctors)) -> SOME (i,SOME ctors))
-     (MAP encode_pat ps)
-   | flat_Pas p v -> encode_pat p
-   | flat_Pref p -> pattern_semantics_Ref (encode_pat p)`;;
+  `(encode_pat flat_Pany = pattern_semantics_Any) /\
+   (encode_pat (flat_Plit l) = pattern_semantics_Lit l) /\
+   (encode_pat (flat_Pvar _) = pattern_semantics_Any) /\
+   (encode_pat (flat_Pcon stmp ps) = pattern_semantics_Cons
+      (match stmp with NONE -> NONE | SOME (i,NONE) -> SOME (i,NONE)
+          | SOME (i,SOME (ty,ctors)) -> SOME (i,SOME ctors))
+      (MAP encode_pat ps)) /\
+   (encode_pat (flat_Pas p v) = encode_pat p) /\
+   (encode_pat (flat_Pref p) = pattern_semantics_Ref (encode_pat p))`;;
 
 (* the termination relation that HOL4 gives is
      MEASURE (\x. SUM (MAP (flat_pat_size o FST) (SND x)) + LENGTH (SND x))
@@ -215,26 +211,26 @@ let encode_pat_def,encode_pat_ind = define_wf
 (* the first pass assumes the termination:
    replacing the CHEAT_TAC is all that is left *)
 let naive_pattern_match_def,naive_pattern_match_ind = define_guess_cheat
-  `naive_pattern_match t x2 =
-   match x2 with
-     [] -> flat_Bool t T
-   | CONS (flat_Pany,_) mats -> naive_pattern_match t mats
-   | CONS (flat_Pvar _,_) mats -> naive_pattern_match t mats
-   | CONS (flat_Plit l,v) mats -> SmartIf t
-     (flat_App t (flat_Src ast_Equality) [v; flat_Lit t l])
-       (naive_pattern_match t mats) (flat_Bool t F)
-   | CONS (flat_Pcon NONE ps,v) mats ->
-     naive_pattern_match t (APPEND (MAPi (\i p. (p,flat_App t (flat_El i)
-       [v])) ps) mats)
-   | CONS (flat_Pas p i,v) mats ->
-     naive_pattern_match t (CONS (p,v) mats)
-   | CONS (flat_Pcon (SOME stmp) ps,v) mats ->
-     SmartIf t (flat_App t (flat_TagLenEq (FST stmp) (LENGTH ps)) [v])
-       (naive_pattern_match t (APPEND (MAPi (\i p. (p,flat_App t (flat_El i)
-         [v])) ps) mats))
-       (flat_Bool t F)
-   | CONS (flat_Pref p,v) mats ->
-     naive_pattern_match t (CONS (p,flat_App t (flat_El 0) [v]) mats)`;;
+  `(naive_pattern_match t [] = flat_Bool t T) /\
+   (naive_pattern_match t (CONS (flat_Pany,_) mats) = naive_pattern_match t
+    mats) /\
+   (naive_pattern_match t (CONS (flat_Pvar _,_) mats) = naive_pattern_match
+    t mats) /\
+   (naive_pattern_match t (CONS (flat_Plit l,v) mats) = SmartIf t
+      (flat_App t (flat_Src ast_Equality) [v; flat_Lit t l])
+          (naive_pattern_match t mats) (flat_Bool t F)) /\
+   (naive_pattern_match t (CONS (flat_Pcon NONE ps,v) mats) =
+      naive_pattern_match t (APPEND (MAPi (\i p. (p,flat_App t (flat_El
+          i) [v])) ps) mats)) /\
+   (naive_pattern_match t (CONS (flat_Pas p i,v) mats) =
+      naive_pattern_match t (CONS (p,v) mats)) /\
+   (naive_pattern_match t (CONS (flat_Pcon (SOME stmp) ps,v) mats) =
+      SmartIf t (flat_App t (flat_TagLenEq (FST stmp) (LENGTH ps)) [v])
+        (naive_pattern_match t (APPEND (MAPi (\i p. (p,flat_App t (flat_El
+            i) [v])) ps) mats))
+        (flat_Bool t F)) /\
+   (naive_pattern_match t (CONS (flat_Pref p,v) mats) =
+      naive_pattern_match t (CONS (p,flat_App t (flat_El 0) [v]) mats))`;;
 
 let naive_pattern_matches_def,naive_pattern_matches_ind = define_rec
   `(naive_pattern_matches t v [] dflt_x = dflt_x) /\

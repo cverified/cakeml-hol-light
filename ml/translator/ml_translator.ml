@@ -38,7 +38,7 @@ let _ = do_list hide_constant ["ABS"; "Num"; "id"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 (* HOL4 ancestors outside the port: integer *)
 
 (* HOL4 ml_translatorScript.sml:15: ML code, not ported *)
@@ -2271,19 +2271,19 @@ let LENGTH_EQ_SUC_IMP = prove
 (* pattern match translation *)
 
 let mat_cases_def = define_cases
-  `(Mat_cases (INL (vars',(x:ast_exp))) = [(ast_Pcon NONE (MAP ast_Pvar
-    vars'),x)]) /\
+  `(Mat_cases (INL (vars,(x:ast_exp))) = [(ast_Pcon NONE (MAP ast_Pvar
+    vars),x)]) /\
    (Mat_cases (INR ps) =
-      MAP (\(name,vars',(x:ast_exp),(t:stamp)).
-        (ast_Pcon (SOME name) (MAP ast_Pvar vars'),x)) ps)`;;
+      MAP (\(name,vars,(x:ast_exp),(t:stamp)).
+        (ast_Pcon (SOME name) (MAP ast_Pvar vars),x)) ps)`;;
 
 let good_cons_env_def = new_definition
   `good_cons_env ps env <=>
-     ALL (\(name,vars',x,t).
-       ALL_DISTINCT (ast_pats_bindings (MAP ast_Pvar vars')) /\
-       lookup_cons name env = SOME (LENGTH vars',t)) ps /\
-     (let (name,vars',x,t1) = HD ps in
-       ALL (\(name,vars',x,t2). same_type t1 t2) ps)`;;
+     ALL (\(name,vars,x,t).
+       ALL_DISTINCT (ast_pats_bindings (MAP ast_Pvar vars)) /\
+       lookup_cons name env = SOME (LENGTH vars,t)) ps /\
+     (let (name,vars,x,t1) = HD ps in
+       ALL (\(name,vars,x,t2). same_type t1 t2) ps)`;;
 
 let evaluate_match_MAP = prove
  (`!l1 xs.
@@ -2293,18 +2293,17 @@ let evaluate_match_MAP = prove
          ~(MEM t1 (MAP (SND o SND o SND) l1)) ==>
          evaluate_evaluate_match (s:('ffi)semanticPrimitives_state) env
            (semanticPrimitives_Conv (SOME t1) vals)
-           (APPEND (MAP (\(name,vars',x,t). (ast_Pcon (SOME name)
-              (MAP ast_Pvar vars'),x)) l1) xs) err =
+           (APPEND (MAP (\(name,vars,x,t). (ast_Pcon (SOME name)
+              (MAP ast_Pvar vars),x)) l1) xs) err =
          evaluate_evaluate_match s env (semanticPrimitives_Conv (SOME t1)
            vals) xs err`,
   CHEAT_TAC);;
 
 let pmatch_list_MAP_Pvar = prove
- (`!vars' vals aux.
-      LENGTH vars' = LENGTH vals ==>
-      semanticPrimitives_pmatch_list env refs (MAP ast_Pvar vars') vals aux
-        =
-      Match (APPEND (REVERSE (ZIP vars' vals)) aux)`,
+ (`!vars vals aux.
+      LENGTH vars = LENGTH vals ==>
+      semanticPrimitives_pmatch_list env refs (MAP ast_Pvar vars) vals aux =
+      Match (APPEND (REVERSE (ZIP vars vals)) aux)`,
   CHEAT_TAC);;
 
 let write_list_def,write_list_ind = define_guess
@@ -2322,23 +2321,23 @@ let write_list_thm = prove
 let IMP_Eval_Mat_cases = prove
  (`!a (r1:'a) env exp r2 y.
       ml_translator_Eval env exp (a r1) /\
-      (match y with INL (vars',exp) ->
-                   (ALL_DISTINCT (ast_pats_bindings (MAP ast_Pvar vars')) /\
+      (match y with INL (vars,exp) ->
+                   (ALL_DISTINCT (ast_pats_bindings (MAP ast_Pvar vars)) /\
                     (!v. a r1 v ==>
                          (?name vals t.
                            v = semanticPrimitives_Conv NONE vals /\
-                           LENGTH vals = LENGTH vars' /\
+                           LENGTH vals = LENGTH vars /\
                            ml_translator_Eval (ml_translator_write_list (ZIP
-                             vars' vals) env) exp r2)))
+                             vars vals) env) exp r2)))
        | INR ps -> ALL_DISTINCT (MAP (SND o SND o SND) ps) /\
                    good_cons_env ps env /\
                    (!v. a r1 v ==>
-                        (?name vals t vars' exp.
+                        (?name vals t vars exp.
                           v = semanticPrimitives_Conv (SOME t) vals /\
-                          MEM (name,vars',exp,t) ps /\
-                          LENGTH vals = LENGTH vars' /\
+                          MEM (name,vars,exp,t) ps /\
+                          LENGTH vals = LENGTH vars /\
                           ml_translator_Eval (ml_translator_write_list (ZIP
-                            vars' vals) env) exp r2))) ==>
+                            vars vals) env) exp r2))) ==>
       ml_translator_Eval env (ast_Mat exp (Mat_cases y)) r2`,
   CHEAT_TAC);;
 

@@ -210,20 +210,22 @@ let type_compare_def,type_compare_ind = define_guess
          | (holSyntax_Tyapp x1 a1,holSyntax_Tyapp x2 a2) ->
              (match mlstring_compare x1 x2 with (\ty. holSyntax_Const
                  (implode "=") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-                 ty (ast_Fun ty (holSyntax_Tyapp (implode "bool") [])))) ->
-                 type_list_compare a1 a2
+                 ty ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty
+                 (holSyntax_Tyapp (implode "bool") [])))) -> type_list_compare
+                 a1 a2
              | other -> other)) /\
    (type_list_compare ts1 ts2 =
          match (ts1,ts2) with ([],[]) -> (\ty. holSyntax_Const (implode
-             "=") ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty (ast_Fun
-             ty (holSyntax_Tyapp (implode "bool") []))))
+             "=") ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty ((\s t.
+             holSyntax_Tyapp (implode "fun") [s; t]) ty (holSyntax_Tyapp
+             (implode "bool") []))))
          | ([],CONS t2 ts2) -> LESS
          | (CONS t1 ts1,[]) -> GREATER
          | (CONS t1 ts1,CONS t2 ts2) ->
              (match type_compare t1 t2 with (\ty. holSyntax_Const (implode
-                 "=") ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty
-                 (ast_Fun ty (holSyntax_Tyapp (implode "bool") [])))) ->
-                 type_list_compare ts1 ts2
+                 "=") ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty ((\s
+                 t. holSyntax_Tyapp (implode "fun") [s; t]) ty (holSyntax_Tyapp
+                 (implode "bool") [])))) -> type_list_compare ts1 ts2
               | other -> other))`;;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:283-293: a theorem that HOL4 states
@@ -240,8 +242,9 @@ let term_compare_def,term_compare_ind = define_guess
           (match mlstring_compare x1 x2 with
              LESS -> LESS
            | (\ty. holSyntax_Const (implode "=") ((\s t. holSyntax_Tyapp
-             (implode "fun") [s; t]) ty (ast_Fun ty (holSyntax_Tyapp (implode
-             "bool") [])))) -> type_cmp ty1 ty2
+             (implode "fun") [s; t]) ty ((\s t. holSyntax_Tyapp (implode "fun")
+             [s; t]) ty (holSyntax_Tyapp (implode "bool") [])))) -> type_cmp
+             ty1 ty2
            | GREATER -> GREATER)
       | (holSyntax_Var x1 ty1,holSyntax_Const v52 v53) -> LESS
       | (holSyntax_Var x1 ty1,holSyntax_Comb v54 v55) -> LESS
@@ -251,8 +254,9 @@ let term_compare_def,term_compare_ind = define_guess
           (match mlstring_compare x1' x2' with
              LESS -> LESS
            | (\ty. holSyntax_Const (implode "=") ((\s t. holSyntax_Tyapp
-             (implode "fun") [s; t]) ty (ast_Fun ty (holSyntax_Tyapp (implode
-             "bool") [])))) -> type_cmp ty1' ty2'
+             (implode "fun") [s; t]) ty ((\s t. holSyntax_Tyapp (implode "fun")
+             [s; t]) ty (holSyntax_Tyapp (implode "bool") [])))) -> type_cmp
+             ty1' ty2'
            | GREATER -> GREATER)
       | (holSyntax_Const x1' ty1',holSyntax_Comb v70 v71) -> LESS
       | (holSyntax_Const x1' ty1',holSyntax_Abs v72 v73) -> LESS
@@ -262,8 +266,9 @@ let term_compare_def,term_compare_ind = define_guess
           (match term_compare s1 s2 with
              LESS -> LESS
            | (\ty. holSyntax_Const (implode "=") ((\s t. holSyntax_Tyapp
-             (implode "fun") [s; t]) ty (ast_Fun ty (holSyntax_Tyapp (implode
-             "bool") [])))) -> term_compare t1 t2
+             (implode "fun") [s; t]) ty ((\s t. holSyntax_Tyapp (implode "fun")
+             [s; t]) ty (holSyntax_Tyapp (implode "bool") [])))) ->
+             term_compare t1 t2
            | GREATER -> GREATER)
       | (holSyntax_Comb s1 t1,holSyntax_Abs v88 v89) -> LESS
       | (holSyntax_Abs s1' t1',holSyntax_Var v98 v99) -> GREATER
@@ -273,8 +278,9 @@ let term_compare_def,term_compare_ind = define_guess
           (match term_compare s1' s2' with
             LESS -> LESS
           | (\ty. holSyntax_Const (implode "=") ((\s t. holSyntax_Tyapp
-            (implode "fun") [s; t]) ty (ast_Fun ty (holSyntax_Tyapp (implode
-            "bool") [])))) -> term_compare t1' t2'
+            (implode "fun") [s; t]) ty ((\s t. holSyntax_Tyapp (implode "fun")
+            [s; t]) ty (holSyntax_Tyapp (implode "bool") [])))) -> term_compare
+            t1' t2'
           | GREATER -> GREATER)`;;
 
 (* term_cmp_thm[local] *)

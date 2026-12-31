@@ -263,23 +263,23 @@ let shift_def,shift_ind = assume_definition_rec_clauses
          let k = m + l in
          let vs = (match vs_opt with NONE -> [] | SOME vs -> vs) in
          let live = FILTER (\n. n < k) vs in
-         let vars' = MAP (clos_annotate_get_var m l i) live in
+         let vars = MAP (clos_annotate_get_var m l i) live in
          let c1 = clos_annotate_shift [x1] k num_args (shifted_env 0 live)
              in
-           ([clos_Fn t loc (SOME vars') num_args (HD c1)])`;
+           ([clos_Fn t loc (SOME vars) num_args (HD c1)])`;
    `clos_annotate_shift [clos_Letrec t loc vsopt fns x1] (m:num) (l:num) (i:num
     spt) =
          let vs = (match vsopt with NONE -> [] | SOME x -> x) in
          let k = m + l in
          let live = FILTER (\n. n < k) vs in
-         let vars' = MAP (clos_annotate_get_var m l i) live in
+         let vars = MAP (clos_annotate_get_var m l i) live in
          let new_i = shifted_env 0 live in
          let fns_len = LENGTH fns in
          let cs = MAP (\(n,x). let c = clos_annotate_shift [x] k (n +
              fns_len) new_i in
                               (n,HD c)) fns in
          let c1 = clos_annotate_shift [x1] m (l + LENGTH fns) i in
-           ([clos_Letrec t loc (SOME vars') cs (HD c1)])`];;
+           ([clos_Letrec t loc (SOME vars) cs (HD c1)])`];;
 
 (* the clauses in three quotations: fns is ((num # exp) list) and (_)list;
    rest is (_#_)list and (_)list; t is tra, mlstring and (mlstring list); xs
@@ -329,9 +329,9 @@ let shift_sing_def,shift_sing_ind = assume_definition_rec_clauses
          let k = m + l in
          let vs = (match vs_opt with NONE -> [] | SOME vs -> vs) in
          let live = FILTER (\n. n < k) vs in
-         let vars' = MAP (clos_annotate_get_var m l i) live in
+         let vars = MAP (clos_annotate_get_var m l i) live in
          let c1 = shift_sing x1 k num_args (shifted_env 0 live) in
-           (clos_Fn t loc (SOME vars') num_args c1)) /\
+           (clos_Fn t loc (SOME vars) num_args c1)) /\
     (shift_letrec fns_len k new_i (CONS (n,x) rest) =
          let c = shift_sing x k (n + fns_len) new_i in CONS (n,c)
              (shift_letrec fns_len k new_i rest))`;
@@ -339,12 +339,12 @@ let shift_sing_def,shift_sing_ind = assume_definition_rec_clauses
          let vs = (match vsopt with NONE -> [] | SOME x -> x) in
          let k = m + l in
          let live = FILTER (\n. n < k) vs in
-         let vars' = MAP (clos_annotate_get_var m l i) live in
+         let vars = MAP (clos_annotate_get_var m l i) live in
          let new_i = shifted_env 0 live in
          let fns_len = LENGTH fns in
          let cs = shift_letrec fns_len k new_i fns in
          let c1 = shift_sing x1 m (l + LENGTH fns) i in
-           (clos_Letrec t loc (SOME vars') cs c1)`];;
+           (clos_Letrec t loc (SOME vars) cs c1)`];;
 
 let shift_sing_eq = prove
  (`(!e m l i. clos_annotate_shift [e] m l i = [shift_sing e m l i]) /\

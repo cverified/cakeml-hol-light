@@ -32,7 +32,7 @@ let _ = do_list hide_constant ["exps"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 
 (* [local] *)
 let OPTION_CASE_OPTION_MAP = prove
@@ -987,7 +987,7 @@ let cut_state_opt_locals_ok = prove
   CHEAT_TAC);;
 
 let evaluate_locals = prove
- (`!c s res s2 vars' l. ~(res = SOME (Rerr (Rabort Rtype_error)))
+ (`!c s res s2 vars l. ~(res = SOME (Rerr (Rabort Rtype_error)))
   /\ (dataSem_evaluate (c,s) = (res,s2)) /\
        locals_ok (dataSem_state_locals s) l ==>
        (?w safe peak sm. (dataSem_evaluate (c,dataSem_state_locals_fupd (K

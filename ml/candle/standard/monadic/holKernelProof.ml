@@ -31,7 +31,7 @@ let _ = do_list hide_constant ["Bool"; "const_list"];;
    pairs come out of the interface *)
 let _ = hide_overloads
   ["name","CommandLineProof_name";
-   "vars","vars"];;
+   "vars","term_vars"];;
 
 (* HOL4 holKernelProofScript.sml:20: the overload failwith, which the port
    expands *)
@@ -539,9 +539,9 @@ let mk_const_thm = prove
 let get_const_type_Equal = prove
  (`STATE defs s ==>
      (get_const_type (implode "=") s = (M_success ((\s t. holSyntax_Tyapp
-       (implode "fun") [s; t]) ((holSyntax_Tyvar (implode "A")):type)
-       (ast_Fun ((holSyntax_Tyvar (implode "A")):type) (holSyntax_Tyapp
-       (implode "bool") []))),s))`,
+       (implode "fun") [s; t]) ((holSyntax_Tyvar (implode "A")):type) ((\s t.
+       holSyntax_Tyapp (implode "fun") [s; t]) ((holSyntax_Tyvar (implode
+       "A")):type) (holSyntax_Tyapp (implode "bool") []))),s))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -549,22 +549,23 @@ let mk_const_eq = prove
  (`STATE defs s ==>
      (holKernel_mk_const ((implode "="),[]) s =
       (M_success (holSyntax_Const (implode "=") ((\s t. holSyntax_Tyapp
-        (implode "fun") [s; t]) ((holSyntax_Tyvar (implode "A")):type)
-        (ast_Fun ((holSyntax_Tyvar (implode "A")):type) (holSyntax_Tyapp
-        (implode "bool") [])))),s))`,
+        (implode "fun") [s; t]) ((holSyntax_Tyvar (implode "A")):type) ((\s
+        t. holSyntax_Tyapp (implode "fun") [s; t]) ((holSyntax_Tyvar (implode
+        "A")):type) (holSyntax_Tyapp (implode "bool") [])))),s))`,
   CHEAT_TAC);;
 
 (* [local] *)
 let mk_eq_lemma = prove
  (`holKernel_inst [term_type x,((holSyntax_Tyvar (implode "A")):type)]
   (holSyntax_Const (implode "=") ((\s t. holSyntax_Tyapp (implode "fun") [s;
-  t]) ((holSyntax_Tyvar (implode "A")):type) (ast_Fun ((holSyntax_Tyvar
-  (implode "A")):type) (holSyntax_Tyapp (implode "bool") [])))) s =
+  t]) ((holSyntax_Tyvar (implode "A")):type) ((\s t. holSyntax_Tyapp (implode
+  "fun") [s; t]) ((holSyntax_Tyvar (implode "A")):type) (holSyntax_Tyapp
+  (implode "bool") [])))) s =
      st_ex_return
          (holSyntax_Const (implode "=")
             ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) (term_type x)
-              (ast_Fun (term_type x) (holSyntax_Tyapp (implode "bool") []))))
-              s`,
+              ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) (term_type x)
+              (holSyntax_Tyapp (implode "bool") [])))) s`,
   CHEAT_TAC);;
 
 let safe_mk_eq_thm = prove
@@ -575,8 +576,8 @@ let safe_mk_eq_thm = prove
    (!t. (res = M_success t) ==>
         (t = holSyntax_Comb (holSyntax_Comb ((\ty. holSyntax_Const
           (implode "=") ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty
-          (ast_Fun ty (holSyntax_Tyapp (implode "bool") [])))) (term_type x))
-          x) y) /\ TERM defs t)`,
+          ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty (holSyntax_Tyapp
+          (implode "bool") [])))) (term_type x)) x) y) /\ TERM defs t)`,
   CHEAT_TAC);;
 
 let mk_eq_thm = prove
@@ -587,8 +588,9 @@ let mk_eq_thm = prove
      (!t. (res = M_success t) ==>
      (t = holSyntax_Comb (holSyntax_Comb (holSyntax_Const (implode "=") ((\s
        t. holSyntax_Tyapp (implode "fun") [s; t]) (term_type x)
-                              (ast_Fun (term_type x) (holSyntax_Tyapp
-                                (implode "bool") [])))) x) y) /\
+                              ((\s t. holSyntax_Tyapp (implode "fun") [s;
+                                t]) (term_type x) (holSyntax_Tyapp (implode
+                                "bool") [])))) x) y) /\
      TERM defs t)`,
   CHEAT_TAC);;
 
@@ -596,8 +598,9 @@ let mk_eq_thm = prove
 let TERM_Eq_x = prove
  (`STATE defs s /\ TERM defs (holSyntax_Comb (holSyntax_Const (implode "=") ty)
   x) ==>
-     ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) (typeof x) (ast_Fun
-       (typeof x) (holSyntax_Tyapp (implode "bool") [])) = ty)`,
+     ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) (typeof x) ((\s t.
+       holSyntax_Tyapp (implode "fun") [s; t]) (typeof x) (holSyntax_Tyapp
+       (implode "bool") [])) = ty)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -617,15 +620,15 @@ let MAP_EQ_2_SYM = prove
 (* Equal_type[local] *)
 let equal_type = prove
  (`STATE defs s /\ TERM defs (holSyntax_Const (implode "=") ty) ==> (?a. ty =
-  (\s t. holSyntax_Tyapp (implode "fun") [s; t]) a (ast_Fun a
-  (holSyntax_Tyapp (implode "bool") [])))`,
+  (\s t. holSyntax_Tyapp (implode "fun") [s; t]) a ((\s t. holSyntax_Tyapp
+  (implode "fun") [s; t]) a (holSyntax_Tyapp (implode "bool") [])))`,
   CHEAT_TAC);;
 
 (* [local] *)
 let Equal_type_IMP = prove
  (`STATE defs s /\ TERM defs (holSyntax_Comb (holSyntax_Const (implode "=")
-  ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) a' (ast_Fun a'
-  (holSyntax_Tyapp (implode "bool") [])))) ll) ==>
+  ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) a' ((\s t. holSyntax_Tyapp
+  (implode "fun") [s; t]) a' (holSyntax_Tyapp (implode "bool") [])))) ll) ==>
      (typeof ll = a')`,
   CHEAT_TAC);;
 
@@ -636,8 +639,9 @@ let dest_eq_thm = prove
      (s' = s) /\ (!t1 t2. (res = M_success (t1,t2)) ==> TERM defs t1 /\ TERM
        defs t2 /\
      (tm = holSyntax_Comb (holSyntax_Comb ((\ty. holSyntax_Const (implode
-       "=") ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty (ast_Fun ty
-       (holSyntax_Tyapp (implode "bool") [])))) (typeof t1)) t1) t2))`,
+       "=") ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) ty ((\s t.
+       holSyntax_Tyapp (implode "fun") [s; t]) ty (holSyntax_Tyapp (implode
+       "bool") [])))) (typeof t1)) t1) t2))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -786,10 +790,10 @@ let inst_thm = prove
 
 (* [local] *)
 let freesin_IMP = prove
- (`!rhs vars'.
-        freesin vars' rhs /\ TERM defs rhs /\ VFREE_IN (holSyntax_Var x ty)
+ (`!rhs vars.
+        freesin vars rhs /\ TERM defs rhs /\ VFREE_IN (holSyntax_Var x ty)
           (rhs) ==>
-        MEM (holSyntax_Var x ty) vars'`,
+        MEM (holSyntax_Var x ty) vars`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -908,9 +912,10 @@ let term_type_Const = prove
 (* [local] *)
 let term_type_Comb_Equal = prove
  (`term_type (holSyntax_Comb ((\ty. holSyntax_Const (implode "=") ((\s t.
-  holSyntax_Tyapp (implode "fun") [s; t]) ty (ast_Fun ty (holSyntax_Tyapp
-  (implode "bool") [])))) ty) ty') = (\s t. holSyntax_Tyapp (implode "fun")
-  [s; t]) ty (holSyntax_Tyapp (implode "bool") [])`,
+  holSyntax_Tyapp (implode "fun") [s; t]) ty ((\s t. holSyntax_Tyapp (implode
+  "fun") [s; t]) ty (holSyntax_Tyapp (implode "bool") [])))) ty) ty') = (\s
+  t. holSyntax_Tyapp (implode "fun") [s; t]) ty (holSyntax_Tyapp (implode
+  "bool") [])`,
   CHEAT_TAC);;
 
 let ABS_thm = prove

@@ -41,7 +41,7 @@ let _ = do_list hide_constant ["ABS"; "Subscript"; "TYPE"; "get_var";
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 
 (* HOL4 ml_monad_translatorScript.sml:14: the overload CONTAINER, which the
    port expands *)
@@ -597,13 +597,13 @@ let EvalM_PMATCH = prove
       ml_translator_Eval env x (a xv) ==>
       (pt1 xv ==> EvalM ro env st (ast_Mat x ys) (b (PMATCH xv yrs)) H) ==>
       EvalPatRel env a pt pat ==>
-      (!env2 vars'.
-        EvalPatBind env a pt pat vars' env2 /\ pt2 vars' ==>
-        EvalM ro env2 st e (b (res vars')) H) ==>
+      (!env2 vars.
+        EvalPatBind env a pt pat vars env2 /\ pt2 vars ==>
+        EvalM ro env2 st e (b (res vars)) H) ==>
       pmatch_all_no_type_error (sem_env_c env) a ys ==>
       pmatch_all_no_type_error (sem_env_c env) a (CONS (pt,e) ys) /\
-      ((!vars'. PMATCH_ROW_COND pat (K T) xv vars' ==> pt2 vars') /\
-       ((!vars'. ~(PMATCH_ROW_COND pat (K T) xv vars')) ==> pt1 xv) ==>
+      ((!vars. PMATCH_ROW_COND pat (K T) xv vars ==> pt2 vars) /\
+       ((!vars. ~(PMATCH_ROW_COND pat (K T) xv vars)) ==> pt1 xv) ==>
        EvalM ro env st (ast_Mat x (CONS (pt,e) ys))
          (b (PMATCH xv (CONS (PMATCH_ROW pat (K T) res) yrs)))
            ((H:('a->(heap_part->bool)->bool)#('ffi->(mlstring,ffi)fmap)#
@@ -1149,14 +1149,14 @@ let RARRAY2D_def = new_definition
 let IMP_EvalM_Mat_cases = prove
  (`!st a (r1:'b) env exp r2 y.
       ast_Eval env exp (a r1) /\
-      (match y with INL (vars',exp) ->
-                   (ALL_DISTINCT (ast_pats_bindings (MAP ast_Pvar vars')) /\
+      (match y with INL (vars,exp) ->
+                   (ALL_DISTINCT (ast_pats_bindings (MAP ast_Pvar vars)) /\
                     (!v. a r1 v ==>
                          (?name vals t.
                            v = semanticPrimitives_Conv NONE vals /\
-                           LENGTH vals = LENGTH vars' /\
+                           LENGTH vals = LENGTH vars /\
                            EvalM ro (ml_monad_translator_write_list (ZIP
-                             vars' vals) env) st exp r2
+                             vars vals) env) st exp r2
                              ((H:('a->(heap_part->bool)->bool)#('ffi->(mlstring
                              ,ffi)fmap)#(mlstring list#(mlstring->word8
                              list->word8 list->ffi->(ffi
@@ -1164,12 +1164,12 @@ let IMP_EvalM_Mat_cases = prove
        | INR ps -> ALL_DISTINCT (MAP (SND o SND o SND) ps) /\
                    good_cons_env ps env /\
                    (!v. a r1 v ==>
-                        (?name vals t vars' exp.
+                        (?name vals t vars exp.
                           v = semanticPrimitives_Conv (SOME t) vals /\
-                          MEM (name,vars',exp,t) ps /\
-                          LENGTH vals = LENGTH vars' /\
-                          EvalM ro (ml_monad_translator_write_list (ZIP
-                            vars' vals) env) st exp r2 H))) ==>
+                          MEM (name,vars,exp,t) ps /\
+                          LENGTH vals = LENGTH vars /\
+                          EvalM ro (ml_monad_translator_write_list (ZIP vars
+                            vals) env) st exp r2 H))) ==>
       EvalM ro env st (ast_Mat exp (Mat_cases y)) r2 H`,
   CHEAT_TAC);;
 

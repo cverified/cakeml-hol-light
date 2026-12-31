@@ -31,7 +31,7 @@ let _ = cake_theory "ml_pmatch"
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 (* HOL4 ancestors outside the port: integer *)
 
 (* HOL4 ml_pmatchScript.sml:13: ML code, not ported *)
@@ -44,7 +44,7 @@ let EvalPatRel_def = new_definition
          [(p,ast_Con NONE [])] ARB =
          (semanticPrimitives_state_refs_fupd (K refs)
            ml_translator_empty_state,
-          (if ?vars'. pat vars' = x then Rval ([semanticPrimitives_Conv
+          (if ?vars. pat vars = x then Rval ([semanticPrimitives_Conv
             NONE []]) else Rerr (Rraise ARB)))))`;;
 
 (*
@@ -86,11 +86,11 @@ let ml_pmatch_Pmatch_def,ml_pmatch_Pmatch_ind = define_guess
 (* HOL4 ml_pmatchScript.sml:62: ML code, not ported *)
 
 let EvalPatBind_def = new_definition
-  `EvalPatBind env a p pat vars' env2 <=>
+  `EvalPatBind env a p pat vars env2 <=>
      (?x av refs.
        a x av /\
        (Pmatch env refs [p] [av] = SOME env2) /\
-       (pat vars' = x))`;;
+       (pat vars = x))`;;
 
 (* Pmatch_cons *)
 let pmatch_cons = prove
@@ -111,7 +111,7 @@ let Pmatch_SOME_const = prove
 
 let pmatch_PMATCH_ROW_COND_No_match = prove
  (`EvalPatRel env a p pat /\
-    (!vars'. ~(PMATCH_ROW_COND pat (K T) xv vars')) /\
+    (!vars. ~(PMATCH_ROW_COND pat (K T) xv vars)) /\
     a xv res ==>
     semanticPrimitives_pmatch (sem_env_c env) refs p res [] = No_match`,
   CHEAT_TAC);;
@@ -158,15 +158,14 @@ let Eval_PMATCH = prove
       (p1 xv ==> ml_translator_Eval env (ast_Mat x ys) (b (PMATCH xv yrs)))
         ==>
       EvalPatRel env a p pat ==>
-      (!env2 vars'.
-        EvalPatBind env a p pat vars' env2 /\ p2 vars' ==>
-        ml_translator_Eval env2 e (b (res vars'))) ==>
+      (!env2 vars.
+        EvalPatBind env a p pat vars env2 /\ p2 vars ==>
+        ml_translator_Eval env2 e (b (res vars))) ==>
       pmatch_all_no_type_error (sem_env_c env) a ys ==>
       pmatch_all_no_type_error (sem_env_c env) a (CONS (p,e) ys) /\
-      ((!vars'. CONTAINER (PMATCH_ROW_COND pat (K T) xv vars') ==> p2 vars')
-        /\
-       ((!vars'. ~(CONTAINER (PMATCH_ROW_COND pat (K T) xv vars'))) ==> p1
-         xv) ==>
+      ((!vars. CONTAINER (PMATCH_ROW_COND pat (K T) xv vars) ==> p2 vars) /\
+       ((!vars. ~(CONTAINER (PMATCH_ROW_COND pat (K T) xv vars))) ==> p1 xv)
+         ==>
        ml_translator_Eval env (ast_Mat x (CONS (p,e) ys)) (b (PMATCH xv
          (CONS (PMATCH_ROW pat (K T) res) yrs))))`,
   CHEAT_TAC);;
@@ -178,10 +177,10 @@ let PMATCH_option_case_rwt = prove
   CHEAT_TAC);;
 
 let PMATCH_SIMP = prove
- (`((!vars'. ~(CONTAINER (vars' = x))) = F) /\
-    ((!vars'. ~(CONTAINER (x = vars'))) = F) /\
-    ((!vars'. ~(vars' = x)) = F) /\
-    ((!vars'. ~(x = vars')) = F)`,
+ (`((!vars. ~(CONTAINER (vars = x))) = F) /\
+    ((!vars. ~(CONTAINER (x = vars))) = F) /\
+    ((!vars. ~(vars = x)) = F) /\
+    ((!vars. ~(x = vars)) = F)`,
   CHEAT_TAC);;
 
 (* and the interface *)

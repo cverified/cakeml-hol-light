@@ -1516,20 +1516,16 @@ let fp_cmp_inst_def = define_cases
 let fp_top_inst_def = new_definition
   `fp_top_inst FP_Fma = FPFma 0 1 2`;;
 
-let fp_bop_inst_def = new_definition
-  `fp_bop_inst x1 =
-   match x1 with
-     fpSem_FP_Add -> FPAdd 0 0 1
-   | fpSem_FP_Sub -> FPSub 0 0 1
-   | fpSem_FP_Mul -> FPMul 0 0 1
-   | fpSem_FP_Div -> FPDiv 0 0 1`;;
+let fp_bop_inst_def = define_cases
+  `(fp_bop_inst fpSem_FP_Add = FPAdd 0 0 1) /\
+   (fp_bop_inst fpSem_FP_Sub = FPSub 0 0 1) /\
+   (fp_bop_inst fpSem_FP_Mul = FPMul 0 0 1) /\
+   (fp_bop_inst fpSem_FP_Div = FPDiv 0 0 1)`;;
 
-let fp_uop_inst_def = new_definition
-  `fp_uop_inst x1' =
-   match x1' with
-     fpSem_FP_Neg -> FPNeg 1 0
-   | fpSem_FP_Abs -> FPAbs 1 0
-   | fpSem_FP_Sqrt -> FPSqrt 1 0`;;
+let fp_uop_inst_def = define_cases
+  `(fp_uop_inst fpSem_FP_Neg = FPNeg 1 0) /\
+   (fp_uop_inst fpSem_FP_Abs = FPAbs 1 0) /\
+   (fp_uop_inst fpSem_FP_Sqrt = FPSqrt 1 0)`;;
 
 let arg1_def = new_definition
   `data_to_word_arg1 vs f x = match vs with [v1] -> f v1 | _ -> x`;;

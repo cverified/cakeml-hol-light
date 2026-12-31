@@ -58,7 +58,7 @@ let _ = do_list hide_constant ["ABS"; "db"; "stack_alloc"; "unit"];;
 let _ = hide_overloads
   ["code_buffer","code_buffer";
    "data_buffer","data_buffer";
-   "vars","vars"];;
+   "vars","term_vars"];;
 (* HOL4 ancestors outside the port: int_bitwise finite_map While *)
 
 (* HOL4 data_to_word_gcProofScript.sml:19-23: ML code, not ported *)
@@ -3130,11 +3130,11 @@ let set_data_pointers = prove
 let traverse_heap = cake_inductive
   `(!heap p1.
       traverse_heap heap p1 [] p1) /\
-   (!heap vs1 vs2 vars' p1 p2 p3.
+   (!heap vs1 vs2 vars p1 p2 p3.
       traverse_heap heap p1 vs1 p2 /\
       traverse_heap heap p2 vs2 p3 /\
-      set_of_list vars' = set_of_list (APPEND vs1 vs2) ==>
-      traverse_heap heap p1 vars' p3) /\
+      set_of_list vars = set_of_list (APPEND vs1 vs2) ==>
+      traverse_heap heap p1 vars p3) /\
    (!heap p1 d.
       traverse_heap heap p1 [gc_shared_Data d] p1) /\
    (!heap p1 n t.
@@ -3165,11 +3165,11 @@ let LENGTH_n2mw_LE_bignum_digits = prove
 let soundness_size_of = prove
  (cake_as_vars (fun () ->
     `!lims roots r1 s1 root_vars
-       (vars':(('a word_loc) heap_address) list) n2 r2 s2 p1 refs.
+       (vars:(('a word_loc) heap_address) list) n2 r2 s2 p1 refs.
        (!n. reachable_refs root_vars refs n /\ n IN FDOM f ==>
             bc_ref_inv c n refs (f,tf,heap,be)) /\
        no_thunks_in_refs refs /\
-       ALL2 (\v x. v_inv c v refs (x,f,tf,heap)) root_vars vars' /\
+       ALL2 (\v x. v_inv c v refs (x,f,tf,heap)) root_vars vars /\
        PERM roots root_vars /\ good_dimindex (:'a) /\
        IMAGE (FAPPLY tf) (sptree_domain s1) SUBSET set_of_list p1 /\
        IMAGE (FAPPLY f) (sptree_domain refs DIFF sptree_domain r1) SUBSET
@@ -3179,25 +3179,24 @@ let soundness_size_of = prove
        size_of lims roots r1 s1 = (n2,r2,s2) ==>
        (?p2. SUM (MAP (lookup_len heap) p2) <= n2 + SUM (MAP (lookup_len
          heap) p1) /\
-            traverse_heap heap p1 vars' p2 /\ subspt r2 refs /\
+            traverse_heap heap p1 vars p2 /\ subspt r2 refs /\
             IMAGE (FAPPLY tf) (sptree_domain s2) SUBSET set_of_list p2 /\
             IMAGE (FAPPLY f) (sptree_domain refs DIFF sptree_domain r2)
               SUBSET set_of_list p2)`),
   CHEAT_TAC);;
 
 let traverse_heap_reachable_set_mono = prove
- (`!heap1 ps vars' ps2. traverse_heap heap1 ps vars' ps2 ==>
+ (`!heap1 ps vars ps2. traverse_heap heap1 ps vars ps2 ==>
    set_of_list ps SUBSET set_of_list ps2`,
   CHEAT_TAC);;
 
 let traverse_heap_reachable_aux_vars_gc_edge = prove
- (`!heap ps vars' ps2. traverse_heap heap ps vars' ps2 ==>
+ (`!heap ps vars ps2. traverse_heap heap ps vars ps2 ==>
    (!vars2.
    (!y z. MEM y ps /\ gc_edge heap y z ==>
-      MEM z ps \/ (?t. MEM (gc_shared_Pointer z t) (APPEND vars' vars2)))
-        ==>
+      MEM z ps \/ (?t. MEM (gc_shared_Pointer z t) (APPEND vars vars2))) ==>
    (set_of_list ps SUBSET set_of_list ps2) /\
-   (!y t. MEM (gc_shared_Pointer y t) vars' ==>
+   (!y t. MEM (gc_shared_Pointer y t) vars ==>
       MEM y ps2 \/ (?t. MEM (gc_shared_Pointer y t) vars2)) /\
    (!y z. MEM y ps2 /\ gc_edge heap y z ==>
       MEM z ps2 \/ (?t. MEM (gc_shared_Pointer z t) vars2)))`,
@@ -3249,11 +3248,11 @@ let get_vars_PERM_toList_inter = prove
 
 let soundness_size_of_gen = prove
  (`!lims (roots2:dataSem_v list) dups root_vars
-    (vars':(('a word_loc) heap_address) list) n2 r2 s2 refs c f tf heap be'.
+    (vars:(('a word_loc) heap_address) list) n2 r2 s2 refs c f tf heap be'.
      (!n. reachable_refs root_vars refs n /\ n IN FDOM f ==>
           bc_ref_inv c n refs (f,tf,heap,be')) /\
      no_thunks_in_refs refs /\
-     ALL2 (\v x. v_inv c v refs (x,f,tf,heap)) root_vars vars' /\
+     ALL2 (\v x. v_inv c v refs (x,f,tf,heap)) root_vars vars /\
      PERM roots2 (APPEND dups root_vars) /\
      set_of_list dups SUBSET set_of_list root_vars /\
      good_dimindex (:'a) /\
@@ -3261,7 +3260,7 @@ let soundness_size_of_gen = prove
      (limits_arch_64_bit lims <=> dimindex (:'a) = 64) /\
      size_of lims roots2 refs LN = (n2,r2,s2) ==>
      (?p2. SUM (MAP (lookup_len heap) p2) <= n2 /\
-          (!x. reachable_addresses vars' heap x ==> MEM x p2))`,
+          (!x. reachable_addresses vars heap x ==> MEM x p2))`,
   CHEAT_TAC);;
 
 let state_rel_gc_gen = prove

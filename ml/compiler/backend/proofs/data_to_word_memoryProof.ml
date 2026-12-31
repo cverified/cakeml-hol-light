@@ -52,7 +52,7 @@ let _ = do_list hide_constant ["ABS"; "Num"; "do_partial"; "not"; "parts"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","vars"];;
+  ["vars","term_vars"];;
 (* HOL4 ancestors outside the port: int_bitwise While *)
 
 
@@ -3165,10 +3165,10 @@ let IMP_THE_EQ = prove
   CHEAT_TAC);;
 
 let memory_rel_def = new_definition
-  `memory_rel c be' ts refs space' st (m:'a word->'a word_loc) dm vars' <=>
+  `memory_rel c be' ts refs space' st (m:'a word->'a word_loc) dm vars <=>
      (?heap limit' a sp sp1 gens.
         heap_in_memory_store heap a sp sp1 gens c st m dm limit' /\
-        word_ml_inv (heap,be',a,sp,sp1,gens) limit' ts c refs vars' /\
+        word_ml_inv (heap,be',a,sp,sp1,gens) limit' ts c refs vars /\
         (limit' + 3) * (dimindex (:'a) DIV 8) + 1 < dimword (:'a)
           /\ space' <= sp)`;;
 
@@ -4006,13 +4006,13 @@ let bc_stack_ref_inv_MutBlock_F = prove
    variables of its own are read as variables *)
 let bc_stack_ref_inv_FinaliseCons_lemma = prove
  (cake_as_vars (fun () ->
-    `!v refs ts_opt v' refs' ts' ts vars' w frame x xs.
+    `!v refs ts_opt v' refs' ts' ts vars w frame x xs.
        dataSem_finalise_cons v refs ts_opt = SOME (v',refs',ts') /\ ts_opt
          = SOME ts /\
-       bc_stack_ref_inv c ts (CONS v vars') (sptree_union refs frame)
-         (CONS x xs,heap,be) ==>
+       bc_stack_ref_inv c ts (CONS v vars) (sptree_union refs frame) (CONS
+         x xs,heap,be) ==>
        IS_SOME ts' /\
-       bc_stack_ref_inv c (THE ts') (CONS v' vars') (sptree_union refs'
+       bc_stack_ref_inv c (THE ts') (CONS v' vars) (sptree_union refs'
          frame) (CONS x xs,heap,be)`),
   CHEAT_TAC);;
 
@@ -5591,13 +5591,13 @@ add_simp elements_list_def;;
 (* HOL4 data_to_word_memoryProofScript.sml:13453: ML code, not ported *)
 
 let memory_rel_depth_limit = prove
- (`!v w vars'.
-    memory_rel c b ts refs sp st m dm (CONS (v,(w:'a word_loc)) vars') /\
-    elements_list (CONS v (MAP FST vars')) /\ good_dimindex (:'a) ==>
+ (`!v w vars.
+    memory_rel c b ts refs sp st m dm (CONS (v,(w:'a word_loc)) vars) /\
+    elements_list (CONS v (MAP FST vars)) /\ good_dimindex (:'a) ==>
     (?ls.
-       memory_rel c b ts refs sp st m dm (APPEND ls (CONS (v,w) vars')) /\
+       memory_rel c b ts refs sp st m dm (APPEND ls (CONS (v,w) vars)) /\
        v_depth v = LENGTH ls /\
-       elements_list (APPEND (MAP FST ls) (CONS v (MAP FST vars'))))`,
+       elements_list (APPEND (MAP FST ls) (CONS v (MAP FST vars))))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -5656,43 +5656,42 @@ let elements_list_all_blocks = prove
    variables of its own are read as variables *)
 let memory_rel_elements_list_distinct_lemma = prove
  (cake_as_vars (fun () ->
-    `!vs vars' tag a b.
-       memory_rel c be ts refs sp st m (dm:'a word->bool) vars' /\
-       elements_list vs /\ vs = MAP FST vars' /\
+    `!vs vars tag a b.
+       memory_rel c be ts refs sp st m (dm:'a word->bool) vars /\
+       elements_list vs /\ vs = MAP FST vars /\
        good_dimindex (:'a) /\ ~(vs = []) /\
        HD vs = dataSem_Block tag a b ==>
-       ALL_DISTINCT (MAP SND vars')`),
+       ALL_DISTINCT (MAP SND vars)`),
   CHEAT_TAC);;
 
 (* the names of record fields that this statement uses for
    variables of its own are read as variables *)
 let memory_rel_elements_list_distinct = prove
  (cake_as_vars (fun () ->
-    `!vs vars'.
-       memory_rel c be ts refs sp st m (dm:'a word->bool) vars' /\
-       elements_list vs /\ vs = MAP FST vars' /\
+    `!vs vars.
+       memory_rel c be ts refs sp st m (dm:'a word->bool) vars /\
+       elements_list vs /\ vs = MAP FST vars /\
        good_dimindex (:'a) ==>
-       ALL_DISTINCT (MAP SND (TL vars'))`),
+       ALL_DISTINCT (MAP SND (TL vars))`),
   CHEAT_TAC);;
 
 (* the names of record fields that this statement uses for
    variables of its own are read as variables *)
 let memory_rel_elements_list_words = prove
  (cake_as_vars (fun () ->
-    `!vs vars'.
-       memory_rel c be ts refs sp st m (dm:'a word->bool) vars' /\
-       elements_list vs /\ vs = MAP FST vars' /\
-       good_dimindex (:'a) ==> ~(vars' = []) ==> ALL isWord (TL (MAP SND
-         vars'))`),
+    `!vs vars.
+       memory_rel c be ts refs sp st m (dm:'a word->bool) vars /\
+       elements_list vs /\ vs = MAP FST vars /\
+       good_dimindex (:'a) ==> ~(vars = []) ==> ALL isWord (TL (MAP SND
+         vars))`),
   CHEAT_TAC);;
 
 (* the names of record fields that this statement uses for
    variables of its own are read as variables *)
 let memory_rel_depth_size_limit = prove
  (cake_as_vars (fun () ->
-    `!v w vars'.
-     memory_rel c be ts refs sp st m dm (CONS (v,(w:'a word_loc)) vars')
-       /\
+    `!v w vars.
+     memory_rel c be ts refs sp st m dm (CONS (v,(w:'a word_loc)) vars) /\
      good_dimindex (:'a) ==>
      vb_size v <= dimword (:'a) EXP (v_depth v + 1)`),
   CHEAT_TAC);;

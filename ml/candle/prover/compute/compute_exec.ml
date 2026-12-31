@@ -234,9 +234,9 @@ let cv2term_def,cv2term_ind = define_guess
    (cv2term (compute_exec_Pair p q) = (\t1 t2. holSyntax_Comb
     (holSyntax_Comb (holSyntax_Const (implode "Cexp_pair") ((\s t.
     holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp (implode
-    "cval") []) (ast_Fun (holSyntax_Tyapp (implode "cval") [])
-    (holSyntax_Tyapp (implode "cval") [])))) t1) t2) (cv2term p) (cv2term
-    q))`;;
+    "cval") []) ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
+    (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp (implode
+    "cval") [])))) t1) t2) (cv2term p) (cv2term q))`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;
