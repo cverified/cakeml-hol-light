@@ -3480,6 +3480,19 @@ def proof_only(text):
 
 
 ANTIQUOTE = {
+  # the call of main that these two make with an ML function
+  ('cfMain', 'main_call'):
+    'Dlet unknown_loc (Pcon NONE []) '
+    '(App Opapp [Var (Short fname); Con NONE []])',
+  ('basis_ffi', 'main_call'):
+    '(Dlet unknown_loc (Pcon NONE []) '
+    '(App Opapp [Var (Short fname); Con NONE []]))',
+  # the stamp of what EVAL makes of sub_exn_v
+  ('ml_monad_translator', 'Stamp_Subscript'): 'ExnStamp 3',
+  # the last argument of the last conjunct of is_std_interpretation
+  ('holSemanticsExtra', 'Equalsem'):
+    '(λl. (Abstract (HD l) (Funspace (HD l) boolset) '
+    '(λx. Abstract (HD l) boolset (λy. Boolean (x = y)))))',
   # the stamps of the exceptions of the basis, in the order in which
   # the program declares them: the four that every program starts
   # with (bind_stamp and the three after it) are 0 to 3
