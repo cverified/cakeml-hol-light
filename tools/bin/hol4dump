@@ -1,7 +1,8 @@
 #!/bin/sh
 # hol4dump <directory> <theory> ... : print the statements of HOL4
 # theories, one file tmp/hol4/<theory>.txt each (tools/hol4/dump.sml
-# says how).  <directory> is where the first theory is built, inside
+# says how).  The session is the bare one, because a dump needs the
+# theories and none of the proof tools.  <directory> is where the first theory is built, inside
 # hol4-build/; the reference build is what hol4-build/build-*.sh make.
 C=/home/freek/claude/hol-light/cakeml
 H=$C/hol4-build/HOL
@@ -15,7 +16,7 @@ ulimit -v 4194304
     echo "CakeDump.theory \"$C/tmp/hol4/$t.txt\" \"$t\";"
   done
 } > $C/tmp/hol4/in$$.sml
-cd "$d" && $H/bin/hol < $C/tmp/hol4/in$$.sml > $C/tmp/hol4/log$$ 2>&1
+cd "$d" && $H/bin/hol --bare < $C/tmp/hol4/in$$.sml > $C/tmp/hol4/log$$ 2>&1
 grep -aiE "exception|error|cannot" $C/tmp/hol4/log$$ | head -5
 rm -f $C/tmp/hol4/in$$.sml $C/tmp/hol4/log$$
 wc -l $(for t in "$@"; do echo $C/tmp/hol4/$t.txt; done)
