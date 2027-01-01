@@ -295,8 +295,12 @@ def read_hol4names():
   out = {}
   if os.path.exists(T + 'hol4/names.txt'):
     for l in open(T + 'hol4/names.txt'):
-      thy, b, n, t = l.rstrip('\n').split('\t')
-      out.setdefault((thy, b), {})[n] = t
+      thy, b, n, t = l.rstrip('\n').split('\t')[:4]
+      k = l.rstrip('\n').split('\t')[4:]
+      # (of a name that a block means two ways, every occurrence)
+      if ',' in t: hterm.HOL4SEQ[thy, b, n] = t.split(',')
+      else: out.setdefault((thy, b), {})[n] = t
+      if k: hterm.HOL4COUNT[thy, b, n] = int(k[0])
   return out
 
 
@@ -601,6 +605,34 @@ class Porter:
       at.append('local')
     self.state(b, b.name, at, b.body)
 
+  def made(self, b, c, kind, text):
+    """a constant that ML code of the source makes, before the first
+       block that uses it, with what HOL4 knows of it
+       (tools/hol4/made.py)"""
+    out, self.out = self.out, []
+    b2 = hol4.Block('Theorem', c + '_def', [], text)
+    b2.src = getattr(b, 'src', 0)
+    self.state(b2, b2.name, [], text)
+    t = '\n'.join(self.out); self.out = out
+    m = re.match(r'(let \S+ =)\s+prove\s*\(`(.*)`,\s*CHEAT_TAC\);;\s*$',
+                 t, re.S)
+    if not m:
+      self.warn.append('%s: HOL4 makes it, and its statement is no'
+                       ' statement here' % c)
+      return
+    nm = self.db.rename.get((self.thy, c), c)
+    what = {'def': 'this is its definition',
+            'spec': 'this is what HOL4 knows of it',
+            'decl': 'its value is a program that the port leaves out'}
+    self.out.append('\n'.join(fill('(*', (
+      '%s, which the next block uses, is made by ML code of the source; '
+      % c + what[kind]).split(), 76)) + ' *)')
+    if kind == 'def':
+      self.out.append('%s new_definition\n  `%s`;;\n' % m.groups())
+    else:
+      self.out.append('%s new_specification ["%s"] (prove\n (`%s`,\n'
+                      '  CHEAT_TAC));;\n' % (m.group(1), nm, m.group(2)))
+
   def extra_wanted(self, text):
     """is this block of the overrides one the port writes out?
        A block that introduces a constant always is; one that is
@@ -672,6 +704,12 @@ class Porter:
         b, 'a theorem whose statement HOL Light does not read'
            ' (tools/unstated.py): %s' % nm))
       return
+    # a statement that the port's own rendering gets wrong, as HOL4
+    # prints it (tools/hol4/printed.txt)
+    if (self.thy, nm) in hol4values.PRINTED and \
+       (self.thy, nm) in hol4values.VALUES:
+      body = hol4values.VALUES[self.thy, nm]
+      self.out.append(self.at(b, 'this statement as HOL4 prints it'))
     name = self.bindname(nm)
     # HOL4's [simp] says the theorem belongs to the set that its
     # simplifier reaches for.  HOL Light says that with a call,
@@ -683,7 +721,8 @@ class Porter:
     at = [a for a in at if a != 'simp']
     attrs = ('[' + ','.join(at) + ']') if at else ''
     self.ctx.defining = set()
-    self.ctx.intnums = False
+    self.ctx.intnums = ('numerals' in
+                        hterm.HOL4NAMES.get((self.thy, nm), {}))
     self.ctx.intneg = False
     self.intargs = set()
     self.intresult = False
@@ -1891,6 +1930,8 @@ class Porter:
       return
     if not self.wanted(b):
       return
+    for c, kind, text in hol4values.MADE.get((self.thy, b.name), []):
+      self.made(b, c, kind, text)
     # the ML code that the port has in OCaml: it is written where
     # the source has its ML, and the blocks that it covers are
     # dropped (they are ported, so there is no reason to keep them

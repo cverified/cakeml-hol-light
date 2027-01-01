@@ -296,12 +296,12 @@ add_simp rightLoc_merge_locs;;
 let eapp_reassociated = prove
  (`!pt bpt pf bf.
       valid_lptree cmlG pt /\ ptree_head pt = (\nt'. grammar_NT
-        ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEapp /\
+        ((INL:MMLnonT->MMLnonT+num) nt')) nEapp /\
       real_fringe pt = MAP
         ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ## I)
         pf /\
       valid_lptree cmlG bpt /\ ptree_head bpt = (\nt'. grammar_NT
-        ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase /\
+        ((INL:MMLnonT->MMLnonT+num) nt')) nEbase /\
       real_fringe bpt = MAP
         ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ## I)
         bf ==>
@@ -310,12 +310,12 @@ let eapp_reassociated = prove
         leftLoc (ptree_loc bpt') = leftLoc (ptree_loc pt) /\
         rightLoc (ptree_loc pt') = rightLoc (ptree_loc bpt) /\
         ptree_head pt' = (\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-          gram_nEapp /\ ptree_head bpt' = (\nt'. grammar_NT
-          ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase /\ APPEND (real_fringe
-          bpt') (real_fringe pt') = MAP
+          nEapp /\ ptree_head bpt' = (\nt'. grammar_NT
+          ((INL:MMLnonT->MMLnonT+num) nt')) nEbase /\ APPEND (real_fringe bpt')
+          (real_fringe pt') = MAP
           ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ##
           I) (APPEND pf bf) /\
-        cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEapp) [pt; bpt] =
+        cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEapp) [pt; bpt] =
           left_insert1 bpt' pt')`,
   CHEAT_TAC);;
 
@@ -326,8 +326,7 @@ let leftmost_def,leftmost_ind = define_wf
   `MEASURE (\x0. parsetree_size (\x. 0) MMLnonT_size (\x. 0) x0)`
   `(leftmost (Lf s) = Lf s) /\
    (leftmost (Nd (n,l) args) =
-      if ~(args = []) /\ n = (INL:MMLnonT->MMLnonT+num) gram_nTbase then HD
-          args
+      if ~(args = []) /\ n = (INL:MMLnonT->MMLnonT+num) nTbase then HD args
       else match args with
             [] -> Nd (n,l) args
           | CONS h _ -> leftmost h)`;;
@@ -393,12 +392,12 @@ let left_insert2_FOLDL = prove
 let dtype_reassociated = prove
  (`!pt bpt pf bf.
       valid_lptree cmlG pt /\ ptree_head pt = (\nt'. grammar_NT
-        ((INL:MMLnonT->MMLnonT+num) nt')) gram_nDType /\
+        ((INL:MMLnonT->MMLnonT+num) nt')) nDType /\
       real_fringe pt = MAP
         ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ## I)
         pf /\
       valid_lptree cmlG bpt /\ ptree_head bpt = (\nt'. grammar_NT
-        ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp /\
+        ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp /\
       real_fringe bpt = MAP
         ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ## I)
         bf ==>
@@ -406,16 +405,16 @@ let dtype_reassociated = prove
         valid_lptree cmlG pt' /\ valid_lptree cmlG bpt' /\
         valid_lptree cmlG (leftmost pt') /\
         ptree_head (leftmost pt') = (\nt'. grammar_NT
-          ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp /\
+          ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp /\
         ptree_head pt' = (\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-          gram_nDType /\ ptree_head bpt' = (\nt'. grammar_NT
-          ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTbase /\ APPEND (real_fringe
-          bpt') (real_fringe pt') = MAP
+          nDType /\ ptree_head bpt' = (\nt'. grammar_NT
+          ((INL:MMLnonT->MMLnonT+num) nt')) nTbase /\ APPEND (real_fringe bpt')
+          (real_fringe pt') = MAP
           ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ##
           I) (APPEND pf bf) /\
         leftLoc (ptree_loc bpt') = leftLoc (ptree_loc pt) /\
         rightLoc (ptree_loc pt') = rightLoc (ptree_loc bpt) /\
-        cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nDType) [pt; bpt] =
+        cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nDType) [pt; bpt] =
           left_insert2 bpt' pt')`,
   CHEAT_TAC);;
 
@@ -511,13 +510,13 @@ let firstSet_respect_peg_eval_not_success = prove
 
 let eOR_wrongtok = prove
  (`~(peg_eval cmlPEG (CONS (tokens_RaiseT,loc) i0,peg_nt
-  ((INL:MMLnonT->MMLnonT+num) gram_nElogicOR) I) (peg_Success i r eo)) /\
+  ((INL:MMLnonT->MMLnonT+num) nElogicOR) I) (peg_Success i r eo)) /\
    ~(peg_eval cmlPEG (CONS (tokens_FnT,loc) i0,peg_nt
-     ((INL:MMLnonT->MMLnonT+num) gram_nElogicOR) I) (peg_Success i r eo)) /\
+     ((INL:MMLnonT->MMLnonT+num) nElogicOR) I) (peg_Success i r eo)) /\
    ~(peg_eval cmlPEG (CONS (tokens_CaseT,loc) i0,peg_nt
-     ((INL:MMLnonT->MMLnonT+num) gram_nElogicOR) I) (peg_Success i r eo)) /\
+     ((INL:MMLnonT->MMLnonT+num) nElogicOR) I) (peg_Success i r eo)) /\
    ~(peg_eval cmlPEG (CONS (tokens_IfT,loc) i0,peg_nt
-     ((INL:MMLnonT->MMLnonT+num) gram_nElogicOR) I) (peg_Success i r eo))`,
+     ((INL:MMLnonT->MMLnonT+num) nElogicOR) I) (peg_Success i r eo))`,
   CHEAT_TAC);;
 
 let peg_eval_seqempty = prove
@@ -543,224 +542,224 @@ let nestoppers_def = new_definition
         ,tokens_HandleT,tokens_OrelseT,
                   tokens_AlphaT (implode "before")} UNION
                  firstSet cmlG [(\nt'. grammar_NT
-                   ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+                   ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                  firstSet cmlG [(\nt'. grammar_NT
-                   ((INL:MMLnonT->MMLnonT+num) nt')) gram_nRelOps] UNION
+                   ((INL:MMLnonT->MMLnonT+num) nt')) nRelOps] UNION
                  firstSet cmlG [(\nt'. grammar_NT
-                   ((INL:MMLnonT->MMLnonT+num) nt')) gram_nListOps] UNION
+                   ((INL:MMLnonT->MMLnonT+num) nt')) nListOps] UNION
                  firstSet cmlG [(\nt'. grammar_NT
-                   ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps] UNION
+                   ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps] UNION
                  firstSet cmlG [(\nt'. grammar_NT
-                   ((INL:MMLnonT->MMLnonT+num) nt')) gram_nCompOps] UNION
+                   ((INL:MMLnonT->MMLnonT+num) nt')) nCompOps] UNION
                  firstSet cmlG [(\nt'. grammar_NT
-                   ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase] UNION
-                   firstSet cmlG [(\nt'. grammar_NT
-                   ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])`;;
+                   ((INL:MMLnonT->MMLnonT+num) nt')) nEbase] UNION firstSet
+                   cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                   nTyOp])`;;
 
 let stoppers_def = new_definition
   `pegComplete_stoppers x1 =
      match x1 with
-       gram_nAndFDecls -> nestoppers DELETE tokens_AndT
-     | gram_nDconstructor ->
+       nAndFDecls -> nestoppers DELETE tokens_AndT
+     | nDconstructor ->
         UNIV DIFF ({tokens_StarT,tokens_OfT,tokens_ArrowT,tokens_LparT}
           UNION firstSet cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num)
-          nt')) gram_nTyOp] UNION
+          nt')) nTyOp] UNION
                    {tokens_TyvarT s | T})
-     | gram_nDecl ->
+     | nDecl ->
         nestoppers DIFF ({tokens_BarT,tokens_StarT,tokens_AndT,tokens_OfT}
           UNION {tokens_TyvarT s | T})
-     | gram_nDecls ->
+     | nDecls ->
         nestoppers DIFF
         ({tokens_BarT,tokens_StarT,tokens_AndT,tokens_SemicolonT,tokens_FunT
           ,tokens_ValT,tokens_DatatypeT,tokens_OfT,tokens_ExceptionT,
           tokens_TypeT,tokens_LocalT,tokens_StructureT} UNION {tokens_TyvarT
             s | T})
-     | gram_nDType -> UNIV DIFF firstSet cmlG [(\nt'. grammar_NT
-       ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp]
-     | gram_nDtypeCons ->
+     | nDType -> UNIV DIFF firstSet cmlG [(\nt'. grammar_NT
+       ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp]
+     | nDtypeCons ->
         UNIV DIFF
           ({tokens_ArrowT,tokens_BarT,tokens_StarT,tokens_OfT,tokens_LparT}
           UNION firstSet cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num)
-          nt')) gram_nTyOp] UNION
+          nt')) nTyOp] UNION
                    {tokens_TyvarT s | T})
-     | gram_nDtypeDecl ->
+     | nDtypeDecl ->
         UNIV DIFF
           ({tokens_ArrowT,tokens_BarT,tokens_StarT,tokens_OfT,tokens_LparT}
           UNION firstSet cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num)
-          nt')) gram_nTyOp] UNION
+          nt')) nTyOp] UNION
                    {tokens_TyvarT s | T})
-     | gram_nDtypeDecls ->
+     | nDtypeDecls ->
         UNIV DIFF
           ({tokens_AndT,tokens_ArrowT,tokens_BarT,tokens_StarT,tokens_OfT
           ,tokens_LparT} UNION {tokens_TyvarT s | T} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])
-     | gram_nE -> nestoppers
-     | gram_nEadd ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp])
+     | nE -> nestoppers
+     | nEadd ->
         UNIV DIFF (firstSet cmlG [(\nt'. grammar_NT
-          ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+          ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase])
-     | gram_nEapp -> UNIV DIFF firstSet cmlG [(\nt'. grammar_NT
-       ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase]
-     | gram_nEbefore ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nEbase])
+     | nEapp -> UNIV DIFF firstSet cmlG [(\nt'. grammar_NT
+       ((INL:MMLnonT->MMLnonT+num) nt')) nEbase]
+     | nEbefore ->
         UNIV DIFF ({tokens_AlphaT (implode "before")} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nCompOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nCompOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nRelOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nRelOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nListOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nListOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase])
-     | gram_nEcomp ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nEbase])
+     | nEcomp ->
         UNIV DIFF (firstSet cmlG [(\nt'. grammar_NT
-          ((INL:MMLnonT->MMLnonT+num) nt')) gram_nCompOps] UNION
+          ((INL:MMLnonT->MMLnonT+num) nt')) nCompOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nRelOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nRelOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nListOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nListOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase])
-     | gram_nEhandle -> nestoppers
-     | gram_nElist1 -> nestoppers DELETE tokens_CommaT
-     | gram_nElist2 -> nestoppers DELETE tokens_CommaT
-     | gram_nElistop -> UNIV DIFF (firstSet cmlG [(\nt'. grammar_NT
-       ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nEbase])
+     | nEhandle -> nestoppers
+     | nElist1 -> nestoppers DELETE tokens_CommaT
+     | nElist2 -> nestoppers DELETE tokens_CommaT
+     | nElistop -> UNIV DIFF (firstSet cmlG [(\nt'. grammar_NT
+       ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                               firstSet cmlG [(\nt'. grammar_NT
-                                ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps]
+                                ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps]
                                 UNION
                               firstSet cmlG [(\nt'. grammar_NT
-                                ((INL:MMLnonT->MMLnonT+num) nt'))
-                                gram_nListOps] UNION
+                                ((INL:MMLnonT->MMLnonT+num) nt')) nListOps]
+                                UNION
                               firstSet cmlG [(\nt'. grammar_NT
-                                ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase])
-     | gram_nElogicAND ->
+                                ((INL:MMLnonT->MMLnonT+num) nt')) nEbase])
+     | nElogicAND ->
         UNIV DIFF
           ({tokens_AndalsoT,tokens_ColonT,tokens_ArrowT,tokens_AlphaT (implode
           "before")} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nCompOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nCompOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nRelOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nRelOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nListOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nListOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase] UNION
-                     firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])
-     | gram_nElogicOR ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nEbase] UNION firstSet
+                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nTyOp])
+     | nElogicOR ->
         UNIV DIFF
           ({tokens_AndalsoT,tokens_ColonT,tokens_ArrowT,tokens_OrelseT
           ,tokens_AlphaT (implode "before")} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nCompOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nCompOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nRelOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nRelOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nListOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nListOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase] UNION
-                     firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])
-     | gram_nEmult ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nEbase] UNION firstSet
+                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nTyOp])
+     | nEmult ->
         UNIV DIFF (firstSet cmlG [(\nt'. grammar_NT
-          ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase] UNION
+          ((INL:MMLnonT->MMLnonT+num) nt')) nEbase] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps])
-     | gram_nErel ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps])
+     | nErel ->
         UNIV DIFF (firstSet cmlG [(\nt'. grammar_NT
-          ((INL:MMLnonT->MMLnonT+num) nt')) gram_nRelOps] UNION
+          ((INL:MMLnonT->MMLnonT+num) nt')) nRelOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nListOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nListOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase])
-     | gram_nEseq -> nestoppers DELETE tokens_SemicolonT
-     | gram_nEtyped ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nEbase])
+     | nEseq -> nestoppers DELETE tokens_SemicolonT
+     | nEtyped ->
         UNIV DIFF ({tokens_ColonT,tokens_ArrowT,tokens_AlphaT (implode
           "before")} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nCompOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nCompOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nListOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nListOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nRelOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nRelOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nMultOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nMultOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nAddOps] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nAddOps] UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase] UNION
-                     firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])
-     | gram_nFDecl -> nestoppers
-     | gram_nLetDec -> nestoppers DELETE tokens_AndT
-     | gram_nLetDecs -> nestoppers DIFF
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nEbase] UNION firstSet
+                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nTyOp])
+     | nFDecl -> nestoppers
+     | nLetDec -> nestoppers DELETE tokens_AndT
+     | nLetDecs -> nestoppers DIFF
        {tokens_AndT,tokens_FunT,tokens_ValT,tokens_SemicolonT}
-     | gram_nNonETopLevelDecs -> {}
-     | gram_nOptTypEqn ->
+     | nNonETopLevelDecs -> {}
+     | nOptTypEqn ->
         UNIV DIFF ({tokens_ArrowT,tokens_StarT,tokens_EqualsT} UNION
           firstSet cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-          gram_nTyOp])
-     | gram_nPcons ->
+          nTyOp])
+     | nPcons ->
         UNIV DIFF
           ({tokens_LparT,tokens_UnderbarT,tokens_LbrackT,tokens_SymbolT
           (implode "::"),tokens_OpT} UNION
                    {tokens_IntT i | T} UNION {tokens_StringT s | T} UNION
                      {tokens_CharT c | T} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nV] UNION firstSet
-                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-                     gram_nConstructorName])
-     | gram_nPas ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nV] UNION firstSet cmlG
+                     [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nConstructorName])
+     | nPas ->
         UNIV DIFF
           ({tokens_LparT,tokens_UnderbarT,tokens_LbrackT,tokens_SymbolT
           (implode "::"),tokens_AsT,tokens_OpT} UNION
                    {tokens_IntT i | T} UNION {tokens_StringT s | T} UNION
                      {tokens_CharT c | T} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nV] UNION firstSet
-                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-                     gram_nConstructorName])
-     | gram_nPConApp ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nV] UNION firstSet cmlG
+                     [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nConstructorName])
+     | nPConApp ->
         UNIV DIFF ({tokens_LparT,tokens_UnderbarT,tokens_LbrackT,tokens_OpT}
           UNION {tokens_IntT i | T} UNION
                    {tokens_StringT s | T} UNION {tokens_CharT c | T} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nV] UNION firstSet
-                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-                     gram_nConstructorName])
-     | gram_nPapp ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nV] UNION firstSet cmlG
+                     [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nConstructorName])
+     | nPapp ->
         UNIV DIFF ({tokens_LparT,tokens_UnderbarT,tokens_LbrackT,tokens_OpT}
           UNION {tokens_IntT i | T} UNION
                    {tokens_StringT s | T} UNION {tokens_CharT c | T} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nV] UNION firstSet
-                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-                     gram_nConstructorName])
-     | gram_nPattern ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nV] UNION firstSet cmlG
+                     [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nConstructorName])
+     | nPattern ->
         UNIV DIFF
           ({tokens_LparT,tokens_UnderbarT,tokens_LbrackT,tokens_ColonT
           ,tokens_ArrowT,tokens_StarT,tokens_AsT,tokens_OpT} UNION
@@ -769,10 +768,10 @@ let stoppers_def = new_definition
                    {tokens_IntT i | T} UNION {tokens_StringT s | T} UNION
                      {tokens_CharT c | T} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nV] UNION firstSet
-                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-                     gram_nConstructorName])
-     | gram_nPatternList ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nV] UNION firstSet cmlG
+                     [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nConstructorName])
+     | nPatternList ->
         UNIV DIFF
           ({tokens_CommaT,tokens_LparT,tokens_UnderbarT,tokens_LbrackT
           ,tokens_ColonT,tokens_ArrowT,tokens_StarT,tokens_AsT,
@@ -782,68 +781,64 @@ let stoppers_def = new_definition
                    {tokens_IntT i | T} UNION {tokens_StringT s | T} UNION
                      {tokens_CharT c | T} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nV] UNION firstSet
-                     cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-                     gram_nConstructorName])
-     | gram_nPbaseList1 -> UNIV DIFF firstSet cmlG [(\nt'. grammar_NT
-       ((INL:MMLnonT->MMLnonT+num) nt')) gram_nPbase]
-     | gram_nPE -> nestoppers
-     | gram_nPEs -> nestoppers
-     | gram_nPEsfx -> nestoppers
-     | gram_nPType -> UNIV DIFF ({tokens_StarT} UNION firstSet cmlG [(\nt'.
-       grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])
-     | gram_nSpecLine ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nV] UNION firstSet cmlG
+                     [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
+                     nConstructorName])
+     | nPbaseList1 -> UNIV DIFF firstSet cmlG [(\nt'. grammar_NT
+       ((INL:MMLnonT->MMLnonT+num) nt')) nPbase]
+     | nPE -> nestoppers
+     | nPEs -> nestoppers
+     | nPEsfx -> nestoppers
+     | nPType -> UNIV DIFF ({tokens_StarT} UNION firstSet cmlG [(\nt'.
+       grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp])
+     | nSpecLine ->
         UNIV DIFF
           ({tokens_ArrowT,tokens_AndT,tokens_BarT,tokens_StarT,tokens_OfT
           ,tokens_EqualsT,tokens_LparT} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp] UNION
                      {tokens_TyvarT s | T})
-     | gram_nSpecLineList ->
+     | nSpecLineList ->
         UNIV DIFF
           ({tokens_ValT,tokens_DatatypeT,tokens_TypeT,tokens_ExceptionT
           ,tokens_SemicolonT,
                     tokens_ArrowT,tokens_AndT,tokens_BarT,tokens_StarT
                       ,tokens_OfT,tokens_EqualsT,tokens_LparT} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp] UNION
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp] UNION
                      {tokens_TyvarT s | T})
-     | gram_nTbaseList ->
+     | nTbaseList ->
         UNIV DIFF ({tokens_LparT} UNION firstSet cmlG [(\nt'. grammar_NT
-          ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp] UNION {tokens_TyvarT s
-          | T})
-     | gram_nTopLevelDecs -> {}
-     | gram_nType -> UNIV DIFF ({tokens_ArrowT,tokens_StarT} UNION firstSet
-       cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])
-     | gram_nTypeAbbrevDec ->
+          ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp] UNION {tokens_TyvarT s | T})
+     | nTopLevelDecs -> {}
+     | nType -> UNIV DIFF ({tokens_ArrowT,tokens_StarT} UNION firstSet cmlG
+       [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp])
+     | nTypeAbbrevDec ->
         UNIV DIFF ({tokens_ArrowT,tokens_StarT} UNION firstSet cmlG [(\nt'.
-          grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])
-     | gram_nTypeDec ->
+          grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp])
+     | nTypeDec ->
         UNIV DIFF
           ({tokens_AndT,tokens_ArrowT,tokens_StarT,tokens_BarT,tokens_OfT
           ,tokens_LparT} UNION {tokens_TyvarT s | T} UNION
                    firstSet cmlG [(\nt'. grammar_NT
-                     ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTyOp])
-     | gram_nTypeList1 ->
+                     ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp])
+     | nTypeList1 ->
         UNIV DIFF ({tokens_CommaT,tokens_ArrowT,tokens_StarT} UNION firstSet
-          cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-          gram_nTyOp])
-     | gram_nTypeList2 ->
+          cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp])
+     | nTypeList2 ->
         UNIV DIFF ({tokens_CommaT,tokens_ArrowT,tokens_StarT} UNION firstSet
-          cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-          gram_nTyOp])
-     | gram_nTyVarList -> {tokens_RparT}
-     | gram_nOptionalSignatureAscription -> UNIV DELETE tokens_SealT
+          cmlG [(\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) nTyOp])
+     | nTyVarList -> {tokens_RparT}
+     | nOptionalSignatureAscription -> UNIV DELETE tokens_SealT
      | _ -> UNIV`;;
 
 (* HOL4 pegCompleteScript.sml:897: ML code, not ported *)
 
 
 let left_insert1_mkNd = prove
- (`left_insert1 pt1 (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEapp) [pt2])
-  =
-   cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEapp) [cmlPEG_mkNd
-     ((INL:MMLnonT->MMLnonT+num) gram_nEapp) [pt1]; pt2]`,
+ (`left_insert1 pt1 (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEapp) [pt2]) =
+   cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEapp) [cmlPEG_mkNd
+     ((INL:MMLnonT->MMLnonT+num) nEapp) [pt1]; pt2]`,
   CHEAT_TAC);;
 
 let eapp_complete = prove
@@ -860,27 +855,25 @@ let eapp_complete = prove
            ((INL:MMLnonT->MMLnonT+num) N) I) (peg_Success sfx' [pt'] eo))) /\
     (!pt' sfx'.
        valid_lptree cmlG pt' /\ ptree_head pt' = (\nt'. grammar_NT
-         ((INL:MMLnonT->MMLnonT+num) nt')) gram_nEbase /\
+         ((INL:MMLnonT->MMLnonT+num) nt')) nEbase /\
        real_fringe pt' = MAP
          ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ##
          I) master /\
-       (~(sfx' = []) ==> FST (HD sfx') IN pegComplete_stoppers gram_nEbase)
-         ==>
+       (~(sfx' = []) ==> FST (HD sfx') IN pegComplete_stoppers nEbase) ==>
        (?eo.
        peg_eval cmlPEG (APPEND master sfx',peg_nt
-         ((INL:MMLnonT->MMLnonT+num) gram_nEbase) I)
+         ((INL:MMLnonT->MMLnonT+num) nEbase) I)
                 (peg_Success sfx' [pt'] eo))) ==>
      (!pfx apt sfx.
        IS_SUFFIX master pfx /\ valid_lptree cmlG apt /\
        ptree_head apt = (\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-         gram_nEapp /\ real_fringe apt = MAP
+         nEapp /\ real_fringe apt = MAP
          ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ##
          I) pfx /\
-       (~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers gram_nEapp) ==>
+       (~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers nEapp) ==>
        (?eo.
          peg_eval cmlPEG (APPEND pfx sfx,peg_nt
-           ((INL:MMLnonT->MMLnonT+num) gram_nEapp) I) (peg_Success sfx [apt]
-           eo)))`,
+           ((INL:MMLnonT->MMLnonT+num) nEapp) I) (peg_Success sfx [apt] eo)))`,
   CHEAT_TAC);;
 
 let peg_respects_firstSets' = prove
@@ -890,18 +883,18 @@ let peg_respects_firstSets' = prove
   CHEAT_TAC);;
 
 let nUQConstructorName_input_monotone = prove
- (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num)
-  gram_nUQConstructorName) I) (peg_Success i r eo) ==>
+ (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nUQConstructorName)
+  I) (peg_Success i r eo) ==>
    peg_eval cmlPEG (APPEND i0 sfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nUQConstructorName) I)
+     nUQConstructorName) I)
      (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
 let nConstructorName_input_monotone = prove
- (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num)
-  gram_nConstructorName) I) (peg_Success i r eo) ==>
+ (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nConstructorName) I)
+  (peg_Success i r eo) ==>
    peg_eval cmlPEG (APPEND i0 sfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nConstructorName) I)
+     nConstructorName) I)
      (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
@@ -910,49 +903,49 @@ let nConstructorName_input_monotone = prove
 
 let nConstructorName_NONE_input_monotone = prove
  (`peg_eval cmlPEG (CONS (tk,l) i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-  gram_nConstructorName) I) (peg_Failure fl fe) ==>
+  nConstructorName) I) (peg_Failure fl fe) ==>
    peg_eval cmlPEG
             (CONS (tk,l) (APPEND i sfx),peg_nt ((INL:MMLnonT->MMLnonT+num)
-              gram_nConstructorName) I)
+              nConstructorName) I)
             (peg_Failure fl fe)`,
   CHEAT_TAC);;
 
 let nV_input_monotone = prove
- (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nV) I)
-  (peg_Success i r eo) ==>
-   peg_eval cmlPEG (APPEND i0 sfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nV) I) (peg_Success (APPEND i sfx) r eo)`,
+ (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nV) I) (peg_Success i
+  r eo) ==>
+   peg_eval cmlPEG (APPEND i0 sfx,peg_nt ((INL:MMLnonT->MMLnonT+num) nV)
+     I) (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
 let nV_NONE_input_monotone = prove
- (`peg_eval cmlPEG (CONS (tk,l) i0,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nV)
-  I) (peg_Failure fl fe) ==>
+ (`peg_eval cmlPEG (CONS (tk,l) i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nV) I)
+  (peg_Failure fl fe) ==>
    peg_eval cmlPEG (CONS (tk,l) (APPEND i0 sfx),peg_nt
-     ((INL:MMLnonT->MMLnonT+num) gram_nV) I) (peg_Failure fl fe)`,
+     ((INL:MMLnonT->MMLnonT+num) nV) I) (peg_Failure fl fe)`,
   CHEAT_TAC);;
 
 let nOpID_input_monotone = prove
- (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nOpID) I)
+ (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nOpID) I)
   (peg_Success i r eo) ==>
    peg_eval cmlPEG (APPEND i0 sfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nOpID) I) (peg_Success (APPEND i sfx) r eo)`,
+     nOpID) I) (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
 let nUQTyOp_input_monotone = prove
- (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nUQTyOp) I)
+ (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nUQTyOp) I)
   (peg_Success i r eo) ==>
    peg_eval cmlPEG (APPEND i0 sfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nUQTyOp) I) (peg_Success (APPEND i sfx) r eo)`,
+     nUQTyOp) I) (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
 (* HOL4 pegCompleteScript.sml:1085-1086: a theorem that HOL4 states as the
    value of an ML expression: nUQTyOp_input_monotone' *)
 
 let nTyOp_input_monotone = prove
- (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nTyOp) I)
+ (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nTyOp) I)
   (peg_Success i r eo) ==>
    peg_eval cmlPEG (APPEND i0 sfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nTyOp) I) (peg_Success (APPEND i sfx) r eo)`,
+     nTyOp) I) (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
 (* HOL4 pegCompleteScript.sml:1102-1103: a theorem that HOL4 states as the
@@ -960,19 +953,19 @@ let nTyOp_input_monotone = prove
 
 let nTyOplist_input_monotone = prove
  (`!pts res i0 i sfx.
-     peg_eval_list cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nTyOp)
-       I) (i,pts,res) /\
-     (i = [] /\ ~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers
-       gram_nDType) ==>
+     peg_eval_list cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nTyOp) I)
+       (i,pts,res) /\
+     (i = [] /\ ~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers nDType)
+       ==>
      (?res'.
        peg_eval_list cmlPEG (APPEND i0 sfx,peg_nt
-         ((INL:MMLnonT->MMLnonT+num) gram_nTyOp) I) (APPEND i sfx,pts,res'))`,
+         ((INL:MMLnonT->MMLnonT+num) nTyOp) I) (APPEND i sfx,pts,res'))`,
   CHEAT_TAC);;
 
 (* [local] *)
 let peg_eval_TyOp_LparT = prove
  (`peg_eval cmlPEG (CONS (tokens_LparT,loc) i0,peg_nt
-  ((INL:MMLnonT->MMLnonT+num) gram_nTyOp) I) (peg_Success i r eo) <=> F`,
+  ((INL:MMLnonT->MMLnonT+num) nTyOp) I) (peg_Success i r eo) <=> F`,
   CHEAT_TAC);;
 add_simp peg_eval_TyOp_LparT;;
 
@@ -982,9 +975,7 @@ add_simp peg_eval_TyOp_LparT;;
 (* Type_input_monotone *)
 let type_input_monotone = prove
  (`!N i0 i r sfx eo.
-     N IN
-       {gram_nTypeList2,gram_nTypeList1,gram_nType,gram_nPType,gram_nDType
-       ,gram_nTbase} /\
+     N IN {nTypeList2,nTypeList1,nType,nPType,nDType,nTbase} /\
      (~(i = []) ==> FST (HD i) IN pegComplete_stoppers N) /\
      (i = [] /\ ~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers N) /\
      peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) N) I)
@@ -995,31 +986,30 @@ let type_input_monotone = prove
 
 (* [local] *)
 let Pattern_nV_nCons = prove
- (`peg_eval cmlPEG (i,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nV) I)
-  (peg_Success j r eo) /\
-   (~(j = []) ==> FST (HD j) IN pegComplete_stoppers gram_nPcons) ==>
+ (`peg_eval cmlPEG (i,peg_nt ((INL:MMLnonT->MMLnonT+num) nV) I) (peg_Success j
+  r eo) /\
+   (~(j = []) ==> FST (HD j) IN pegComplete_stoppers nPcons) ==>
    (?r1 eo1.
-     peg_eval cmlPEG (i,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nPcons) I)
+     peg_eval cmlPEG (i,peg_nt ((INL:MMLnonT->MMLnonT+num) nPcons) I)
        (peg_Success j r1 eo1))`,
   CHEAT_TAC);;
 
 (* Pattern_input_monotone0[local] *)
 let pattern_input_monotone0 = prove
  (`!N i0 rlist b i r l sfx eo res.
-     (N IN
-       {gram_nPbase,gram_nPtuple,gram_nPattern,gram_nPapp,gram_nPatternList
-       ,gram_nPas,gram_nPcons,gram_nV} /\ ~b /\
+     (N IN {nPbase,nPtuple,nPattern,nPapp,nPatternList,nPas,nPcons,nV} /\ ~b
+       /\
       (~(i = []) ==> FST (HD i) IN pegComplete_stoppers N) /\
       (i = [] /\ ~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers N) /\
       peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) N) I)
         (peg_Success i r eo) ==>
       peg_eval cmlPEG (APPEND i0 sfx,peg_nt ((INL:MMLnonT->MMLnonT+num) N)
         I) (peg_Success (APPEND i sfx) r eo)) /\
-     (N = gram_nPbase /\ b /\
+     (N = nPbase /\ b /\
       (~(i = []) ==> ~(FST (HD i) IN firstSet cmlG [(\nt'. grammar_NT
-        ((INL:MMLnonT->MMLnonT+num) nt')) gram_nPbase])) /\
+        ((INL:MMLnonT->MMLnonT+num) nt')) nPbase])) /\
       (i = [] /\ ~(sfx = []) ==> ~(FST (HD sfx) IN firstSet cmlG [(\nt'.
-        grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) gram_nPbase])) /\
+        grammar_NT ((INL:MMLnonT->MMLnonT+num) nt')) nPbase])) /\
       peg_eval_list cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) N) I)
         (i,rlist,l,res) ==>
       (?res'.
@@ -1032,14 +1022,14 @@ let pattern_input_monotone =
 
 let extend_Pbase_list = prove
  (`!results pfx sfx sfx' result e eo.
-     peg_eval_list cmlPEG (pfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-       gram_nPbase) I) ([],results,e) /\
-     peg_eval cmlPEG (sfx,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nPbase) I)
+     peg_eval_list cmlPEG (pfx,peg_nt ((INL:MMLnonT->MMLnonT+num) nPbase) I)
+       ([],results,e) /\
+     peg_eval cmlPEG (sfx,peg_nt ((INL:MMLnonT->MMLnonT+num) nPbase) I)
        (peg_Success sfx' result eo) /\
      (~(sfx' = []) ==> ~(FST (HD sfx') IN firstSet cmlG [(\nt'. grammar_NT
-       ((INL:MMLnonT->MMLnonT+num) nt')) gram_nPbase])) ==>
+       ((INL:MMLnonT->MMLnonT+num) nt')) nPbase])) ==>
      (?e'. peg_eval_list cmlPEG (APPEND pfx sfx,peg_nt
-       ((INL:MMLnonT->MMLnonT+num) gram_nPbase) I)
+       ((INL:MMLnonT->MMLnonT+num) nPbase) I)
                         (sfx',APPEND results [result],e'))`,
   CHEAT_TAC);;
 
@@ -1057,59 +1047,57 @@ let papp_complete = prove
           N) I) (peg_Success sfx' [pt'] eo))) /\
    (!pt' sfx'.
       valid_lptree cmlG pt' /\ ptree_head pt' = (\nt'. grammar_NT
-        ((INL:MMLnonT->MMLnonT+num) nt')) gram_nConstructorName /\
+        ((INL:MMLnonT->MMLnonT+num) nt')) nConstructorName /\
       real_fringe pt' = MAP
         ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ## I)
         master ==>
       (?eo.
         peg_eval cmlPEG (APPEND master sfx',peg_nt
-          ((INL:MMLnonT->MMLnonT+num) gram_nConstructorName) I)
+          ((INL:MMLnonT->MMLnonT+num) nConstructorName) I)
                  (peg_Success sfx' [pt'] eo))) ==>
    (!pfx accpt sfx.
      pfx <<= master /\
      valid_lptree cmlG accpt /\ ptree_head accpt = (\nt'. grammar_NT
-       ((INL:MMLnonT->MMLnonT+num) nt')) gram_nPConApp /\
+       ((INL:MMLnonT->MMLnonT+num) nt')) nPConApp /\
      real_fringe accpt = MAP
        ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ## I)
        pfx /\
-     (~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers gram_nPConApp)
-       ==>
+     (~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers nPConApp) ==>
      (?cpt i bpts eo e.
         peg_eval cmlPEG
                  (APPEND pfx sfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-                   gram_nConstructorName) I)
+                   nConstructorName) I)
                  (peg_Success i [cpt] eo) /\
-        peg_eval_list cmlPEG (i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-          gram_nPbase) I) (sfx,bpts,e) /\
+        peg_eval_list cmlPEG (i,peg_nt ((INL:MMLnonT->MMLnonT+num) nPbase)
+          I) (sfx,bpts,e) /\
         accpt =
-        FOLDL (\pcpt bpt. cmlPEG_bindNT0 gram_nPConApp [pcpt; bpt])
-              (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nPConApp)
-                [cpt]) (FLAT bpts)))`,
+        FOLDL (\pcpt bpt. cmlPEG_bindNT0 nPConApp [pcpt; bpt])
+              (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nPConApp) [cpt])
+                (FLAT bpts)))`,
   CHEAT_TAC);;
 
 let leftmost_mkNd_DType = prove
- (`leftmost (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nDType) (CONS c
-  cs)) = leftmost c`,
+ (`leftmost (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nDType) (CONS c cs)) =
+  leftmost c`,
   CHEAT_TAC);;
 add_simp leftmost_mkNd_DType;;
 
 let leftmost_mkNd_Tbase = prove
- (`leftmost (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nTbase) (CONS x
-  xs)) = x`,
+ (`leftmost (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nTbase) (CONS x xs)) = x`,
   CHEAT_TAC);;
 add_simp leftmost_mkNd_Tbase;;
 
 let leftmost_FOLDL = prove
- (`leftmost (FOLDL (\a b. cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nDType)
-  [a; b]) acc args) =
+ (`leftmost (FOLDL (\a b. cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nDType) [a;
+  b]) acc args) =
     leftmost acc`,
   CHEAT_TAC);;
 
 let left_insert2_mkNd = prove
- (`left_insert2 bpt (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nDType)
+ (`left_insert2 bpt (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nDType)
   [cmlPEG_mkNd n [sub]]) =
-   cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nDType) [cmlPEG_mkNd
-     ((INL:MMLnonT->MMLnonT+num) gram_nDType) [bpt]; sub]`,
+   cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nDType) [cmlPEG_mkNd
+     ((INL:MMLnonT->MMLnonT+num) nDType) [bpt]; sub]`,
   CHEAT_TAC);;
 add_simp left_insert2_mkNd;;
 
@@ -1127,26 +1115,25 @@ let dtype_complete = prove
           N) I) (peg_Success sfx' [pt'] eo))) /\
    (!pt' sfx'.
       valid_lptree cmlG pt' /\ ptree_head pt' = (\nt'. grammar_NT
-        ((INL:MMLnonT->MMLnonT+num) nt')) gram_nTbase /\
+        ((INL:MMLnonT->MMLnonT+num) nt')) nTbase /\
       real_fringe pt' = MAP
         ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ## I)
         master /\
-      (~(sfx' = []) ==> FST (HD sfx') IN pegComplete_stoppers gram_nEbase)
-        ==>
+      (~(sfx' = []) ==> FST (HD sfx') IN pegComplete_stoppers nEbase) ==>
       (?eo.
         peg_eval cmlPEG (APPEND master sfx',peg_nt
-          ((INL:MMLnonT->MMLnonT+num) gram_nTbase) I)
+          ((INL:MMLnonT->MMLnonT+num) nTbase) I)
                  (peg_Success sfx' [pt'] eo))) ==>
    (!pfx apt sfx.
      IS_SUFFIX master pfx /\ valid_lptree cmlG apt /\
      ptree_head apt = (\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-       gram_nDType /\ real_fringe apt = MAP
+       nDType /\ real_fringe apt = MAP
        ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol) ## I)
        pfx /\
-     (~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers gram_nDType) ==>
+     (~(sfx = []) ==> FST (HD sfx) IN pegComplete_stoppers nDType) ==>
      (?eo.
        peg_eval cmlPEG (APPEND pfx sfx,peg_nt ((INL:MMLnonT->MMLnonT+num)
-         gram_nDType) I) (peg_Success sfx [apt] eo)))`,
+         nDType) I) (peg_Success sfx [apt] eo)))`,
   CHEAT_TAC);;
 
 (* could generalise this slightly: allowing for nullable seps, but this would
@@ -1220,8 +1207,8 @@ add_simp pmap_EQ;;
 let ptPapply0_FOLDL = prove
  (`!l a pt.
      ptPapply0 a (APPEND l [pt]) =
-     [cmlPEG_bindNT0 gram_nPapp [FOLDL (\pcpt bpt. cmlPEG_bindNT0
-       gram_nPConApp [pcpt; bpt]) a l;
+     [cmlPEG_bindNT0 nPapp [FOLDL (\pcpt bpt. cmlPEG_bindNT0 nPConApp [pcpt;
+       bpt]) a l;
                      pt]]`,
   CHEAT_TAC);;
 

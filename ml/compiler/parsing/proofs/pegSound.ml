@@ -119,52 +119,52 @@ add_simp FADISJ_EQ_IMP';;
 let peg_eval_TypeDec_wrongtok = prove
  (`~(FST tk = tokens_DatatypeT) ==>
       ~(peg_eval cmlPEG (CONS tk i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-        gram_nTypeDec) f) (peg_Success i' r eo))`,
+        nTypeDec) f) (peg_Success i' r eo))`,
   CHEAT_TAC);;
 
 let peg_eval_TypeAbbrevDec_wrongtok = prove
  (`~(FST tk = tokens_TypeT) ==>
       ~(peg_eval cmlPEG (CONS tk i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-        gram_nTypeAbbrevDec) f) (peg_Success i' r eo))`,
+        nTypeAbbrevDec) f) (peg_Success i' r eo))`,
   CHEAT_TAC);;
 
 let peg_eval_Structure_wrongtok = prove
  (`~(FST tk = tokens_StructureT) ==>
      ~(peg_eval cmlPEG (CONS tk i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-       gram_nStructure) f) (peg_Success i' r e0))`,
+       nStructure) f) (peg_Success i' r e0))`,
   CHEAT_TAC);;
 
 
 let peg_eval_LetDec_wrongtok = prove
  (`FST tk = tokens_SemicolonT ==>
    ~(peg_eval cmlPEG (CONS tk i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nLetDec) f) (peg_Success i' r eo))`,
+     nLetDec) f) (peg_Success i' r eo))`,
   CHEAT_TAC);;
 
 let peg_eval_nUQConstructor_wrongtok = prove
  (`(!s. ~(FST t = tokens_AlphaT s)) ==>
     ~(peg_eval cmlPEG (CONS t i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-      gram_nUQConstructorName) f) (peg_Success i' r eo))`,
+      nUQConstructorName) f) (peg_Success i' r eo))`,
   CHEAT_TAC);;
 
 let peg_eval_nConstructor_wrongtok = prove
  (`(!s. ~(FST t = tokens_AlphaT s)) /\ (!s1 s2. ~(FST t = tokens_LongidT s1
   s2)) ==>
    ~(peg_eval cmlPEG (CONS t i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nConstructorName) f) (peg_Success i' r eo))`,
+     nConstructorName) f) (peg_Success i' r eo))`,
   CHEAT_TAC);;
 
 let peg_eval_nV_wrongtok = prove
  (`(!s. ~(FST t = tokens_AlphaT s)) /\ (!s. ~(FST t = tokens_SymbolT s)) ==>
-    ~(peg_eval cmlPEG (CONS t i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-      gram_nV) f) (peg_Success i' r eo))`,
+    ~(peg_eval cmlPEG (CONS t i,peg_nt ((INL:MMLnonT->MMLnonT+num) nV) f)
+      (peg_Success i' r eo))`,
   CHEAT_TAC);;
 
 let peg_eval_nFQV_wrongtok = prove
  (`(!s. ~(FST t = tokens_AlphaT s)) /\ (!s. ~(FST t = tokens_SymbolT s)) /\
    (!s1 s2. ~(FST t = tokens_LongidT s1 s2)) ==>
-   ~(peg_eval cmlPEG (CONS t i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nFQV) f) (peg_Success i' r eo))`,
+   ~(peg_eval cmlPEG (CONS t i,peg_nt ((INL:MMLnonT->MMLnonT+num) nFQV) f)
+     (peg_Success i' r eo))`,
   CHEAT_TAC);;
 
 let peg_eval_rpt_never_NONE = prove
@@ -300,8 +300,8 @@ add_simp MAP_TK_11;;
 
 let peg_eval_nTyOp_wrongtok = prove
  (`FST tk = tokens_LparT ==>
-   ~(peg_eval cmlPEG (CONS tk i,peg_nt ((INL:MMLnonT->MMLnonT+num)
-     gram_nTyOp) f) (peg_Success i' r eo))`,
+   ~(peg_eval cmlPEG (CONS tk i,peg_nt ((INL:MMLnonT->MMLnonT+num) nTyOp)
+     f) (peg_Success i' r eo))`,
   CHEAT_TAC);;
 
 let peg_EbaseParen_sound = prove
@@ -319,7 +319,7 @@ let peg_EbaseParen_sound = prove
              (grammar_TOK ## I) i))) ==>
       (?pt.
         pts = [pt] /\ ptree_head pt = grammar_NT ((INL:MMLnonT->MMLnonT+num)
-          gram_nEbase) /\
+          nEbase) /\
         valid_lptree cmlG pt /\
         MAP (grammar_TOK ## I) i0 = APPEND (real_fringe pt) (MAP
           (grammar_TOK ## I) i))`,
@@ -341,27 +341,26 @@ let ptPapply_lemma = prove
  (`!limit'.
      (!i0 i pts eo.
        LENGTH i0 < limit' ==>
-       peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) gram_nPbase)
-         I) (peg_Success i pts eo) ==>
+       peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nPbase) I)
+         (peg_Success i pts eo) ==>
        (?pt. pts = [pt] /\ ptree_head pt = (\nt'. grammar_NT
-         ((INL:MMLnonT->MMLnonT+num) nt')) gram_nPbase /\ valid_lptree cmlG pt
-         /\
+         ((INL:MMLnonT->MMLnonT+num) nt')) nPbase /\ valid_lptree cmlG pt /\
             MAP
               ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol)
               ## I) i0 = APPEND (real_fringe pt) (MAP
               ((grammar_TOK:tokens_token->(tokens_token,MMLnonT)grammar_symbol)
               ## I) i))) ==>
      (!ptlist pt0 acc i0 err.
-       peg_eval_list cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num)
-         gram_nPbase) I) (i,ptlist,err) /\
+       peg_eval_list cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nPbase)
+         I) (i,ptlist,err) /\
        ptree_head pt0 = (\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-         gram_nPbase /\ valid_lptree cmlG pt0 /\
+         nPbase /\ valid_lptree cmlG pt0 /\
        ptree_head acc = (\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num) nt'))
-         gram_nPConApp /\ valid_lptree cmlG acc /\
+         nPConApp /\ valid_lptree cmlG acc /\
        LENGTH i0 < limit' ==>
        (?pt. ptPapply0 acc (CONS pt0 (FLAT ptlist)) = [pt] /\
             ptree_head pt = (\nt'. grammar_NT ((INL:MMLnonT->MMLnonT+num)
-              nt')) gram_nPapp /\ valid_lptree cmlG pt /\ APPEND (APPEND
+              nt')) nPapp /\ valid_lptree cmlG pt /\ APPEND (APPEND
               (real_fringe acc) (real_fringe pt0)) (MAP
               ((grammar_TOK:tokens_token->(tokens_token
               ,MMLnonT)grammar_symbol) ## I) i0) = APPEND (real_fringe pt)

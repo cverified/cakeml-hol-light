@@ -119,15 +119,15 @@ let peg_UQConstructorName_def = new_definition
      peg_tok (\t. (OPTION_BIND) (destAlphaT t) (\s.
                  OPTION_GUARD (~(s = (implode "")) /\ isUpper (strsub s 0)))
                    = SOME one)
-         (cmlPEG_bindNT gram_nUQConstructorName o cmlPEG_mktokLf)`;;
+         (cmlPEG_bindNT nUQConstructorName o cmlPEG_mktokLf)`;;
 
 let peg_TypeDec_def = new_definition
   `peg_TypeDec =
      peg_seq (cmlPEG_tokeq tokens_DatatypeT)
-         (cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num) gram_nDtypeDecls)
-           (cmlPEG_pnt gram_nDtypeDecl)
+         (cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num) nDtypeDecls)
+           (cmlPEG_pnt nDtypeDecl)
                      (cmlPEG_tokeq tokens_AndT))
-         (\l1 l2. cmlPEG_bindNT gram_nTypeDec (APPEND l1 l2))`;;
+         (\l1 l2. cmlPEG_bindNT nTypeDec (APPEND l1 l2))`;;
 
 (* expressions *)
 let peg_V_def = new_definition
@@ -137,22 +137,22 @@ let peg_V_def = new_definition
                       OPTION_GUARD (~(s IN {(implode "before"),(implode
                         "div"),(implode "mod"),(implode "o")}) /\ ~(s =
                         (implode "")) /\ ~(isUpper (strsub s 0)))) = SOME one)
-                 (cmlPEG_bindNT gram_nV o cmlPEG_mktokLf);
+                 (cmlPEG_bindNT nV o cmlPEG_mktokLf);
              cmlPEG_pegf (cmlPEG_tokSymP (gram_validPrefixSym o explode))
-               (cmlPEG_bindNT gram_nV)]`;;
+               (cmlPEG_bindNT nV)]`;;
 
 let peg_longV_def = new_definition
   `peg_longV = peg_tok (\t. (OPTION_BIND) (destLongidT t) (\(str,s).
                          OPTION_GUARD (~(s = (implode "")) /\ (isAlpha
                            (strsub s 0) ==> ~(isUpper (strsub s 0))))) = SOME
                            one)
-                   (cmlPEG_bindNT gram_nFQV o cmlPEG_mktokLf)`;;
+                   (cmlPEG_bindNT nFQV o cmlPEG_mktokLf)`;;
 
 let peg_EbaseParenFn_def = new_definition
   `peg_EbaseParenFn l =
      match l with
-       [lp; es; rp] -> [cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEbase)
-         [lp; cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEseq) [es]; rp]]
+       [lp; es; rp] -> [cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEbase) [lp;
+         cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEseq) [es]; rp]]
      | [lp; e; sep; es; rp] ->
        (match tokenUtils_destLf sep with
           NONE -> []
@@ -162,31 +162,31 @@ let peg_EbaseParenFn_def = new_definition
            | SOME t ->
              if t = tokens_CommaT then
                [
-                 cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEbase) [
-                   cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEtuple)
-                     [lp; cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nElist2)
-                     [e; sep; es]; rp]]]
+                 cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEbase) [
+                   cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEtuple) [lp;
+                     cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nElist2) [e; sep;
+                     es]; rp]]]
              else [
-                 cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEbase) [lp;
-                   cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) gram_nEseq) [e; sep;
-                   es]; rp]]))
+                 cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEbase) [lp;
+                   cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num) nEseq) [e; sep; es];
+                   rp]]))
      | _ -> []`;;
 
 let peg_EbaseParen_def = new_definition
   `peg_EbaseParen =
-     cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt gram_nE;
+     cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt nE;
            cmlPEG_choicel [cmlPEG_tokeq tokens_RparT;
                     cmlPEG_seql [cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt
-                      gram_nElist1; cmlPEG_tokeq tokens_RparT] I;
+                      nElist1; cmlPEG_tokeq tokens_RparT] I;
                     cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt
-                      gram_nEseq; cmlPEG_tokeq tokens_RparT] I]]
+                      nEseq; cmlPEG_tokeq tokens_RparT] I]]
           peg_EbaseParenFn`;;
 
 let peg_StructName_def = new_definition
   `peg_StructName =
      peg_tok (\t. (OPTION_BIND) (destAlphaT t) (\s.
                  OPTION_GUARD (~(s = (implode "")))) = SOME one)
-         (cmlPEG_bindNT gram_nStructName o cmlPEG_mktokLf)`;;
+         (cmlPEG_bindNT nStructName o cmlPEG_mktokLf)`;;
 
 make_size "MMLnonT";;
 (* the termination relation is not in the HOL4 source; this one is
@@ -197,8 +197,8 @@ let ptPapply0_def,ptPapply0_ind = define_wf
    match x2 with
      [] -> []
    // can't happen
-   | [pb_pt] -> cmlPEG_bindNT gram_nPapp [c; pb_pt]
-   | CONS pb pbs -> ptPapply0 (cmlPEG_bindNT0 gram_nPConApp [c; pb]) pbs`;;
+   | [pb_pt] -> cmlPEG_bindNT nPapp [c; pb_pt]
+   | CONS pb pbs -> ptPapply0 (cmlPEG_bindNT0 nPConApp [c; pb]) pbs`;;
 
 let ptPapply_def = new_definition
   `ptPapply x1 =
@@ -207,329 +207,302 @@ let ptPapply_def = new_definition
    // can't happen
    | [_] -> []
    // can't happen
-   | CONS c rest -> ptPapply0 (cmlPEG_bindNT0 gram_nPConApp [c]) rest`;;
+   | CONS c rest -> ptPapply0 (cmlPEG_bindNT0 nPConApp [c]) rest`;;
 
 
 let cmlPEG_def = new_definition
-  `cmlPEG = mk_peg (cmlPEG_pnt gram_nTopLevelDecs) "Didn't expect an EOF"
+  `cmlPEG = mk_peg (cmlPEG_pnt nTopLevelDecs) "Didn't expect an EOF"
   "Failed to see expected token"
   "Failed to see expected token; saw EOF instead" "Not combinator failed"
   (FEMPTY |++
-              [((INL:MMLnonT->MMLnonT+num) gram_nV,peg_V);
-               ((INL:MMLnonT->MMLnonT+num) gram_nTyvarN,cmlPEG_pegf (peg_tok
-                 isTyvarT cmlPEG_mktokLf) (cmlPEG_bindNT gram_nTyvarN));
-               ((INL:MMLnonT->MMLnonT+num) gram_nFQV,cmlPEG_choicel
-                 [cmlPEG_pegf (cmlPEG_pnt gram_nV) (cmlPEG_bindNT gram_nFQV);
-                 peg_longV]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nEapp,
-                cmlPEG_seql [cmlPEG_pnt gram_nEbase; peg_rpt (cmlPEG_pnt
-                  gram_nEbase) FLAT]
+              [((INL:MMLnonT->MMLnonT+num) nV,peg_V);
+               ((INL:MMLnonT->MMLnonT+num) nTyvarN,cmlPEG_pegf (peg_tok
+                 isTyvarT cmlPEG_mktokLf) (cmlPEG_bindNT nTyvarN));
+               ((INL:MMLnonT->MMLnonT+num) nFQV,cmlPEG_choicel [cmlPEG_pegf
+                 (cmlPEG_pnt nV) (cmlPEG_bindNT nFQV); peg_longV]);
+               ((INL:MMLnonT->MMLnonT+num) nEapp,
+                cmlPEG_seql [cmlPEG_pnt nEbase; peg_rpt (cmlPEG_pnt nEbase)
+                  FLAT]
                      (\l.
                         match l with
                           [] -> []
                         | CONS h t -> [FOLDL (\a b. cmlPEG_mkNd
-                          ((INL:MMLnonT->MMLnonT+num) gram_nEapp) [a; b])
+                          ((INL:MMLnonT->MMLnonT+num) nEapp) [a; b])
                               (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num)
-                                gram_nEapp) [h]) t]));
-               ((INL:MMLnonT->MMLnonT+num) gram_nElist1,
-                cmlPEG_seql [cmlPEG_pnt gram_nE; cmlPEG_try (cmlPEG_seql
-                  [cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt gram_nElist1] I)]
-                     (cmlPEG_bindNT gram_nElist1));
-               ((INL:MMLnonT->MMLnonT+num) gram_nMultOps,
+                                nEapp) [h]) t]));
+               ((INL:MMLnonT->MMLnonT+num) nElist1,
+                cmlPEG_seql [cmlPEG_pnt nE; cmlPEG_try (cmlPEG_seql
+                  [cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt nElist1] I)]
+                     (cmlPEG_bindNT nElist1));
+               ((INL:MMLnonT->MMLnonT+num) nMultOps,
                 cmlPEG_pegf (
                   cmlPEG_choicel (CONS (cmlPEG_tokSymP (validMultSym o
                     explode))
                     (MAP cmlPEG_tokeq [tokens_StarT; tokens_AlphaT (implode
                       "mod"); tokens_AlphaT (implode "div")]))) (cmlPEG_bindNT
-                      gram_nMultOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nAddOps,cmlPEG_pegf
+                      nMultOps));
+               ((INL:MMLnonT->MMLnonT+num) nAddOps,cmlPEG_pegf
                  (cmlPEG_tokSymP (validAddSym o explode)) (cmlPEG_bindNT
-                 gram_nAddOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nRelOps,
+                 nAddOps));
+               ((INL:MMLnonT->MMLnonT+num) nRelOps,
                 cmlPEG_pegf (cmlPEG_choicel [cmlPEG_tokeq tokens_EqualsT;
                   cmlPEG_tokSymP (validRelSym o explode)])
-                     (cmlPEG_bindNT gram_nRelOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nListOps,cmlPEG_pegf
+                     (cmlPEG_bindNT nRelOps));
+               ((INL:MMLnonT->MMLnonT+num) nListOps,cmlPEG_pegf
                  (cmlPEG_tokSymP (validListSym o explode)) (cmlPEG_bindNT
-                 gram_nListOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nCompOps,cmlPEG_pegf
+                 nListOps));
+               ((INL:MMLnonT->MMLnonT+num) nCompOps,cmlPEG_pegf
                  (cmlPEG_choicel [cmlPEG_tokeq (tokens_SymbolT (implode ":="));
                               cmlPEG_tokeq (tokens_AlphaT (implode "o"))])
-                              (cmlPEG_bindNT gram_nCompOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nOpID,
+                              (cmlPEG_bindNT nCompOps));
+               ((INL:MMLnonT->MMLnonT+num) nOpID,
                 cmlPEG_choicel [peg_tok (\t. (OPTION_BIND) (destLongidT t)
                   (\(str,s).
                               OPTION_GUARD (~(s = (implode "")))) = SOME
-                                one) (cmlPEG_bindNT gram_nOpID o
-                                cmlPEG_mktokLf);
+                                one) (cmlPEG_bindNT nOpID o cmlPEG_mktokLf);
                          peg_tok (\t. (OPTION_BIND) (destSymbolT t) (\s.
                               OPTION_GUARD (~(s = (implode "")))) = SOME
-                                one) (cmlPEG_bindNT gram_nOpID o
-                                cmlPEG_mktokLf);
+                                one) (cmlPEG_bindNT nOpID o cmlPEG_mktokLf);
                          peg_tok (\t. (OPTION_BIND) (destAlphaT t) (\s.
                               OPTION_GUARD (~(s = (implode "")))) = SOME
-                                one) (cmlPEG_bindNT gram_nOpID o
-                                cmlPEG_mktokLf);
+                                one) (cmlPEG_bindNT nOpID o cmlPEG_mktokLf);
                          cmlPEG_pegf (cmlPEG_tokeq tokens_StarT)
-                           (cmlPEG_bindNT gram_nOpID);
+                           (cmlPEG_bindNT nOpID);
                          cmlPEG_pegf (cmlPEG_tokeq tokens_EqualsT)
-                           (cmlPEG_bindNT gram_nOpID)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nEliteral,
+                           (cmlPEG_bindNT nOpID)]);
+               ((INL:MMLnonT->MMLnonT+num) nEliteral,
                 cmlPEG_choicel [peg_tok tokenUtils_isInt (cmlPEG_bindNT
-                  gram_nEliteral o cmlPEG_mktokLf);
+                  nEliteral o cmlPEG_mktokLf);
                          peg_tok tokenUtils_isString (cmlPEG_bindNT
-                           gram_nEliteral o cmlPEG_mktokLf);
-                         peg_tok isCharT (cmlPEG_bindNT gram_nEliteral o
+                           nEliteral o cmlPEG_mktokLf);
+                         peg_tok isCharT (cmlPEG_bindNT nEliteral o
                            cmlPEG_mktokLf);
-                         peg_tok isWordT (cmlPEG_bindNT gram_nEliteral o
+                         peg_tok isWordT (cmlPEG_bindNT nEliteral o
                            cmlPEG_mktokLf);
                          peg_tok (IS_SOME o destFFIT) (cmlPEG_bindNT
-                           gram_nEliteral o cmlPEG_mktokLf)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nEbase,
-                cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt gram_nEliteral)
-                  (cmlPEG_bindNT gram_nEbase);
+                           nEliteral o cmlPEG_mktokLf)]);
+               ((INL:MMLnonT->MMLnonT+num) nEbase,
+                cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt nEliteral)
+                  (cmlPEG_bindNT nEbase);
                          cmlPEG_seql [cmlPEG_tokeq tokens_LparT;
-                           cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT
-                           gram_nEbase);
+                           cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT nEbase);
                          peg_EbaseParen;
                          cmlPEG_seql [cmlPEG_tokeq tokens_LbrackT;
-                           cmlPEG_try (cmlPEG_pnt gram_nElist1); cmlPEG_tokeq
+                           cmlPEG_try (cmlPEG_pnt nElist1); cmlPEG_tokeq
                            tokens_RbrackT]
-                              (cmlPEG_bindNT gram_nEbase);
+                              (cmlPEG_bindNT nEbase);
                          cmlPEG_seql [cmlPEG_tokeq tokens_LetT; cmlPEG_pnt
-                           gram_nLetDecs; cmlPEG_tokeq tokens_InT; cmlPEG_pnt
-                           gram_nEseq;
+                           nLetDecs; cmlPEG_tokeq tokens_InT; cmlPEG_pnt nEseq;
                               cmlPEG_tokeq tokens_EndT] (cmlPEG_bindNT
-                                gram_nEbase);
-                         cmlPEG_pegf (cmlPEG_pnt gram_nFQV) (cmlPEG_bindNT
-                           gram_nEbase);
-                         cmlPEG_pegf (cmlPEG_pnt gram_nConstructorName)
-                           (cmlPEG_bindNT gram_nEbase);
+                                nEbase);
+                         cmlPEG_pegf (cmlPEG_pnt nFQV) (cmlPEG_bindNT
+                           nEbase);
+                         cmlPEG_pegf (cmlPEG_pnt nConstructorName)
+                           (cmlPEG_bindNT nEbase);
                          cmlPEG_seql [cmlPEG_tokeq tokens_OpT; cmlPEG_pnt
-                           gram_nOpID] (cmlPEG_bindNT gram_nEbase)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nEseq,
-                cmlPEG_seql [cmlPEG_pnt gram_nE; cmlPEG_try (cmlPEG_seql
-                  [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt gram_nEseq] I)]
-                     (cmlPEG_bindNT gram_nEseq));
-               ((INL:MMLnonT->MMLnonT+num) gram_nEmult,
-                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num) gram_nEmult)
-                  (cmlPEG_pnt gram_nEapp) (cmlPEG_pnt gram_nMultOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nEadd,cmlPEG_peg_linfix
-                 ((INL:MMLnonT->MMLnonT+num) gram_nEadd) (cmlPEG_pnt
-                 gram_nEmult) (cmlPEG_pnt gram_nAddOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nElistop,
-                cmlPEG_seql [cmlPEG_pnt gram_nEadd; cmlPEG_try (cmlPEG_seql
-                  [cmlPEG_pnt gram_nListOps; cmlPEG_pnt gram_nElistop] I)]
-                     (cmlPEG_bindNT gram_nElistop));
-               ((INL:MMLnonT->MMLnonT+num) gram_nErel,cmlPEG_peg_linfix
-                 ((INL:MMLnonT->MMLnonT+num) gram_nErel) (cmlPEG_pnt
-                 gram_nElistop) (cmlPEG_pnt gram_nRelOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nEcomp,cmlPEG_peg_linfix
-                 ((INL:MMLnonT->MMLnonT+num) gram_nEcomp) (cmlPEG_pnt
-                 gram_nErel)
-                              (cmlPEG_pnt gram_nCompOps));
-               ((INL:MMLnonT->MMLnonT+num) gram_nEbefore,cmlPEG_peg_linfix
-                 ((INL:MMLnonT->MMLnonT+num) gram_nEbefore) (cmlPEG_pnt
-                 gram_nEcomp)
+                           nOpID] (cmlPEG_bindNT nEbase)]);
+               ((INL:MMLnonT->MMLnonT+num) nEseq,
+                cmlPEG_seql [cmlPEG_pnt nE; cmlPEG_try (cmlPEG_seql
+                  [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt nEseq] I)]
+                     (cmlPEG_bindNT nEseq));
+               ((INL:MMLnonT->MMLnonT+num) nEmult,
+                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num) nEmult)
+                  (cmlPEG_pnt nEapp) (cmlPEG_pnt nMultOps));
+               ((INL:MMLnonT->MMLnonT+num) nEadd,cmlPEG_peg_linfix
+                 ((INL:MMLnonT->MMLnonT+num) nEadd) (cmlPEG_pnt nEmult)
+                 (cmlPEG_pnt nAddOps));
+               ((INL:MMLnonT->MMLnonT+num) nElistop,
+                cmlPEG_seql [cmlPEG_pnt nEadd; cmlPEG_try (cmlPEG_seql
+                  [cmlPEG_pnt nListOps; cmlPEG_pnt nElistop] I)]
+                     (cmlPEG_bindNT nElistop));
+               ((INL:MMLnonT->MMLnonT+num) nErel,cmlPEG_peg_linfix
+                 ((INL:MMLnonT->MMLnonT+num) nErel) (cmlPEG_pnt nElistop)
+                 (cmlPEG_pnt nRelOps));
+               ((INL:MMLnonT->MMLnonT+num) nEcomp,cmlPEG_peg_linfix
+                 ((INL:MMLnonT->MMLnonT+num) nEcomp) (cmlPEG_pnt nErel)
+                              (cmlPEG_pnt nCompOps));
+               ((INL:MMLnonT->MMLnonT+num) nEbefore,cmlPEG_peg_linfix
+                 ((INL:MMLnonT->MMLnonT+num) nEbefore) (cmlPEG_pnt nEcomp)
                               (cmlPEG_tokeq (tokens_AlphaT (implode
                                 "before"))));
-               ((INL:MMLnonT->MMLnonT+num) gram_nEtyped,cmlPEG_seql
-                 [cmlPEG_pnt gram_nEbefore;
+               ((INL:MMLnonT->MMLnonT+num) nEtyped,cmlPEG_seql [cmlPEG_pnt
+                 nEbefore;
                               cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
-                                tokens_ColonT; cmlPEG_pnt gram_nType] I)]
-                              (cmlPEG_bindNT gram_nEtyped));
-               ((INL:MMLnonT->MMLnonT+num) gram_nElogicAND,
-                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num)
-                  gram_nElogicAND) (cmlPEG_pnt gram_nEtyped)
+                                tokens_ColonT; cmlPEG_pnt nType] I)]
+                              (cmlPEG_bindNT nEtyped));
+               ((INL:MMLnonT->MMLnonT+num) nElogicAND,
+                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num) nElogicAND)
+                  (cmlPEG_pnt nEtyped)
                            (cmlPEG_tokeq tokens_AndalsoT));
-               ((INL:MMLnonT->MMLnonT+num) gram_nElogicOR,
-                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num)
-                  gram_nElogicOR) (cmlPEG_pnt gram_nElogicAND)
+               ((INL:MMLnonT->MMLnonT+num) nElogicOR,
+                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num) nElogicOR)
+                  (cmlPEG_pnt nElogicAND)
                            (cmlPEG_tokeq tokens_OrelseT));
-               ((INL:MMLnonT->MMLnonT+num) gram_nEhandle,
-                cmlPEG_seql [cmlPEG_pnt gram_nElogicOR;
+               ((INL:MMLnonT->MMLnonT+num) nEhandle,
+                cmlPEG_seql [cmlPEG_pnt nElogicOR;
                       cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq tokens_HandleT;
-                        cmlPEG_pnt gram_nPEs] I)]
-                     (cmlPEG_bindNT gram_nEhandle));
-               ((INL:MMLnonT->MMLnonT+num) gram_nE,
+                        cmlPEG_pnt nPEs] I)]
+                     (cmlPEG_bindNT nEhandle));
+               ((INL:MMLnonT->MMLnonT+num) nE,
                 cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_RaiseT;
-                  cmlPEG_pnt gram_nE] (cmlPEG_bindNT gram_nE);
-                         cmlPEG_pegf (cmlPEG_pnt gram_nEhandle)
-                           (cmlPEG_bindNT gram_nE);
+                  cmlPEG_pnt nE] (cmlPEG_bindNT nE);
+                         cmlPEG_pegf (cmlPEG_pnt nEhandle) (cmlPEG_bindNT
+                           nE);
                          cmlPEG_seql [cmlPEG_tokeq tokens_IfT; cmlPEG_pnt
-                           gram_nE; cmlPEG_tokeq tokens_ThenT; cmlPEG_pnt
-                           gram_nE;
-                              cmlPEG_tokeq tokens_ElseT; cmlPEG_pnt gram_nE]
-                              (cmlPEG_bindNT gram_nE);
+                           nE; cmlPEG_tokeq tokens_ThenT; cmlPEG_pnt nE;
+                              cmlPEG_tokeq tokens_ElseT; cmlPEG_pnt nE]
+                              (cmlPEG_bindNT nE);
                          cmlPEG_seql [cmlPEG_tokeq tokens_FnT; cmlPEG_pnt
-                           gram_nPattern; cmlPEG_tokeq tokens_DarrowT;
-                           cmlPEG_pnt gram_nE]
-                              (cmlPEG_bindNT gram_nE);
+                           nPattern; cmlPEG_tokeq tokens_DarrowT; cmlPEG_pnt
+                           nE]
+                              (cmlPEG_bindNT nE);
                          cmlPEG_seql [cmlPEG_tokeq tokens_CaseT; cmlPEG_pnt
-                           gram_nE; cmlPEG_tokeq tokens_OfT; cmlPEG_pnt
-                           gram_nPEs]
-                              (cmlPEG_bindNT gram_nE)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nPEs,
-                cmlPEG_seql [cmlPEG_pnt gram_nPattern; cmlPEG_tokeq
-                  tokens_DarrowT; cmlPEG_pnt gram_nPE] (cmlPEG_bindNT
-                  gram_nPEs));
-               ((INL:MMLnonT->MMLnonT+num) gram_nPE,
+                           nE; cmlPEG_tokeq tokens_OfT; cmlPEG_pnt nPEs]
+                              (cmlPEG_bindNT nE)]);
+               ((INL:MMLnonT->MMLnonT+num) nPEs,
+                cmlPEG_seql [cmlPEG_pnt nPattern; cmlPEG_tokeq
+                  tokens_DarrowT; cmlPEG_pnt nPE] (cmlPEG_bindNT nPEs));
+               ((INL:MMLnonT->MMLnonT+num) nPE,
                 cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_IfT;
-                  cmlPEG_pnt gram_nE; cmlPEG_tokeq tokens_ThenT; cmlPEG_pnt
-                  gram_nE;
-                              cmlPEG_tokeq tokens_ElseT; cmlPEG_pnt
-                                gram_nPE]
-                              (cmlPEG_bindNT gram_nPE);
+                  cmlPEG_pnt nE; cmlPEG_tokeq tokens_ThenT; cmlPEG_pnt nE;
+                              cmlPEG_tokeq tokens_ElseT; cmlPEG_pnt nPE]
+                              (cmlPEG_bindNT nPE);
                          cmlPEG_seql [cmlPEG_tokeq tokens_CaseT; cmlPEG_pnt
-                           gram_nE; cmlPEG_tokeq tokens_OfT; cmlPEG_pnt
-                           gram_nPEs]
-                              (cmlPEG_bindNT gram_nPE);
+                           nE; cmlPEG_tokeq tokens_OfT; cmlPEG_pnt nPEs]
+                              (cmlPEG_bindNT nPE);
                          cmlPEG_seql [cmlPEG_tokeq tokens_FnT; cmlPEG_pnt
-                           gram_nPattern; cmlPEG_tokeq tokens_DarrowT;
-                           cmlPEG_pnt gram_nE]
-                              (cmlPEG_bindNT gram_nPE);
+                           nPattern; cmlPEG_tokeq tokens_DarrowT; cmlPEG_pnt
+                           nE]
+                              (cmlPEG_bindNT nPE);
                          cmlPEG_seql [cmlPEG_tokeq tokens_RaiseT; cmlPEG_pnt
-                           gram_nPE] (cmlPEG_bindNT gram_nPE);
-                         cmlPEG_seql [cmlPEG_pnt gram_nElogicOR; cmlPEG_pnt
-                           gram_nPEsfx] (cmlPEG_bindNT gram_nPE)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nPEsfx,
+                           nPE] (cmlPEG_bindNT nPE);
+                         cmlPEG_seql [cmlPEG_pnt nElogicOR; cmlPEG_pnt
+                           nPEsfx] (cmlPEG_bindNT nPE)]);
+               ((INL:MMLnonT->MMLnonT+num) nPEsfx,
                 cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_HandleT;
-                  cmlPEG_pnt gram_nPEs] (cmlPEG_bindNT gram_nPEsfx);
+                  cmlPEG_pnt nPEs] (cmlPEG_bindNT nPEsfx);
                          cmlPEG_seql [cmlPEG_tokeq tokens_BarT; cmlPEG_pnt
-                           gram_nPEs] (cmlPEG_bindNT gram_nPEsfx);
+                           nPEs] (cmlPEG_bindNT nPEsfx);
                          cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
-                           gram_nPEsfx)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nAndFDecls,
-                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num)
-                  gram_nAndFDecls) (cmlPEG_pnt gram_nFDecl) (cmlPEG_tokeq
-                  tokens_AndT));
-               ((INL:MMLnonT->MMLnonT+num) gram_nFDecl,
-                cmlPEG_seql [cmlPEG_pnt gram_nV; cmlPEG_pnt
-                  gram_nPbaseList1; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt
-                  gram_nE]
-                     (cmlPEG_bindNT gram_nFDecl));
-               ((INL:MMLnonT->MMLnonT+num) gram_nPbaseList1,
-                cmlPEG_seql [cmlPEG_pnt gram_nPbase; cmlPEG_try (cmlPEG_pnt
-                  gram_nPbaseList1)]
-                     (cmlPEG_bindNT gram_nPbaseList1));
-               ((INL:MMLnonT->MMLnonT+num) gram_nType,
-                cmlPEG_seql [cmlPEG_pnt gram_nPType; cmlPEG_try (cmlPEG_seql
-                  [cmlPEG_tokeq tokens_ArrowT; cmlPEG_pnt gram_nType] I)]
-                     (cmlPEG_bindNT gram_nType));
-               ((INL:MMLnonT->MMLnonT+num) gram_nDType,
-                cmlPEG_seql [cmlPEG_pnt gram_nTbase; peg_rpt (cmlPEG_pnt
-                  gram_nTyOp) FLAT]
+                           nPEsfx)]);
+               ((INL:MMLnonT->MMLnonT+num) nAndFDecls,
+                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num) nAndFDecls)
+                  (cmlPEG_pnt nFDecl) (cmlPEG_tokeq tokens_AndT));
+               ((INL:MMLnonT->MMLnonT+num) nFDecl,
+                cmlPEG_seql [cmlPEG_pnt nV; cmlPEG_pnt nPbaseList1;
+                  cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt nE]
+                     (cmlPEG_bindNT nFDecl));
+               ((INL:MMLnonT->MMLnonT+num) nPbaseList1,
+                cmlPEG_seql [cmlPEG_pnt nPbase; cmlPEG_try (cmlPEG_pnt
+                  nPbaseList1)]
+                     (cmlPEG_bindNT nPbaseList1));
+               ((INL:MMLnonT->MMLnonT+num) nType,
+                cmlPEG_seql [cmlPEG_pnt nPType; cmlPEG_try (cmlPEG_seql
+                  [cmlPEG_tokeq tokens_ArrowT; cmlPEG_pnt nType] I)]
+                     (cmlPEG_bindNT nType));
+               ((INL:MMLnonT->MMLnonT+num) nDType,
+                cmlPEG_seql [cmlPEG_pnt nTbase; peg_rpt (cmlPEG_pnt nTyOp)
+                  FLAT]
                      (\subs.
                         match subs with
                             [] -> []
                           | CONS h t -> [FOLDL (\a b. cmlPEG_mkNd
-                            ((INL:MMLnonT->MMLnonT+num) gram_nDType) [a; b])
+                            ((INL:MMLnonT->MMLnonT+num) nDType) [a; b])
                               (cmlPEG_mkNd ((INL:MMLnonT->MMLnonT+num)
-                                gram_nDType) [h]) t]));
-               ((INL:MMLnonT->MMLnonT+num) gram_nTbase,
+                                nDType) [h]) t]));
+               ((INL:MMLnonT->MMLnonT+num) nTbase,
                 cmlPEG_choicel [
+                  cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt nType;
+                    cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT nTbase);
                   cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt
-                    gram_nType; cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT
-                    gram_nTbase);
-                  cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt
-                    gram_nTypeList2; cmlPEG_tokeq tokens_RparT; cmlPEG_pnt
-                    gram_nTyOp]
-                       (cmlPEG_bindNT gram_nTbase);
-                  peg_tok isTyvarT (cmlPEG_bindNT gram_nTbase o
-                    cmlPEG_mktokLf);
-                  cmlPEG_pegf (cmlPEG_pnt gram_nTyOp) (cmlPEG_bindNT
-                    gram_nTbase)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nPTbase,
+                    nTypeList2; cmlPEG_tokeq tokens_RparT; cmlPEG_pnt nTyOp]
+                       (cmlPEG_bindNT nTbase);
+                  peg_tok isTyvarT (cmlPEG_bindNT nTbase o cmlPEG_mktokLf);
+                  cmlPEG_pegf (cmlPEG_pnt nTyOp) (cmlPEG_bindNT nTbase)]);
+               ((INL:MMLnonT->MMLnonT+num) nPTbase,
                 cmlPEG_choicel [
-                  cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt
-                    gram_nType; cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT
-                    gram_nPTbase);
-                  peg_tok isTyvarT (cmlPEG_bindNT gram_nPTbase o
-                    cmlPEG_mktokLf);
-                  cmlPEG_pegf (cmlPEG_pnt gram_nTyOp) (cmlPEG_bindNT
-                    gram_nPTbase)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nTypeList2,
-                cmlPEG_seql [cmlPEG_pnt gram_nType; cmlPEG_tokeq
-                  tokens_CommaT; cmlPEG_pnt gram_nTypeList1]
-                     (cmlPEG_bindNT gram_nTypeList2));
-               ((INL:MMLnonT->MMLnonT+num) gram_nTypeList1,
-                cmlPEG_seql [cmlPEG_pnt gram_nType; cmlPEG_try (cmlPEG_seql
-                  [cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt gram_nTypeList1] I)]
-                     (cmlPEG_bindNT gram_nTypeList1));
-               ((INL:MMLnonT->MMLnonT+num) gram_nTbaseList,
-                cmlPEG_pegf (cmlPEG_try (cmlPEG_seql [cmlPEG_pnt
-                  gram_nPTbase; cmlPEG_pnt gram_nTbaseList] I))
-                     (cmlPEG_bindNT gram_nTbaseList));
-               ((INL:MMLnonT->MMLnonT+num) gram_nTyOp,
-                cmlPEG_pegf (cmlPEG_choicel [cmlPEG_pnt gram_nUQTyOp;
-                  peg_tok isLongidT cmlPEG_mktokLf])
-                     (cmlPEG_bindNT gram_nTyOp));
-               ((INL:MMLnonT->MMLnonT+num) gram_nUQTyOp,
+                  cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt nType;
+                    cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT nPTbase);
+                  peg_tok isTyvarT (cmlPEG_bindNT nPTbase o cmlPEG_mktokLf);
+                  cmlPEG_pegf (cmlPEG_pnt nTyOp) (cmlPEG_bindNT nPTbase)]);
+               ((INL:MMLnonT->MMLnonT+num) nTypeList2,
+                cmlPEG_seql [cmlPEG_pnt nType; cmlPEG_tokeq tokens_CommaT;
+                  cmlPEG_pnt nTypeList1]
+                     (cmlPEG_bindNT nTypeList2));
+               ((INL:MMLnonT->MMLnonT+num) nTypeList1,
+                cmlPEG_seql [cmlPEG_pnt nType; cmlPEG_try (cmlPEG_seql
+                  [cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt nTypeList1] I)]
+                     (cmlPEG_bindNT nTypeList1));
+               ((INL:MMLnonT->MMLnonT+num) nTbaseList,
+                cmlPEG_pegf (cmlPEG_try (cmlPEG_seql [cmlPEG_pnt nPTbase;
+                  cmlPEG_pnt nTbaseList] I))
+                     (cmlPEG_bindNT nTbaseList));
+               ((INL:MMLnonT->MMLnonT+num) nTyOp,
+                cmlPEG_pegf (cmlPEG_choicel [cmlPEG_pnt nUQTyOp; peg_tok
+                  isLongidT cmlPEG_mktokLf])
+                     (cmlPEG_bindNT nTyOp));
+               ((INL:MMLnonT->MMLnonT+num) nUQTyOp,
                 cmlPEG_pegf (peg_tok isAlphaSym cmlPEG_mktokLf)
-                  (cmlPEG_bindNT gram_nUQTyOp));
-               ((INL:MMLnonT->MMLnonT+num) gram_nPType,
-                cmlPEG_seql [cmlPEG_pnt gram_nDType; cmlPEG_try (cmlPEG_seql
-                  [cmlPEG_tokeq tokens_StarT; cmlPEG_pnt gram_nPType] I)]
-                     (cmlPEG_bindNT gram_nPType));
-               ((INL:MMLnonT->MMLnonT+num) gram_nTypeName,
-                cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt gram_nUQTyOp)
-                  (cmlPEG_bindNT gram_nTypeName);
+                  (cmlPEG_bindNT nUQTyOp));
+               ((INL:MMLnonT->MMLnonT+num) nPType,
+                cmlPEG_seql [cmlPEG_pnt nDType; cmlPEG_try (cmlPEG_seql
+                  [cmlPEG_tokeq tokens_StarT; cmlPEG_pnt nPType] I)]
+                     (cmlPEG_bindNT nPType));
+               ((INL:MMLnonT->MMLnonT+num) nTypeName,
+                cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt nUQTyOp)
+                  (cmlPEG_bindNT nTypeName);
                          cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt
-                           gram_nTyVarList;
-                              cmlPEG_tokeq tokens_RparT; cmlPEG_pnt
-                                gram_nUQTyOp] (cmlPEG_bindNT gram_nTypeName);
+                           nTyVarList;
+                              cmlPEG_tokeq tokens_RparT; cmlPEG_pnt nUQTyOp]
+                                (cmlPEG_bindNT nTypeName);
                          cmlPEG_seql [peg_tok isTyvarT cmlPEG_mktokLf;
-                           cmlPEG_pnt gram_nUQTyOp]
-                              (cmlPEG_bindNT gram_nTypeName)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nTyVarList,
-                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num)
-                  gram_nTyVarList) (cmlPEG_pnt gram_nTyvarN) (cmlPEG_tokeq
-                  tokens_CommaT));
-               ((INL:MMLnonT->MMLnonT+num) gram_nTypeDec,peg_TypeDec);
-               ((INL:MMLnonT->MMLnonT+num) gram_nDtypeDecl,
-                cmlPEG_seql [cmlPEG_pnt gram_nTypeName;
+                           cmlPEG_pnt nUQTyOp]
+                              (cmlPEG_bindNT nTypeName)]);
+               ((INL:MMLnonT->MMLnonT+num) nTyVarList,
+                cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num) nTyVarList)
+                  (cmlPEG_pnt nTyvarN) (cmlPEG_tokeq tokens_CommaT));
+               ((INL:MMLnonT->MMLnonT+num) nTypeDec,peg_TypeDec);
+               ((INL:MMLnonT->MMLnonT+num) nDtypeDecl,
+                cmlPEG_seql [cmlPEG_pnt nTypeName;
                       cmlPEG_tokeq tokens_EqualsT;
                       cmlPEG_peg_linfix ((INL:MMLnonT->MMLnonT+num)
-                        gram_nDtypeCons) (cmlPEG_pnt gram_nDconstructor)
-                        (cmlPEG_tokeq tokens_BarT)]
-                     (cmlPEG_bindNT gram_nDtypeDecl));
-               ((INL:MMLnonT->MMLnonT+num) gram_nDconstructor,
-                cmlPEG_seql [cmlPEG_pnt gram_nUQConstructorName; cmlPEG_pnt
-                  gram_nTbaseList]
-                     (cmlPEG_bindNT gram_nDconstructor));
+                        nDtypeCons) (cmlPEG_pnt nDconstructor) (cmlPEG_tokeq
+                        tokens_BarT)]
+                     (cmlPEG_bindNT nDtypeDecl));
+               ((INL:MMLnonT->MMLnonT+num) nDconstructor,
+                cmlPEG_seql [cmlPEG_pnt nUQConstructorName; cmlPEG_pnt
+                  nTbaseList]
+                     (cmlPEG_bindNT nDconstructor));
                ((INL:MMLnonT->MMLnonT+num)
-                 gram_nUQConstructorName,peg_UQConstructorName);
-               ((INL:MMLnonT->MMLnonT+num) gram_nConstructorName,
+                 nUQConstructorName,peg_UQConstructorName);
+               ((INL:MMLnonT->MMLnonT+num) nConstructorName,
                 cmlPEG_choicel [
-                  cmlPEG_pegf (cmlPEG_pnt gram_nUQConstructorName)
-                    (cmlPEG_bindNT gram_nConstructorName);
+                  cmlPEG_pegf (cmlPEG_pnt nUQConstructorName) (cmlPEG_bindNT
+                    nConstructorName);
                   peg_tok (\t. (OPTION_BIND) (destLongidT t) (\(str,s).
                              OPTION_GUARD (~(s = (implode "")) /\
                               isAlpha (strsub s 0) /\
                               isUpper (strsub s 0))) = SOME one)
-                      (cmlPEG_bindNT gram_nConstructorName o
-                        cmlPEG_mktokLf)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nPbase,
+                      (cmlPEG_bindNT nConstructorName o cmlPEG_mktokLf)]);
+               ((INL:MMLnonT->MMLnonT+num) nPbase,
                 cmlPEG_pegf
-                  (cmlPEG_choicel [cmlPEG_pnt gram_nV; cmlPEG_pnt
-                    gram_nConstructorName; peg_tok tokenUtils_isInt
-                    cmlPEG_mktokLf;
+                  (cmlPEG_choicel [cmlPEG_pnt nV; cmlPEG_pnt
+                    nConstructorName; peg_tok tokenUtils_isInt cmlPEG_mktokLf;
                             peg_tok tokenUtils_isString cmlPEG_mktokLf;
                               peg_tok isCharT cmlPEG_mktokLf;
-                            cmlPEG_pnt gram_nPtuple; cmlPEG_tokeq
+                            cmlPEG_pnt nPtuple; cmlPEG_tokeq
                               tokens_UnderbarT;
                             cmlPEG_seql [cmlPEG_tokeq tokens_LbrackT;
-                              cmlPEG_try (cmlPEG_pnt gram_nPatternList);
+                              cmlPEG_try (cmlPEG_pnt nPatternList);
                               cmlPEG_tokeq tokens_RbrackT] I;
                             cmlPEG_seql [cmlPEG_tokeq tokens_OpT; cmlPEG_pnt
-                              gram_nOpID] I])
-                  (cmlPEG_bindNT gram_nPbase));
-               ((INL:MMLnonT->MMLnonT+num) gram_nPapp,
-                cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt
-                  gram_nConstructorName; peg_rpt (cmlPEG_pnt gram_nPbase) FLAT]
+                              nOpID] I])
+                  (cmlPEG_bindNT nPbase));
+               ((INL:MMLnonT->MMLnonT+num) nPapp,
+                cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt nConstructorName;
+                  peg_rpt (cmlPEG_pnt nPbase) FLAT]
                           (\pts. if LENGTH pts = 1 then
-                              cmlPEG_bindNT gram_nPapp (cmlPEG_bindNT
-                                gram_nPbase pts)
+                              cmlPEG_bindNT nPapp (cmlPEG_bindNT nPbase pts)
                               else match pts with
                               [] -> []
                               | [
@@ -538,149 +511,139 @@ let cmlPEG_def = new_definition
                               |
                               // can't happen
                               _ -> ptPapply pts);
-                         cmlPEG_pegf (cmlPEG_pnt gram_nPbase) (cmlPEG_bindNT
-                           gram_nPapp)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nPcons,
-                cmlPEG_seql [cmlPEG_pnt gram_nPapp;
+                         cmlPEG_pegf (cmlPEG_pnt nPbase) (cmlPEG_bindNT
+                           nPapp)]);
+               ((INL:MMLnonT->MMLnonT+num) nPcons,
+                cmlPEG_seql [cmlPEG_pnt nPapp;
                       cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq (tokens_SymbolT
-                        (implode "::")); cmlPEG_pnt gram_nPcons] I)]
-                     (cmlPEG_bindNT gram_nPcons));
-               ((INL:MMLnonT->MMLnonT+num) gram_nPas,
-                cmlPEG_seql [cmlPEG_try (cmlPEG_seql [cmlPEG_pnt gram_nV;
+                        (implode "::")); cmlPEG_pnt nPcons] I)]
+                     (cmlPEG_bindNT nPcons));
+               ((INL:MMLnonT->MMLnonT+num) nPas,
+                cmlPEG_seql [cmlPEG_try (cmlPEG_seql [cmlPEG_pnt nV;
                   cmlPEG_tokeq tokens_AsT] I);
-                      cmlPEG_pnt gram_nPcons]
-                     (cmlPEG_bindNT gram_nPas));
-               ((INL:MMLnonT->MMLnonT+num) gram_nPattern,
-                cmlPEG_seql [cmlPEG_pnt gram_nPas; cmlPEG_try (cmlPEG_seql
-                  [cmlPEG_tokeq tokens_ColonT; cmlPEG_pnt gram_nType] I)]
-                     (cmlPEG_bindNT gram_nPattern));
-               ((INL:MMLnonT->MMLnonT+num) gram_nPatternList,
-                cmlPEG_seql [cmlPEG_pnt gram_nPattern;
+                      cmlPEG_pnt nPcons]
+                     (cmlPEG_bindNT nPas));
+               ((INL:MMLnonT->MMLnonT+num) nPattern,
+                cmlPEG_seql [cmlPEG_pnt nPas; cmlPEG_try (cmlPEG_seql
+                  [cmlPEG_tokeq tokens_ColonT; cmlPEG_pnt nType] I)]
+                     (cmlPEG_bindNT nPattern));
+               ((INL:MMLnonT->MMLnonT+num) nPatternList,
+                cmlPEG_seql [cmlPEG_pnt nPattern;
                       cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq tokens_CommaT;
-                        cmlPEG_pnt gram_nPatternList] I)]
-                     (cmlPEG_bindNT gram_nPatternList));
-               ((INL:MMLnonT->MMLnonT+num) gram_nPtuple,
+                        cmlPEG_pnt nPatternList] I)]
+                     (cmlPEG_bindNT nPatternList));
+               ((INL:MMLnonT->MMLnonT+num) nPtuple,
                 cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_LparT;
-                  cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT gram_nPtuple);
+                  cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT nPtuple);
                          cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt
-                           gram_nPatternList; cmlPEG_tokeq tokens_RparT]
-                              (cmlPEG_bindNT gram_nPtuple)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nLetDec,
+                           nPatternList; cmlPEG_tokeq tokens_RparT]
+                              (cmlPEG_bindNT nPtuple)]);
+               ((INL:MMLnonT->MMLnonT+num) nLetDec,
                 cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_ValT;
-                  cmlPEG_pnt gram_nPattern; cmlPEG_tokeq tokens_EqualsT;
-                  cmlPEG_pnt gram_nE]
-                              (cmlPEG_bindNT gram_nLetDec);
+                  cmlPEG_pnt nPattern; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt
+                  nE]
+                              (cmlPEG_bindNT nLetDec);
                          cmlPEG_seql [cmlPEG_tokeq tokens_FunT; cmlPEG_pnt
-                           gram_nAndFDecls] (cmlPEG_bindNT gram_nLetDec)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nLetDecs,
-                cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt gram_nLetDec;
-                  cmlPEG_pnt gram_nLetDecs] (cmlPEG_bindNT gram_nLetDecs);
+                           nAndFDecls] (cmlPEG_bindNT nLetDec)]);
+               ((INL:MMLnonT->MMLnonT+num) nLetDecs,
+                cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt nLetDec; cmlPEG_pnt
+                  nLetDecs] (cmlPEG_bindNT nLetDecs);
                          cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT;
-                           cmlPEG_pnt gram_nLetDecs] (cmlPEG_bindNT
-                           gram_nLetDecs);
+                           cmlPEG_pnt nLetDecs] (cmlPEG_bindNT nLetDecs);
                          cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
-                           gram_nLetDecs)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nDecl,
+                           nLetDecs)]);
+               ((INL:MMLnonT->MMLnonT+num) nDecl,
                 cmlPEG_choicel [
                   cmlPEG_seql [cmlPEG_tokeq tokens_ValT; cmlPEG_pnt
-                    gram_nPattern; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt
-                    gram_nE]
-                       (cmlPEG_bindNT gram_nDecl);
+                    nPattern; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt nE]
+                       (cmlPEG_bindNT nDecl);
                   cmlPEG_seql [cmlPEG_tokeq tokens_FunT; cmlPEG_pnt
-                    gram_nAndFDecls] (cmlPEG_bindNT gram_nDecl);
+                    nAndFDecls] (cmlPEG_bindNT nDecl);
                   cmlPEG_seql [cmlPEG_tokeq tokens_ExceptionT; cmlPEG_pnt
-                    gram_nDconstructor] (cmlPEG_bindNT gram_nDecl);
+                    nDconstructor] (cmlPEG_bindNT nDecl);
                   cmlPEG_seql [cmlPEG_tokeq tokens_LocalT; cmlPEG_pnt
-                    gram_nDecls; cmlPEG_tokeq tokens_InT; cmlPEG_pnt
-                    gram_nDecls;
-                        cmlPEG_tokeq tokens_EndT] (cmlPEG_bindNT
-                          gram_nDecl);
-                  cmlPEG_seql [cmlPEG_pnt gram_nTypeDec] (cmlPEG_bindNT
-                    gram_nDecl);
-                  cmlPEG_seql [cmlPEG_pnt gram_nTypeAbbrevDec]
-                    (cmlPEG_bindNT gram_nDecl);
-                  cmlPEG_seql [cmlPEG_pnt gram_nStructure] (cmlPEG_bindNT
-                    gram_nDecl)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nTypeAbbrevDec,
+                    nDecls; cmlPEG_tokeq tokens_InT; cmlPEG_pnt nDecls;
+                        cmlPEG_tokeq tokens_EndT] (cmlPEG_bindNT nDecl);
+                  cmlPEG_seql [cmlPEG_pnt nTypeDec] (cmlPEG_bindNT nDecl);
+                  cmlPEG_seql [cmlPEG_pnt nTypeAbbrevDec] (cmlPEG_bindNT
+                    nDecl);
+                  cmlPEG_seql [cmlPEG_pnt nStructure] (cmlPEG_bindNT
+                    nDecl)]);
+               ((INL:MMLnonT->MMLnonT+num) nTypeAbbrevDec,
                 cmlPEG_seql [cmlPEG_tokeq tokens_TypeT; cmlPEG_pnt
-                  gram_nTypeName; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt
-                  gram_nType]
-                     (cmlPEG_bindNT gram_nTypeAbbrevDec));
-               ((INL:MMLnonT->MMLnonT+num) gram_nDecls,
-                cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt gram_nDecl;
-                  cmlPEG_pnt gram_nDecls] (cmlPEG_bindNT gram_nDecls);
+                  nTypeName; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt nType]
+                     (cmlPEG_bindNT nTypeAbbrevDec));
+               ((INL:MMLnonT->MMLnonT+num) nDecls,
+                cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt nDecl; cmlPEG_pnt
+                  nDecls] (cmlPEG_bindNT nDecls);
                          cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT;
-                           cmlPEG_pnt gram_nDecls] (cmlPEG_bindNT gram_nDecls);
+                           cmlPEG_pnt nDecls] (cmlPEG_bindNT nDecls);
                          cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
-                           gram_nDecls)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nOptTypEqn,
+                           nDecls)]);
+               ((INL:MMLnonT->MMLnonT+num) nOptTypEqn,
                 cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_EqualsT;
-                  cmlPEG_pnt gram_nType] (cmlPEG_bindNT gram_nOptTypEqn);
+                  cmlPEG_pnt nType] (cmlPEG_bindNT nOptTypEqn);
                          cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
-                           gram_nOptTypEqn)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nSpecLine,
+                           nOptTypEqn)]);
+               ((INL:MMLnonT->MMLnonT+num) nSpecLine,
                 cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_ValT;
-                  cmlPEG_pnt gram_nV; cmlPEG_tokeq tokens_ColonT; cmlPEG_pnt
-                  gram_nType]
-                              (cmlPEG_bindNT gram_nSpecLine);
+                  cmlPEG_pnt nV; cmlPEG_tokeq tokens_ColonT; cmlPEG_pnt nType]
+                              (cmlPEG_bindNT nSpecLine);
                          cmlPEG_seql [cmlPEG_tokeq tokens_TypeT; cmlPEG_pnt
-                           gram_nTypeName; cmlPEG_pnt gram_nOptTypEqn]
-                              (cmlPEG_bindNT gram_nSpecLine);
+                           nTypeName; cmlPEG_pnt nOptTypEqn]
+                              (cmlPEG_bindNT nSpecLine);
                          cmlPEG_seql [cmlPEG_tokeq tokens_ExceptionT;
-                           cmlPEG_pnt gram_nDconstructor] (cmlPEG_bindNT
-                           gram_nSpecLine);
-                         cmlPEG_pegf (cmlPEG_pnt gram_nTypeDec)
-                           (cmlPEG_bindNT gram_nSpecLine)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nSpecLineList,
-                cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt gram_nSpecLine;
-                  cmlPEG_pnt gram_nSpecLineList]
-                              (cmlPEG_bindNT gram_nSpecLineList);
+                           cmlPEG_pnt nDconstructor] (cmlPEG_bindNT nSpecLine);
+                         cmlPEG_pegf (cmlPEG_pnt nTypeDec) (cmlPEG_bindNT
+                           nSpecLine)]);
+               ((INL:MMLnonT->MMLnonT+num) nSpecLineList,
+                cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt nSpecLine;
+                  cmlPEG_pnt nSpecLineList]
+                              (cmlPEG_bindNT nSpecLineList);
                          cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT;
-                           cmlPEG_pnt gram_nSpecLineList]
-                              (cmlPEG_bindNT gram_nSpecLineList);
+                           cmlPEG_pnt nSpecLineList]
+                              (cmlPEG_bindNT nSpecLineList);
                          cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
-                           gram_nSpecLineList)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nSignatureValue,
+                           nSpecLineList)]);
+               ((INL:MMLnonT->MMLnonT+num) nSignatureValue,
                 cmlPEG_seql [cmlPEG_tokeq tokens_SigT; cmlPEG_pnt
-                  gram_nSpecLineList; cmlPEG_tokeq tokens_EndT]
-                     (cmlPEG_bindNT gram_nSignatureValue));
-               ((INL:MMLnonT->MMLnonT+num)
-                 gram_nOptionalSignatureAscription,
+                  nSpecLineList; cmlPEG_tokeq tokens_EndT]
+                     (cmlPEG_bindNT nSignatureValue));
+               ((INL:MMLnonT->MMLnonT+num) nOptionalSignatureAscription,
                 cmlPEG_pegf (cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
-                  tokens_SealT; cmlPEG_pnt gram_nSignatureValue] I))
-                     (cmlPEG_bindNT gram_nOptionalSignatureAscription));
-               ((INL:MMLnonT->MMLnonT+num) gram_nStructName,peg_StructName);
-               ((INL:MMLnonT->MMLnonT+num) gram_nStructure,
+                  tokens_SealT; cmlPEG_pnt nSignatureValue] I))
+                     (cmlPEG_bindNT nOptionalSignatureAscription));
+               ((INL:MMLnonT->MMLnonT+num) nStructName,peg_StructName);
+               ((INL:MMLnonT->MMLnonT+num) nStructure,
                 cmlPEG_seql [cmlPEG_tokeq tokens_StructureT; cmlPEG_pnt
-                  gram_nStructName; cmlPEG_pnt
-                  gram_nOptionalSignatureAscription;
+                  nStructName; cmlPEG_pnt nOptionalSignatureAscription;
                       cmlPEG_tokeq tokens_EqualsT; cmlPEG_tokeq
-                        tokens_StructT; cmlPEG_pnt gram_nDecls; cmlPEG_tokeq
+                        tokens_StructT; cmlPEG_pnt nDecls; cmlPEG_tokeq
                         tokens_EndT]
-                     (cmlPEG_bindNT gram_nStructure));
-               ((INL:MMLnonT->MMLnonT+num) gram_nTopLevelDecs,
+                     (cmlPEG_bindNT nStructure));
+               ((INL:MMLnonT->MMLnonT+num) nTopLevelDecs,
                 cmlPEG_choicel [
-                  cmlPEG_seql [cmlPEG_pnt gram_nE; cmlPEG_tokeq
-                    tokens_SemicolonT; cmlPEG_pnt gram_nTopLevelDecs]
-                       (cmlPEG_bindNT gram_nTopLevelDecs);
-                  cmlPEG_seql [cmlPEG_pnt gram_nDecl; cmlPEG_pnt
-                    gram_nNonETopLevelDecs]
-                       (cmlPEG_bindNT gram_nTopLevelDecs);
+                  cmlPEG_seql [cmlPEG_pnt nE; cmlPEG_tokeq
+                    tokens_SemicolonT; cmlPEG_pnt nTopLevelDecs]
+                       (cmlPEG_bindNT nTopLevelDecs);
+                  cmlPEG_seql [cmlPEG_pnt nDecl; cmlPEG_pnt
+                    nNonETopLevelDecs]
+                       (cmlPEG_bindNT nTopLevelDecs);
                   cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt
-                    gram_nTopLevelDecs]
-                       (cmlPEG_bindNT gram_nTopLevelDecs);
+                    nTopLevelDecs]
+                       (cmlPEG_bindNT nTopLevelDecs);
                   cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
-                    gram_nTopLevelDecs)]);
-               ((INL:MMLnonT->MMLnonT+num) gram_nNonETopLevelDecs,
+                    nTopLevelDecs)]);
+               ((INL:MMLnonT->MMLnonT+num) nNonETopLevelDecs,
                 cmlPEG_choicel [
-                  cmlPEG_seql [cmlPEG_pnt gram_nDecl; cmlPEG_pnt
-                    gram_nNonETopLevelDecs]
-                       (cmlPEG_bindNT gram_nNonETopLevelDecs);
+                  cmlPEG_seql [cmlPEG_pnt nDecl; cmlPEG_pnt
+                    nNonETopLevelDecs]
+                       (cmlPEG_bindNT nNonETopLevelDecs);
                   cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt
-                    gram_nTopLevelDecs]
-                       (cmlPEG_bindNT gram_nNonETopLevelDecs);
+                    nTopLevelDecs]
+                       (cmlPEG_bindNT nNonETopLevelDecs);
                   cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
-                    gram_nNonETopLevelDecs)])])`;;
+                    nNonETopLevelDecs)])])`;;
 
 (* HOL4 cmlPEGScript.sml:526-532: the ML values that the definitions below
    antiquote *)
@@ -697,39 +660,33 @@ let cmlPEG_def = new_definition
 
 (* HOL4 cmlPEGScript.sml:561-566: HOL4 computes this statement *)
 let FDOM_cmlPEG = prove
- (`FDOM (peg_rules cmlPEG) = INSERT (sum_INL gram_nNonETopLevelDecs) (INSERT
-  (sum_INL gram_nTopLevelDecs) (INSERT (sum_INL gram_nStructure) (INSERT
-  (sum_INL gram_nStructName) (INSERT (sum_INL
-  gram_nOptionalSignatureAscription) (INSERT (sum_INL gram_nSignatureValue)
-  (INSERT (sum_INL gram_nSpecLineList) (INSERT (sum_INL gram_nSpecLine)
-  (INSERT (sum_INL gram_nOptTypEqn) (INSERT (sum_INL gram_nDecls) (INSERT
-  (sum_INL gram_nTypeAbbrevDec) (INSERT (sum_INL gram_nDecl) (INSERT (sum_INL
-  gram_nLetDecs) (INSERT (sum_INL gram_nLetDec) (INSERT (sum_INL
-  gram_nPtuple) (INSERT (sum_INL gram_nPatternList) (INSERT (sum_INL
-  gram_nPattern) (INSERT (sum_INL gram_nPas) (INSERT (sum_INL gram_nPcons)
-  (INSERT (sum_INL gram_nPapp) (INSERT (sum_INL gram_nPbase) (INSERT (sum_INL
-  gram_nConstructorName) (INSERT (sum_INL gram_nUQConstructorName) (INSERT
-  (sum_INL gram_nDconstructor) (INSERT (sum_INL gram_nDtypeDecl) (INSERT
-  (sum_INL gram_nTypeDec) (INSERT (sum_INL gram_nTyVarList) (INSERT (sum_INL
-  gram_nTypeName) (INSERT (sum_INL gram_nPType) (INSERT (sum_INL
-  gram_nUQTyOp) (INSERT (sum_INL gram_nTyOp) (INSERT (sum_INL
-  gram_nTbaseList) (INSERT (sum_INL gram_nTypeList1) (INSERT (sum_INL
-  gram_nTypeList2) (INSERT (sum_INL gram_nPTbase) (INSERT (sum_INL
-  gram_nTbase) (INSERT (sum_INL gram_nDType) (INSERT (sum_INL gram_nType)
-  (INSERT (sum_INL gram_nPbaseList1) (INSERT (sum_INL gram_nFDecl) (INSERT
-  (sum_INL gram_nAndFDecls) (INSERT (sum_INL gram_nPEsfx) (INSERT (sum_INL
-  gram_nPE) (INSERT (sum_INL gram_nPEs) (INSERT (sum_INL gram_nE) (INSERT
-  (sum_INL gram_nEhandle) (INSERT (sum_INL gram_nElogicOR) (INSERT (sum_INL
-  gram_nElogicAND) (INSERT (sum_INL gram_nEtyped) (INSERT (sum_INL
-  gram_nEbefore) (INSERT (sum_INL gram_nEcomp) (INSERT (sum_INL gram_nErel)
-  (INSERT (sum_INL gram_nElistop) (INSERT (sum_INL gram_nEadd) (INSERT
-  (sum_INL gram_nEmult) (INSERT (sum_INL gram_nEseq) (INSERT (sum_INL
-  gram_nEbase) (INSERT (sum_INL gram_nEliteral) (INSERT (sum_INL gram_nOpID)
-  (INSERT (sum_INL gram_nCompOps) (INSERT (sum_INL gram_nListOps) (INSERT
-  (sum_INL gram_nRelOps) (INSERT (sum_INL gram_nAddOps) (INSERT (sum_INL
-  gram_nMultOps) (INSERT (sum_INL gram_nElist1) (INSERT (sum_INL gram_nEapp)
-  (INSERT (sum_INL gram_nFQV) (INSERT (sum_INL gram_nTyvarN) (INSERT (sum_INL
-  gram_nV)
+ (`FDOM (peg_rules cmlPEG) = INSERT (sum_INL nNonETopLevelDecs) (INSERT
+  (sum_INL nTopLevelDecs) (INSERT (sum_INL nStructure) (INSERT (sum_INL
+  nStructName) (INSERT (sum_INL nOptionalSignatureAscription) (INSERT
+  (sum_INL nSignatureValue) (INSERT (sum_INL nSpecLineList) (INSERT (sum_INL
+  nSpecLine) (INSERT (sum_INL nOptTypEqn) (INSERT (sum_INL nDecls) (INSERT
+  (sum_INL nTypeAbbrevDec) (INSERT (sum_INL nDecl) (INSERT (sum_INL nLetDecs)
+  (INSERT (sum_INL nLetDec) (INSERT (sum_INL nPtuple) (INSERT (sum_INL
+  nPatternList) (INSERT (sum_INL nPattern) (INSERT (sum_INL nPas) (INSERT
+  (sum_INL nPcons) (INSERT (sum_INL nPapp) (INSERT (sum_INL nPbase) (INSERT
+  (sum_INL nConstructorName) (INSERT (sum_INL nUQConstructorName) (INSERT
+  (sum_INL nDconstructor) (INSERT (sum_INL nDtypeDecl) (INSERT (sum_INL
+  nTypeDec) (INSERT (sum_INL nTyVarList) (INSERT (sum_INL nTypeName) (INSERT
+  (sum_INL nPType) (INSERT (sum_INL nUQTyOp) (INSERT (sum_INL nTyOp) (INSERT
+  (sum_INL nTbaseList) (INSERT (sum_INL nTypeList1) (INSERT (sum_INL
+  nTypeList2) (INSERT (sum_INL nPTbase) (INSERT (sum_INL nTbase) (INSERT
+  (sum_INL nDType) (INSERT (sum_INL nType) (INSERT (sum_INL nPbaseList1)
+  (INSERT (sum_INL nFDecl) (INSERT (sum_INL nAndFDecls) (INSERT (sum_INL
+  nPEsfx) (INSERT (sum_INL nPE) (INSERT (sum_INL nPEs) (INSERT (sum_INL nE)
+  (INSERT (sum_INL nEhandle) (INSERT (sum_INL nElogicOR) (INSERT (sum_INL
+  nElogicAND) (INSERT (sum_INL nEtyped) (INSERT (sum_INL nEbefore) (INSERT
+  (sum_INL nEcomp) (INSERT (sum_INL nErel) (INSERT (sum_INL nElistop) (INSERT
+  (sum_INL nEadd) (INSERT (sum_INL nEmult) (INSERT (sum_INL nEseq) (INSERT
+  (sum_INL nEbase) (INSERT (sum_INL nEliteral) (INSERT (sum_INL nOpID)
+  (INSERT (sum_INL nCompOps) (INSERT (sum_INL nListOps) (INSERT (sum_INL
+  nRelOps) (INSERT (sum_INL nAddOps) (INSERT (sum_INL nMultOps) (INSERT
+  (sum_INL nElist1) (INSERT (sum_INL nEapp) (INSERT (sum_INL nFQV) (INSERT
+  (sum_INL nTyvarN) (INSERT (sum_INL nV)
   EMPTY))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))`,
   CHEAT_TAC);;
 
@@ -741,7 +698,7 @@ let FDOM_cmlPEG = prove
 (* HOL4 cmlPEGScript.sml:575-580: HOL4 computes this statement *)
 (* [compute] *)
 let cmlPEG_exec_thm = prove
- (`peg_exec cmlPEG (peg_nt (sum_INL gram_nV)
+ (`peg_exec cmlPEG (peg_nt (sum_INL nV)
   (nfn:((tokens_token,MMLnonT,locs)parsetree)
   list->((tokens_token,MMLnonT,locs)parsetree) list)) (i:(tokens_token#locs)
   list) (r:((((tokens_token,MMLnonT,locs)parsetree) list) option) list)
@@ -749,353 +706,326 @@ let cmlPEG_exec_thm = prove
   (k:(tokens_token,MMLnonT,((tokens_token,MMLnonT,locs)parsetree) list,char
   list)kont) (fk:(tokens_token,MMLnonT,((tokens_token,MMLnonT,locs)parsetree)
   list,char list)kont) = peg_exec cmlPEG peg_V i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nUQTyOp) nfn) i r eo errs k
-  fk = peg_exec cmlPEG (cmlPEG_pegf (peg_tok isAlphaSym cmlPEG_mktokLf)
-  (cmlPEG_bindNT gram_nUQTyOp)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nUQConstructorName) nfn) i r eo
-  errs k fk = peg_exec cmlPEG peg_UQConstructorName i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nTyvarN)
-  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf (peg_tok isTyvarT
-  cmlPEG_mktokLf) (cmlPEG_bindNT gram_nTyvarN)) i r eo errs (pegexec_appf1
-  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nTypeName) nfn) i r eo
-  errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt
-  gram_nUQTyOp) (cmlPEG_bindNT gram_nTypeName); cmlPEG_seql [cmlPEG_tokeq
-  tokens_LparT; cmlPEG_pnt gram_nTyVarList; cmlPEG_tokeq tokens_RparT;
-  cmlPEG_pnt gram_nUQTyOp] (cmlPEG_bindNT gram_nTypeName); cmlPEG_seql
-  [peg_tok isTyvarT cmlPEG_mktokLf; cmlPEG_pnt gram_nUQTyOp] (cmlPEG_bindNT
-  gram_nTypeName)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nTypeList2) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_pnt gram_nType; cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt
-  gram_nTypeList1] (cmlPEG_bindNT gram_nTypeList2)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nTypeList1) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql
-  [cmlPEG_pnt gram_nType; cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
-  tokens_CommaT; cmlPEG_pnt gram_nTypeList1] I)] (cmlPEG_bindNT
-  gram_nTypeList1)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nTypeDec) nfn) i r eo errs k fk = peg_exec cmlPEG
-  peg_TypeDec i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
-  (sum_INL gram_nTypeAbbrevDec) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_tokeq tokens_TypeT; cmlPEG_pnt gram_nTypeName;
-  cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt gram_nType] (cmlPEG_bindNT
-  gram_nTypeAbbrevDec)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  cmlPEG (peg_nt (sum_INL gram_nType) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_pnt gram_nPType; cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
-  tokens_ArrowT; cmlPEG_pnt gram_nType] I)] (cmlPEG_bindNT gram_nType)) i r
-  eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nTyVarList) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix
-  (sum_INL gram_nTyVarList) (cmlPEG_pnt gram_nTyvarN) (cmlPEG_tokeq
-  tokens_CommaT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nTyOp) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_pegf (cmlPEG_choicel [cmlPEG_pnt gram_nUQTyOp; peg_tok isLongidT
-  cmlPEG_mktokLf]) (cmlPEG_bindNT gram_nTyOp)) i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nTopLevelDecs) nfn) i r eo
-  errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt
-  gram_nE; cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt gram_nTopLevelDecs]
-  (cmlPEG_bindNT gram_nTopLevelDecs); cmlPEG_seql [cmlPEG_pnt gram_nDecl;
-  cmlPEG_pnt gram_nNonETopLevelDecs] (cmlPEG_bindNT gram_nTopLevelDecs);
-  cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt gram_nTopLevelDecs]
-  (cmlPEG_bindNT gram_nTopLevelDecs); cmlPEG_pegf (peg_empty [])
-  (cmlPEG_bindNT gram_nTopLevelDecs)]) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nTbaseList) nfn) i r eo errs k fk
-  = peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_try (cmlPEG_seql [cmlPEG_pnt
-  gram_nPTbase; cmlPEG_pnt gram_nTbaseList] I)) (cmlPEG_bindNT
-  gram_nTbaseList)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nTbase) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt
-  gram_nType; cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT gram_nTbase);
-  cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt gram_nTypeList2;
-  cmlPEG_tokeq tokens_RparT; cmlPEG_pnt gram_nTyOp] (cmlPEG_bindNT
-  gram_nTbase); peg_tok isTyvarT (cmlPEG_bindNT gram_nTbase o
-  cmlPEG_mktokLf); cmlPEG_pegf (cmlPEG_pnt gram_nTyOp) (cmlPEG_bindNT
-  gram_nTbase)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nStructure) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_tokeq tokens_StructureT; cmlPEG_pnt gram_nStructName;
-  cmlPEG_pnt gram_nOptionalSignatureAscription; cmlPEG_tokeq tokens_EqualsT;
-  cmlPEG_tokeq tokens_StructT; cmlPEG_pnt gram_nDecls; cmlPEG_tokeq
-  tokens_EndT] (cmlPEG_bindNT gram_nStructure)) i r eo errs (pegexec_appf1
-  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nStructName) nfn) i r eo
-  errs k fk = peg_exec cmlPEG peg_StructName i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nSpecLineList) nfn) i r eo
-  errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt
-  gram_nSpecLine; cmlPEG_pnt gram_nSpecLineList] (cmlPEG_bindNT
-  gram_nSpecLineList); cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT;
-  cmlPEG_pnt gram_nSpecLineList] (cmlPEG_bindNT gram_nSpecLineList);
-  cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT gram_nSpecLineList)]) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nSpecLine) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel
-  [cmlPEG_seql [cmlPEG_tokeq tokens_ValT; cmlPEG_pnt gram_nV; cmlPEG_tokeq
-  tokens_ColonT; cmlPEG_pnt gram_nType] (cmlPEG_bindNT gram_nSpecLine);
-  cmlPEG_seql [cmlPEG_tokeq tokens_TypeT; cmlPEG_pnt gram_nTypeName;
-  cmlPEG_pnt gram_nOptTypEqn] (cmlPEG_bindNT gram_nSpecLine); cmlPEG_seql
-  [cmlPEG_tokeq tokens_ExceptionT; cmlPEG_pnt gram_nDconstructor]
-  (cmlPEG_bindNT gram_nSpecLine); cmlPEG_pegf (cmlPEG_pnt gram_nTypeDec)
-  (cmlPEG_bindNT gram_nSpecLine)]) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nSignatureValue) nfn) i r eo errs
-  k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_tokeq tokens_SigT; cmlPEG_pnt
-  gram_nSpecLineList; cmlPEG_tokeq tokens_EndT] (cmlPEG_bindNT
-  gram_nSignatureValue)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  cmlPEG (peg_nt (sum_INL gram_nRelOps) nfn) i r eo errs k fk = peg_exec
-  cmlPEG (cmlPEG_pegf (cmlPEG_choicel [cmlPEG_tokeq tokens_EqualsT;
-  cmlPEG_tokSymP (validRelSym o explode)]) (cmlPEG_bindNT gram_nRelOps)) i r
-  eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nPtuple) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel
-  [cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_tokeq tokens_RparT]
-  (cmlPEG_bindNT gram_nPtuple); cmlPEG_seql [cmlPEG_tokeq tokens_LparT;
-  cmlPEG_pnt gram_nPatternList; cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT
-  gram_nPtuple)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nPcons) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_pnt gram_nPapp; cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
-  (tokens_SymbolT (implode "::")); cmlPEG_pnt gram_nPcons] I)] (cmlPEG_bindNT
-  gram_nPcons)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nPbaseList1) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_pnt gram_nPbase; cmlPEG_try (cmlPEG_pnt
-  gram_nPbaseList1)] (cmlPEG_bindNT gram_nPbaseList1)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nPbase)
-  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_choicel
-  [cmlPEG_pnt gram_nV; cmlPEG_pnt gram_nConstructorName; peg_tok
-  tokenUtils_isInt cmlPEG_mktokLf; peg_tok tokenUtils_isString
-  cmlPEG_mktokLf; peg_tok isCharT cmlPEG_mktokLf; cmlPEG_pnt gram_nPtuple;
-  cmlPEG_tokeq tokens_UnderbarT; cmlPEG_seql [cmlPEG_tokeq tokens_LbrackT;
-  cmlPEG_try (cmlPEG_pnt gram_nPatternList); cmlPEG_tokeq tokens_RbrackT] I;
-  cmlPEG_seql [cmlPEG_tokeq tokens_OpT; cmlPEG_pnt gram_nOpID] I])
-  (cmlPEG_bindNT gram_nPbase)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nPatternList) nfn) i r eo errs k
-  fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nPattern; cmlPEG_try
-  (cmlPEG_seql [cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt gram_nPatternList] I)]
-  (cmlPEG_bindNT gram_nPatternList)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nPattern) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nPas; cmlPEG_try (cmlPEG_seql
-  [cmlPEG_tokeq tokens_ColonT; cmlPEG_pnt gram_nType] I)] (cmlPEG_bindNT
-  gram_nPattern)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nPas) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_try (cmlPEG_seql [cmlPEG_pnt gram_nV; cmlPEG_tokeq
-  tokens_AsT] I); cmlPEG_pnt gram_nPcons] (cmlPEG_bindNT gram_nPas)) i r eo
+  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nUQTyOp) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_pegf (peg_tok isAlphaSym cmlPEG_mktokLf)
+  (cmlPEG_bindNT nUQTyOp)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nUQConstructorName) nfn) i r eo errs k fk =
+  peg_exec cmlPEG peg_UQConstructorName i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nTyvarN) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_pegf (peg_tok isTyvarT cmlPEG_mktokLf)
+  (cmlPEG_bindNT nTyvarN)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nTypeName) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt nUQTyOp) (cmlPEG_bindNT
+  nTypeName); cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt nTyVarList;
+  cmlPEG_tokeq tokens_RparT; cmlPEG_pnt nUQTyOp] (cmlPEG_bindNT nTypeName);
+  cmlPEG_seql [peg_tok isTyvarT cmlPEG_mktokLf; cmlPEG_pnt nUQTyOp]
+  (cmlPEG_bindNT nTypeName)]) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nTypeList2) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nType; cmlPEG_tokeq tokens_CommaT;
+  cmlPEG_pnt nTypeList1] (cmlPEG_bindNT nTypeList2)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nTypeList1)
+  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nType;
+  cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt nTypeList1]
+  I)] (cmlPEG_bindNT nTypeList1)) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nTypeDec) nfn) i r eo errs k fk =
+  peg_exec cmlPEG peg_TypeDec i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nTypeAbbrevDec) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_seql [cmlPEG_tokeq tokens_TypeT; cmlPEG_pnt
+  nTypeName; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt nType] (cmlPEG_bindNT
+  nTypeAbbrevDec)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
+  (peg_nt (sum_INL nType) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_seql [cmlPEG_pnt nPType; cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
+  tokens_ArrowT; cmlPEG_pnt nType] I)] (cmlPEG_bindNT nType)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nTyVarList)
+  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix (sum_INL
+  nTyVarList) (cmlPEG_pnt nTyvarN) (cmlPEG_tokeq tokens_CommaT)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nTyOp) nfn) i
+  r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_choicel [cmlPEG_pnt
+  nUQTyOp; peg_tok isLongidT cmlPEG_mktokLf]) (cmlPEG_bindNT nTyOp)) i r eo
   errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nPapp) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel
-  [cmlPEG_seql [cmlPEG_pnt gram_nConstructorName; peg_rpt (cmlPEG_pnt
-  gram_nPbase) FLAT] (\(pts:((tokens_token,MMLnonT,locs)parsetree) list). (if
-  LENGTH pts = 1 then cmlPEG_bindNT gram_nPapp (cmlPEG_bindNT gram_nPbase
-  pts) else (match pts with [] -> [] | (CONS c v3) -> (match v3 with [] -> []
-  | (CONS v6 v7) -> ptPapply pts)))); cmlPEG_pegf (cmlPEG_pnt gram_nPbase)
-  (cmlPEG_bindNT gram_nPapp)]) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nPType) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nDType; cmlPEG_try
-  (cmlPEG_seql [cmlPEG_tokeq tokens_StarT; cmlPEG_pnt gram_nPType] I)]
-  (cmlPEG_bindNT gram_nPType)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nPTbase) nfn) i r eo errs k fk =
+  nTopLevelDecs) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel
+  [cmlPEG_seql [cmlPEG_pnt nE; cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt
+  nTopLevelDecs] (cmlPEG_bindNT nTopLevelDecs); cmlPEG_seql [cmlPEG_pnt
+  nDecl; cmlPEG_pnt nNonETopLevelDecs] (cmlPEG_bindNT nTopLevelDecs);
+  cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt nTopLevelDecs]
+  (cmlPEG_bindNT nTopLevelDecs); cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
+  nTopLevelDecs)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
+  (peg_nt (sum_INL nTbaseList) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_pegf (cmlPEG_try (cmlPEG_seql [cmlPEG_pnt nPTbase; cmlPEG_pnt
+  nTbaseList] I)) (cmlPEG_bindNT nTbaseList)) i r eo errs (pegexec_appf1 nfn
+  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nTbase) nfn) i r eo errs k fk =
   peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_LparT;
-  cmlPEG_pnt gram_nType; cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT
-  gram_nPTbase); peg_tok isTyvarT (cmlPEG_bindNT gram_nPTbase o
-  cmlPEG_mktokLf); cmlPEG_pegf (cmlPEG_pnt gram_nTyOp) (cmlPEG_bindNT
-  gram_nPTbase)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nPEsfx) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_HandleT; cmlPEG_pnt
-  gram_nPEs] (cmlPEG_bindNT gram_nPEsfx); cmlPEG_seql [cmlPEG_tokeq
-  tokens_BarT; cmlPEG_pnt gram_nPEs] (cmlPEG_bindNT gram_nPEsfx); cmlPEG_pegf
-  (peg_empty []) (cmlPEG_bindNT gram_nPEsfx)]) i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nPEs) nfn) i r eo errs k fk
-  = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nPattern; cmlPEG_tokeq
-  tokens_DarrowT; cmlPEG_pnt gram_nPE] (cmlPEG_bindNT gram_nPEs)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nPE) nfn)
-  i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql
-  [cmlPEG_tokeq tokens_IfT; cmlPEG_pnt gram_nE; cmlPEG_tokeq tokens_ThenT;
-  cmlPEG_pnt gram_nE; cmlPEG_tokeq tokens_ElseT; cmlPEG_pnt gram_nPE]
-  (cmlPEG_bindNT gram_nPE); cmlPEG_seql [cmlPEG_tokeq tokens_CaseT;
-  cmlPEG_pnt gram_nE; cmlPEG_tokeq tokens_OfT; cmlPEG_pnt gram_nPEs]
-  (cmlPEG_bindNT gram_nPE); cmlPEG_seql [cmlPEG_tokeq tokens_FnT; cmlPEG_pnt
-  gram_nPattern; cmlPEG_tokeq tokens_DarrowT; cmlPEG_pnt gram_nE]
-  (cmlPEG_bindNT gram_nPE); cmlPEG_seql [cmlPEG_tokeq tokens_RaiseT;
-  cmlPEG_pnt gram_nPE] (cmlPEG_bindNT gram_nPE); cmlPEG_seql [cmlPEG_pnt
-  gram_nElogicOR; cmlPEG_pnt gram_nPEsfx] (cmlPEG_bindNT gram_nPE)]) i r eo
-  errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nPConApp) nfn) i r eo errs k fk = pegexec_Looped /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nOptionalSignatureAscription) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
-  tokens_SealT; cmlPEG_pnt gram_nSignatureValue] I)) (cmlPEG_bindNT
-  gram_nOptionalSignatureAscription)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nOptTypEqn) nfn) i r eo errs k fk
-  = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq
-  tokens_EqualsT; cmlPEG_pnt gram_nType] (cmlPEG_bindNT gram_nOptTypEqn);
-  cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT gram_nOptTypEqn)]) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nOpID)
-  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel [peg_tok
-  (\(t:tokens_token). OPTION_BIND (destLongidT t)
-  (\((str:tokens_path),(s:mlstring)). OPTION_GUARD (~(s = implode []))) =
-  SOME one) (cmlPEG_bindNT gram_nOpID o cmlPEG_mktokLf); peg_tok
+  cmlPEG_pnt nType; cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT nTbase);
+  cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt nTypeList2; cmlPEG_tokeq
+  tokens_RparT; cmlPEG_pnt nTyOp] (cmlPEG_bindNT nTbase); peg_tok isTyvarT
+  (cmlPEG_bindNT nTbase o cmlPEG_mktokLf); cmlPEG_pegf (cmlPEG_pnt nTyOp)
+  (cmlPEG_bindNT nTbase)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nStructure) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_seql [cmlPEG_tokeq tokens_StructureT; cmlPEG_pnt nStructName;
+  cmlPEG_pnt nOptionalSignatureAscription; cmlPEG_tokeq tokens_EqualsT;
+  cmlPEG_tokeq tokens_StructT; cmlPEG_pnt nDecls; cmlPEG_tokeq tokens_EndT]
+  (cmlPEG_bindNT nStructure)) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nStructName) nfn) i r eo errs k fk =
+  peg_exec cmlPEG peg_StructName i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nSpecLineList) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt nSpecLine;
+  cmlPEG_pnt nSpecLineList] (cmlPEG_bindNT nSpecLineList); cmlPEG_seql
+  [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt nSpecLineList] (cmlPEG_bindNT
+  nSpecLineList); cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT nSpecLineList)])
+  i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
+  nSpecLine) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel
+  [cmlPEG_seql [cmlPEG_tokeq tokens_ValT; cmlPEG_pnt nV; cmlPEG_tokeq
+  tokens_ColonT; cmlPEG_pnt nType] (cmlPEG_bindNT nSpecLine); cmlPEG_seql
+  [cmlPEG_tokeq tokens_TypeT; cmlPEG_pnt nTypeName; cmlPEG_pnt nOptTypEqn]
+  (cmlPEG_bindNT nSpecLine); cmlPEG_seql [cmlPEG_tokeq tokens_ExceptionT;
+  cmlPEG_pnt nDconstructor] (cmlPEG_bindNT nSpecLine); cmlPEG_pegf
+  (cmlPEG_pnt nTypeDec) (cmlPEG_bindNT nSpecLine)]) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
+  nSignatureValue) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql
+  [cmlPEG_tokeq tokens_SigT; cmlPEG_pnt nSpecLineList; cmlPEG_tokeq
+  tokens_EndT] (cmlPEG_bindNT nSignatureValue)) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nRelOps) nfn) i r eo errs k
+  fk = peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_choicel [cmlPEG_tokeq
+  tokens_EqualsT; cmlPEG_tokSymP (validRelSym o explode)]) (cmlPEG_bindNT
+  nRelOps)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nPtuple) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel
+  [cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_tokeq tokens_RparT]
+  (cmlPEG_bindNT nPtuple); cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt
+  nPatternList; cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT nPtuple)]) i r eo
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nPcons)
+  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nPapp;
+  cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq (tokens_SymbolT (implode "::"));
+  cmlPEG_pnt nPcons] I)] (cmlPEG_bindNT nPcons)) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nPbaseList1) nfn) i r eo errs
+  k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nPbase; cmlPEG_try
+  (cmlPEG_pnt nPbaseList1)] (cmlPEG_bindNT nPbaseList1)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nPbase) nfn) i
+  r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_choicel [cmlPEG_pnt
+  nV; cmlPEG_pnt nConstructorName; peg_tok tokenUtils_isInt cmlPEG_mktokLf;
+  peg_tok tokenUtils_isString cmlPEG_mktokLf; peg_tok isCharT cmlPEG_mktokLf;
+  cmlPEG_pnt nPtuple; cmlPEG_tokeq tokens_UnderbarT; cmlPEG_seql
+  [cmlPEG_tokeq tokens_LbrackT; cmlPEG_try (cmlPEG_pnt nPatternList);
+  cmlPEG_tokeq tokens_RbrackT] I; cmlPEG_seql [cmlPEG_tokeq tokens_OpT;
+  cmlPEG_pnt nOpID] I]) (cmlPEG_bindNT nPbase)) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nPatternList) nfn) i r eo
+  errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nPattern; cmlPEG_try
+  (cmlPEG_seql [cmlPEG_tokeq tokens_CommaT; cmlPEG_pnt nPatternList] I)]
+  (cmlPEG_bindNT nPatternList)) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nPattern) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nPas; cmlPEG_try (cmlPEG_seql
+  [cmlPEG_tokeq tokens_ColonT; cmlPEG_pnt nType] I)] (cmlPEG_bindNT
+  nPattern)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nPas) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql
+  [cmlPEG_try (cmlPEG_seql [cmlPEG_pnt nV; cmlPEG_tokeq tokens_AsT] I);
+  cmlPEG_pnt nPcons] (cmlPEG_bindNT nPas)) i r eo errs (pegexec_appf1 nfn k)
+  fk /\ peg_exec cmlPEG (peg_nt (sum_INL nPapp) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt nConstructorName;
+  peg_rpt (cmlPEG_pnt nPbase) FLAT]
+  (\(pts:((tokens_token,MMLnonT,locs)parsetree) list). (if LENGTH pts = 1
+  then cmlPEG_bindNT nPapp (cmlPEG_bindNT nPbase pts) else (match pts with []
+  -> [] | (CONS c v3) -> (match v3 with [] -> [] | (CONS v6 v7) -> ptPapply
+  pts)))); cmlPEG_pegf (cmlPEG_pnt nPbase) (cmlPEG_bindNT nPapp)]) i r eo
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nPType)
+  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nDType;
+  cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq tokens_StarT; cmlPEG_pnt nPType] I)]
+  (cmlPEG_bindNT nPType)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nPTbase) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_LparT; cmlPEG_pnt nType;
+  cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT nPTbase); peg_tok isTyvarT
+  (cmlPEG_bindNT nPTbase o cmlPEG_mktokLf); cmlPEG_pegf (cmlPEG_pnt nTyOp)
+  (cmlPEG_bindNT nPTbase)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nPEsfx) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_HandleT; cmlPEG_pnt nPEs]
+  (cmlPEG_bindNT nPEsfx); cmlPEG_seql [cmlPEG_tokeq tokens_BarT; cmlPEG_pnt
+  nPEs] (cmlPEG_bindNT nPEsfx); cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
+  nPEsfx)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nPEs) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql
+  [cmlPEG_pnt nPattern; cmlPEG_tokeq tokens_DarrowT; cmlPEG_pnt nPE]
+  (cmlPEG_bindNT nPEs)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nPE) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_IfT; cmlPEG_pnt nE;
+  cmlPEG_tokeq tokens_ThenT; cmlPEG_pnt nE; cmlPEG_tokeq tokens_ElseT;
+  cmlPEG_pnt nPE] (cmlPEG_bindNT nPE); cmlPEG_seql [cmlPEG_tokeq
+  tokens_CaseT; cmlPEG_pnt nE; cmlPEG_tokeq tokens_OfT; cmlPEG_pnt nPEs]
+  (cmlPEG_bindNT nPE); cmlPEG_seql [cmlPEG_tokeq tokens_FnT; cmlPEG_pnt
+  nPattern; cmlPEG_tokeq tokens_DarrowT; cmlPEG_pnt nE] (cmlPEG_bindNT nPE);
+  cmlPEG_seql [cmlPEG_tokeq tokens_RaiseT; cmlPEG_pnt nPE] (cmlPEG_bindNT
+  nPE); cmlPEG_seql [cmlPEG_pnt nElogicOR; cmlPEG_pnt nPEsfx] (cmlPEG_bindNT
+  nPE)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nPConApp) nfn) i r eo errs k fk = pegexec_Looped /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nOptionalSignatureAscription) nfn) i r eo errs k fk
+  = peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
+  tokens_SealT; cmlPEG_pnt nSignatureValue] I)) (cmlPEG_bindNT
+  nOptionalSignatureAscription)) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nOptTypEqn) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_EqualsT;
+  cmlPEG_pnt nType] (cmlPEG_bindNT nOptTypEqn); cmlPEG_pegf (peg_empty [])
+  (cmlPEG_bindNT nOptTypEqn)]) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nOpID) nfn) i r eo errs k fk = peg_exec
+  cmlPEG (cmlPEG_choicel [peg_tok (\(t:tokens_token). OPTION_BIND
+  (destLongidT t) (\((str:tokens_path),(s:mlstring)). OPTION_GUARD (~(s =
+  implode []))) = SOME one) (cmlPEG_bindNT nOpID o cmlPEG_mktokLf); peg_tok
   (\(t:tokens_token). OPTION_BIND (destSymbolT t) (\(s:mlstring).
-  OPTION_GUARD (~(s = implode []))) = SOME one) (cmlPEG_bindNT gram_nOpID o
+  OPTION_GUARD (~(s = implode []))) = SOME one) (cmlPEG_bindNT nOpID o
   cmlPEG_mktokLf); peg_tok (\(t:tokens_token). OPTION_BIND (destAlphaT t)
   (\(s:mlstring). OPTION_GUARD (~(s = implode []))) = SOME one)
-  (cmlPEG_bindNT gram_nOpID o cmlPEG_mktokLf); cmlPEG_pegf (cmlPEG_tokeq
-  tokens_StarT) (cmlPEG_bindNT gram_nOpID); cmlPEG_pegf (cmlPEG_tokeq
-  tokens_EqualsT) (cmlPEG_bindNT gram_nOpID)]) i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nNonETopLevelDecs) nfn) i r
-  eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt
-  gram_nDecl; cmlPEG_pnt gram_nNonETopLevelDecs] (cmlPEG_bindNT
-  gram_nNonETopLevelDecs); cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT;
-  cmlPEG_pnt gram_nTopLevelDecs] (cmlPEG_bindNT gram_nNonETopLevelDecs);
-  cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT gram_nNonETopLevelDecs)]) i r eo
-  errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nMultOps) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf
-  (cmlPEG_choicel (CONS (cmlPEG_tokSymP (validMultSym o explode)) (MAP
-  cmlPEG_tokeq [tokens_StarT; tokens_AlphaT (implode "mod"); tokens_AlphaT
-  (implode "div")]))) (cmlPEG_bindNT gram_nMultOps)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nListOps)
-  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_tokSymP
-  (validListSym o explode)) (cmlPEG_bindNT gram_nListOps)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nLetDecs)
+  (cmlPEG_bindNT nOpID o cmlPEG_mktokLf); cmlPEG_pegf (cmlPEG_tokeq
+  tokens_StarT) (cmlPEG_bindNT nOpID); cmlPEG_pegf (cmlPEG_tokeq
+  tokens_EqualsT) (cmlPEG_bindNT nOpID)]) i r eo errs (pegexec_appf1 nfn k)
+  fk /\ peg_exec cmlPEG (peg_nt (sum_INL nNonETopLevelDecs) nfn) i r eo errs
+  k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt nDecl;
+  cmlPEG_pnt nNonETopLevelDecs] (cmlPEG_bindNT nNonETopLevelDecs);
+  cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt nTopLevelDecs]
+  (cmlPEG_bindNT nNonETopLevelDecs); cmlPEG_pegf (peg_empty [])
+  (cmlPEG_bindNT nNonETopLevelDecs)]) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nMultOps) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_choicel (CONS (cmlPEG_tokSymP
+  (validMultSym o explode)) (MAP cmlPEG_tokeq [tokens_StarT; tokens_AlphaT
+  (implode "mod"); tokens_AlphaT (implode "div")]))) (cmlPEG_bindNT
+  nMultOps)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nListOps) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf
+  (cmlPEG_tokSymP (validListSym o explode)) (cmlPEG_bindNT nListOps)) i r eo
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nLetDecs)
   nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql
-  [cmlPEG_pnt gram_nLetDec; cmlPEG_pnt gram_nLetDecs] (cmlPEG_bindNT
-  gram_nLetDecs); cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt
-  gram_nLetDecs] (cmlPEG_bindNT gram_nLetDecs); cmlPEG_pegf (peg_empty [])
-  (cmlPEG_bindNT gram_nLetDecs)]) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nLetDec) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_ValT;
-  cmlPEG_pnt gram_nPattern; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt gram_nE]
-  (cmlPEG_bindNT gram_nLetDec); cmlPEG_seql [cmlPEG_tokeq tokens_FunT;
-  cmlPEG_pnt gram_nAndFDecls] (cmlPEG_bindNT gram_nLetDec)]) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nFQV)
-  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_pegf
-  (cmlPEG_pnt gram_nV) (cmlPEG_bindNT gram_nFQV); peg_longV]) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nFDecl)
-  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nV;
-  cmlPEG_pnt gram_nPbaseList1; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt
-  gram_nE] (cmlPEG_bindNT gram_nFDecl)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nEtyped) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nEbefore; cmlPEG_try
-  (cmlPEG_seql [cmlPEG_tokeq tokens_ColonT; cmlPEG_pnt gram_nType] I)]
-  (cmlPEG_bindNT gram_nEtyped)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nEtuple) nfn) i r eo errs k fk =
-  pegexec_Looped /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nEseq) nfn) i r eo
-  errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nE; cmlPEG_try
-  (cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt gram_nEseq] I)]
-  (cmlPEG_bindNT gram_nEseq)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nErel) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_peg_linfix (sum_INL gram_nErel) (cmlPEG_pnt
-  gram_nElistop) (cmlPEG_pnt gram_nRelOps)) i r eo errs (pegexec_appf1 nfn k)
-  fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nEmult) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_peg_linfix (sum_INL gram_nEmult) (cmlPEG_pnt
-  gram_nEapp) (cmlPEG_pnt gram_nMultOps)) i r eo errs (pegexec_appf1 nfn k)
-  fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nElogicOR) nfn) i r eo errs k
-  fk = peg_exec cmlPEG (cmlPEG_peg_linfix (sum_INL gram_nElogicOR)
-  (cmlPEG_pnt gram_nElogicAND) (cmlPEG_tokeq tokens_OrelseT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nElogicAND) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix
-  (sum_INL gram_nElogicAND) (cmlPEG_pnt gram_nEtyped) (cmlPEG_tokeq
-  tokens_AndalsoT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nEliteral) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_choicel [peg_tok tokenUtils_isInt (cmlPEG_bindNT gram_nEliteral o
-  cmlPEG_mktokLf); peg_tok tokenUtils_isString (cmlPEG_bindNT gram_nEliteral
-  o cmlPEG_mktokLf); peg_tok isCharT (cmlPEG_bindNT gram_nEliteral o
-  cmlPEG_mktokLf); peg_tok isWordT (cmlPEG_bindNT gram_nEliteral o
-  cmlPEG_mktokLf); peg_tok (IS_SOME o destFFIT) (cmlPEG_bindNT gram_nEliteral
-  o cmlPEG_mktokLf)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nElistop) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_pnt gram_nEadd; cmlPEG_try (cmlPEG_seql [cmlPEG_pnt
-  gram_nListOps; cmlPEG_pnt gram_nElistop] I)] (cmlPEG_bindNT gram_nElistop))
+  [cmlPEG_pnt nLetDec; cmlPEG_pnt nLetDecs] (cmlPEG_bindNT nLetDecs);
+  cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt nLetDecs]
+  (cmlPEG_bindNT nLetDecs); cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT
+  nLetDecs)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nLetDec) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel
+  [cmlPEG_seql [cmlPEG_tokeq tokens_ValT; cmlPEG_pnt nPattern; cmlPEG_tokeq
+  tokens_EqualsT; cmlPEG_pnt nE] (cmlPEG_bindNT nLetDec); cmlPEG_seql
+  [cmlPEG_tokeq tokens_FunT; cmlPEG_pnt nAndFDecls] (cmlPEG_bindNT nLetDec)])
   i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nElist2) nfn) i r eo errs k fk = pegexec_Looped /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nElist1) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_seql [cmlPEG_pnt gram_nE; cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
-  tokens_CommaT; cmlPEG_pnt gram_nElist1] I)] (cmlPEG_bindNT gram_nElist1)) i
+  nFQV) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_pegf
+  (cmlPEG_pnt nV) (cmlPEG_bindNT nFQV); peg_longV]) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nFDecl) nfn) i
+  r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nV; cmlPEG_pnt
+  nPbaseList1; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt nE] (cmlPEG_bindNT
+  nFDecl)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nEtyped) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql
+  [cmlPEG_pnt nEbefore; cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq tokens_ColonT;
+  cmlPEG_pnt nType] I)] (cmlPEG_bindNT nEtyped)) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nEtuple) nfn) i r eo errs k
+  fk = pegexec_Looped /\ peg_exec cmlPEG (peg_nt (sum_INL nEseq) nfn) i r eo
+  errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nE; cmlPEG_try
+  (cmlPEG_seql [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt nEseq] I)]
+  (cmlPEG_bindNT nEseq)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nErel) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_peg_linfix (sum_INL nErel) (cmlPEG_pnt nElistop) (cmlPEG_pnt
+  nRelOps)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nEmult) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix
+  (sum_INL nEmult) (cmlPEG_pnt nEapp) (cmlPEG_pnt nMultOps)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nElogicOR)
+  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix (sum_INL
+  nElogicOR) (cmlPEG_pnt nElogicAND) (cmlPEG_tokeq tokens_OrelseT)) i r eo
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
+  nElogicAND) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix
+  (sum_INL nElogicAND) (cmlPEG_pnt nEtyped) (cmlPEG_tokeq tokens_AndalsoT)) i
   r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nEhandle) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql
-  [cmlPEG_pnt gram_nElogicOR; cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq
-  tokens_HandleT; cmlPEG_pnt gram_nPEs] I)] (cmlPEG_bindNT gram_nEhandle)) i
+  nEliteral) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel [peg_tok
+  tokenUtils_isInt (cmlPEG_bindNT nEliteral o cmlPEG_mktokLf); peg_tok
+  tokenUtils_isString (cmlPEG_bindNT nEliteral o cmlPEG_mktokLf); peg_tok
+  isCharT (cmlPEG_bindNT nEliteral o cmlPEG_mktokLf); peg_tok isWordT
+  (cmlPEG_bindNT nEliteral o cmlPEG_mktokLf); peg_tok (IS_SOME o destFFIT)
+  (cmlPEG_bindNT nEliteral o cmlPEG_mktokLf)]) i r eo errs (pegexec_appf1 nfn
+  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nElistop) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nEadd; cmlPEG_try (cmlPEG_seql
+  [cmlPEG_pnt nListOps; cmlPEG_pnt nElistop] I)] (cmlPEG_bindNT nElistop)) i
   r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nEcomp) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix
-  (sum_INL gram_nEcomp) (cmlPEG_pnt gram_nErel) (cmlPEG_pnt gram_nCompOps)) i
-  r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nEbefore) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix
-  (sum_INL gram_nEbefore) (cmlPEG_pnt gram_nEcomp) (cmlPEG_tokeq
+  nElist2) nfn) i r eo errs k fk = pegexec_Looped /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nElist1) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql
+  [cmlPEG_pnt nE; cmlPEG_try (cmlPEG_seql [cmlPEG_tokeq tokens_CommaT;
+  cmlPEG_pnt nElist1] I)] (cmlPEG_bindNT nElist1)) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nEhandle) nfn) i r eo errs k
+  fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nElogicOR; cmlPEG_try
+  (cmlPEG_seql [cmlPEG_tokeq tokens_HandleT; cmlPEG_pnt nPEs] I)]
+  (cmlPEG_bindNT nEhandle)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nEcomp) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_peg_linfix (sum_INL nEcomp) (cmlPEG_pnt nErel) (cmlPEG_pnt
+  nCompOps)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
+  (sum_INL nEbefore) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_peg_linfix (sum_INL nEbefore) (cmlPEG_pnt nEcomp) (cmlPEG_tokeq
   (tokens_AlphaT (implode "before")))) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nEbase) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt gram_nEliteral)
-  (cmlPEG_bindNT gram_nEbase); cmlPEG_seql [cmlPEG_tokeq tokens_LparT;
-  cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT gram_nEbase); peg_EbaseParen;
-  cmlPEG_seql [cmlPEG_tokeq tokens_LbrackT; cmlPEG_try (cmlPEG_pnt
-  gram_nElist1); cmlPEG_tokeq tokens_RbrackT] (cmlPEG_bindNT gram_nEbase);
-  cmlPEG_seql [cmlPEG_tokeq tokens_LetT; cmlPEG_pnt gram_nLetDecs;
-  cmlPEG_tokeq tokens_InT; cmlPEG_pnt gram_nEseq; cmlPEG_tokeq tokens_EndT]
-  (cmlPEG_bindNT gram_nEbase); cmlPEG_pegf (cmlPEG_pnt gram_nFQV)
-  (cmlPEG_bindNT gram_nEbase); cmlPEG_pegf (cmlPEG_pnt gram_nConstructorName)
-  (cmlPEG_bindNT gram_nEbase); cmlPEG_seql [cmlPEG_tokeq tokens_OpT;
-  cmlPEG_pnt gram_nOpID] (cmlPEG_bindNT gram_nEbase)]) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nEapp)
-  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt
-  gram_nEbase; peg_rpt (cmlPEG_pnt gram_nEbase) FLAT]
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nEbase) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt nEliteral)
+  (cmlPEG_bindNT nEbase); cmlPEG_seql [cmlPEG_tokeq tokens_LparT;
+  cmlPEG_tokeq tokens_RparT] (cmlPEG_bindNT nEbase); peg_EbaseParen;
+  cmlPEG_seql [cmlPEG_tokeq tokens_LbrackT; cmlPEG_try (cmlPEG_pnt nElist1);
+  cmlPEG_tokeq tokens_RbrackT] (cmlPEG_bindNT nEbase); cmlPEG_seql
+  [cmlPEG_tokeq tokens_LetT; cmlPEG_pnt nLetDecs; cmlPEG_tokeq tokens_InT;
+  cmlPEG_pnt nEseq; cmlPEG_tokeq tokens_EndT] (cmlPEG_bindNT nEbase);
+  cmlPEG_pegf (cmlPEG_pnt nFQV) (cmlPEG_bindNT nEbase); cmlPEG_pegf
+  (cmlPEG_pnt nConstructorName) (cmlPEG_bindNT nEbase); cmlPEG_seql
+  [cmlPEG_tokeq tokens_OpT; cmlPEG_pnt nOpID] (cmlPEG_bindNT nEbase)]) i r eo
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nEapp)
+  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nEbase;
+  peg_rpt (cmlPEG_pnt nEbase) FLAT]
   (\(l:((tokens_token,MMLnonT,locs)parsetree) list). (match l with [] -> [] |
   (CONS h t1) -> [FOLDL (\(a:(tokens_token,MMLnonT,locs)parsetree)
-  (b:(tokens_token,MMLnonT,locs)parsetree). cmlPEG_mkNd (sum_INL gram_nEapp)
-  [a; b]) (cmlPEG_mkNd (sum_INL gram_nEapp) [h]) t1]))) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nEadd)
-  nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix (sum_INL
-  gram_nEadd) (cmlPEG_pnt gram_nEmult) (cmlPEG_pnt gram_nAddOps)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nE) nfn)
-  i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql
-  [cmlPEG_tokeq tokens_RaiseT; cmlPEG_pnt gram_nE] (cmlPEG_bindNT gram_nE);
-  cmlPEG_pegf (cmlPEG_pnt gram_nEhandle) (cmlPEG_bindNT gram_nE); cmlPEG_seql
-  [cmlPEG_tokeq tokens_IfT; cmlPEG_pnt gram_nE; cmlPEG_tokeq tokens_ThenT;
-  cmlPEG_pnt gram_nE; cmlPEG_tokeq tokens_ElseT; cmlPEG_pnt gram_nE]
-  (cmlPEG_bindNT gram_nE); cmlPEG_seql [cmlPEG_tokeq tokens_FnT; cmlPEG_pnt
-  gram_nPattern; cmlPEG_tokeq tokens_DarrowT; cmlPEG_pnt gram_nE]
-  (cmlPEG_bindNT gram_nE); cmlPEG_seql [cmlPEG_tokeq tokens_CaseT; cmlPEG_pnt
-  gram_nE; cmlPEG_tokeq tokens_OfT; cmlPEG_pnt gram_nPEs] (cmlPEG_bindNT
-  gram_nE)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt
-  (sum_INL gram_nDtypeDecls) nfn) i r eo errs k fk = pegexec_Looped
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nDtypeDecl) nfn) i r eo errs k fk
-  = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nTypeName; cmlPEG_tokeq
-  tokens_EqualsT; cmlPEG_peg_linfix (sum_INL gram_nDtypeCons) (cmlPEG_pnt
-  gram_nDconstructor) (cmlPEG_tokeq tokens_BarT)] (cmlPEG_bindNT
-  gram_nDtypeDecl)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nDtypeCons) nfn) i r eo errs k fk = pegexec_Looped
-  /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nDecls) nfn) i r eo errs k fk =
-  peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt gram_nDecl;
-  cmlPEG_pnt gram_nDecls] (cmlPEG_bindNT gram_nDecls); cmlPEG_seql
-  [cmlPEG_tokeq tokens_SemicolonT; cmlPEG_pnt gram_nDecls] (cmlPEG_bindNT
-  gram_nDecls); cmlPEG_pegf (peg_empty []) (cmlPEG_bindNT gram_nDecls)]) i r
-  eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nDecl) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_choicel
-  [cmlPEG_seql [cmlPEG_tokeq tokens_ValT; cmlPEG_pnt gram_nPattern;
-  cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt gram_nE] (cmlPEG_bindNT
-  gram_nDecl); cmlPEG_seql [cmlPEG_tokeq tokens_FunT; cmlPEG_pnt
-  gram_nAndFDecls] (cmlPEG_bindNT gram_nDecl); cmlPEG_seql [cmlPEG_tokeq
-  tokens_ExceptionT; cmlPEG_pnt gram_nDconstructor] (cmlPEG_bindNT
-  gram_nDecl); cmlPEG_seql [cmlPEG_tokeq tokens_LocalT; cmlPEG_pnt
-  gram_nDecls; cmlPEG_tokeq tokens_InT; cmlPEG_pnt gram_nDecls; cmlPEG_tokeq
-  tokens_EndT] (cmlPEG_bindNT gram_nDecl); cmlPEG_seql [cmlPEG_pnt
-  gram_nTypeDec] (cmlPEG_bindNT gram_nDecl); cmlPEG_seql [cmlPEG_pnt
-  gram_nTypeAbbrevDec] (cmlPEG_bindNT gram_nDecl); cmlPEG_seql [cmlPEG_pnt
-  gram_nStructure] (cmlPEG_bindNT gram_nDecl)]) i r eo errs (pegexec_appf1
-  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL gram_nDconstructor) nfn) i r
-  eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt
-  gram_nUQConstructorName; cmlPEG_pnt gram_nTbaseList] (cmlPEG_bindNT
-  gram_nDconstructor)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  cmlPEG (peg_nt (sum_INL gram_nDType) nfn) i r eo errs k fk = peg_exec
-  cmlPEG (cmlPEG_seql [cmlPEG_pnt gram_nTbase; peg_rpt (cmlPEG_pnt
-  gram_nTyOp) FLAT] (\(subs:((tokens_token,MMLnonT,locs)parsetree) list).
-  (match subs with [] -> [] | (CONS h t1) -> [FOLDL
+  (b:(tokens_token,MMLnonT,locs)parsetree). cmlPEG_mkNd (sum_INL nEapp) [a;
+  b]) (cmlPEG_mkNd (sum_INL nEapp) [h]) t1]))) i r eo errs (pegexec_appf1 nfn
+  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nEadd) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_peg_linfix (sum_INL nEadd) (cmlPEG_pnt nEmult)
+  (cmlPEG_pnt nAddOps)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  cmlPEG (peg_nt (sum_INL nE) nfn) i r eo errs k fk = peg_exec cmlPEG
+  (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_RaiseT; cmlPEG_pnt nE]
+  (cmlPEG_bindNT nE); cmlPEG_pegf (cmlPEG_pnt nEhandle) (cmlPEG_bindNT nE);
+  cmlPEG_seql [cmlPEG_tokeq tokens_IfT; cmlPEG_pnt nE; cmlPEG_tokeq
+  tokens_ThenT; cmlPEG_pnt nE; cmlPEG_tokeq tokens_ElseT; cmlPEG_pnt nE]
+  (cmlPEG_bindNT nE); cmlPEG_seql [cmlPEG_tokeq tokens_FnT; cmlPEG_pnt
+  nPattern; cmlPEG_tokeq tokens_DarrowT; cmlPEG_pnt nE] (cmlPEG_bindNT nE);
+  cmlPEG_seql [cmlPEG_tokeq tokens_CaseT; cmlPEG_pnt nE; cmlPEG_tokeq
+  tokens_OfT; cmlPEG_pnt nPEs] (cmlPEG_bindNT nE)]) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nDtypeDecls)
+  nfn) i r eo errs k fk = pegexec_Looped /\ peg_exec cmlPEG (peg_nt (sum_INL
+  nDtypeDecl) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql
+  [cmlPEG_pnt nTypeName; cmlPEG_tokeq tokens_EqualsT; cmlPEG_peg_linfix
+  (sum_INL nDtypeCons) (cmlPEG_pnt nDconstructor) (cmlPEG_tokeq tokens_BarT)]
+  (cmlPEG_bindNT nDtypeDecl)) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nDtypeCons) nfn) i r eo errs k fk =
+  pegexec_Looped /\ peg_exec cmlPEG (peg_nt (sum_INL nDecls) nfn) i r eo errs
+  k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_pnt nDecl;
+  cmlPEG_pnt nDecls] (cmlPEG_bindNT nDecls); cmlPEG_seql [cmlPEG_tokeq
+  tokens_SemicolonT; cmlPEG_pnt nDecls] (cmlPEG_bindNT nDecls); cmlPEG_pegf
+  (peg_empty []) (cmlPEG_bindNT nDecls)]) i r eo errs (pegexec_appf1 nfn k)
+  fk /\ peg_exec cmlPEG (peg_nt (sum_INL nDecl) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_seql [cmlPEG_tokeq tokens_ValT;
+  cmlPEG_pnt nPattern; cmlPEG_tokeq tokens_EqualsT; cmlPEG_pnt nE]
+  (cmlPEG_bindNT nDecl); cmlPEG_seql [cmlPEG_tokeq tokens_FunT; cmlPEG_pnt
+  nAndFDecls] (cmlPEG_bindNT nDecl); cmlPEG_seql [cmlPEG_tokeq
+  tokens_ExceptionT; cmlPEG_pnt nDconstructor] (cmlPEG_bindNT nDecl);
+  cmlPEG_seql [cmlPEG_tokeq tokens_LocalT; cmlPEG_pnt nDecls; cmlPEG_tokeq
+  tokens_InT; cmlPEG_pnt nDecls; cmlPEG_tokeq tokens_EndT] (cmlPEG_bindNT
+  nDecl); cmlPEG_seql [cmlPEG_pnt nTypeDec] (cmlPEG_bindNT nDecl);
+  cmlPEG_seql [cmlPEG_pnt nTypeAbbrevDec] (cmlPEG_bindNT nDecl); cmlPEG_seql
+  [cmlPEG_pnt nStructure] (cmlPEG_bindNT nDecl)]) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nDconstructor) nfn) i r eo
+  errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nUQConstructorName;
+  cmlPEG_pnt nTbaseList] (cmlPEG_bindNT nDconstructor)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nDType) nfn) i
+  r eo errs k fk = peg_exec cmlPEG (cmlPEG_seql [cmlPEG_pnt nTbase; peg_rpt
+  (cmlPEG_pnt nTyOp) FLAT] (\(subs:((tokens_token,MMLnonT,locs)parsetree)
+  list). (match subs with [] -> [] | (CONS h t1) -> [FOLDL
   (\(a:(tokens_token,MMLnonT,locs)parsetree)
-  (b:(tokens_token,MMLnonT,locs)parsetree). cmlPEG_mkNd (sum_INL gram_nDType)
-  [a; b]) (cmlPEG_mkNd (sum_INL gram_nDType) [h]) t1]))) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nConstructorName) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt gram_nUQConstructorName)
-  (cmlPEG_bindNT gram_nConstructorName); peg_tok (\(t:tokens_token).
-  OPTION_BIND (destLongidT t) (\((str:tokens_path),(s:mlstring)).
-  OPTION_GUARD (~(s = implode []) /\ isAlpha (strsub s 0) /\ isUpper (strsub
-  s 0))) = SOME one) (cmlPEG_bindNT gram_nConstructorName o cmlPEG_mktokLf)])
-  i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nCompOps) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf
-  (cmlPEG_choicel [cmlPEG_tokeq (tokens_SymbolT (implode ":=")); cmlPEG_tokeq
-  (tokens_AlphaT (implode "o"))]) (cmlPEG_bindNT gram_nCompOps)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL
-  gram_nAndFDecls) nfn) i r eo errs k fk = peg_exec cmlPEG (cmlPEG_peg_linfix
-  (sum_INL gram_nAndFDecls) (cmlPEG_pnt gram_nFDecl) (cmlPEG_tokeq
-  tokens_AndT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG
-  (peg_nt (sum_INL gram_nAddOps) nfn) i r eo errs k fk = peg_exec cmlPEG
-  (cmlPEG_pegf (cmlPEG_tokSymP (validAddSym o explode)) (cmlPEG_bindNT
-  gram_nAddOps)) i r eo errs (pegexec_appf1 nfn k) fk`,
+  (b:(tokens_token,MMLnonT,locs)parsetree). cmlPEG_mkNd (sum_INL nDType) [a;
+  b]) (cmlPEG_mkNd (sum_INL nDType) [h]) t1]))) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nConstructorName) nfn) i r eo
+  errs k fk = peg_exec cmlPEG (cmlPEG_choicel [cmlPEG_pegf (cmlPEG_pnt
+  nUQConstructorName) (cmlPEG_bindNT nConstructorName); peg_tok
+  (\(t:tokens_token). OPTION_BIND (destLongidT t)
+  (\((str:tokens_path),(s:mlstring)). OPTION_GUARD (~(s = implode [])
+  /\ isAlpha (strsub s 0) /\ isUpper (strsub s 0))) = SOME one)
+  (cmlPEG_bindNT nConstructorName o cmlPEG_mktokLf)]) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nCompOps) nfn)
+  i r eo errs k fk = peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_choicel
+  [cmlPEG_tokeq (tokens_SymbolT (implode ":=")); cmlPEG_tokeq (tokens_AlphaT
+  (implode "o"))]) (cmlPEG_bindNT nCompOps)) i r eo errs (pegexec_appf1 nfn
+  k) fk /\ peg_exec cmlPEG (peg_nt (sum_INL nAndFDecls) nfn) i r eo errs k fk
+  = peg_exec cmlPEG (cmlPEG_peg_linfix (sum_INL nAndFDecls) (cmlPEG_pnt
+  nFDecl) (cmlPEG_tokeq tokens_AndT)) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec cmlPEG (peg_nt (sum_INL nAddOps) nfn) i r eo errs k fk =
+  peg_exec cmlPEG (cmlPEG_pegf (cmlPEG_tokSymP (validAddSym o explode))
+  (cmlPEG_bindNT nAddOps)) i r eo errs (pegexec_appf1 nfn k) fk`,
   CHEAT_TAC);;
 
 (* HOL4 cmlPEGScript.sml:582-586: ML code, not ported *)
@@ -1163,48 +1093,43 @@ add_simp peg0_choicel;;
 
 (* HOL4 cmlPEGScript.sml:759-760: HOL4 computes this statement *)
 let cml_wfpeg_thm = prove
- (`wfpeg cmlPEG (cmlPEG_pnt gram_nNonETopLevelDecs) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nTopLevelDecs) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nOptionalSignatureAscription) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nAndFDecls) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nDconstructor) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nDecls) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nOptTypEqn) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nDtypeDecl) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nElist1) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nEseq)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nTypeList2) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nTypeList1) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nType) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nE) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nEhandle) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nPEsfx) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nPE)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nElogicOR) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nElogicAND) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nEtyped) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nEbefore) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nEcomp)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nErel) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nElistop) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nEadd) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nEmult) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nEapp) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nEbase) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nEliteral)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nOpID) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nCompOps) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nAddOps) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nFDecl) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nFQV) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nLetDecs) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nLetDec)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nMultOps) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nPEs) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nPbaseList1) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nPatternList) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nPattern)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nPas) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nPcons) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nPapp) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nPbase) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nPtuple) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nRelOps) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nListOps)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nPType) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nDType) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nTbaseList) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nPTbase) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nTbase) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nTyOp) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nTypeName)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nTyVarList) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nConstructorName) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nStructName)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nUQConstructorName) /\ wfpeg cmlPEG
-  (cmlPEG_pnt gram_nUQTyOp) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nDecl) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nStructure) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nSignatureValue) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nSpecLineList)
-  /\ wfpeg cmlPEG (cmlPEG_pnt gram_nSpecLine) /\ wfpeg cmlPEG (cmlPEG_pnt
-  gram_nTypeAbbrevDec) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nTypeDec) /\ wfpeg
-  cmlPEG (cmlPEG_pnt gram_nTyvarN) /\ wfpeg cmlPEG (cmlPEG_pnt gram_nV)`,
+ (`wfpeg cmlPEG (cmlPEG_pnt nNonETopLevelDecs) /\ wfpeg cmlPEG (cmlPEG_pnt
+  nTopLevelDecs) /\ wfpeg cmlPEG (cmlPEG_pnt nOptionalSignatureAscription)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nAndFDecls) /\ wfpeg cmlPEG (cmlPEG_pnt
+  nDconstructor) /\ wfpeg cmlPEG (cmlPEG_pnt nDecls) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nOptTypEqn) /\ wfpeg cmlPEG (cmlPEG_pnt nDtypeDecl) /\ wfpeg
+  cmlPEG (cmlPEG_pnt nElist1) /\ wfpeg cmlPEG (cmlPEG_pnt nEseq) /\ wfpeg
+  cmlPEG (cmlPEG_pnt nTypeList2) /\ wfpeg cmlPEG (cmlPEG_pnt nTypeList1)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nType) /\ wfpeg cmlPEG (cmlPEG_pnt nE) /\ wfpeg
+  cmlPEG (cmlPEG_pnt nEhandle) /\ wfpeg cmlPEG (cmlPEG_pnt nPEsfx) /\ wfpeg
+  cmlPEG (cmlPEG_pnt nPE) /\ wfpeg cmlPEG (cmlPEG_pnt nElogicOR) /\ wfpeg
+  cmlPEG (cmlPEG_pnt nElogicAND) /\ wfpeg cmlPEG (cmlPEG_pnt nEtyped)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nEbefore) /\ wfpeg cmlPEG (cmlPEG_pnt nEcomp)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nErel) /\ wfpeg cmlPEG (cmlPEG_pnt nElistop)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nEadd) /\ wfpeg cmlPEG (cmlPEG_pnt nEmult)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nEapp) /\ wfpeg cmlPEG (cmlPEG_pnt nEbase)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nEliteral) /\ wfpeg cmlPEG (cmlPEG_pnt nOpID)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nCompOps) /\ wfpeg cmlPEG (cmlPEG_pnt nAddOps)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nFDecl) /\ wfpeg cmlPEG (cmlPEG_pnt nFQV)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nLetDecs) /\ wfpeg cmlPEG (cmlPEG_pnt nLetDec)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nMultOps) /\ wfpeg cmlPEG (cmlPEG_pnt nPEs)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nPbaseList1) /\ wfpeg cmlPEG (cmlPEG_pnt
+  nPatternList) /\ wfpeg cmlPEG (cmlPEG_pnt nPattern) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nPas) /\ wfpeg cmlPEG (cmlPEG_pnt nPcons) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nPapp) /\ wfpeg cmlPEG (cmlPEG_pnt nPbase) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nPtuple) /\ wfpeg cmlPEG (cmlPEG_pnt nRelOps) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nListOps) /\ wfpeg cmlPEG (cmlPEG_pnt nPType) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nDType) /\ wfpeg cmlPEG (cmlPEG_pnt nTbaseList) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nPTbase) /\ wfpeg cmlPEG (cmlPEG_pnt nTbase) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nTyOp) /\ wfpeg cmlPEG (cmlPEG_pnt nTypeName) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nTyVarList) /\ wfpeg cmlPEG (cmlPEG_pnt nConstructorName)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nStructName) /\ wfpeg cmlPEG (cmlPEG_pnt
+  nUQConstructorName) /\ wfpeg cmlPEG (cmlPEG_pnt nUQTyOp) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nDecl) /\ wfpeg cmlPEG (cmlPEG_pnt nStructure) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nSignatureValue) /\ wfpeg cmlPEG (cmlPEG_pnt nSpecLineList)
+  /\ wfpeg cmlPEG (cmlPEG_pnt nSpecLine) /\ wfpeg cmlPEG (cmlPEG_pnt
+  nTypeAbbrevDec) /\ wfpeg cmlPEG (cmlPEG_pnt nTypeDec) /\ wfpeg cmlPEG
+  (cmlPEG_pnt nTyvarN) /\ wfpeg cmlPEG (cmlPEG_pnt nV)`,
   CHEAT_TAC);;
 
 (*
@@ -1231,7 +1156,7 @@ add_simp PEG_wellformed;;
 let parse_TopLevelDecs_total = prove
  (`!(i:(tokens_token#locs) list). ?(r:((tokens_token#locs)
   list,((tokens_token,MMLnonT,locs)parsetree) list,char list)pegresult).
-  peg_exec cmlPEG (cmlPEG_pnt gram_nTopLevelDecs) i [] NONE [] pegexec_done
+  peg_exec cmlPEG (cmlPEG_pnt nTopLevelDecs) i [] NONE [] pegexec_done
   pegexec_failed = pegexec_Result r`,
   CHEAT_TAC);;
 
@@ -1239,7 +1164,7 @@ let parse_TopLevelDecs_total = prove
 let coreloop_TopLevelDecs_total = prove
  (`!(i:(tokens_token#locs) list). ?(r:((tokens_token#locs)
   list,((tokens_token,MMLnonT,locs)parsetree) list,char list)pegresult).
-  coreloop cmlPEG (pegexec_EV (cmlPEG_pnt gram_nTopLevelDecs) i [] NONE []
+  coreloop cmlPEG (pegexec_EV (cmlPEG_pnt nTopLevelDecs) i [] NONE []
   pegexec_done pegexec_failed) = SOME (pegexec_Result r)`,
   CHEAT_TAC);;
 
@@ -1251,115 +1176,104 @@ let owhile_TopLevelDecs_total =
 (* HOL4 cmlPEGScript.sml:818-820: a proof *)
 (* HOL4 cmlPEGScript.sml:821-822: HOL4 computes this statement *)
 let FDOM_cmlPEG_nts = prove
- (`sum_INL gram_nV IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nTyvarN IN FDOM
-  (peg_rules cmlPEG) /\ sum_INL gram_nFQV IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nEapp IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nElist1 IN
-  FDOM (peg_rules cmlPEG) /\ sum_INL gram_nMultOps IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nAddOps IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nRelOps
-  IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nListOps IN FDOM (peg_rules
-  cmlPEG) /\ sum_INL gram_nCompOps IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nOpID IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nEliteral IN FDOM
-  (peg_rules cmlPEG) /\ sum_INL gram_nEbase IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nEseq IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nEmult IN
-  FDOM (peg_rules cmlPEG) /\ sum_INL gram_nEadd IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nElistop IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nErel
-  IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nEcomp IN FDOM (peg_rules
-  cmlPEG) /\ sum_INL gram_nEbefore IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nEtyped IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nElogicAND IN FDOM
-  (peg_rules cmlPEG) /\ sum_INL gram_nElogicOR IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nEhandle IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nE IN
-  FDOM (peg_rules cmlPEG) /\ sum_INL gram_nPEs IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nPE IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nPEsfx IN
-  FDOM (peg_rules cmlPEG) /\ sum_INL gram_nAndFDecls IN FDOM (peg_rules
-  cmlPEG) /\ sum_INL gram_nFDecl IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nPbaseList1 IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nType IN FDOM
-  (peg_rules cmlPEG) /\ sum_INL gram_nDType IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nTbase IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nPTbase
-  IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nTypeList2 IN FDOM (peg_rules
-  cmlPEG) /\ sum_INL gram_nTypeList1 IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nTbaseList IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nTyOp IN FDOM
-  (peg_rules cmlPEG) /\ sum_INL gram_nUQTyOp IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nPType IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nTypeName
-  IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nTyVarList IN FDOM (peg_rules
-  cmlPEG) /\ sum_INL gram_nTypeDec IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nDtypeDecl IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nDconstructor IN
-  FDOM (peg_rules cmlPEG) /\ sum_INL gram_nUQConstructorName IN FDOM
-  (peg_rules cmlPEG) /\ sum_INL gram_nConstructorName IN FDOM (peg_rules
-  cmlPEG) /\ sum_INL gram_nPbase IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nPapp IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nPcons IN FDOM
-  (peg_rules cmlPEG) /\ sum_INL gram_nPas IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nPattern IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nPatternList IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nPtuple IN
-  FDOM (peg_rules cmlPEG) /\ sum_INL gram_nLetDec IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nLetDecs IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nDecl
-  IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nTypeAbbrevDec IN FDOM
-  (peg_rules cmlPEG) /\ sum_INL gram_nDecls IN FDOM (peg_rules cmlPEG)
-  /\ sum_INL gram_nOptTypEqn IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nSpecLine IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nSpecLineList IN
-  FDOM (peg_rules cmlPEG) /\ sum_INL gram_nSignatureValue IN FDOM (peg_rules
-  cmlPEG) /\ sum_INL gram_nOptionalSignatureAscription IN FDOM (peg_rules
-  cmlPEG) /\ sum_INL gram_nStructName IN FDOM (peg_rules cmlPEG) /\ sum_INL
-  gram_nStructure IN FDOM (peg_rules cmlPEG) /\ sum_INL gram_nTopLevelDecs IN
-  FDOM (peg_rules cmlPEG) /\ sum_INL gram_nNonETopLevelDecs IN FDOM
-  (peg_rules cmlPEG)`,
+ (`sum_INL nV IN FDOM (peg_rules cmlPEG) /\ sum_INL nTyvarN IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nFQV IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nEapp IN FDOM (peg_rules cmlPEG) /\ sum_INL nElist1 IN FDOM (peg_rules
+  cmlPEG) /\ sum_INL nMultOps IN FDOM (peg_rules cmlPEG) /\ sum_INL nAddOps
+  IN FDOM (peg_rules cmlPEG) /\ sum_INL nRelOps IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nListOps IN FDOM (peg_rules cmlPEG) /\ sum_INL nCompOps IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nOpID IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nEliteral IN FDOM (peg_rules cmlPEG) /\ sum_INL nEbase IN FDOM (peg_rules
+  cmlPEG) /\ sum_INL nEseq IN FDOM (peg_rules cmlPEG) /\ sum_INL nEmult IN
+  FDOM (peg_rules cmlPEG) /\ sum_INL nEadd IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nElistop IN FDOM (peg_rules cmlPEG) /\ sum_INL nErel IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nEcomp IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nEbefore IN FDOM (peg_rules cmlPEG) /\ sum_INL nEtyped IN FDOM (peg_rules
+  cmlPEG) /\ sum_INL nElogicAND IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nElogicOR IN FDOM (peg_rules cmlPEG) /\ sum_INL nEhandle IN FDOM (peg_rules
+  cmlPEG) /\ sum_INL nE IN FDOM (peg_rules cmlPEG) /\ sum_INL nPEs IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nPE IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nPEsfx IN FDOM (peg_rules cmlPEG) /\ sum_INL nAndFDecls IN FDOM (peg_rules
+  cmlPEG) /\ sum_INL nFDecl IN FDOM (peg_rules cmlPEG) /\ sum_INL nPbaseList1
+  IN FDOM (peg_rules cmlPEG) /\ sum_INL nType IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nDType IN FDOM (peg_rules cmlPEG) /\ sum_INL nTbase IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nPTbase IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nTypeList2 IN FDOM (peg_rules cmlPEG) /\ sum_INL nTypeList1 IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nTbaseList IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nTyOp IN FDOM (peg_rules cmlPEG) /\ sum_INL nUQTyOp IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nPType IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nTypeName IN FDOM (peg_rules cmlPEG) /\ sum_INL nTyVarList IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nTypeDec IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nDtypeDecl IN FDOM (peg_rules cmlPEG) /\ sum_INL nDconstructor
+  IN FDOM (peg_rules cmlPEG) /\ sum_INL nUQConstructorName IN FDOM (peg_rules
+  cmlPEG) /\ sum_INL nConstructorName IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nPbase IN FDOM (peg_rules cmlPEG) /\ sum_INL nPapp IN FDOM (peg_rules
+  cmlPEG) /\ sum_INL nPcons IN FDOM (peg_rules cmlPEG) /\ sum_INL nPas IN
+  FDOM (peg_rules cmlPEG) /\ sum_INL nPattern IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nPatternList IN FDOM (peg_rules cmlPEG) /\ sum_INL nPtuple IN
+  FDOM (peg_rules cmlPEG) /\ sum_INL nLetDec IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nLetDecs IN FDOM (peg_rules cmlPEG) /\ sum_INL nDecl IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nTypeAbbrevDec IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nDecls IN FDOM (peg_rules cmlPEG) /\ sum_INL nOptTypEqn IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nSpecLine IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nSpecLineList IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nSignatureValue IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nOptionalSignatureAscription IN FDOM (peg_rules cmlPEG) /\ sum_INL
+  nStructName IN FDOM (peg_rules cmlPEG) /\ sum_INL nStructure IN FDOM
+  (peg_rules cmlPEG) /\ sum_INL nTopLevelDecs IN FDOM (peg_rules cmlPEG)
+  /\ sum_INL nNonETopLevelDecs IN FDOM (peg_rules cmlPEG)`,
   CHEAT_TAC);;
 add_simp FDOM_cmlPEG_nts;;
 
 (* HOL4 cmlPEGScript.sml:824-840: a proof *)
 (* HOL4 cmlPEGScript.sml:841-842: HOL4 computes this statement *)
 let NTS_in_PEG_exprs = prove
- (`peg_nt (sum_INL gram_nV) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nTyvarN) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nFQV) I IN Gexprs
-  cmlPEG /\ peg_nt (sum_INL gram_nEapp) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nElist1) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nMultOps) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nAddOps) I IN Gexprs cmlPEG /\ peg_nt
-  (sum_INL gram_nRelOps) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nListOps)
-  I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nCompOps) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nOpID) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nEliteral) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nEbase) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nEseq) I IN Gexprs cmlPEG /\ peg_nt
-  (sum_INL gram_nEmult) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nEadd) I
-  IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nElistop) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nErel) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nEcomp) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nEbefore) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nEtyped) I IN Gexprs cmlPEG /\ peg_nt
-  (sum_INL gram_nElogicAND) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nElogicOR) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nEhandle) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nE) I IN Gexprs cmlPEG /\ peg_nt
-  (sum_INL gram_nPEs) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nPE) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nPEsfx) I IN Gexprs cmlPEG /\ peg_nt
-  (sum_INL gram_nAndFDecls) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nFDecl) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nPbaseList1) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nType) I IN Gexprs cmlPEG /\ peg_nt
-  (sum_INL gram_nDType) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nTbase) I
-  IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nPTbase) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nTypeList2) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nTypeList1) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nTbaseList) I
-  IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nTyOp) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nUQTyOp) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nPType) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nTypeName) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nTyVarList) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nTypeDec) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nDtypeDecl) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nDconstructor)
-  I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nUQConstructorName) I IN Gexprs
-  cmlPEG /\ peg_nt (sum_INL gram_nConstructorName) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nPbase) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nPapp) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nPcons) I IN Gexprs
-  cmlPEG /\ peg_nt (sum_INL gram_nPas) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nPattern) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nPatternList) I
-  IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nPtuple) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nLetDec) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nLetDecs) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nDecl) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nTypeAbbrevDec) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nDecls) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nOptTypEqn) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nSpecLine) I IN
-  Gexprs cmlPEG /\ peg_nt (sum_INL gram_nSpecLineList) I IN Gexprs cmlPEG
-  /\ peg_nt (sum_INL gram_nSignatureValue) I IN Gexprs cmlPEG /\ peg_nt
-  (sum_INL gram_nOptionalSignatureAscription) I IN Gexprs cmlPEG /\ peg_nt
-  (sum_INL gram_nStructName) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
-  gram_nStructure) I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nTopLevelDecs)
-  I IN Gexprs cmlPEG /\ peg_nt (sum_INL gram_nNonETopLevelDecs) I IN Gexprs
-  cmlPEG`,
+ (`peg_nt (sum_INL nV) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nTyvarN) I IN
+  Gexprs cmlPEG /\ peg_nt (sum_INL nFQV) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nEapp) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nElist1) I IN Gexprs
+  cmlPEG /\ peg_nt (sum_INL nMultOps) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nAddOps) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nRelOps) I IN Gexprs cmlPEG
+  /\ peg_nt (sum_INL nListOps) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nCompOps) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nOpID) I IN Gexprs cmlPEG
+  /\ peg_nt (sum_INL nEliteral) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nEbase)
+  I IN Gexprs cmlPEG /\ peg_nt (sum_INL nEseq) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nEmult) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nEadd) I IN Gexprs
+  cmlPEG /\ peg_nt (sum_INL nElistop) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nErel) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nEcomp) I IN Gexprs cmlPEG
+  /\ peg_nt (sum_INL nEbefore) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nEtyped)
+  I IN Gexprs cmlPEG /\ peg_nt (sum_INL nElogicAND) I IN Gexprs cmlPEG
+  /\ peg_nt (sum_INL nElogicOR) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nEhandle) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nE) I IN Gexprs cmlPEG
+  /\ peg_nt (sum_INL nPEs) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nPE) I IN
+  Gexprs cmlPEG /\ peg_nt (sum_INL nPEsfx) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nAndFDecls) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nFDecl) I IN
+  Gexprs cmlPEG /\ peg_nt (sum_INL nPbaseList1) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nType) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nDType) I IN Gexprs
+  cmlPEG /\ peg_nt (sum_INL nTbase) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nPTbase) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nTypeList2) I IN Gexprs
+  cmlPEG /\ peg_nt (sum_INL nTypeList1) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nTbaseList) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nTyOp) I IN Gexprs cmlPEG
+  /\ peg_nt (sum_INL nUQTyOp) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nPType) I
+  IN Gexprs cmlPEG /\ peg_nt (sum_INL nTypeName) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nTyVarList) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nTypeDec) I IN
+  Gexprs cmlPEG /\ peg_nt (sum_INL nDtypeDecl) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nDconstructor) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nUQConstructorName) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nConstructorName)
+  I IN Gexprs cmlPEG /\ peg_nt (sum_INL nPbase) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nPapp) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nPcons) I IN Gexprs
+  cmlPEG /\ peg_nt (sum_INL nPas) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nPattern) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nPatternList) I IN Gexprs
+  cmlPEG /\ peg_nt (sum_INL nPtuple) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nLetDec) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nLetDecs) I IN Gexprs cmlPEG
+  /\ peg_nt (sum_INL nDecl) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nTypeAbbrevDec) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nDecls) I IN Gexprs
+  cmlPEG /\ peg_nt (sum_INL nOptTypEqn) I IN Gexprs cmlPEG /\ peg_nt (sum_INL
+  nSpecLine) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nSpecLineList) I IN Gexprs
+  cmlPEG /\ peg_nt (sum_INL nSignatureValue) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nOptionalSignatureAscription) I IN Gexprs cmlPEG /\ peg_nt
+  (sum_INL nStructName) I IN Gexprs cmlPEG /\ peg_nt (sum_INL nStructure) I
+  IN Gexprs cmlPEG /\ peg_nt (sum_INL nTopLevelDecs) I IN Gexprs cmlPEG
+  /\ peg_nt (sum_INL nNonETopLevelDecs) I IN Gexprs cmlPEG`,
   CHEAT_TAC);;
 add_simp NTS_in_PEG_exprs;;
 

@@ -3180,7 +3180,7 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
                 else APPEND (camlPtreeConversion_bind
                     (camlPtreeConversion_peg (pegexec_destResult ((\n t.
                     peg_exec cmlPEG (cmlPEG_pnt n) t [] NONE [] pegexec_done
-                    pegexec_failed) gram_nTopLevelDecs toks))) (\pts.
+                    pegexec_failed) nTopLevelDecs toks))) (\pts.
                     camlPtreeConversion_bind (camlPtreeConversion_option (oHD
                     pts)) (\pt.
                     camlPtreeConversion_option (ptree_TopLevelDecs pt))))

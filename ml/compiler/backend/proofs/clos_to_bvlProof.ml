@@ -783,10 +783,10 @@ let compile_oracle_inv_def = new_definition
    comment *)
 
 let clos_to_bvlProof_ref_rel_def = new_definition
-  `clos_to_bvlProof_ref_rel R' x2 x3 =
+  `clos_to_bvlProof_ref_rel R x2 x3 =
      match (x2,x3) with
-       (closSem_ValueArray vs,bvlSem_ValueArray ws) -> ALL2 R' vs ws
-     | (closSem_Thunk m1 v,bvlSem_Thunk m2 w) -> m1 = m2 /\ R' v w
+       (closSem_ValueArray vs,bvlSem_ValueArray ws) -> ALL2 R vs ws
+     | (closSem_Thunk m1 v,bvlSem_Thunk m2 w) -> m1 = m2 /\ R v w
      | (closSem_ByteArray as,bvlSem_ByteArray g bs) -> ~g /\ as = bs
      | (_,_) -> F`;;
 add_simp clos_to_bvlProof_ref_rel_def;;
@@ -1520,11 +1520,11 @@ let v_rel_run = prove
 
 (* [local] *)
 let list_rel_app = prove
- (`!R' args args' l0 c l func rem_args.
+ (`!R args args' l0 c l func rem_args.
      dest_closure max_app NONE func args = SOME (Full_app c l l0) /\
      num_remaining_args func = SOME rem_args /\
-     ALL2 R' args args' ==>
-     ALL2 R' l0 (TAKE (LENGTH args' - rem_args) args')`,
+     ALL2 R args args' ==>
+     ALL2 R l0 (TAKE (LENGTH args' - rem_args) args')`,
   CHEAT_TAC);;
 
 (* HOL4 clos_to_bvlProofScript.sml:2788-2812: a theorem that HOL4 states as

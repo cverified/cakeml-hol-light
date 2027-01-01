@@ -46,6 +46,12 @@ let _ = do_list hide_constant ["fv"];;
 
 (* New list-append translation *)
 (* HOL4 ListProgScript.sml:45: ML code, not ported *)
+(* list_append_v, which the next block uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let list_append_v_def = new_specification ["list_append_v"] (prove
+ (`?(list_append_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
 (* HOL4 ListProgScript.sml:46-47: HOL4 computes this statement *)
 (* [allow_rebind] *)
 let append_v_thm = prove
@@ -142,6 +148,12 @@ let MAP_ind = prove
 (* HOL4 ListProgScript.sml:170-172: ML code, not ported *)
 cake_declare "List_tabulate_v" `:semanticPrimitives_v`;;
 
+(* tabulate_aux_v, which the next block uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let tabulate_aux_v_def = new_specification ["tabulate_aux_v"] (prove
+ (`?(tabulate_aux_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
 let tabulate_aux_inv_spec = prove
  (`!f fv' A heap_inv n m nv mv acc accv ls.
      NUM n nv /\ NUM m mv /\ LIST_TYPE A acc accv /\
@@ -159,6 +171,12 @@ let tabulate_aux_inv_spec = prove
 (* HOL4 ListProgScript.sml:220-221: ML code, not ported *)
 
 (* HOL4 ListProgScript.sml:223-225: ML code, not ported *)
+(* tabulate_1_v, which the next block uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let tabulate_1_v_def = new_specification ["tabulate_1_v"] (prove
+ (`?(tabulate_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
 let tabulate_inv_spec = prove
  (`!f fv' A heap_inv n nv ls.
      NUM n nv /\ ls = list_of_seq f n /\
@@ -246,12 +264,37 @@ let LUPDATE_eq = prove
 
 (* HOL4 ListProgScript.sml:347-353: ML code, not ported *)
 
+(* mergesortn_tail_ind, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let mergesortn_tail_ind_def = new_specification ["mergesortn_tail_ind"] (prove
+ (`?(mergesortn_tail_ind':'a itself->bool). mergesortn_tail_ind' the_value
+  <=> (!(P:bool->('a->'a->bool)->num->'a list->bool). (!(v27:bool)
+  (v28:'a->'a->bool) (v29:num) (v30:'a list). (!(x1_n_:num). v29 = SUC x1_n_
+  ==> ~(SUC x1_n_ = 1) ==> ~(SUC x1_n_ = 2) ==> ~(SUC x1_n_ = 3) ==> P (~v27)
+  v28 (SUC x1_n_ - DIV2 (SUC x1_n_)) (DROP (DIV2 (SUC x1_n_)) v30) /\ P
+  (~v27) v28 (DIV2 (SUC x1_n_)) v30) ==> P v27 v28 v29 v30) ==> (!(v27:bool)
+  (v28:'a->'a->bool) (v29:num) (v30:'a list). P v27 v28 v29 v30))`,
+  CHEAT_TAC));;
+
 (* [local] *)
 let mergesortn_tail_ind = prove
  (`mergesortn_tail_ind (:'a)`,
   CHEAT_TAC);;
 
 (* HOL4 ListProgScript.sml:368: ML code, not ported *)
+
+(* mergesortn_tail_side, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let mergesortn_tail_side_def = new_specification
+  ["mergesortn_tail_side"] (prove
+ (`?(mergesortn_tail_side':bool->('a->'a->bool)->num->'a list->bool).
+  !(a0:bool) (a1:'a->'a->bool) (a2:num) (a3:'a list). mergesortn_tail_side'
+  a0 a1 a2 a3 <=> (!(x1_n_:num). a2 = SUC x1_n_ ==> ~(SUC x1_n_ = 1) ==>
+  ~(SUC x1_n_ = 2) ==> ~(SUC x1_n_ = 3) ==> (((T /\ T)
+  /\ mergesortn_tail_side' (~a0) a1 (SUC x1_n_ - DIV2 (SUC x1_n_)) (DROP
+  (DIV2 (SUC x1_n_)) a3)) /\ mergesortn_tail_side' (~a0) a1 (DIV2 (SUC
+  x1_n_)) a3) /\ DIV2 (SUC x1_n_) <= SUC x1_n_)`,
+  CHEAT_TAC));;
 
 (* [local] *)
 let mergesortn_tail_side = prove

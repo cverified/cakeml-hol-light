@@ -701,7 +701,8 @@ let gc_move_refs_ok = prove
  (`!conf s. gc_state_ok (gc_move_refs conf s) ==> gc_state_ok s`,
   CHEAT_TAC);;
 
-let gc_move_loop_ok = prove
+(* gc_move_loop_ok *)
+let gen_gc_gc_move_loop_ok = prove
  (`!conf s c. gc_state_ok (gen_gc_gc_move_loop conf s c) ==> gc_state_ok s`,
   CHEAT_TAC);;
 

@@ -12,6 +12,7 @@
 needs "basis/ListProg.ml";;
 needs "basis/pure/mlvector.ml";;
 needs "lib/regexp_compiler.ml";;
+needs "lib/ternaryComparisons.ml";;
 needs "semantics/ast.ml";;
 needs "translator/ml_translator.ml";;
 
@@ -46,6 +47,17 @@ let _ = cake_theory "VectorProg"
 
 (* HOL4 VectorProgScript.sml:50-52: ML code, not ported *)
 
+(* foldli_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let foldli_aux_side_def = new_specification ["foldli_aux_side"] (prove
+ (`?(foldli_aux_side':(num->'b->'a->'a)->'a->'b
+  regexp_compiler_vector->num->num->bool). !(a0:num->'b->'a->'a) (a1:'a)
+  (a2:'b regexp_compiler_vector) (a3:num) (a4:num). foldli_aux_side' a0 a1 a2
+  a3 a4 <=> (!(x1_n_:num). a4 = SUC x1_n_ ==> ((T /\ a3 < length a2)
+  /\ foldli_aux_side' a0 (a0 a3 (regexp_compiler_sub a2 a3) a1) a2 (a3 + 1)
+  (SUC x1_n_ - 1)) /\ 1 <= SUC x1_n_)`,
+  CHEAT_TAC));;
+
 (* [local] *)
 let foldli_aux_side_thm = prove
  (`!f e vec n len. n + len = length vec ==> foldli_aux_side f e vec n len`,
@@ -57,6 +69,17 @@ let foldli_aux_side_thm = prove
 (* HOL4 VectorProgScript.sml:64-67: ML code, not ported *)
 
 (* HOL4 VectorProgScript.sml:69-71: ML code, not ported *)
+
+(* foldl_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let foldl_aux_side_def = new_specification ["foldl_aux_side"] (prove
+ (`?(foldl_aux_side':('a->'b->'a)->'a->'b
+  regexp_compiler_vector->num->num->bool). !(a0:'a->'b->'a) (a1:'a) (a2:'b
+  regexp_compiler_vector) (a3:num) (a4:num). foldl_aux_side' a0 a1 a2 a3 a4
+  <=> (!(x1_n_:num). a4 = SUC x1_n_ ==> ((T /\ a3 < length a2)
+  /\ foldl_aux_side' a0 (a0 a1 (regexp_compiler_sub a2 a3)) a2 (a3 + 1) (SUC
+  x1_n_ - 1)) /\ 1 <= SUC x1_n_)`,
+  CHEAT_TAC));;
 
 (* [local] *)
 let foldl_aux_side_thm = prove
@@ -70,6 +93,17 @@ let foldl_aux_side_thm = prove
 
 (* HOL4 VectorProgScript.sml:88-90: ML code, not ported *)
 
+(* foldri_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let foldri_aux_side_def = new_specification ["foldri_aux_side"] (prove
+ (`?(foldri_aux_side':(num->'b->'a->'a)->'a->'b
+  regexp_compiler_vector->num->bool). !(a0:num->'b->'a->'a) (a1:'a) (a2:'b
+  regexp_compiler_vector) (a3:num). foldri_aux_side' a0 a1 a2 a3 <=>
+  (!(x1_n_:num). a3 = SUC x1_n_ ==> ((T /\ SUC x1_n_ < 1 + length a2 /\ 0 <
+  length a2) /\ foldri_aux_side' a0 (a0 (SUC x1_n_ - 1) (regexp_compiler_sub
+  a2 (SUC x1_n_ - 1)) a1) a2 (SUC x1_n_ - 1)) /\ 1 <= SUC x1_n_)`,
+  CHEAT_TAC));;
+
 (* [local] *)
 let foldri_aux_side_thm = prove
  (`!f e vec len. len <= length vec ==> foldri_aux_side f e vec len`,
@@ -81,6 +115,17 @@ let foldri_aux_side_thm = prove
 (* HOL4 VectorProgScript.sml:102-105: ML code, not ported *)
 
 (* HOL4 VectorProgScript.sml:107-109: ML code, not ported *)
+
+(* foldr_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let foldr_aux_side_def = new_specification ["foldr_aux_side"] (prove
+ (`?(foldr_aux_side':('b->'a->'a)->'a->'b regexp_compiler_vector->num->bool).
+  !(a0:'b->'a->'a) (a1:'a) (a2:'b regexp_compiler_vector) (a3:num).
+  foldr_aux_side' a0 a1 a2 a3 <=> (!(x1_n_:num). a3 = SUC x1_n_ ==> ((T
+  /\ SUC x1_n_ < 1 + length a2 /\ 0 < length a2) /\ foldr_aux_side' a0 (a0
+  (regexp_compiler_sub a2 (SUC x1_n_ - 1)) a1) a2 (SUC x1_n_ - 1)) /\ 1 <=
+  SUC x1_n_)`,
+  CHEAT_TAC));;
 
 (* [local] *)
 let foldr_aux_side_thm = prove
@@ -94,6 +139,18 @@ let foldr_aux_side_thm = prove
 
 (* HOL4 VectorProgScript.sml:126-128: ML code, not ported *)
 
+(* findi_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let findi_aux_side_def = new_specification ["findi_aux_side"] (prove
+ (`?(findi_aux_side':(num->'a->bool)->'a
+  regexp_compiler_vector->num->num->bool). !(a0:num->'a->bool) (a1:'a
+  regexp_compiler_vector) (a2:num) (a3:num). findi_aux_side' a0 a1 a2 a3 <=>
+  (!(x1_n_:num). a3 = SUC x1_n_ ==> a2 < length a1 /\ (a0 a2
+  (regexp_compiler_sub a1 a2) ==> a2 < length a1) /\ (~(a0 a2
+  (regexp_compiler_sub a1 a2)) ==> (T /\ findi_aux_side' a0 a1 (a2 + 1) (SUC
+  x1_n_ - 1)) /\ 1 <= SUC x1_n_))`,
+  CHEAT_TAC));;
+
 (* [local] *)
 let findi_aux_side_thm = prove
  (`!f vec n len. n + len = length vec ==> findi_aux_side f vec n len`,
@@ -105,6 +162,17 @@ let findi_aux_side_thm = prove
 (* HOL4 VectorProgScript.sml:140-143: ML code, not ported *)
 
 (* HOL4 VectorProgScript.sml:145-147: ML code, not ported *)
+
+(* find_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let find_aux_side_def = new_specification ["find_aux_side"] (prove
+ (`?(find_aux_side':('a->bool)->'a regexp_compiler_vector->num->num->bool).
+  !(a0:'a->bool) (a1:'a regexp_compiler_vector) (a2:num) (a3:num).
+  find_aux_side' a0 a1 a2 a3 <=> (!(x1_n_:num). a3 = SUC x1_n_ ==> a2 <
+  length a1 /\ (a0 (regexp_compiler_sub a1 a2) ==> a2 < length a1) /\ (~(a0
+  (regexp_compiler_sub a1 a2)) ==> (T /\ find_aux_side' a0 a1 (a2 + 1) (SUC
+  x1_n_ - 1)) /\ 1 <= SUC x1_n_))`,
+  CHEAT_TAC));;
 
 (* [local] *)
 let find_aux_side_thm = prove
@@ -118,6 +186,16 @@ let find_aux_side_thm = prove
 
 (* HOL4 VectorProgScript.sml:164-166: ML code, not ported *)
 
+(* exists_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let exists_aux_side_def = new_specification ["exists_aux_side"] (prove
+ (`?(exists_aux_side':('a->bool)->'a regexp_compiler_vector->num->num->bool).
+  !(a0:'a->bool) (a1:'a regexp_compiler_vector) (a2:num) (a3:num).
+  exists_aux_side' a0 a1 a2 a3 <=> (!(x1_n_:num). a3 = SUC x1_n_ ==> a2 <
+  length a1 /\ (~(a0 (regexp_compiler_sub a1 a2)) ==> (T /\ exists_aux_side'
+  a0 a1 (a2 + 1) (SUC x1_n_ - 1)) /\ 1 <= SUC x1_n_))`,
+  CHEAT_TAC));;
+
 (* [local] *)
 let exists_aux_side_thm = prove
  (`!f vec n len. n + len = length vec ==> exists_aux_side f vec n len`,
@@ -129,6 +207,16 @@ let exists_aux_side_thm = prove
 (* HOL4 VectorProgScript.sml:178-181: ML code, not ported *)
 
 (* HOL4 VectorProgScript.sml:183-185: ML code, not ported *)
+
+(* all_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let all_aux_side_def = new_specification ["all_aux_side"] (prove
+ (`?(all_aux_side':('a->bool)->'a regexp_compiler_vector->num->num->bool).
+  !(a0:'a->bool) (a1:'a regexp_compiler_vector) (a2:num) (a3:num).
+  all_aux_side' a0 a1 a2 a3 <=> (!(x1_n_:num). a3 = SUC x1_n_ ==> a2 < length
+  a1 /\ (a0 (regexp_compiler_sub a1 a2) ==> (T /\ all_aux_side' a0 a1 (a2 +
+  1) (SUC x1_n_ - 1)) /\ 1 <= SUC x1_n_))`,
+  CHEAT_TAC));;
 
 (* [local] *)
 let all_aux_side_thm = prove
@@ -142,12 +230,27 @@ let all_aux_side_thm = prove
 
 (* HOL4 VectorProgScript.sml:202-204: ML code, not ported *)
 
+(* collate_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let collate_aux_side_def = new_specification
+  ["VectorProg_collate_aux_side"] (prove
+ (`?(collate_aux_side':('a->'b->ordering)->'a regexp_compiler_vector->'b
+  regexp_compiler_vector->num->ordering->num->bool). !(a0:'a->'b->ordering)
+  (a1:'a regexp_compiler_vector) (a2:'b regexp_compiler_vector) (a3:num)
+  (a4:ordering) (a5:num). collate_aux_side' a0 a1 a2 a3 a4 a5 <=>
+  (!(x1_n_:num). a5 = SUC x1_n_ ==> (a3 < length a2 /\ a3 < length a1) /\ (a0
+  (regexp_compiler_sub a1 a3) (regexp_compiler_sub a2 a3) = EQUAL ==> (T
+  /\ collate_aux_side' a0 a1 a2 (a3 + 1) a4 (SUC x1_n_ - 1)) /\ 1 <= SUC
+  x1_n_) /\ (~(a0 (regexp_compiler_sub a1 a3) (regexp_compiler_sub a2 a3) =
+  EQUAL) ==> a3 < length a2 /\ a3 < length a1))`,
+  CHEAT_TAC));;
+
 (* [local] *)
 let collate_aux_side_thm = prove
  (`!f vec1 vec2 n ord len. n + len =
      (if length vec1 < length vec2 then length vec1
      else length vec2) ==>
-         collate_aux_side f vec1 vec2 n ord len`,
+         VectorProg_collate_aux_side f vec1 vec2 n ord len`,
   CHEAT_TAC);;
 
 (* HOL4 VectorProgScript.sml:216-218: a theorem that HOL4 states as the

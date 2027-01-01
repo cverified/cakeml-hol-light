@@ -252,6 +252,16 @@ let LEAST_EXISTS = prove
 
 (* HOL4 holSyntaxScript.sml:281-287: ML code, not ported *)
 
+(* VARIANT_PRIMES, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let VARIANT_PRIMES_def = new_specification ["VARIANT_PRIMES"] (prove
+ (`?(VARIANT_PRIMES':holSyntax_term->char list->type->num).
+  !(t:holSyntax_term) (x:char list) (ty:type). ~(VFREE_IN (holSyntax_Var
+  (implode (APPEND x (list_of_seq (K (CHR 39)) (VARIANT_PRIMES' t x ty))))
+  ty) t) /\ (!(n':num). n' < VARIANT_PRIMES' t x ty ==> VFREE_IN
+  (holSyntax_Var (implode (APPEND x (list_of_seq (K (CHR 39)) n'))) ty) t)`,
+  CHEAT_TAC));;
+
 let VARIANT_def = new_definition
   `VARIANT t x ty = implode (APPEND x (list_of_seq (K (CHR 39))
   (VARIANT_PRIMES t x ty)))`;;

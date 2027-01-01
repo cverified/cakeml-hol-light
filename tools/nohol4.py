@@ -124,6 +124,8 @@ EXPECT = [
    r'^\s*(Theorem|Triviality|val|fun|local)\b|save_thm'),
   ('HOL4 computes this statement',
    r'^\s*(Theorem|Triviality|val|fun|local)\b|save_thm'),
+  ('this statement as HOL4 prints it',
+   r'^\s*(Theorem|Triviality|val|fun|local)\b|save_thm'),
   ('a theorem whose statement the port cannot state yet',
    r'^\s*(Theorem|Triviality)\b'),
   # a statement that HOL Light's parser rejects (tools/unstated.py)

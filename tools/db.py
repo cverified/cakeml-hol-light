@@ -10,7 +10,7 @@ constructors of a type stay uniform.
 """
 import sys, os, re, json, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import hol4, hterm, grammardef, overrides
+import hol4, hterm, grammardef, overrides, hol4values
 
 T = os.path.dirname(os.path.abspath(__file__)) + '/'
 SRC = hol4.SRC
@@ -419,6 +419,11 @@ class Db:
     for thy, nm in overrides.EXTRA_DEFS:
       if not any(t == thy for t, _ in self.defs.get(nm, [])):
         self.defs[nm].append((thy, 'def'))
+    # and the ones that the ML code of a source makes
+    for (thy, _), cs in hol4values.MADE.items():
+      for nm, _, _ in cs:
+        if not any(t == thy for t, _ in self.defs.get(nm, [])):
+          self.defs[nm].append((thy, 'def'))
     # and the datatypes that it takes over from a theory that is
     # not ported
     for (thy, ty), cons in overrides.EXTRA_DATATYPES.items():
@@ -438,8 +443,8 @@ class Db:
       self.defs[ty].append((thy, 'type'))
       self.recs[(thy, ty)] = [f for f, _ in flds]
       self.rectys[(thy, ty)] = dict(flds)
-      for f, _ in flds:
-        self.defs[f].append((thy, 'def'))
+      # (a field is no constant of its own name: has_version_flag's
+      # MEM is the one of lists and not the memory of ag32)
 
   # ---------------------------------------------------------------
 
@@ -455,6 +460,9 @@ class Db:
     # which datatypes have to be renamed as a whole
     bad_types = set()
     for (thy, ty), (cons, flds) in self.datatypes.items():
+      # the nonterminals of CakeML's grammar keep the names that
+      # tools/grammardef.py gives them
+      if (thy, ty) == ('gram', 'MMLnonT'): continue
       if any(c in multi or c in self.hl for c in cons):
         bad_types.add((thy, ty))
     for (thy, ty), (cons, flds) in self.datatypes.items():

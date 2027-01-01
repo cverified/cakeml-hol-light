@@ -70,7 +70,7 @@ let loop_to_word_comp_def,loop_to_word_comp_ind = define_guess_clauses
          (word_Assign (loop_to_word_find_var ctxt n) (comp_exp ctxt
              e),l)) /\
     (loop_to_word_comp ctxt (loop_Primitive lhss pop rhss) l =
-         match pop with asm_AddCarry ->
+         match pop with pan_AddCarry ->
            if LENGTH lhss = 2 /\ LENGTH rhss = 3 then
              let
                res = EL 0 lhss in let

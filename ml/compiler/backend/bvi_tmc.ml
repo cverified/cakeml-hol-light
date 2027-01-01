@@ -115,7 +115,7 @@ let call_block_INDUCT,call_block_RECURSION = define_datatype
      CallBlock num (num list) call_block (num list)
    | RCall num (num list)";;
 
-let bind_def,bind_ind = define_rec
+let bvi_tmc_bind_def,bvi_tmc_bind_ind = define_rec
   `(bvi_tmc_bind (n:num) [] = ([],n)) /\
    (bvi_tmc_bind (n:num) (CONS _ t) =
        match bvi_tmc_bind (n + 1) t with (vs,n') -> (CONS n vs,n'))`;;

@@ -256,9 +256,9 @@ let type_name_check_subst_def,type_name_check_subst_ind = define_wf
           st_ex_ignore_bind (infer_guard (LENGTH tvs' = LENGTH ts) l
                      (mlstring_concat [(implode "Type constructor ");
                          id_to_string tc; (implode " given ");
-                              num_to_str (&(LENGTH ts)); (implode
+                              num_to_str (LENGTH ts); (implode
                                   " arguments, but expected ");
-                              num_to_str (&(LENGTH tvs'))])) (
+                              num_to_str (LENGTH tvs')])) (
           st_ex_return (typeSystem_type_subst (alist_to_fmap (ZIP tvs'
               ts')) t'))))) /\
    (type_name_check_subst_list l f tenvT fvs [] = st_ex_return []) /\
@@ -502,9 +502,9 @@ let infer_p_def,infer_p_ind = assume_definition_rec_clauses
                  st_ex_ignore_bind (infer_guard (LENGTH ts'' = LENGTH ts) l
                        (mlstring_concat [(implode "Constructor ");
                            id_to_string cn; (implode " given ");
-                              num_to_str (&(LENGTH ts'')); (implode
+                              num_to_str (LENGTH ts''); (implode
                                   " arguments, but expected ");
-                              num_to_str (&(LENGTH ts))])) (st_ex_bind
+                              num_to_str (LENGTH ts)])) (st_ex_bind
                                   (add_constraints l ts'' (MAP
                                   (infer_type_subst (ZIP tvs' ts')) ts)) (\one.
                  st_ex_return (Infer_Tapp ts' tn,tenv)))))))) /\
@@ -676,8 +676,8 @@ let op_n_args_msg_def = new_definition
   `op_n_args_msg op n =
      let (ops,args) = op_to_string op in
      mlstring_concat [(implode "Primitive "); ops; (implode " given ");
-         num_to_str (&n); (implode " arguments, but expects ");
-         num_to_str (&args)]`;;
+         num_to_str (n); (implode " arguments, but expects ");
+         num_to_str (args)]`;;
 
 let constrain_op_def = new_definition
   `constrain_op l op ts s =
@@ -990,9 +990,9 @@ let infer_e_def,infer_e_ind = assume_definition_rec_clauses
                  st_ex_ignore_bind (infer_guard (LENGTH ts'' = LENGTH ts) l
                        (mlstring_concat [(implode "Constructor ");
                            id_to_string cn; (implode " given ");
-                              num_to_str (&(LENGTH ts'')); (implode
+                              num_to_str (LENGTH ts''); (implode
                                   " arguments, but expected ");
-                              num_to_str (&(LENGTH ts))])) (st_ex_bind
+                              num_to_str (LENGTH ts)])) (st_ex_bind
                                   (add_constraints l ts'' (MAP
                                   (infer_type_subst (ZIP tvs' ts')) ts)) (\one.
                 st_ex_return (Infer_Tapp ts' tn)))))))) /\

@@ -193,8 +193,7 @@ let interference_implemented_def = new_definition
 let evaluate_Halt_FUNPOW_next = prove
  (`!mc (ffi:'ffi ffi_state) k ms t ms' ffi'.
    interference_implemented mc ffi_rel md ms /\ ffi_rel ms ffi /\
-   ~(ag32_MEM (machine_config_ccache_pc mc) (machine_config_ffi_entry_pcs
-     mc)) /\
+   ~(MEM (machine_config_ccache_pc mc) (machine_config_ffi_entry_pcs mc)) /\
    ALL (\x. ?s. x = ffi_ExtCall s) (machine_config_ffi_names mc) /\
    LENGTH (machine_config_ffi_entry_pcs mc) <= LENGTH
      (machine_config_ffi_names mc) /\
@@ -215,16 +214,15 @@ let evaluate_Halt_FUNPOW_next = prove
 let machine_sem_Terminate_FUNPOW_next = prove
  (`interference_implemented mc ffi_rel md ms /\
    (ffi_rel ms st) /\
-   ~(ag32_MEM (machine_config_ccache_pc mc) (machine_config_ffi_entry_pcs
-     mc)) /\
+   ~(MEM (machine_config_ccache_pc mc) (machine_config_ffi_entry_pcs mc)) /\
    ALL (\x. ?s. x = ffi_ExtCall s) (machine_config_ffi_names mc) /\
    LENGTH (machine_config_ffi_entry_pcs mc) <= LENGTH
      (machine_config_ffi_names mc) /\
    targetSem_machine_sem mc (st:'ffi ffi_state) ms (ffi_Terminate t
-     ag32_io_events) ==>
+     io_events) ==>
    (?k st'.
      ffi_rel (ITER k (target_next (machine_config_target mc)) ms) st'
-       /\ (ag32_io_events = ffi_state_io_events st') /\
+       /\ (io_events = ffi_state_io_events st') /\
        (!x. ~(x IN md UNION machine_config_prog_addresses mc) ==>
          (target_get_byte (machine_config_target mc) (ITER k (target_next
          (machine_config_target mc)) ms) x = target_get_byte
@@ -1315,7 +1313,7 @@ let ag32_next = prove
    targetSem_machine_sem (ag32_machine_config ffi_names (LENGTH code)
      (LENGTH data)) (basis_ffi no_ext cl (stdin_fs inp))
      ms SUBSET extend_with_resource_limit {ffi_Terminate ffi_Success
-       ag32_io_events} ==>
+       io_events} ==>
    (?k1. !k. k1 <= k ==>
      (let ms = ITER k Next ms0 in
      let outs = MAP (get_ag32_io_event) (ag32_state_io_events ms) in
@@ -1323,10 +1321,10 @@ let ag32_next = prove
          ffi_names (LENGTH code) (LENGTH data))) /\
        (get_mem_word (ag32_state_MEM ms) (ag32_state_PC ms) = Encode
          (ag32_Jump (fAdd,(n2w 0),ag32_Imm (n2w 0)))) /\
-       outs <<= MAP get_output_io_event ag32_io_events /\
+       outs <<= MAP get_output_io_event io_events /\
        ((ag32_state_R ms (n2w (machine_config_ptr_reg (ag32_machine_config
          ffi_names (LENGTH code) (LENGTH data)))) = (n2w 0)) ==>
-        (outs = MAP get_output_io_event ag32_io_events))))`,
+        (outs = MAP get_output_io_event io_events))))`,
   CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)

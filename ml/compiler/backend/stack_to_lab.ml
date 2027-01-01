@@ -55,9 +55,9 @@ let find_lab_def = new_definition
    replacing the CHEAT_TAC is all that is left *)
 let stack_to_lab_flatten_def,stack_to_lab_flatten_ind = define_guess_cheat
   `stack_to_lab_flatten t p n m conts breaks =
-     match p with stack_Tick -> (misc_List [(\a. lab_Asm (Asmi a)) (asm_Inst
-       (asm_Skip)) [] 0],F,m)
-     | stack_Inst a -> (misc_List [(\a. lab_Asm (Asmi a)) (asm_Inst a) []
+     match p with stack_Tick -> (misc_List [(\a. lab_Asm (Asmi a))
+       (asm_Inst (asm_Skip)) [] 0],F,m)
+     | asm_Inst a -> (misc_List [(\a. lab_Asm (Asmi a)) (asm_Inst a) []
        0],F,m)
      | stack_Halt _ -> (misc_List [lab_LabAsm lab_Halt (n2w 0) [] 0],T,m)
      | stack_Seq p1 p2 ->

@@ -430,7 +430,7 @@ let parse_num_def = new_definition
   `parse_num str =
    let str = explode str in
    if ALL isDigit str then
-     SOME (lexer_impl_num_from_dec_string_alt str)
+     SOME (panLexer_num_from_dec_string_alt str)
    else NONE`;;
 
 let parse_bool_def = new_definition
@@ -934,15 +934,15 @@ let parse_top_config_def = new_definition
 
 (* Check for version flag *)
 let has_version_flag_def = new_definition
-  `has_version_flag ls = ag32_MEM (implode "--version") ls`;;
+  `has_version_flag ls = MEM (implode "--version") ls`;;
 
 (* Check for version help *)
 let has_help_flag_def = new_definition
-  `has_help_flag ls = ag32_MEM (implode "--help") ls`;;
+  `has_help_flag ls = MEM (implode "--help") ls`;;
 
 (* Check for pancake flag *)
 let has_pancake_flag_def = new_definition
-  `has_pancake_flag ls = ag32_MEM (implode "--pancake") ls`;;
+  `has_pancake_flag ls = MEM (implode "--pancake") ls`;;
 
 let format_compiler_result_def = define_cases
   `(format_compiler_result bytes_export (M_failure err) =
@@ -963,7 +963,7 @@ let add_tap_output_def = new_definition
 (* The top-level compiler with almost everything instantiated except the top-level configuration *)
 let compile_64_def = new_definition
   `compile_64 cl input =
-   (let confexp = parse_target_64 cl in
+   let confexp = parse_target_64 cl in
    let topconf = parse_top_config cl in
    match (confexp,topconf) with
      (INL (conf,export,aconf),INL
@@ -990,7 +990,7 @@ let compile_64_def = new_definition
      (misc_List [],error_to_str (ConfigError (get_err_str ext_conf))))
    | _ ->
      (misc_List [],error_to_str (ConfigError (mlstring_concat
-       [get_err_str confexp; get_err_str topconf]))))`;;
+       [get_err_str confexp; get_err_str topconf])))`;;
 
 let pancake_backend_conf_def = new_definition
   `pancake_backend_conf c = backend_config_data_conf_fupd (K
@@ -1000,7 +1000,7 @@ let pancake_backend_conf_def = new_definition
 
 let compile_pancake_64_def = new_definition
   `compile_pancake_64 cl input =
-   (let confexp = parse_target_64 cl in
+   let confexp = parse_target_64 cl in
    match confexp with INR err -> (misc_List [],error_to_str (ConfigError
      err))
    | INL (conf,export,aconf) ->
@@ -1027,7 +1027,7 @@ let compile_pancake_64_def = new_definition
                          (backend_config_symbols c) (backend_config_exported
                        c) mainret T),
                     mlstring_concat (MAP error_to_str (if nowarn then []
-                      else warns)))))))`;;
+                      else warns))))))`;;
 
 (* PENDING: the file system of the basis library, which the port does not
    have (add_stdout, add_stderr, fastForwardFD) *)
@@ -1035,7 +1035,7 @@ let compile_pancake_64_def = new_definition
 
 let compile_32_def = new_definition
   `compile_32 cl input =
-   (let confexp = parse_target_32 cl in
+   let confexp = parse_target_32 cl in
    let topconf = parse_top_config cl in
    match (confexp,topconf) with
      (INL (conf,export,aconf),INL
@@ -1060,11 +1060,11 @@ let compile_32_def = new_definition
      (misc_List [],error_to_str (ConfigError (get_err_str ext_conf))))
    | _ ->
      (misc_List [],error_to_str (ConfigError (mlstring_concat
-       [get_err_str confexp; get_err_str topconf]))))`;;
+       [get_err_str confexp; get_err_str topconf])))`;;
 
 let compile_pancake_32_def = new_definition
   `compile_pancake_32 cl input =
-   (let confexp = parse_target_32 cl in
+   let confexp = parse_target_32 cl in
    match confexp with INR err -> (misc_List [],error_to_str (ConfigError
      err))
    | INL (conf,export,aconf) ->
@@ -1091,7 +1091,7 @@ let compile_pancake_32_def = new_definition
                          (backend_config_symbols c) (backend_config_exported
                        c) mainret T),
                     mlstring_concat (MAP error_to_str (if nowarn then []
-                      else warns)))))))`;;
+                      else warns))))))`;;
 
 (* PENDING: the file system of the basis library, which the port does not
    have (add_stdout, add_stderr, fastForwardFD) *)

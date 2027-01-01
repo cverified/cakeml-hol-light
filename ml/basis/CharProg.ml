@@ -53,6 +53,11 @@ let some_char_thm = prove
 
 (* HOL4 CharProgScript.sml:68-69: ML code, not ported *)
 
+(* some_char_side, which the next block uses, is made by ML code of the
+   source; this is its definition *)
+let some_char_side_def = new_definition
+  `some_char_side (v1:char) <=> ORD v1 < length some_chars_vector`;;
+
 (* [local] *)
 let some_char_side_thm = prove
  (`some_char_side v = T`,

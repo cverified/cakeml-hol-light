@@ -23,6 +23,9 @@ needs "characteristic/cfHeapsBase.ml";;
 needs "lib/set_sep.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
+needs "semantics/ffi/ffi.ml";;
+needs "semantics/semanticPrimitives.ml";;
+needs "translator/ml_prog.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
 
@@ -48,6 +51,13 @@ let _ = cake_theory "basisProg"
 
 (* HOL4 basisProgScript.sml:51: ML code, not ported *)
 
+(* print_app_list_aux_v, which the next block uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let print_app_list_aux_v_def = new_specification
+  ["print_app_list_aux_v"] (prove
+ (`?(print_app_list_aux_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
 (* [local] *)
 let print_app_list_aux_spec = prove
  (`!ls lv out. APP_LIST_TYPE STRING_TYPE ls lv ==>
@@ -57,6 +67,12 @@ let print_app_list_aux_spec = prove
      (STDIO fs) (POSTv (\v. cond (UNIT_TYPE one v) * STDIO ((add_stdo 1
        "stdout") fs (mlstring_concat (append ls)))))`,
   CHEAT_TAC);;
+
+(* print_app_list_v, which the next block uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let print_app_list_v_def = new_specification ["print_app_list_v"] (prove
+ (`?(print_app_list_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 let print_app_list_spec = prove
  (`!ls lv out. APP_LIST_TYPE STRING_TYPE ls lv ==>
@@ -101,8 +117,23 @@ let basis_def = assume_definition
   "declared (no value)"
   `basis = (basis_prog:dec list)`;;
 
-(* HOL4 basisProgScript.sml:135-137: a theorem that HOL4 states as the value
-   of an ML expression: basis_Decls_thm *)
+(* basisProg_env_9, which the next block uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let basisProg_env_9_def = new_specification ["basisProg_env_9"] (prove
+ (`?(basisProg_env_9':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* basisProg_st_0, which the next block uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let basisProg_st_0_def = new_specification ["basisProg_st_0"] (prove
+ (`?(basisProg_st_0':'a ffi_state->'a semanticPrimitives_state). T`,
+  CHEAT_TAC));;
+
+(* HOL4 basisProgScript.sml:135-137: HOL4 computes this statement *)
+let basis_Decls_thm = prove
+ (`Decls init_env (ml_prog_init_state (ffi:'a ffi_state)) basis
+  basisProg_env_9 (basisProg_st_0 ffi)`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

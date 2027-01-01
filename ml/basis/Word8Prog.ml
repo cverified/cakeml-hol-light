@@ -131,7 +131,7 @@ add_simp Word8Prog_var_word_ror_thm;;
 
 (* var_word_ror_side[local] *)
 let Word8Prog_var_word_ror_side = prove
- (`!w n. var_word_ror_side w n = T`,
+ (`!w n. Word8Prog_var_word_ror_side w n = T`,
   CHEAT_TAC);;
 
 (* HOL4 Word8ProgScript.sml:167: ML code, not ported *)

@@ -16,4 +16,28 @@ def read():
   return out
 
 
+def printed():
+  """the theorems whose statement the port takes from that table
+     although the source writes it: what its own rendering makes of
+     them HOL Light does not read"""
+  f = F.replace('values.txt', 'printed.txt')
+  if not os.path.exists(f): return set()
+  return {tuple(l.split()) for l in open(f) if l.strip()}
+
+
+def made():
+  """the constants that ML code of a source makes and that no block of
+     it defines, from tools/hol4/made.py: (theory, block) -> what goes
+     before that block, as (constant, kind, quotation)"""
+  out = {}
+  f = F.replace('values.txt', 'made.txt')
+  if os.path.exists(f):
+    for l in open(f):
+      thy, b, c, k, t = l.rstrip('\n').split('\t', 4)
+      out.setdefault((thy, b), []).append((c, k, t))
+  return out
+
+
 VALUES = read()
+MADE = made()
+PRINTED = printed()

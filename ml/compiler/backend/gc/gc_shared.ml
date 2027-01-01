@@ -280,8 +280,12 @@ let ADDR_APPLY_def = define_cases
   `(ADDR_APPLY f (gc_shared_Pointer x d) = gc_shared_Pointer (f x) d) /\
    (ADDR_APPLY f (gc_shared_Data y) = gc_shared_Data y)`;;
 
-(* HOL4 gc_sharedScript.sml:383-395: a theorem that HOL4 states as the value
-   of an ML expression: heap_lookup_FLOOKUP *)
+(* HOL4 gc_sharedScript.sml:383-395: HOL4 computes this statement *)
+let heap_lookup_FLOOKUP = prove
+ (`(heap_lookup (n:num) (heap:(('a,'b)heap_element) list) = (SOME
+  (ForwardPointer (ptr:num) (u:'a) (l:num)) ==> FLOOKUP (heap_map 0 heap) n))
+  = SOME ptr`,
+  CHEAT_TAC);;
 
 (* HOL4 gc_sharedScript.sml:397: ML code, not ported *)
 
@@ -295,8 +299,12 @@ let IN_heap_map_IMP = prove
  (`!heap n k. n IN FDOM (heap_map k heap) ==> k <= n`,
   CHEAT_TAC);;
 
-(* HOL4 gc_sharedScript.sml:414-423: a theorem that HOL4 states as the value
-   of an ML expression: NOT_IN_heap_map *)
+(* HOL4 gc_sharedScript.sml:414-423: HOL4 computes this statement *)
+let NOT_IN_heap_map = prove
+ (`~(heap_length (ha:(('a,'b)heap_element) list) IN FDOM (heap_map 0 (APPEND
+  ha (CONS (DataElement (ys:('a heap_address) list) (l:num) (d:'b))
+  (hb:(('a,'b)heap_element) list)))))`,
+  CHEAT_TAC);;
 
 let isSomeDataOrForward_lemma = prove
  (`!ha ptr.
@@ -337,8 +345,10 @@ let heap_map_APPEND = prove
               FUNION (heap_map n xs) (heap_map (n + heap_length xs) ys)`,
   CHEAT_TAC);;
 
-(* HOL4 gc_sharedScript.sml:493-500: a theorem that HOL4 states as the value
-   of an ML expression: FDOM_heap_map *)
+(* HOL4 gc_sharedScript.sml:493-500: HOL4 computes this statement *)
+let FDOM_heap_map = prove
+ (`~(heap_length (xs:(('a,'b)heap_element) list) IN FDOM (heap_map 0 xs))`,
+  CHEAT_TAC);;
 
 let heap_addresses_APPEND = prove
  (`!xs ys n. heap_addresses n (APPEND xs ys) =

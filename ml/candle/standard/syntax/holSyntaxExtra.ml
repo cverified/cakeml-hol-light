@@ -378,7 +378,7 @@ let holSyntaxExtra_irreflexive_mlstring_lt =
 
 (* [local] *)
 let LLEX_irreflexive = prove
- (`!R'. irreflexive R' ==> irreflexive (LLEX R')`,
+ (`!R. irreflexive R ==> irreflexive (LLEX R)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -1366,6 +1366,13 @@ let rename_bvars_welltyped = prove
 (* appropriate fresh term for using the simple functions above *)
 
 (* HOL4 holSyntaxExtraScript.sml:2673-2679: ML code, not ported *)
+
+(* fresh, which the next block uses, is made by ML code of the source; this
+   is what HOL4 knows of it *)
+let fresh_def = new_specification ["fresh"] (prove
+ (`?(fresh':(char list->bool)->char list). !(s:char list->bool). FINITE s ==>
+  ~(fresh' s IN s)`,
+  CHEAT_TAC));;
 
 let fresh_union = prove
  (`FINITE s /\ FINITE t ==> ~(fresh (s UNION t) IN s) /\ ~(fresh (s UNION t)

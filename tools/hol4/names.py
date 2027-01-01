@@ -8,7 +8,11 @@
    no variable of the block has it.  A record field f is there as
    fld_f (and its update as fld_f_fupd), and what it means is the
    theory and the record, thy$rec.  Only names that more than one
-   theory has are written, because the others need no answer.
+   theory has are written, because the others need no answer.  Where
+   the theorem itself is in the dump, a fifth column says how many
+   times it has the name; and a name that it means more than one way
+   has what every occurrence is, in the order of the source, with
+   commas between them.
 
    HOL4 has a case split as the case constant of the type and not as
    its patterns, so the constructors of every type that a block splits
@@ -55,6 +59,56 @@ def with_amp(path):
                          s[m.end():n.start() if n else len(s)])[0])}
 
 
+TOK = re.compile(r'\(|\)|"(?:[^"\\]|\\\d\d\d)*"|[^\s()"]+')
+
+
+def parse(t):
+  """the tree of a term: a constant is (theory, name), an application
+     [f, x], an abstraction [body], anything else None"""
+  st = [[]]
+  for m in TOK.finditer(t):
+    x = m.group(0)
+    if x == '(': st.append([])
+    elif x == ')':
+      l = st.pop()
+      k = l[0] if l else None
+      if k == 'C': v = (l[1], l[2][1:-1])
+      elif k == 'A': v = [l[1], l[2]]
+      elif k == 'L': v = [l[2]]
+      else: v = None
+      st[-1].append(v)
+    else: st[-1].append(x)
+  return st[0][0]
+
+
+def in_order(t, cons):
+  """the constants of a term in the order in which a source has them:
+     what a let binds comes before its body, and the constructor of a
+     branch of a case split before the branch"""
+  out = []
+  todo = [t]
+  while todo:
+    e = todo.pop()
+    if e is None or isinstance(e, str): continue
+    if isinstance(e, tuple): out.append(e); continue
+    f, xs = e, []
+    while isinstance(f, list) and len(f) == 2:
+      xs.append(f[1]); f = f[0]
+    xs.reverse()
+    if isinstance(f, tuple) and f[1] == 'LET' and len(xs) > 1:
+      seq = [f, xs[1], xs[0]] + xs[2:]
+    elif isinstance(f, tuple) and f[1].endswith('_CASE') and xs:
+      cs = cons.get((f[0], f[1][:-5]), [])
+      seq = [f, xs[0]]
+      for i, x in enumerate(xs[1:]):
+        if i < len(cs): seq.append(cs[i])
+        seq.append(x)
+    elif isinstance(f, list): seq = f + xs
+    else: seq = [f] + xs
+    todo.extend(reversed(seq))
+  return out
+
+
 ALIAS = re.compile(
   r"""^Overload\s+"?([A-Za-z_][\w']*)"?\s*(?:\[[^]]*\])?\s*="""
   r"""\s*(?:\u201c|``)\s*\(?\$?(?:\w+\$)?([A-Za-z_][\w']*)"""
@@ -82,6 +136,7 @@ def main():
   owners = collections.defaultdict(set)
   rows = []
   ints = set()
+  texts = {}
   amps = {t: with_amp(p) for t, p, _ in dbmod.load_order()}
   dup = {t: twice(p) for t, p, _ in dbmod.load_order()}
   cons = {}          # (theory, type) -> its constructors
@@ -103,6 +158,7 @@ def main():
       cs = set(CON.findall(t))
       if n in dup[thy]: continue
       rows.append((thy, n, cs))
+      texts[thy, n] = t
       if numerals(t): ints.add((thy, n))
       varsof[thy, n] = set(VAR.findall(t))
       for a, c in cs: owners[c].add(a)
@@ -127,6 +183,22 @@ def main():
   out = []
   al = aliases()
   out += [(thy, n, 'numerals', '=int') for thy, n in ints]
+  # of a name that a block means more than one way, what every one of
+  # its occurrences is, in the order of the source; and of another how
+  # many there are
+  seqs = {}
+  for thy, n, cs in rows:
+    e = blocks.get((thy, n))
+    if not e: continue
+    want = {c for c in e if len(owners[c]) > 1
+            and re.match(r"[A-Za-z_][\w']*$", c)
+            and c not in varsof[thy, n]}
+    if not want: continue
+    sq = collections.defaultdict(list)
+    for a, c in in_order(parse(texts[thy, n]), cons):
+      if c in want: sq[c].append(a if a in port or a == 'cv'
+                                 else '*lib*')
+    seqs[thy, n] = sq
   for (thy, n), e in blocks.items():
     # the & of HOL4, which is a number of one of two types or the
     # assertion of a proposition; = says that what follows is the name
@@ -145,10 +217,15 @@ def main():
         t, c = min(ts)
         if t != '*lib*': out.append((thy, n, x, t + '$' + c))
     for c, ts in e.items():
-      if len(ts) != 1 or c in varsof[thy, n]: continue
+      if c in varsof[thy, n]: continue
       if not c.startswith('fld_') and len(owners[c]) < 2: continue
+      sq = seqs.get((thy, n), {}).get(c, [])
+      if len(ts) != 1:
+        if len(set(sq)) > 1 and len(sq) < 100:
+          out.append((thy, n, c, ','.join(sq)))
+        continue
       if not re.match(r"[A-Za-z_][\w']*$", c): continue
-      out.append((thy, n, c, min(ts)))
+      out.append((thy, n, c, min(ts)) + ((str(len(sq)),) if sq else ()))
   with open(T + 'names.txt', 'w') as g:
     for r in sorted(out): g.write('\t'.join(r) + '\n')
   if unknown: print('types not dumped:', unknown.most_common(5))

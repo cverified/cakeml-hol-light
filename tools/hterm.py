@@ -3,7 +3,7 @@
 tokenize/parse a HOL4 term and print it as a HOL Light term,
 keeping the line structure of the original.
 """
-import os, re, sys, functools, zlib
+import os, re, sys, functools, zlib, collections
 
 # ---------------------------------------------------------------
 # tokens
@@ -532,6 +532,10 @@ OCCURS = {}
 # what HOL4 says a name means in a block (tools/hol4/names.txt):
 # (theory, block) -> name -> theory, and the block that is read now
 HOL4NAMES = {}
+# a name that a block means two ways: what every occurrence of it is,
+# and how many times HOL4's term has a name that it means one way
+HOL4SEQ = {}
+HOL4COUNT = {}
 BLOCK = [None]
 # a round asks for the answers and does not read them
 ASKING = [False]
@@ -544,11 +548,25 @@ ASKING = [False]
 SYM_OCC = {'&': 'amp', '++': 'cat'}
 
 
+def hol4_says(thy, nm, k, n, occ):
+  """the theory of the k-th of the n occurrences of a name in the
+     block: what HOL4 says and else what a round said (occ).  A name
+     that the source has more often than HOL4's term does may be one
+     of a pattern that HOL4 left out, and there the round knows"""
+  seq = HOL4SEQ.get((thy, BLOCK[0], nm))
+  if seq: return seq[k - 1] if len(seq) == n else occ
+  r = HOL4NAMES.get((thy, BLOCK[0]), {}).get(nm)
+  if r and occ and occ != r and HOL4COUNT.get((thy, BLOCK[0], nm), n) < n:
+    return occ
+  return r or occ
+
+
 def number(toks, thy):
   """give the names of a text their occurrences"""
   h = '%08x' % zlib.crc32('\0'.join(
     t.text for t in toks if t.kind != 'eof').encode())
   seen = {}
+  total = collections.Counter(t.text for t in toks if t.kind == 'id')
   for t in toks:
     if t.kind == 'sym' and t.text in SYM_OCC and t.occ is None:
       nm = SYM_OCC[t.text]
@@ -563,8 +581,8 @@ def number(toks, thy):
       k = seen[t.text] = seen.get(t.text, 0) + 1
       o = Occ(t.text); o.key = '%s_%d' % (h, k)
       if not ASKING[0]:
-        o.thy = (HOL4NAMES.get((thy, BLOCK[0]), {}).get(t.text) or
-                 OCCURS.get((thy, t.text, o.key)))
+        o.thy = hol4_says(thy, t.text, k, total[t.text],
+                          OCCURS.get((thy, t.text, o.key)))
     t.text = o
 
 

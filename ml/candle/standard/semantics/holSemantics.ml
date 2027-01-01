@@ -13,6 +13,7 @@
 
 needs "basis/pure/mlstring.ml";;
 needs "candle/set-theory/setSpec.ml";;
+needs "candle/standard/monadic/holKernel.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "candle/syntax-lib/holSyntaxLib.ml";;
@@ -141,6 +142,19 @@ let is_valuation_def = new_definition
 (* HOL4 holSemanticsScript.sml:112-130: a proof *)
 
 (* Semantics of terms. *)
+
+(* instance, which the next block uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let instance_def = new_specification ["instance"] (prove
+ (`?(instance':(mlstring,type)fmap->(mlstring->'U list->'U)#(mlstring->'U
+  list->'U)->mlstring->type->(mlstring->'U)->'U).
+  !(tmsig:(mlstring,type)fmap) (i:(mlstring->'U list->'U)#(mlstring->'U
+  list->'U)) (name:mlstring) (ty:type) (ty0:type) (tyin:(type#type) list).
+  FLOOKUP tmsig name = SOME ty0 /\ ty = TYPE_SUBST tyin ty0 ==> instance'
+  tmsig i name ty = (\(tau:mlstring->'U). SND i name (MAP (typesem (FST i)
+  tau o TYPE_SUBST tyin o holSyntax_Tyvar) (MAP implode (STRING_SORT (MAP
+  explode (holSyntax_tyvars ty0))))))`,
+  CHEAT_TAC));;
 
 let termsem_def,termsem_ind = define_guess
   `(termsem0 (mem':'U->'U->bool) (tmsig:(mlstring,type)fmap)

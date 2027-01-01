@@ -14,3 +14,8 @@ let errorMonad_error_INDUCT,errorMonad_error_RECURSION = define_datatype
   "errorMonad_error =
      errorMonad_return ('a)
    | errorMonad_error ('e)";;
+
+let bind_def = define_cases
+  `(errorMonad_bind (errorMonad_return v) f = f v) /\
+   (errorMonad_bind (errorMonad_error e) f = errorMonad_error e)`;;
+add_simp bind_def;;

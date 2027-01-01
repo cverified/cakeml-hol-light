@@ -9,6 +9,8 @@
   Prove perms theorems for kernel functions
  *)
 
+needs "basis/MapProg.ml";;
+needs "basis/RatProg.ml";;
 needs "candle/prover/ast_extras.ml";;
 needs "candle/prover/candle_kernelProg.ml";;
 needs "candle/prover/candle_kernel_vals.ml";;

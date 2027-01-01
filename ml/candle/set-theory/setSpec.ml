@@ -80,16 +80,16 @@ let upair_unique = prove
   CHEAT_TAC);;
 
 let setSpec_sub_def = new_definition
-  `sub' (mem':'U->'U->bool) = (@sub'. is_separation mem' sub')`;;
+  `setSpec_sub (mem':'U->'U->bool) = (@sub'. is_separation mem' sub')`;;
 
 let power_def,power_ind = define_guess
-  `power' (mem':'U->'U->bool) = (@power'. is_power mem' power')`;;
+  `power (mem':'U->'U->bool) = (@power'. is_power mem' power')`;;
 
 let setSpec_union_def = new_definition
-  `union' (mem':'U->'U->bool) = (@union'. is_union mem' union')`;;
+  `setSpec_union (mem':'U->'U->bool) = (@union'. is_union mem' union')`;;
 
 let upair_def,upair_ind = define_guess
-  `upair' (mem':'U->'U->bool) = (@upair'. is_upair mem' upair')`;;
+  `upair (mem':'U->'U->bool) = (@upair'. is_upair mem' upair')`;;
 
 let is_extensional = prove
  (`is_set_theory (mem:'U->'U->bool) ==> extensional mem`,

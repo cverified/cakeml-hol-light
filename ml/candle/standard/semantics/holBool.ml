@@ -99,11 +99,11 @@ let bool_sig_instances = prove
   CHEAT_TAC);;
 
 let boolrel_def = new_definition
-  `Boolrel0 (mem':'U->'U->bool) R' =
+  `Boolrel0 (mem':'U->'U->bool) R =
        ((abstract mem') ((two mem')) ((funspace mem') ((two mem')) ((two
          mem')))
             (\p. ((abstract mem') ((two mem')) ((two mem'))
-               (\q. (boolean mem') (R' (p = (setSpec_true mem')) (q =
+               (\q. (boolean mem') (R (p = (setSpec_true mem')) (q =
                  (setSpec_true mem')))))))`;;
 
 (* HOL4 holBoolScript.sml:55: the overload Boolrel, which the port expands *)

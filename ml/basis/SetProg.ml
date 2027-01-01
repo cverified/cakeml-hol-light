@@ -33,7 +33,7 @@ let _ = cake_theory "SetProg"
 
 (* deleteFindmax_side_thm[local] *)
 let SetProg_deleteFindmax_side_thm = prove
- (`!m. ~(m = Tip) ==> deletefindmax_side m`,
+ (`!m. ~(m = Tip) ==> SetProg_deletefindmax_side m`,
   CHEAT_TAC);;
 (* HOL4 SetProgScript.sml:42: ML code, not ported *)
 
@@ -41,7 +41,7 @@ let SetProg_deleteFindmax_side_thm = prove
 
 (* deleteFindmin_side_thm[local] *)
 let SetProg_deleteFindmin_side_thm = prove
- (`!m. ~(m = Tip) ==> deletefindmin_side m`,
+ (`!m. ~(m = Tip) ==> SetProg_deletefindmin_side m`,
   CHEAT_TAC);;
 (* HOL4 SetProgScript.sml:56: ML code, not ported *)
 
@@ -49,7 +49,7 @@ let SetProg_deleteFindmin_side_thm = prove
 
 (* glue_side_thm[local] *)
 let SetProg_glue_side_thm = prove
- (`!m n. glue_side m n`,
+ (`!m n. SetProg_glue_side m n`,
   CHEAT_TAC);;
 (* HOL4 SetProgScript.sml:67: ML code, not ported *)
 

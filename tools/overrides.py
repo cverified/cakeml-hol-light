@@ -899,6 +899,8 @@ EXTRA_NEEDS = {
 # sources use them through HOL4 syntax that mentions them only
 # indirectly (a record field declared with ML code, say)
 ALSO_NEEDED = set([
+  # a do block reads the bind of the monad without naming it
+  ('errorLogMonad', 'bind'),
   # the ~> and <~ of peg are the infixes that its ML code maps to
   # ignoreL and ignoreR, which the dependency scan does not see
   ('peg', 'ignoreL'), ('peg', 'ignoreR'), ('peg', 'wfpeg'),
@@ -6006,6 +6008,12 @@ THM_PATCH = {
 # what the port does with the rest of it.  The port raises where
 # a patch does not apply, so a patch cannot go quietly stale.
 DEF_PATCH = {
+  # the variable that the choice binds has the name of the constant
+  # that is defined
+  ('setSpec', 'sub_def'): [("sub' (mem'", "setSpec_sub (mem'")],
+  ('setSpec', 'union_def'): [("union' (mem'", "setSpec_union (mem'")],
+  ('setSpec', 'power_def'): [("power' (mem'", "power (mem'")],
+  ('setSpec', 'upair_def'): [("upair' (mem'", "upair (mem'")],
   # HOL4 computes the declarations of the basis with the ML code of
   # its translator, so all that the port says of them is the type
   ('basisProg', 'basis_def'): [

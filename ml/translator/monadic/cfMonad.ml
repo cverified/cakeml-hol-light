@@ -100,10 +100,10 @@ let ArrowP_MONAD_to_app = prove
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) fv'
        [xv] (H refs)
      (POSTve
-        (\rv. SEP_EXISTS (\refs' r. H refs' *
-              cond (f x refs = (M_success r,refs')) * cond (B r rv)))
-        (\ev. SEP_EXISTS (\refs' e. H refs' *
-              cond (f x refs = (M_failure e,refs')) * cond (C' e ev))))`,
+        (\rv. SEP_EXISTS (\refs'. SEP_EXISTS (\r. H refs' *
+              cond (f x refs = (M_success r,refs')) * cond (B r rv))))
+        (\ev. SEP_EXISTS (\refs'. SEP_EXISTS (\e. H refs' *
+              cond (f x refs = (M_failure e,refs')) * cond (C' e ev)))))`,
   CHEAT_TAC);;
 
 let ArrowP_MONAD_EqSt_to_app = prove
@@ -114,10 +114,10 @@ let ArrowP_MONAD_EqSt_to_app = prove
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) fv'
        [xv] (H refs)
      (POSTve
-          (\rv. SEP_EXISTS (\refs' r. H refs' *
-                cond (f x refs = (M_success r,refs')) * cond (B r rv)))
-          (\ev. SEP_EXISTS (\refs' e. H refs' *
-                cond (f x refs = (M_failure e,refs')) * cond (C' e ev))))`,
+          (\rv. SEP_EXISTS (\refs'. SEP_EXISTS (\r. H refs' *
+                cond (f x refs = (M_success r,refs')) * cond (B r rv))))
+          (\ev. SEP_EXISTS (\refs'. SEP_EXISTS (\e. H refs' *
+                cond (f x refs = (M_failure e,refs')) * cond (C' e ev)))))`,
   CHEAT_TAC);;
 
 let st2heap_with_clock = prove

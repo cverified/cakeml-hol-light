@@ -2,7 +2,7 @@
 (*  ml_prog: ported from HOL4's
     translator/ml_progScript.sml
     A definition theory, with 24 definitions and 79 theorems.
-    Needed by 24 files of the port.  *)
+    Needed by 25 files of the port.  *)
 (* ======================================================== *)
 
 (*

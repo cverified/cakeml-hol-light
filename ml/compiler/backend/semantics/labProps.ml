@@ -867,7 +867,7 @@ let get_code_labels_extract_labels = prove
    set_of_list (FLAT (MAP (labProps_extract_labels o Section_lines) code))`,
   CHEAT_TAC);;
 
-let no_install_def = new_definition
+let labProps_no_install_def = new_definition
   `labProps_no_install code <=>
    (!p w bytes l. ~(asm_fetch_aux p code =
        SOME (lab_LabAsm lab_Install w bytes l)))`;;

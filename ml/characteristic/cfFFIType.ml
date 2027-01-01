@@ -172,16 +172,27 @@ let destNum_exists = prove
 
 (* [local] *)
 let destStr_exists = prove
- (`?destStr.
-     (!n. destStr (cfFFIType_Num n) = NONE) /\
-     (!s. destStr (cfFFIType_Str s) = SOME s) /\
-     (!x y. destStr (cfFFIType_Cons x y) = NONE) /\
-     (!l. destStr (cfFFIType_List l) = NONE) /\
-     (!ll. destStr (Stream ll) = NONE) /\
-     (!f. destStr (cfFFIType_Fun f) = NONE) /\
-     (!i. destStr (Inner i) = NONE)`,
+ (`?destStr'.
+     (!n. destStr' (cfFFIType_Num n) = NONE) /\
+     (!s. destStr' (cfFFIType_Str s) = SOME s) /\
+     (!x y. destStr' (cfFFIType_Cons x y) = NONE) /\
+     (!l. destStr' (cfFFIType_List l) = NONE) /\
+     (!ll. destStr' (Stream ll) = NONE) /\
+     (!f. destStr' (cfFFIType_Fun f) = NONE) /\
+     (!i. destStr' (Inner i) = NONE)`,
   CHEAT_TAC);;
 (* HOL4 cfFFITypeScript.sml:205-208: ML code, not ported *)
+
+(* destStr, which the next block uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let destStr_def = new_specification ["destStr"] (prove
+ (`?(destStr':ffi->mlstring option). (!(n:num). destStr' (cfFFIType_Num n) =
+  NONE) /\ (!(s:mlstring). destStr' (cfFFIType_Str s) = SOME s) /\ (!(x:ffi)
+  (y:ffi). destStr' (cfFFIType_Cons x y) = NONE) /\ (!(l:ffi list). destStr'
+  (cfFFIType_List l) = NONE) /\ (!(ll:num llist). destStr' (Stream ll) =
+  NONE) /\ (!(f:ffi_inner->ffi). destStr' (cfFFIType_Fun f) = NONE)
+  /\ (!(i:ffi_inner). destStr' (Inner i) = NONE)`,
+  CHEAT_TAC));;
 
 let destStr_o_Str = prove
  (`destStr o cfFFIType_Str = SOME`,

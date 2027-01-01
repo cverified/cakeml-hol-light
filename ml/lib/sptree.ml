@@ -491,7 +491,7 @@ let lookup_insert = prove
 (* and the domain as the keys that the lookup gives a value *)
 
 let domain_lookup = prove
- (`!(t:(A)spt) n. n IN domain t <=> ?v. sptree_lookup n t = SOME v`,
+ (`!(t:(A)spt) n. n IN sptree_domain t <=> ?v. sptree_lookup n t = SOME v`,
   MATCH_MP_TAC spt_INDUCT THEN REPEAT CONJ_TAC THENL
    [REWRITE_TAC[domain_def; lookup_def;
                 NOT_IN_EMPTY; distinctness "option"];
@@ -525,7 +525,7 @@ let domain_lookup = prove
 (* and HOL4's lookup_NONE_domain *)
 
 let lookup_NONE_domain = prove
- (`!n (t:(A)spt). (sptree_lookup n t = NONE) <=> ~(n IN domain t)`,
+ (`!n (t:(A)spt). (sptree_lookup n t = NONE) <=> ~(n IN sptree_domain t)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[domain_lookup] THEN
   STRUCT_CASES_TAC(ISPEC `sptree_lookup n (t:(A)spt)`
                          (cases_of `:(A)option`)) THEN

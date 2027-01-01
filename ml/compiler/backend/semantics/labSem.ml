@@ -2,7 +2,7 @@
 (*  labSem: ported from HOL4's
     compiler/backend/semantics/labSemScript.sml
     A definition theory, with 37 definitions, 2 datatypes and 2
-    theorems.  Needed by 6 files of the port.  *)
+    theorems.  Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -276,7 +276,7 @@ let labSem_addr_def = define_general
 let is_Loc_def = new_definition
   `is_Loc x1 =
      match x1 with
-       word_Loc _ _ -> T
+       semanticPrimitives_Loc _ _ -> T
      | _ -> F`;;
 
 let labSem_mem_store_def = new_definition
@@ -509,7 +509,7 @@ let share_mem_op_def = define_cases
 let labSem_evaluate_def,labSem_evaluate_ind = assume_definition_rec
   "termination (CHEAT_TAC)"
   `labSem_evaluate (s:('a,'c,'ffi)labSem_state) =
-     (if labSem_state_clock s = 0 then (targetSem_TimeOut,s) else match
+     if labSem_state_clock s = 0 then (targetSem_TimeOut,s) else match
        asm_fetch s with SOME (lab_Asm (Asmi a) _ _) ->
          (match a with asm_Inst i ->
              (let s1 = asm_inst i s in
@@ -646,11 +646,11 @@ let labSem_evaluate_def,labSem_evaluate_ind = assume_definition_rec
                                 (labSem_state_mem_fupd (K new_m) s)))))))))
            | _ -> (targetSem_Error,s))
         | _ -> (targetSem_Error,s))
-     | _ -> (targetSem_Error,s))`;;
+     | _ -> (targetSem_Error,s)`;;
 
 let labSem_semantics_def = new_definition
   `labSem_semantics s =
-   (if ?k. FST (labSem_evaluate (labSem_state_clock_fupd (K k) s)) =
+   if ?k. FST (labSem_evaluate (labSem_state_clock_fupd (K k) s)) =
      targetSem_Error then ffi_Fail
    else match some (\res.
        ?k t outcome.
@@ -663,7 +663,7 @@ let labSem_semantics_def = new_definition
           (build_lprefix_lub
             (IMAGE (\k. fromList (ffi_state_io_events (labSem_state_ffi
               (SND (labSem_evaluate (labSem_state_clock_fupd (K k) s))))))
-              UNIV)))`;;
+              UNIV))`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

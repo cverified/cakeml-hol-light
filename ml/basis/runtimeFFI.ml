@@ -2,7 +2,7 @@
 (*  runtimeFFI: ported from HOL4's
     basis/runtimeFFIScript.sml
     A definition theory, with 4 definitions and 3 theorems.  Needed
-    by RuntimeProof.ml and basis_ffi.ml.  *)
+    by CommandLineProof.ml, RuntimeProof.ml and basis_ffi.ml.  *)
 (* ======================================================== *)
 
 (*

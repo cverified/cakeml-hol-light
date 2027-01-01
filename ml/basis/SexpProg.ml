@@ -21,6 +21,7 @@ needs "characteristic/cfApp.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
 (* OPTION_TYPE *)
@@ -69,6 +70,25 @@ let _ = cake_theory "SexpProg"
 
 (* HOL4 SexpProgScript.sml:69: ML code, not ported *)
 
+(* lex_aux_ind, which the next block uses, is made by ML code of the source;
+   this is its definition *)
+let lex_aux_ind_def = new_definition
+  `lex_aux_ind <=> (!(P:num->char list->mlsexp_token list->bool). (!(v11:num)
+  (v12:char list) (v13:mlsexp_token list). (!(x10_v10_:char) (x9_v9_:char
+  list). v12 = CONS x10_v10_ x9_v9_ ==> (isSpace x10_v10_ ==> P v11 x9_v9_
+  v13) /\ (~(isSpace x10_v10_) ==> (x10_v10_ = CHR 40 ==> P (v11 + 1) x9_v9_
+  (CONS OPEN v13)) /\ (~(x10_v10_ = CHR 40) ==> (x10_v10_ = CHR 41 ==>
+  (!(x1_n_:num). v11 = SUC x1_n_ ==> ~(SUC x1_n_ = 1) ==> P (SUC x1_n_ - 1)
+  x9_v9_ (CONS CLOSE v13) /\ 1 <= SUC x1_n_)) /\ (~(x10_v10_ = CHR 41) ==>
+  (x10_v10_ = CHR 34 ==> (!(x5_v6_:mlstring#char list). mlsexp_read_string
+  x9_v9_ = sum_INR x5_v6_ ==> (!(x4_v5_:mlstring) (x3_v4_:char list). x5_v6_
+  = (x4_v5_,x3_v4_) ==> (!(x2_n_:num). v11 = SUC x2_n_ ==> P (SUC x2_n_)
+  x3_v4_ (CONS (SYMBOL x4_v5_) v13))))) /\ (~(x10_v10_ = CHR 34) ==>
+  (!(x8_v8_:mlstring) (x7_v7_:char list). read_symbol x9_v9_ [x10_v10_] =
+  (x8_v8_,x7_v7_) ==> (!(x6_n_:num). v11 = SUC x6_n_ ==> P (SUC x6_n_) x7_v7_
+  (CONS (SYMBOL x8_v8_) v13)))))))) ==> P v11 v12 v13) ==> (!(v11:num)
+  (v12:char list) (v13:mlsexp_token list). P v11 v12 v13))`;;
+
 (* [local] *)
 let lex_aux_ind = prove
  (`lex_aux_ind`,
@@ -104,9 +124,25 @@ let lex_aux_ind = prove
 
 (* HOL4 SexpProgScript.sml:172-182: ML code, not ported *)
 
+(* str_every_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let str_every_side_def = new_specification ["str_every_side"] (prove
+ (`?(str_every_side':(char->bool)->num->mlstring->bool). !(a0:char->bool)
+  (a1:num) (a2:mlstring). str_every_side' a0 a1 a2 <=> (!(x1_n_:num). a1 =
+  SUC x1_n_ ==> ((SUC x1_n_ < 1 + strlen a2 /\ 0 < strlen a2) /\ 1 <= SUC
+  x1_n_) /\ (a0 (strsub a2 (SUC x1_n_ - 1)) ==> (T /\ str_every_side' a0 (SUC
+  x1_n_ - 1) a2) /\ 1 <= SUC x1_n_))`,
+  CHEAT_TAC));;
+
 let str_every_side = prove
  (`!x n P. n <= strlen x ==> str_every_side P n x`,
   CHEAT_TAC);;
+
+(* make_str_safe_side, which the next block uses, is made by ML code of the
+   source; this is its definition *)
+let make_str_safe_side_def = new_definition
+  `make_str_safe_side (v1:mlstring) <=> ~(v1 = implode []) ==> str_every_side
+  is_safe_char (strlen v1) v1`;;
 
 (* [local] *)
 let make_str_safe_side = prove
@@ -193,6 +229,19 @@ let read_symbol_imp_spec = prove
               cond (STRING_TYPE slit slitv))))`,
   CHEAT_TAC);;
 
+(* MLSEXP_TOKEN_TYPE, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let MLSEXP_TOKEN_TYPE_def = new_specification ["MLSEXP_TOKEN_TYPE"] (prove
+ (`?(MLSEXP_TOKEN_TYPE':mlsexp_token->semanticPrimitives_v->bool).
+  (!(x_1_x3_1_:mlstring) (v:semanticPrimitives_v). MLSEXP_TOKEN_TYPE' (SYMBOL
+  x_1_x3_1_) v <=> (?(v3_1:semanticPrimitives_v). v = semanticPrimitives_Conv
+  (SOME (TypeStamp (implode "Symbol") 18)) [v3_1] /\ STRING_TYPE x_1_x3_1_
+  v3_1)) /\ (!(v:semanticPrimitives_v). MLSEXP_TOKEN_TYPE' CLOSE v <=> v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Close") 18)) [])
+  /\ (!(v:semanticPrimitives_v). MLSEXP_TOKEN_TYPE' OPEN v <=> v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Open") 18)) [])`,
+  CHEAT_TAC));;
+
 let lex_aux_imp_post_def = new_definition
   `lex_aux_imp_post depth s acc fs is fd =
      (match mlsexp_lex_aux depth s acc with INL (msg,rest) ->
@@ -235,6 +284,25 @@ let lex_imp_spec = prove
           INSTREAM_STR fd is rest (forwardFD fs fd k) *
           cond (LIST_TYPE MLSEXP_TOKEN_TYPE toks tokvs))))`,
   CHEAT_TAC);;
+
+(* Sexp_inputSexp_v, which the next block uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let Sexp_inputSexp_v_def = new_specification ["Sexp_inputSexp_v"] (prove
+ (`?(Sexp_inputSexp_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* SEXP_TYPE, which the next block uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let SEXP_TYPE_def = new_specification ["SEXP_TYPE"] (prove
+ (`?(SEXP_TYPE':mlsexp_sexp->semanticPrimitives_v->bool).
+  (!(x_2_x2_1_:mlsexp_sexp list) (v:semanticPrimitives_v). SEXP_TYPE' (Expr
+  x_2_x2_1_) v <=> (?(v2_1:semanticPrimitives_v). v = semanticPrimitives_Conv
+  (SOME (TypeStamp (implode "Expr") 16)) [v2_1] /\ LIST_TYPE SEXP_TYPE'
+  x_2_x2_1_ v2_1)) /\ (!(x_1_x1_1_:mlstring) (v:semanticPrimitives_v).
+  SEXP_TYPE' (Atom x_1_x1_1_) v <=> (?(v1_1:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Atom") 16)) [v1_1]
+  /\ STRING_TYPE x_1_x1_1_ v1_1))`,
+  CHEAT_TAC));;
 
 let inputSexp_spec = prove
  (`app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8

@@ -462,7 +462,7 @@ let types_match_list_REPLICATE = prove
 
 (* nearly all types with equality will be fully representable within v *)
 let IsTypeRep_def = new_definition
-  `IsTypeRep f R' <=> (!x. R' x (f x:semanticPrimitives_v))`;;
+  `IsTypeRep f R <=> (!x. R x (f x:semanticPrimitives_v))`;;
 
 let IsTypeRep_EqualityType_Unique = prove
  (`EqualityType R ==> IsTypeRep f R ==> IsTypeRep g R ==>
@@ -717,7 +717,7 @@ let Eval_INT_DIV = prove
  (`!n1 n2.
      ml_translator_Eval env x1 (INT n1) ==>
      ml_translator_Eval env x2 (INT n2) ==>
-     PRECONDITION (~(n2 = 0)) ==>
+     PRECONDITION (~(n2 = (&0))) ==>
      ml_translator_Eval env (ast_App (ast_Arith ast_Div ast_IntT) [x1;
        x2]) (INT (n1 / n2))`,
   CHEAT_TAC);;
@@ -726,7 +726,7 @@ let Eval_INT_MOD = prove
  (`!n1 n2.
      ml_translator_Eval env x1 (INT n1) ==>
      ml_translator_Eval env x2 (INT n2) ==>
-     PRECONDITION (~(n2 = 0)) ==>
+     PRECONDITION (~(n2 = (&0))) ==>
      ml_translator_Eval env (ast_App (ast_Arith ast_Mod ast_IntT) [x1;
        x2]) (INT (n1 % n2))`,
   CHEAT_TAC);;

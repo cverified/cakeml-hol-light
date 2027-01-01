@@ -277,8 +277,14 @@ let gc_move_list_ok = prove
 
 (* HOL4 copying_gcScript.sml:619-620: ML code, not ported *)
 
-(* HOL4 copying_gcScript.sml:622-623: a theorem that HOL4 states as the
-   value of an ML expression: gc_move_loop_ok *)
+(* HOL4 copying_gcScript.sml:622-623: HOL4 computes this statement *)
+let gc_move_loop_ok = prove
+ (`copying_gc_gc_move_loop ((h1:(('a,'b)heap_element)
+  list),(h2:(('a,'b)heap_element)
+  list),(a:num),(n:num),(heap:(('a,'b)heap_element)
+  list),(c:bool),(limit:num)) = (((h1':(('a,'b)heap_element)
+  list),(a':num),(n':num),(heap':(('a,'b)heap_element) list),T) ==> c)`,
+  CHEAT_TAC);;
 
 let gc_move_list_IMP_LENGTH = prove
  (`!l5 h a n heap c k xs ys a1 xs1 heap1 c1.

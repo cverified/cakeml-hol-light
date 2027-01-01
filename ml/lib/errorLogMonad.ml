@@ -27,3 +27,9 @@ let log_def = new_definition
 let error_def = new_definition
   `(errorLogMonad_error (e:'e):('a,'e)errorMonad_error#'l list) =
   (errorMonad_error e,[])`;;
+
+let errorLogMonad_bind_def = new_definition
+  `errorLogMonad_bind (M:('a,'e)errorMonad_error#'l list)
+  (f:'a->('b,'e)errorMonad_error#'l list) =
+   match M with (errorMonad_return u,ms1) -> (I ## APPEND ms1) (f u)
+   | (errorMonad_error e,ms1) -> (errorMonad_error e,ms1)`;;

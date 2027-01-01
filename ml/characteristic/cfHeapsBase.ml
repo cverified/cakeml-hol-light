@@ -347,15 +347,15 @@ let STARPOST_emp = prove
   CHEAT_TAC);;
 
 let SEP_IMP_frame_single_l = prove
- (`!H' R'.
+ (`!H' R.
      (SEP_IMP emp H') ==>
-     (SEP_IMP R' (H' * R'))`,
+     (SEP_IMP R (H' * R))`,
   CHEAT_TAC);;
 
 let SEP_IMP_frame_single_r = prove
- (`!H R'.
+ (`!H R.
      (SEP_IMP H emp) ==>
-     (SEP_IMP (H * R') R')`,
+     (SEP_IMP (H * R) R)`,
   CHEAT_TAC);;
 
 let SEP_IMP_cell_frame = prove

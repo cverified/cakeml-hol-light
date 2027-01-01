@@ -476,7 +476,7 @@ let get_shmem_info_def,get_shmem_info_ind = define_wf
 
 let compile_lab_def = new_definition
   `lab_to_target_compile_lab asm_conf c sec_list =
-     let current_ffis = find_ffi_names sec_list in
+     (let current_ffis = find_ffi_names sec_list in
      let (ffis,ffis_ok) =
          (match lab_to_target_config_ffi_names c with SOME ffis ->
            (ffis,list_subset current_ffis ffis)
@@ -497,7 +497,7 @@ let compile_lab_def = new_definition
              l1)
                  c)))))
        | NONE -> NONE
-     else NONE`;;
+     else NONE)`;;
 
 (* compile labLang *)
 

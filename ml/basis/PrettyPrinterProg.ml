@@ -34,6 +34,19 @@ let _ = cake_theory "PrettyPrinterProg"
 
 (* HOL4 PrettyPrinterProgScript.sml:35: ML code, not ported *)
 
+(* escape_str_app_list_side, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let escape_str_app_list_side_def = new_specification
+  ["escape_str_app_list_side"] (prove
+ (`?(escape_str_app_list_side':num->mlstring->bool). !(a0:num) (a1:mlstring).
+  escape_str_app_list_side' a0 a1 <=> (!(x3_v3_:num). (str_findi
+  (\(x1_v1_:char). IS_SOME (char_escape_seq x1_v1_)) a0 a1 = NONE ==> a0 +
+  (strlen a1 - a0) <= strlen a1 /\ a0 <= strlen a1) /\ (str_findi
+  (\(x2_v1_:char). IS_SOME (char_escape_seq x2_v1_)) a0 a1 = SOME x3_v3_ ==>
+  (((T /\ a0 + (x3_v3_ - a0) <= strlen a1) /\ x3_v3_ < strlen a1) /\ a0 <=
+  x3_v3_) /\ escape_str_app_list_side' (x3_v3_ + 1) a1))`,
+  CHEAT_TAC));;
+
 (* [local] *)
 let escape_str_app_list_side = prove
  (`!i s. escape_str_app_list_side i s <=> i <= strlen s`,

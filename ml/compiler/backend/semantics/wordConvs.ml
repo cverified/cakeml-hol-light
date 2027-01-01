@@ -9,7 +9,10 @@
   Syntactic properties used by wordLang across passes.
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/reg_alloc/reg_alloc.ml";;
+needs "compiler/backend/semantics/labSem.ml";;
+needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/sorting.ml";;
@@ -532,8 +535,50 @@ let not_created_subprogs_def,not_created_subprogs_ind = define_wf
    | word_Install _ _ _ _ _ -> P (word_Install 0 0 0 0 (LN,LN))
    | _ -> T`;;
 
-(* HOL4 wordConvsScript.sml:558-562: a theorem that HOL4 states as the value
-   of an ML expression: not_created_subprogs_P_def *)
+(* HOL4 wordConvsScript.sml:558-562: HOL4 computes this statement *)
+let not_created_subprogs_P_def = prove
+ (`!(P:'a word_prog->bool). (not_created_subprogs P (word_MustTerminate (p:'a
+  word_prog)) <=> P (word_MustTerminate word_Skip) /\ not_created_subprogs P
+  p) /\ (not_created_subprogs P (word_Seq (p1:'a word_prog) (p2:'a
+  word_prog)) <=> not_created_subprogs P p1 /\ not_created_subprogs P p2)
+  /\ (not_created_subprogs P (word_Loop (names:1 spt) (c:'a word_prog)
+  (exit_names:1 spt)) <=> not_created_subprogs P c) /\ (not_created_subprogs
+  P (word_If (v0:cmp) (v1:num) (v210:'a asm_reg_imm) p1 p2) <=>
+  not_created_subprogs P p1 /\ not_created_subprogs P p2)
+  /\ (not_created_subprogs P (word_Call (r:(num list#(1 spt#1 spt)#'a
+  word_prog#num#num) option) (dest:num option) (args:num list) (h:(num#'a
+  word_prog#num#num) option)) <=> P (word_Call NONE dest [] NONE) /\ (match r
+  with NONE -> T | SOME v15 -> (match v15 with (v14,v29) -> (match v29 with
+  (v31,v42) -> (match v42 with (p,v62) -> not_created_subprogs P p))))
+  /\ (match h with NONE -> T | SOME v -> (match v with (v1,v2) -> (match v2
+  with (p,v41) -> (match v41 with (h1,v61) -> P (word_Call NONE NONE [] (SOME
+  (0,word_Skip,h1,0))) /\ not_created_subprogs P p)))))
+  /\ (not_created_subprogs P (word_Alloc (v3:num) (v4:1 spt#1 spt)) <=> P
+  (word_Alloc 0 (LN,LN))) /\ (not_created_subprogs P (word_LocValue (v5:num)
+  (l:num)) <=> P (word_LocValue 0 l)) /\ (not_created_subprogs P
+  (word_ShareInst (v6:memop) (v7:num) (v8:'a word_exp)) <=> P (word_ShareInst
+  ARB 0 (word_Var 0))) /\ (not_created_subprogs P (word_Install (v9:num)
+  (v10:num) (v11:num) (v12:num) (v13:1 spt#1 spt)) <=> P (word_Install 0 0 0
+  0 (LN,LN))) /\ (not_created_subprogs P word_Skip <=> T)
+  /\ (not_created_subprogs P (word_Move (v18:num) (v19:(num#num) list)) <=>
+  T) /\ (not_created_subprogs P (word_Inst (v20:'a asm_inst)) <=> T)
+  /\ (not_created_subprogs P (word_Assign (v21:num) (v22:'a word_exp)) <=> T)
+  /\ (not_created_subprogs P (word_Get (v23:num) (v24:store_name)) <=> T)
+  /\ (not_created_subprogs P (word_Set (v25:store_name) (v26:'a word_exp))
+  <=> T) /\ (not_created_subprogs P (word_Store (v27:'a word_exp) (v28:num))
+  <=> T) /\ (not_created_subprogs P (word_StoreConsts (v46:num) (v47:num)
+  (v48:num) (v49:num) (v50:(bool#'a word) list)) <=> T)
+  /\ (not_created_subprogs P (word_Raise (v51:num)) <=> T)
+  /\ (not_created_subprogs P (word_Return (v52:num) (v53:num list)) <=> T)
+  /\ (not_created_subprogs P (word_Break (v54:num)) <=> T)
+  /\ (not_created_subprogs P (word_Continue (v55:num)) <=> T)
+  /\ (not_created_subprogs P word_Tick <=> T) /\ (not_created_subprogs P
+  (word_OpCurrHeap (v56:asm_binop) (v57:num) (v58:num)) <=> T)
+  /\ (not_created_subprogs P (word_CodeBufferWrite (v66:num) (v67:num)) <=>
+  T) /\ (not_created_subprogs P (word_DataBufferWrite (v68:num) (v69:num))
+  <=> T) /\ (not_created_subprogs P (word_FFI (v70:mlstring) (v71:num)
+  (v72:num) (v73:num) (v74:num) (v75:1 spt#1 spt)) <=> T)`,
+  CHEAT_TAC);;
 
 (* no_alloc specialisation *)
 
@@ -544,8 +589,44 @@ let no_alloc_subprogs_def = new_definition
   `no_alloc p = not_created_subprogs (((\x y. ~(x = y)) (word_Alloc 0
   (LN,LN)))) p`;;
 
-(* HOL4 wordConvsScript.sml:572-574: a theorem that HOL4 states as the value
-   of an ML expression: no_alloc_def *)
+(* HOL4 wordConvsScript.sml:572-574: HOL4 computes this statement *)
+let no_alloc_def = prove
+ (`(no_alloc (word_MustTerminate (p:'a word_prog)) <=> (\(y:'a word_prog).
+  ~(word_Alloc 0 (LN,LN) = y)) (word_MustTerminate word_Skip) /\ no_alloc p)
+  /\ (no_alloc (word_Seq (p1:'a word_prog) (p2:'a word_prog)) <=> no_alloc p1
+  /\ no_alloc p2) /\ (no_alloc (word_Loop (names:1 spt) (c:'a word_prog)
+  (exit_names:1 spt)) <=> no_alloc c) /\ (no_alloc (word_If (v0:cmp) (v1:num)
+  (v210:'a asm_reg_imm) p1 p2) <=> no_alloc p1 /\ no_alloc p2) /\ (no_alloc
+  (word_Call (r:(num list#(1 spt#1 spt)#'a word_prog#num#num) option)
+  (dest:num option) (args:num list) (h:(num#'a word_prog#num#num) option))
+  <=> (\(y:'a word_prog). ~(word_Alloc 0 (LN,LN) = y)) (word_Call NONE dest
+  [] NONE) /\ (match r with NONE -> T | SOME v15 -> (match v15 with (v14,v29)
+  -> (match v29 with (v31,v42) -> (match v42 with (p,v62) -> no_alloc p))))
+  /\ (match h with NONE -> T | SOME v -> (match v with (v1,v2) -> (match v2
+  with (p,v41) -> (match v41 with (h1,v61) -> (\(y:'a word_prog).
+  ~(word_Alloc 0 (LN,LN) = y)) (word_Call NONE NONE [] (SOME
+  (0,word_Skip,h1,0))) /\ no_alloc p))))) /\ (no_alloc (word_Alloc (v3:num)
+  (v4:1 spt#1 spt)) <=> (\(y:'a word_prog). ~(word_Alloc 0 (LN,LN) = y))
+  (word_Alloc 0 (LN,LN))) /\ (no_alloc (word_LocValue (v5:num) (l:num)) <=>
+  (\(y:'a word_prog). ~(word_Alloc 0 (LN,LN) = y)) (word_LocValue 0 l))
+  /\ (no_alloc (word_ShareInst (v6:memop) (v7:num) (v8:'a word_exp)) <=>
+  (\(y:'a word_prog). ~(word_Alloc 0 (LN,LN) = y)) (word_ShareInst ARB 0
+  (word_Var 0))) /\ (no_alloc (word_Install (v9:num) (v10:num) (v11:num)
+  (v12:num) (v13:1 spt#1 spt)) <=> (\(y:'a word_prog). ~(word_Alloc 0 (LN,LN)
+  = y)) (word_Install 0 0 0 0 (LN,LN))) /\ no_alloc word_Skip /\ no_alloc
+  (word_Move (v18:num) (v19:(num#num) list)) /\ no_alloc (word_Inst (v20:'a
+  asm_inst)) /\ no_alloc (word_Assign (v21:num) (v22:'a word_exp))
+  /\ no_alloc (word_Get (v23:num) (v24:store_name)) /\ no_alloc (word_Set
+  (v25:store_name) (v26:'a word_exp)) /\ no_alloc (word_Store (v27:'a
+  word_exp) (v28:num)) /\ no_alloc (word_StoreConsts (v46:num) (v47:num)
+  (v48:num) (v49:num) (v50:(bool#'a word) list)) /\ no_alloc (word_Raise
+  (v51:num)) /\ no_alloc (word_Return (v52:num) (v53:num list)) /\ no_alloc
+  (word_Break (v54:num)) /\ no_alloc (word_Continue (v55:num)) /\ no_alloc
+  word_Tick /\ no_alloc (word_OpCurrHeap (v56:asm_binop) (v57:num) (v58:num))
+  /\ no_alloc (word_CodeBufferWrite (v66:num) (v67:num)) /\ no_alloc
+  (word_DataBufferWrite (v68:num) (v69:num)) /\ no_alloc (word_FFI
+  (v70:mlstring) (v71:num) (v72:num) (v73:num) (v74:num) (v75:1 spt#1 spt))`,
+  CHEAT_TAC);;
 
 (* HOL4 wordConvsScript.sml:576: the ML values that the definitions below
    antiquote *)
@@ -554,8 +635,52 @@ let no_install_subprogs_def = new_definition
   `wordConvs_no_install p = not_created_subprogs (((\x y. ~(x = y))
   (word_Install 0 0 0 0 (LN,LN)))) p`;;
 
-(* HOL4 wordConvsScript.sml:582-584: a theorem that HOL4 states as the value
-   of an ML expression: no_install_def *)
+(* HOL4 wordConvsScript.sml:582-584: HOL4 computes this statement *)
+let no_install_def = prove
+ (`(wordConvs_no_install (word_MustTerminate (p:'a word_prog)) <=> (\(y:'a
+  word_prog). ~(word_Install 0 0 0 0 (LN,LN) = y)) (word_MustTerminate
+  word_Skip) /\ wordConvs_no_install p) /\ (wordConvs_no_install (word_Seq
+  (p1:'a word_prog) (p2:'a word_prog)) <=> wordConvs_no_install p1
+  /\ wordConvs_no_install p2) /\ (wordConvs_no_install (word_Loop (names:1
+  spt) (c:'a word_prog) (exit_names:1 spt)) <=> wordConvs_no_install c)
+  /\ (wordConvs_no_install (word_If (v0:cmp) (v1:num) (v210:'a asm_reg_imm)
+  p1 p2) <=> wordConvs_no_install p1 /\ wordConvs_no_install p2)
+  /\ (wordConvs_no_install (word_Call (r:(num list#(1 spt#1 spt)#'a
+  word_prog#num#num) option) (dest:num option) (args:num list) (h:(num#'a
+  word_prog#num#num) option)) <=> (\(y:'a word_prog). ~(word_Install 0 0 0 0
+  (LN,LN) = y)) (word_Call NONE dest [] NONE) /\ (match r with NONE -> T |
+  SOME v15 -> (match v15 with (v14,v29) -> (match v29 with (v31,v42) ->
+  (match v42 with (p,v62) -> wordConvs_no_install p)))) /\ (match h with NONE
+  -> T | SOME v -> (match v with (v1,v2) -> (match v2 with (p,v41) -> (match
+  v41 with (h1,v61) -> (\(y:'a word_prog). ~(word_Install 0 0 0 0 (LN,LN) =
+  y)) (word_Call NONE NONE [] (SOME (0,word_Skip,h1,0)))
+  /\ wordConvs_no_install p))))) /\ (wordConvs_no_install (word_Alloc
+  (v3:num) (v4:1 spt#1 spt)) <=> (\(y:'a word_prog). ~(word_Install 0 0 0 0
+  (LN,LN) = y)) (word_Alloc 0 (LN,LN))) /\ (wordConvs_no_install
+  (word_LocValue (v5:num) (l:num)) <=> (\(y:'a word_prog). ~(word_Install 0 0
+  0 0 (LN,LN) = y)) (word_LocValue 0 l)) /\ (wordConvs_no_install
+  (word_ShareInst (v6:memop) (v7:num) (v8:'a word_exp)) <=> (\(y:'a
+  word_prog). ~(word_Install 0 0 0 0 (LN,LN) = y)) (word_ShareInst ARB 0
+  (word_Var 0))) /\ (wordConvs_no_install (word_Install (v9:num) (v10:num)
+  (v11:num) (v12:num) (v13:1 spt#1 spt)) <=> (\(y:'a word_prog).
+  ~(word_Install 0 0 0 0 (LN,LN) = y)) (word_Install 0 0 0 0 (LN,LN)))
+  /\ wordConvs_no_install word_Skip /\ wordConvs_no_install (word_Move
+  (v18:num) (v19:(num#num) list)) /\ wordConvs_no_install (word_Inst (v20:'a
+  asm_inst)) /\ wordConvs_no_install (word_Assign (v21:num) (v22:'a
+  word_exp)) /\ wordConvs_no_install (word_Get (v23:num) (v24:store_name))
+  /\ wordConvs_no_install (word_Set (v25:store_name) (v26:'a word_exp))
+  /\ wordConvs_no_install (word_Store (v27:'a word_exp) (v28:num))
+  /\ wordConvs_no_install (word_StoreConsts (v46:num) (v47:num) (v48:num)
+  (v49:num) (v50:(bool#'a word) list)) /\ wordConvs_no_install (word_Raise
+  (v51:num)) /\ wordConvs_no_install (word_Return (v52:num) (v53:num list))
+  /\ wordConvs_no_install (word_Break (v54:num)) /\ wordConvs_no_install
+  (word_Continue (v55:num)) /\ wordConvs_no_install word_Tick
+  /\ wordConvs_no_install (word_OpCurrHeap (v56:asm_binop) (v57:num)
+  (v58:num)) /\ wordConvs_no_install (word_CodeBufferWrite (v66:num)
+  (v67:num)) /\ wordConvs_no_install (word_DataBufferWrite (v68:num)
+  (v69:num)) /\ wordConvs_no_install (word_FFI (v70:mlstring) (v71:num)
+  (v72:num) (v73:num) (v74:num) (v75:1 spt#1 spt))`,
+  CHEAT_TAC);;
 
 (****** no_mt : no MustTerminate ******)
 
@@ -566,8 +691,44 @@ let no_mt_subprogs_def = new_definition
   `no_mt p = not_created_subprogs (((\x y. ~(x = y)) (word_MustTerminate
   word_Skip))) p`;;
 
-(* HOL4 wordConvsScript.sml:594-596: a theorem that HOL4 states as the value
-   of an ML expression: no_mt_def *)
+(* HOL4 wordConvsScript.sml:594-596: HOL4 computes this statement *)
+let no_mt_def = prove
+ (`(no_mt (word_MustTerminate (p:'a word_prog)) <=> (\(y:'a word_prog).
+  ~(word_MustTerminate word_Skip = y)) (word_MustTerminate word_Skip)
+  /\ no_mt p) /\ (no_mt (word_Seq (p1:'a word_prog) (p2:'a word_prog)) <=>
+  no_mt p1 /\ no_mt p2) /\ (no_mt (word_Loop (names:1 spt) (c:'a word_prog)
+  (exit_names:1 spt)) <=> no_mt c) /\ (no_mt (word_If (v0:cmp) (v1:num)
+  (v210:'a asm_reg_imm) p1 p2) <=> no_mt p1 /\ no_mt p2) /\ (no_mt (word_Call
+  (r:(num list#(1 spt#1 spt)#'a word_prog#num#num) option) (dest:num option)
+  (args:num list) (h:(num#'a word_prog#num#num) option)) <=> (\(y:'a
+  word_prog). ~(word_MustTerminate word_Skip = y)) (word_Call NONE dest []
+  NONE) /\ (match r with NONE -> T | SOME v15 -> (match v15 with (v14,v29) ->
+  (match v29 with (v31,v42) -> (match v42 with (p,v62) -> no_mt p))))
+  /\ (match h with NONE -> T | SOME v -> (match v with (v1,v2) -> (match v2
+  with (p,v41) -> (match v41 with (h1,v61) -> (\(y:'a word_prog).
+  ~(word_MustTerminate word_Skip = y)) (word_Call NONE NONE [] (SOME
+  (0,word_Skip,h1,0))) /\ no_mt p))))) /\ (no_mt (word_Alloc (v3:num) (v4:1
+  spt#1 spt)) <=> (\(y:'a word_prog). ~(word_MustTerminate word_Skip = y))
+  (word_Alloc 0 (LN,LN))) /\ (no_mt (word_LocValue (v5:num) (l:num)) <=>
+  (\(y:'a word_prog). ~(word_MustTerminate word_Skip = y)) (word_LocValue 0
+  l)) /\ (no_mt (word_ShareInst (v6:memop) (v7:num) (v8:'a word_exp)) <=>
+  (\(y:'a word_prog). ~(word_MustTerminate word_Skip = y)) (word_ShareInst
+  ARB 0 (word_Var 0))) /\ (no_mt (word_Install (v9:num) (v10:num) (v11:num)
+  (v12:num) (v13:1 spt#1 spt)) <=> (\(y:'a word_prog). ~(word_MustTerminate
+  word_Skip = y)) (word_Install 0 0 0 0 (LN,LN))) /\ no_mt word_Skip /\ no_mt
+  (word_Move (v18:num) (v19:(num#num) list)) /\ no_mt (word_Inst (v20:'a
+  asm_inst)) /\ no_mt (word_Assign (v21:num) (v22:'a word_exp)) /\ no_mt
+  (word_Get (v23:num) (v24:store_name)) /\ no_mt (word_Set (v25:store_name)
+  (v26:'a word_exp)) /\ no_mt (word_Store (v27:'a word_exp) (v28:num))
+  /\ no_mt (word_StoreConsts (v46:num) (v47:num) (v48:num) (v49:num)
+  (v50:(bool#'a word) list)) /\ no_mt (word_Raise (v51:num)) /\ no_mt
+  (word_Return (v52:num) (v53:num list)) /\ no_mt (word_Break (v54:num))
+  /\ no_mt (word_Continue (v55:num)) /\ no_mt word_Tick /\ no_mt
+  (word_OpCurrHeap (v56:asm_binop) (v57:num) (v58:num)) /\ no_mt
+  (word_CodeBufferWrite (v66:num) (v67:num)) /\ no_mt (word_DataBufferWrite
+  (v68:num) (v69:num)) /\ no_mt (word_FFI (v70:mlstring) (v71:num) (v72:num)
+  (v73:num) (v74:num) (v75:1 spt#1 spt))`,
+  CHEAT_TAC);;
 
 (* no_share_inst: no ShareInst *)
 
@@ -578,8 +739,48 @@ let no_share_inst_subprogs_def = new_definition
   `no_share_inst p = not_created_subprogs (((\x y. ~(x = y)) (word_ShareInst
   ARB 0 (word_Var 0)))) p`;;
 
-(* HOL4 wordConvsScript.sml:606-608: a theorem that HOL4 states as the value
-   of an ML expression: no_share_inst_def *)
+(* HOL4 wordConvsScript.sml:606-608: HOL4 computes this statement *)
+let no_share_inst_def = prove
+ (`(no_share_inst (word_MustTerminate (p:'a word_prog)) <=> (\(y:'a
+  word_prog). ~(word_ShareInst ARB 0 (word_Var 0) = y)) (word_MustTerminate
+  word_Skip) /\ no_share_inst p) /\ (no_share_inst (word_Seq (p1:'a
+  word_prog) (p2:'a word_prog)) <=> no_share_inst p1 /\ no_share_inst p2)
+  /\ (no_share_inst (word_Loop (names:1 spt) (c:'a word_prog) (exit_names:1
+  spt)) <=> no_share_inst c) /\ (no_share_inst (word_If (v0:cmp) (v1:num)
+  (v210:'a asm_reg_imm) p1 p2) <=> no_share_inst p1 /\ no_share_inst p2)
+  /\ (no_share_inst (word_Call (r:(num list#(1 spt#1 spt)#'a
+  word_prog#num#num) option) (dest:num option) (args:num list) (h:(num#'a
+  word_prog#num#num) option)) <=> (\(y:'a word_prog). ~(word_ShareInst ARB 0
+  (word_Var 0) = y)) (word_Call NONE dest [] NONE) /\ (match r with NONE -> T
+  | SOME v15 -> (match v15 with (v14,v29) -> (match v29 with (v31,v42) ->
+  (match v42 with (p,v62) -> no_share_inst p)))) /\ (match h with NONE -> T |
+  SOME v -> (match v with (v1,v2) -> (match v2 with (p,v41) -> (match v41
+  with (h1,v61) -> (\(y:'a word_prog). ~(word_ShareInst ARB 0 (word_Var 0) =
+  y)) (word_Call NONE NONE [] (SOME (0,word_Skip,h1,0))) /\ no_share_inst
+  p))))) /\ (no_share_inst (word_Alloc (v3:num) (v4:1 spt#1 spt)) <=> (\(y:'a
+  word_prog). ~(word_ShareInst ARB 0 (word_Var 0) = y)) (word_Alloc 0
+  (LN,LN))) /\ (no_share_inst (word_LocValue (v5:num) (l:num)) <=> (\(y:'a
+  word_prog). ~(word_ShareInst ARB 0 (word_Var 0) = y)) (word_LocValue 0 l))
+  /\ (no_share_inst (word_ShareInst (v6:memop) (v7:num) (v8:'a word_exp)) <=>
+  (\(y:'a word_prog). ~(word_ShareInst ARB 0 (word_Var 0) = y))
+  (word_ShareInst ARB 0 (word_Var 0))) /\ (no_share_inst (word_Install
+  (v9:num) (v10:num) (v11:num) (v12:num) (v13:1 spt#1 spt)) <=> (\(y:'a
+  word_prog). ~(word_ShareInst ARB 0 (word_Var 0) = y)) (word_Install 0 0 0 0
+  (LN,LN))) /\ no_share_inst word_Skip /\ no_share_inst (word_Move (v18:num)
+  (v19:(num#num) list)) /\ no_share_inst (word_Inst (v20:'a asm_inst))
+  /\ no_share_inst (word_Assign (v21:num) (v22:'a word_exp)) /\ no_share_inst
+  (word_Get (v23:num) (v24:store_name)) /\ no_share_inst (word_Set
+  (v25:store_name) (v26:'a word_exp)) /\ no_share_inst (word_Store (v27:'a
+  word_exp) (v28:num)) /\ no_share_inst (word_StoreConsts (v46:num) (v47:num)
+  (v48:num) (v49:num) (v50:(bool#'a word) list)) /\ no_share_inst (word_Raise
+  (v51:num)) /\ no_share_inst (word_Return (v52:num) (v53:num list))
+  /\ no_share_inst (word_Break (v54:num)) /\ no_share_inst (word_Continue
+  (v55:num)) /\ no_share_inst word_Tick /\ no_share_inst (word_OpCurrHeap
+  (v56:asm_binop) (v57:num) (v58:num)) /\ no_share_inst (word_CodeBufferWrite
+  (v66:num) (v67:num)) /\ no_share_inst (word_DataBufferWrite (v68:num)
+  (v69:num)) /\ no_share_inst (word_FFI (v70:mlstring) (v71:num) (v72:num)
+  (v73:num) (v74:num) (v75:1 spt#1 spt))`,
+  CHEAT_TAC);;
 
 (* HOL4 wordConvsScript.sml:610: the overload word_get_code_labels, which
    the port expands *)

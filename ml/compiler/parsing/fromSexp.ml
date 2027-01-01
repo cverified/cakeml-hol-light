@@ -247,7 +247,7 @@ let sexplist_thm = prove
      OPTION_BIND (p h) (\ph. OPTION_BIND (sexplist p t) (\pt. SOME (CONS ph
        pt))) /\
    (sexplist p (SX_SYM s) = (if s = "nil" then SOME [] else NONE)) /\
-   sexplist p (&n) = NONE /\
+   sexplist p (n) = NONE /\
    sexplist p (SX_STR str) = NONE`,
   CHEAT_TAC);;
 add_simp sexplist_thm;;
@@ -285,7 +285,7 @@ let monad_unitbind_CONG = prove
 
 let strip_sxcons_thm = prove
  (`strip_sxcons (SX_CONS (h) (t)) = OPTION_MAP (CONS h) (strip_sxcons t) /\
-   strip_sxcons (&n) = NONE /\
+   strip_sxcons (n) = NONE /\
    strip_sxcons (SX_STR str) = NONE /\
    strip_sxcons (SX_SYM s) = (if s = "nil" then SOME [] else NONE)`,
   CHEAT_TAC);;
@@ -1131,8 +1131,8 @@ let odestSEXSTR_SOME = prove
 add_simp odestSEXSTR_SOME;;
 
 let odestSXNUM_SOME = prove
- (`(odestSXNUM s = SOME n <=> s = &n) /\
-   (SOME n = odestSXNUM s <=> s = &n)`,
+ (`(odestSXNUM s = SOME n <=> s = n) /\
+   (SOME n = odestSXNUM s <=> s = n)`,
   CHEAT_TAC);;
 add_simp odestSXNUM_SOME;;
 
@@ -1207,10 +1207,10 @@ add_simp sexpid_odestSEXSTR_idsexp;;
 let dstrip_sexp_thm = prove
  (`dstrip_sexp (SX_CONS (SX_SYM s) (args)) = OPTION_MAP (\t. (s,t))
   (strip_sxcons args) /\
-   dstrip_sexp (SX_CONS (&n) (args)) = NONE /\
+   dstrip_sexp (SX_CONS (n) (args)) = NONE /\
    dstrip_sexp (SX_CONS (SX_STR str) (args)) = NONE /\
    dstrip_sexp (SX_CONS ((SX_CONS (s1) (s2))) (args)) = NONE /\
-   dstrip_sexp (&n) = NONE /\
+   dstrip_sexp (n) = NONE /\
    dstrip_sexp (SX_SYM s) = NONE /\
    dstrip_sexp (SX_STR str) = NONE`,
   CHEAT_TAC);;
@@ -1521,8 +1521,8 @@ let sexppair_SOME = prove
 let OPTION_CHOICE_EQ_SOME = OPTION_CHOICE_EQUALS_OPTION;;
 
 let odestSXNUM_EQ_SOME = prove
- (`(odestSXNUM s = SOME n <=> s = &n) /\
-   (SOME n = odestSXNUM s <=> s = &n)`,
+ (`(odestSXNUM s = SOME n <=> s = n) /\
+   (SOME n = odestSXNUM s <=> s = n)`,
   CHEAT_TAC);;
 add_simp odestSXNUM_EQ_SOME;;
 

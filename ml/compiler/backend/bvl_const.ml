@@ -295,8 +295,8 @@ let SmartOp2_pmatch = prove
                  (match (dest_simple x1) with SOME n1 -> bvl_Op (clos_IntOp
                    (clos_Const (n2 * n1))) []
                  | _ ->
-                     if n2 = 1 then x1
-                     else if n2 = --1 then mk_sub' x1 (bvl_Op (clos_IntOp
+                     if n2 = (&1) then x1
+                     else if n2 = --(&1) then mk_sub' x1 (bvl_Op (clos_IntOp
                        (clos_Const (&0))) [])
                      else default))
          | _ ->
@@ -320,9 +320,9 @@ let SmartOp2_pmatch = prove
        clos_Less; clos_IntOp clos_LessEq; clos_IntOp clos_Greater; clos_IntOp
        clos_GreaterEq] then
        match (dest_simple x1,dest_simple x2) with (SOME x1,SOME (x2:int)) ->
-           (match op with clos_IntOp clos_Div -> if x1 = 0 then default else
-             bvl_Op (clos_IntOp (clos_Const (x2 / x1))) []
-            | clos_IntOp clos_Mod -> if x1 = 0 then default else bvl_Op
+           (match op with clos_IntOp clos_Div -> if x1 = (&0) then default
+             else bvl_Op (clos_IntOp (clos_Const (x2 / x1))) []
+            | clos_IntOp clos_Mod -> if x1 = (&0) then default else bvl_Op
               (clos_IntOp (clos_Const (x2 % x1))) []
             | clos_IntOp clos_Less -> bvl_Bool (x2 < x1)
             | clos_IntOp clos_LessEq -> bvl_Bool (x2 <= x1)

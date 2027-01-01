@@ -14,11 +14,14 @@ needs "basis/CommandLineProg.ml";;
 needs "basis/Word8ArrayProof.ml";;
 needs "basis/clFFI.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "basis/runtimeFFI.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfLetAuto.ml";;
 needs "characteristic/cfMain.ml";;
+needs "lib/set_sep.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/monadic/cfMonad.ml";;
@@ -37,12 +40,19 @@ let wfcl_def = new_definition
 
 let COMMANDLINE_def = new_definition
   `COMMANDLINE cl =
-     IOx cl_ffi_part cl * &(wfcl cl)`;;
+     IOx cl_ffi_part cl * cond (wfcl cl)`;;
 
 (* HOL4 CommandLineProofScript.sml:21-29: ML code, not ported *)
 
-(* HOL4 CommandLineProofScript.sml:31-33: a theorem that HOL4 states as the
-   value of an ML expression: COMMANDLINE_precond *)
+(* HOL4 CommandLineProofScript.sml:31-33: HOL4 computes this statement *)
+let COMMANDLINE_precond = prove
+ (`wfcl (cl:mlstring list) ==> COMMANDLINE cl (INSERT (cfHeapsBase_FFI_part
+  (clFFI_encode cl) (mk_ffi_next (clFFI_encode,decode,[(implode
+  "get_arg_count",ffi_get_arg_count); (implode
+  "get_arg_length",ffi_get_arg_length); (implode "get_arg",ffi_get_arg)]))
+  [implode "get_arg_count"; implode "get_arg_length"; implode "get_arg"]
+  (events:io_event list)) EMPTY)`,
+  CHEAT_TAC);;
 
 let COMMANDLINE_FFI_part_hprop = prove
  (`FFI_part_hprop (COMMANDLINE x)`,
@@ -56,8 +66,8 @@ let CommandLine_read16bit = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      CommandLine_read16bit_v [av]
      (W8ARRAY av a)
-     (POSTv (\v. W8ARRAY av a * &(NUM (w2n (EL 0 a) + 256 * w2n (EL 1 a))
-       v)))`,
+     (POSTv (\v. W8ARRAY av a * cond (NUM (w2n (EL 0 a) + 256 * w2n (EL 1
+       a)) v)))`,
   CHEAT_TAC);;
 
 let CommandLine_write16bit = prove
@@ -99,7 +109,7 @@ let CommandLine_cloop_spec = prove
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
        CommandLine_cloop_v [av; nv; cv]
       (COMMANDLINE cl * W8ARRAY av a)
-      (POSTv (\v. &(LIST_TYPE STRING_TYPE cl v) * COMMANDLINE cl))`,
+      (POSTv (\v. cond (LIST_TYPE STRING_TYPE cl v) * COMMANDLINE cl))`,
   CHEAT_TAC);;
 
 let CommandLine_cline_spec = prove
@@ -108,7 +118,7 @@ let CommandLine_cline_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      CommandLine_cline_v [uv]
     (COMMANDLINE cl)
-    (POSTv (\v. &(LIST_TYPE STRING_TYPE cl v) * COMMANDLINE cl))`,
+    (POSTv (\v. cond (LIST_TYPE STRING_TYPE cl v) * COMMANDLINE cl))`,
   CHEAT_TAC);;
 
 (* HOL4 CommandLineProofScript.sml:265-266: ML code, not ported *)
@@ -119,7 +129,7 @@ let CommandLine_name_spec = prove
       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
       CommandLine_name_v [uv]
     (COMMANDLINE cl)
-    (POSTv (\namev. &(STRING_TYPE (HD cl) namev) * COMMANDLINE cl))`,
+    (POSTv (\namev. cond (STRING_TYPE (HD cl) namev) * COMMANDLINE cl))`,
   CHEAT_TAC);;
 
 (* HOL4 CommandLineProofScript.sml:283-284: ML code, not ported *)
@@ -128,7 +138,7 @@ let name_def = new_definition
   `CommandLineProof_name one = (\cl. (M_success (HD cl),cl))`;;
 
 let EvalM_name = prove
- (`ast_Eval env exp (UNIT_TYPE u) /\
+ (`ml_translator_Eval env exp (UNIT_TYPE u) /\
     (nsLookup (sem_env_v env) (Long (implode "CommandLine") (Short (implode
       "name"))) =
       SOME CommandLine_name_v) ==>
@@ -146,7 +156,7 @@ let CommandLine_arguments_spec = prove
       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
       CommandLine_arguments_v [uv]
     (COMMANDLINE cl)
-    (POSTv (\argv. &(LIST_TYPE STRING_TYPE
+    (POSTv (\argv. cond (LIST_TYPE STRING_TYPE
        (TL cl) argv) * COMMANDLINE cl))`,
   CHEAT_TAC);;
 
@@ -154,7 +164,7 @@ let arguments_def = new_definition
   `arguments one = (\cl. (M_success (TL cl),cl))`;;
 
 let EvalM_arguments = prove
- (`ast_Eval env exp (UNIT_TYPE u) /\
+ (`ml_translator_Eval env exp (UNIT_TYPE u) /\
     (nsLookup (sem_env_v env) (Long (implode "CommandLine") (Short (implode
       "arguments"))) =
        SOME CommandLine_arguments_v) ==>

@@ -7,7 +7,8 @@
    <port> is a port without the table (ml/, or what tools/dryport.py
    writes); every pointer of it whose theory has been dumped gives a
    line `theory TAB name TAB quotation', which tools/hol4values.py
-   reads.  The lines that are there already are kept."""
+   reads, and so does every theorem that tools/hol4/printed.txt names.
+   The lines that are there already are kept."""
 import os, re, sys
 
 T = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -27,12 +28,18 @@ def main():
       out[thy, n] = t
   totext.read_types()
   new, none, nodump = 0, [], set()
+  # and the statements that the port's own rendering gets wrong
+  printed = {}
+  if os.path.exists(T + 'printed.txt'):
+    for l in open(T + 'printed.txt'):
+      if l.strip(): printed.setdefault(l.split()[0], []).append(l.split()[1])
   for a, _, fs in sorted(os.walk(sys.argv[1])):
     for f in sorted(fs):
       if not f.endswith('.ml'): continue
       thy = f[:-3]
       ns = PTR.findall(re.sub(r'\s+', ' ',
                               open(os.path.join(a, f)).read()))
+      ns += printed.get(thy, [])
       if not ns: continue
       if not os.path.exists(totext.C + 'tmp/hol4/%s.txt' % thy):
         nodump.add(thy); continue

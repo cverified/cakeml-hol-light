@@ -657,47 +657,51 @@ let instream_buffered_inv_alt = prove
 
 let INSTREAM_BUFFERED_def = new_definition
   `INSTREAM_BUFFERED bactive is =
-     SEP_EXISTS (\rr r wr w buff bcontent fd fdv.
+     SEP_EXISTS (\rr. SEP_EXISTS (\r. SEP_EXISTS (\wr. SEP_EXISTS (\w.
+       SEP_EXISTS (\buff. SEP_EXISTS (\bcontent. SEP_EXISTS (\fd. SEP_EXISTS
+       (\fdv.
        cond (is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv;
          rr; wr; buff]) /\
          INSTREAM fd fdv /\
          instream_buffered_inv r w bcontent bactive) *
        REF_NUM rr r *
        REF_NUM wr w *
-       W8ARRAY buff bcontent)`;;
+       W8ARRAY buff bcontent))))))))`;;
 
 let INSTREAM_BUFFERED_FD_def = new_definition
   `INSTREAM_BUFFERED_FD bactive fd is =
-     SEP_EXISTS (\rr r wr w buff bcontent fdv.
+     SEP_EXISTS (\rr. SEP_EXISTS (\r. SEP_EXISTS (\wr. SEP_EXISTS (\w.
+       SEP_EXISTS (\buff. SEP_EXISTS (\bcontent. SEP_EXISTS (\fdv.
        cond (is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv;
          rr; wr; buff]) /\
          INSTREAM fd fdv /\
          instream_buffered_inv r w bcontent bactive) *
        REF_NUM rr r *
        REF_NUM wr w *
-       W8ARRAY buff bcontent)`;;
+       W8ARRAY buff bcontent)))))))`;;
 
 let INSTREAM_BUFFERED_BL_FD_def = new_definition
   `INSTREAM_BUFFERED_BL_FD bcontent bactive fd is =
-     SEP_EXISTS (\rr r wr w buff fdv.
+     SEP_EXISTS (\rr. SEP_EXISTS (\r. SEP_EXISTS (\wr. SEP_EXISTS (\w.
+       SEP_EXISTS (\buff. SEP_EXISTS (\fdv.
        cond (is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv;
          rr; wr; buff]) /\
          INSTREAM fd fdv /\
          instream_buffered_inv r w bcontent bactive) *
        REF_NUM rr r *
        REF_NUM wr w *
-       W8ARRAY buff bcontent)`;;
+       W8ARRAY buff bcontent))))))`;;
 
 let INSTREAM_BUFFERED_BL_FD_RW_def = new_definition
   `INSTREAM_BUFFERED_BL_FD_RW bcontent bactive fd r w is =
-     SEP_EXISTS (\rr wr buff fdv.
+     SEP_EXISTS (\rr. SEP_EXISTS (\wr. SEP_EXISTS (\buff. SEP_EXISTS (\fdv.
        cond (is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv;
          rr; wr; buff]) /\
          INSTREAM fd fdv /\
          instream_buffered_inv r w bcontent bactive) *
        REF_NUM rr r *
        REF_NUM wr w *
-       W8ARRAY buff bcontent)`;;
+       W8ARRAY buff bcontent))))`;;
 (* -- *)
 
 let raw_openIn_spec = prove
@@ -1023,7 +1027,7 @@ let read_spec = prove
     (POSTve
       (\nrv. SEP_EXISTS (\(nr:num).
        cond (NUM nr nrv) *
-       SEP_EXISTS (\content pos.
+       SEP_EXISTS (\content. SEP_EXISTS (\pos.
          cond (get_file_content fs fd = SOME (content,pos) /\
            get_mode fs fd = SOME ReadMode /\
            (nr <= MIN n (LENGTH content - pos)) /\
@@ -1032,7 +1036,7 @@ let read_spec = prove
        W8ARRAY iobuff_loc (APPEND (CONS (n2w 0) (CONS (n2w (nr DIV 256))
          (CONS (n2w nr) (CONS h4
          (MAP (n2w o ORD) (TAKE nr (DROP pos content))))))) (DROP nr
-           rest)))))
+           rest))))))
       (\e. cond (InvalidFD_exn e) * cond (get_file_content fs fd = NONE \/
         ~(get_mode fs fd = SOME ReadMode)) * IOFS fs))`,
   CHEAT_TAC);;
@@ -1048,7 +1052,7 @@ let read_into_spec = prove
     (POSTve
       (\nrv. SEP_EXISTS (\(nr:num).
        cond (NUM nr nrv) *
-       SEP_EXISTS (\content pos.
+       SEP_EXISTS (\content. SEP_EXISTS (\pos.
          cond (get_file_content fs fd = SOME (content,pos) /\
            get_mode fs fd = SOME ReadMode /\
            (nr <= MIN n (LENGTH content - pos) /\
@@ -1058,7 +1062,7 @@ let read_into_spec = prove
        W8ARRAY buf (APPEND (CONS (n2w 0) (CONS (n2w (nr DIV 256)) (CONS (n2w
          nr) (CONS h4
          (MAP (n2w o ORD) (TAKE nr (DROP pos content))))))) (DROP nr
-           rest)))))
+           rest))))))
       (\e. cond (InvalidFD_exn e) * cond (get_file_content fs fd = NONE \/
         ~(get_mode fs fd = SOME ReadMode)) * IOFS_WO_iobuff fs))`,
   CHEAT_TAC);;
@@ -1251,7 +1255,7 @@ let refillBuffer_with_read_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_refillBuffer_with_read_v [is]
    (IOFS fs * INSTREAM_BUFFERED_BL_FD bcontent bactive fd is)
-   (POSTv (\wv. SEP_EXISTS (\(nr:num) h4 rest.
+   (POSTv (\wv. SEP_EXISTS (\(nr:num). SEP_EXISTS (\h4. SEP_EXISTS (\rest.
                   cond (NUM nr wv /\
                     LENGTH bcontent =
                      LENGTH (CONS (n2w 0) (CONS (n2w (nr DIV 256)) (CONS
@@ -1264,7 +1268,7 @@ let refillBuffer_with_read_spec = prove
                      (CONS (n2w 0) (CONS (n2w (nr DIV 256)) (CONS (n2w nr)
                        (CONS h4 rest))))
                      (explode_fromI nr content pos) fd is *
-                  IOFS (bumpFD fd fs nr))))`,
+                  IOFS (bumpFD fd fs nr))))))`,
   CHEAT_TAC);;
 
 (* HOL4 TextIOProofScript.sml:2541-2542: ML code, not ported *)
@@ -2200,12 +2204,12 @@ let print_list_spec = prove
 
 let INSTREAM_STR_def = new_definition
   `INSTREAM_STR fd is (str:string) fs =
-     SEP_EXISTS (\read' active left.
+     SEP_EXISTS (\read'. SEP_EXISTS (\active. SEP_EXISTS (\left.
        INSTREAM_BUFFERED_FD (MAP (n2w o ORD) active) fd is *
        cond (str = APPEND active left /\
           get_file_content fs fd = SOME (APPEND read' str,LENGTH read' +
             LENGTH active) /\
-          get_mode fs fd = SOME ReadMode))`;;
+          get_mode fs fd = SOME ReadMode))))`;;
 
 let INSTREAM_STR_fd_neq = prove
  (`STD_streams fs ==>
@@ -2221,13 +2225,13 @@ let INSTREAM_STR_add_stdout = prove
 
 let INSTREAM_STR'_def = new_definition
   `INSTREAM_STR' fd is (str:string) fs non_empty is_empty =
-     SEP_EXISTS (\read' active left.
+     SEP_EXISTS (\read'. SEP_EXISTS (\active. SEP_EXISTS (\left.
        INSTREAM_BUFFERED_FD (MAP (n2w o ORD) active) fd is *
        cond (str = APPEND active left /\
           (non_empty ==> ~(active = [])) /\ (is_empty ==> active = []) /\
           get_file_content fs fd = SOME (APPEND read' str,LENGTH read' +
             LENGTH active) /\
-          get_mode fs fd = SOME ReadMode))`;;
+          get_mode fs fd = SOME ReadMode))))`;;
 
 (* [local] *)
 let INSTREAM_STR'_F_F = prove
@@ -2660,7 +2664,7 @@ let inputUntil_1_spec = prove
      TextIO_inputUntil_1_v [is; cv]
      (INSTREAM_STR' fd is input fs non_empty is_empty)
      (POSTv (\retv.
-         SEP_EXISTS (\bs1 bs2 is_empty1.
+         SEP_EXISTS (\bs1. SEP_EXISTS (\bs2. SEP_EXISTS (\is_empty1.
            INSTREAM_STR' fd is bs2 fs F is_empty1 *
            cond (input = APPEND bs1 bs2 /\
               (non_empty ==> ~(bs1 = [])) /\
@@ -2670,7 +2674,7 @@ let inputUntil_1_spec = prove
                ALL (\v. ~(v = c)) (BUTLAST bs1) /\ LAST bs1 = c /\ ~(bs1 =
                  []) /\
                SUM_TYPE STRING_TYPE STRING_TYPE (INR (implode bs1))
-                 retv)))))`,
+                 retv)))))))`,
   CHEAT_TAC);;
 
 let refillBuffer_with_read_spec_STR = prove
@@ -2922,12 +2926,12 @@ let open_option_SOME = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_open_option_v [fnv]
      (STDIO fs)
-     (POSTv (\retv. SEP_EXISTS (\is f.
+     (POSTv (\retv. SEP_EXISTS (\is. SEP_EXISTS (\f.
         STDIO (openFileFS s fs ReadMode 0) *
         INSTREAM_STR (nextFD fs) is text (openFileFS s fs ReadMode 0) *
         cond (OPTION_TYPE (PAIR_TYPE (\x v. v = is) (\x v. v = f)) (SOME
           (one,one)) retv /\
-           sub_spec f p is (nextFD fs)))))`,
+           sub_spec f p is (nextFD fs))))))`,
   CHEAT_TAC);;
 
 let sub_spec_none_def = new_definition
@@ -2964,11 +2968,11 @@ let open_option_NONE = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_open_option_v [fnv]
      (STDIO fs)
-     (POSTv (\retv. SEP_EXISTS (\is f.
+     (POSTv (\retv. SEP_EXISTS (\is. SEP_EXISTS (\f.
         STDIO fs * INSTREAM_STR 0 is text fs *
         cond (OPTION_TYPE (PAIR_TYPE (\x v. v = is) (\x v. v = f)) (SOME
           (one,one)) retv /\
-           sub_spec_none f p is))))`,
+           sub_spec_none f p is)))))`,
   CHEAT_TAC);;
 
 let inFS_fname_file_content_SOME = prove
@@ -3161,12 +3165,12 @@ let inputBuff_spec = prove
        TextIO_inputBuff_v [is]
        (STDIO fs * INSTREAM_STR' fd is text fs ne ie)
        (POSTv (\v.
-          SEP_EXISTS (\xs ys.
+          SEP_EXISTS (\xs. SEP_EXISTS (\ys.
             cond (text = APPEND xs ys /\
                STRING_TYPE (implode xs) v /\
                (ne ==> LENGTH ys < LENGTH text)) *
             INSTREAM_STR' fd is ys fs F T *
-            STDIO fs)))`,
+            STDIO fs))))`,
   CHEAT_TAC);;
 
 (* [local] *)

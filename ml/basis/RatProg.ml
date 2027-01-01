@@ -2,7 +2,7 @@
 (*  RatProg: ported from HOL4's
     basis/RatProgScript.sml
     A definition theory, with 19 definitions and 27 theorems.
-    Needed by CharProg.ml.  *)
+    Needed by CharProg.ml and candle_kernel_perms.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -13,9 +13,11 @@ needs "basis/IntProg.ml";;
 needs "basis/PrettyPrinterProg.ml";;
 needs "basis/pure/mlprettyprinter.ml";;
 needs "basis/pure/mlrat.ml";;
+needs "basis/pure/mlstring.ml";;
 needs "basis/pure/mlvector.ml";;
 needs "lib/rat.ml";;
 needs "lib/ternaryComparisons.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -47,6 +49,16 @@ let RatProg_div_gcd_def = new_definition
 (* HOL4 RatProgScript.sml:32-33: ML code, not ported *)
 
 (* refinement invariants *)
+
+(* RATIONAL_TYPE, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let RATIONAL_TYPE_def = new_specification ["RATIONAL_TYPE"] (prove
+ (`?(RATIONAL_TYPE':rational->semanticPrimitives_v->bool). !(x_2_x1_1_:int)
+  (x_1_x1_2_:num) (v:semanticPrimitives_v). RATIONAL_TYPE' (RatPair x_2_x1_1_
+  x_1_x1_2_) v <=> (?(v1_1:semanticPrimitives_v) (v1_2:semanticPrimitives_v).
+  v = semanticPrimitives_Conv (SOME (TypeStamp (implode "Ratpair") 8)) [v1_1;
+  v1_2] /\ INT x_2_x1_1_ v1_1 /\ NUM x_1_x1_2_ v1_2)`,
+  CHEAT_TAC));;
 
 let RAT_TYPE_def = new_definition
   `RAT_TYPE (r:rat) =
@@ -274,6 +286,11 @@ let real_of_rat_eq_0 = prove
  (`~(real_of_rat r = 0) ==> ~(r = 0)`,
   CHEAT_TAC);;
 
+(* rat_div_side, which the next block uses, is made by ML code of the
+   source; this is its definition *)
+let rat_div_side_def = new_definition
+  `rat_div_side (v1:rat) (v2:rat) <=> ~(v2 = rat_of_num 0)`;;
+
 (* [local] *)
 let Eval_REAL_DIV_lemma = prove
  (`!v. (!v1 v2. PRECONDITION (rat_div_side v1 v2) ==>
@@ -292,6 +309,12 @@ let real_to_str_lemma = prove
  (`(Arrow RATIONAL_TYPE STRING_TYPE) mlrat_toString v ==>
    (Arrow REAL_TYPE STRING_TYPE) real_to_str v`,
   CHEAT_TAC);;
+
+(* tostring_v, which the next block uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let tostring_v_def = new_specification ["tostring_v"] (prove
+ (`?(tostring_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 (* HOL4 RatProgScript.sml:705-707: HOL4 computes this statement *)
 let real_to_str_v_thm = prove
@@ -374,7 +397,7 @@ let RAT_INT_CEILING_def = new_definition
 let RAT_INT_CEILING_compute = prove
  (`RAT_INT_CEILING r =
    let i = RAT_INT_FLOOR r in
-     if rat_of_int i = r then i else i + 1`,
+     if rat_of_int i = r then i else i + (&1)`,
   CHEAT_TAC);;
 
 (* HOL4 RatProgScript.sml:936-937: ML code, not ported *)

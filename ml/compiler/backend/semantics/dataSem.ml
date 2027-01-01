@@ -1783,8 +1783,46 @@ let evaluate_peak_def = new_definition
 
 (* We prove that the clock never increases. *)
 
-(* HOL4 dataSemScript.sml:1511-1517: a theorem that HOL4 states as the value
-   of an ML expression: case_eq_thms *)
+(* HOL4 dataSemScript.sml:1511-1517: HOL4 computes this statement *)
+(* case_eq_thms *)
+let dataSem_case_eq_thms = prove
+ (`(pair_CASE (p:'b#'c) (f18:'b->'c->'a) = (v:'a) <=> (?(x9:'b) (y:'c). p =
+  (x9,y) /\ f18 x9 y = v)) /\ ((if (x8:bool) then (t1:'a) else (t2:'a)) = v
+  <=> (x8 <=> T) /\ t1 = v \/ (x8 <=> F) /\ t2 = v) /\ (list_CASE (x7:'a
+  list) v2 (f17:'a->'a list->'b) = (v3:'b) <=> x7 = [] /\ v2 = v3 \/ (?(a:'a)
+  (l1:'a list). x7 = CONS a l1 /\ f17 a l1 = v3)) /\ (option_CASE (x6:'a
+  option) v2 (f16:'a->'b) = v3 <=> x6 = NONE /\ v2 = v3 \/ (?(a:'a). x6 =
+  SOME a /\ f16 a = v3)) /\ (clos_op_CASE (x5:clos_op) (f15:num->'a)
+  (f13:mlstring->'a) (f22:clos_int_op->'a) (f32:clos_word_op->'a)
+  (f41:block_op->'a) (f5:glob_op->'a) (f6:clos_mem_op->'a) v
+  (f7:ast_thunk_op->'a) = (v':'a) <=> (?(n:num). x5 = clos_Label n /\ f15 n =
+  v') \/ (?(m1:mlstring). x5 = clos_FFI m1 /\ f13 m1 = v') \/
+  (?(i1:clos_int_op). x5 = clos_IntOp i1 /\ f22 i1 = v') \/
+  (?(w:clos_word_op). x5 = clos_WordOp w /\ f32 w = v') \/ (?(b1:block_op).
+  x5 = clos_BlockOp b1 /\ f41 b1 = v') \/ (?(g:glob_op). x5 = clos_GlobOp g
+  /\ f5 g = v') \/ (?(m:clos_mem_op). x5 = clos_MemOp m /\ f6 m = v') \/ x5 =
+  clos_Install /\ v = v' \/ (?(t3:ast_thunk_op). x5 = clos_ThunkOp t3 /\ f7
+  t3 = v')) /\ (dataSem_v_CASE (x4:dataSem_v) (f14:int->'a) (f12:64 word->'a)
+  (f21:num->num->dataSem_v list->'a) (f31:num->'a) (f4:bool->num->'a) = v <=>
+  (?(i:int). x4 = dataSem_Number i /\ f14 i = v) \/ (?(c:64 word). x4 =
+  dataSem_Word64 c /\ f12 c = v) \/ (?(n0:num) (n:num) (l2:dataSem_v list).
+  x4 = dataSem_Block n0 n l2 /\ f21 n0 n l2 = v) \/ (?(n:num). x4 =
+  dataSem_CodePtr n /\ f31 n = v) \/ (?(b:bool) (n:num). x4 = dataSem_RefPtr
+  b n /\ f4 b n = v)) /\ (bvlSem_ref_CASE (x3:'a bvlSem_ref) (f10:'a
+  list->'b) (f11:bool->(8 word) list->'b) (f2:thunk_mode->'a->'b)
+  (f3:num->bool->'a list->'a->'a list->'b) = v2 <=> (?(l1:'a list). x3 =
+  bvlSem_ValueArray l1 /\ f10 l1 = v2) \/ (?(b:bool) (l:(8 word) list). x3 =
+  bvlSem_ByteArray b l /\ f11 b l = v2) \/ (?(t:thunk_mode) (a:'a). x3 =
+  bvlSem_Thunk t a /\ f2 t a = v2) \/ (?(n:num) (b:bool) (l1:'a list) (a:'a)
+  (l0:'a list). x3 = bvlSem_MutBlock n b l1 a l0 /\ f3 n b l1 a l0 = v2))
+  /\ ((match (x2:word_size) with ast_W8 -> (v0:'a) | ast_W64 -> (v1:'a)) = v
+  <=> x2 = ast_W8 /\ v0 = v \/ x2 = ast_W64 /\ v1 = v) /\ (eq_result_CASE
+  (x1:eq_result) (f9:bool->'a) v = v' <=> (?(b:bool). x1 = Eq_val b /\ f9 b =
+  v') \/ x1 = Eq_type_error /\ v = v') /\ (ffi_ffi_result_CASE (x:'ffi
+  ffi_ffi_result) (f:'ffi ffi_state->(8 word) list->'a) (f1:final_event->'a)
+  = v <=> (?(f8:'ffi ffi_state) (l:(8 word) list). x = FFI_return f8 l /\ f
+  f8 l = v) \/ (?(f':final_event). x = FFI_final f' /\ f1 f' = v))`,
+  CHEAT_TAC);;
 
 let do_stack_clock = prove
  (`dataSem_state_clock
@@ -1833,7 +1871,7 @@ let dataSem_initial_state_def = new_definition
 
 let dataSem_semantics_def = new_definition
   `dataSem_semantics init_ffi code coracle cc lims ss start' =
-   (let p = data_Call NONE (SOME start') [] NONE in
+   let p = data_Call NONE (SOME start') [] NONE in
    let init = dataSem_initial_state init_ffi code coracle cc T lims ss in
      if ?k. match FST (dataSem_evaluate (p,init k)) with SOME (Rerr e) ->
        ~(e = Rabort Rtimeout_error) /\ (!f. ~(e = Rabort (Rffi_error f)))
@@ -1851,7 +1889,7 @@ let dataSem_semantics_def = new_definition
         ffi_Diverge
           (build_lprefix_lub
             (IMAGE (\k. fromList (ffi_state_io_events (dataSem_state_ffi
-              (SND (dataSem_evaluate (p,init k)))))) UNIV)))`;;
+              (SND (dataSem_evaluate (p,init k)))))) UNIV))`;;
 
 let data_lang_safe_for_space_def = new_definition
   `data_lang_safe_for_space init_ffi code (lims:limits) (ss:num spt) start' =

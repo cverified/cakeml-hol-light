@@ -264,14 +264,37 @@ let append_hprop = prove
 
 (* HOL4 basis_ffiScript.sml:490-492: ML code, not ported *)
 
-(* HOL4 basis_ffiScript.sml:494-504: a theorem that HOL4 states as the value
-   of an ML expression: IOFS_precond *)
+(* HOL4 basis_ffiScript.sml:494-504: HOL4 computes this statement *)
+let IOFS_precond = prove
+ (`wfFS (fs:IO_fs) ==> LENGTH (v:(8 word) list) >= 2052 ==> IOFS fs (UNION
+  (INSERT (cfHeapsBase_FFI_part (fsFFI_encode fs) (mk_ffi_next fs_ffi_part)
+  (MAP FST (SND (SND fs_ffi_part))) (events:io_event list)) EMPTY) (INSERT
+  (cfHeapsBase_Mem (LENGTH exp_for_dec_enc_refs + LENGTH padlen_dec_refs +
+  LENGTH maxsmall_dec_refs + LENGTH pp_fun_refs + LENGTH
+  some_chars_vector_refs + LENGTH ratio_refs + LENGTH delta_refs + LENGTH
+  empty_refs + LENGTH ratio_refs + LENGTH delta_refs + LENGTH empty_1_refs +
+  1 + LENGTH flt_max_refs + LENGTH maxulp_refs + LENGTH twicemaxulp_refs +
+  LENGTH posinf64_refs + LENGTH neginf64_refs + LENGTH posmin64_refs + LENGTH
+  poszero64_refs) (semanticPrimitives_W8array v)) EMPTY))`,
+  CHEAT_TAC);;
 
-(* HOL4 basis_ffiScript.sml:506-517: a theorem that HOL4 states as the value
-   of an ML expression: STDIO_precond *)
+(* HOL4 basis_ffiScript.sml:506-517: HOL4 computes this statement *)
+let STDIO_precond = prove
+ (`STD_streams (fs:IO_fs) ==> wfFS fs ==> LENGTH (v:(8 word) list) >= 2052
+  ==> STDIO fs (UNION (INSERT (cfHeapsBase_FFI_part (fsFFI_encode fs)
+  (mk_ffi_next fs_ffi_part) (MAP FST (SND (SND fs_ffi_part)))
+  (events:io_event list)) EMPTY) (INSERT (cfHeapsBase_Mem (LENGTH
+  exp_for_dec_enc_refs + LENGTH padlen_dec_refs + LENGTH maxsmall_dec_refs +
+  LENGTH pp_fun_refs + LENGTH some_chars_vector_refs + LENGTH ratio_refs +
+  LENGTH delta_refs + LENGTH empty_refs + LENGTH ratio_refs + LENGTH
+  delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
+  maxulp_refs + LENGTH twicemaxulp_refs + LENGTH posinf64_refs + LENGTH
+  neginf64_refs + LENGTH posmin64_refs + LENGTH poszero64_refs)
+  (semanticPrimitives_W8array v)) EMPTY))`,
+  CHEAT_TAC);;
 
 let RUNTIME_precond = prove
- (`RUNTIME {cfHeapsBase_FFI_part (fsFFI_encode one) (mk_ffi_next
+ (`RUNTIME {cfHeapsBase_FFI_part (runtimeFFI_encode one) (mk_ffi_next
   runtime_ffi_part)
            (MAP FST (SND (SND runtime_ffi_part))) events}`,
   CHEAT_TAC);;
@@ -290,9 +313,9 @@ let whole_prog_spec_def = new_definition
   `whole_prog_spec fv' cl fs sprop post' <=>
      (?fs'.
      app (basis_proj1,basis_proj2) fv' [semanticPrimitives_Conv NONE []]
-       (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> &T | SOME p ->
-         p))
-       (POSTv (\uv. &(UNIT_TYPE one uv) * STDIO fs')) /\
+       (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> cond T | SOME
+         p -> p))
+       (POSTv (\uv. cond (UNIT_TYPE one uv) * STDIO fs')) /\
      post' (IO_fs_numchars_fupd (K (IO_fs_numchars fs)) fs'))`;;
 
 let whole_prog_ffidiv_spec_def = new_definition
@@ -300,19 +323,19 @@ let whole_prog_ffidiv_spec_def = new_definition
      (?fs' n' c' b'.
      app (basis_proj1,basis_proj2) fv' [semanticPrimitives_Conv NONE []]
        (COMMANDLINE cl * STDIO fs * RUNTIME)
-       (POSTf (\n. \c b. STDIO fs' * RUNTIME * &(n = n' /\ c = c' /\ b =
+       (POSTf (\n. \c b. STDIO fs' * RUNTIME * cond (n = n' /\ c = c' /\ b =
          b'))) /\
      post' n' c' b' (IO_fs_numchars_fupd (K (IO_fs_numchars fs)) fs'))`;;
 
 let whole_prog_spec2_def = new_definition
   `whole_prog_spec2 fv' cl fs sprop post' <=>
      app (basis_proj1,basis_proj2) fv' [semanticPrimitives_Conv NONE []]
-       (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> &T | SOME p ->
-         p))
-       (POSTv (\uv. &(UNIT_TYPE one uv) *
+       (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> cond T | SOME
+         p -> p))
+       (POSTv (\uv. cond (UNIT_TYPE one uv) *
        SEP_EXISTS (\fs'.
-         STDIO fs' * &(post' (IO_fs_numchars_fupd (K (IO_fs_numchars fs))
-           fs')))))`;;
+         STDIO fs' * cond (post' (IO_fs_numchars_fupd (K (IO_fs_numchars
+           fs)) fs')))))`;;
 
 let whole_prog_spec2_semantics_prog = prove
  (`!fname fv'.
@@ -321,8 +344,8 @@ let whole_prog_spec2_semantics_prog = prove
      ml_prog_lookup_var fname env2 = SOME fv' ==>
      whole_prog_spec2 fv' cl fs sprop Q ==>
      (?h1 h2. SPLIT (st2heap (basis_proj1,basis_proj2) st2) (h1,h2) /\
-     (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> &T | SOME Q ->
-       Q)) h1) ==>
+     (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> cond T | SOME Q
+       -> Q)) h1) ==>
    (?io_events' fs'.
      semantics_dec_list (semanticPrimitives_state_eval_state_fupd (K es)
        (ml_prog_init_state (basis_ffi ext cl fs))) env1
@@ -339,8 +362,8 @@ let whole_prog_spec_semantics_prog = prove
      ml_prog_lookup_var fname env2 = SOME fv' ==>
      whole_prog_spec fv' cl fs sprop Q ==>
      (?h1 h2. SPLIT (st2heap (basis_proj1,basis_proj2) st2) (h1,h2) /\
-     (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> &T | SOME Q ->
-       Q)) h1) ==>
+     (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> cond T | SOME Q
+       -> Q)) h1) ==>
    (?io_events' fs'.
      semantics_dec_list (semanticPrimitives_state_eval_state_fupd (K es)
        (ml_prog_init_state (basis_ffi ext cl fs))) env1
@@ -368,8 +391,23 @@ let whole_prog_spec_semantics_prog_ffidiv = prove
      extract_fs ext (cl,fs) io_events' = SOME fs' /\ Q n c b fs')`,
   CHEAT_TAC);;
 
-(* HOL4 basis_ffiScript.sml:699-704: a theorem that HOL4 states as the value
-   of an ML expression: basis_ffi_length_thms *)
+(* HOL4 basis_ffiScript.sml:699-704: HOL4 computes this statement *)
+let basis_ffi_length_thms = prove
+ (`(ffi_write (conf:(8 word) list) (bytes:(8 word) list) (fs:IO_fs) = SOME
+  (FFIreturn (bytes':(8 word) list) (fs':IO_fs)) ==> LENGTH bytes' = LENGTH
+  bytes) /\ (ffi_read conf bytes fs = SOME (FFIreturn bytes' fs') ==> LENGTH
+  bytes' = LENGTH bytes) /\ (ffi_open_in conf bytes fs = SOME (FFIreturn
+  bytes' fs') ==> LENGTH bytes' = LENGTH bytes) /\ (ffi_open_out conf bytes
+  fs = SOME (FFIreturn bytes' fs') ==> LENGTH bytes' = LENGTH bytes)
+  /\ (ffi_close conf bytes fs = SOME (FFIreturn bytes' fs') ==> LENGTH bytes'
+  = LENGTH bytes) /\ (ffi_get_arg_count conf bytes (args3:'a list) = SOME
+  (FFIreturn bytes' (args2:'a list)) ==> LENGTH bytes' = LENGTH bytes)
+  /\ (ffi_get_arg_length conf bytes (args:mlstring list) = SOME (FFIreturn
+  bytes' (args1:mlstring list)) ==> LENGTH bytes' = LENGTH bytes)
+  /\ (ffi_get_arg conf bytes args = SOME (FFIreturn bytes' args1) ==> LENGTH
+  bytes' = LENGTH bytes) /\ (ffi_exit conf bytes (u:1) = SOME (FFIreturn
+  bytes' (args':1)) ==> LENGTH bytes' = LENGTH bytes)`,
+  CHEAT_TAC);;
 
 let basis_ffi_part_defs =
   end_itlist CONJ [fs_ffi_part_def; cl_ffi_part_def; runtime_ffi_part_def];;
@@ -468,7 +506,7 @@ let IMP_STDIO = prove
      is_refs_basis (semanticPrimitives_state_refs res_st) ==>
      (?h_i h_k.
        SPLIT (st2heap (basis_proj1,basis_proj2) res_st) (h_i,h_k) /\
-       (COMMANDLINE cl * STDIO fs * &T) h_i)`,
+       (COMMANDLINE cl * STDIO fs * cond T) h_i)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -597,8 +635,16 @@ let whole_prog_spec_ffidiv_IMP = prove
 
 (* HOL4 basis_ffiScript.sml:1212: the ML values that the definitions below
    antiquote *)
-(* HOL4 basis_ffiScript.sml:1213-1217: a theorem that HOL4 states as the
-   value of an ML expression: basis_refs_eqs *)
+(* HOL4 basis_ffiScript.sml:1213-1217: HOL4 computes this statement *)
+let basis_refs_eqs = prove
+ (`some_chars_vector_refs = [] /\ flt_max_refs = [] /\ maxulp_refs = []
+  /\ neginf64_refs = [] /\ posinf64_refs = [] /\ posmin64_refs = []
+  /\ poszero64_refs = [] /\ twicemaxulp_refs = [] /\ exp_for_dec_enc_refs =
+  [] /\ maxsmall_dec_refs = [] /\ padlen_dec_refs = [] /\ delta_refs = []
+  /\ empty_refs = [] /\ ratio_refs = [] /\ pp_fun_refs = [] /\ delta_refs =
+  [] /\ empty_1_refs = [] /\ ratio_refs = [] /\ raw_stdin_refs = []
+  /\ stderr_refs = [] /\ stdout_refs = []`,
+  CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

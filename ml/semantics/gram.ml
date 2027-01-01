@@ -2,7 +2,7 @@
 (*  gram: ported from HOL4's
     semantics/gramScript.sml
     A definition theory, with 7 definitions and 2 theorems.  Needed
-    by 8 files of the port.  *)
+    by 9 files of the port.  *)
 (* ======================================================== *)
 
 (*

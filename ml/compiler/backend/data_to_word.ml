@@ -3910,7 +3910,7 @@ let comp_def,comp_ind = define_wf
          let k = dimindex (:'a) DIV 8 in
          let w = n2w (n * k) in
          let w = (if w2n w = n * k then w else word_not (n2w 0)) in
-           (word_Seq (word_Assign 1 (word_Op asm_Sub [word_Lookup TriggerGC;
+           (word_Seq (data_Assign 1 (word_Op asm_Sub [word_Lookup TriggerGC;
              word_Lookup NextFree]))
                 (word_If asm_Lower 1 (asm_Imm w)
                   (data_to_word_list_Seq [SilentFFI c 3 (adjust_sets names);
@@ -3918,7 +3918,7 @@ let comp_def,comp_ind = define_wf
                              word_Alloc 1 (adjust_sets names);
                              SilentFFI c 3 (adjust_sets names)])
                  word_Skip),l)
-     | data_Assign dest op args names -> data_to_word_assign c secn l dest
+     | word_Assign dest op args names -> data_to_word_assign c secn l dest
        op args names
      | data_Force ret loc v -> force_thunk c secn l ret loc v
      | data_Call ret target args handler ->

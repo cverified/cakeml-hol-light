@@ -26,7 +26,7 @@ let _ = cake_theory "semantics"
 let semantics_parse_def = new_definition
   `semantics_parse toks =
      match some (\pt. valid_lptree cmlG pt /\ ptree_head pt = grammar_NT
-       ((INL:MMLnonT->MMLnonT+num) gram_nTopLevelDecs) /\
+       ((INL:MMLnonT->MMLnonT+num) nTopLevelDecs) /\
                    real_fringe pt = MAP (grammar_TOK ## I) toks) with NONE
                      -> NONE
       | SOME p -> ptree_TopLevelDecs p`;;

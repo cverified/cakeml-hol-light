@@ -1193,7 +1193,7 @@ let stackSem_evaluate_ind =
 
 let stackSem_semantics_def = new_definition
   `stackSem_semantics start' s =
-   (let prog = stack_Call NONE (INL start') NONE in
+   let prog = stack_Call NONE (INL start') NONE in
    if ?k. let res = FST (stackSem_evaluate (prog,stackSem_state_clock_fupd
      (K k) s)) in ~(res = SOME stackSem_TimeOut) /\ ~(res = SOME
      (stackSem_Result (word_Loc 1 0))) /\
@@ -1216,7 +1216,7 @@ let stackSem_semantics_def = new_definition
           (build_lprefix_lub
             (IMAGE (\k. fromList (ffi_state_io_events (stackSem_state_ffi
               (SND (stackSem_evaluate (prog,stackSem_state_clock_fupd (K k)
-              s)))))) UNIV)))`;;
+              s)))))) UNIV))`;;
 
 (* record accessors *)
 

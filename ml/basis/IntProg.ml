@@ -36,10 +36,27 @@ let _ = cake_theory "IntProg"
 
 (* HOL4 IntProgScript.sml:34: ML code, not ported *)
 
+(* tochar_side, which the next block uses, is made by ML code of the source;
+   this is its definition *)
+let tochar_side_def = new_definition
+  `tochar_side (v1:num) <=> ~(v1 < 10) ==> v1 + 65 < 266`;;
+
 (* [local] *)
 let tochar_side_dec = prove
  (`i < 10 ==> tochar_side i`,
   CHEAT_TAC);;
+
+(* num_to_chars_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let num_to_chars_side_def = new_specification ["num_to_chars_side"] (prove
+ (`?(num_to_chars_side':num->num->num->char list->bool). !(a0:num) (a1:num)
+  (a2:num) (a3:char list). num_to_chars_side' a0 a1 a2 a3 <=> (a1 = 0 ==> (T
+  /\ num_to_chars_side' (DIV a0 100000000) exp_for_dec_enc (MOD a0 100000000
+  + a2) a3) /\ T) /\ (!(x1_n_:num). a1 = SUC x1_n_ ==> (a2 < 10 /\ a0 = 0 ==>
+  tochar_side a2) /\ (~(a2 < 10 /\ a0 = 0) ==> (((T /\ num_to_chars_side' a0
+  (SUC x1_n_ - 1) (DIV a2 10) (CONS (toChar (MOD a2 10)) a3)) /\ 1 <= SUC
+  x1_n_) /\ T) /\ tochar_side (MOD a2 10)))`,
+  CHEAT_TAC));;
 
 (* [local] *)
 let num_to_chars_side = prove
@@ -77,6 +94,29 @@ let fromChars_unsafe_ind = prove
 
 (* HOL4 IntProgScript.sml:88-90: ML code, not ported *)
 
+(* fromchars_range_unsafe_side, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let fromchars_range_unsafe_side_def = new_specification
+  ["fromchars_range_unsafe_side"] (prove
+ (`?(fromchars_range_unsafe_side':num->num->mlstring->bool). !(a0:num)
+  (a1:num) (a2:mlstring). fromchars_range_unsafe_side' a0 a1 a2 <=>
+  (!(x1_n_:num). a1 = SUC x1_n_ ==> ((T /\ a0 + (SUC x1_n_ - 1) < strlen a2)
+  /\ fromchars_range_unsafe_side' a0 (SUC x1_n_ - 1) a2) /\ 1 <= SUC x1_n_)`,
+  CHEAT_TAC));;
+
+(* fromchars_unsafe_side, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let fromchars_unsafe_side_def = new_specification
+  ["fromchars_unsafe_side"] (prove
+ (`?(fromchars_unsafe_side':num->mlstring->bool). !(a0:num) (a1:mlstring).
+  fromchars_unsafe_side' a0 a1 <=> (!(x1_n_:num). a0 = SUC x1_n_ ==> 1 <= SUC
+  x1_n_ /\ (SUC x1_n_ - 1 + 1 <= 8 ==> fromchars_range_unsafe_side 0 (SUC
+  x1_n_ - 1 + 1) a1 /\ 1 <= SUC x1_n_) /\ (~(SUC x1_n_ - 1 + 1 <= 8) ==> (((T
+  /\ fromchars_range_unsafe_side ((SUC x1_n_ - 1 + 1) - 8) 8 a1)
+  /\ fromchars_unsafe_side' ((SUC x1_n_ - 1 + 1) - 8) a1) /\ 8 <= SUC x1_n_ -
+  1 + 1) /\ 1 <= SUC x1_n_))`,
+  CHEAT_TAC));;
+
 let fromchars_unsafe_side_thm = prove
  (`!n s. n <= LENGTH s ==> fromchars_unsafe_side n (implode s)`,
   CHEAT_TAC);;
@@ -104,6 +144,28 @@ let fromChars_ind = prove
 
 (* HOL4 IntProgScript.sml:127-131: ML code, not ported *)
 
+(* fromchars_range_side, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let fromchars_range_side_def = new_specification
+  ["fromchars_range_side"] (prove
+ (`?(fromchars_range_side':num->num->mlstring->bool). !(a0:num) (a1:num)
+  (a2:mlstring). fromchars_range_side' a0 a1 a2 <=> (!(x1_n_:num). a1 = SUC
+  x1_n_ ==> ((T /\ a0 + (SUC x1_n_ - 1) < strlen a2 /\ 1 <= SUC x1_n_)
+  /\ fromchars_range_side' a0 (SUC x1_n_ - 1) a2) /\ 1 <= SUC x1_n_)`,
+  CHEAT_TAC));;
+
+(* fromchars_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let fromchars_side_def = new_specification ["fromchars_side"] (prove
+ (`?(fromchars_side':num->mlstring->bool). !(a0:num) (a1:mlstring).
+  fromchars_side' a0 a1 <=> (!(x1_n_:num). a0 = SUC x1_n_ ==> 1 <= SUC x1_n_
+  /\ (SUC x1_n_ - 1 + 1 <= 8 ==> fromchars_range_side 0 (SUC x1_n_ - 1 + 1)
+  a1 /\ 1 <= SUC x1_n_) /\ (~(SUC x1_n_ - 1 + 1 <= 8) ==> (((T
+  /\ fromchars_range_side ((SUC x1_n_ - 1 + 1) - 8) 8 a1) /\ fromchars_side'
+  ((SUC x1_n_ - 1 + 1) - 8) a1) /\ 8 <= SUC x1_n_ - 1 + 1) /\ 1 <= SUC
+  x1_n_))`,
+  CHEAT_TAC));;
+
 let fromchars_side_thm = prove
  (`!n s. n <= LENGTH s ==> fromchars_side n (implode s)`,
   CHEAT_TAC);;
@@ -123,6 +185,12 @@ let fromchars_side_thm = prove
 
 (* HOL4 IntProgScript.sml:160-161: ML code, not ported *)
 
+(* int_gcd_v, which the next block uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let int_gcd_v_def = new_specification ["int_gcd_v"] (prove
+ (`?(int_gcd_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
 let gcd_v_thm = prove
  (`(Arrow NUM (Arrow NUM NUM)) (\x y. gcd(x,y)) int_gcd_v`,
   CHEAT_TAC);;
@@ -132,6 +200,12 @@ let gcd_v_thm = prove
 (* compare *)
 
 (* HOL4 IntProgScript.sml:182-183: ML code, not ported *)
+
+(* int_cmp_v, which the next block uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let int_cmp_v_def = new_specification ["int_cmp_v"] (prove
+ (`?(int_cmp_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 let num_cmp_v_thm = prove
  (`(Arrow NUM (Arrow NUM ORDERING_TYPE))

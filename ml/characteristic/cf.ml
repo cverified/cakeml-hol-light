@@ -721,9 +721,9 @@ let app_basic_eq_htriple_valid = prove
 (* Soundness for relation [R] *)
 let sound_def = new_definition
   `sound (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
-  list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) e R' =
+  list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) e R =
      (!env H Q.
-       R' env H Q ==>
+       R env H Q ==>
        htriple_valid p e env H Q)`;;
 
 (* [local] *)
@@ -735,11 +735,11 @@ let star_split = prove
   CHEAT_TAC);;
 
 let sound_local = prove
- (`!e R'. sound (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
-  list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) e R' ==>
+ (`!e R. sound (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+  list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) e R ==>
   sound (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
   list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) e (\env.
-  local (R' env))`,
+  local (R env))`,
   CHEAT_TAC);;
 
 let sound_false = prove
@@ -1010,7 +1010,7 @@ let app_wordToInt_def = new_definition
 
 let app_arith_def = new_definition
   `app_arith arith i1 i2 H Q =
-     ((if arith = ast_Div \/ arith = ast_Mod then ~(i2 = 0) else T) /\
+     ((if arith = ast_Div \/ arith = ast_Mod then ~(i2 = (&0)) else T) /\
       MEM arith [ast_Add; ast_Sub; ast_Mul; ast_Div; ast_Mod] /\ SEP_IMP H
         (Q (cfHeapsBase_Val (semanticPrimitives_Litv (ast_IntLit (match arith
         with ast_Add -> i1 + i2
