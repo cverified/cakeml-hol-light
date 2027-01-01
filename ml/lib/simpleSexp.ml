@@ -22,6 +22,16 @@ let simpleSexp_sexp_INDUCT,simpleSexp_sexp_RECURSION = define_datatype
 hol4_numeral_form "SX_NUM";;
 (* HOL4 simpleSexpScript.sml:23-34: the overload nil, which the port expands *)
 
+let valid_sexp_def,valid_sexp_ind = define_shaped_rec
+  "match"
+  `valid_sexp s =
+     match s with
+       SX_SYM s -> valid_symbol s
+     | SX_CONS s1 s2 -> valid_sexp s1 /\ valid_sexp s2
+     | SX_STR s -> ALL isPrint s
+     | s -> T`;;
+add_simp valid_sexp_def;;
+
 let arb_sexp_def = new_definition
   `arb_sexp = SX_NUM 0`;;
 

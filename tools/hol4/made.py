@@ -7,17 +7,17 @@
 
    The dumps of tools/bin/hol4dump have what HOL4 knows of them.  A
    line is `theory TAB block TAB constant TAB kind TAB quotation': the
-   constant goes before that block, and the kind is `def' (the
+   constant goes before that block (*end*: at the end), and the kind is `def' (the
    quotation is the equation that defines it), `spec' (it says that
    there is such a value) or `decl' (the same, and it says nothing of
    the value, which is a whole program of CakeML).  The lines that are
    there already are kept."""
-import importlib.util, os, re, sys
+import collections, importlib.util, os, re, sys
 
 T = os.path.dirname(os.path.abspath(__file__)) + '/'
 C = T + '../../'
 sys.path.insert(0, C + 'tools')
-import db as dbmod
+import db as dbmod, overrides
 
 
 def load(n):
@@ -100,54 +100,80 @@ def main():
       out[v[0], v[2]] = v; order.append((v[0], v[2]))
   totext.read_types()
   db = dbmod.Db()
-  lost = []
+  lost, lib = [], collections.Counter()
+  kinds = {thy: (path, kind) for thy, path, kind in db.order}
+  rows, blocks, done = {}, {}, set()
+
+  def dump(thy):
+    """the theorems of a theory and the names of its blocks"""
+    if thy not in rows:
+      r = rows[thy] = {}
+      for l in open(C + 'tmp/hol4/%s.txt' % thy, encoding='ascii'):
+        t, n, k, x = l.rstrip('\n').split('\t', 3)
+        if k != 'type': r[names.LOC.sub('', n)] = x
+      blocks[thy] = BLK.findall(open(kinds[thy][0]).read())
+    return rows[thy]
+
+  def uses(x, thy):
+    """the constants of a text, those of its own theory last: a name
+       that two theories of the port have is another constant in each"""
+    r = []
+    for k in names.CON.findall(x):
+      if k not in r: r.append(k)
+    return sorted(r, key=lambda k: k[0] == thy)
+
+  def has(thy, c):
+    return (any(t == thy and k not in ('type', 'tyabbrev')
+                for t, k in db.defs.get(c, []))
+            or re.match(r'recordtype|.*_(CASE|size)(_\w+)?$', c)
+            or re.search(r'2num$|^num2', c)
+            or {c, db.rename.get((thy, c), c), thy + '_' + c} & consts)
+
+  def need(thy, c, block):
+    """put the constant before that block of its theory, or at the end
+       of it where another theory is what needs it"""
+    if (thy, c) in out or (thy, c) in done: return
+    done.add((thy, c))
+    if thy not in kinds: return
+    if kinds[thy][1] != 'cakeml':
+      if (not {c, db.rename.get((thy, c), c), thy + '_' + c} & consts
+          and not re.match(r'recordtype|.*_(CASE|size)$', c) and c not in overrides.NAME_MAP
+          and (thy, c) not in overrides.NAME_MAP): lib[thy + '$' + c] += 1
+      return
+    if has(thy, c) or not os.path.exists(C + 'tmp/hol4/%s.txt' % thy):
+      return
+    row = dump(thy)
+    n = next((n for n in (c + '_def', c) if n in row and
+              (thy, c) in uses(row[n], thy)), None)
+    if PROG.search(c):
+      x = next((x for x in row.values() if (thy, c) in uses(x, thy)), None)
+      if x is None: lost.append('%s.%s' % (thy, c)); return
+      ty = typeof(totext.read(x), (thy, c))
+      k, t = 'decl', exists(('C', 'bool', 'T', ('t', 'min', 'bool')),
+                            (thy, c), ty)
+    elif n is None:
+      lost.append('%s.%s' % (thy, c)); return
+    else:
+      for a, d in uses(row[n], thy):
+        need(a, d, block if a == thy else '*end*')
+      t = totext.read(row[n])
+      if equation(t, (thy, c)): k, t = 'def', strip(t)
+      else: k, t = 'spec', exists(t, (thy, c), typeof(t, (thy, c)))
+    out[thy, c] = [thy, block, c, k, totext.Text().theorem(t)]
+    order.append((thy, c))
+
   for thy, path, kind in db.order:
-    f = C + 'tmp/hol4/%s.txt' % thy
-    if kind != 'cakeml' or not os.path.exists(f): continue
-    row = {}
-    for l in open(f, encoding='ascii'):
-      t, n, k, x = l.rstrip('\n').split('\t', 3)
-      if k != 'type': row[names.LOC.sub('', n)] = x
-
-    def uses(x):
-      r = []
-      for a, c in names.CON.findall(x):
-        if a == thy and c not in r: r.append(c)
-      return r
-
-    def need(c, block):
-      if (thy, c) in out or c in done: return
-      done.add(c)
-      if any(t == thy and k != 'type' for t, k in db.defs.get(c, [])):
-        return
-      if re.match(r'recordtype|.*_(CASE|size)$', c): return
-      if re.search(r'2num$|^num2', c): return
-      if {c, db.rename.get((thy, c), c), thy + '_' + c} & consts: return
-      n = next((n for n in (c + '_def', c) if n in row and
-                c in uses(row[n])), None)
-      if PROG.search(c):
-        x = next((x for x in row.values() if c in uses(x)))
-        ty = typeof(totext.read(x), (thy, c))
-        k, t = 'decl', exists(('C', 'bool', 'T', ('t', 'min', 'bool')),
-                              (thy, c), ty)
-      elif n is None:
-        lost.append('%s.%s' % (thy, c)); return
-      else:
-        for d in uses(row[n]): need(d, block)
-        t = totext.read(row[n])
-        if equation(t, (thy, c)): k, t = 'def', strip(t)
-        else: k, t = 'spec', exists(t, (thy, c), typeof(t, (thy, c)))
-      out[thy, c] = [thy, block, c, k, totext.Text().theorem(t)]
-      order.append((thy, c))
-
-    done = set()
-    for b in BLK.findall(open(path).read()):
+    if kind != 'cakeml' or not os.path.exists(C + 'tmp/hol4/%s.txt' % thy):
+      continue
+    row = dump(thy)
+    for b in blocks[thy]:
       if b in row:
-        for c in uses(row[b]): need(c, b)
+        for a, c in uses(row[b], thy): need(a, c, b if a == thy else '*end*')
   with open(T + 'made.txt', 'w') as g:
     for k in order: g.write('\t'.join(out[k]) + '\n')
   print('%d constants' % len(order))
   for x in lost: print('  nothing of ' + x)
+  print('of the library and not in the port:', ' '.join(sorted(lib)))
 
 
 if __name__ == '__main__': main()

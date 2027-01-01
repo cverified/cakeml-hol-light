@@ -30,6 +30,7 @@ needs "semantics/namespace.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/monadic/ml_monad_translator.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
+needs "translator/std_prelude.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "TextIOProof"
@@ -1587,12 +1588,14 @@ let take_drop_eq_hd_cons = prove
            (DROP y l)`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:3513-3519: this statement as HOL4 prints it *)
 let chr_neq_ord_o_w8_neq = prove
- (`~(a = b) ==> ~((n2w:num->(word8 o) ORD) a = (n2w:num->(word8 o) ORD) b)`,
+ (`~((a:char) = (b:char)) ==> ~((o) n2w ORD a = (o) n2w ORD b)`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:3521-3527: this statement as HOL4 prints it *)
 let chr_eq_ord_o_w8_eq = prove
- (`a = b ==> (n2w:num->(word8 o) ORD) a = (n2w:num->(word8 o) ORD) b`,
+ (`(a:char) = (b:char) ==> (o) n2w ORD a = (o) n2w ORD b`,
   CHEAT_TAC);;
 
 let takeUntilIncl_length_gt_0 = prove
@@ -1655,40 +1658,34 @@ let exists_eq_o_map = prove
          EX ((=) x) (MAP (CHR o w2n) (l:word8 list))`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:3718-3738: this statement as HOL4 prints it *)
 let exists_eq_o_map2 = prove
- (`!P l.
-     EX ((=) ((n2w o ORD) x)) (MAP (n2w:num->(word8 o) ORD) l) <=>
-       EX ((=) x) (l:string)`,
+ (`!(P:'a) (l:char list). EX ((=) ((o) n2w ORD (x:char))) (MAP (n2w o ORD) l)
+  <=> EX ((=) x) l`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:3740-3755: this statement as HOL4 prints it *)
 let map_w82c_takeUntilIncl_eq_takeUntilIncl_map_c2w8 = prove
- (`!P l.
-       takeUntilIncl ((=) c) (MAP (CHR o w2n) (l:word8 list)) =
-         MAP (CHR o (w2n:word8->num)) (takeUntilIncl ((=)
-           ((n2w:num->(word8 o) ORD) c)) (l:word8 list))`,
+ (`!(P:'a) (l:(8 word) list). takeUntilIncl ((=) (c:char)) (MAP (CHR o w2n)
+  l) = MAP (CHR o w2n) (takeUntilIncl ((=) ((o) n2w ORD c)) l)`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:3757-3773: this statement as HOL4 prints it *)
 let map_w82c_takeUntilIncl_eq_takeUntilIncl_map_c2w8_2 = prove
- (`!P l.
-       takeUntilIncl ((=) c) (l:string) =
-         MAP (CHR o (w2n:word8->num))
-           (takeUntilIncl ((=) ((n2w:num->(word8 o) ORD) c)) (MAP
-             (n2w:num->(word8 o) ORD) l))`,
+ (`!(P:'a) (l:char list). takeUntilIncl ((=) (c:char)) l = MAP (CHR o w2n)
+  (takeUntilIncl ((=) ((o) n2w ORD c)) (MAP (n2w o ORD) l))`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:3775-3790: this statement as HOL4 prints it *)
 let map_w82c_dropUntilIncl_eq_dropUntilIncl_map_c2w8 = prove
- (`!P l.
-       dropUntilIncl ((=) c) (MAP (CHR o w2n) (l:word8 list)) =
-         MAP (CHR o (w2n:word8->num)) (dropUntilIncl ((=)
-           ((n2w:num->(word8 o) ORD) c)) (l:word8 list))`,
+ (`!(P:'a) (l:(8 word) list). dropUntilIncl ((=) (c:char)) (MAP (CHR o w2n)
+  l) = MAP (CHR o w2n) (dropUntilIncl ((=) ((o) n2w ORD c)) l)`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:3792-3809: this statement as HOL4 prints it *)
 let map_w82c_dropUntilIncl_eq_dropUntilIncl_map_c2w8_2 = prove
- (`!P l.
-       dropUntilIncl ((=) c) (l:string) =
-         MAP (CHR o (w2n:word8->num))
-           (dropUntilIncl ((=) ((n2w:num->(word8 o) ORD) c)) (MAP
-             (n2w:num->(word8 o) ORD) l))`,
+ (`!(P:'a) (l:char list). dropUntilIncl ((=) (c:char)) l = MAP (CHR o w2n)
+  (dropUntilIncl ((=) ((o) n2w ORD c)) (MAP (n2w o ORD) l))`,
   CHEAT_TAC);;
 
 let takeUntilIncl_exists = prove
@@ -2123,16 +2120,14 @@ let takeUntilIncl_eq_takeUntil_append = prove
        takeUntilIncl ((=) c) ls = APPEND (takeUntil ((=) c) ls) [a]`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:5031-5061: this statement as HOL4 prints it *)
 let forwardFD_lineForwardFD_not_in_buffer = prove
- (`!buff fs fd extra.
-     get_file_content fs fd = SOME (content,pos) /\
-     (extra <<= dropUntilIncl ((=) ((n2w 10):word8)) (MAP (n2w:num->(word8
-       o) ORD) (DROP pos content)) \/
-      extra = []) /\
-     ~(EX ((=) ((n2w 10):word8)) buff) ==>
-       (forwardFD fs fd (LENGTH extra + LENGTH (takeUntilIncl ((=) (CHR 10))
-         (DROP pos content))) =
-         TextIOProof_lineForwardFD buff fs fd extra)`,
+ (`!(buff:(8 word) list) (fs:IO_fs) (fd:num) (extra:(8 word) list).
+  get_file_content fs fd = SOME ((content:char list),(pos:num)) /\ (isPREFIX
+  extra (dropUntilIncl ((=) (n2w 10)) (MAP (n2w o ORD) (DROP pos content)))
+  \/ extra = []) /\ ~(EX ((=) (n2w 10)) buff) ==> forwardFD fs fd (LENGTH
+  extra + LENGTH (takeUntilIncl ((=) (CHR 10)) (DROP pos content))) =
+  TextIOProof_lineForwardFD buff fs fd extra`,
   CHEAT_TAC);;
 
 let input_aux_w_content_spec = prove
@@ -2918,20 +2913,20 @@ let sub_spec_def = new_definition
                     *
                   STDIO (IO_fs_infds_fupd (ADELKEY fd) fs))))`;;
 
+(* HOL4 TextIOProofScript.sml:7200-7246: this statement as HOL4 prints it *)
 let open_option_SOME = prove
- (`OPTION_TYPE FILENAME (SOME s) fnv /\ inFS_fname fs s /\ CARD (set_of_list
-  (MAP FST (IO_fs_infds fs))) < MIN (IO_fs_maxFD fs) (256 EXP 8) /\
-   file_content fs s = SOME text ==>
-   app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
-     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
-     TextIO_open_option_v [fnv]
-     (STDIO fs)
-     (POSTv (\retv. SEP_EXISTS (\is. SEP_EXISTS (\f.
-        STDIO (openFileFS s fs ReadMode 0) *
-        INSTREAM_STR (nextFD fs) is text (openFileFS s fs ReadMode 0) *
-        cond (OPTION_TYPE (PAIR_TYPE (\x v. v = is) (\x v. v = f)) (SOME
-          (one,one)) retv /\
-           sub_spec f p is (nextFD fs))))))`,
+ (`OPTION_TYPE FILENAME (SOME (s:mlstring)) (fnv:semanticPrimitives_v)
+  /\ inFS_fname (fs:IO_fs) s /\ CARD (set_of_list (MAP FST (IO_fs_infds fs)))
+  < MIN (IO_fs_maxFD fs) (256 EXP 8) /\ file_content fs s = SOME (text:char
+  list) ==> app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8
+  word) list->(8 word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+  TextIO_open_option_v [fnv] (STDIO fs) (POSTv (\(retv:semanticPrimitives_v).
+  SEP_EXISTS (\(is:semanticPrimitives_v). SEP_EXISTS
+  (\(f:semanticPrimitives_v). STAR (STAR (STDIO (openFileFS s fs ReadMode 0))
+  (INSTREAM_STR (nextFD fs) is text (openFileFS s fs ReadMode 0))) (cond
+  (OPTION_TYPE (PAIR_TYPE (\(x:1) (v:semanticPrimitives_v). v = is) (\(x:1)
+  (v:semanticPrimitives_v). v = f)) (SOME (one,one)) retv /\ sub_spec f p is
+  (nextFD fs)))))))`,
   CHEAT_TAC);;
 
 let sub_spec_none_def = new_definition
@@ -2980,22 +2975,20 @@ let inFS_fname_file_content_SOME = prove
    (?s. file_content fs fname = SOME s)`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:7358-7436: this statement as HOL4 prints it *)
 let inputAllTokensFrom_SOME = prove
- (`CHAR c0 c0v /\
-   OPTION_TYPE FILENAME (SOME fname) fnamev /\ CARD (set_of_list (MAP FST
-     (IO_fs_infds fs))) < MIN (IO_fs_maxFD fs) (256 EXP 8) /\
-   (Arrow CHAR BOOL) f fv /\ (Arrow STRING_TYPE
-     (a:'a->semanticPrimitives_v->bool)) g gv /\ f c0 ==>
-   app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
-     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
-     TextIO_inputAllTokensFrom_v
-     [c0v; fnamev; fv; gv]
-     (STDIO fs)
-     (POSTv (\sv. cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
-            (if inFS_fname fs fname then
-               SOME (MAP (MAP g o tokens f) (all_lines_file_gen c0 fs
-                 fname))
-             else NONE) sv) * STDIO fs))`,
+ (`CHAR (c0:char) (c0v:semanticPrimitives_v) /\ OPTION_TYPE FILENAME (SOME
+  (fname:mlstring)) (fnamev:semanticPrimitives_v) /\ CARD (set_of_list (MAP
+  FST (IO_fs_infds (fs:IO_fs)))) < MIN (IO_fs_maxFD fs) (256 EXP 8) /\ Arrow
+  CHAR BOOL (f:char->bool) (fv:semanticPrimitives_v) /\ Arrow STRING_TYPE
+  (a:'a->semanticPrimitives_v->bool) (g:mlstring->'a)
+  (gv:semanticPrimitives_v) /\ f c0 ==> app
+  (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
+  word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+  TextIO_inputAllTokensFrom_v [c0v; fnamev; fv; gv] (STDIO fs) (POSTv
+  (\(sv:semanticPrimitives_v). STAR (cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE
+  a)) (if inFS_fname fs fname then SOME (MAP (MAP g o tokens f)
+  (all_lines_file_gen c0 fs fname)) else NONE) sv)) (STDIO fs)))`,
   CHEAT_TAC);;
 
 let fs_with_infds_updated_by = prove
@@ -3012,21 +3005,19 @@ let STDIO_INSTREAM_STR_fastForwardFD_forwardFD = prove
        INSTREAM_STR 0 is rest (forwardFD fs 0 k))`,
   CHEAT_TAC);;
 
+(* HOL4 TextIOProofScript.sml:7479-7530: this statement as HOL4 prints it *)
 let inputAllTokensFrom_NONE = prove
- (`CHAR c0 c0v /\
-   OPTION_TYPE FILENAME NONE fnamev /\ stdin_content fs = SOME text /\
-   (Arrow CHAR BOOL) f fv /\ (Arrow STRING_TYPE
-     (a:'a->semanticPrimitives_v->bool)) g gv /\ f c0 ==>
-   app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
-     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
-     TextIO_inputAllTokensFrom_v
-     [c0v; fnamev; fv; gv]
-     (STDIO fs)
-     (POSTv (\sv.
-        STDIO (fastForwardFD fs 0) *
-        cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
-          (SOME (MAP (MAP g o tokens f) (lines_of_gen c0 (implode text))))
-            sv)))`,
+ (`CHAR (c0:char) (c0v:semanticPrimitives_v) /\ OPTION_TYPE FILENAME NONE
+  (fnamev:semanticPrimitives_v) /\ stdin_content (fs:IO_fs) = SOME (text:char
+  list) /\ Arrow CHAR BOOL (f:char->bool) (fv:semanticPrimitives_v) /\ Arrow
+  STRING_TYPE (a:'a->semanticPrimitives_v->bool) (g:mlstring->'a)
+  (gv:semanticPrimitives_v) /\ f c0 ==> app
+  (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
+  word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+  TextIO_inputAllTokensFrom_v [c0v; fnamev; fv; gv] (STDIO fs) (POSTv
+  (\(sv:semanticPrimitives_v). STAR (STDIO (fastForwardFD fs 0)) (cond
+  (OPTION_TYPE (LIST_TYPE (LIST_TYPE a)) (SOME (MAP (MAP g o tokens f)
+  (lines_of_gen c0 (implode text)))) sv))))`,
   CHEAT_TAC);;
 
 let inputLineWith_spec_lines_and_terminator = prove

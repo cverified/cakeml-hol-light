@@ -393,55 +393,51 @@ let compile_op_def = new_definition
 let compile_op_pmatch = prove
  (`!(op:clos_op) (c1:bvi_exp list). bvl_to_bvi_compile_op op c1 = (match op
   with clos_IntOp (clos_Const i1) -> (match c1 with [] -> compile_int i1 |
-  _01 -> bvi_Let [bvi_Op (clos_IntOp (clos_Const (int_of_num (&0)))) c1]
-  (compile_int i1)) | clos_GlobOp (clos_Global n) -> (if NULL c1 then bvi_Op
-  (clos_GlobOp (clos_Global (n + 1))) [] else bvi_Let c1 (bvi_Op (clos_MemOp
-  clos_El) [bvi_Op (clos_IntOp clos_Add) [bvi_Op (clos_IntOp (clos_Const
-  (int_of_num (&2)))) []; bvi_Var 0]; bvi_Op (clos_GlobOp clos_GlobalsPtr)
-  []])) | clos_GlobOp (clos_SetGlobal n) -> bvi_Op (clos_GlobOp
-  (clos_SetGlobal (n + 1))) c1 | clos_GlobOp clos_AllocGlobal -> bvi_Call 0
-  (SOME AllocGlobal_location) c1 NONE | clos_BlockOp (clos_FromList n) ->
-  bvi_Let (if NULL c1 then [bvi_Op (clos_IntOp (clos_Const (int_of_num
-  (&0)))) []] else c1) (bvi_Op (clos_BlockOp (clos_FromList n)) [bvi_Var 0;
-  bvi_Call 0 (SOME ListLength_location) [bvi_Var 0; bvi_Op (clos_IntOp
-  (clos_Const (int_of_num (&0)))) []] NONE]) | clos_Install -> bvi_Let (if
-  ~(LENGTH c1 = 2) then [bvi_Let c1 (bvi_Op (clos_IntOp (clos_Const
-  (int_of_num (&0)))) []); bvi_Op (clos_IntOp (clos_Const (int_of_num (&0))))
-  []] else c1) (bvi_Op clos_Install [bvi_Call 0 (SOME ListLength_location)
-  [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const (int_of_num (&0)))) []] NONE;
-  bvi_Call 0 (SOME ListLength_location) [bvi_Var 1; bvi_Op (clos_IntOp
-  (clos_Const (int_of_num (&0)))) []] NONE; bvi_Var 0; bvi_Var 1]) |
-  clos_MemOp clos_FromListByte -> bvi_Let (if NULL c1 then [bvi_Op
-  (clos_IntOp (clos_Const (int_of_num (&0)))) []] else c1) (bvi_Call 0 (SOME
-  FromListByte_location) [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const
-  (int_of_num (&0)))) []; bvi_Op (clos_MemOp (clos_RefByte T)) [bvi_Op
-  (clos_IntOp (clos_Const (int_of_num (&0)))) []; bvi_Call 0 (SOME
-  ListLength_location) [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const (int_of_num
-  (&0)))) []] NONE]] NONE) | clos_MemOp clos_ToListByte -> bvi_Let (if NULL
-  c1 then [bvi_Op (clos_IntOp (clos_Const (int_of_num (&0)))) []] else c1)
-  (bvi_Call 0 (SOME ToListByte_location) [bvi_Op (clos_BlockOp (clos_Cons 0))
-  []; bvi_Op (clos_MemOp clos_LengthByte) [bvi_Var 0]; bvi_Var 0] NONE) |
-  clos_MemOp clos_ConcatByteVec -> bvi_Let (if NULL c1 then [bvi_Op
-  (clos_IntOp (clos_Const (int_of_num (&0)))) []] else c1) (bvi_Call 0 (SOME
-  ConcatByte_location) [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const (int_of_num
-  (&0)))) []; bvi_Op (clos_MemOp (clos_RefByte T)) [bvi_Op (clos_IntOp
-  (clos_Const (int_of_num (&0)))) []; bvi_Call 0 (SOME
-  SumListLength_location) [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const
-  (int_of_num (&0)))) []] NONE]] NONE) | clos_MemOp (clos_CopyByte T) ->
-  bvi_Let (if LENGTH c1 < 3 then SmartAppend c1 (REPLICATE 3 (bvi_Op
-  (clos_IntOp (clos_Const (int_of_num (&0)))) [])) else c1) (bvi_Let [bvi_Op
-  (clos_MemOp (clos_RefByte T)) [bvi_Op (clos_IntOp (clos_Const (int_of_num
-  (&0)))) []; bvi_Var 0]] (bvi_Let [bvi_Op (clos_MemOp (clos_CopyByte F))
-  [bvi_Op (clos_IntOp (clos_Const (int_of_num (&0)))) []; bvi_Var 0; bvi_Var
-  1; bvi_Var 2; bvi_Var 3]] (bvi_Var 1))) | clos_Label l -> bvi_Op
+  _01 -> bvi_Let [bvi_Op (clos_IntOp (clos_Const (&0))) c1] (compile_int i1))
+  | clos_GlobOp (clos_Global n) -> (if NULL c1 then bvi_Op (clos_GlobOp
+  (clos_Global (n + 1))) [] else bvi_Let c1 (bvi_Op (clos_MemOp clos_El)
+  [bvi_Op (clos_IntOp clos_Add) [bvi_Op (clos_IntOp (clos_Const (&2))) [];
+  bvi_Var 0]; bvi_Op (clos_GlobOp clos_GlobalsPtr) []])) | clos_GlobOp
+  (clos_SetGlobal n) -> bvi_Op (clos_GlobOp (clos_SetGlobal (n + 1))) c1 |
+  clos_GlobOp clos_AllocGlobal -> bvi_Call 0 (SOME AllocGlobal_location) c1
+  NONE | clos_BlockOp (clos_FromList n) -> bvi_Let (if NULL c1 then [bvi_Op
+  (clos_IntOp (clos_Const (&0))) []] else c1) (bvi_Op (clos_BlockOp
+  (clos_FromList n)) [bvi_Var 0; bvi_Call 0 (SOME ListLength_location)
+  [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const (&0))) []] NONE]) | clos_Install
+  -> bvi_Let (if ~(LENGTH c1 = 2) then [bvi_Let c1 (bvi_Op (clos_IntOp
+  (clos_Const (&0))) []); bvi_Op (clos_IntOp (clos_Const (&0))) []] else c1)
+  (bvi_Op clos_Install [bvi_Call 0 (SOME ListLength_location) [bvi_Var 0;
+  bvi_Op (clos_IntOp (clos_Const (&0))) []] NONE; bvi_Call 0 (SOME
+  ListLength_location) [bvi_Var 1; bvi_Op (clos_IntOp (clos_Const (&0))) []]
+  NONE; bvi_Var 0; bvi_Var 1]) | clos_MemOp clos_FromListByte -> bvi_Let (if
+  NULL c1 then [bvi_Op (clos_IntOp (clos_Const (&0))) []] else c1) (bvi_Call
+  0 (SOME FromListByte_location) [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const
+  (&0))) []; bvi_Op (clos_MemOp (clos_RefByte T)) [bvi_Op (clos_IntOp
+  (clos_Const (&0))) []; bvi_Call 0 (SOME ListLength_location) [bvi_Var 0;
+  bvi_Op (clos_IntOp (clos_Const (&0))) []] NONE]] NONE) | clos_MemOp
+  clos_ToListByte -> bvi_Let (if NULL c1 then [bvi_Op (clos_IntOp (clos_Const
+  (&0))) []] else c1) (bvi_Call 0 (SOME ToListByte_location) [bvi_Op
+  (clos_BlockOp (clos_Cons 0)) []; bvi_Op (clos_MemOp clos_LengthByte)
+  [bvi_Var 0]; bvi_Var 0] NONE) | clos_MemOp clos_ConcatByteVec -> bvi_Let
+  (if NULL c1 then [bvi_Op (clos_IntOp (clos_Const (&0))) []] else c1)
+  (bvi_Call 0 (SOME ConcatByte_location) [bvi_Var 0; bvi_Op (clos_IntOp
+  (clos_Const (&0))) []; bvi_Op (clos_MemOp (clos_RefByte T)) [bvi_Op
+  (clos_IntOp (clos_Const (&0))) []; bvi_Call 0 (SOME SumListLength_location)
+  [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const (&0))) []] NONE]] NONE) |
+  clos_MemOp (clos_CopyByte T) -> bvi_Let (if LENGTH c1 < 3 then SmartAppend
+  c1 (REPLICATE 3 (bvi_Op (clos_IntOp (clos_Const (&0))) [])) else c1)
+  (bvi_Let [bvi_Op (clos_MemOp (clos_RefByte T)) [bvi_Op (clos_IntOp
+  (clos_Const (&0))) []; bvi_Var 0]] (bvi_Let [bvi_Op (clos_MemOp
+  (clos_CopyByte F)) [bvi_Op (clos_IntOp (clos_Const (&0))) []; bvi_Var 0;
+  bvi_Var 1; bvi_Var 2; bvi_Var 3]] (bvi_Var 1))) | clos_Label l -> bvi_Op
   (clos_Label (bvl_num_stubs + bvl_to_bvi_namespaces * l)) c1 | clos_BlockOp
   (clos_Build ps) -> bvi_Op (clos_BlockOp (clos_Build ps)) c1 | clos_BlockOp
   (clos_EqualConst p) -> bvi_Op (clos_BlockOp (clos_EqualConst p)) c1 |
   clos_MemOp (clos_MutCons tag i) -> bvi_Let c1 (bvi_Op (clos_IntOp
-  (clos_Const (int_of_num (&0)))) []) | clos_MemOp clos_UpdateCons -> bvi_Let
-  c1 (bvi_Op (clos_IntOp (clos_Const (int_of_num (&0)))) []) | clos_MemOp
-  clos_FinaliseCons -> bvi_Let c1 (bvi_Op (clos_IntOp (clos_Const (int_of_num
-  (&0)))) []) | _0' -> bvi_Op op c1)`,
+  (clos_Const (&0))) []) | clos_MemOp clos_UpdateCons -> bvi_Let c1 (bvi_Op
+  (clos_IntOp (clos_Const (&0))) []) | clos_MemOp clos_FinaliseCons ->
+  bvi_Let c1 (bvi_Op (clos_IntOp (clos_Const (&0))) []) | _0' -> bvi_Op op
+  c1)`,
   CHEAT_TAC);;
 
 (* HOL4 bvl_to_bviScript.sml:323: the overload ++, which the port writes as

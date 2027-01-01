@@ -203,9 +203,10 @@ let DIV_GCD_NONZERO = prove
  (`(0 < m ==> 0 < m DIV gcd(m,n)) /\ (0 < n ==> 0 < n DIV gcd(m,n))`,
   CHEAT_TAC);;
 
+(* HOL4 RatProgScript.sml:377-405: this statement as HOL4 prints it *)
 (* [local] *)
 let INT_NEG_DIV_FACTOR = prove
- (`0 < (x:num) ==> (--(&(x * y):int) (&x) = --(&y))`,
+ (`0 < (x:num) ==> int_div (int_neg (&(x * (y:num)))) (&x) = int_neg (&y)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -243,9 +244,10 @@ let pair_sub_def = new_definition
 (* HOL4 RatProgScript.sml:515-520: a theorem that HOL4 states as the value
    of an ML expression: Eval_REAL_SUB *)
 
+(* HOL4 RatProgScript.sml:522-526: this statement as HOL4 prints it *)
 (* [local] *)
 let rat_neg_lem = prove
- (`!(x:rat). --x = 0 - x`,
+ (`!(x:rat). rat_ainv x = rat_sub (rat_of_num 0) x`,
   CHEAT_TAC);;
 
 (* HOL4 RatProgScript.sml:528-529: ML code, not ported *)
@@ -282,8 +284,9 @@ let pair_inv_def = new_definition
 
 (* HOL4 RatProgScript.sml:637-639: ML code, not ported *)
 
+(* HOL4 RatProgScript.sml:641-645: this statement as HOL4 prints it *)
 let real_of_rat_eq_0 = prove
- (`~(real_of_rat r = 0) ==> ~(r = 0)`,
+ (`~(real_of_rat (r:rat) = &0) ==> ~(r = rat_of_num 0)`,
   CHEAT_TAC);;
 
 (* rat_div_side, which the next block uses, is made by ML code of the
@@ -291,13 +294,13 @@ let real_of_rat_eq_0 = prove
 let rat_div_side_def = new_definition
   `rat_div_side (v1:rat) (v2:rat) <=> ~(v2 = rat_of_num 0)`;;
 
+(* HOL4 RatProgScript.sml:647-675: this statement as HOL4 prints it *)
 (* [local] *)
 let Eval_REAL_DIV_lemma = prove
- (`!v. (!v1 v2. PRECONDITION (rat_div_side v1 v2) ==>
-                (Arrow (ml_translator_Eq RAT_TYPE v1) (Arrow
-                  (ml_translator_Eq RAT_TYPE v2) RAT_TYPE)) (/) v) ==>
-       PRECONDITION (~(r = 0)) ==> (Arrow REAL_TYPE (Arrow
-         (ml_translator_Eq REAL_TYPE r) REAL_TYPE)) (/) v`,
+ (`!(v:semanticPrimitives_v). (!(v1:rat) (v2:rat). PRECONDITION (rat_div_side
+  v1 v2) ==> Arrow (ml_translator_Eq RAT_TYPE v1) (Arrow (ml_translator_Eq
+  RAT_TYPE v2) RAT_TYPE) rat_div v) ==> PRECONDITION (~((r:real) = &0)) ==>
+  Arrow REAL_TYPE (Arrow (ml_translator_Eq REAL_TYPE r) REAL_TYPE) (/) v`,
   CHEAT_TAC);;
 
 (* HOL4 RatProgScript.sml:677-680: ML code, not ported *)

@@ -2,7 +2,7 @@
 (*  DoubleProg: ported from HOL4's
     basis/DoubleProgScript.sml
     A definition theory, with 24 definitions and 25 theorems.
-    Needed by MarshallingProg.ml.  *)
+    Needed by MarshallingProg.ml, TextIOProg.ml and basis_ffi.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -313,9 +313,10 @@ let word_addR_concat = prove
    (w1:'a word) @@ (w2:'b word) + n2w y = ((w1 @@ (w2 + n2w y)):'c word)`,
   CHEAT_TAC);;
 
+(* HOL4 DoubleProgScript.sml:602-614: this statement as HOL4 prints it *)
 let fp64_word_concat_assoc = prove
- (`(w1:1 word) @@ (((w2:11 word) @@ (w3:52 word)):63 word) =
-   (((w1 @@ w2):12 word):word64)`,
+ (`word_concat (w1:1 word) (word_concat (w2:11 word) (w3:52 word)) =
+  word_concat (word_concat w1 w2) w3`,
   CHEAT_TAC);;
 
 (* HOL4 DoubleProgScript.sml:621-623: ML code, not ported *)
@@ -336,16 +337,15 @@ let maxulp_correct = prove
 
 (* HOL4 DoubleProgScript.sml:699: HOL4 computes this statement *)
 let ABS_REFL' = prove
- (`!(x:real). real_lte (real_of_num 0) x ==> abs x = x`,
+ (`!(x:real). &0 <= x ==> abs x = x`,
   CHEAT_TAC);;
 
 (* HOL4 DoubleProgScript.sml:701: ML code, not ported *)
 
 (* HOL4 DoubleProgScript.sml:703-705: HOL4 computes this statement *)
 let abs_sub_lemma = prove
- (`(real_lte (real_of_num 0) (x:real) <=> real_lte (real_of_num 0) (y:real))
-  /\ real_lt (abs y) (abs x) ==> abs (real_sub x y) = real_sub (abs x) (abs
-  y)`,
+ (`(&0 <= (x:real) <=> &0 <= (y:real)) /\ abs y < abs x ==> abs (x - y) = abs
+  x - abs y`,
   CHEAT_TAC);;
 
 let ffloat_ulp_correct = prove
@@ -361,6 +361,41 @@ let ffloat_ulp_correct = prove
    below antiquote *)
 
 (* HOL4 DoubleProgScript.sml:762-763: ML code, not ported *)
+
+(* flt_max_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let flt_max_refs_def = new_definition
+  `flt_max_refs = []`;;
+
+(* maxulp_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let maxulp_refs_def = new_definition
+  `maxulp_refs = []`;;
+
+(* twicemaxulp_refs, which another file uses, is made by ML code of the
+   source; this is its definition *)
+let twicemaxulp_refs_def = new_definition
+  `twicemaxulp_refs = []`;;
+
+(* posinf64_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let posinf64_refs_def = new_definition
+  `posinf64_refs = []`;;
+
+(* neginf64_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let neginf64_refs_def = new_definition
+  `neginf64_refs = []`;;
+
+(* posmin64_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let posmin64_refs_def = new_definition
+  `posmin64_refs = []`;;
+
+(* poszero64_refs, which another file uses, is made by ML code of the
+   source; this is its definition *)
+let poszero64_refs_def = new_definition
+  `poszero64_refs = []`;;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

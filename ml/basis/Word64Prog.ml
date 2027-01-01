@@ -122,7 +122,7 @@ add_simp var_word_ror_thm;;
 (* var_word_ror_side, which the next block uses, is made by ML code of the
    source; this is its definition *)
 let var_word_ror_side_def = new_definition
-  `Word64Prog_var_word_ror_side (v2:64 word) (v1:num) <=> MOD v1 64 <= 64`;;
+  `Word64Prog_var_word_ror_side (v2:64 word) (v1:num) <=> v1 MOD 64 <= 64`;;
 
 (* [local] *)
 let var_word_ror_side = prove

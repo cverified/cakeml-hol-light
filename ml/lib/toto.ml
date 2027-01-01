@@ -19,6 +19,11 @@ let TotOrd = new_definition
       (!x y. (c x y = GREATER) <=> (c y x = LESS)) /\
       (!x y z. (c x y = LESS) /\ (c y z = LESS) ==> (c x z = LESS)))`;;
 
+let TO_of_LinearOrder = new_definition
+  `TO_of_LinearOrder (r:'a->'a->bool) x y =
+    if x = y then EQUAL else if r x y then LESS
+                              else GREATER`;;
+
 (* ================================================================ *)
 (*  The theorems of totoTheory that LightCake proves and this     *)
 (*  port needs, taken from its hol4/toto.                         *)

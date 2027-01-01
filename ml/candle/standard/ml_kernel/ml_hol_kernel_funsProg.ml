@@ -332,7 +332,7 @@ let check_for_dups_def,check_for_dups_ind = define_guess
 let add_constants_alt = prove
  (`add_constants ls =
         st_ex_bind get_the_term_constants (\cs.
-        st_ex_bind (check_for_dups (MAP FST ls) (MAP FST cs)) (\_.
+        st_ex_bind (check_for_dups (MAP FST ls) (MAP FST cs)) (\u.
           (set_the_term_constants (APPEND ls cs))))`,
   CHEAT_TAC);;
 

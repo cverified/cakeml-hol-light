@@ -2,7 +2,7 @@
 (*  PrettyPrinterProg: ported from HOL4's
     basis/PrettyPrinterProgScript.sml
     A definition theory, with 5 definitions and 1 theorem.  Needed
-    by RatProg.ml and basisProg.ml.  *)
+    by RatProg.ml, TextIOProg.ml, basisProg.ml and basis_ffi.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -13,6 +13,10 @@
 needs "basis/IntProg.ml";;
 needs "basis/pure/mlprettyprinter.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "misc/misc.ml";;
+needs "semantics/semanticPrimitives.ml";;
+needs "translator/ml_translator.ml";;
+needs "translator/std_prelude.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "PrettyPrinterProg"
@@ -107,6 +111,22 @@ let rename_pp_app_list_def = new_definition
 
 (* setup pretty-printers for previously existing global types *)
 (* HOL4 PrettyPrinterProgScript.sml:127: ML code, not ported *)
+
+(* PP_DATA_TYPE, which another file uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let PP_DATA_TYPE_def = new_specification ["PP_DATA_TYPE"] (prove
+ (`?(PP_DATA_TYPE':pp_data->semanticPrimitives_v->bool). !(x_2_x1_1_:bool)
+  (x_1_x1_2_:mlstring app_list) (v:semanticPrimitives_v). PP_DATA_TYPE'
+  (PP_Data x_2_x1_1_ x_1_x1_2_) v <=> (?(v1_1:semanticPrimitives_v)
+  (v1_2:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME (TypeStamp
+  (implode "Pp_data") 6)) [v1_1; v1_2] /\ BOOL x_2_x1_1_ v1_1
+  /\ APP_LIST_TYPE STRING_TYPE x_1_x1_2_ v1_2)`,
+  CHEAT_TAC));;
+
+(* pp_fun_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let pp_fun_refs_def = new_definition
+  `pp_fun_refs = []`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -2,7 +2,7 @@
 (*  std_prelude: ported from HOL4's
     translator/std_preludeScript.sml
     A definition theory, with 1 definition and 6 theorems.  Needed
-    by 11 files of the port.  *)
+    by 17 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -10,6 +10,11 @@
   starting point for further translations.
 *)
 
+needs "basis/pure/mlstring.ml";;
+needs "compiler/backend/backend_common.ml";;
+needs "lib/comparison.ml";;
+needs "lib/ternaryComparisons.ml";;
+needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/semanticPrimitives.ml";;
@@ -103,6 +108,65 @@ let FUNPOW_LEMMA = prove
 (* HOL4 std_preludeScript.sml:145: ML code, not ported *)
 
 (* HOL4 std_preludeScript.sml:147: ML code, not ported *)
+
+(* ORDERING_TYPE, which another file uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let ORDERING_TYPE_def = new_specification ["ORDERING_TYPE"] (prove
+ (`?(ORDERING_TYPE':ordering->semanticPrimitives_v->bool).
+  (!(v:semanticPrimitives_v). ORDERING_TYPE' GREATER v <=> v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Greater") 3)) [])
+  /\ (!(v:semanticPrimitives_v). ORDERING_TYPE' EQUAL v <=> v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Equal") 3)) [])
+  /\ (!(v:semanticPrimitives_v). ORDERING_TYPE' LESS v <=> v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Less") 3)) [])`,
+  CHEAT_TAC));;
+
+(* OPTION_TYPE, which another file uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let OPTION_TYPE_def = new_specification ["OPTION_TYPE"] (prove
+ (`?(OPTION_TYPE':('a->semanticPrimitives_v->bool)->'a
+  option->semanticPrimitives_v->bool). (!(a:'a->semanticPrimitives_v->bool)
+  (x_1_x2_1_:'a) (v:semanticPrimitives_v). OPTION_TYPE' a (SOME x_1_x2_1_) v
+  <=> (?(v2_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME
+  (TypeStamp (implode "Some") 2)) [v2_1] /\ a x_1_x2_1_ v2_1))
+  /\ (!(a:'a->semanticPrimitives_v->bool) (v:semanticPrimitives_v).
+  OPTION_TYPE' a NONE v <=> v = semanticPrimitives_Conv (SOME (TypeStamp
+  (implode "None") 2)) [])`,
+  CHEAT_TAC));;
+
+(* APP_LIST_TYPE, which another file uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let APP_LIST_TYPE_def = new_specification ["APP_LIST_TYPE"] (prove
+ (`?(APP_LIST_TYPE':('a->semanticPrimitives_v->bool)->'a
+  app_list->semanticPrimitives_v->bool). (!(a:'a->semanticPrimitives_v->bool)
+  (v:semanticPrimitives_v). APP_LIST_TYPE' a misc_Nil v <=> v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Nil") 5)) [])
+  /\ (!(a:'a->semanticPrimitives_v->bool) (x_3_x2_1_:'a app_list)
+  (x_2_x2_2_:'a app_list) (v:semanticPrimitives_v). APP_LIST_TYPE' a
+  (misc_Append x_3_x2_1_ x_2_x2_2_) v <=> (?(v2_1:semanticPrimitives_v)
+  (v2_2:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME (TypeStamp
+  (implode "Append") 5)) [v2_1; v2_2] /\ APP_LIST_TYPE' a x_3_x2_1_ v2_1
+  /\ APP_LIST_TYPE' a x_2_x2_2_ v2_2))
+  /\ (!(a:'a->semanticPrimitives_v->bool) (x_1_x1_1_:'a list)
+  (v:semanticPrimitives_v). APP_LIST_TYPE' a (misc_List x_1_x1_1_) v <=>
+  (?(v1_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME (TypeStamp
+  (implode "List") 5)) [v1_1] /\ LIST_TYPE a x_1_x1_1_ v1_1))`,
+  CHEAT_TAC));;
+
+(* SUM_TYPE, which another file uses, is made by ML code of the source; this
+   is what HOL4 knows of it *)
+let SUM_TYPE_def = new_specification ["SUM_TYPE"] (prove
+ (`?(SUM_TYPE':('a->semanticPrimitives_v->bool)->
+  ('b->semanticPrimitives_v->bool)->'a+'b->semanticPrimitives_v->bool).
+  (!(a:'a->semanticPrimitives_v->bool) (b:'b->semanticPrimitives_v->bool)
+  (x_2_x2_1_:'b) (v:semanticPrimitives_v). SUM_TYPE' a b (sum_INR x_2_x2_1_)
+  v <=> (?(v2_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME
+  (TypeStamp (implode "Inr") 4)) [v2_1] /\ b x_2_x2_1_ v2_1))
+  /\ (!(a:'a->semanticPrimitives_v->bool) (b:'b->semanticPrimitives_v->bool)
+  (x_1_x1_1_:'a) (v:semanticPrimitives_v). SUM_TYPE' a b (sum_INL x_1_x1_1_)
+  v <=> (?(v1_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME
+  (TypeStamp (implode "Inl") 4)) [v1_1] /\ a x_1_x1_1_ v1_1))`,
+  CHEAT_TAC));;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -452,6 +452,9 @@ let float_greater_equal_def = new_definition
 let float_equal_def = new_definition
   `float_equal (x:('t,'w)float) y =
       (float_compare x y = binary_ieee_EQ)`;;
+
+let float_ulp_def = new_definition
+  `float_ulp (f:('a,'b)float) = ULP (float_Exponent f,(:'a))`;;
 (* HOL4 binary_ieeeScript.sml:4395: the overload f2r, which the port expands *)
 
 let next_hi_def = new_definition

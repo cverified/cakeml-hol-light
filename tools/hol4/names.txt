@@ -10246,6 +10246,7 @@ RatProg	Int_Num_ABS	amp	=int_of_num
 RatProg	Num_le	Num	*lib*	2
 RatProg	Num_le	amp	=int_of_num
 RatProg	Num_le	numerals	=int
+RatProg	PAIR_TYPE_IMP_RAT_TYPE	div_gcd	RatProg	1
 RatProg	RATIONAL_TYPE	Conv	semanticPrimitives
 RatProg	RATIONAL_TYPE	strlit	mlstring$implode
 RatProg	RATIONAL_TYPE_def	Conv	semanticPrimitives	1
@@ -10374,7 +10375,9 @@ RatProg	RatProg_st_def	fld_next_exn_stamp_fupd	semanticPrimitives$state
 RatProg	RatProg_st_def	fld_next_type_stamp_fupd	semanticPrimitives$state
 RatProg	RatProg_st_def	fld_refs_fupd	semanticPrimitives$state
 RatProg	div_gcd	amp	=int_of_num
+RatProg	div_gcd	div_gcd	RatProg
 RatProg	div_gcd_def	amp	=int_of_num
+RatProg	div_gcd_def	div_gcd	RatProg	1
 RatProg	div_gcd_v	App	ast
 RatProg	div_gcd_v	Arith	ast
 RatProg	div_gcd_v	Closure	semanticPrimitives
@@ -10408,6 +10411,7 @@ RatProg	div_gcd_v_def	Var	ast	14
 RatProg	div_gcd_v_def	amp	=int_of_num
 RatProg	div_gcd_v_def	numerals	=int
 RatProg	div_gcd_v_def	strlit	mlstring$implode
+RatProg	div_gcd_v_thm	div_gcd	RatProg	1
 RatProg	gcd_RATND	Num	*lib*	1
 RatProg	nsLookup_RatProg_env_0_pfun_eqs	fld_c	semanticPrimitives$sem_env
 RatProg	nsLookup_RatProg_env_0_pfun_eqs	fld_v	semanticPrimitives$sem_env
@@ -10486,7 +10490,9 @@ RatProg	nsLookup_RatProg_env_pfun_eqs	fld_c	semanticPrimitives$sem_env
 RatProg	nsLookup_RatProg_env_pfun_eqs	fld_v	semanticPrimitives$sem_env
 RatProg	nsLookup_RatProg_env_pfun_eqs	strlit	mlstring$implode
 RatProg	pair_add	amp	=int_of_num
+RatProg	pair_add	div_gcd	RatProg
 RatProg	pair_add_def	amp	=int_of_num
+RatProg	pair_add_def	div_gcd	RatProg	1
 RatProg	pair_add_v	Add	ast
 RatProg	pair_add_v	App	ast
 RatProg	pair_add_v	Arith	ast
@@ -10718,6 +10724,8 @@ RatProg	pair_lt_v_def	Test	ast	1
 RatProg	pair_lt_v_def	Var	ast	6
 RatProg	pair_lt_v_def	empty_env	ml_prog	1
 RatProg	pair_lt_v_def	strlit	mlstring$implode
+RatProg	pair_mul	div_gcd	RatProg
+RatProg	pair_mul_def	div_gcd	RatProg	1
 RatProg	pair_mul_v	App	ast
 RatProg	pair_mul_v	Arith	ast
 RatProg	pair_mul_v	Closure	semanticPrimitives
@@ -10757,7 +10765,9 @@ RatProg	pair_num_v_def	Var	ast	2
 RatProg	pair_num_v_def	empty_env	ml_prog	1
 RatProg	pair_num_v_def	strlit	mlstring$implode
 RatProg	pair_sub	amp	=int_of_num
+RatProg	pair_sub	div_gcd	RatProg
 RatProg	pair_sub_def	amp	=int_of_num
+RatProg	pair_sub_def	div_gcd	RatProg	1
 RatProg	pair_sub_v	App	ast
 RatProg	pair_sub_v	Arith	ast
 RatProg	pair_sub_v	Closure	semanticPrimitives
@@ -25036,6 +25046,581 @@ basis_ffi	whole_prog_spec_semantics_prog_ffidiv	Var	ast	1
 basis_ffi	whole_prog_spec_semantics_prog_ffidiv	fld_eval_state_fupd	semanticPrimitives$state
 basis_ffi	whole_prog_spec_semantics_prog_ffidiv	init_state	ml_prog	2
 basis_ffi	whole_prog_spec_semantics_prog_ffidiv	lookup_var	ml_prog	1
+binary_ieee	EXISTS_flags	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	EXISTS_flags	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	EXISTS_flags	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	EXISTS_flags	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	EXISTS_flags	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	EXISTS_flags	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	EXISTS_float	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	EXISTS_float	fld_Sign_fupd	binary_ieee$float
+binary_ieee	EXISTS_float	fld_Significand_fupd	binary_ieee$float
+binary_ieee	Exponent_monotone	f2r	binary_ieee$float_to_real
+binary_ieee	Exponent_monotone	fld_Exponent	binary_ieee$float
+binary_ieee	FORALL_flags	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	FORALL_flags	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	FORALL_flags	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	FORALL_flags	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	FORALL_flags	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	FORALL_flags	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	FORALL_float	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	FORALL_float	fld_Sign_fupd	binary_ieee$float
+binary_ieee	FORALL_float	fld_Significand_fupd	binary_ieee$float
+binary_ieee	ULP	amp	=real_of_num
+binary_ieee	ULP_def	amp	=real_of_num
+binary_ieee	ULP_def_primitive	amp	=real_of_num
+binary_ieee	ULP_nonzero	amp	=real_of_num
+binary_ieee	ULP_positive	amp	=real_of_num
+binary_ieee	abs_f2r_le_float_ulp_mono	f2r	binary_ieee$float_to_real
+binary_ieee	abs_float_bounds	f2r	binary_ieee$float_to_real
+binary_ieee	abs_float_value	amp	=real_of_num
+binary_ieee	check_for_signalling	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	check_for_signalling_def	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	clear_flags	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	clear_flags	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	clear_flags	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	clear_flags	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	clear_flags	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	clear_flags	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	clear_flags_def	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	clear_flags_def	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	clear_flags_def	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	clear_flags_def	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	clear_flags_def	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	clear_flags_def	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	datatype_float_compare	EQ	binary_ieee	1
+binary_ieee	datatype_fp_op	FP_Add	binary_ieee	1
+binary_ieee	datatype_fp_op	FP_Div	binary_ieee	1
+binary_ieee	datatype_fp_op	FP_Mul	binary_ieee	1
+binary_ieee	datatype_fp_op	FP_Sqrt	binary_ieee	1
+binary_ieee	datatype_fp_op	FP_Sub	binary_ieee	1
+binary_ieee	diff_float_ULP	f2r	binary_ieee$float_to_real
+binary_ieee	diff_float_ULP	fld_Exponent	binary_ieee$float
+binary_ieee	diff_lt_ulp_eq0	f2r	binary_ieee$float_to_real
+binary_ieee	diff_lt_ulp_eq0	fld_Exponent	binary_ieee$float
+binary_ieee	diff_lt_ulp_even	amp	=real_of_num
+binary_ieee	diff_lt_ulp_even	f2r	binary_ieee$float_to_real
+binary_ieee	diff_lt_ulp_even	fld_Exponent	binary_ieee$float
+binary_ieee	diff_lt_ulp_even4	amp	=real_of_num
+binary_ieee	diff_lt_ulp_even4	f2r	binary_ieee$float_to_real
+binary_ieee	diff_lt_ulp_even4	fld_Exponent	binary_ieee$float
+binary_ieee	div_eq0	amp	=real_of_num
+binary_ieee	dividezero_flags	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	dividezero_flags_def	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	exponent_boundary	fld_Exponent	binary_ieee$float
+binary_ieee	exponent_boundary	fld_Sign	binary_ieee$float
+binary_ieee	exponent_boundary	fld_Significand	binary_ieee$float
+binary_ieee	exponent_boundary_def	fld_Exponent	binary_ieee$float
+binary_ieee	exponent_boundary_def	fld_Sign	binary_ieee$float
+binary_ieee	exponent_boundary_def	fld_Significand	binary_ieee$float
+binary_ieee	flags_accessors	fld_DivideByZero	binary_ieee$flags
+binary_ieee	flags_accessors	fld_InvalidOp	binary_ieee$flags
+binary_ieee	flags_accessors	fld_Overflow	binary_ieee$flags
+binary_ieee	flags_accessors	fld_Precision	binary_ieee$flags
+binary_ieee	flags_accessors	fld_Underflow_AfterRounding	binary_ieee$flags
+binary_ieee	flags_accessors	fld_Underflow_BeforeRounding	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_DivideByZero	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_InvalidOp	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_Overflow	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_Precision	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_Underflow_AfterRounding	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_Underflow_BeforeRounding	binary_ieee$flags
+binary_ieee	flags_accfupds	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	flags_component_equality	fld_DivideByZero	binary_ieee$flags
+binary_ieee	flags_component_equality	fld_InvalidOp	binary_ieee$flags
+binary_ieee	flags_component_equality	fld_Overflow	binary_ieee$flags
+binary_ieee	flags_component_equality	fld_Precision	binary_ieee$flags
+binary_ieee	flags_component_equality	fld_Underflow_AfterRounding	binary_ieee$flags
+binary_ieee	flags_component_equality	fld_Underflow_BeforeRounding	binary_ieee$flags
+binary_ieee	flags_fn_updates	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_fn_updates	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_fn_updates	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_fn_updates	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_fn_updates	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fn_updates	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon_comp	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon_comp	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon_comp	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon_comp	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon_comp	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fupdcanon_comp	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds_comp	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds_comp	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds_comp	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds_comp	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds_comp	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_fupdfupds_comp	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	flags_literal_11	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_literal_11	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_literal_11	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_literal_11	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_literal_11	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_literal_11	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	flags_literal_nchotomy	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_literal_nchotomy	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_literal_nchotomy	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_literal_nchotomy	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_literal_nchotomy	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_literal_nchotomy	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	flags_updates_eq_literal	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	flags_updates_eq_literal	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	flags_updates_eq_literal	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	flags_updates_eq_literal	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	flags_updates_eq_literal	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	flags_updates_eq_literal	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	float_abs	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_abs_Exponent	fld_Exponent	binary_ieee$float
+binary_ieee	float_abs_Significand	fld_Significand	binary_ieee$float
+binary_ieee	float_abs_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_accessors	fld_Exponent	binary_ieee$float
+binary_ieee	float_accessors	fld_Sign	binary_ieee$float
+binary_ieee	float_accessors	fld_Significand	binary_ieee$float
+binary_ieee	float_accfupds	fld_Exponent	binary_ieee$float
+binary_ieee	float_accfupds	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_accfupds	fld_Sign	binary_ieee$float
+binary_ieee	float_accfupds	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_accfupds	fld_Significand	binary_ieee$float
+binary_ieee	float_accfupds	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_add	FP_Add	binary_ieee
+binary_ieee	float_add	amp	=real_of_num
+binary_ieee	float_add	fld_Sign	binary_ieee$float
+binary_ieee	float_add_compute	FP_Add	binary_ieee	4
+binary_ieee	float_add_def	FP_Add	binary_ieee	4
+binary_ieee	float_add_def	amp	=real_of_num
+binary_ieee	float_add_def	fld_Sign	binary_ieee$float
+binary_ieee	float_add_finite	amp	=real_of_num
+binary_ieee	float_add_finite	fld_Sign	binary_ieee$float
+binary_ieee	float_add_nan	FP_Add	binary_ieee	1
+binary_ieee	float_compare	EQ	binary_ieee
+binary_ieee	float_compare	fld_Sign	binary_ieee$float
+binary_ieee	float_compare2num_thm	EQ	binary_ieee	1
+binary_ieee	float_compare_Axiom	EQ	binary_ieee	1
+binary_ieee	float_compare_CASE	EQ	binary_ieee	1
+binary_ieee	float_compare_case	EQ	binary_ieee
+binary_ieee	float_compare_case_cong	EQ	binary_ieee	3
+binary_ieee	float_compare_case_def	EQ	binary_ieee	5
+binary_ieee	float_compare_case_eq	EQ	binary_ieee	2
+binary_ieee	float_compare_def	EQ	binary_ieee	2
+binary_ieee	float_compare_def	fld_Sign	binary_ieee$float
+binary_ieee	float_compare_distinct	EQ	binary_ieee	3
+binary_ieee	float_compare_induction	EQ	binary_ieee	1
+binary_ieee	float_compare_nchotomy	EQ	binary_ieee	1
+binary_ieee	float_component_equality	fld_Exponent	binary_ieee$float
+binary_ieee	float_component_equality	fld_Sign	binary_ieee$float
+binary_ieee	float_component_equality	fld_Significand	binary_ieee$float
+binary_ieee	float_components	fld_Exponent	binary_ieee$float
+binary_ieee	float_components	fld_Sign	binary_ieee$float
+binary_ieee	float_components	fld_Significand	binary_ieee$float
+binary_ieee	float_div	FP_Div	binary_ieee
+binary_ieee	float_div	amp	=real_of_num
+binary_ieee	float_div	fld_Sign	binary_ieee$float
+binary_ieee	float_div_compute	FP_Div	binary_ieee	6
+binary_ieee	float_div_def	FP_Div	binary_ieee	5
+binary_ieee	float_div_def	amp	=real_of_num
+binary_ieee	float_div_def	fld_Sign	binary_ieee$float
+binary_ieee	float_div_finite	FP_Div	binary_ieee	1
+binary_ieee	float_div_finite	amp	=real_of_num
+binary_ieee	float_div_finite	fld_Sign	binary_ieee$float
+binary_ieee	float_div_finite_minus_infinity	fld_Sign	binary_ieee$float
+binary_ieee	float_div_finite_plus_infinity	fld_Sign	binary_ieee$float
+binary_ieee	float_div_minus_infinity_finite	fld_Sign	binary_ieee$float
+binary_ieee	float_div_nan	FP_Div	binary_ieee	1
+binary_ieee	float_div_plus_infinity_finite	fld_Sign	binary_ieee$float
+binary_ieee	float_equal	EQ	binary_ieee
+binary_ieee	float_equal_def	EQ	binary_ieee	1
+binary_ieee	float_fn_updates	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_fn_updates	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_fn_updates	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_fupdcanon	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_fupdcanon	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_fupdcanon	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_fupdcanon_comp	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_fupdcanon_comp	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_fupdcanon_comp	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_fupdfupds	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_fupdfupds	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_fupdfupds	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_fupdfupds_comp	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_fupdfupds_comp	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_fupdfupds_comp	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_greater_equal	EQ	binary_ieee
+binary_ieee	float_greater_equal_def	EQ	binary_ieee	1
+binary_ieee	float_is_finite_Exponent	fld_Exponent	binary_ieee$float
+binary_ieee	float_is_finite_float_value	f2r	binary_ieee$float_to_real
+binary_ieee	float_is_finite_next_hi	f2r	binary_ieee$float_to_real
+binary_ieee	float_is_finite_next_lo	nl	binary_ieee$next_lo
+binary_ieee	float_is_normal	fld_Exponent	binary_ieee$float
+binary_ieee	float_is_normal_def	fld_Exponent	binary_ieee$float
+binary_ieee	float_is_signalling	fld_Significand	binary_ieee$float
+binary_ieee	float_is_signalling_def	fld_Significand	binary_ieee$float
+binary_ieee	float_is_subnormal	fld_Exponent	binary_ieee$float
+binary_ieee	float_is_subnormal	fld_Significand	binary_ieee$float
+binary_ieee	float_is_subnormal_def	fld_Exponent	binary_ieee$float
+binary_ieee	float_is_subnormal_def	fld_Significand	binary_ieee$float
+binary_ieee	float_is_zero	amp	=real_of_num
+binary_ieee	float_is_zero	fld_Exponent	binary_ieee$float
+binary_ieee	float_is_zero	fld_Significand	binary_ieee$float
+binary_ieee	float_is_zero_def	amp	=real_of_num
+binary_ieee	float_is_zero_float_value_EQ0	amp	=real_of_num
+binary_ieee	float_is_zero_to_real	amp	=real_of_num
+binary_ieee	float_is_zero_to_real	f2r	binary_ieee$float_to_real
+binary_ieee	float_less_equal	EQ	binary_ieee
+binary_ieee	float_less_equal_def	EQ	binary_ieee	1
+binary_ieee	float_literal_11	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_literal_11	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_literal_11	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_literal_nchotomy	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_literal_nchotomy	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_literal_nchotomy	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_minus_infinity	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_minus_infinity	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_minus_infinity	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_minus_zero	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_minus_zero	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_minus_zero	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_mul	FP_Mul	binary_ieee
+binary_ieee	float_mul	amp	=real_of_num
+binary_ieee	float_mul	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_add	amp	=real_of_num
+binary_ieee	float_mul_add	f2r	binary_ieee$float_to_real
+binary_ieee	float_mul_add	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_add_def	amp	=real_of_num
+binary_ieee	float_mul_add_def	f2r	binary_ieee$float_to_real
+binary_ieee	float_mul_add_def	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_compute	FP_Mul	binary_ieee	2
+binary_ieee	float_mul_def	FP_Mul	binary_ieee	5
+binary_ieee	float_mul_def	amp	=real_of_num
+binary_ieee	float_mul_def	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_finite	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_finite_minus_infinity	FP_Mul	binary_ieee	1
+binary_ieee	float_mul_finite_minus_infinity	amp	=real_of_num
+binary_ieee	float_mul_finite_minus_infinity	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_finite_plus_infinity	FP_Mul	binary_ieee	1
+binary_ieee	float_mul_finite_plus_infinity	amp	=real_of_num
+binary_ieee	float_mul_finite_plus_infinity	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_minus_infinity_finite	FP_Mul	binary_ieee	1
+binary_ieee	float_mul_minus_infinity_finite	amp	=real_of_num
+binary_ieee	float_mul_minus_infinity_finite	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_nan	FP_Mul	binary_ieee	1
+binary_ieee	float_mul_plus_infinity_finite	FP_Mul	binary_ieee	1
+binary_ieee	float_mul_plus_infinity_finite	amp	=real_of_num
+binary_ieee	float_mul_plus_infinity_finite	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_sub	amp	=real_of_num
+binary_ieee	float_mul_sub	f2r	binary_ieee$float_to_real
+binary_ieee	float_mul_sub	fld_Sign	binary_ieee$float
+binary_ieee	float_mul_sub_def	amp	=real_of_num
+binary_ieee	float_mul_sub_def	f2r	binary_ieee$float_to_real
+binary_ieee	float_mul_sub_def	fld_Sign	binary_ieee$float
+binary_ieee	float_negate	fld_Sign	binary_ieee$float
+binary_ieee	float_negate	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_negate_def	fld_Sign	binary_ieee$float
+binary_ieee	float_negate_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_plus_infinity	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_plus_infinity	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_plus_infinity	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_plus_infinity_def	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_plus_infinity_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_plus_infinity_def	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_plus_min	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_plus_min	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_plus_min	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_plus_min_def	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_plus_min_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_plus_min_def	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_plus_zero	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_plus_zero	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_plus_zero	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_plus_zero_def	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_plus_zero_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_plus_zero_def	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_round_non_zero	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_round_non_zero	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_round_non_zero	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_round_with_flags	amp	=real_of_num
+binary_ieee	float_round_with_flags	fld_Exponent	binary_ieee$float
+binary_ieee	float_round_with_flags	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	float_round_with_flags	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	float_round_with_flags	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	float_round_with_flags	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	float_round_with_flags_def	amp	=real_of_num
+binary_ieee	float_round_with_flags_def	fld_Exponent	binary_ieee$float
+binary_ieee	float_round_with_flags_def	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	float_round_with_flags_def	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	float_round_with_flags_def	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	float_round_with_flags_def	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	float_sqrt	FP_Sqrt	binary_ieee
+binary_ieee	float_sqrt	fld_Sign	binary_ieee$float
+binary_ieee	float_sqrt_def	FP_Sqrt	binary_ieee	2
+binary_ieee	float_sqrt_def	fld_Sign	binary_ieee$float
+binary_ieee	float_sub	FP_Sub	binary_ieee
+binary_ieee	float_sub	amp	=real_of_num
+binary_ieee	float_sub	fld_Sign	binary_ieee$float
+binary_ieee	float_sub_compute	FP_Sub	binary_ieee	4
+binary_ieee	float_sub_def	FP_Sub	binary_ieee	4
+binary_ieee	float_sub_def	amp	=real_of_num
+binary_ieee	float_sub_def	fld_Sign	binary_ieee$float
+binary_ieee	float_sub_finite	amp	=real_of_num
+binary_ieee	float_sub_finite	fld_Sign	binary_ieee$float
+binary_ieee	float_sub_nan	FP_Sub	binary_ieee	1
+binary_ieee	float_tests	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_tests	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_tests	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_to_int	Num	*lib*
+binary_ieee	float_to_int	amp	=real_of_num
+binary_ieee	float_to_int	fld_Sign	binary_ieee$float
+binary_ieee	float_to_int_def	Num	*lib*	1
+binary_ieee	float_to_int_def	amp	=real_of_num
+binary_ieee	float_to_int_def	fld_Sign	binary_ieee$float
+binary_ieee	float_to_real	amp	=real_of_num
+binary_ieee	float_to_real	f2r	binary_ieee$float_to_real
+binary_ieee	float_to_real	fld_Exponent	binary_ieee$float
+binary_ieee	float_to_real	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_to_real	fld_Sign	binary_ieee$float
+binary_ieee	float_to_real	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_to_real	fld_Significand	binary_ieee$float
+binary_ieee	float_to_real	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_to_real_EQ0	amp	=real_of_num
+binary_ieee	float_to_real_EQ0	f2r	binary_ieee$float_to_real
+binary_ieee	float_to_real_def	amp	=real_of_num
+binary_ieee	float_to_real_def	f2r	binary_ieee$float_to_real
+binary_ieee	float_to_real_def	fld_Exponent	binary_ieee$float
+binary_ieee	float_to_real_def	fld_Sign	binary_ieee$float
+binary_ieee	float_to_real_def	fld_Significand	binary_ieee$float
+binary_ieee	float_to_real_eq	f2r	binary_ieee$float_to_real
+binary_ieee	float_to_real_float_abs	f2r	binary_ieee$float_to_real
+binary_ieee	float_to_real_negate	f2r	binary_ieee$float_to_real
+binary_ieee	float_to_real_round0	amp	=real_of_num
+binary_ieee	float_to_real_round0	f2r	binary_ieee$float_to_real
+binary_ieee	float_to_real_zeroes	amp	=real_of_num
+binary_ieee	float_to_real_zeroes	f2r	binary_ieee$float_to_real
+binary_ieee	float_top	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_top	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_top	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_top_def	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_top_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_top_def	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_ulp	fld_Exponent	binary_ieee$float
+binary_ieee	float_ulp_EQ0	amp	=real_of_num
+binary_ieee	float_ulp_GT0	amp	=real_of_num
+binary_ieee	float_ulp_def	fld_Exponent	binary_ieee$float
+binary_ieee	float_ulp_updating_Sign	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_ulp_updating_Significand	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_updates_eq_literal	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	float_updates_eq_literal	fld_Sign_fupd	binary_ieee$float
+binary_ieee	float_updates_eq_literal	fld_Significand_fupd	binary_ieee$float
+binary_ieee	float_value	f2r	binary_ieee$float_to_real
+binary_ieee	float_value	fld_Exponent	binary_ieee$float
+binary_ieee	float_value	fld_Significand	binary_ieee$float
+binary_ieee	float_value_def	f2r	binary_ieee$float_to_real
+binary_ieee	float_value_def	fld_Exponent	binary_ieee$float
+binary_ieee	float_value_def	fld_Significand	binary_ieee$float
+binary_ieee	float_values	amp	=real_of_num
+binary_ieee	fp_op_11	FP_Add	binary_ieee	2
+binary_ieee	fp_op_11	FP_Div	binary_ieee	2
+binary_ieee	fp_op_11	FP_Mul	binary_ieee	2
+binary_ieee	fp_op_11	FP_Sqrt	binary_ieee	2
+binary_ieee	fp_op_11	FP_Sub	binary_ieee	2
+binary_ieee	fp_op_Axiom	FP_Add	binary_ieee	1
+binary_ieee	fp_op_Axiom	FP_Div	binary_ieee	1
+binary_ieee	fp_op_Axiom	FP_Mul	binary_ieee	1
+binary_ieee	fp_op_Axiom	FP_Sqrt	binary_ieee	1
+binary_ieee	fp_op_Axiom	FP_Sub	binary_ieee	1
+binary_ieee	fp_op_case	FP_Add	binary_ieee
+binary_ieee	fp_op_case	FP_Div	binary_ieee
+binary_ieee	fp_op_case	FP_Mul	binary_ieee
+binary_ieee	fp_op_case	FP_Sqrt	binary_ieee
+binary_ieee	fp_op_case	FP_Sub	binary_ieee
+binary_ieee	fp_op_case_cong	FP_Add	binary_ieee	3
+binary_ieee	fp_op_case_cong	FP_Div	binary_ieee	3
+binary_ieee	fp_op_case_cong	FP_Mul	binary_ieee	3
+binary_ieee	fp_op_case_cong	FP_Sqrt	binary_ieee	3
+binary_ieee	fp_op_case_cong	FP_Sub	binary_ieee	3
+binary_ieee	fp_op_case_def	FP_Add	binary_ieee	8
+binary_ieee	fp_op_case_def	FP_Div	binary_ieee	8
+binary_ieee	fp_op_case_def	FP_Mul	binary_ieee	8
+binary_ieee	fp_op_case_def	FP_Sqrt	binary_ieee	8
+binary_ieee	fp_op_case_def	FP_Sub	binary_ieee	8
+binary_ieee	fp_op_case_eq	FP_Add	binary_ieee	2
+binary_ieee	fp_op_case_eq	FP_Div	binary_ieee	2
+binary_ieee	fp_op_case_eq	FP_Mul	binary_ieee	2
+binary_ieee	fp_op_case_eq	FP_Sqrt	binary_ieee	2
+binary_ieee	fp_op_case_eq	FP_Sub	binary_ieee	2
+binary_ieee	fp_op_distinct	FP_Add	binary_ieee	6
+binary_ieee	fp_op_distinct	FP_Div	binary_ieee	6
+binary_ieee	fp_op_distinct	FP_Mul	binary_ieee	6
+binary_ieee	fp_op_distinct	FP_Sqrt	binary_ieee	6
+binary_ieee	fp_op_distinct	FP_Sub	binary_ieee	6
+binary_ieee	fp_op_induction	FP_Add	binary_ieee	1
+binary_ieee	fp_op_induction	FP_Div	binary_ieee	1
+binary_ieee	fp_op_induction	FP_Mul	binary_ieee	1
+binary_ieee	fp_op_induction	FP_Sqrt	binary_ieee	1
+binary_ieee	fp_op_induction	FP_Sub	binary_ieee	1
+binary_ieee	fp_op_nchotomy	FP_Add	binary_ieee	1
+binary_ieee	fp_op_nchotomy	FP_Div	binary_ieee	1
+binary_ieee	fp_op_nchotomy	FP_Mul	binary_ieee	1
+binary_ieee	fp_op_nchotomy	FP_Sqrt	binary_ieee	1
+binary_ieee	fp_op_nchotomy	FP_Sub	binary_ieee	1
+binary_ieee	fp_op_size	FP_Add	binary_ieee
+binary_ieee	fp_op_size	FP_Div	binary_ieee
+binary_ieee	fp_op_size	FP_Mul	binary_ieee
+binary_ieee	fp_op_size	FP_Sqrt	binary_ieee
+binary_ieee	fp_op_size	FP_Sub	binary_ieee
+binary_ieee	fp_op_size_def	FP_Add	binary_ieee	1
+binary_ieee	fp_op_size_def	FP_Div	binary_ieee	1
+binary_ieee	fp_op_size_def	FP_Mul	binary_ieee	1
+binary_ieee	fp_op_size_def	FP_Sqrt	binary_ieee	1
+binary_ieee	fp_op_size_def	FP_Sub	binary_ieee	1
+binary_ieee	integral_round	amp	=real_of_num
+binary_ieee	integral_round	f2r	binary_ieee$float_to_real
+binary_ieee	integral_round_def	amp	=real_of_num
+binary_ieee	integral_round_def	f2r	binary_ieee$float_to_real
+binary_ieee	invalidop_flags	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	invalidop_flags_def	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	is_closest	f2r	binary_ieee$float_to_real
+binary_ieee	is_closest_def	f2r	binary_ieee$float_to_real
+binary_ieee	is_closest_float_is_finite_0	amp	=real_of_num
+binary_ieee	is_integral	amp	=real_of_num
+binary_ieee	is_integral_def	amp	=real_of_num
+binary_ieee	largest	amp	=real_of_num
+binary_ieee	largest	inv	*lib*
+binary_ieee	largest_def	amp	=real_of_num
+binary_ieee	largest_def	inv	*lib*	1
+binary_ieee	largest_is_positive	amp	=real_of_num
+binary_ieee	largest_is_top	f2r	binary_ieee$float_to_real
+binary_ieee	le2	amp	=real_of_num
+binary_ieee	less_than_ulp	f2r	binary_ieee$float_to_real
+binary_ieee	less_than_ulp	fld_Exponent	binary_ieee$float
+binary_ieee	less_than_ulp	fld_Significand	binary_ieee$float
+binary_ieee	neg_ulp	f2r	binary_ieee$float_to_real
+binary_ieee	next_hi	fld_Exponent	binary_ieee$float
+binary_ieee	next_hi	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	next_hi	fld_Sign	binary_ieee$float
+binary_ieee	next_hi	fld_Sign_fupd	binary_ieee$float
+binary_ieee	next_hi	fld_Significand	binary_ieee$float
+binary_ieee	next_hi	fld_Significand_fupd	binary_ieee$float
+binary_ieee	next_hi_Sign	fld_Sign	binary_ieee$float
+binary_ieee	next_hi_def	fld_Exponent	binary_ieee$float
+binary_ieee	next_hi_def	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	next_hi_def	fld_Sign	binary_ieee$float
+binary_ieee	next_hi_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	next_hi_def	fld_Significand	binary_ieee$float
+binary_ieee	next_hi_def	fld_Significand_fupd	binary_ieee$float
+binary_ieee	next_hi_difference	f2r	binary_ieee$float_to_real
+binary_ieee	next_hi_discrete	f2r	binary_ieee$float_to_real
+binary_ieee	next_hi_larger	f2r	binary_ieee$float_to_real
+binary_ieee	next_hilo	nl	binary_ieee$next_lo
+binary_ieee	next_lo	fld_Exponent	binary_ieee$float
+binary_ieee	next_lo	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	next_lo	fld_Sign	binary_ieee$float
+binary_ieee	next_lo	fld_Sign_fupd	binary_ieee$float
+binary_ieee	next_lo	fld_Significand	binary_ieee$float
+binary_ieee	next_lo	fld_Significand_fupd	binary_ieee$float
+binary_ieee	next_lo	nl	binary_ieee$next_lo
+binary_ieee	next_lo_11	nl	binary_ieee$next_lo
+binary_ieee	next_lo_Sign	fld_Sign	binary_ieee$float
+binary_ieee	next_lo_Sign	nl	binary_ieee$next_lo
+binary_ieee	next_lo_def	fld_Exponent	binary_ieee$float
+binary_ieee	next_lo_def	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	next_lo_def	fld_Sign	binary_ieee$float
+binary_ieee	next_lo_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	next_lo_def	fld_Significand	binary_ieee$float
+binary_ieee	next_lo_def	fld_Significand_fupd	binary_ieee$float
+binary_ieee	next_lo_def	nl	binary_ieee$next_lo
+binary_ieee	next_lo_difference	f2r	binary_ieee$float_to_real
+binary_ieee	next_lo_difference	nl	binary_ieee$next_lo
+binary_ieee	next_lo_idem	nl	binary_ieee$next_lo
+binary_ieee	next_lo_smaller	f2r	binary_ieee$float_to_real
+binary_ieee	next_lo_smaller	nl	binary_ieee$next_lo
+binary_ieee	next_lohi	nl	binary_ieee$next_lo
+binary_ieee	num2float_compare_thm	EQ	binary_ieee	1
+binary_ieee	recordtype_flags_seldef_DivideByZero	fld_DivideByZero	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_DivideByZero_def	fld_DivideByZero	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_DivideByZero_fupd	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_DivideByZero_fupd_def	fld_DivideByZero_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_InvalidOp	fld_InvalidOp	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_InvalidOp_def	fld_InvalidOp	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_InvalidOp_fupd	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_InvalidOp_fupd_def	fld_InvalidOp_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Overflow	fld_Overflow	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Overflow_def	fld_Overflow	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Overflow_fupd	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Overflow_fupd_def	fld_Overflow_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Precision	fld_Precision	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Precision_def	fld_Precision	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Precision_fupd	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Precision_fupd_def	fld_Precision_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Underflow_AfterRounding	fld_Underflow_AfterRounding	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Underflow_AfterRounding_def	fld_Underflow_AfterRounding	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Underflow_AfterRounding_fupd	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Underflow_AfterRounding_fupd_def	fld_Underflow_AfterRounding_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Underflow_BeforeRounding	fld_Underflow_BeforeRounding	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Underflow_BeforeRounding_def	fld_Underflow_BeforeRounding	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Underflow_BeforeRounding_fupd	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	recordtype_flags_seldef_Underflow_BeforeRounding_fupd_def	fld_Underflow_BeforeRounding_fupd	binary_ieee$flags
+binary_ieee	recordtype_float_seldef_Exponent	fld_Exponent	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Exponent_def	fld_Exponent	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Exponent_fupd	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Exponent_fupd_def	fld_Exponent_fupd	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Sign	fld_Sign	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Sign_def	fld_Sign	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Sign_fupd	fld_Sign_fupd	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Sign_fupd_def	fld_Sign_fupd	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Significand	fld_Significand	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Significand_def	fld_Significand	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Significand_fupd	fld_Significand_fupd	binary_ieee$float
+binary_ieee	recordtype_float_seldef_Significand_fupd_def	fld_Significand_fupd	binary_ieee$float
+binary_ieee	round	f2r	binary_ieee$float_to_real
+binary_ieee	round	fld_Significand	binary_ieee$float
+binary_ieee	round_def	f2r	binary_ieee$float_to_real
+binary_ieee	round_def	fld_Significand	binary_ieee$float
+binary_ieee	round_roundTiesToEven	amp	=real_of_num
+binary_ieee	round_roundTiesToEven	fld_Exponent	binary_ieee$float
+binary_ieee	round_roundTiesToEven	fld_Significand	binary_ieee$float
+binary_ieee	round_roundTiesToEven0	amp	=real_of_num
+binary_ieee	round_roundTiesToEven0	fld_Exponent	binary_ieee$float
+binary_ieee	round_roundTiesToEven0	fld_Significand	binary_ieee$float
+binary_ieee	round_roundTiesToEven_is_minus_zero	amp	=real_of_num
+binary_ieee	round_roundTiesToEven_is_plus_zero	amp	=real_of_num
+binary_ieee	round_roundTiesToEven_is_zero	amp	=real_of_num
+binary_ieee	round_roundTowardZero	fld_Exponent	binary_ieee$float
+binary_ieee	sign_float_abs	amp	=real_of_num
+binary_ieee	sign_float_abs	fld_Sign	binary_ieee$float
+binary_ieee	sign_not_zero	amp	=real_of_num
+binary_ieee	threshold	amp	=real_of_num
+binary_ieee	threshold	inv	*lib*
+binary_ieee	threshold_def	amp	=real_of_num
+binary_ieee	threshold_def	inv	*lib*	1
+binary_ieee	threshold_is_positive	amp	=real_of_num
+binary_ieee	ulp	f2r	binary_ieee$float_to_real
+binary_ieee	ulp_nonzero	amp	=real_of_num
+binary_ieee	ulp_positive	amp	=real_of_num
+binary_ieee	zero_le_next_hi	amp	=real_of_num
+binary_ieee	zero_le_next_hi	f2r	binary_ieee$float_to_real
+binary_ieee	zero_le_pos_div_twopow	amp	=real_of_num
+binary_ieee	zero_le_two_pow_inv	amp	=real_of_num
+binary_ieee	zero_le_two_pow_inv	inv	*lib*	1
+binary_ieee	zero_le_twopow	amp	=real_of_num
+binary_ieee	zero_lt_twopow	amp	=real_of_num
+binary_ieee	zero_neq_twopow	amp	=real_of_num
+binary_ieee	zero_to_real	amp	=real_of_num
+binary_ieee	zero_to_real	f2r	binary_ieee$float_to_real
 bvi	datatype_exp	Call	bvi	1
 bvi	datatype_exp	Force	bvi	1
 bvi	datatype_exp	If	bvi	1
@@ -43876,7 +44461,6 @@ data_to_word	WordOp64_on_32_def	Op	wordLang	8
 data_to_word	WordOp64_on_32_def	Or	asm	2
 data_to_word	WordOp64_on_32_def	Sub	backend_common	1
 data_to_word	WordOp64_on_32_def	Var	wordLang	14
-data_to_word	WordOp64_on_32_def	Xor	backend_common,asm,asm,asm,asm
 data_to_word	WordOp64_on_32_def	list_Seq	data_to_word	5
 data_to_word	WordShift64_on_32	Assign	wordLang
 data_to_word	WordShift64_on_32	Const	wordLang
@@ -45256,19 +45840,15 @@ data_to_word	comp	comp	data_to_word
 data_to_word	comp	list_Seq	data_to_word
 data_to_word	comp	prog_CASE	dataLang
 data_to_word	comp_def	Alloc	wordLang	1
-data_to_word	comp_def	Assign	dataLang,wordLang,wordLang
 data_to_word	comp_def	Call	dataLang,wordLang,wordLang,wordLang
 data_to_word	comp_def	Const	wordLang	1
 data_to_word	comp_def	Equal	asm	1
 data_to_word	comp_def	Force	dataLang	1
-data_to_word	comp_def	If	dataLang,wordLang,wordLang
 data_to_word	comp_def	Lookup	wordLang	2
 data_to_word	comp_def	Move	dataLang,wordLang
 data_to_word	comp_def	Op	wordLang	1
 data_to_word	comp_def	Raise	dataLang,wordLang
 data_to_word	comp_def	Return	dataLang,wordLang
-data_to_word	comp_def	Seq	dataLang,wordLang,wordLang
-data_to_word	comp_def	Skip	dataLang,wordLang,wordLang,wordLang
 data_to_word	comp_def	Sub	asm	1
 data_to_word	comp_def	Tick	dataLang,wordLang
 data_to_word	comp_def	assign	data_to_word	1
@@ -45485,6 +46065,16 @@ data_to_word	force_thunk_def	Skip	wordLang	1
 data_to_word	force_thunk_def	Test	asm	1
 data_to_word	force_thunk_def	Var	wordLang	6
 data_to_word	force_thunk_def	list_Seq	data_to_word	3
+data_to_word	fp_bop_inst	FP_Add	fpSem
+data_to_word	fp_bop_inst	FP_Div	fpSem
+data_to_word	fp_bop_inst	FP_Mul	fpSem
+data_to_word	fp_bop_inst	FP_Sub	fpSem
+data_to_word	fp_bop_inst_def	FP_Add	fpSem	1
+data_to_word	fp_bop_inst_def	FP_Div	fpSem	1
+data_to_word	fp_bop_inst_def	FP_Mul	fpSem	1
+data_to_word	fp_bop_inst_def	FP_Sub	fpSem	1
+data_to_word	fp_uop_inst	FP_Sqrt	fpSem
+data_to_word	fp_uop_inst_def	FP_Sqrt	fpSem	1
 data_to_word	gc_kind_Axiom	None	data_to_word	1
 data_to_word	gc_kind_Axiom	Simple	data_to_word	1
 data_to_word	gc_kind_case	None	data_to_word
@@ -45816,7 +46406,6 @@ displayLang	display_to_json_def	Tuple	displayLang	1
 displayLang	display_to_json_def	strlit	mlstring$implode
 displayLang	display_to_json_def_primitive	Bool	jsonLang	1
 displayLang	display_to_json_def_primitive	List	displayLang	2
-displayLang	display_to_json_def_primitive	String	jsonLang,displayLang,jsonLang
 displayLang	display_to_json_def_primitive	Tuple	displayLang	2
 displayLang	display_to_json_def_primitive	strlit	mlstring$implode
 displayLang	display_to_json_ind	List	displayLang	1
@@ -47585,7 +48174,6 @@ flatSem	flat_to_v_def_primitive	Conv	flatSem	3
 flatSem	flat_to_v_def_primitive	Litv	flatSem,semanticPrimitives
 flatSem	flat_to_v_def_primitive	Loc	flatSem	1
 flatSem	flat_to_v_def_primitive	Recclosure	flatSem	1
-flatSem	flat_to_v_def_primitive	Vectorv	semanticPrimitives,semanticPrimitives,semanticPrimitives,semanticPrimitives,flatSem,semanticPrimitives
 flatSem	flat_to_v_def_primitive	v_CASE	flatSem	1
 flatSem	flat_to_v_ind	Closure	flatSem	1
 flatSem	flat_to_v_ind	Conv	flatSem	1
@@ -47998,7 +48586,6 @@ flatSem	v_to_flat_def_primitive	Env	semanticPrimitives	1
 flatSem	v_to_flat_def_primitive	Litv	semanticPrimitives,flatSem
 flatSem	v_to_flat_def_primitive	Loc	semanticPrimitives	1
 flatSem	v_to_flat_def_primitive	Recclosure	semanticPrimitives	1
-flatSem	v_to_flat_def_primitive	Vectorv	flatSem,flatSem,flatSem,flatSem,semanticPrimitives,flatSem,flatSem
 flatSem	v_to_flat_def_primitive	v_CASE	semanticPrimitives	1
 flatSem	v_to_flat_ind	Closure	semanticPrimitives	1
 flatSem	v_to_flat_ind	Conv	semanticPrimitives	1
@@ -48751,6 +49338,11 @@ flat_to_clos	compile_arith	CharT	ast
 flat_to_clos	compile_arith	Cons	closLang
 flat_to_clos	compile_arith	Const	closLang
 flat_to_clos	compile_arith	Equal	closLang
+flat_to_clos	compile_arith	FP_Add	fpSem
+flat_to_clos	compile_arith	FP_Div	fpSem
+flat_to_clos	compile_arith	FP_Mul	fpSem
+flat_to_clos	compile_arith	FP_Sqrt	fpSem
+flat_to_clos	compile_arith	FP_Sub	fpSem
 flat_to_clos	compile_arith	If	closLang
 flat_to_clos	compile_arith	IntT	ast
 flat_to_clos	compile_arith	Let	closLang
@@ -48765,27 +49357,27 @@ flat_to_clos	compile_arith	WordT	ast
 flat_to_clos	compile_arith	amp	=int_of_num
 flat_to_clos	compile_arith	arith_CASE	ast
 flat_to_clos	compile_arith_def	Abs	ast	3
-flat_to_clos	compile_arith_def	Add	ast,closLang,ast,backend_common,ast
 flat_to_clos	compile_arith_def	And	ast	3
 flat_to_clos	compile_arith_def	CharT	ast	1
 flat_to_clos	compile_arith_def	Cons	closLang	2
 flat_to_clos	compile_arith_def	Const	closLang	2
-flat_to_clos	compile_arith_def	Div	ast,closLang,ast,ast
 flat_to_clos	compile_arith_def	Equal	closLang	2
+flat_to_clos	compile_arith_def	FP_Add	fpSem	1
+flat_to_clos	compile_arith_def	FP_Div	fpSem	1
+flat_to_clos	compile_arith_def	FP_Mul	fpSem	1
+flat_to_clos	compile_arith_def	FP_Sqrt	fpSem	1
+flat_to_clos	compile_arith_def	FP_Sub	fpSem	1
 flat_to_clos	compile_arith_def	If	closLang	2
 flat_to_clos	compile_arith_def	IntT	ast	1
 flat_to_clos	compile_arith_def	Let	closLang	25
-flat_to_clos	compile_arith_def	Mod	ast,closLang,ast,ast
 flat_to_clos	compile_arith_def	Mul	ast	3
 flat_to_clos	compile_arith_def	None	backend_common	46
 flat_to_clos	compile_arith_def	Not	ast	3
 flat_to_clos	compile_arith_def	Op	closLang	25
 flat_to_clos	compile_arith_def	Or	ast	3
 flat_to_clos	compile_arith_def	Raise	closLang	2
-flat_to_clos	compile_arith_def	Sub	ast,closLang,ast,backend_common,ast
 flat_to_clos	compile_arith_def	Var	closLang	29
 flat_to_clos	compile_arith_def	WordT	ast	1
-flat_to_clos	compile_arith_def	Xor	ast,ast,backend_common,ast
 flat_to_clos	compile_arith_def	amp	=int_of_num
 flat_to_clos	compile_arith_def	arith_CASE	ast	3
 flat_to_clos	compile_decs	bvi_let_compile	flat_to_clos$compile
@@ -48896,8 +49488,6 @@ flat_to_clos	compile_op_def	CharT	ast	5
 flat_to_clos	compile_op_def	ConfigGC	ast,closLang
 flat_to_clos	compile_op_def	Cons	closLang	10
 flat_to_clos	compile_op_def	Const	closLang	8
-flat_to_clos	compile_op_def	El	closLang,closLang,closLang,closLang,flatLang,closLang
-flat_to_clos	compile_op_def	Equal	closLang,ast,closLang,closLang,ast,closLang,closLang,ast
 flat_to_clos	compile_op_def	Eval	ast	1
 flat_to_clos	compile_op_def	FFI	ast,closLang
 flat_to_clos	compile_op_def	Global	closLang	1
@@ -49123,6 +49713,76 @@ flat_to_clos	join_strings	concat	mlstring
 flat_to_clos	join_strings	strlit	mlstring$implode
 flat_to_clos	join_strings_def	concat	mlstring	1
 flat_to_clos	join_strings_def	strlit	mlstring$implode
+fpSem	datatype_fp_bop	FP_Add	fpSem	1
+fpSem	datatype_fp_bop	FP_Div	fpSem	1
+fpSem	datatype_fp_bop	FP_Mul	fpSem	1
+fpSem	datatype_fp_bop	FP_Sub	fpSem	1
+fpSem	datatype_fp_uop	FP_Sqrt	fpSem	1
+fpSem	fp_bop2num_thm	FP_Add	fpSem	1
+fpSem	fp_bop2num_thm	FP_Div	fpSem	1
+fpSem	fp_bop2num_thm	FP_Mul	fpSem	1
+fpSem	fp_bop2num_thm	FP_Sub	fpSem	1
+fpSem	fp_bop_Axiom	FP_Add	fpSem	1
+fpSem	fp_bop_Axiom	FP_Div	fpSem	1
+fpSem	fp_bop_Axiom	FP_Mul	fpSem	1
+fpSem	fp_bop_Axiom	FP_Sub	fpSem	1
+fpSem	fp_bop_CASE	FP_Add	fpSem	1
+fpSem	fp_bop_CASE	FP_Div	fpSem	1
+fpSem	fp_bop_CASE	FP_Mul	fpSem	1
+fpSem	fp_bop_CASE	FP_Sub	fpSem	1
+fpSem	fp_bop_case	FP_Add	fpSem
+fpSem	fp_bop_case	FP_Div	fpSem
+fpSem	fp_bop_case	FP_Mul	fpSem
+fpSem	fp_bop_case	FP_Sub	fpSem
+fpSem	fp_bop_case_cong	FP_Add	fpSem	3
+fpSem	fp_bop_case_cong	FP_Div	fpSem	3
+fpSem	fp_bop_case_cong	FP_Mul	fpSem	3
+fpSem	fp_bop_case_cong	FP_Sub	fpSem	3
+fpSem	fp_bop_case_def	FP_Add	fpSem	5
+fpSem	fp_bop_case_def	FP_Div	fpSem	5
+fpSem	fp_bop_case_def	FP_Mul	fpSem	5
+fpSem	fp_bop_case_def	FP_Sub	fpSem	5
+fpSem	fp_bop_case_eq	FP_Add	fpSem	2
+fpSem	fp_bop_case_eq	FP_Div	fpSem	2
+fpSem	fp_bop_case_eq	FP_Mul	fpSem	2
+fpSem	fp_bop_case_eq	FP_Sub	fpSem	2
+fpSem	fp_bop_comp	FP_Add	fpSem
+fpSem	fp_bop_comp	FP_Div	fpSem
+fpSem	fp_bop_comp	FP_Mul	fpSem
+fpSem	fp_bop_comp	FP_Sub	fpSem
+fpSem	fp_bop_comp_def	FP_Add	fpSem	1
+fpSem	fp_bop_comp_def	FP_Div	fpSem	1
+fpSem	fp_bop_comp_def	FP_Mul	fpSem	1
+fpSem	fp_bop_comp_def	FP_Sub	fpSem	1
+fpSem	fp_bop_distinct	FP_Add	fpSem	3
+fpSem	fp_bop_distinct	FP_Div	fpSem	3
+fpSem	fp_bop_distinct	FP_Mul	fpSem	3
+fpSem	fp_bop_distinct	FP_Sub	fpSem	3
+fpSem	fp_bop_induction	FP_Add	fpSem	1
+fpSem	fp_bop_induction	FP_Div	fpSem	1
+fpSem	fp_bop_induction	FP_Mul	fpSem	1
+fpSem	fp_bop_induction	FP_Sub	fpSem	1
+fpSem	fp_bop_nchotomy	FP_Add	fpSem	1
+fpSem	fp_bop_nchotomy	FP_Div	fpSem	1
+fpSem	fp_bop_nchotomy	FP_Mul	fpSem	1
+fpSem	fp_bop_nchotomy	FP_Sub	fpSem	1
+fpSem	fp_uop2num_thm	FP_Sqrt	fpSem	1
+fpSem	fp_uop_Axiom	FP_Sqrt	fpSem	1
+fpSem	fp_uop_CASE	FP_Sqrt	fpSem	1
+fpSem	fp_uop_case	FP_Sqrt	fpSem
+fpSem	fp_uop_case_cong	FP_Sqrt	fpSem	3
+fpSem	fp_uop_case_def	FP_Sqrt	fpSem	4
+fpSem	fp_uop_case_eq	FP_Sqrt	fpSem	2
+fpSem	fp_uop_comp	FP_Sqrt	fpSem
+fpSem	fp_uop_comp_def	FP_Sqrt	fpSem	1
+fpSem	fp_uop_distinct	FP_Sqrt	fpSem	2
+fpSem	fp_uop_induction	FP_Sqrt	fpSem	1
+fpSem	fp_uop_nchotomy	FP_Sqrt	fpSem	1
+fpSem	num2fp_bop_thm	FP_Add	fpSem	1
+fpSem	num2fp_bop_thm	FP_Div	fpSem	1
+fpSem	num2fp_bop_thm	FP_Mul	fpSem	1
+fpSem	num2fp_bop_thm	FP_Sub	fpSem	1
+fpSem	num2fp_uop_thm	FP_Sqrt	fpSem	1
 fromSexp	arithsexp	Abs	ast
 fromSexp	arithsexp	Add	ast
 fromSexp	arithsexp	And	ast
@@ -53012,16 +53672,11 @@ labSem	evaluate	reg_imm	labSem
 labSem	evaluate	upd_pc	labSem
 labSem	evaluate	upd_reg	labSem
 labSem	evaluate	word_cmp	wordSem
-labSem	evaluate_def	Call	asm,labLang
 labSem	evaluate_def	Error	targetSem	36
 labSem	evaluate_def	ExtCall	ffi	2
-labSem	evaluate_def	Halt	targetSem,targetSem,labLang,targetSem,targetSem
 labSem	evaluate_def	Inst	asm	1
 labSem	evaluate_def	Install	labLang	1
-labSem	evaluate_def	Jump	asm,labLang
-labSem	evaluate_def	JumpCmp	asm,labLang
 labSem	evaluate_def	Label	labLang	1
-labSem	evaluate_def	Loc	wordLang,asm,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang
 labSem	evaluate_def	LocValue	labLang	1
 labSem	evaluate_def	Success	ffi	1
 labSem	evaluate_def	TimeOut	targetSem	1
@@ -53066,16 +53721,11 @@ labSem	evaluate_def	reg_imm	labSem	1
 labSem	evaluate_def	upd_pc	labSem	4
 labSem	evaluate_def	upd_reg	labSem	2
 labSem	evaluate_def	word_cmp	wordSem	1
-labSem	evaluate_def_primitive	Call	labLang,asm,labLang
 labSem	evaluate_def_primitive	Error	targetSem	36
 labSem	evaluate_def_primitive	ExtCall	ffi	4
-labSem	evaluate_def_primitive	Halt	targetSem,targetSem,labLang,targetSem,targetSem
 labSem	evaluate_def_primitive	Inst	asm	2
 labSem	evaluate_def_primitive	Install	labLang	2
-labSem	evaluate_def_primitive	Jump	labLang,asm,labLang
-labSem	evaluate_def_primitive	JumpCmp	labLang,labLang,asm,labLang
 labSem	evaluate_def_primitive	Label	labLang	1
-labSem	evaluate_def_primitive	Loc	wordLang,wordLang,wordLang,wordLang,wordLang,asm,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang
 labSem	evaluate_def_primitive	LocValue	labLang	2
 labSem	evaluate_def_primitive	Success	ffi	1
 labSem	evaluate_def_primitive	TimeOut	targetSem	1
@@ -56763,6 +57413,8 @@ ml_monad_translator	ArrowP_def	fld_refs_fupd	semanticPrimitives$state
 ml_monad_translator	Bind_list_to_write	fld_c_fupd	semanticPrimitives$sem_env
 ml_monad_translator	Bind_list_to_write	fld_v_fupd	semanticPrimitives$sem_env
 ml_monad_translator	Bind_list_to_write	write	ml_prog	1
+ml_monad_translator	EQ	EQ	ml_monad_translator
+ml_monad_translator	EQ_def	EQ	ml_monad_translator	1
 ml_monad_translator	EXC_TYPE_aux	Conv	semanticPrimitives
 ml_monad_translator	EXC_TYPE_aux	strlit	mlstring$implode
 ml_monad_translator	EXC_TYPE_aux_def	Conv	semanticPrimitives	2
@@ -56924,6 +57576,7 @@ ml_monad_translator	EvalM_write_heap	one	*lib*	1
 ml_monad_translator	EvalSt	evaluate	evaluate
 ml_monad_translator	EvalSt	fld_clock_fupd	semanticPrimitives$state
 ml_monad_translator	EvalSt_Alloc	App	ast	1
+ml_monad_translator	EvalSt_Alloc	EQ	ml_monad_translator	1
 ml_monad_translator	EvalSt_Alloc	Eval	ml_translator	2
 ml_monad_translator	EvalSt_Alloc	Let	ast	1
 ml_monad_translator	EvalSt_Alloc	Litv	semanticPrimitives	1
@@ -56931,6 +57584,7 @@ ml_monad_translator	EvalSt_Alloc	amp	=int_of_num
 ml_monad_translator	EvalSt_Alloc	write	ml_prog	1
 ml_monad_translator	EvalSt_AllocEmpty	App	ast	2
 ml_monad_translator	EvalSt_AllocEmpty	Con	ast	1
+ml_monad_translator	EvalSt_AllocEmpty	EQ	ml_monad_translator	1
 ml_monad_translator	EvalSt_AllocEmpty	Let	ast	1
 ml_monad_translator	EvalSt_AllocEmpty	write	ml_prog	1
 ml_monad_translator	EvalSt_Let_Fun	Closure	semanticPrimitives	1
@@ -58363,6 +59017,16 @@ ml_translator	evaluate_match_MAP	Pvar	ast	1
 ml_translator	evaluate_no_change_refs	evaluate	evaluate	1
 ml_translator	evaluate_no_change_refs	fld_refs	semanticPrimitives$state
 ml_translator	explode_eq	strlit	mlstring$implode
+ml_translator	float64_add	FP_Add	fpSem
+ml_translator	float64_add_def	FP_Add	fpSem	1
+ml_translator	float64_div	FP_Div	fpSem
+ml_translator	float64_div_def	FP_Div	fpSem	1
+ml_translator	float64_mul	FP_Mul	fpSem
+ml_translator	float64_mul_def	FP_Mul	fpSem	1
+ml_translator	float64_sqrt	FP_Sqrt	fpSem
+ml_translator	float64_sqrt_def	FP_Sqrt	fpSem	1
+ml_translator	float64_sub	FP_Sub	fpSem
+ml_translator	float64_sub_def	FP_Sub	fpSem	1
 ml_translator	force_gc_to_run	one	*lib*
 ml_translator	force_gc_to_run_def	one	*lib*	1
 ml_translator	good_cons_env	Pvar	ast
@@ -59508,6 +60172,7 @@ mlprettyprinter	pp_word8_def	strlit	mlstring$implode
 mlprettyprinter	pp_word8array	strlit	mlstring$implode
 mlprettyprinter	pp_word8array_def	strlit	mlstring$implode
 mlrat	inv_div	amp	=real_of_num
+mlrat	inv_div	inv	*lib*	1
 mlrat	rat_of_int_eq	Num	*lib*	2
 mlrat	rat_of_int_eq_num	amp	=int_of_num
 mlrat	rational_of_num	amp	=int_of_num
@@ -59517,6 +60182,7 @@ mlrat	real_of_int_div_eq	amp	=real_of_num
 mlrat	real_of_rat	amp	=real_of_num
 mlrat	real_of_rat_def	amp	=real_of_num
 mlrat	real_of_rat_int	amp	=real_of_num
+mlrat	real_of_rat_inv	inv	*lib*	1
 mlrat	real_to_rational	Num	*lib*
 mlrat	real_to_rational	amp	=real_of_num
 mlrat	real_to_rational_def	Num	*lib*	1
@@ -66967,13 +67633,23 @@ presLang	flat_to_display_ind	Mat	flatLang	1
 presLang	flat_to_display_ind	Raise	flatLang	1
 presLang	flat_to_strs	strlit	mlstring$implode
 presLang	flat_to_strs_def	strlit	mlstring$implode
+presLang	fp_bop_to_display	FP_Add	fpSem
+presLang	fp_bop_to_display	FP_Div	fpSem
+presLang	fp_bop_to_display	FP_Mul	fpSem
+presLang	fp_bop_to_display	FP_Sub	fpSem
 presLang	fp_bop_to_display	strlit	mlstring$implode
+presLang	fp_bop_to_display_def	FP_Add	fpSem	1
+presLang	fp_bop_to_display_def	FP_Div	fpSem	1
+presLang	fp_bop_to_display_def	FP_Mul	fpSem	1
+presLang	fp_bop_to_display_def	FP_Sub	fpSem	1
 presLang	fp_bop_to_display_def	strlit	mlstring$implode
 presLang	fp_cmp_to_display	strlit	mlstring$implode
 presLang	fp_cmp_to_display_def	strlit	mlstring$implode
 presLang	fp_top_to_display	strlit	mlstring$implode
 presLang	fp_top_to_display_def	strlit	mlstring$implode
+presLang	fp_uop_to_display	FP_Sqrt	fpSem
 presLang	fp_uop_to_display	strlit	mlstring$implode
+presLang	fp_uop_to_display_def	FP_Sqrt	fpSem	1
 presLang	fp_uop_to_display_def	strlit	mlstring$implode
 presLang	id_to_display	String	displayLang
 presLang	id_to_display	strlit	mlstring$implode
@@ -67640,6 +68316,122 @@ primTypes	prim_tenv_def	fld_v_fupd	typeSystem$type_env
 primTypes	prim_tenv_def	strlit	mlstring$implode
 primTypes	prim_types_program	strlit	mlstring$implode
 primTypes	prim_types_program_def	strlit	mlstring$implode
+rat	ABS_RATFRAC_DIV	amp	=int_of_num
+rat	ABS_RATFRAC_DIV	numerals	=int
+rat	ABS_RATFRAC_RATND	amp	=int_of_num
+rat	FRAC_MINV_EQUIV	amp	=int_of_num
+rat	FRAC_MINV_EQUIV	numerals	=int
+rat	INT_MOD_MUL	amp	=int_of_num
+rat	INT_MOD_MUL	numerals	=int
+rat	NUM_NZERO	Num	*lib*	2
+rat	NUM_NZERO	amp	=int_of_num
+rat	NUM_POSINT_EXISTS_SUC	amp	=int_of_num
+rat	NUM_POSINT_EXISTS_SUC	numerals	=int
+rat	RATND_RAT_OF_NUM	amp	=int_of_num
+rat	RATND_THM	amp	=int_of_num
+rat	RATND_of_coprimes	amp	=int_of_num
+rat	RATND_of_coprimes'	amp	=int_of_num
+rat	RATND_suff_eq	Num	*lib*	1
+rat	RATN_EQ0	amp	=int_of_num
+rat	RATN_SIGN	amp	=int_of_num
+rat	RAT_0LEQ_NMR	amp	=int_of_num
+rat	RAT_0LES_NMR	amp	=int_of_num
+rat	RAT_AINV_EQ_NUM	amp	=int_of_num
+rat	RAT_CONS_TO_NUM	amp	=int_of_num
+rat	RAT_CONS_TO_NUM	numerals	=int
+rat	RAT_DIV_CALCULATE	amp	=int_of_num
+rat	RAT_DIV_CALCULATE	numerals	=int
+rat	RAT_DIV_CONG	amp	=int_of_num
+rat	RAT_DIV_CONG	numerals	=int
+rat	RAT_DIV_CONG1	amp	=int_of_num
+rat	RAT_DIV_CONG1	numerals	=int
+rat	RAT_DIV_CONG2	amp	=int_of_num
+rat	RAT_DIV_CONG2	numerals	=int
+rat	RAT_EQ0_NMR	amp	=int_of_num
+rat	RAT_EQUIV_ALT	amp	=int_of_num
+rat	RAT_EQUIV_ALT	numerals	=int
+rat	RAT_EQUIV_NMR_GTZ_IFF	amp	=int_of_num
+rat	RAT_EQUIV_NMR_GTZ_IFF	numerals	=int
+rat	RAT_EQUIV_NMR_LTZ_IFF	amp	=int_of_num
+rat	RAT_EQUIV_NMR_LTZ_IFF	numerals	=int
+rat	RAT_EQUIV_NMR_Z_IFF	amp	=int_of_num
+rat	RAT_EQUIV_NMR_Z_IFF	numerals	=int
+rat	RAT_EXP_0	amp	=int_of_num
+rat	RAT_EXP_ADD	amp	=int_of_num
+rat	RAT_EXP_CALCULATE	amp	=int_of_num
+rat	RAT_EXP_DIV	amp	=int_of_num
+rat	RAT_EXP_LT	amp	=int_of_num
+rat	RAT_EXP_MINUS1	amp	=int_of_num
+rat	RAT_EXP_MUL	amp	=int_of_num
+rat	RAT_EXP_NEG	amp	=int_of_num
+rat	RAT_EXP_NEG_INT	amp	=int_of_num
+rat	RAT_EXP_NUM	amp	=int_of_num
+rat	RAT_EXP_PROD	amp	=int_of_num
+rat	RAT_EXP_TO_0	amp	=int_of_num
+rat	RAT_LEQ0_NMR	amp	=int_of_num
+rat	RAT_LES0_NMR	amp	=int_of_num
+rat	RAT_MINV_CALCULATE	amp	=int_of_num
+rat	RAT_MINV_CALCULATE	numerals	=int
+rat	RAT_MINV_CONG	amp	=int_of_num
+rat	RAT_MINV_CONG	numerals	=int
+rat	RAT_NMREQ0_CONG	amp	=int_of_num
+rat	RAT_NMREQ0_CONG	numerals	=int
+rat	RAT_NMRGT0_CONG	amp	=int_of_num
+rat	RAT_NMRGT0_CONG	numerals	=int
+rat	RAT_NMRLT0_CONG	amp	=int_of_num
+rat	RAT_NMRLT0_CONG	numerals	=int
+rat	RAT_NMR_Z_IFF_EQUIV	amp	=int_of_num
+rat	RAT_NMR_Z_IFF_EQUIV	numerals	=int
+rat	RAT_OF_INT_CALCULATE	amp	=int_of_num
+rat	RAT_OF_INT_CALCULATE	numerals	=int
+rat	RAT_OF_NUM_CALCULATE	amp	=int_of_num
+rat	RAT_OF_NUM_CALCULATE	numerals	=int
+rat	RAT_SAVE_MINV	Num	*lib*	1
+rat	RAT_SAVE_MINV	amp	=int_of_num
+rat	RAT_SAVE_NUM	amp	=int_of_num
+rat	RAT_SAVE_TO_CONS	amp	=int_of_num
+rat	RAT_SAVE_TO_CONS	numerals	=int
+rat	RAT_SGN_0	amp	=int_of_num
+rat	RAT_SGN_CLAUSES	amp	=int_of_num
+rat	RAT_SGN_COMPLEMENT	amp	=int_of_num
+rat	RAT_SGN_COMPLEMENT	numerals	=int
+rat	RAT_SGN_EQ0	amp	=int_of_num
+rat	RAT_SGN_NEG	amp	=int_of_num
+rat	RAT_SGN_NUM_BITs	amp	=int_of_num
+rat	RAT_SGN_NUM_COND	amp	=int_of_num
+rat	RAT_SGN_POS	amp	=int_of_num
+rat	RAT_SGN_TOTAL	amp	=int_of_num
+rat	RAT_SGN_TOTAL	numerals	=int
+rat	div_gcd	Num	*lib*
+rat	div_gcd	amp	=int_of_num
+rat	div_gcd	div_gcd	rat
+rat	div_gcd_correct	div_gcd	rat	1
+rat	div_gcd_def	Num	*lib*	1
+rat	div_gcd_def	amp	=int_of_num
+rat	div_gcd_def	div_gcd	rat	1
+rat	div_gcd_reduces	Num	*lib*	1
+rat	div_gcd_reduces	amp	=int_of_num
+rat	div_gcd_reduces	div_gcd	rat	1
+rat	frac_dnm_EQ0	amp	=int_of_num
+rat	frac_dnm_EQ0	numerals	=int
+rat	gcd_RATND	Num	*lib*	1
+rat	rat_exp	Num	*lib*
+rat	rat_exp	amp	=int_of_num
+rat	rat_exp_def	Num	*lib*	2
+rat	rat_exp_def	amp	=int_of_num
+rat	rat_exp_def	numerals	=int
+rat	rat_les	amp	=int_of_num
+rat	rat_les_def	amp	=int_of_num
+rat	rat_les_def	numerals	=int
+rat	rat_of_int	Num	*lib*
+rat	rat_of_int	amp	=int_of_num
+rat	rat_of_int_EQN	amp	=int_of_num
+rat	rat_of_int_def	Num	*lib*	2
+rat	rat_of_int_def	amp	=int_of_num
+rat	rat_of_int_def	numerals	=int
+rat	rat_of_int_of_num	amp	=int_of_num
+rat	rep_rat_of_int	amp	=int_of_num
+rat	rep_rat_of_int	numerals	=int
 reg_alloc	EXISTS_ira_state	fld_adj_ls_fupd	reg_alloc$ira_state
 reg_alloc	EXISTS_ira_state	fld_avail_moves_wl_fupd	reg_alloc$ira_state
 reg_alloc	EXISTS_ira_state	fld_coalesced_fupd	reg_alloc$ira_state
@@ -72473,7 +73265,6 @@ stackSem	inst_clock	inst	stackSem	1
 stackSem	inst_def	Add	asm	6
 stackSem	inst_def	AddCarry	asm	1
 stackSem	inst_def	Arith	asm	1
-stackSem	inst_def	Const	asm,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang
 stackSem	inst_def	Div	asm	1
 stackSem	inst_def	Load	asm	1
 stackSem	inst_def	Load32	asm	1
@@ -74876,21 +75667,18 @@ stack_to_lab	flatten_def	FFI	stackLang	1
 stack_to_lab	flatten_def	Get	stackLang	1
 stack_to_lab	flatten_def	Halt	stackLang,labLang
 stack_to_lab	flatten_def	If	stackLang	1
-stack_to_lab	flatten_def	Inst	stackLang,asm,asm
 stack_to_lab	flatten_def	Install	stackLang,labLang
 stack_to_lab	flatten_def	Jump	labLang	6
 stack_to_lab	flatten_def	JumpCmp	labLang	6
 stack_to_lab	flatten_def	Lab	labLang	16
 stack_to_lab	flatten_def	Label	labLang	14
 stack_to_lab	flatten_def	List	misc	49
-stack_to_lab	flatten_def	LocValue	labLang,labLang,stackLang,labLang,labLang
 stack_to_lab	flatten_def	Loop	stackLang	1
 stack_to_lab	flatten_def	OpCurrHeap	stackLang	1
 stack_to_lab	flatten_def	Raise	stackLang	1
 stack_to_lab	flatten_def	Return	stackLang	1
 stack_to_lab	flatten_def	Seq	stackLang	1
 stack_to_lab	flatten_def	Set	stackLang	1
-stack_to_lab	flatten_def	Skip	stackLang,stackLang,stackLang,stackLang,stackLang,asm
 stack_to_lab	flatten_def	StoreConsts	stackLang	1
 stack_to_lab	flatten_def	Tick	stackLang	1
 stack_to_lab	flatten_def	find_lab	stack_to_lab	2
@@ -77415,6 +78203,103 @@ tokens	token_size_def	LexErrorT	tokens	1
 tokens	token_size_def	StarT	tokens	1
 tokens	token_size_def	WordT	tokens	1
 tokens	token_size_def	token_size	tokens	68
+toto	ListOrd_THM	Equal	ternaryComparisons$EQUAL
+toto	ListOrd_THM	Greater	ternaryComparisons$GREATER
+toto	ListOrd_THM	Less	ternaryComparisons$LESS
+toto	NOT_EQ_LESS_IMP	Less	ternaryComparisons$LESS
+toto	StrongLinearOrder_of_TO	Equal	ternaryComparisons$EQUAL
+toto	StrongLinearOrder_of_TO	Greater	ternaryComparisons$GREATER
+toto	StrongLinearOrder_of_TO	Less	ternaryComparisons$LESS
+toto	Strong_toto_inv	inv	*lib*	1
+toto	TO_antisym	Greater	ternaryComparisons$GREATER
+toto	TO_antisym	Less	ternaryComparisons$LESS
+toto	TO_cpn_eqn	Equal	ternaryComparisons$EQUAL
+toto	TO_cpn_eqn	Greater	ternaryComparisons$GREATER
+toto	TO_cpn_eqn	Less	ternaryComparisons$LESS
+toto	TO_equal_eq	Equal	ternaryComparisons$EQUAL
+toto	TO_inv_Ord	inv	*lib*	1
+toto	TO_of_LinearOrder	Equal	ternaryComparisons$EQUAL
+toto	TO_of_LinearOrder	Greater	ternaryComparisons$GREATER
+toto	TO_of_LinearOrder	Less	ternaryComparisons$LESS
+toto	TO_of_greater_ler	Greater	ternaryComparisons$GREATER
+toto	TO_of_less_rel	Less	ternaryComparisons$LESS
+toto	TO_refl	Equal	ternaryComparisons$EQUAL
+toto	TotOrd	Equal	ternaryComparisons$EQUAL
+toto	TotOrd	Greater	ternaryComparisons$GREATER
+toto	TotOrd	Less	ternaryComparisons$LESS
+toto	WeakLinearOrder_of_TO	Equal	ternaryComparisons$EQUAL
+toto	WeakLinearOrder_of_TO	Greater	ternaryComparisons$GREATER
+toto	WeakLinearOrder_of_TO	Less	ternaryComparisons$LESS
+toto	Weak_toto_inv	inv	*lib*	1
+toto	all_cpn_distinct	Equal	ternaryComparisons$EQUAL
+toto	all_cpn_distinct	Greater	ternaryComparisons$GREATER
+toto	all_cpn_distinct	Less	ternaryComparisons$LESS
+toto	aplextoto	Equal	ternaryComparisons$EQUAL
+toto	aplextoto	Greater	ternaryComparisons$GREATER
+toto	aplextoto	Less	ternaryComparisons$LESS
+toto	aplistoto	Equal	ternaryComparisons$EQUAL
+toto	aplistoto	Greater	ternaryComparisons$GREATER
+toto	aplistoto	Less	ternaryComparisons$LESS
+toto	charOrd_eq_lem	Equal	ternaryComparisons$EQUAL
+toto	charOrd_gt_lem	Greater	ternaryComparisons$GREATER
+toto	charOrd_lt_lem	Less	ternaryComparisons$LESS
+toto	lexTO_ALT	Equal	ternaryComparisons$EQUAL
+toto	lexTO_ALT	Greater	ternaryComparisons$GREATER
+toto	lexTO_ALT	Less	ternaryComparisons$LESS
+toto	lexTO_thm	Equal	ternaryComparisons$EQUAL
+toto	lexTO_thm	Greater	ternaryComparisons$GREATER
+toto	lexTO_thm	Less	ternaryComparisons$LESS
+toto	num_dtOrd	Equal	ternaryComparisons$EQUAL
+toto	num_dtOrd	Greater	ternaryComparisons$GREATER
+toto	num_dtOrd	Less	ternaryComparisons$LESS
+toto	numeralOrd	Equal	ternaryComparisons$EQUAL
+toto	numeralOrd	Greater	ternaryComparisons$GREATER
+toto	numeralOrd	Less	ternaryComparisons$LESS
+toto	pre_aplextoto	Equal	ternaryComparisons$EQUAL
+toto	pre_aplextoto	Greater	ternaryComparisons$GREATER
+toto	pre_aplextoto	Less	ternaryComparisons$LESS
+toto	qk_numeralOrd	Equal	ternaryComparisons$EQUAL
+toto	qk_numeralOrd	Greater	ternaryComparisons$GREATER
+toto	qk_numeralOrd	Less	ternaryComparisons$LESS
+toto	totoEEtrans	Equal	ternaryComparisons$EQUAL
+toto	totoELtrans	Equal	ternaryComparisons$EQUAL
+toto	totoELtrans	Less	ternaryComparisons$LESS
+toto	totoGGtrans	Greater	ternaryComparisons$GREATER
+toto	totoGGtrans	Less	ternaryComparisons$LESS
+toto	totoGLtrans	Greater	ternaryComparisons$GREATER
+toto	totoGLtrans	Less	ternaryComparisons$LESS
+toto	totoLEtrans	Equal	ternaryComparisons$EQUAL
+toto	totoLEtrans	Less	ternaryComparisons$LESS
+toto	totoLGtrans	Greater	ternaryComparisons$GREATER
+toto	totoLGtrans	Less	ternaryComparisons$LESS
+toto	totoLLtrans	Less	ternaryComparisons$LESS
+toto	toto_antisym	Greater	ternaryComparisons$GREATER
+toto	toto_antisym	Less	ternaryComparisons$LESS
+toto	toto_cpn_eqn	Equal	ternaryComparisons$EQUAL
+toto	toto_cpn_eqn	Greater	ternaryComparisons$GREATER
+toto	toto_cpn_eqn	Less	ternaryComparisons$LESS
+toto	toto_equal_eq	Equal	ternaryComparisons$EQUAL
+toto	toto_equal_imp	Equal	ternaryComparisons$EQUAL
+toto	toto_equal_imp_eq	Equal	ternaryComparisons$EQUAL
+toto	toto_equal_sym	Equal	ternaryComparisons$EQUAL
+toto	toto_glneq	Greater	ternaryComparisons$GREATER
+toto	toto_glneq	Less	ternaryComparisons$LESS
+toto	toto_not_less_refl	Less	ternaryComparisons$LESS
+toto	toto_refl	Equal	ternaryComparisons$EQUAL
+toto	toto_swap	Equal	ternaryComparisons$EQUAL
+toto	toto_swap	Greater	ternaryComparisons$GREATER
+toto	toto_swap	Less	ternaryComparisons$LESS
+toto	toto_swap_cases	Equal	ternaryComparisons$EQUAL
+toto	toto_swap_cases	Greater	ternaryComparisons$GREATER
+toto	toto_swap_cases	Less	ternaryComparisons$LESS
+toto	toto_thm	Equal	ternaryComparisons$EQUAL
+toto	toto_thm	Greater	ternaryComparisons$GREATER
+toto	toto_thm	Less	ternaryComparisons$LESS
+toto	toto_trans_less	Equal	ternaryComparisons$EQUAL
+toto	toto_trans_less	Greater	ternaryComparisons$GREATER
+toto	toto_trans_less	Less	ternaryComparisons$LESS
+toto	toto_unequal_imp	Greater	ternaryComparisons$GREATER
+toto	toto_unequal_imp	Less	ternaryComparisons$LESS
 typeDecToPP	con_x_i_pat	Pcon	ast
 typeDecToPP	con_x_i_pat	Pvar	ast
 typeDecToPP	con_x_i_pat	amp	=int_of_num
@@ -80682,7 +81567,6 @@ wordSem	inst_clock	inst	wordSem	1
 wordSem	inst_def	Add	asm	6
 wordSem	inst_def	AddCarry	asm	1
 wordSem	inst_def	Arith	asm	1
-wordSem	inst_def	Const	asm,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang,wordLang
 wordSem	inst_def	Div	asm	1
 wordSem	inst_def	Load	asm	1
 wordSem	inst_def	Load32	asm	1
@@ -82574,7 +83458,6 @@ word_alloc	get_writes_def_primitive	Return	wordLang	1
 word_alloc	get_writes_def_primitive	Seq	wordLang	1
 word_alloc	get_writes_def_primitive	Set	wordLang	1
 word_alloc	get_writes_def_primitive	Skip	wordLang	1
-word_alloc	get_writes_def_primitive	Store	wordLang,asm
 word_alloc	get_writes_def_primitive	Store32	asm	1
 word_alloc	get_writes_def_primitive	StoreConsts	wordLang	1
 word_alloc	get_writes_def_primitive	Tick	wordLang	1
@@ -84885,7 +85768,6 @@ word_cse	add_to_data_aux_def	fld_to_canonical	word_cse$knowledge
 word_cse	add_to_data_aux_def	fld_to_canonical_fupd	word_cse$knowledge
 word_cse	add_to_data_aux_def	fld_to_latest	word_cse$knowledge
 word_cse	add_to_data_aux_def	fld_to_latest_fupd	word_cse$knowledge
-word_cse	add_to_data_aux_def	insert	balanced_map,sptree,sptree,sptree,sptree
 word_cse	add_to_data_aux_def	lookup	balanced_map	1
 word_cse	add_to_data_const	Const	asm
 word_cse	add_to_data_const	Inst	wordLang
@@ -84904,7 +85786,6 @@ word_cse	add_to_data_const_def	fld_to_canonical	word_cse$knowledge
 word_cse	add_to_data_const_def	fld_to_canonical_fupd	word_cse$knowledge
 word_cse	add_to_data_const_def	fld_to_latest	word_cse$knowledge
 word_cse	add_to_data_const_def	fld_to_latest_fupd	word_cse$knowledge
-word_cse	add_to_data_const_def	insert	balanced_map,sptree,sptree,sptree,sptree
 word_cse	add_to_data_const_def	lookup	balanced_map	1
 word_cse	add_to_data_def	Inst	wordLang	1
 word_cse	add_to_load_aux	Move	wordLang
@@ -84922,7 +85803,6 @@ word_cse	add_to_load_aux_def	fld_to_canonical	word_cse$knowledge
 word_cse	add_to_load_aux_def	fld_to_canonical_fupd	word_cse$knowledge
 word_cse	add_to_load_aux_def	fld_to_latest	word_cse$knowledge
 word_cse	add_to_load_aux_def	fld_to_latest_fupd	word_cse$knowledge
-word_cse	add_to_load_aux_def	insert	balanced_map,sptree,sptree,sptree,sptree
 word_cse	add_to_load_aux_def	lookup	balanced_map	1
 word_cse	arithOpToNum	Add	asm
 word_cse	arithOpToNum	And	asm
@@ -85677,7 +86557,6 @@ word_inst	inst_select_def	Get	wordLang	2
 word_inst	inst_select_def	If	wordLang	2
 word_inst	inst_select_def	Inst	wordLang	21
 word_inst	inst_select_def	Install	wordLang	2
-word_inst	inst_select_def	Load	wordLang,wordLang,wordLang,asm,wordLang
 word_inst	inst_select_def	Load32	asm	1
 word_inst	inst_select_def	LocValue	wordLang	2
 word_inst	inst_select_def	Lookup	wordLang	4
@@ -85730,7 +86609,6 @@ word_inst	inst_select_exp_def	Arith	asm	14
 word_inst	inst_select_exp_def	Const	wordLang,wordLang,wordLang,asm,wordLang,asm,wordLang,asm
 word_inst	inst_select_exp_def	Get	wordLang	1
 word_inst	inst_select_exp_def	Inst	wordLang	36
-word_inst	inst_select_exp_def	Load	wordLang,asm,asm,asm,wordLang,asm,asm,asm,asm,asm,asm,asm,asm,wordLang,asm,asm,asm,asm,asm,asm,asm,asm,wordLang,wordLang
 word_inst	inst_select_exp_def	Lookup	wordLang	5
 word_inst	inst_select_exp_def	Mem	asm	19
 word_inst	inst_select_exp_def	Move	wordLang	2
@@ -85738,7 +86616,6 @@ word_inst	inst_select_exp_def	Op	wordLang	8
 word_inst	inst_select_exp_def	OpCurrHeap	wordLang	2
 word_inst	inst_select_exp_def	Or	asm	1
 word_inst	inst_select_exp_def	Seq	wordLang	47
-word_inst	inst_select_exp_def	Shift	wordLang,wordLang,wordLang,wordLang,asm,asm,asm,asm,asm,wordLang,asm
 word_inst	inst_select_exp_def	Skip	wordLang	3
 word_inst	inst_select_exp_def	Sub	asm	4
 word_inst	inst_select_exp_def	Var	wordLang	5
@@ -85771,7 +86648,6 @@ word_inst	inst_select_exp_pmatch	Move	wordLang	2
 word_inst	inst_select_exp_pmatch	Op	wordLang	4
 word_inst	inst_select_exp_pmatch	OpCurrHeap	wordLang	2
 word_inst	inst_select_exp_pmatch	Seq	wordLang	23
-word_inst	inst_select_exp_pmatch	Shift	wordLang,asm,asm,asm,asm,asm,wordLang,asm
 word_inst	inst_select_exp_pmatch	Skip	wordLang	1
 word_inst	inst_select_exp_pmatch	Sub	asm	3
 word_inst	inst_select_exp_pmatch	Var	wordLang	2

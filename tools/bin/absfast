@@ -126,3 +126,8 @@ echo "absfast: $n files, $f with a failure, $u unread statements,"\
      "$((t1-t0))s"
 [ "$f" = 0 ] || { echo '--- the files that failed:';
   cut -c1-120 tmp/$O.out; }
+# a name that a definition has on its right hand side alone is one
+# that the port means as a constant and has no constant of
+l=$(cat tmp/$O-raw[0-9].out | grep -c '^FREE IN DEFINITION')
+[ "$l" = 0 ] || { echo "--- $l definitions with a free variable:";
+  cat tmp/$O-raw[0-9].out | grep '^FREE IN DEFINITION' | cut -c1-120; }

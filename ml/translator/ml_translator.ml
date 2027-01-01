@@ -2,7 +2,7 @@
 (*  ml_translator: ported from HOL4's
     translator/ml_translatorScript.sml
     A definition theory, with 76 definitions and 271 theorems.
-    Needed by 83 files of the port.  *)
+    Needed by 84 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -401,11 +401,12 @@ let EqualityType_at_eq_Case_rearranged = prove
      /\ types_match vx vy)`,
   CHEAT_TAC);;
 
+(* HOL4 ml_translatorScript.sml:487-493: this statement as HOL4 prints it *)
 let EqualityType_def_rearranged = prove
- (`EqualityType abs = (!x y vx vy.
-    abs x vx /\ abs y vy ==>
-        (x = y ==> vx = vy ==> no_closures vx) /\ (vx = vy <=> x = y)
-          /\ types_match vx vy)`,
+ (`EqualityType (abs:'a->semanticPrimitives_v->bool) <=> (!(x:'a) (y:'a)
+  (vx:semanticPrimitives_v) (vy:semanticPrimitives_v). abs x vx /\ abs y vy
+  ==> (x = y ==> vx = vy ==> no_closures vx) /\ (vx = vy <=> x = y)
+  /\ types_match vx vy)`,
   CHEAT_TAC);;
 
 let EqualityType_from_ONTO = prove
@@ -851,7 +852,7 @@ let Eval_NUM_DIV = prove
  (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
   (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
   PRECONDITION (~(n2 = 0)) ==> ml_translator_Eval env (ast_App (ast_Arith
-  ast_Div ast_IntT) [x1; x2]) (NUM (DIV n1 n2))`,
+  ast_Div ast_IntT) [x1; x2]) (NUM (n1 DIV n2))`,
   CHEAT_TAC);;
 
 (* HOL4 ml_translatorScript.sml:1150-1157: HOL4 computes this statement *)
@@ -859,7 +860,7 @@ let Eval_NUM_MOD = prove
  (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
   (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
   PRECONDITION (~(n2 = 0)) ==> ml_translator_Eval env (ast_App (ast_Arith
-  ast_Mod ast_IntT) [x1; x2]) (NUM (MOD n1 n2))`,
+  ast_Mod ast_IntT) [x1; x2]) (NUM (n1 MOD n2))`,
   CHEAT_TAC);;
 
 (* HOL4 ml_translatorScript.sml:1159-1161: ML code, not ported *)
@@ -1075,11 +1076,11 @@ let eval_word_ls = prove
 let eval_word_hi = prove
  (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (WORD
   (w1:'a word)) /\ ml_translator_Eval env (x2:ast_exp) (WORD (w2:'a word))
-  ==> ml_translator_Eval env (if dimindex the_value <= 8 then ast_App
-  (ast_Test (ast_Compare ast_Lt) (ast_WordT ast_W8)) [x2; x1] else ast_App
-  (ast_Test (ast_Compare ast_Lt) ast_IntT) [ast_App (ast_FromTo (ast_WordT
-  ast_W64) ast_IntT) [x2]; ast_App (ast_FromTo (ast_WordT ast_W64) ast_IntT)
-  [x1]]) (BOOL (word_hi w1 w2))`,
+  ==> ml_translator_Eval env (if dimindex (:'a) <= 8 then ast_App (ast_Test
+  (ast_Compare ast_Lt) (ast_WordT ast_W8)) [x2; x1] else ast_App (ast_Test
+  (ast_Compare ast_Lt) ast_IntT) [ast_App (ast_FromTo (ast_WordT ast_W64)
+  ast_IntT) [x2]; ast_App (ast_FromTo (ast_WordT ast_W64) ast_IntT) [x1]])
+  (BOOL (word_hi w1 w2))`,
   CHEAT_TAC);;
 
 (* HOL4 ml_translatorScript.sml:1459-1462: HOL4 computes this statement *)
@@ -1087,11 +1088,11 @@ let eval_word_hi = prove
 let eval_word_hs = prove
  (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (WORD
   (w1:'a word)) /\ ml_translator_Eval env (x2:ast_exp) (WORD (w2:'a word))
-  ==> ml_translator_Eval env (if dimindex the_value <= 8 then ast_App
-  (ast_Test (ast_Compare ast_Leq) (ast_WordT ast_W8)) [x2; x1] else ast_App
-  (ast_Test (ast_Compare ast_Leq) ast_IntT) [ast_App (ast_FromTo (ast_WordT
-  ast_W64) ast_IntT) [x2]; ast_App (ast_FromTo (ast_WordT ast_W64) ast_IntT)
-  [x1]]) (BOOL (word_hs w1 w2))`,
+  ==> ml_translator_Eval env (if dimindex (:'a) <= 8 then ast_App (ast_Test
+  (ast_Compare ast_Leq) (ast_WordT ast_W8)) [x2; x1] else ast_App (ast_Test
+  (ast_Compare ast_Leq) ast_IntT) [ast_App (ast_FromTo (ast_WordT ast_W64)
+  ast_IntT) [x2]; ast_App (ast_FromTo (ast_WordT ast_W64) ast_IntT) [x1]])
+  (BOOL (word_hs w1 w2))`,
   CHEAT_TAC);;
 
 (* [local] *)

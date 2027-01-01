@@ -2,7 +2,7 @@
 (*  CharProg: ported from HOL4's
     basis/CharProgScript.sml
     A definition theory, with 2 definitions and 2 theorems.  Needed
-    by Word64Prog.ml.  *)
+    by TextIOProg.ml, Word64Prog.ml and basis_ffi.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -68,6 +68,11 @@ let some_char_side_thm = prove
 (* HOL4 CharProgScript.sml:79: ML code, not ported *)
 
 (* HOL4 CharProgScript.sml:81: ML code, not ported *)
+
+(* some_chars_vector_refs, which another file uses, is made by ML code of
+   the source; this is its definition *)
+let some_chars_vector_refs_def = new_definition
+  `some_chars_vector_refs = []`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

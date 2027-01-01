@@ -12,7 +12,6 @@
 needs "basis/pure/mllist.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/regexp_compiler.ml";;
-needs "lib/sptree.ml";;
 needs "lib/ternaryComparisons.ml";;
 needs "misc/misc.ml";;
 
@@ -73,8 +72,10 @@ let EL_toList = prove
  (`EL n (mlvector_toList l) = regexp_compiler_sub l n`,
   CHEAT_TAC);;
 
+(* HOL4 mlvectorScript.sml:79-83: this statement as HOL4 prints it *)
 let toList_fromList = prove
- (`(mlvector_toList (fromList l) = l) /\ (fromList (mlvector_toList v) = v)`,
+ (`mlvector_toList (Vector (l:'a list)) = l /\ Vector (mlvector_toList (v:'b
+  regexp_compiler_vector)) = v`,
   CHEAT_TAC);;
 add_simp toList_fromList;;
 

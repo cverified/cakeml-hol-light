@@ -23,6 +23,7 @@ needs "lib/lprefix_lub.ml";;
 needs "lib/set_sep.ml";;
 needs "lib/sptree.ml";;
 needs "semantics/evaluate.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
@@ -975,35 +976,33 @@ let app_opapp_intro = prove
          ast_Opapp [f; arg1]; arg2])) [arg1v] H P`,
   CHEAT_TAC);;
 
+(* HOL4 cfDivScript.sml:2212-2248: this statement as HOL4 prints it *)
 let IMP_app_POSTd_old = prove
- (`mk_stepfun_closure env fname farg fbody = SOME stepv /\
-   nsLookup (sem_env_c env) (Short (implode "Inr")) = SOME (1,TypeStamp
-     (implode "Inr") 4) /\
-   nsLookup (sem_env_c env) (Short (implode "Inl")) = SOME (1,TypeStamp
-     (implode "Inl") 4) /\
-   do_con_check (sem_env_c env) (SOME (Short (implode "Inr"))) 1 /\
-   (!v. build_conv (sem_env_c env) (SOME (Short (implode "Inr"))) [v] =
-        SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inr") 4))
-          [v])) /\
-   do_con_check (sem_env_c env) (SOME (Short (implode "Inl"))) 1 /\
-   (!v. build_conv (sem_env_c env) (SOME (Short (implode "Inl"))) [v] =
-        SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inl") 4))
-          [v])) /\ ~(fname = farg) /\
-   (?Hs events vs io.
-        vs 0 = xv /\ SEP_IMP H (Hs 0 * set_sep_one (cfHeapsBase_FFI_full
-          (events 0))) /\
-        (!i.
-             app p stepv [vs i] (Hs i * set_sep_one (cfHeapsBase_FFI_full
-               (events i)))
-               (POSTv (\v'.
-                    cond (v' = semanticPrimitives_Conv (SOME (TypeStamp
-                      (implode "Inl") 4))
-                             [vs (SUC i)]) *
-                  Hs (SUC i) * set_sep_one (cfHeapsBase_FFI_full (events
-                    (SUC i)))))) /\
-        lprefix_lub (IMAGE (fromList o events) univ (:num)) io /\ Q io) ==>
-   app p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname)
-     [xv] H (POSTd Q)`,
+ (`mk_stepfun_closure (env:semanticPrimitives_v sem_env) (fname:mlstring)
+  (farg:mlstring) (fbody:ast_exp) = SOME (stepv:semanticPrimitives_v)
+  /\ nsLookup (sem_env_c env) (Short (implode "Inr")) = SOME (1,TypeStamp
+  (implode "Inr") 4) /\ nsLookup (sem_env_c env) (Short (implode "Inl")) =
+  SOME (1,TypeStamp (implode "Inl") 4) /\ do_con_check (sem_env_c env) (SOME
+  (Short (implode "Inr"))) 1 /\ (!(v:semanticPrimitives_v). build_conv
+  (sem_env_c env) (SOME (Short (implode "Inr"))) [v] = SOME
+  (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inr") 4)) [v]))
+  /\ do_con_check (sem_env_c env) (SOME (Short (implode "Inl"))) 1
+  /\ (!(v:semanticPrimitives_v). build_conv (sem_env_c env) (SOME (Short
+  (implode "Inl"))) [v] = SOME (semanticPrimitives_Conv (SOME (TypeStamp
+  (implode "Inl") 4)) [v])) /\ ~(fname = farg)
+  /\ (?(Hs:num->(heap_part->bool)->bool) (events:num->io_event list)
+  (vs:num->semanticPrimitives_v) (io:io_event llist). vs 0 =
+  (xv:semanticPrimitives_v) /\ SEP_IMP (H:(heap_part->bool)->bool) (STAR (Hs
+  0) (set_sep_one (cfHeapsBase_FFI_full (events 0)))) /\ (!(i:num). app
+  (p:('a->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
+  word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) stepv [vs i]
+  (STAR (Hs i) (set_sep_one (cfHeapsBase_FFI_full (events i)))) (POSTv
+  (\(v':semanticPrimitives_v). STAR (STAR (cond (v' = semanticPrimitives_Conv
+  (SOME (TypeStamp (implode "Inl") 4)) [vs (SUC i)])) (Hs (SUC i)))
+  (set_sep_one (cfHeapsBase_FFI_full (events (SUC i))))))) /\ lprefix_lub
+  (IMAGE (fromList o events) UNIV) io /\ (Q:io_event llist->bool) io) ==> app
+  p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname) [xv] H
+  (POSTd Q)`,
   CHEAT_TAC);;
 
 
@@ -1514,20 +1513,23 @@ let repeat_POSTd0 = prove
      app p (some_repeat_clos env) [fv'; xv] H (POSTd Q)`,
   CHEAT_TAC);;
 
+(* HOL4 cfDivScript.sml:3678-3705: this statement as HOL4 prints it *)
 let IMP_app_POSTd = prove
- (`make_stepfun_closure env fname farg fbody = SOME stepv /\ ~(fname = farg) /\
-   (?Hs events vs io.
-        vs 0 = xv /\ SEP_IMP H (Hs 0 * set_sep_one (cfHeapsBase_FFI_full
-          (events 0))) /\
-        (!i.
-             app p stepv [vs i] (Hs i * set_sep_one (cfHeapsBase_FFI_full
-               (events i)))
-               (POSTv (\v'. cond (v' = vs (SUC i)) *
-                          Hs (SUC i) * set_sep_one (cfHeapsBase_FFI_full
-                            (events (SUC i)))))) /\
-        lprefix_lub (IMAGE (fromList o events) univ (:num)) io /\ Q io) ==>
-   app p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname)
-     [xv] H (POSTd Q)`,
+ (`make_stepfun_closure (env:semanticPrimitives_v sem_env) (fname:mlstring)
+  (farg:mlstring) (fbody:ast_exp) = SOME (stepv:semanticPrimitives_v)
+  /\ ~(fname = farg) /\ (?(Hs:num->(heap_part->bool)->bool)
+  (events:num->io_event list) (vs:num->semanticPrimitives_v) (io:io_event
+  llist). vs 0 = (xv:semanticPrimitives_v) /\ SEP_IMP
+  (H:(heap_part->bool)->bool) (STAR (Hs 0) (set_sep_one (cfHeapsBase_FFI_full
+  (events 0)))) /\ (!(i:num). app (p:('a->(mlstring,ffi)fmap)#(mlstring
+  list#(mlstring->(8 word) list->(8 word) list->ffi->(ffi
+  cfHeapsBase_ffi_result) option)) list) stepv [vs i] (STAR (Hs i)
+  (set_sep_one (cfHeapsBase_FFI_full (events i)))) (POSTv
+  (\(v':semanticPrimitives_v). STAR (STAR (cond (v' = vs (SUC i))) (Hs (SUC
+  i))) (set_sep_one (cfHeapsBase_FFI_full (events (SUC i)))))))
+  /\ lprefix_lub (IMAGE (fromList o events) UNIV) io /\ (Q:io_event
+  llist->bool) io) ==> app p (semanticPrimitives_Recclosure env
+  [(fname,farg,fbody)] fname) [xv] H (POSTd Q)`,
   CHEAT_TAC);;
 
 (* -- FFI_part -- *)
@@ -1567,22 +1569,26 @@ let repeat_POSTd_one_FFI_part = prove
      app p (some_repeat_clos env) [fv'; xv] H (POSTd Q)`,
   CHEAT_TAC);;
 
+(* HOL4 cfDivScript.sml:3954-3982: this statement as HOL4 prints it *)
 let IMP_app_POSTd_one_FFI_part = prove
- (`make_stepfun_closure env fname farg fbody = SOME stepv /\ ~(fname = farg) /\
-   limited_parts ns p /\
-   (?Hs events vs ss u io.
-        vs 0 xv /\ SEP_IMP H (Hs 0 * set_sep_one (cfHeapsBase_FFI_part (ss
-          0) u ns (events 0))) /\
-        (!i xv'.
-             vs i xv' ==>
-             app p stepv [xv'] (Hs i * set_sep_one (cfHeapsBase_FFI_part (ss
-               i) u ns (events i)))
-               (POSTv (\v'. cond (vs (SUC i) v') *
-                          Hs (SUC i) * set_sep_one (cfHeapsBase_FFI_part (ss
-                            (SUC i)) u ns (events (SUC i)))))) /\
-        lprefix_lub (IMAGE (fromList o events) univ (:num)) io /\ Q io) ==>
-   app p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname)
-     [xv] H (POSTd Q)`,
+ (`make_stepfun_closure (env:semanticPrimitives_v sem_env) (fname:mlstring)
+  (farg:mlstring) (fbody:ast_exp) = SOME (stepv:semanticPrimitives_v)
+  /\ ~(fname = farg) /\ limited_parts (ns:mlstring list)
+  (p:('a->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
+  word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+  /\ (?(Hs:num->(heap_part->bool)->bool) (events:num->io_event list)
+  (vs:num->semanticPrimitives_v->bool) (ss:num->ffi) (u:mlstring->(8 word)
+  list->(8 word) list->ffi->(ffi cfHeapsBase_ffi_result) option) (io:io_event
+  llist). vs 0 (xv:semanticPrimitives_v) /\ SEP_IMP
+  (H:(heap_part->bool)->bool) (STAR (Hs 0) (set_sep_one (cfHeapsBase_FFI_part
+  (ss 0) u ns (events 0)))) /\ (!(i:num) (xv':semanticPrimitives_v). vs i xv'
+  ==> app p stepv [xv'] (STAR (Hs i) (set_sep_one (cfHeapsBase_FFI_part (ss
+  i) u ns (events i)))) (POSTv (\(v':semanticPrimitives_v). STAR (STAR (cond
+  (vs (SUC i) v')) (Hs (SUC i))) (set_sep_one (cfHeapsBase_FFI_part (ss (SUC
+  i)) u ns (events (SUC i))))))) /\ lprefix_lub (IMAGE (fromList o events)
+  UNIV) io /\ (Q:io_event llist->bool) io) ==> app p
+  (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname) [xv] H
+  (POSTd Q)`,
   CHEAT_TAC);;
 
 (* -- old repeat approach -- *)
@@ -1709,8 +1715,10 @@ let remove_events_IMAGE2 = prove
   CHEAT_TAC);;
 
 (* TODO: move every_LNTH *)
+(* HOL4 cfDivScript.sml:4357-4361: this statement as HOL4 prints it *)
 let every_LNTH = prove
- (`!P ll. every P ll <=> (!n e. LNTH n ll = SOME e ==> P e)`,
+ (`!(P:'a->bool) (ll:'a llist). every P ll <=> (!(n:num) (e:'a). LNTH n ll =
+  SOME e ==> P e)`,
   CHEAT_TAC);;
 
 let LNTH_LUNFOLD_SOME = prove
@@ -1719,9 +1727,10 @@ let LNTH_LUNFOLD_SOME = prove
     SOME (g (ITER n f x))`,
   CHEAT_TAC);;
 
+(* HOL4 cfDivScript.sml:4372-4377: this statement as HOL4 prints it *)
 (* [local] *)
 let every_LGENLIST = prove
- (`every P (LGENLIST f NONE) = (!x. P (f x))`,
+ (`every (P:'a->bool) (LGENLIST (f:num->'a) NONE) <=> (!(x:num). P (f x))`,
   CHEAT_TAC);;
 
 let LFLATTEN_LAPPEND_fromList = prove

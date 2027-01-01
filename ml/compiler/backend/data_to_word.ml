@@ -3066,14 +3066,14 @@ let all_assign_defs = prove
   /\ (!(fpu:fp_uop) (c:data_to_word_config) (secn:num) (l:num) (dest:num)
   (names:(1 spt) option) (v1:num). assign_FP_uop fpu c secn l dest names v1 =
   (if ~(data_to_word_config_has_fp_ops c) then (GiveUp,l) else (if dimindex
-  the_value = 64 then (match encode_header c 3 1 with NONE -> (GiveUp,l) |
-  SOME header -> (data_to_word_list_Seq [word_Assign 3 (word_Load (word_Op
-  asm_Add [real_addr c (adjust_var v1); word_Const bytes_in_word]));
-  word_Inst (asm_FP (FPMovFromReg 0 3 3)); word_Inst (asm_FP (fp_uop_inst
-  fpu)); word_Inst (asm_FP (FPMovToReg 3 5 1)); WriteWord64 c header dest
-  3],l)) else (match encode_header c 3 2 with NONE -> (GiveUp,l) | SOME
-  header -> (data_to_word_list_Seq [word_Assign 15 (real_addr c (adjust_var
-  v1)); word_Assign 11 (word_Load (word_Op asm_Add [word_Var 15; word_Const
+  (:'a) = 64 then (match encode_header c 3 1 with NONE -> (GiveUp,l) | SOME
+  header -> (data_to_word_list_Seq [word_Assign 3 (word_Load (word_Op asm_Add
+  [real_addr c (adjust_var v1); word_Const bytes_in_word])); word_Inst
+  (asm_FP (FPMovFromReg 0 3 3)); word_Inst (asm_FP (fp_uop_inst fpu));
+  word_Inst (asm_FP (FPMovToReg 3 5 1)); WriteWord64 c header dest 3],l))
+  else (match encode_header c 3 2 with NONE -> (GiveUp,l) | SOME header ->
+  (data_to_word_list_Seq [word_Assign 15 (real_addr c (adjust_var v1));
+  word_Assign 11 (word_Load (word_Op asm_Add [word_Var 15; word_Const
   bytes_in_word])); word_Assign 13 (word_Load (word_Op asm_Add [word_Var 15;
   word_Const (word_mul (n2w 2) bytes_in_word)])); word_Inst (asm_FP
   (FPMovFromReg 0 13 11)); word_Inst (asm_FP (fp_uop_inst fpu)); word_Inst
@@ -3081,7 +3081,7 @@ let all_assign_defs = prove
   /\ (!(fpb:fp_bop) (c:data_to_word_config) (secn:num) (l:num) (dest:num)
   (names:(1 spt) option) (v1:num) (v2:num). assign_FP_bop fpb c secn l dest
   names v1 v2 = (if ~(data_to_word_config_has_fp_ops c) then (GiveUp,l) else
-  (if dimindex the_value = 64 then (match encode_header c 3 1 with NONE ->
+  (if dimindex (:'a) = 64 then (match encode_header c 3 1 with NONE ->
   (GiveUp,l) | SOME header -> (data_to_word_list_Seq [word_Assign 3
   (word_Load (word_Op asm_Add [real_addr c (adjust_var v1); word_Const
   bytes_in_word])); word_Assign 5 (word_Load (word_Op asm_Add [real_addr c
@@ -3103,70 +3103,70 @@ let all_assign_defs = prove
   (dest:num) (names:(1 spt) option) (v1:num) (v2:num) (v3:num). assign_FP_top
   fpt c secn l dest names v1 v2 v3 = (if ~(data_to_word_config_has_fp_ops c)
   \/ ~(data_to_word_config_has_fp_tern c) then (GiveUp,l) else (if dimindex
-  the_value = 64 then (match encode_header c 3 1 with NONE -> (GiveUp,l) |
-  SOME header -> (data_to_word_list_Seq [word_Assign 3 (word_Load (word_Op
-  asm_Add [real_addr c (adjust_var v1); word_Const bytes_in_word]));
-  word_Assign 5 (word_Load (word_Op asm_Add [real_addr c (adjust_var v2);
-  word_Const bytes_in_word])); word_Assign 7 (word_Load (word_Op asm_Add
-  [real_addr c (adjust_var v3); word_Const bytes_in_word])); word_Inst
-  (asm_FP (FPMovFromReg 0 3 3)); word_Inst (asm_FP (FPMovFromReg 1 5 5));
-  word_Inst (asm_FP (FPMovFromReg 2 7 7)); word_Inst (asm_FP (fp_top_inst
-  fpt)); word_Inst (asm_FP (FPMovToReg 3 5 0)); WriteWord64 c header dest
-  3],l)) else (match encode_header c 3 2 with NONE -> (GiveUp,l) | SOME
-  header -> (data_to_word_list_Seq [word_Assign 15 (real_addr c (adjust_var
-  v1)); word_Assign 17 (real_addr c (adjust_var v2)); word_Assign 19
-  (real_addr c (adjust_var v3)); word_Assign 11 (word_Load (word_Op asm_Add
-  [word_Var 15; word_Const bytes_in_word])); word_Assign 13 (word_Load
-  (word_Op asm_Add [word_Var 15; word_Const (word_mul (n2w 2)
-  bytes_in_word)])); word_Assign 21 (word_Load (word_Op asm_Add [word_Var 17;
-  word_Const bytes_in_word])); word_Assign 23 (word_Load (word_Op asm_Add
-  [word_Var 17; word_Const (word_mul (n2w 2) bytes_in_word)])); word_Assign
-  31 (word_Load (word_Op asm_Add [word_Var 19; word_Const bytes_in_word]));
-  word_Assign 33 (word_Load (word_Op asm_Add [word_Var 19; word_Const
-  (word_mul (n2w 2) bytes_in_word)])); word_Inst (asm_FP (FPMovFromReg 0 13
-  11)); word_Inst (asm_FP (FPMovFromReg 1 23 21)); word_Inst (asm_FP
-  (FPMovFromReg 2 33 31)); word_Inst (asm_FP (fp_top_inst fpt)); word_Inst
-  (asm_FP (FPMovToReg 5 3 0)); WriteWord64_on_32 c header dest 5 3],l)))))
-  /\ (!(fpc:fp_cmp) (c:data_to_word_config) (secn:num) (l:num) (dest:num)
-  (names:(1 spt) option) (v1:num) (v2:num). assign_FP_cmp fpc c secn l dest
-  names v1 v2 = (if ~(data_to_word_config_has_fp_ops c) then (GiveUp,l) else
-  (if dimindex the_value = 64 then (data_to_word_list_Seq [word_Assign 3
-  (word_Load (word_Op asm_Add [real_addr c (adjust_var v1); word_Const
-  bytes_in_word])); word_Assign 5 (word_Load (word_Op asm_Add [real_addr c
-  (adjust_var v2); word_Const bytes_in_word])); word_Inst (asm_FP
+  (:'a) = 64 then (match encode_header c 3 1 with NONE -> (GiveUp,l) | SOME
+  header -> (data_to_word_list_Seq [word_Assign 3 (word_Load (word_Op asm_Add
+  [real_addr c (adjust_var v1); word_Const bytes_in_word])); word_Assign 5
+  (word_Load (word_Op asm_Add [real_addr c (adjust_var v2); word_Const
+  bytes_in_word])); word_Assign 7 (word_Load (word_Op asm_Add [real_addr c
+  (adjust_var v3); word_Const bytes_in_word])); word_Inst (asm_FP
   (FPMovFromReg 0 3 3)); word_Inst (asm_FP (FPMovFromReg 1 5 5)); word_Inst
-  (asm_FP (fp_cmp_inst fpc)); word_Assign (adjust_var dest) (word_Op asm_Add
-  [ShiftVar Lsl 3 4; word_Const (n2w 2)])],l) else (data_to_word_list_Seq
-  [word_Assign 15 (real_addr c (adjust_var v1)); word_Assign 17 (real_addr c
-  (adjust_var v2)); word_Assign 11 (word_Load (word_Op asm_Add [word_Var 15;
+  (asm_FP (FPMovFromReg 2 7 7)); word_Inst (asm_FP (fp_top_inst fpt));
+  word_Inst (asm_FP (FPMovToReg 3 5 0)); WriteWord64 c header dest 3],l))
+  else (match encode_header c 3 2 with NONE -> (GiveUp,l) | SOME header ->
+  (data_to_word_list_Seq [word_Assign 15 (real_addr c (adjust_var v1));
+  word_Assign 17 (real_addr c (adjust_var v2)); word_Assign 19 (real_addr c
+  (adjust_var v3)); word_Assign 11 (word_Load (word_Op asm_Add [word_Var 15;
   word_Const bytes_in_word])); word_Assign 13 (word_Load (word_Op asm_Add
   [word_Var 15; word_Const (word_mul (n2w 2) bytes_in_word)])); word_Assign
   21 (word_Load (word_Op asm_Add [word_Var 17; word_Const bytes_in_word]));
   word_Assign 23 (word_Load (word_Op asm_Add [word_Var 17; word_Const
-  (word_mul (n2w 2) bytes_in_word)])); word_Inst (asm_FP (FPMovFromReg 0 13
-  11)); word_Inst (asm_FP (FPMovFromReg 1 23 21)); word_Inst (asm_FP
-  (fp_cmp_inst fpc)); word_Assign (adjust_var dest) (word_Op asm_Add
-  [ShiftVar Lsl 3 4; word_Const (n2w 2)])],l)))) /\ (!(c:data_to_word_config)
-  (secn:num) (l:num) (dest:num) (names:(1 spt) option) (v1:num) (v2:num)
-  (v3:num) (v4:num). assign_Install c secn l dest names v1 v2 v3 v4 =
-  (data_to_word_list_Seq [BignumHalt (adjust_var v3); BignumHalt (adjust_var
-  v4); word_Assign 1 (word_Lookup BitmapBuffer); word_Assign 3 (word_Op
-  asm_Sub [word_Lookup BitmapBufferEnd; word_Var 1]); word_Assign 5 (ShiftVar
-  Lsr (adjust_var v4) 2); word_Assign 3 (ShiftVar Lsr 3
-  (backend_common_word_shift the_value)); word_If asm_Lower 3 (asm_Reg 5)
-  GiveUp word_Skip; word_Assign 1 (word_Lookup CodeBuffer); word_Assign 3
-  (word_Op asm_Sub [word_Lookup CodeBufferEnd; word_Var 1]); word_Assign 5
-  (ShiftVar Lsr (adjust_var v3) 2); word_If asm_Lower 3 (asm_Reg 5) GiveUp
-  word_Skip; word_MustTerminate (word_Call (SOME ([adjust_var
-  dest],adjust_sets (data_to_word_get_names names),word_Skip,secn,l)) (SOME
-  InstallCode_location) [adjust_var v1; adjust_var v2; 1] NONE)],l + 1))
-  /\ (!(p:const_part) (c:data_to_word_config) (secn:num) (l:num) (dest:num)
-  (names:(1 spt) option) (v15:num). assign_EqualConst p c secn l dest names
-  v15 = (match part_to_words c LN p (n2w 0) with NONE -> (word_Assign
-  (adjust_var dest) (word_Const (n2w 2)),l) | SOME v22 -> (match v22 with
-  (v52,v111) -> (match v52 with (v161,w1) -> (if v161 then ((match p with
-  clos_Con v6 v7 -> word_Skip | clos_Int v81 -> word_If asm_Test (adjust_var
-  v15) (asm_Imm (n2w 1)) (word_Assign (adjust_var dest) (word_Const (n2w 2)))
+  (word_mul (n2w 2) bytes_in_word)])); word_Assign 31 (word_Load (word_Op
+  asm_Add [word_Var 19; word_Const bytes_in_word])); word_Assign 33
+  (word_Load (word_Op asm_Add [word_Var 19; word_Const (word_mul (n2w 2)
+  bytes_in_word)])); word_Inst (asm_FP (FPMovFromReg 0 13 11)); word_Inst
+  (asm_FP (FPMovFromReg 1 23 21)); word_Inst (asm_FP (FPMovFromReg 2 33 31));
+  word_Inst (asm_FP (fp_top_inst fpt)); word_Inst (asm_FP (FPMovToReg 5 3
+  0)); WriteWord64_on_32 c header dest 5 3],l))))) /\ (!(fpc:fp_cmp)
+  (c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
+  option) (v1:num) (v2:num). assign_FP_cmp fpc c secn l dest names v1 v2 =
+  (if ~(data_to_word_config_has_fp_ops c) then (GiveUp,l) else (if dimindex
+  (:'a) = 64 then (data_to_word_list_Seq [word_Assign 3 (word_Load (word_Op
+  asm_Add [real_addr c (adjust_var v1); word_Const bytes_in_word]));
+  word_Assign 5 (word_Load (word_Op asm_Add [real_addr c (adjust_var v2);
+  word_Const bytes_in_word])); word_Inst (asm_FP (FPMovFromReg 0 3 3));
+  word_Inst (asm_FP (FPMovFromReg 1 5 5)); word_Inst (asm_FP (fp_cmp_inst
+  fpc)); word_Assign (adjust_var dest) (word_Op asm_Add [ShiftVar Lsl 3 4;
+  word_Const (n2w 2)])],l) else (data_to_word_list_Seq [word_Assign 15
+  (real_addr c (adjust_var v1)); word_Assign 17 (real_addr c (adjust_var
+  v2)); word_Assign 11 (word_Load (word_Op asm_Add [word_Var 15; word_Const
+  bytes_in_word])); word_Assign 13 (word_Load (word_Op asm_Add [word_Var 15;
+  word_Const (word_mul (n2w 2) bytes_in_word)])); word_Assign 21 (word_Load
+  (word_Op asm_Add [word_Var 17; word_Const bytes_in_word])); word_Assign 23
+  (word_Load (word_Op asm_Add [word_Var 17; word_Const (word_mul (n2w 2)
+  bytes_in_word)])); word_Inst (asm_FP (FPMovFromReg 0 13 11)); word_Inst
+  (asm_FP (FPMovFromReg 1 23 21)); word_Inst (asm_FP (fp_cmp_inst fpc));
+  word_Assign (adjust_var dest) (word_Op asm_Add [ShiftVar Lsl 3 4;
+  word_Const (n2w 2)])],l)))) /\ (!(c:data_to_word_config) (secn:num) (l:num)
+  (dest:num) (names:(1 spt) option) (v1:num) (v2:num) (v3:num) (v4:num).
+  assign_Install c secn l dest names v1 v2 v3 v4 = (data_to_word_list_Seq
+  [BignumHalt (adjust_var v3); BignumHalt (adjust_var v4); word_Assign 1
+  (word_Lookup BitmapBuffer); word_Assign 3 (word_Op asm_Sub [word_Lookup
+  BitmapBufferEnd; word_Var 1]); word_Assign 5 (ShiftVar Lsr (adjust_var v4)
+  2); word_Assign 3 (ShiftVar Lsr 3 (backend_common_word_shift (:'a)));
+  word_If asm_Lower 3 (asm_Reg 5) GiveUp word_Skip; word_Assign 1
+  (word_Lookup CodeBuffer); word_Assign 3 (word_Op asm_Sub [word_Lookup
+  CodeBufferEnd; word_Var 1]); word_Assign 5 (ShiftVar Lsr (adjust_var v3)
+  2); word_If asm_Lower 3 (asm_Reg 5) GiveUp word_Skip; word_MustTerminate
+  (word_Call (SOME ([adjust_var dest],adjust_sets (data_to_word_get_names
+  names),word_Skip,secn,l)) (SOME InstallCode_location) [adjust_var v1;
+  adjust_var v2; 1] NONE)],l + 1)) /\ (!(p:const_part)
+  (c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
+  option) (v15:num). assign_EqualConst p c secn l dest names v15 = (match
+  part_to_words c LN p (n2w 0) with NONE -> (word_Assign (adjust_var dest)
+  (word_Const (n2w 2)),l) | SOME v22 -> (match v22 with (v52,v111) -> (match
+  v52 with (v161,w1) -> (if v161 then ((match p with clos_Con v6 v7 ->
+  word_Skip | clos_Int v81 -> word_If asm_Test (adjust_var v15) (asm_Imm (n2w
+  1)) (word_Assign (adjust_var dest) (word_Const (n2w 2)))
   (data_to_word_list_Seq [word_Assign 1 (word_Const (n2w 2)); word_Assign 3
   (real_addr c (adjust_var v15)); MemEqList (n2w 0) (MAP (get_Word o SND)
   v111); word_Assign (adjust_var dest) (word_Var 1)]) | clos_Str v9 ->
@@ -3184,10 +3184,10 @@ let all_assign_defs = prove
   secn l dest names v1 v2 = (if ~(data_to_word_config_call_empty_ffi c)
   /\ ffi_index = implode [] then (word_Assign (adjust_var dest)
   data_to_word_Unit,l) else (let addr1 = real_addr c (adjust_var v1) in (let
-  header11 = word_Load addr1 in (let k = dimindex the_value -
-  backend_common_word_shift the_value - data_to_word_config_len_size c in
-  (let fakelen1 = word_Shift Lsr header11 (word_Const (n2w k)) in (let addr2
-  = real_addr c (adjust_var v2) in (let header2 = word_Load addr2 in (let
+  header11 = word_Load addr1 in (let k = dimindex (:'a) -
+  backend_common_word_shift (:'a) - data_to_word_config_len_size c in (let
+  fakelen1 = word_Shift Lsr header11 (word_Const (n2w k)) in (let addr2 =
+  real_addr c (adjust_var v2) in (let header2 = word_Load addr2 in (let
   fakelen2 = word_Shift Lsr header2 (word_Const (n2w k)) in
   (data_to_word_list_Seq [word_Assign 1 (word_Op asm_Add [addr1; word_Const
   bytes_in_word]); word_Assign 3 (word_Op asm_Sub [fakelen1; word_Const
@@ -3199,38 +3199,37 @@ let all_assign_defs = prove
   word_Assign (adjust_var dest) data_to_word_Unit],l))))))))))
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (v15:num). assign_WordToInt c secn l dest names v15 = (let len =
-  (if dimindex the_value < 64 then 2 else 1) in (match encode_header c 3 len
-  with NONE -> (GiveUp,l) | SOME header -> (if len = 1 then
-  (data_to_word_list_Seq [LoadWord64 c 3 (adjust_var v15); word_Assign 1
-  (word_Shift Lsr (word_Var 3) (word_Const (n2w 61))); word_If asm_Equal 1
+  (if dimindex (:'a) < 64 then 2 else 1) in (match encode_header c 3 len with
+  NONE -> (GiveUp,l) | SOME header -> (if len = 1 then (data_to_word_list_Seq
+  [LoadWord64 c 3 (adjust_var v15); word_Assign 1 (word_Shift Lsr (word_Var
+  3) (word_Const (n2w 61))); word_If asm_Equal 1 (asm_Imm (n2w 0))
+  (word_Assign (adjust_var dest) (word_Shift Lsl (word_Var 3) (word_Const
+  (n2w 2)))) (WriteWord64 c header dest 3)],l) else (match encode_header c 3
+  1 with NONE -> (GiveUp,l) | SOME header1 -> (data_to_word_list_Seq
+  [word_Assign 15 (real_addr c (adjust_var v15)); word_Assign 13 (word_Load
+  (word_Op asm_Add [word_Var 15; word_Const bytes_in_word])); word_Assign 11
+  (word_Load (word_Op asm_Add [word_Var 15; word_Const (word_mul (n2w 2)
+  bytes_in_word)])); word_If asm_NotEqual 13 (asm_Imm (n2w 0))
+  (WriteWord64_on_32 c header dest 13 11) (data_to_word_list_Seq [word_Assign
+  1 (word_Shift Lsr (word_Var 11) (word_Const (n2w 29))); word_If asm_Equal 1
   (asm_Imm (n2w 0)) (word_Assign (adjust_var dest) (word_Shift Lsl (word_Var
-  3) (word_Const (n2w 2)))) (WriteWord64 c header dest 3)],l) else (match
-  encode_header c 3 1 with NONE -> (GiveUp,l) | SOME header1 ->
-  (data_to_word_list_Seq [word_Assign 15 (real_addr c (adjust_var v15));
-  word_Assign 13 (word_Load (word_Op asm_Add [word_Var 15; word_Const
-  bytes_in_word])); word_Assign 11 (word_Load (word_Op asm_Add [word_Var 15;
-  word_Const (word_mul (n2w 2) bytes_in_word)])); word_If asm_NotEqual 13
-  (asm_Imm (n2w 0)) (WriteWord64_on_32 c header dest 13 11)
-  (data_to_word_list_Seq [word_Assign 1 (word_Shift Lsr (word_Var 11)
-  (word_Const (n2w 29))); word_If asm_Equal 1 (asm_Imm (n2w 0)) (word_Assign
-  (adjust_var dest) (word_Shift Lsl (word_Var 11) (word_Const (n2w 2))))
-  (WriteWord32_on_32 c header1 dest 11)])],l))))))
+  11) (word_Const (n2w 2)))) (WriteWord32_on_32 c header1 dest 11)])],l))))))
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (v1:num). assign_WordFromInt c secn l dest names v1 = (let len =
-  (if dimindex the_value < 64 then 2 else 1) in (match encode_header c 3 len
-  with NONE -> (GiveUp,l) | SOME header -> ((if len = 1 then word_Seq
-  (word_If asm_Test (adjust_var v1) (asm_Imm (n2w 1)) (word_Assign 3
-  (word_Shift Asr (word_Var (adjust_var v1)) (word_Const (n2w 2)))) (word_Seq
-  (LoadBignum c 1 3 (adjust_var v1)) (word_If asm_Test 1 (asm_Imm (n2w 16))
-  word_Skip (word_Assign 3 (word_Op asm_Sub [word_Const (n2w 0); word_Var
-  3]))))) (WriteWord64 c header dest 3) else word_If asm_Test (adjust_var v1)
+  (if dimindex (:'a) < 64 then 2 else 1) in (match encode_header c 3 len with
+  NONE -> (GiveUp,l) | SOME header -> ((if len = 1 then word_Seq (word_If
+  asm_Test (adjust_var v1) (asm_Imm (n2w 1)) (word_Assign 3 (word_Shift Asr
+  (word_Var (adjust_var v1)) (word_Const (n2w 2)))) (word_Seq (LoadBignum c 1
+  3 (adjust_var v1)) (word_If asm_Test 1 (asm_Imm (n2w 16)) word_Skip
+  (word_Assign 3 (word_Op asm_Sub [word_Const (n2w 0); word_Var 3])))))
+  (WriteWord64 c header dest 3) else word_If asm_Test (adjust_var v1)
   (asm_Imm (n2w 1)) (data_to_word_list_Seq [word_Assign 3 (word_Shift Asr
   (word_Var (adjust_var v1)) (word_Const (n2w 2))); word_Assign 5 (word_Shift
   Asr (word_Var (adjust_var v1)) (word_Const (n2w 31))); WriteWord64_on_32 c
   header dest 3 5]) (data_to_word_list_Seq [word_Assign 1 (real_addr c
   (adjust_var v1)); word_Assign 3 (word_Load (word_Var 1)); word_Assign 5
   (word_Load (word_Op asm_Add [word_Var 1; word_Const bytes_in_word]));
-  word_Assign 7 (ShiftVar Lsr 3 (dimindex the_value -
+  word_Assign 7 (ShiftVar Lsr 3 (dimindex (:'a) -
   data_to_word_config_len_size c)); word_If asm_Equal 7 (asm_Imm (n2w 1))
   (word_If asm_Test 3 (asm_Imm (n2w 16)) (word_Seq (word_Assign 9 (word_Const
   (n2w 0))) (WriteWord64_on_32 c header dest 5 9)) (word_Seq (word_Assign 9
@@ -3250,20 +3249,20 @@ let all_assign_defs = prove
   (names:(1 spt) option) (v1:num). assign_WordFromWord b c secn l dest names
   v1 = (if b then (data_to_word_list_Seq [word_Assign 1 (real_addr c
   (adjust_var v1)); word_Assign 1 (word_Load (word_Op asm_Add [word_Var 1;
-  word_Const (if dimindex the_value = 32 then word_mul (n2w 2) bytes_in_word
-  else bytes_in_word)])); word_Assign 1 (word_Op asm_And [word_Var 1;
-  word_Const (n2w 255)]); word_Assign (adjust_var dest) (ShiftVar Lsl 1
-  2)],l) else (let len = (if dimindex the_value < 64 then 2 else 1) in (match
-  encode_header c 3 len with NONE -> (GiveUp,l) | SOME header -> (if len = 1
-  then (data_to_word_list_Seq [word_Assign 3 (word_Shift Lsr (word_Var
-  (adjust_var v1)) (word_Const (n2w 2))); WriteWord64 c header dest 3],l)
-  else (data_to_word_list_Seq [word_Assign 5 (word_Shift Lsr (word_Var
-  (adjust_var v1)) (word_Const (n2w 2))); word_Assign 3 (word_Const (n2w 0));
+  word_Const (if dimindex (:'a) = 32 then word_mul (n2w 2) bytes_in_word else
+  bytes_in_word)])); word_Assign 1 (word_Op asm_And [word_Var 1; word_Const
+  (n2w 255)]); word_Assign (adjust_var dest) (ShiftVar Lsl 1 2)],l) else (let
+  len = (if dimindex (:'a) < 64 then 2 else 1) in (match encode_header c 3
+  len with NONE -> (GiveUp,l) | SOME header -> (if len = 1 then
+  (data_to_word_list_Seq [word_Assign 3 (word_Shift Lsr (word_Var (adjust_var
+  v1)) (word_Const (n2w 2))); WriteWord64 c header dest 3],l) else
+  (data_to_word_list_Seq [word_Assign 5 (word_Shift Lsr (word_Var (adjust_var
+  v1)) (word_Const (n2w 2))); word_Assign 3 (word_Const (n2w 0));
   WriteWord64_on_32 c header dest 5 3],l)))))) /\ (!(sh:ast_shift) (n:num)
   (c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (v1:num). assign_WordShiftW64 sh n c secn l dest names v1 = (let
-  len = (if dimindex the_value < 64 then 2 else 1) in (match encode_header c
-  3 len with NONE -> (GiveUp,l) | SOME header -> ((if len = 1 then
+  len = (if dimindex (:'a) < 64 then 2 else 1) in (match encode_header c 3
+  len with NONE -> (GiveUp,l) | SOME header -> ((if len = 1 then
   data_to_word_list_Seq [LoadWord64 c 3 (adjust_var v1); word_Assign 3
   (ShiftVar sh 3 n); WriteWord64 c header dest 3] else data_to_word_list_Seq
   [word_Assign 15 (real_addr c (adjust_var v1)); word_Assign 11 (word_Load
@@ -3274,48 +3273,47 @@ let all_assign_defs = prove
   (secn:num) (l:num) (dest:num) (names:(1 spt) option) (v1:num).
   assign_WordShiftW8 sh n c secn l dest names v1 = (word_Assign (adjust_var
   dest) (match sh with Lsl -> word_Shift Lsr (word_Shift Lsl (word_Var
-  (adjust_var v1)) (word_Const (n2w (dimindex the_value - 10 + MIN n 8))))
-  (word_Const (n2w (dimindex the_value - 10))) | Lsr -> word_Shift Lsl
+  (adjust_var v1)) (word_Const (n2w (dimindex (:'a) - 10 + MIN n 8))))
+  (word_Const (n2w (dimindex (:'a) - 10))) | Lsr -> word_Shift Lsl
   (word_Shift Lsr (word_Var (adjust_var v1)) (word_Const (n2w (MIN n 8 +
   2)))) (word_Const (n2w 2)) | Asr -> word_Shift Lsl (word_Shift Lsr
   (word_Shift Asr (word_Shift Lsl (word_Var (adjust_var v1)) (word_Const (n2w
-  (dimindex the_value - 10)))) (word_Const (n2w (MIN n 8)))) (word_Const (n2w
-  (dimindex the_value - 8)))) (word_Const (n2w 2)) | Ror -> (let n = MOD n 8
-  in word_Op asm_Or [word_Shift Lsl (ShiftVar Lsr (adjust_var v1) (n + 2))
+  (dimindex (:'a) - 10)))) (word_Const (n2w (MIN n 8)))) (word_Const (n2w
+  (dimindex (:'a) - 8)))) (word_Const (n2w 2)) | Ror -> (let n = n MOD 8 in
+  word_Op asm_Or [word_Shift Lsl (ShiftVar Lsr (adjust_var v1) (n + 2))
   (word_Const (n2w 2)); word_Shift Lsr (ShiftVar Lsl (adjust_var v1)
-  (dimindex the_value - 2 - n)) (word_Const (n2w (dimindex the_value -
-  10)))])),l)) /\ (!(opw:opw) (c:data_to_word_config) (secn:num) (l:num)
-  (dest:num) (names:(1 spt) option) (v1:num) (v2:num). assign_WordOpW64 opw c
-  secn l dest names v1 v2 = (if dimindex the_value = 64 then (match
-  encode_header c 3 1 with NONE -> (GiveUp,l) | SOME header -> (word_Seq
-  (word_Assign 3 (word_Op (match opw with backend_common_Andw -> asm_And |
-  backend_common_Orw -> asm_Or | backend_common_Xor -> asm_Xor |
-  backend_common_Add -> asm_Add | backend_common_Sub -> asm_Sub) [word_Load
-  (word_Op asm_Add [real_addr c (adjust_var v1); word_Const bytes_in_word]);
-  word_Load (word_Op asm_Add [real_addr c (adjust_var v2); word_Const
-  bytes_in_word])])) (WriteWord64 c header dest 3),l)) else (match
-  encode_header c 3 2 with NONE -> (GiveUp,l) | SOME header ->
-  (data_to_word_list_Seq [word_Assign 15 (real_addr c (adjust_var v1));
-  word_Assign 17 (real_addr c (adjust_var v2)); word_Assign 11 (word_Load
-  (word_Op asm_Add [word_Var 15; word_Const bytes_in_word])); word_Assign 13
-  (word_Load (word_Op asm_Add [word_Var 15; word_Const (word_mul (n2w 2)
-  bytes_in_word)])); word_Assign 21 (word_Load (word_Op asm_Add [word_Var 17;
-  word_Const bytes_in_word])); word_Assign 23 (word_Load (word_Op asm_Add
-  [word_Var 17; word_Const (word_mul (n2w 2) bytes_in_word)]));
-  WordOp64_on_32 opw; WriteWord64_on_32 c header dest 33 31],l))))
+  (dimindex (:'a) - 2 - n)) (word_Const (n2w (dimindex (:'a) - 10)))])),l))
   /\ (!(opw:opw) (c:data_to_word_config) (secn:num) (l:num) (dest:num)
-  (names:(1 spt) option) (v1:num) (v2:num). assign_WordOpW8 opw c secn l dest
-  names v1 v2 = (word_Assign (adjust_var dest) (match lookup_word_op opw with
-  Bitwise op -> word_Op op [word_Var (adjust_var v1); word_Var (adjust_var
-  v2)] | Carried op' -> (let k = dimindex the_value - 10 in word_Shift Lsr
-  (word_Shift Lsl (word_Op op' [word_Var (adjust_var v1); word_Var
-  (adjust_var v2)]) (word_Const (n2w k))) (word_Const (n2w k)))),l))
+  (names:(1 spt) option) (v1:num) (v2:num). assign_WordOpW64 opw c secn l
+  dest names v1 v2 = (if dimindex (:'a) = 64 then (match encode_header c 3 1
+  with NONE -> (GiveUp,l) | SOME header -> (word_Seq (word_Assign 3 (word_Op
+  (match opw with backend_common_Andw -> asm_And | backend_common_Orw ->
+  asm_Or | backend_common_Xor -> asm_Xor | backend_common_Add -> asm_Add |
+  backend_common_Sub -> asm_Sub) [word_Load (word_Op asm_Add [real_addr c
+  (adjust_var v1); word_Const bytes_in_word]); word_Load (word_Op asm_Add
+  [real_addr c (adjust_var v2); word_Const bytes_in_word])])) (WriteWord64 c
+  header dest 3),l)) else (match encode_header c 3 2 with NONE -> (GiveUp,l)
+  | SOME header -> (data_to_word_list_Seq [word_Assign 15 (real_addr c
+  (adjust_var v1)); word_Assign 17 (real_addr c (adjust_var v2)); word_Assign
+  11 (word_Load (word_Op asm_Add [word_Var 15; word_Const bytes_in_word]));
+  word_Assign 13 (word_Load (word_Op asm_Add [word_Var 15; word_Const
+  (word_mul (n2w 2) bytes_in_word)])); word_Assign 21 (word_Load (word_Op
+  asm_Add [word_Var 17; word_Const bytes_in_word])); word_Assign 23
+  (word_Load (word_Op asm_Add [word_Var 17; word_Const (word_mul (n2w 2)
+  bytes_in_word)])); WordOp64_on_32 opw; WriteWord64_on_32 c header dest 33
+  31],l)))) /\ (!(opw:opw) (c:data_to_word_config) (secn:num) (l:num)
+  (dest:num) (names:(1 spt) option) (v1:num) (v2:num). assign_WordOpW8 opw c
+  secn l dest names v1 v2 = (word_Assign (adjust_var dest) (match
+  lookup_word_op opw with Bitwise op -> word_Op op [word_Var (adjust_var v1);
+  word_Var (adjust_var v2)] | Carried op' -> (let k = dimindex (:'a) - 10 in
+  word_Shift Lsr (word_Shift Lsl (word_Op op' [word_Var (adjust_var v1);
+  word_Var (adjust_var v2)]) (word_Const (n2w k))) (word_Const (n2w k)))),l))
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (v1:num) (v2:num). assign_Mod c secn l dest names v1 v2 =
   (data_to_word_list_Seq [word_Assign 1 (word_Op asm_Or [word_Var (adjust_var
   v1); word_Var (adjust_var v2)]); word_Assign 1 (word_Op asm_Or [word_Var 1;
-  ShiftVar Lsr 1 (dimindex the_value - 1)]); word_If asm_Test 1 (asm_Imm (n2w
-  1)) (if data_to_word_config_has_div c then data_to_word_list_Seq [word_Inst
+  ShiftVar Lsr 1 (dimindex (:'a) - 1)]); word_If asm_Test 1 (asm_Imm (n2w 1))
+  (if data_to_word_config_has_div c then data_to_word_list_Seq [word_Inst
   (asm_Arith (asm_Div 1 (adjust_var v1) (adjust_var v2))); word_Inst
   (asm_Arith (asm_LongMul 3 1 1 (adjust_var v2))); word_Assign (adjust_var
   dest) (word_Op asm_Sub [word_Var (adjust_var v1); word_Var 1])] else (if
@@ -3334,8 +3332,8 @@ let all_assign_defs = prove
   (dest:num) (names:(1 spt) option) (v1:num) (v2:num). assign_Div c secn l
   dest names v1 v2 = (data_to_word_list_Seq [word_Assign 1 (word_Op asm_Or
   [word_Var (adjust_var v1); word_Var (adjust_var v2)]); word_Assign 1
-  (word_Op asm_Or [word_Var 1; ShiftVar Lsr 1 (dimindex the_value - 1)]);
-  word_If asm_Test 1 (asm_Imm (n2w 1)) (if data_to_word_config_has_div c then
+  (word_Op asm_Or [word_Var 1; ShiftVar Lsr 1 (dimindex (:'a) - 1)]); word_If
+  asm_Test 1 (asm_Imm (n2w 1)) (if data_to_word_config_has_div c then
   data_to_word_list_Seq [word_Inst (asm_Arith (asm_Div 1 (adjust_var v1)
   (adjust_var v2))); word_Assign (adjust_var dest) (ShiftVar Lsl 1 2)] else
   (if data_to_word_config_has_longdiv c then data_to_word_list_Seq
@@ -3378,7 +3376,7 @@ let all_assign_defs = prove
   Add_location) [adjust_var v1; adjust_var v2] NONE)); word_Move 2
   [(adjust_var dest,1)]],l + 1)) /\ (!(c:data_to_word_config) (secn:num)
   (l:num) (dest:num) (names:(1 spt) option) (tag:num) (v1:num). assign_TagEq
-  c secn l dest names tag v1 = (if tag < DIV (dimword the_value) 16 then
+  c secn l dest names tag v1 = (if tag < dimword (:'a) DIV 16 then
   (data_to_word_list_Seq [word_Assign 1 (word_Var (adjust_var v1)); word_If
   asm_Test (adjust_var v1) (asm_Imm (n2w 1)) word_Skip (word_Assign 1 (let
   v15 = adjust_var v1 in (let h = word_Load (real_addr c v15) in word_Op
@@ -3390,29 +3388,29 @@ let all_assign_defs = prove
   option) (len:num) (v1:num). assign_LenEq c secn l dest names len v1 = (if
   len = 0 then (word_If asm_Test (adjust_var v1) (asm_Imm (n2w 1))
   (word_Assign (adjust_var dest) (word_Const (n2w 18))) (word_Assign
-  (adjust_var dest) (word_Const (n2w 2))),l) else (if len < EXP 2
-  (data_to_word_config_len_bits c) - 1 then (word_Seq (word_Assign 1 (word_Op
+  (adjust_var dest) (word_Const (n2w 2))),l) else (if len < 2 EXP
+  data_to_word_config_len_bits c - 1 then (word_Seq (word_Assign 1 (word_Op
   asm_And [word_Var (adjust_var v1); word_Const (all_ones
   (data_to_word_config_len_bits c + 1) 0)])) (word_If asm_Equal 1 (asm_Imm
   (word_or (ptr_bits c 0 len) (n2w 1))) (word_Assign (adjust_var dest)
   (word_Const (n2w 18))) (word_Assign (adjust_var dest) (word_Const (n2w
-  2)))),l) else (if len < dimword the_value then (data_to_word_list_Seq
+  2)))),l) else (if len < dimword (:'a) then (data_to_word_list_Seq
   [word_Assign 1 (word_Const (n2w 0)); word_If asm_Test (adjust_var v1)
   (asm_Imm (n2w 1)) word_Skip (word_Assign 1 (let addr = real_addr c
-  (adjust_var v1) in (let header3 = word_Load addr in (let k = dimindex
-  the_value - data_to_word_config_len_size c in (let len1 = word_Shift Lsr
-  header3 (word_Const (n2w k)) in len1))))); word_If asm_Equal 1 (asm_Imm
-  (n2w len)) (word_Assign (adjust_var dest) (word_Const (n2w 18)))
-  (word_Assign (adjust_var dest) (word_Const (n2w 2)))],l) else (word_Assign
-  (adjust_var dest) (word_Const (n2w 2)),l))))) /\ (!(c:data_to_word_config)
-  (secn:num) (l:num) (dest:num) (names:(1 spt) option) (tag:num) (len:num)
-  (v1:num). assign_TagLenEq c secn l dest names tag len v1 = (if len = 0 then
-  (if tag < DIV (dimword the_value) 16 then (word_If asm_Equal (adjust_var
-  v1) (asm_Imm (n2w (16 * tag + 2))) (word_Assign (adjust_var dest)
-  (word_Const (n2w 18))) (word_Assign (adjust_var dest) (word_Const (n2w
-  2))),l) else (word_Assign (adjust_var dest) (word_Const (n2w 2)),l)) else
-  (if tag < EXP 2 (data_to_word_config_tag_bits c) - 1 /\ len < EXP 2
-  (data_to_word_config_len_bits c) - 1 then (word_Seq (word_Assign 1 (word_Op
+  (adjust_var v1) in (let header3 = word_Load addr in (let k = dimindex (:'a)
+  - data_to_word_config_len_size c in (let len1 = word_Shift Lsr header3
+  (word_Const (n2w k)) in len1))))); word_If asm_Equal 1 (asm_Imm (n2w len))
+  (word_Assign (adjust_var dest) (word_Const (n2w 18))) (word_Assign
+  (adjust_var dest) (word_Const (n2w 2)))],l) else (word_Assign (adjust_var
+  dest) (word_Const (n2w 2)),l))))) /\ (!(c:data_to_word_config) (secn:num)
+  (l:num) (dest:num) (names:(1 spt) option) (tag:num) (len:num) (v1:num).
+  assign_TagLenEq c secn l dest names tag len v1 = (if len = 0 then (if tag <
+  dimword (:'a) DIV 16 then (word_If asm_Equal (adjust_var v1) (asm_Imm (n2w
+  (16 * tag + 2))) (word_Assign (adjust_var dest) (word_Const (n2w 18)))
+  (word_Assign (adjust_var dest) (word_Const (n2w 2))),l) else (word_Assign
+  (adjust_var dest) (word_Const (n2w 2)),l)) else (if tag < 2 EXP
+  data_to_word_config_tag_bits c - 1 /\ len < 2 EXP
+  data_to_word_config_len_bits c - 1 then (word_Seq (word_Assign 1 (word_Op
   asm_And [word_Var (adjust_var v1); word_Const (all_ones
   (data_to_word_config_len_bits c + data_to_word_config_tag_bits c + 1) 0)]))
   (word_If asm_Equal 1 (asm_Imm (word_or (ptr_bits c tag len) (n2w 1)))
@@ -3427,26 +3425,26 @@ let all_assign_defs = prove
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (v1:num). assign_LengthByte c secn l dest names v1 = (word_Assign
   (adjust_var dest) (let addr = real_addr c (adjust_var v1) in (let header3 =
-  word_Load addr in (let k = dimindex the_value - backend_common_word_shift
-  the_value - data_to_word_config_len_size c in (let fakelen = word_Shift Lsr
-  header3 (word_Const (n2w k)) in (let len1 = word_Op asm_Sub [fakelen;
-  word_Const bytes_in_word] in word_Shift Lsl len1 (word_Const (n2w
-  2))))))),l)) /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num)
-  (names:(1 spt) option) (v1:num). assign_Length c secn l dest names v1 =
-  (word_Assign (adjust_var dest) (let addr = real_addr c (adjust_var v1) in
-  (let header3 = word_Load addr in (let k = dimindex the_value -
-  data_to_word_config_len_size c in (let len1 = word_Shift Lsr header3
-  (word_Const (n2w k)) in word_Shift Lsl len1 (word_Const (n2w 2)))))),l))
+  word_Load addr in (let k = dimindex (:'a) - backend_common_word_shift (:'a)
+  - data_to_word_config_len_size c in (let fakelen = word_Shift Lsr header3
+  (word_Const (n2w k)) in (let len1 = word_Op asm_Sub [fakelen; word_Const
+  bytes_in_word] in word_Shift Lsl len1 (word_Const (n2w 2))))))),l))
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
-  option) (v1:num). assign_LengthBlock c secn l dest names v1 = (word_If
-  asm_Test (adjust_var v1) (asm_Imm (n2w 1)) (word_Assign (adjust_var dest)
-  (word_Const (n2w 0))) (word_Assign (adjust_var dest) (let addr = real_addr
-  c (adjust_var v1) in (let header3 = word_Load addr in (let k = dimindex
-  the_value - data_to_word_config_len_size c in (let len1 = word_Shift Lsr
-  header3 (word_Const (n2w k)) in word_Shift Lsl len1 (word_Const (n2w
-  2))))))),l)) /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num)
-  (names:(1 spt) option) (v1:num) (v2:num). assign_LessEq c secn l dest names
-  v1 v2 = (data_to_word_list_Seq [word_Assign 1 (word_Var (adjust_var v1));
+  option) (v1:num). assign_Length c secn l dest names v1 = (word_Assign
+  (adjust_var dest) (let addr = real_addr c (adjust_var v1) in (let header3 =
+  word_Load addr in (let k = dimindex (:'a) - data_to_word_config_len_size c
+  in (let len1 = word_Shift Lsr header3 (word_Const (n2w k)) in word_Shift
+  Lsl len1 (word_Const (n2w 2)))))),l)) /\ (!(c:data_to_word_config)
+  (secn:num) (l:num) (dest:num) (names:(1 spt) option) (v1:num).
+  assign_LengthBlock c secn l dest names v1 = (word_If asm_Test (adjust_var
+  v1) (asm_Imm (n2w 1)) (word_Assign (adjust_var dest) (word_Const (n2w 0)))
+  (word_Assign (adjust_var dest) (let addr = real_addr c (adjust_var v1) in
+  (let header3 = word_Load addr in (let k = dimindex (:'a) -
+  data_to_word_config_len_size c in (let len1 = word_Shift Lsr header3
+  (word_Const (n2w k)) in word_Shift Lsl len1 (word_Const (n2w 2))))))),l))
+  /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
+  option) (v1:num) (v2:num). assign_LessEq c secn l dest names v1 v2 =
+  (data_to_word_list_Seq [word_Assign 1 (word_Var (adjust_var v1));
   word_Assign 3 (word_Var (adjust_var v2)); word_Assign 5 (word_Op asm_Or
   [word_Var 1; word_Var 3]); word_If asm_Test 5 (asm_Imm (n2w 1)) word_Skip
   (word_Seq (word_MustTerminate (word_Call (SOME ([1],adjust_sets
@@ -3479,7 +3477,7 @@ let all_assign_defs = prove
   assign_BoundsCheckBlock c secn l dest names v1 v2 = (data_to_word_list_Seq
   [word_If asm_Test (adjust_var v1) (asm_Imm (n2w 1)) (word_Assign 1
   (word_Const (n2w 0))) (word_Assign 1 (let addr = real_addr c (adjust_var
-  v1) in (let header3 = word_Load addr in (let k = dimindex the_value -
+  v1) in (let header3 = word_Load addr in (let k = dimindex (:'a) -
   data_to_word_config_len_size c in word_Shift Lsr header3 (word_Const (n2w
   k)))))); word_Assign 3 (ShiftVar Ror (adjust_var v2) 2); word_If asm_Lower
   3 (asm_Reg 1) (word_Assign (adjust_var dest) (word_Const (n2w 18)))
@@ -3487,17 +3485,17 @@ let all_assign_defs = prove
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (v1:num) (v2:num). assign_BoundsCheckArray c secn l dest names v1
   v2 = (data_to_word_list_Seq [word_Assign 1 (let addr = real_addr c
-  (adjust_var v1) in (let header3 = word_Load addr in (let k = dimindex
-  the_value - data_to_word_config_len_size c in word_Shift Lsr header3
-  (word_Const (n2w k))))); word_Assign 3 (ShiftVar Ror (adjust_var v2) 2);
-  word_If asm_Lower 3 (asm_Reg 1) (word_Assign (adjust_var dest) (word_Const
-  (n2w 18))) (word_Assign (adjust_var dest) (word_Const (n2w 2)))],l))
+  (adjust_var v1) in (let header3 = word_Load addr in (let k = dimindex (:'a)
+  - data_to_word_config_len_size c in word_Shift Lsr header3 (word_Const (n2w
+  k))))); word_Assign 3 (ShiftVar Ror (adjust_var v2) 2); word_If asm_Lower 3
+  (asm_Reg 1) (word_Assign (adjust_var dest) (word_Const (n2w 18)))
+  (word_Assign (adjust_var dest) (word_Const (n2w 2)))],l))
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (leq:bool) (v1:num) (v2:num). assign_BoundsCheckByte c secn l dest
   names leq v1 v2 = (data_to_word_list_Seq [word_Assign 1 (let addr =
   real_addr c (adjust_var v1) in (let header3 = word_Load addr in (let extra
-  = (if dimindex the_value = 32 then 2 else 3) in (let k = dimindex the_value
-  - data_to_word_config_len_size c - extra in word_Op asm_Sub [word_Shift Lsr
+  = (if dimindex (:'a) = 32 then 2 else 3) in (let k = dimindex (:'a) -
+  data_to_word_config_len_size c - extra in word_Op asm_Sub [word_Shift Lsr
   header3 (word_Const (n2w k)); word_Const bytes_in_word])))); word_Assign 3
   (ShiftVar Ror (adjust_var v2) 2); COND leq (word_If asm_NotLower 1 (asm_Reg
   3)) (word_If asm_Lower 3 (asm_Reg 1)) (word_Assign (adjust_var dest)
@@ -3531,8 +3529,8 @@ let all_assign_defs = prove
   names),word_Skip,secn,l)) (SOME FromList_location) [adjust_var v1;
   adjust_var v2; 1] NONE]),l + 1))) /\ (!(c:data_to_word_config) (secn:num)
   (l:num) (dest:num) (names:(1 spt) option) (v1:num) (v2:num).
-  assign_RefArray c secn l dest names v1 v2 = (let limit' = MIN (EXP 2
-  (data_to_word_config_len_size c)) (DIV (dimword the_value) 16) in
+  assign_RefArray c secn l dest names v1 v2 = (let limit' = MIN (2 EXP
+  data_to_word_config_len_size c) (dimword (:'a) DIV 16) in
   (data_to_word_list_Seq [BignumHalt (adjust_var v1); word_Move 0
   [(1,adjust_var v1)]; AllocVar c limit' (list_insert [v1; v2]
   (data_to_word_get_names names)); word_MustTerminate (word_Call (SOME
@@ -3553,8 +3551,8 @@ let all_assign_defs = prove
   v4; adjust_var v5] NONE),l + 1) | (CONS v27 v28) -> (word_Skip,l))))))))
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (b:bool) (cmp:opb) (v1:num) (v2:num). assign_StringCmp c secn l
-  dest names b cmp v1 v2 = (let k = dimindex the_value -
-  data_to_word_config_len_size c - backend_common_word_shift the_value in
+  dest names b cmp v1 v2 = (let k = dimindex (:'a) -
+  data_to_word_config_len_size c - backend_common_word_shift (:'a) in
   (data_to_word_list_Seq [word_Assign 1 (real_addr c (adjust_var v1));
   word_Assign 3 (real_addr c (adjust_var v2)); word_Assign 5 (word_Shift Lsr
   (word_Load (word_Var 1)) (word_Const (n2w k))); word_Assign 7 (word_Shift
@@ -3575,7 +3573,7 @@ let all_assign_defs = prove
   (dest:num) (names:(1 spt) option) (v1:num) (v2:num). assign_XorByte c secn
   l dest names v1 v2 = (data_to_word_list_Seq [word_Assign 1 (real_addr c
   (adjust_var v1)); word_Assign 3 (real_addr c (adjust_var v2)); word_Assign
-  5 (SmallLsr (word_Load (word_Var 3)) (dimindex the_value -
+  5 (SmallLsr (word_Load (word_Var 3)) (dimindex (:'a) -
   data_to_word_config_len_size c)); word_Assign 1 (word_Op asm_Add [word_Var
   1; word_Const bytes_in_word]); word_Assign 3 (word_Op asm_Add [word_Var 3;
   word_Const bytes_in_word]); word_MustTerminate (word_Call (SOME
@@ -3598,7 +3596,7 @@ let all_assign_defs = prove
   header); StoreEach 1 [3; adjust_var arg] (n2w 0); word_Assign (adjust_var
   dest) (word_Op asm_Or [word_Shift Lsl (word_Op asm_Sub [word_Var 1;
   word_Lookup CurrHeap]) (word_Const (n2w (shift_length c -
-  backend_common_word_shift the_value))); word_Const (n2w 1)])],l))))
+  backend_common_word_shift (:'a)))); word_Const (n2w 1)])],l))))
   /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
   option) (args:num list). assign_Ref c secn l dest names args = (match
   encode_header c 2 (LENGTH args) with NONE -> (GiveUp,l) | SOME header ->
@@ -3609,17 +3607,17 @@ let all_assign_defs = prove
   word_Assign 3 (word_Const header); StoreEach 1 (CONS 3 (MAP adjust_var
   args)) (n2w 0); word_Assign (adjust_var dest) (word_Op asm_Or [word_Shift
   Lsl (word_Op asm_Sub [word_Var 1; word_Lookup CurrHeap]) (word_Const (n2w
-  (shift_length c - backend_common_word_shift the_value))); word_Const (n2w
+  (shift_length c - backend_common_word_shift (:'a)))); word_Const (n2w
   1)])],l))) /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num)
   (names:(1 spt) option) (tag:num) (args:num list). assign_ConsExtend c secn
   l dest names tag args = (match args with [] -> (word_Skip,l) | (CONS old
   v31) -> (match v31 with [] -> (word_Skip,l) | (CONS start' v7) -> (match v7
   with [] -> (word_Skip,l) | (CONS len v11) -> (match v11 with [] ->
   (word_Skip,l) | (CONS tot rest) -> (match encode_header c (4 * tag) 0 with
-  NONE -> (GiveUp,l) | SOME header -> (let limit' = MIN (EXP 2
-  (data_to_word_config_len_size c)) (DIV (dimword the_value) 16) in (let h =
-  word_Shift Lsl (word_Var (adjust_var tot)) (word_Const (n2w (dimindex
-  the_value - data_to_word_config_len_size c - 2))) in (data_to_word_list_Seq
+  NONE -> (GiveUp,l) | SOME header -> (let limit' = MIN (2 EXP
+  data_to_word_config_len_size c) (dimword (:'a) DIV 16) in (let h =
+  word_Shift Lsl (word_Var (adjust_var tot)) (word_Const (n2w (dimindex (:'a)
+  - data_to_word_config_len_size c - 2))) in (data_to_word_list_Seq
   [BignumHalt (adjust_var tot); word_Assign 1 (word_Var (adjust_var tot));
   AllocVar c limit' (list_insert args (data_to_word_get_names names));
   word_Assign 1 (word_Lookup NextFree); word_Assign 5 (word_Op asm_Or [h;
@@ -3628,45 +3626,45 @@ let all_assign_defs = prove
   StoreEach 1 (CONS 5 (MAP adjust_var rest)) (n2w 0); Make_ptr_bits_code c 9
   7 3; word_Set NextFree (word_Op asm_Add [word_Var 1; word_Const
   bytes_in_word; word_Shift Lsl (word_Var 7) (word_Const (n2w
-  (backend_common_word_shift the_value)))]); word_Assign 15 (word_Var
-  (adjust_var len)); word_Assign 13 (word_Op asm_Add [word_Var 1; word_Const
-  (word_mul bytes_in_word (n2w (LENGTH rest + 1)))]); word_Assign 11 (word_Op
-  asm_Add [real_addr c (adjust_var old); word_Const bytes_in_word; ShiftVar
-  Lsl (adjust_var start') (backend_common_word_shift the_value - 2)]);
-  word_If asm_Test 15 (asm_Reg 15) (word_Assign (adjust_var dest) (word_Var
-  3)) (data_to_word_list_Seq [word_MustTerminate (word_Call (SOME
-  ([adjust_var dest],adjust_sets (data_to_word_get_names
-  names),word_Skip,secn,l)) (SOME MemCopy_location) [15; 11; 13; 3]
-  NONE)])],l + 1))))))))) /\ (!(c:data_to_word_config) (secn:num) (l:num)
-  (dest:num) (names:(1 spt) option) (ps:const_part list). assign_Build c secn
-  l dest names ps = (match const_parts_to_words c ps with NONE -> (GiveUp,l)
-  | SOME v -> (match v with (w,ws) -> (data_to_word_list_Seq [word_Assign 1
-  (word_Lookup NextFree); word_Assign 3 (word_Shift Lsl (word_Op asm_Sub
-  [word_Var 1; word_Lookup CurrHeap]) (word_Const (n2w (shift_length c -
-  backend_common_word_shift the_value)))); StoreAnyConsts (adjust_var dest) 1
-  3 ws w],l)))) /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num)
-  (names:(1 spt) option) (v14:'b) (v21:'c). assign_ConfigGC c secn l dest
-  names v14 v21 = (data_to_word_list_Seq [SilentFFI c 3 (adjust_sets
-  (data_to_word_get_names names)); word_Assign 1 (word_Const (n2w 0));
-  word_Alloc 1 (adjust_sets (data_to_word_get_names names)); SilentFFI c 3
-  (adjust_sets (data_to_word_get_names names)); word_Assign (adjust_var dest)
-  (word_Const (n2w 2))],l)) /\ (!(c:data_to_word_config) (l:num) (dest:num)
-  (tag:num) (args:num list). assign_MutCons c l dest tag args = (match
+  (backend_common_word_shift (:'a))))]); word_Assign 15 (word_Var (adjust_var
+  len)); word_Assign 13 (word_Op asm_Add [word_Var 1; word_Const (word_mul
+  bytes_in_word (n2w (LENGTH rest + 1)))]); word_Assign 11 (word_Op asm_Add
+  [real_addr c (adjust_var old); word_Const bytes_in_word; ShiftVar Lsl
+  (adjust_var start') (backend_common_word_shift (:'a) - 2)]); word_If
+  asm_Test 15 (asm_Reg 15) (word_Assign (adjust_var dest) (word_Var 3))
+  (data_to_word_list_Seq [word_MustTerminate (word_Call (SOME ([adjust_var
+  dest],adjust_sets (data_to_word_get_names names),word_Skip,secn,l)) (SOME
+  MemCopy_location) [15; 11; 13; 3] NONE)])],l + 1)))))))))
+  /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
+  option) (ps:const_part list). assign_Build c secn l dest names ps = (match
+  const_parts_to_words c ps with NONE -> (GiveUp,l) | SOME v -> (match v with
+  (w,ws) -> (data_to_word_list_Seq [word_Assign 1 (word_Lookup NextFree);
+  word_Assign 3 (word_Shift Lsl (word_Op asm_Sub [word_Var 1; word_Lookup
+  CurrHeap]) (word_Const (n2w (shift_length c - backend_common_word_shift
+  (:'a))))); StoreAnyConsts (adjust_var dest) 1 3 ws w],l))))
+  /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num) (names:(1 spt)
+  option) (v14:'b) (v21:'c). assign_ConfigGC c secn l dest names v14 v21 =
+  (data_to_word_list_Seq [SilentFFI c 3 (adjust_sets (data_to_word_get_names
+  names)); word_Assign 1 (word_Const (n2w 0)); word_Alloc 1 (adjust_sets
+  (data_to_word_get_names names)); SilentFFI c 3 (adjust_sets
+  (data_to_word_get_names names)); word_Assign (adjust_var dest) (word_Const
+  (n2w 2))],l)) /\ (!(c:data_to_word_config) (l:num) (dest:num) (tag:num)
+  (args:num list). assign_MutCons c l dest tag args = (match
   data_to_word_config_gc_kind c with data_to_word_None -> assign_Cons c l
   dest tag args | data_to_word_Simple -> assign_Cons c l dest tag args |
   data_to_word_Generational v13 -> (GiveUp,l))) /\ (!(c:data_to_word_config)
   (l:num) (dest:num) (tag:num) (args:num list). assign_Cons c l dest tag args
-  = (if LENGTH args = 0 then (if tag < DIV (dimword the_value) 16 then
-  (word_Assign (adjust_var dest) (word_Const (n2w (16 * tag + 2))),l) else
-  (GiveUp,l)) else (match encode_header c (4 * tag) (LENGTH args) with NONE
-  -> (GiveUp,l) | SOME header -> (data_to_word_list_Seq [word_Assign 1
-  (word_Lookup NextFree); word_Assign 3 (word_Const header); StoreEach 1
-  (CONS 3 (MAP adjust_var args)) (n2w 0); word_Assign (adjust_var dest)
-  (word_Op asm_Or [word_Shift Lsl (word_Op asm_Sub [word_Var 1; word_Lookup
-  CurrHeap]) (word_Const (n2w (shift_length c - backend_common_word_shift
-  the_value))); word_Const (word_or (n2w 1) (word_bits (small_shift_length c
-  - 1) 0 (ptr_bits c tag (LENGTH args))))]); word_Set NextFree (word_Op
-  asm_Add [word_Var 1; word_Const (word_mul bytes_in_word (n2w (LENGTH args +
+  = (if LENGTH args = 0 then (if tag < dimword (:'a) DIV 16 then (word_Assign
+  (adjust_var dest) (word_Const (n2w (16 * tag + 2))),l) else (GiveUp,l))
+  else (match encode_header c (4 * tag) (LENGTH args) with NONE -> (GiveUp,l)
+  | SOME header -> (data_to_word_list_Seq [word_Assign 1 (word_Lookup
+  NextFree); word_Assign 3 (word_Const header); StoreEach 1 (CONS 3 (MAP
+  adjust_var args)) (n2w 0); word_Assign (adjust_var dest) (word_Op asm_Or
+  [word_Shift Lsl (word_Op asm_Sub [word_Var 1; word_Lookup CurrHeap])
+  (word_Const (n2w (shift_length c - backend_common_word_shift (:'a))));
+  word_Const (word_or (n2w 1) (word_bits (small_shift_length c - 1) 0
+  (ptr_bits c tag (LENGTH args))))]); word_Set NextFree (word_Op asm_Add
+  [word_Var 1; word_Const (word_mul bytes_in_word (n2w (LENGTH args +
   1)))])],l)))) /\ (!(c:data_to_word_config) (secn:num) (l:num) (dest:num)
   (names:(1 spt) option) (v1:num) (v2:num). assign_ListAppend c secn l dest
   names v1 v2 = (match encode_header c 0 2 with NONE -> (GiveUp,l) | SOME
@@ -3715,11 +3713,10 @@ let all_assign_defs = prove
   (dest:num) (v1:num). assign_SetGlobalsPtr c l dest v1 = (word_Seq (word_Set
   Globals (word_Var (adjust_var v1))) (word_Seq (word_Set GlobReal (real_addr
   c (adjust_var v1))) (word_Assign (adjust_var dest) data_to_word_Unit)),l))
-  /\ (!(i:int) (l:num) (dest:num). assign_Const i l dest = (if int_lt i
-  (int_of_num (&0)) then (word_Assign (adjust_var dest) (word_Const (word_sub
-  (n2w 0) (n2w (num_of_int (int_mul (int_of_num (&4)) (int_sub (int_of_num
-  (&0)) i)))))),l) else (word_Assign (adjust_var dest) (word_Const (n2w
-  (num_of_int (int_mul (int_of_num (&4)) i)))),l)))`,
+  /\ (!(i:int) (l:num) (dest:num). assign_Const i l dest = (if i < &0 then
+  (word_Assign (adjust_var dest) (word_Const (word_sub (n2w 0) (n2w
+  (num_of_int (&4 * (&0 - i)))))),l) else (word_Assign (adjust_var dest)
+  (word_Const (n2w (num_of_int (&4 * i)))),l)))`,
   CHEAT_TAC);;
 
 let assign_def = new_definition
@@ -3910,7 +3907,7 @@ let comp_def,comp_ind = define_wf
          let k = dimindex (:'a) DIV 8 in
          let w = n2w (n * k) in
          let w = (if w2n w = n * k then w else word_not (n2w 0)) in
-           (word_Seq (data_Assign 1 (word_Op asm_Sub [word_Lookup TriggerGC;
+           (word_Seq (word_Assign 1 (word_Op asm_Sub [word_Lookup TriggerGC;
              word_Lookup NextFree]))
                 (word_If asm_Lower 1 (asm_Imm w)
                   (data_to_word_list_Seq [SilentFFI c 3 (adjust_sets names);
@@ -3918,7 +3915,7 @@ let comp_def,comp_ind = define_wf
                              word_Alloc 1 (adjust_sets names);
                              SilentFFI c 3 (adjust_sets names)])
                  word_Skip),l)
-     | word_Assign dest op args names -> data_to_word_assign c secn l dest
+     | data_Assign dest op args names -> data_to_word_assign c secn l dest
        op args names
      | data_Force ret loc v -> force_thunk c secn l ret loc v
      | data_Call ret target args handler ->

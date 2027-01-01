@@ -9,8 +9,14 @@
   Instantiate the CakeML FFI oracle for the oracle of the basis library.
 *)
 
+needs "basis/CharProg.ml";;
 needs "basis/CommandLineProof.ml";;
+needs "basis/DoubleProg.ml";;
+needs "basis/IntProg.ml";;
+needs "basis/MapProg.ml";;
+needs "basis/PrettyPrinterProg.ml";;
 needs "basis/RuntimeProof.ml";;
+needs "basis/SetProg.ml";;
 needs "basis/TextIOProg.ml";;
 needs "basis/TextIOProof.ml";;
 needs "basis/clFFI.ml";;
@@ -266,31 +272,32 @@ let append_hprop = prove
 
 (* HOL4 basis_ffiScript.sml:494-504: HOL4 computes this statement *)
 let IOFS_precond = prove
- (`wfFS (fs:IO_fs) ==> LENGTH (v:(8 word) list) >= 2052 ==> IOFS fs (UNION
-  (INSERT (cfHeapsBase_FFI_part (fsFFI_encode fs) (mk_ffi_next fs_ffi_part)
-  (MAP FST (SND (SND fs_ffi_part))) (events:io_event list)) EMPTY) (INSERT
+ (`wfFS (fs:IO_fs) ==> LENGTH (v:(8 word) list) >= 2052 ==> IOFS fs
+  ((cfHeapsBase_FFI_part (fsFFI_encode fs) (mk_ffi_next fs_ffi_part) (MAP FST
+  (SND (SND fs_ffi_part))) (events:io_event list) INSERT EMPTY) UNION
   (cfHeapsBase_Mem (LENGTH exp_for_dec_enc_refs + LENGTH padlen_dec_refs +
   LENGTH maxsmall_dec_refs + LENGTH pp_fun_refs + LENGTH
-  some_chars_vector_refs + LENGTH ratio_refs + LENGTH delta_refs + LENGTH
-  empty_refs + LENGTH ratio_refs + LENGTH delta_refs + LENGTH empty_1_refs +
-  1 + LENGTH flt_max_refs + LENGTH maxulp_refs + LENGTH twicemaxulp_refs +
-  LENGTH posinf64_refs + LENGTH neginf64_refs + LENGTH posmin64_refs + LENGTH
-  poszero64_refs) (semanticPrimitives_W8array v)) EMPTY))`,
+  some_chars_vector_refs + LENGTH MapProg_ratio_refs + LENGTH
+  MapProg_delta_refs + LENGTH empty_refs + LENGTH SetProg_ratio_refs + LENGTH
+  SetProg_delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
+  maxulp_refs + LENGTH twicemaxulp_refs + LENGTH posinf64_refs + LENGTH
+  neginf64_refs + LENGTH posmin64_refs + LENGTH poszero64_refs)
+  (semanticPrimitives_W8array v) INSERT EMPTY))`,
   CHEAT_TAC);;
 
 (* HOL4 basis_ffiScript.sml:506-517: HOL4 computes this statement *)
 let STDIO_precond = prove
  (`STD_streams (fs:IO_fs) ==> wfFS fs ==> LENGTH (v:(8 word) list) >= 2052
-  ==> STDIO fs (UNION (INSERT (cfHeapsBase_FFI_part (fsFFI_encode fs)
-  (mk_ffi_next fs_ffi_part) (MAP FST (SND (SND fs_ffi_part)))
-  (events:io_event list)) EMPTY) (INSERT (cfHeapsBase_Mem (LENGTH
-  exp_for_dec_enc_refs + LENGTH padlen_dec_refs + LENGTH maxsmall_dec_refs +
-  LENGTH pp_fun_refs + LENGTH some_chars_vector_refs + LENGTH ratio_refs +
-  LENGTH delta_refs + LENGTH empty_refs + LENGTH ratio_refs + LENGTH
-  delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
+  ==> STDIO fs ((cfHeapsBase_FFI_part (fsFFI_encode fs) (mk_ffi_next
+  fs_ffi_part) (MAP FST (SND (SND fs_ffi_part))) (events:io_event list)
+  INSERT EMPTY) UNION (cfHeapsBase_Mem (LENGTH exp_for_dec_enc_refs + LENGTH
+  padlen_dec_refs + LENGTH maxsmall_dec_refs + LENGTH pp_fun_refs + LENGTH
+  some_chars_vector_refs + LENGTH MapProg_ratio_refs + LENGTH
+  MapProg_delta_refs + LENGTH empty_refs + LENGTH SetProg_ratio_refs + LENGTH
+  SetProg_delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
   maxulp_refs + LENGTH twicemaxulp_refs + LENGTH posinf64_refs + LENGTH
   neginf64_refs + LENGTH posmin64_refs + LENGTH poszero64_refs)
-  (semanticPrimitives_W8array v)) EMPTY))`,
+  (semanticPrimitives_W8array v) INSERT EMPTY))`,
   CHEAT_TAC);;
 
 let RUNTIME_precond = prove
@@ -455,8 +462,11 @@ let oracle_parts_div = prove
 (* HOL4 basis_ffiScript.sml:784-787: the ML values that the definitions
    below antiquote *)
 
+(* HOL4 basis_ffiScript.sml:789-809: this statement as HOL4 prints it *)
 let parts_ok_basis_st = prove
- (`parts_ok (semanticPrimitives_state_ffi ((basis_ffi ext cls fs)))
+ (`parts_ok (semanticPrimitives_state_ffi (TextIOProg_st_9 (basis_ffi
+  (ext:ffiname->mlstring list#IO_fs->(8 word) list->(8 word) list->(mlstring
+  list#IO_fs) oracle_result) (cls:mlstring list) (fs:IO_fs))))
   (basis_proj1,basis_proj2)`,
   CHEAT_TAC);;
 
@@ -640,10 +650,10 @@ let basis_refs_eqs = prove
  (`some_chars_vector_refs = [] /\ flt_max_refs = [] /\ maxulp_refs = []
   /\ neginf64_refs = [] /\ posinf64_refs = [] /\ posmin64_refs = []
   /\ poszero64_refs = [] /\ twicemaxulp_refs = [] /\ exp_for_dec_enc_refs =
-  [] /\ maxsmall_dec_refs = [] /\ padlen_dec_refs = [] /\ delta_refs = []
-  /\ empty_refs = [] /\ ratio_refs = [] /\ pp_fun_refs = [] /\ delta_refs =
-  [] /\ empty_1_refs = [] /\ ratio_refs = [] /\ raw_stdin_refs = []
-  /\ stderr_refs = [] /\ stdout_refs = []`,
+  [] /\ maxsmall_dec_refs = [] /\ padlen_dec_refs = [] /\ MapProg_delta_refs
+  = [] /\ empty_refs = [] /\ MapProg_ratio_refs = [] /\ pp_fun_refs = []
+  /\ SetProg_delta_refs = [] /\ empty_1_refs = [] /\ SetProg_ratio_refs = []
+  /\ raw_stdin_refs = [] /\ stderr_refs = [] /\ stdout_refs = []`,
   CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)

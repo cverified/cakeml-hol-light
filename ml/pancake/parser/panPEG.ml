@@ -505,32 +505,29 @@ let pancake_peg_def = new_definition
 (** Compute pancake parser domain lookup function. *)
 (* HOL4 panPEGScript.sml:413-418: HOL4 computes this statement *)
 let FDOM_pancake_peg = prove
- (`FDOM (peg_rules pancake_peg) = INSERT (sum_INL SharedStore32NT) (INSERT
-  (sum_INL SharedStore16NT) (INSERT (sum_INL SharedStoreByteNT) (INSERT
-  (sum_INL SharedStoreNT) (INSERT (sum_INL SharedLoad32NT) (INSERT (sum_INL
-  SharedLoad16NT) (INSERT (sum_INL SharedLoadByteNT) (INSERT (sum_INL
-  SharedLoadNT) (INSERT (sum_INL MulOpsNT) (INSERT (sum_INL AddOpsNT) (INSERT
-  (sum_INL ShiftOpsNT) (INSERT (sum_INL CmpOpsNT) (INSERT (sum_INL EqOpsNT)
-  (INSERT (sum_INL ShapeCombNT) (INSERT (sum_INL ShapeNT) (INSERT (sum_INL
-  ShapedIdentNT) (INSERT (sum_INL NmdFieldNT) (INSERT (sum_INL
-  NmdFieldListNT) (INSERT (sum_INL NmdStructNT) (INSERT (sum_INL RawStructNT)
-  (INSERT (sum_INL EBaseNT) (INSERT (sum_INL EFieldNT) (INSERT (sum_INL
-  ENotNT) (INSERT (sum_INL EMulNT) (INSERT (sum_INL EAddNT) (INSERT (sum_INL
-  EShiftNT) (INSERT (sum_INL EAndNT) (INSERT (sum_INL EXorNT) (INSERT
-  (sum_INL EOrNT) (INSERT (sum_INL ELoad32NT) (INSERT (sum_INL ELoadByteNT)
-  (INSERT (sum_INL ELoadNT) (INSERT (sum_INL ECmpNT) (INSERT (sum_INL EEqNT)
-  (INSERT (sum_INL EBoolAndNT) (INSERT (sum_INL ExpNT) (INSERT (sum_INL
-  ArgListNT) (INSERT (sum_INL ReturnNT) (INSERT (sum_INL RetCallNT) (INSERT
-  (sum_INL ThrowNT) (INSERT (sum_INL ExtCallNT) (INSERT (sum_INL HandleNT)
-  (INSERT (sum_INL RetNT) (INSERT (sum_INL CallNT) (INSERT (sum_INL WhileNT)
-  (INSERT (sum_INL IfNT) (INSERT (sum_INL Store32NT) (INSERT (sum_INL
-  StoreByteNT) (INSERT (sum_INL StoreNT) (INSERT (sum_INL AssignNT) (INSERT
-  (sum_INL ExnDecNT) (INSERT (sum_INL GlobalDecNT) (INSERT (sum_INL DecNT)
-  (INSERT (sum_INL DecCallNT) (INSERT (sum_INL StmtNT) (INSERT (sum_INL
-  BlockNT) (INSERT (sum_INL ProgNT) (INSERT (sum_INL ParamListNT) (INSERT
-  (sum_INL FunNT) (INSERT (sum_INL FieldNameListNT) (INSERT (sum_INL
-  StructNameNT) (INSERT (sum_INL TopDecListNT)
-  EMPTY)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))`,
+ (`FDOM (peg_rules pancake_peg) = sum_INL SharedStore32NT INSERT sum_INL
+  SharedStore16NT INSERT sum_INL SharedStoreByteNT INSERT sum_INL
+  SharedStoreNT INSERT sum_INL SharedLoad32NT INSERT sum_INL SharedLoad16NT
+  INSERT sum_INL SharedLoadByteNT INSERT sum_INL SharedLoadNT INSERT sum_INL
+  MulOpsNT INSERT sum_INL AddOpsNT INSERT sum_INL ShiftOpsNT INSERT sum_INL
+  CmpOpsNT INSERT sum_INL EqOpsNT INSERT sum_INL ShapeCombNT INSERT sum_INL
+  ShapeNT INSERT sum_INL ShapedIdentNT INSERT sum_INL NmdFieldNT INSERT
+  sum_INL NmdFieldListNT INSERT sum_INL NmdStructNT INSERT sum_INL
+  RawStructNT INSERT sum_INL EBaseNT INSERT sum_INL EFieldNT INSERT sum_INL
+  ENotNT INSERT sum_INL EMulNT INSERT sum_INL EAddNT INSERT sum_INL EShiftNT
+  INSERT sum_INL EAndNT INSERT sum_INL EXorNT INSERT sum_INL EOrNT INSERT
+  sum_INL ELoad32NT INSERT sum_INL ELoadByteNT INSERT sum_INL ELoadNT INSERT
+  sum_INL ECmpNT INSERT sum_INL EEqNT INSERT sum_INL EBoolAndNT INSERT
+  sum_INL ExpNT INSERT sum_INL ArgListNT INSERT sum_INL ReturnNT INSERT
+  sum_INL RetCallNT INSERT sum_INL ThrowNT INSERT sum_INL ExtCallNT INSERT
+  sum_INL HandleNT INSERT sum_INL RetNT INSERT sum_INL CallNT INSERT sum_INL
+  WhileNT INSERT sum_INL IfNT INSERT sum_INL Store32NT INSERT sum_INL
+  StoreByteNT INSERT sum_INL StoreNT INSERT sum_INL AssignNT INSERT sum_INL
+  ExnDecNT INSERT sum_INL GlobalDecNT INSERT sum_INL DecNT INSERT sum_INL
+  DecCallNT INSERT sum_INL StmtNT INSERT sum_INL BlockNT INSERT sum_INL
+  ProgNT INSERT sum_INL ParamListNT INSERT sum_INL FunNT INSERT sum_INL
+  FieldNameListNT INSERT sum_INL StructNameNT INSERT sum_INL TopDecListNT
+  INSERT EMPTY`,
   CHEAT_TAC);;
 
 
@@ -756,16 +753,18 @@ let pancake_exec_thm = prove
   panLexer_RCurT] I; keep_ident]) i r eo errs (pegexec_appf1 nfn k) fk
   /\ peg_exec pancake_peg (peg_nt (sum_INL ShapeCombNT) nfn) i r eo errs k fk
   = peg_exec pancake_peg (panPEG_seql [mknt ShapeNT; peg_rpt (peg_seq
-  (consume_tok panLexer_CommaT) (mknt ShapeNT) (hol4_C K)) FLAT] (mksubtree
-  ShapeCombNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
-  (peg_nt (sum_INL EqOpsNT) nfn) i r eo errs k fk = peg_exec pancake_peg
-  (panPEG_choicel [keep_tok panLexer_EqT; keep_tok panLexer_NeqT]) i r eo
-  errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  CmpOpsNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel
-  [keep_tok panLexer_LessT; keep_tok panLexer_GeqT; keep_tok
-  panLexer_GreaterT; keep_tok panLexer_LeqT; keep_tok panLexer_LowerT;
-  keep_tok panLexer_HigherT; keep_tok panLexer_HigheqT; keep_tok
-  panLexer_LoweqT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  (consume_tok panLexer_CommaT) (mknt ShapeNT)
+  (\(c_x:((panLexer_token,pancakeNT,locs)parsetree) list)
+  (c_y:((panLexer_token,pancakeNT,locs)parsetree) list). K c_y c_x)) FLAT]
+  (mksubtree ShapeCombNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  pancake_peg (peg_nt (sum_INL EqOpsNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (panPEG_choicel [keep_tok panLexer_EqT; keep_tok
+  panLexer_NeqT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  pancake_peg (peg_nt (sum_INL CmpOpsNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (panPEG_choicel [keep_tok panLexer_LessT; keep_tok
+  panLexer_GeqT; keep_tok panLexer_GreaterT; keep_tok panLexer_LeqT; keep_tok
+  panLexer_LowerT; keep_tok panLexer_HigherT; keep_tok panLexer_HigheqT;
+  keep_tok panLexer_LoweqT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
   pancake_peg (peg_nt (sum_INL ShiftOpsNT) nfn) i r eo errs k fk = peg_exec
   pancake_peg (panPEG_choicel [keep_tok panLexer_LslT; keep_tok
   panLexer_LsrT; keep_tok panLexer_AsrT; keep_tok panLexer_RorT]) i r eo errs

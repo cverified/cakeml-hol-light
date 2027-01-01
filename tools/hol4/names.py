@@ -84,13 +84,15 @@ def parse(t):
 def in_order(t, cons):
   """the constants of a term in the order in which a source has them:
      what a let binds comes before its body, and the constructor of a
-     branch of a case split before the branch"""
+     branch of a case split before the branch.  With every constant
+     goes in which branches it is: ((the split, the branch), and so on
+     outwards)"""
   out = []
-  todo = [t]
+  todo = [(t, None)]
   while todo:
-    e = todo.pop()
+    e, at = todo.pop()
     if e is None or isinstance(e, str): continue
-    if isinstance(e, tuple): out.append(e); continue
+    if isinstance(e, tuple): out.append((e, at)); continue
     f, xs = e, []
     while isinstance(f, list) and len(f) == 2:
       xs.append(f[1]); f = f[0]
@@ -99,14 +101,29 @@ def in_order(t, cons):
       seq = [f, xs[1], xs[0]] + xs[2:]
     elif isinstance(f, tuple) and f[1].endswith('_CASE') and xs:
       cs = cons.get((f[0], f[1][:-5]), [])
+      me = len(out), len(todo)
+      for i, x in reversed(list(enumerate(xs[1:]))):
+        todo.append((x, ((me, i), at)))
+        if i < len(cs): todo.append((cs[i], ((me, i), at)))
       seq = [f, xs[0]]
-      for i, x in enumerate(xs[1:]):
-        if i < len(cs): seq.append(cs[i])
-        seq.append(x)
     elif isinstance(f, list): seq = f + xs
     else: seq = [f] + xs
-    todo.extend(reversed(seq))
+    todo.extend((x, at) for x in reversed(seq))
   return out
+
+
+def orderless(occs):
+  """is the order of these occurrences, as (theory, branches), the one
+     of the source whatever the order of the branches is?  HOL4 has the
+     branches of a split in the order of the constructors of the type
+     and a source has them in any"""
+  split = {}
+  for thy, at in occs:
+    while at:
+      (k, i), at = at
+      split.setdefault(k, {}).setdefault(i, set()).add(thy)
+  return all(len(b) < 2 or len(set.union(*b.values())) < 2
+             for b in split.values())
 
 
 ALIAS = re.compile(
@@ -195,9 +212,9 @@ def main():
             and c not in varsof[thy, n]}
     if not want: continue
     sq = collections.defaultdict(list)
-    for a, c in in_order(parse(texts[thy, n]), cons):
-      if c in want: sq[c].append(a if a in port or a == 'cv'
-                                 else '*lib*')
+    for (a, c), at in in_order(parse(texts[thy, n]), cons):
+      if c in want: sq[c].append((a if a in port or a == 'cv'
+                                  else '*lib*', at))
     seqs[thy, n] = sq
   for (thy, n), e in blocks.items():
     # the & of HOL4, which is a number of one of two types or the
@@ -221,8 +238,9 @@ def main():
       if not c.startswith('fld_') and len(owners[c]) < 2: continue
       sq = seqs.get((thy, n), {}).get(c, [])
       if len(ts) != 1:
-        if len(set(sq)) > 1 and len(sq) < 100:
-          out.append((thy, n, c, ','.join(sq)))
+        if len({a for a, _ in sq}) > 1 and len(sq) < 100 \
+           and orderless(sq):
+          out.append((thy, n, c, ','.join(a for a, _ in sq)))
         continue
       if not re.match(r"[A-Za-z_][\w']*$", c): continue
       out.append((thy, n, c, min(ts)) + ((str(len(sq)),) if sq else ()))

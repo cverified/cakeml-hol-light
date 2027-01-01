@@ -554,7 +554,13 @@ def hol4_says(thy, nm, k, n, occ):
      that the source has more often than HOL4's term does may be one
      of a pattern that HOL4 left out, and there the round knows"""
   seq = HOL4SEQ.get((thy, BLOCK[0], nm))
-  if seq: return seq[k - 1] if len(seq) == n else occ
+  if seq and len(seq) == n: return seq[k - 1]
+  # HOL4 has the right hand side of a wildcard once for every case
+  # that it covers, so where only the first is another than all the
+  # others, the number does not matter
+  if seq and len(set(seq[1:])) == 1 and seq[0] != seq[1]:
+    return seq[0] if k == 1 else seq[1]
+  if seq: return occ
   r = HOL4NAMES.get((thy, BLOCK[0]), {}).get(nm)
   if r and occ and occ != r and HOL4COUNT.get((thy, BLOCK[0], nm), n) < n:
     return occ
@@ -3343,7 +3349,7 @@ class Printer:
       # rest does not use, as HOL4's monad_unitbind does
       if MONAD[0] and not MONAD[0].get('ignorebind'):
         return (nl + self.mname('bind') + ' ' + body +
-                ' (\\_. ' + rest + ')')
+                ' (K (' + rest + '))')
       return (nl + self.mname('ignorebind') + ' ' + body +
               ' (' + rest + ')')
     return (nl + self.mname('bind') + ' ' + body + ' (\\' +

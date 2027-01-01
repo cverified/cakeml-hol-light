@@ -2,7 +2,8 @@
 (*  MapProg: ported from HOL4's
     basis/MapProgScript.sml
     A definition theory, with 1 definition and 10 theorems.  Needed
-    by SetProg.ml and candle_kernel_perms.ml.  *)
+    by SetProg.ml, TextIOProg.ml, basis_ffi.ml and
+    candle_kernel_perms.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -18,6 +19,7 @@ needs "lib/toto.ml";;
 needs "misc/misc.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
+needs "translator/std_prelude.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "MapProg"
@@ -257,6 +259,21 @@ let mlmap_op_v_thms = prove
   mlmap_delete delete_1_v_0 /\ Arrow (MAP_TYPE a b) (Arrow a (Arrow b
   (MAP_TYPE a b))) mlmap_insert insert_1_v`,
   CHEAT_TAC);;
+
+(* ratio_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let ratio_refs_def = new_definition
+  `MapProg_ratio_refs = []`;;
+
+(* delta_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let delta_refs_def = new_definition
+  `MapProg_delta_refs = []`;;
+
+(* empty_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let empty_refs_def = new_definition
+  `empty_refs = []`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -1135,7 +1135,7 @@ let cf_fun_rec_def = new_definition
   list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) fs_Fs F2 =
   (\env. local (\H Q.
      let fs = MAP (\((f:mlstring#mlstring list#ast_exp),_). f) fs_Fs in
-     let Fs = MAP (\(_,F). F) fs_Fs in
+     let Fs = MAP (\(_,F'). F') fs_Fs in
      let f_names = MAP (\(f,_,_). f) fs in
      let f_args = MAP (\(_,ns,_). ns) fs in
      !(fvs:semanticPrimitives_v list).

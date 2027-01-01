@@ -1535,14 +1535,12 @@ let theory_ok_sig = prove
  (`!thy. theory_ok thy ==> is_std_sig (FST thy)`,
   CHEAT_TAC);;
 
+(* HOL4 holSyntaxExtraScript.sml:3050-3106: this statement as HOL4 prints it *)
 let proves_term_ok = prove
- (`!thyh c. (|-) thyh c ==>
-      hypset_ok (SND thyh) /\
-      ALL (\p. holSyntax_term_ok ((\(ctxt:holSyntax_update list). ((\ctxt.
-        alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt)) ctxt))
-        ctxt,(\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt))
-        ctxt)) ctxt)) (FST thyh)) p /\ has_type p (holSyntax_Tyapp (implode
-        "bool") [])) (CONS c (SND thyh))`,
+ (`!(thyh:(((mlstring,num)fmap#(mlstring,type)fmap)#(holSyntax_term->bool))
+  #holSyntax_term list) (c:holSyntax_term). (|-) thyh c ==> hypset_ok (SND
+  thyh) /\ ALL (\(p:holSyntax_term). holSyntax_term_ok (FST (FST thyh)) p
+  /\ has_type p (holSyntax_Tyapp (implode "bool") [])) (CONS c (SND thyh))`,
   CHEAT_TAC);;
 
 (* some derived rules *)
@@ -1710,26 +1708,17 @@ let term_ok_extend = prove
     holSyntax_term_ok (tyenv',tmenv') t`,
   CHEAT_TAC);;
 
+(* HOL4 holSyntaxExtraScript.sml:3490-3499: this statement as HOL4 prints it *)
 let term_ok_updates = prove
- (`!upd ctxt. updates upd ctxt ==>
-      holSyntax_term_ok ((\(ctxt:holSyntax_update list). ((\ctxt.
-        alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt)) ctxt))
-        ctxt,(\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt))
-        ctxt)) ctxt)) ((\(ctxt:holSyntax_update list).
-        ((\(ctxt:holSyntax_update list). ((\ctxt. alist_to_fmap ((\ctxt. FLAT
-        (MAP types_of_upd ctxt)) ctxt)) ctxt,(\ctxt. alist_to_fmap ((\ctxt.
-        FLAT (MAP consts_of_upd ctxt)) ctxt)) ctxt)) ctxt,(\ctxt. set_of_list
-        ((\ctxt. FLAT (MAP (\upd. APPEND (axexts_of_upd upd) (conexts_of_upd
-        upd)) ctxt)) ctxt)) ctxt)) ctxt)) tm ==>
-      holSyntax_term_ok ((\(ctxt:holSyntax_update list). ((\ctxt.
-        alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt)) ctxt))
-        ctxt,(\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt))
-        ctxt)) ctxt)) ((\(ctxt:holSyntax_update list).
-        ((\(ctxt:holSyntax_update list). ((\ctxt. alist_to_fmap ((\ctxt. FLAT
-        (MAP types_of_upd ctxt)) ctxt)) ctxt,(\ctxt. alist_to_fmap ((\ctxt.
-        FLAT (MAP consts_of_upd ctxt)) ctxt)) ctxt)) ctxt,(\ctxt. set_of_list
-        ((\ctxt. FLAT (MAP (\upd. APPEND (axexts_of_upd upd) (conexts_of_upd
-        upd)) ctxt)) ctxt)) ctxt)) (CONS upd ctxt))) tm`,
+ (`!(upd:holSyntax_update) (ctxt:holSyntax_update list). updates upd ctxt ==>
+  holSyntax_term_ok (FST ((alist_to_fmap (FLAT (MAP types_of_upd
+  ctxt)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt))),set_of_list (FLAT
+  (MAP (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd
+  upd)) ctxt)))) (tm:holSyntax_term) ==> holSyntax_term_ok (FST
+  ((alist_to_fmap (FLAT (MAP types_of_upd (CONS upd ctxt))),alist_to_fmap
+  (FLAT (MAP consts_of_upd (CONS upd ctxt)))),set_of_list (FLAT (MAP
+  (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd upd))
+  (CONS upd ctxt))))) tm`,
   CHEAT_TAC);;
 
 let is_std_sig_extend = prove
@@ -1815,64 +1804,48 @@ let ConstDef_updates = prove
 
 (* lookups in extended contexts *)
 
+(* HOL4 holSyntaxExtraScript.sml:3676-3685: this statement as HOL4 prints it *)
 let FLOOKUP_tmsof_updates = prove
- (`!upd ctxt. updates upd ctxt ==>
-    FLOOKUP ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt))
-      ctxt)) ((\(ctxt:holSyntax_update list). ((\(ctxt:holSyntax_update list).
-      ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt)) ctxt))
-      ctxt,(\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt)) ctxt))
-      ctxt)) ctxt,(\ctxt. set_of_list ((\ctxt. FLAT (MAP (\upd. APPEND
-      (axexts_of_upd upd) (conexts_of_upd upd)) ctxt)) ctxt)) ctxt)) ctxt))
-      name = SOME ty ==>
-    FLOOKUP ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt))
-      ctxt)) ((\(ctxt:holSyntax_update list). ((\(ctxt:holSyntax_update
-      list). ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt))
-      ctxt)) ctxt,(\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd
-      ctxt)) ctxt)) ctxt)) ctxt,(\ctxt. set_of_list ((\ctxt. FLAT (MAP (\upd.
-      APPEND (axexts_of_upd upd) (conexts_of_upd upd)) ctxt)) ctxt)) ctxt))
-      (CONS upd ctxt))) name = SOME ty`,
+ (`!(upd:holSyntax_update) (ctxt:holSyntax_update list). updates upd ctxt ==>
+  FLOOKUP ((o) SND FST ((alist_to_fmap (FLAT (MAP types_of_upd
+  ctxt)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt))),set_of_list (FLAT
+  (MAP (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd
+  upd)) ctxt)))) (name:mlstring) = SOME (ty:type) ==> FLOOKUP ((o) SND FST
+  ((alist_to_fmap (FLAT (MAP types_of_upd (CONS upd ctxt))),alist_to_fmap
+  (FLAT (MAP consts_of_upd (CONS upd ctxt)))),set_of_list (FLAT (MAP
+  (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd upd))
+  (CONS upd ctxt))))) name = SOME ty`,
   CHEAT_TAC);;
 
+(* HOL4 holSyntaxExtraScript.sml:3687-3696: this statement as HOL4 prints it *)
 let FLOOKUP_tysof_updates = prove
- (`!upd ctxt. updates upd ctxt ==>
-    FLOOKUP ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt))
-      ctxt)) ((\(ctxt:holSyntax_update list). ((\(ctxt:holSyntax_update list).
-      ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt)) ctxt))
-      ctxt,(\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt)) ctxt))
-      ctxt)) ctxt,(\ctxt. set_of_list ((\ctxt. FLAT (MAP (\upd. APPEND
-      (axexts_of_upd upd) (conexts_of_upd upd)) ctxt)) ctxt)) ctxt)) ctxt))
-      name = SOME a ==>
-    FLOOKUP ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt))
-      ctxt)) ((\(ctxt:holSyntax_update list). ((\(ctxt:holSyntax_update
-      list). ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt))
-      ctxt)) ctxt,(\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd
-      ctxt)) ctxt)) ctxt)) ctxt,(\ctxt. set_of_list ((\ctxt. FLAT (MAP (\upd.
-      APPEND (axexts_of_upd upd) (conexts_of_upd upd)) ctxt)) ctxt)) ctxt))
-      (CONS upd ctxt))) name = SOME a`,
+ (`!(upd:holSyntax_update) (ctxt:holSyntax_update list). updates upd ctxt ==>
+  FLOOKUP ((o) FST FST ((alist_to_fmap (FLAT (MAP types_of_upd
+  ctxt)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt))),set_of_list (FLAT
+  (MAP (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd
+  upd)) ctxt)))) (name:mlstring) = SOME (a:num) ==> FLOOKUP ((o) FST FST
+  ((alist_to_fmap (FLAT (MAP types_of_upd (CONS upd ctxt))),alist_to_fmap
+  (FLAT (MAP consts_of_upd (CONS upd ctxt)))),set_of_list (FLAT (MAP
+  (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd upd))
+  (CONS upd ctxt))))) name = SOME a`,
   CHEAT_TAC);;
 
+(* HOL4 holSyntaxExtraScript.sml:3698-3712: this statement as HOL4 prints it *)
 let FLOOKUP_tysof_extends = prove
- (`!ctxt2 ctxt1. extends ctxt1 ctxt2 ==>
-   (FLOOKUP ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt))
-     ctxt)) ((\(ctxt:holSyntax_update list). ((\ctxt. alist_to_fmap ((\ctxt.
-     FLAT (MAP types_of_upd ctxt)) ctxt)) ctxt,(\ctxt. alist_to_fmap ((\ctxt.
-     FLAT (MAP consts_of_upd ctxt)) ctxt)) ctxt)) ctxt2)) k = SOME v) ==>
-   (FLOOKUP ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP types_of_upd ctxt))
-     ctxt)) ((\(ctxt:holSyntax_update list). ((\ctxt. alist_to_fmap ((\ctxt.
-     FLAT (MAP types_of_upd ctxt)) ctxt)) ctxt,(\ctxt. alist_to_fmap ((\ctxt.
-     FLAT (MAP consts_of_upd ctxt)) ctxt)) ctxt)) ctxt1)) k = SOME v)`,
+ (`!(ctxt2:holSyntax_update list) (ctxt1:holSyntax_update list). extends
+  ctxt1 ctxt2 ==> FLOOKUP (FST (alist_to_fmap (FLAT (MAP types_of_upd
+  ctxt2)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt2)))) (k:mlstring) =
+  SOME (v:num) ==> FLOOKUP (FST (alist_to_fmap (FLAT (MAP types_of_upd
+  ctxt1)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt1)))) k = SOME v`,
   CHEAT_TAC);;
 
+(* HOL4 holSyntaxExtraScript.sml:3714-3729: this statement as HOL4 prints it *)
 let FLOOKUP_tmsof_extends = prove
- (`!ctxt2 ctxt1. extends ctxt1 ctxt2 ==>
-   (FLOOKUP ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt))
-     ctxt)) ((\(ctxt:holSyntax_update list). ((\ctxt. alist_to_fmap ((\ctxt.
-     FLAT (MAP types_of_upd ctxt)) ctxt)) ctxt,(\ctxt. alist_to_fmap ((\ctxt.
-     FLAT (MAP consts_of_upd ctxt)) ctxt)) ctxt)) ctxt2)) k = SOME v) ==>
-   (FLOOKUP ((\ctxt. alist_to_fmap ((\ctxt. FLAT (MAP consts_of_upd ctxt))
-     ctxt)) ((\(ctxt:holSyntax_update list). ((\ctxt. alist_to_fmap ((\ctxt.
-     FLAT (MAP types_of_upd ctxt)) ctxt)) ctxt,(\ctxt. alist_to_fmap ((\ctxt.
-     FLAT (MAP consts_of_upd ctxt)) ctxt)) ctxt)) ctxt1)) k = SOME v)`,
+ (`!(ctxt2:holSyntax_update list) (ctxt1:holSyntax_update list). extends
+  ctxt1 ctxt2 ==> FLOOKUP (SND (alist_to_fmap (FLAT (MAP types_of_upd
+  ctxt2)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt2)))) (k:mlstring) =
+  SOME (v:type) ==> FLOOKUP (SND (alist_to_fmap (FLAT (MAP types_of_upd
+  ctxt1)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt1)))) k = SOME v`,
   CHEAT_TAC);;
 
 let extends_sub = prove

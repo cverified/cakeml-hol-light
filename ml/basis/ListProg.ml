@@ -267,8 +267,8 @@ let LUPDATE_eq = prove
 (* mergesortn_tail_ind, which the next block uses, is made by ML code of the
    source; this is what HOL4 knows of it *)
 let mergesortn_tail_ind_def = new_specification ["mergesortn_tail_ind"] (prove
- (`?(mergesortn_tail_ind':'a itself->bool). mergesortn_tail_ind' the_value
-  <=> (!(P:bool->('a->'a->bool)->num->'a list->bool). (!(v27:bool)
+ (`?(mergesortn_tail_ind':('a->bool)->bool). mergesortn_tail_ind' (:'a) <=>
+  (!(P:bool->('a->'a->bool)->num->'a list->bool). (!(v27:bool)
   (v28:'a->'a->bool) (v29:num) (v30:'a list). (!(x1_n_:num). v29 = SUC x1_n_
   ==> ~(SUC x1_n_ = 1) ==> ~(SUC x1_n_ = 2) ==> ~(SUC x1_n_ = 3) ==> P (~v27)
   v28 (SUC x1_n_ - DIV2 (SUC x1_n_)) (DROP (DIV2 (SUC x1_n_)) v30) /\ P

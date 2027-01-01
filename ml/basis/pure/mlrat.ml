@@ -72,9 +72,10 @@ let real_of_rat_sub = prove
  (`!r1 r2. real_of_rat (r1 - r2) = real_of_rat r1 - real_of_rat r2`,
   CHEAT_TAC);;
 
+(* HOL4 mlratScript.sml:147-152: this statement as HOL4 prints it *)
 (* [local] *)
 let inv_div = prove
- (`~(x = (&0:real)) /\ ~(y = 0) ==> (inv (x / y) = y / x)`,
+ (`~((x:real) = &0) /\ ~((y:real) = &0) ==> inv (x / y) = y / x`,
   CHEAT_TAC);;
 
 let real_of_int_eq_num = prove
@@ -89,12 +90,16 @@ let rat_of_int_eq_num = prove
   CHEAT_TAC);;
 add_simp rat_of_int_eq_num;;
 
+(* HOL4 mlratScript.sml:169-188: this statement as HOL4 prints it *)
 let real_of_rat_inv = prove
- (`!r. ~(r = 0) ==> real_of_rat (rat_minv r) = inv (real_of_rat r)`,
+ (`!(r:rat). ~(r = rat_of_num 0) ==> real_of_rat (rat_minv r) = inv
+  (real_of_rat r)`,
   CHEAT_TAC);;
 
+(* HOL4 mlratScript.sml:190-194: this statement as HOL4 prints it *)
 let real_of_rat_div = prove
- (`~(x = 0) ==> real_of_rat (x' / x) = real_of_rat x' / real_of_rat x`,
+ (`~((x:rat) = rat_of_num 0) ==> real_of_rat (rat_div (x':rat) x) =
+  real_of_rat x' / real_of_rat x`,
   CHEAT_TAC);;
 
 let real_of_int_of_rat = prove

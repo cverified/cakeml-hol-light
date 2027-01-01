@@ -2,7 +2,8 @@
 (*  IntProg: ported from HOL4's
     basis/IntProgScript.sml
     A definition theory, with no definitions and 9 theorems.  Needed
-    by PrettyPrinterProg.ml and RatProg.ml.  *)
+    by PrettyPrinterProg.ml, RatProg.ml, TextIOProg.ml and
+    basis_ffi.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -15,6 +16,7 @@ needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "lib/ternaryComparisons.ml";;
 needs "translator/ml_translator.ml";;
+needs "translator/std_prelude.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "IntProg"
@@ -51,11 +53,11 @@ let tochar_side_dec = prove
 let num_to_chars_side_def = new_specification ["num_to_chars_side"] (prove
  (`?(num_to_chars_side':num->num->num->char list->bool). !(a0:num) (a1:num)
   (a2:num) (a3:char list). num_to_chars_side' a0 a1 a2 a3 <=> (a1 = 0 ==> (T
-  /\ num_to_chars_side' (DIV a0 100000000) exp_for_dec_enc (MOD a0 100000000
+  /\ num_to_chars_side' (a0 DIV 100000000) exp_for_dec_enc (a0 MOD 100000000
   + a2) a3) /\ T) /\ (!(x1_n_:num). a1 = SUC x1_n_ ==> (a2 < 10 /\ a0 = 0 ==>
   tochar_side a2) /\ (~(a2 < 10 /\ a0 = 0) ==> (((T /\ num_to_chars_side' a0
-  (SUC x1_n_ - 1) (DIV a2 10) (CONS (toChar (MOD a2 10)) a3)) /\ 1 <= SUC
-  x1_n_) /\ T) /\ tochar_side (MOD a2 10)))`,
+  (SUC x1_n_ - 1) (a2 DIV 10) (CONS (toChar (a2 MOD 10)) a3)) /\ 1 <= SUC
+  x1_n_) /\ T) /\ tochar_side (a2 MOD 10)))`,
   CHEAT_TAC));;
 
 (* [local] *)
@@ -217,6 +219,21 @@ let num_cmp_v_thm = prove
 (* HOL4 IntProgScript.sml:202: ML code, not ported *)
 
 (* HOL4 IntProgScript.sml:204: ML code, not ported *)
+
+(* exp_for_dec_enc_refs, which another file uses, is made by ML code of the
+   source; this is its definition *)
+let exp_for_dec_enc_refs_def = new_definition
+  `exp_for_dec_enc_refs = []`;;
+
+(* padlen_dec_refs, which another file uses, is made by ML code of the
+   source; this is its definition *)
+let padlen_dec_refs_def = new_definition
+  `padlen_dec_refs = []`;;
+
+(* maxsmall_dec_refs, which another file uses, is made by ML code of the
+   source; this is its definition *)
+let maxsmall_dec_refs_def = new_definition
+  `maxsmall_dec_refs = []`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

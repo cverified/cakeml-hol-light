@@ -116,7 +116,7 @@ let pan_to_crep_compile_exp_def,pan_to_crep_compile_exp_ind =
            ce' = FST (pan_to_crep_compile_exp ctxt e') in
        match (ce,ce') with (CONS e es,CONS e' es') -> ([crep_Shift sh e
            e'],pan_One)
-       | _ -> ([pan_Const (n2w 0)],pan_One)`];;
+       | _ -> ([crep_Const (n2w 0)],pan_One)`];;
 
 let exp_hdl_def = new_definition
   `exp_hdl fm v =
@@ -301,7 +301,7 @@ let pan_to_crep_compile_def,pan_to_crep_compile_ind = define_guess_clauses
          p' = pan_to_crep_compile nctxt p in
        ret_dec (crep_Seq (crep_Call (SOME (nvars,NONE)) ce args)
            p')):'a crep_prog)) /\
-    (pan_to_crep_compile ctxt (crep_ExtCall f ptr1 len1 ptr2 len2) =
+    (pan_to_crep_compile ctxt (pan_ExtCall f ptr1 len1 ptr2 len2) =
        ((let
          (ptr1',sh1) = pan_to_crep_compile_exp ctxt ptr1 in let
          (len1',sh2) = pan_to_crep_compile_exp ctxt len1 in let

@@ -45,7 +45,26 @@ INFIX = {  # constant -> (symbol, precedence, associativity)
   ('pair', ','): (',', 50, 'R'), ('list', 'CONS'): ('::', 490, 'R'),
   ('list', 'APPEND'): ('++', 480, 'L'), ('bool', 'IN'): ('IN', 425, 'N'),
   ('combin', 'o'): ('o', 800, 'R'),
+  ('pred_set', 'INSERT'): ('INSERT', 490, 'R'),
+  ('pred_set', 'UNION'): ('UNION', 500, 'L'),
+  ('pred_set', 'INTER'): ('INTER', 600, 'L'),
+  ('pred_set', 'DIFF'): ('DIFF', 500, 'L'),
+  ('pred_set', 'DELETE'): ('DELETE', 500, 'L'),
+  ('pred_set', 'SUBSET'): ('SUBSET', 450, 'N'),
+  ('realax', '/'): ('/', 600, 'L'), ('real', '/'): ('/', 600, 'L'),
+  ('arithmetic', 'DIV'): ('DIV', 600, 'L'),
+  ('arithmetic', 'MOD'): ('MOD', 650, 'L'),
+  ('arithmetic', 'EXP'): ('**', 700, 'R'),
 }
+for _t, _ns in (('integer', 'int_add + int_sub - int_mul * int_lt < '
+                 'int_le <= int_gt > int_ge >='),
+                ('realax', 'real_add + real_mul * real_lt < real_sub - '
+                 'real_lte <= real_gt > real_ge >='),
+                ('real', 'real_sub - real_lte <= real_gt > real_ge >=')):
+  _v = _ns.split()
+  for _n, _s in zip(_v[::2], _v[1::2]):
+    INFIX[_t, _n] = (_s, {'+': 500, '-': 500, '*': 600}.get(_s, 450),
+                     'L' if _s in '+-*' else 'N')
 BINDER = {('bool', '!'): '!', ('bool', '?'): '?', ('bool', '?!'): '?!',
           ('min', '@'): '@'}
 
@@ -68,6 +87,9 @@ def typ(t, p=0):
     sym, q = {'fun': ('->', 1), 'sum': ('+', 2), 'prod': ('#', 3)}[n]
     s = '%s %s %s' % (typ(a[0], q + 1), sym, typ(a[1], q))
     return '(%s)' % s if p > q else s
+  # HOL Light has the universal set for the value of a type
+  if (thy, n) == ('bool', 'itself'):
+    return typ(('t', 'min', 'fun', a[0], ('t', 'min', 'bool')), p)
   if n == 'cart' and a[0] == ('t', 'min', 'bool'):
     return '%s word' % typ(a[1], 9)
   if n == 'cart': return '%s[%s]' % (typ(a[0], 9), typ(a[1]))
@@ -267,6 +289,7 @@ class Text:
     h, a = strip(t)
     if h[0] == 'C':
       k = h[1:3]
+      if k == ('bool', 'the_value'): return '(:%s)' % typ(h[3][3])
       if k in BINDER and len(a) == 1 and a[0][0] == 'L':
         vs, b = [], t
         while True:
@@ -285,6 +308,14 @@ class Text:
           self.tm(a[1], q if assoc == 'R' else q + 1)))
       if k == ('bool', '~') and len(a) == 1:
         return par(900, '~%s' % self.tm(a[0], 901))
+      if k in (('integer', 'int_of_num'), ('real', 'real_of_num'),
+               ('realax', 'real_of_num')) and len(a) == 1:
+        return par(900, '&%s' % self.tm(a[0], 901))
+      if k == ('combin', 'C') and len(a) == 1:
+        # HOL Light has no constant for this one
+        t1 = h[3][3]
+        x, y = ('V', 'c_x', t1[4][3]), ('V', 'c_y', t1[3])
+        return self.tm(('L', x, ('L', y, ('A', ('A', a[0], y), x))), p)
       if k == ('bool', 'COND') and len(a) == 3:
         return '(if %s then %s else %s)' % tuple(self.tm(x) for x in a)
       if k == ('bool', 'LET') and len(a) == 2 and self.binder(a[0]):

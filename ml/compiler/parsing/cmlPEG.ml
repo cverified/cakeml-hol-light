@@ -660,34 +660,30 @@ let cmlPEG_def = new_definition
 
 (* HOL4 cmlPEGScript.sml:561-566: HOL4 computes this statement *)
 let FDOM_cmlPEG = prove
- (`FDOM (peg_rules cmlPEG) = INSERT (sum_INL nNonETopLevelDecs) (INSERT
-  (sum_INL nTopLevelDecs) (INSERT (sum_INL nStructure) (INSERT (sum_INL
-  nStructName) (INSERT (sum_INL nOptionalSignatureAscription) (INSERT
-  (sum_INL nSignatureValue) (INSERT (sum_INL nSpecLineList) (INSERT (sum_INL
-  nSpecLine) (INSERT (sum_INL nOptTypEqn) (INSERT (sum_INL nDecls) (INSERT
-  (sum_INL nTypeAbbrevDec) (INSERT (sum_INL nDecl) (INSERT (sum_INL nLetDecs)
-  (INSERT (sum_INL nLetDec) (INSERT (sum_INL nPtuple) (INSERT (sum_INL
-  nPatternList) (INSERT (sum_INL nPattern) (INSERT (sum_INL nPas) (INSERT
-  (sum_INL nPcons) (INSERT (sum_INL nPapp) (INSERT (sum_INL nPbase) (INSERT
-  (sum_INL nConstructorName) (INSERT (sum_INL nUQConstructorName) (INSERT
-  (sum_INL nDconstructor) (INSERT (sum_INL nDtypeDecl) (INSERT (sum_INL
-  nTypeDec) (INSERT (sum_INL nTyVarList) (INSERT (sum_INL nTypeName) (INSERT
-  (sum_INL nPType) (INSERT (sum_INL nUQTyOp) (INSERT (sum_INL nTyOp) (INSERT
-  (sum_INL nTbaseList) (INSERT (sum_INL nTypeList1) (INSERT (sum_INL
-  nTypeList2) (INSERT (sum_INL nPTbase) (INSERT (sum_INL nTbase) (INSERT
-  (sum_INL nDType) (INSERT (sum_INL nType) (INSERT (sum_INL nPbaseList1)
-  (INSERT (sum_INL nFDecl) (INSERT (sum_INL nAndFDecls) (INSERT (sum_INL
-  nPEsfx) (INSERT (sum_INL nPE) (INSERT (sum_INL nPEs) (INSERT (sum_INL nE)
-  (INSERT (sum_INL nEhandle) (INSERT (sum_INL nElogicOR) (INSERT (sum_INL
-  nElogicAND) (INSERT (sum_INL nEtyped) (INSERT (sum_INL nEbefore) (INSERT
-  (sum_INL nEcomp) (INSERT (sum_INL nErel) (INSERT (sum_INL nElistop) (INSERT
-  (sum_INL nEadd) (INSERT (sum_INL nEmult) (INSERT (sum_INL nEseq) (INSERT
-  (sum_INL nEbase) (INSERT (sum_INL nEliteral) (INSERT (sum_INL nOpID)
-  (INSERT (sum_INL nCompOps) (INSERT (sum_INL nListOps) (INSERT (sum_INL
-  nRelOps) (INSERT (sum_INL nAddOps) (INSERT (sum_INL nMultOps) (INSERT
-  (sum_INL nElist1) (INSERT (sum_INL nEapp) (INSERT (sum_INL nFQV) (INSERT
-  (sum_INL nTyvarN) (INSERT (sum_INL nV)
-  EMPTY))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))`,
+ (`FDOM (peg_rules cmlPEG) = sum_INL nNonETopLevelDecs INSERT sum_INL
+  nTopLevelDecs INSERT sum_INL nStructure INSERT sum_INL nStructName INSERT
+  sum_INL nOptionalSignatureAscription INSERT sum_INL nSignatureValue INSERT
+  sum_INL nSpecLineList INSERT sum_INL nSpecLine INSERT sum_INL nOptTypEqn
+  INSERT sum_INL nDecls INSERT sum_INL nTypeAbbrevDec INSERT sum_INL nDecl
+  INSERT sum_INL nLetDecs INSERT sum_INL nLetDec INSERT sum_INL nPtuple
+  INSERT sum_INL nPatternList INSERT sum_INL nPattern INSERT sum_INL nPas
+  INSERT sum_INL nPcons INSERT sum_INL nPapp INSERT sum_INL nPbase INSERT
+  sum_INL nConstructorName INSERT sum_INL nUQConstructorName INSERT sum_INL
+  nDconstructor INSERT sum_INL nDtypeDecl INSERT sum_INL nTypeDec INSERT
+  sum_INL nTyVarList INSERT sum_INL nTypeName INSERT sum_INL nPType INSERT
+  sum_INL nUQTyOp INSERT sum_INL nTyOp INSERT sum_INL nTbaseList INSERT
+  sum_INL nTypeList1 INSERT sum_INL nTypeList2 INSERT sum_INL nPTbase INSERT
+  sum_INL nTbase INSERT sum_INL nDType INSERT sum_INL nType INSERT sum_INL
+  nPbaseList1 INSERT sum_INL nFDecl INSERT sum_INL nAndFDecls INSERT sum_INL
+  nPEsfx INSERT sum_INL nPE INSERT sum_INL nPEs INSERT sum_INL nE INSERT
+  sum_INL nEhandle INSERT sum_INL nElogicOR INSERT sum_INL nElogicAND INSERT
+  sum_INL nEtyped INSERT sum_INL nEbefore INSERT sum_INL nEcomp INSERT
+  sum_INL nErel INSERT sum_INL nElistop INSERT sum_INL nEadd INSERT sum_INL
+  nEmult INSERT sum_INL nEseq INSERT sum_INL nEbase INSERT sum_INL nEliteral
+  INSERT sum_INL nOpID INSERT sum_INL nCompOps INSERT sum_INL nListOps INSERT
+  sum_INL nRelOps INSERT sum_INL nAddOps INSERT sum_INL nMultOps INSERT
+  sum_INL nElist1 INSERT sum_INL nEapp INSERT sum_INL nFQV INSERT sum_INL
+  nTyvarN INSERT sum_INL nV INSERT EMPTY`,
   CHEAT_TAC);;
 
 (* HOL4 cmlPEGScript.sml:568-571: ML code, not ported *)

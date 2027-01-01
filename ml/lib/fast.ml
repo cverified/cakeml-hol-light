@@ -37,8 +37,23 @@ let fast_constant v =
    a destructor does to the size of its argument, which only a
    termination proof uses and an abstract proves nothing *)
 
+(* a variable of the right hand side of a clause that its left hand
+   side does not have is a name that the port means as a constant and
+   that no constant has (or a \\_. that HOL Light reads as a name),
+   and the clause says nothing then *)
+
+let cake_def_frees fs cl =
+  try let l,r = dest_eq (snd (strip_forall cl)) in
+      let bad = subtract (frees r) (frees l @ fs) in
+      if bad <> [] then
+        print_string ("FREE IN DEFINITION " ^
+          fst (dest_var (repeat rator l)) ^ ": " ^
+          String.concat " " (map (fst o dest_var) bad) ^ "\n")
+  with Failure _ -> ();;
+
 let fast_definition tm =
   let fs = definition_heads tm in
+  do_list (cake_def_frees fs) (conjuncts(snd(strip_forall tm)));
   let sub = map (fun v -> fast_constant v,v) fs in
   (* every clause is closed over its own variables, which is what
      a real load gives (close_clause, ml/lib/define.ml): a source

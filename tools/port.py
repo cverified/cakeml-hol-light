@@ -625,8 +625,8 @@ class Porter:
             'spec': 'this is what HOL4 knows of it',
             'decl': 'its value is a program that the port leaves out'}
     self.out.append('\n'.join(fill('(*', (
-      '%s, which the next block uses, is made by ML code of the source; '
-      % c + what[kind]).split(), 76)) + ' *)')
+      '%s, which %s, is made by ML code of the source; '
+      % (c, 'the next block uses' if b else 'another file uses') + what[kind]).split(), 76)) + ' *)')
     if kind == 'def':
       self.out.append('%s new_definition\n  `%s`;;\n' % m.groups())
     else:
@@ -706,7 +706,8 @@ class Porter:
       return
     # a statement that the port's own rendering gets wrong, as HOL4
     # prints it (tools/hol4/printed.txt)
-    if (self.thy, nm) in hol4values.PRINTED and \
+    if b.kind != 'ThmValue' and \
+       (self.thy, nm) in hol4values.PRINTED and \
        (self.thy, nm) in hol4values.VALUES:
       body = hol4values.VALUES[self.thy, nm]
       self.out.append(self.at(b, 'this statement as HOL4 prints it'))
@@ -1721,6 +1722,13 @@ class Porter:
         # the needs of the port start a paragraph of their own
         blanks = max(1, b.blanks) if b.kind == 'Ancestors' else b.blanks
         chunks.append((blanks, '\n'.join(new)))
+    # what the ML code of this source makes and only the sources
+    # after it use
+    self.out, out = [], self.out
+    for c, kind, t in hol4values.MADE.get((self.thy, '*end*'), []):
+      self.made(None, c, kind, t)
+    if self.out: chunks.append((1, '\n'.join(self.out).rstrip()))
+    self.out = out
     # the blank lines of the HOL4 source are kept between the blocks,
     # so that a comment stays with what it belongs to
     text = ''

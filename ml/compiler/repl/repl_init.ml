@@ -9,6 +9,7 @@
   Proves repl_types for the initial env and types from which the REPL starts.
 *)
 
+needs "basis/CommandLineProg.ml";;
 needs "basis/basis_ffi.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;

@@ -1130,9 +1130,10 @@ let odestSEXSTR_SOME = prove
   CHEAT_TAC);;
 add_simp odestSEXSTR_SOME;;
 
+(* HOL4 fromSexpScript.sml:1407-1412: this statement as HOL4 prints it *)
 let odestSXNUM_SOME = prove
- (`(odestSXNUM s = SOME n <=> s = n) /\
-   (SOME n = odestSXNUM s <=> s = n)`,
+ (`(odestSXNUM (s:simpleSexp_sexp) = SOME (n:num) <=> s = SX_NUM n) /\ (SOME
+  n = odestSXNUM s <=> s = SX_NUM n)`,
   CHEAT_TAC);;
 add_simp odestSXNUM_SOME;;
 
@@ -1520,9 +1521,10 @@ let sexppair_SOME = prove
 
 let OPTION_CHOICE_EQ_SOME = OPTION_CHOICE_EQUALS_OPTION;;
 
+(* HOL4 fromSexpScript.sml:1917-1922: this statement as HOL4 prints it *)
 let odestSXNUM_EQ_SOME = prove
- (`(odestSXNUM s = SOME n <=> s = n) /\
-   (SOME n = odestSXNUM s <=> s = n)`,
+ (`(odestSXNUM (s:simpleSexp_sexp) = SOME (n:num) <=> s = SX_NUM n) /\ (SOME
+  n = odestSXNUM s <=> s = SX_NUM n)`,
   CHEAT_TAC);;
 add_simp odestSXNUM_EQ_SOME;;
 
@@ -1609,8 +1611,9 @@ let decsexp_sexpdec = prove
 
 (* valid sexps *)
 
+(* HOL4 fromSexpScript.sml:2140-2144: this statement as HOL4 prints it *)
 let SEXSTR_valid = prove
- (`valid_sexp (SEXSTR s)`,
+ (`valid_sexp (SEXSTR (s:char list))`,
   CHEAT_TAC);;
 add_simp SEXSTR_valid;;
 
@@ -1652,15 +1655,17 @@ let valid_sexp_prim_typesexp = prove
   CHEAT_TAC);;
 add_simp valid_sexp_prim_typesexp;;
 
+(* HOL4 fromSexpScript.sml:2216-2220: this statement as HOL4 prints it *)
 (* [local] *)
 let valid_sexp_arithsexp = prove
- (`valid_sexp (arithsexp a)`,
+ (`valid_sexp (arithsexp (a:ast_arith))`,
   CHEAT_TAC);;
 add_simp valid_sexp_arithsexp;;
 
+(* HOL4 fromSexpScript.sml:2222-2226: this statement as HOL4 prints it *)
 (* [local] *)
 let valid_sexp_logsexp = prove
- (`valid_sexp (logsexp a)`,
+ (`valid_sexp (logsexp (a:lop))`,
   CHEAT_TAC);;
 add_simp valid_sexp_logsexp;;
 

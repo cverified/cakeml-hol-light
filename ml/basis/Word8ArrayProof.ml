@@ -16,6 +16,7 @@ needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "lib/set_sep.ml";;
 needs "translator/ml_translator.ml";;
+needs "translator/std_prelude.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "Word8ArrayProof"

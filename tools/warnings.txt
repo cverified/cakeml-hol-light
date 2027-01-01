@@ -661,8 +661,8 @@ cfDiv	ML code skipped: val _ = (append_prog o process_topdecs)   `fun repeat f x
 cfDiv	ML code skipped: val st = ml_translatorLib.get_ml_prog_state ();
 cfDiv	ML code skipped: val repeat_v = fetch "-" "repeat_v_def"
 cfDiv	ML code skipped: val [llist_upto_eq,llist_upto_rel,llist_upto_trans,llist_upt
-cfDiv	line 1633 is 87 characters
-cfDiv	line 1634 is 85 characters
+cfDiv	line 1639 is 87 characters
+cfDiv	line 1640 is 85 characters
 RuntimeProg	ML code skipped: val _ = translation_extends "cfDiv";
 RuntimeProg	ML code skipped: val _ = ml_prog_update (open_module "Runtime");
 RuntimeProg	ML code skipped: val () = next_ml_names := ["fullGC"]; val result = translate
@@ -674,6 +674,7 @@ RuntimeProg	ML code skipped: Quote add_cakeml:   fun abort u = case u of () => e
 RuntimeProg	ML code skipped: Quote add_cakeml:   fun assert cond msg =     if cond     th
 RuntimeProg	ML code skipped: Quote add_cakeml:   fun customFFI str_arg arr_arg = #(custom
 RuntimeProg	ML code skipped: val _ = ml_prog_update (close_module NONE);
+RuntimeProg	Runtime_exit_v: HOL4 makes it, and its statement is no statement here
 OptionProg	ML code skipped: val _ = translation_extends "RuntimeProg"
 OptionProg	ML code skipped: val _ = ml_prog_update (open_module "Option");
 OptionProg	ML code skipped: val _ = ml_prog_update (add_dec   ``Dtabbrev unknown_loc [«'
@@ -897,7 +898,7 @@ PrettyPrinterProg	ML code skipped: val res = translate pp_ref_def; val res = tra
 PrettyPrinterProg	ML code skipped: val res = translate (REWRITE_RULE [pp_token_def] pp_fun_def)
 PrettyPrinterProg	ML code skipped: val res = translate pp_int_def; val res = translate pp_word8
 PrettyPrinterProg	ML code skipped: val _ = ml_prog_update (addPrettyPrintersLib.add_pps previou
-PrettyPrinterProg	line 100 is 80 characters
+PrettyPrinterProg	line 104 is 80 characters
 RatProg	ML code skipped: val _ = translation_extends "PrettyPrinterProg";
 RatProg	ML code skipped: val _ = ml_prog_update open_local_block;
 RatProg	ML code skipped: val _ = (use_full_type_names := false); val _ = register_typ
@@ -1112,6 +1113,8 @@ SetProg	ML code skipped: val _ = next_ml_names := ["singleton"]; val _ = transla
 SetProg	ML code skipped: val _ = ml_prog_update (close_module NONE);
 SetProg	ML code skipped: val _ = ml_prog_update (add_dec   ``Dtabbrev unknown_loc [«'
 SetProg	ML code skipped: val _ = ml_prog_update close_local_block;
+SetProg	ratio_refs: HOL4 makes it, and its statement is no statement here
+SetProg	delta_refs: HOL4 makes it, and its statement is no statement here
 HashtableProg	ML code skipped: val _ = translation_extends "SetProg"
 HashtableProg	ML code skipped: val () = ml_prog_update(open_module "Hashtable");
 HashtableProg	ML code skipped: val _ = ml_prog_update open_local_block;
@@ -1297,8 +1300,8 @@ TextIOProg	ML code skipped: Quote add_cakeml:   fun foldChars f x stdin_or_fname
 TextIOProg	ML code skipped: Quote add_cakeml:   fun foldLines c0 f x stdin_or_fname =   
 TextIOProg	ML code skipped: Quote add_cakeml:   fun foldTokens c0 tokP mp fld x stdin_or
 TextIOProg	ML code skipped: val _ = ml_prog_update close_local_blocks; val _ = ml_prog_u
-TextIOProg	line 106 is 81 characters
-TextIOProg	line 119 is 87 characters
+TextIOProg	line 113 is 81 characters
+TextIOProg	line 126 is 87 characters
 SexpProg	ML code skipped: val _ = translation_extends "TextIOProg";
 SexpProg	ML code skipped: val _ = ml_prog_update (open_module "Sexp");
 SexpProg	ML code skipped: val _ = with_flag (use_full_type_names, false) register_type
@@ -2965,20 +2968,20 @@ basis_ffi	derive basis_ffi_length_thms: no ffi_write_length
 basis_ffi	ML code skipped: val _ = translation_extends "TextIOProg"; val st_f = get_ml_
 basis_ffi	ML code skipped: val ref_eq_nil_pat = “_ = [] : v store_v list”
 basis_ffi	derive basis_refs_eqs: '"refs_def"\n '
-basis_ffi	line 194 is 81 characters
-basis_ffi	line 195 is 80 characters
-basis_ffi	line 198 is 81 characters
-basis_ffi	line 228 is 101 characters
-basis_ffi	line 230 is 101 characters
-basis_ffi	line 236 is 96 characters
-basis_ffi	line 237 is 95 characters
-basis_ffi	line 239 is 83 characters
-basis_ffi	line 300 is 99 characters
-basis_ffi	line 301 is 93 characters
-basis_ffi	line 302 is 89 characters
-basis_ffi	line 303 is 92 characters
-basis_ffi	line 304 is 92 characters
-basis_ffi	line 413 is 90 characters
+basis_ffi	line 200 is 81 characters
+basis_ffi	line 201 is 80 characters
+basis_ffi	line 204 is 81 characters
+basis_ffi	line 234 is 101 characters
+basis_ffi	line 236 is 101 characters
+basis_ffi	line 242 is 96 characters
+basis_ffi	line 243 is 95 characters
+basis_ffi	line 245 is 83 characters
+basis_ffi	line 307 is 99 characters
+basis_ffi	line 308 is 93 characters
+basis_ffi	line 309 is 89 characters
+basis_ffi	line 310 is 92 characters
+basis_ffi	line 311 is 92 characters
+basis_ffi	line 420 is 90 characters
 compiler32Prog	ML code skipped: open preamble; open compilerTheory      exportTheory      ml
 compiler32Prog	ML code skipped: val _ = translation_extends "ag32Prog"; val _ = ml_translato
 compiler32Prog	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -6544,7 +6547,7 @@ TextIOProof	ML code skipped: val tac =      simp[w82n_n2w8,FD_def,LENGTH_n2w8,ST
 TextIOProof	ML code skipped: val eq_v_thm = fetch "mlbasicsProg" "eq_v_thm"; val eq_num_v
 TextIOProof	ML code skipped: val neq_v_thm = fetch "mlbasicsProg" "neq_v_thm"; val neq_ch
 TextIOProof	Overload all_lines_inode_gen
-TextIOProof	line 1068 is 84 characters
+TextIOProof	line 1069 is 84 characters
 ag32_prog	ML code skipped: val ag32_el_11 = DB.fetch "-" "ag32_el_11"; val ag32_el_dist
 ag32_prog	ML code skipped: val PUSH_IN_INTO_IF = METIS_PROVE []   ``!g x y z. (x IN (if
 ag32_prog	ML code skipped: val lemma =   METIS_PROVE [SPLIT_ag32_proj]   ``p (ag32_proj

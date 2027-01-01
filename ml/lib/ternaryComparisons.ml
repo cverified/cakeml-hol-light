@@ -3,7 +3,7 @@
     src/sort/ternaryComparisonsScript.sml
     A HOL4 library theory, of which the port has the definitions and
     7 theorems that CakeML needs, all of them from LightCake.
-    Needed by 20 files of the port.  *)
+    Needed by 21 files of the port.  *)
 (* ======================================================== *)
 
 (* this file needs nothing of the port *)

@@ -149,6 +149,9 @@ candle/set-theory/setSpec.ml
 candle/syntax-lib/holSyntaxLib.ml
 candle/standard/syntax/holSyntax.ml
 candle/standard/syntax/holSyntaxExtra.ml
+characteristic/cfFFIType.ml
+characteristic/cfHeapsBase.ml
+candle/standard/monadic/holKernel.ml
 candle/standard/semantics/holSemantics.ml
 candle/standard/semantics/holSemanticsExtra.ml
 candle/standard/syntax/holBoolSyntax.ml
@@ -188,14 +191,12 @@ semantics/lexer_fun.ml
 compiler/parsing/lexer_impl.ml
 semantics/proofs/evaluateProps.ml
 translator/evaluate_dec.ml
-characteristic/cfFFIType.ml
 semantics/proofs/typeSoundInvariants.ml
 semantics/proofs/typeSysProps.ml
 semantics/semantics.ml
 semantics/proofs/primSemEnv.ml
 translator/ml_prog.ml
 translator/ml_translator.ml
-characteristic/cfHeapsBase.ml
 characteristic/cfHeaps.ml
 characteristic/cfStore.ml
 characteristic/cfNormalise.ml
@@ -240,9 +241,9 @@ translator/monadic/ml_monad_translator.ml
 basis/TextIOProof.ml
 basis/SexpProg.ml
 basis/clFFI.ml
+basis/runtimeFFI.ml
 translator/monadic/cfMonad.ml
 basis/CommandLineProof.ml
-basis/runtimeFFI.ml
 basis/RuntimeProof.ml
 basis/basisProg.ml
 basis/pure/mlmap.ml
@@ -289,7 +290,6 @@ compiler/backend/serialiser/num_list_enc_dec.ml
 compiler/backend/serialiser/num_tree_enc_dec.ml
 compiler/backend/serialiser/backend_enc_dec.ml
 candle/prover/ast_extras.ml
-candle/standard/monadic/holKernel.ml
 candle/standard/monadic/holKernelPmatch.ml
 translator/monadic/ml_monadStore.ml
 candle/standard/ml_kernel/runtime_check.ml

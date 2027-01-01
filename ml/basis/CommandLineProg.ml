@@ -2,7 +2,8 @@
 (*  CommandLineProg: ported from HOL4's
     basis/CommandLineProgScript.sml
     A definition theory, with no definitions and no theorems.
-    Needed by CommandLineProof.ml, DoubleProg.ml and TextIOProg.ml.  *)
+    Needed by CommandLineProof.ml, DoubleProg.ml, TextIOProg.ml and
+    repl_init.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -40,6 +41,45 @@ let _ = cake_theory "CommandLineProg"
 (* HOL4 CommandLineProgScript.sml:68: ML code, not ported *)
 
 (* HOL4 CommandLineProgScript.sml:70: ML code, not ported *)
+
+(* CommandLine_read16bit_v, which another file uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let CommandLine_read16bit_v_def = new_specification
+  ["CommandLine_read16bit_v"] (prove
+ (`?(CommandLine_read16bit_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* CommandLine_write16bit_v, which another file uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let CommandLine_write16bit_v_def = new_specification
+  ["CommandLine_write16bit_v"] (prove
+ (`?(CommandLine_write16bit_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* CommandLine_cloop_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let CommandLine_cloop_v_def = new_specification ["CommandLine_cloop_v"] (prove
+ (`?(CommandLine_cloop_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* CommandLine_cline_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let CommandLine_cline_v_def = new_specification ["CommandLine_cline_v"] (prove
+ (`?(CommandLine_cline_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* CommandLine_name_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let CommandLine_name_v_def = new_specification ["CommandLine_name_v"] (prove
+ (`?(CommandLine_name_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* CommandLine_arguments_v, which another file uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let CommandLine_arguments_v_def = new_specification
+  ["CommandLine_arguments_v"] (prove
+ (`?(CommandLine_arguments_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

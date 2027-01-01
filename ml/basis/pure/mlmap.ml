@@ -214,9 +214,12 @@ let union_thm = prove
      (mlmap_to_fmap t2)`,
   CHEAT_TAC);;
 
+(* HOL4 mlmapScript.sml:391-413: this statement as HOL4 prints it *)
 let FMERGE_WITH_KEY_MAP_KEYS = prove
- (`FMERGE_WITH_KEY g (MAP_KEYS (\x. {x}) m1) (MAP_KEYS (\x. {x}) m2) =
-   MAP_KEYS (\x. {x}) (FMERGE_WITH_KEY (\k x y. g {k} x y) m1 m2)`,
+ (`FMERGE_WITH_KEY (g:('a->bool)->'b->'b->'b) (MAP_KEYS (\(x1:'a). x1 INSERT
+  EMPTY) (m1:('a,'b)fmap)) (MAP_KEYS (\(x1:'a). x1 INSERT EMPTY)
+  (m2:('a,'b)fmap)) = MAP_KEYS (\(x1:'a). x1 INSERT EMPTY) (FMERGE_WITH_KEY
+  (\(k:'a) (x:'b) (y:'b). g (k INSERT EMPTY) x y) m1 m2)`,
   CHEAT_TAC);;
 
 let unionWithKey_thm = prove

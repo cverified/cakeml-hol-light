@@ -876,7 +876,7 @@ NOT_NEEDED = set([
   # CakeML's mlint has its own toString and fromString
   ('integer_word', 'toString'), ('integer_word', 'fromString'),
   ('toto', 'comp'), ('toto', 'cpn'), ('toto', 'lexTO'),
-  ('toto', 'lextoto'), ('toto', 'TO_of_LinearOrder'),
+  ('toto', 'lextoto'),
   # of regexp_compiler the port only needs the vector that
   # mlvector is about, not the sets of a regular expression
   ('regexp_compiler', 'union'), ('regexp_compiler', 'set'),
@@ -900,7 +900,8 @@ EXTRA_NEEDS = {
 # indirectly (a record field declared with ML code, say)
 ALSO_NEEDED = set([
   # a do block reads the bind of the monad without naming it
-  ('errorLogMonad', 'bind'),
+  ('errorLogMonad', 'bind'), ('toto', 'TO_of_LinearOrder'),
+  ('binary_ieee', 'float_ulp'), ('simpleSexp', 'valid_sexp'),
   # the ~> and <~ of peg are the infixes that its ML code maps to
   # ignoreL and ignoreR, which the dependency scan does not see
   ('peg', 'ignoreL'), ('peg', 'ignoreR'), ('peg', 'wfpeg'),
@@ -1211,6 +1212,7 @@ EXTRA_RECORDS = {
 }
 
 EXTRA_DEFS = [
+  ('rat', 'RATN'), ('rat', 'RATD'),
   ('walk', 'vwalk'), ('walkstar', 'walkstar'),
   ('walkstar', 'oc'), ('unifDef', 'unify'),
   # the four names of the Silver model that the sources write and
@@ -3717,6 +3719,17 @@ TYPE_TEXT = {
 # are put just after the needs of the file
 # EXTRA_BEFORE: text that the port writes before a definition
 EXTRA_BEFORE = {
+  ('rat', 'div_gcd_def'): """
+(* the numerator and the denominator of a rational, which HOL4 makes
+   with a new_specification of this theorem *)
+let RATND_THM = new_specification ["RATN"; "RATD"] (prove
+ (`?(n:rat->int) (d:rat->num). !r.
+     r = rat_div (rat_of_int (n r)) (rat_of_num (d r)) /\\ 0 < d r /\\
+     (n r = &0 ==> d r = 1) /\\
+     (!n' d'. r = rat_div (rat_of_int n') (rat_of_num d') /\\ 0 < d'
+              ==> abs (n r) <= abs n')`,
+  CHEAT_TAC));;
+""",
   ('TextIOProg', 'instreambuffered_con_stamp_def'): r"""
 cake_declare "instreambuffered_type_num" `:num`;;
 """,
@@ -4962,6 +4975,10 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  # HOL Light reads \\_. as a name
+  ('ml_hol_kernel_funsProg', 'add_constants_alt'): [
+    ("(\\_.", "(\\u."),
+  ],
   # The combinators C and S of HOL4's combinTheory, which HOL
   # Light has no constant for: where a source applies one, the
   # port writes the lambda that says the same, which is what HOL
@@ -6008,6 +6025,8 @@ THM_PATCH = {
 # what the port does with the rest of it.  The port raises where
 # a patch does not apply, so a patch cannot go quietly stale.
 DEF_PATCH = {
+  # a variable F in a pattern, which HOL Light reads as false
+  ('cf', 'cf_fun_rec_def'): [("(\\(_,F). F)", "(\\(_,F'). F')")],
   # the variable that the choice binds has the name of the constant
   # that is defined
   ('setSpec', 'sub_def'): [("sub' (mem'", "setSpec_sub (mem'")],

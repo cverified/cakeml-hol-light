@@ -40,6 +40,16 @@ let rat_of_int_def = new_definition
   `(rat_of_int i:rat) = if i < (&0) then --(&(num_of_int (--i))) else
   &(num_of_int i)`;;
 
+(* the numerator and the denominator of a rational, which HOL4 makes
+   with a new_specification of this theorem *)
+let RATND_THM = new_specification ["RATN"; "RATD"] (prove
+ (`?(n:rat->int) (d:rat->num). !r.
+     r = rat_div (rat_of_int (n r)) (rat_of_num (d r)) /\ 0 < d r /\
+     (n r = &0 ==> d r = 1) /\
+     (!n' d'. r = rat_div (rat_of_int n') (rat_of_num d') /\ 0 < d'
+              ==> abs (n r) <= abs n')`,
+  CHEAT_TAC));;
+
 let div_gcd_def = new_definition
   `rat_div_gcd a b =
      let d = gcd(num_of_int a,b) in

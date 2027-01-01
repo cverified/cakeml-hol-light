@@ -36,6 +36,7 @@ needs "semantics/semantics.ml";;
 needs "translator/ml_prog.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
+needs "translator/std_prelude.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "replProof"

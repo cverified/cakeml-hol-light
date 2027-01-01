@@ -2,7 +2,7 @@
 (*  SetProg: ported from HOL4's
     basis/SetProgScript.sml
     A definition theory, with no definitions and 3 theorems.  Needed
-    by HashtableProg.ml.  *)
+    by HashtableProg.ml, TextIOProg.ml and basis_ffi.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -74,6 +74,11 @@ let SetProg_glue_side_thm = prove
 (* HOL4 SetProgScript.sml:161: ML code, not ported *)
 
 (* Remove all overloads introduced by loading mlset: *)
+
+(* empty_1_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let empty_1_refs_def = new_definition
+  `empty_1_refs = []`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

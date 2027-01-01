@@ -172,10 +172,10 @@ let compile_arith_def = new_definition
                     | ast_FMA -> clos_Op t (clos_WordOp (FP_top FP_Fma)) xs
                     | _ -> clos_Let backend_common_None xs (clos_Var
                       backend_common_None 0))
-     | ast_WordT ws -> (match a with backend_common_Add -> clos_Op t
-       (clos_WordOp (WordOpw ws backend_common_Add)) xs
-                    | backend_common_Sub -> clos_Op t (clos_WordOp (WordOpw
-                      ws backend_common_Sub)) xs
+     | ast_WordT ws -> (match a with ast_Add -> clos_Op t (clos_WordOp
+       (WordOpw ws backend_common_Add)) xs
+                    | ast_Sub -> clos_Op t (clos_WordOp (WordOpw ws
+                      backend_common_Sub)) xs
                     | ast_And -> clos_Op t (clos_WordOp (WordOpw ws
                       backend_common_Andw)) xs
                     | ast_Or -> clos_Op t (clos_WordOp (WordOpw ws
@@ -193,7 +193,7 @@ let flat_to_clos_compile_op_def = new_definition
      match op with flat_TagLenEq tag n -> clos_Op t (clos_BlockOp
        (clos_TagLenEq tag n)) xs
      | flat_LenEq n -> clos_Op t (clos_BlockOp (clos_LenEq n)) xs
-     | clos_El n -> flat_to_clos_arg1 xs (\x. clos_Op t (clos_MemOp clos_El)
+     | flat_El n -> flat_to_clos_arg1 xs (\x. clos_Op t (clos_MemOp clos_El)
        [clos_Op backend_common_None (clos_IntOp (clos_Const (&n))) []; x])
      | flat_GlobalVarAlloc n -> clos_Let t xs (clos_Op t (clos_GlobOp
        clos_AllocGlobal) [clos_Op t (clos_IntOp (clos_Const (&n))) []])
@@ -283,7 +283,7 @@ let flat_to_clos_compile_op_def = new_definition
      | flat_Src ast_Vsub_unsafe -> clos_Op t (clos_MemOp clos_El) xs
      | flat_Src ast_Asub -> clos_Let t xs (clos_If t (clos_Op t (clos_MemOp
        clos_BoundsCheckArray) [clos_Var t 0; clos_Var t 1])
-                              (clos_Op t (clos_MemOp flat_El) [clos_Var t 0;
+                              (clos_Op t (clos_MemOp clos_El) [clos_Var t 0;
                                 clos_Var t 1])
                               (clos_Raise t (clos_Op t (clos_BlockOp
                                 (clos_Cons subscript_tag)) [])))

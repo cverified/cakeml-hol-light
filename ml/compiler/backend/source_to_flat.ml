@@ -163,7 +163,7 @@ let source_to_flat_compile_exp_def,source_to_flat_compile_exp_ind =
         if op = ast_AallocEmpty then
           ITLIST (flat_Let backend_common_None NONE)
             (REVERSE (source_to_flat_compile_exps t env es)) (flat_App
-                backend_common_None (flat_Src ast_Aalloc) [flat_Lit
+                backend_common_None (flat_Src ast_Aalloc) [ast_Lit
                 backend_common_None (ast_IntLit (&0));
                               flat_Lit backend_common_None (ast_IntLit
                                   (&0))])
