@@ -1502,6 +1502,8 @@ class Ctx:
       if r: return r
     if '$' in n:
       thy, n2 = n.split('$')
+      if (thy, n2) not in self.names and n2 in NAME_MAP:
+        return NAME_MAP[n2]
       if (thy, n2) in self.names or n2 in self.names:
         return self.names.get((thy, n2), self.names.get(n2, n2))
       return self.size_name(n2, thy) or self.case_name(n2, thy) or n2

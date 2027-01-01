@@ -66,6 +66,8 @@ def typ(t, p=0):
     sym, q = {'fun': ('->', 1), 'sum': ('+', 2), 'prod': ('#', 3)}[n]
     s = '%s %s %s' % (typ(a[0], q + 1), sym, typ(a[1], q))
     return '(%s)' % s if p > q else s
+  if n == 'cart' and a[0] == ('t', 'min', 'bool'):
+    return '%s word' % typ(a[1], 9)
   if n == 'cart': return '%s[%s]' % (typ(a[0], 9), typ(a[1]))
   q = n if thy in ('min', 'num', 'list', 'option', 'one', 'pair') \
       else thy + '$' + n
@@ -93,8 +95,9 @@ def apart(t):
   new = {}
   for n, l in tys.items():
     for ty in l[1:]:
-      m = n + "'"
-      while m in tys or m in new.values(): m += "'"
+      k = 1
+      while n + str(k) in tys or n + str(k) in new.values(): k += 1
+      m = n + str(k)
       new[n, ty] = m
   if not new: return t
 
@@ -106,8 +109,15 @@ def apart(t):
 
 
 class Text:
+  def __init__(self): self.free = set()
+
   def var(self, v, bind=False):
-    return '(%s:%s)' % (v[1], typ(v[2])) if bind else v[1]
+    """a variable, with its type where it is bound, and a free one
+       where the text says it first"""
+    if bind or v in self.free:
+      self.free.discard(v)
+      return '(%s:%s)' % (v[1], typ(v[2]))
+    return v[1]
 
   def numeral(self, t):
     """the value of a numeral, or None"""
@@ -236,19 +246,15 @@ class Text:
     return par(950, ' '.join([hd] + [self.tm(x, 951) for x in a]))
 
   def theorem(self, t):
-    """the statement, its free variables with their types at the
-       first place that each occurs, which a leading ! does"""
+    """the statement, its free variables as free as they are"""
     t = apart(t)
-    vs, seen, st = [], set(), [(t, ())]
+    st = [(t, ())]
     while st:
       x, b = st.pop()
-      if x[0] == 'V' and x not in b and x not in seen:
-        seen.add(x); vs.append(x)
+      if x[0] == 'V' and x not in b: self.free.add(x)
       elif x[0] == 'A': st += [(x[2], b), (x[1], b)]
       elif x[0] == 'L': st.append((x[2], b + (x[1],)))
-    s = self.tm(t, 6 if vs else 0)
-    return ('!%s. %s' % (' '.join(self.var(v, True) for v in vs), s)
-            if vs else s)
+    return self.tm(t)
 
 
 CONS = {

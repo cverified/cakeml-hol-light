@@ -2033,6 +2033,7 @@ class Porter:
       stmt = (overrides.THM_VALUE.get((self.thy, b.name)) or
               hol4values.VALUES.get((self.thy, b.name)))
       if stmt and b.name:
+        self.out.append(self.at(b, 'HOL4 computes this statement'))
         self.state(b, b.name, b.attrs, stmt)
         return
       # a theorem that HOL4 binds to the value of an ML
