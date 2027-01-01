@@ -2199,13 +2199,13 @@ let invariant_begin_alloc_blanks = prove
  (`precondition1 interp g s1 env1 cfg eval_conf prog /\
    cfg' = FST (source_to_flat_compile_prog cfg prog) /\
    init_globs = CONS (SOME (flatSem_Loc T 0)) (REPLICATE (next_indices_vidx
-     (next cfg') - 1) NONE) ==>
+     (source_to_flat_config_next cfg') - 1) NONE) ==>
    source_to_flatProof_invariant interp g
      (mk_environment_generation_store 0 (environment_store_next
        (source_to_flat_config_envs cfg)) LN)
      (global_env_v_fupd (K init_globs) init_genv)
-     (next_indices_vidx_fupd (K 1) (source_to_flat_config_next cfg),next
-       cfg',{})
+     (next_indices_vidx_fupd (K 1) (source_to_flat_config_next
+       cfg),source_to_flat_config_next cfg',{})
      s1
      (flatSem_state_globals_fupd (K init_globs) (flatSem_state_refs_fupd
        (K [semanticPrimitives_Refv (flatSem_Conv NONE [])])

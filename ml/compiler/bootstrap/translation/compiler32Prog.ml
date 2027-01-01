@@ -24,6 +24,7 @@ needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/export.ml";;
 needs "compiler/bootstrap/translation/ag32Prog.ml";;
 needs "compiler/bootstrap/translation/arm7Prog.ml";;
+needs "compiler/bootstrap/translation/parserProg.ml";;
 needs "compiler/compiler.ml";;
 needs "lib/set_sep.ml";;
 needs "semantics/ast.ml";;
@@ -264,10 +265,14 @@ let nonzero_exit_code_for_error_msg_def = new_definition
 
 (* HOL4 compiler32ProgScript.sml:436: ML code, not ported *)
 
+cake_declare "compiler32Prog_main_v"
+  `:semanticPrimitives_v`;;
+
 let main_spec = prove
  (`IS_SOME (stdin_content fs) ==>
    app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
-     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) main_v
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+     compiler32Prog_main_v
      [semanticPrimitives_Conv NONE []] (STDIO fs * COMMANDLINE cl)
      (POSTv (\uv.
        cond (UNIT_TYPE one uv) * STDIO (full_compile_32 (TL cl) (get_stdin
@@ -276,7 +281,7 @@ let main_spec = prove
 
 let main_whole_prog_spec = prove
  (`IS_SOME (stdin_content fs) ==>
-    whole_prog_spec main_v cl fs NONE
+    whole_prog_spec compiler32Prog_main_v cl fs NONE
      ((=) (full_compile_32 (TL cl) (get_stdin fs) fs))`,
   CHEAT_TAC);;
 

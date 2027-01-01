@@ -23,7 +23,9 @@ needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/export.ml";;
 needs "compiler/bootstrap/translation/mipsProg.ml";;
+needs "compiler/bootstrap/translation/parserProg.ml";;
 needs "compiler/compiler.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "compiler/parsing/cmlParse.ml";;
 needs "compiler/parsing/ocaml/caml_parser.ml";;
 needs "lib/peg.ml";;
@@ -377,11 +379,15 @@ let has_repl_flag_def = new_definition
 
 (* HOL4 compiler64ProgScript.sml:657: ML code, not ported *)
 
+cake_declare "compiler64Prog_main_v"
+  `:semanticPrimitives_v`;;
+
 (* main_spec *)
 let compiler64Prog_main_spec = prove
  (`~(has_repl_flag (TL cl)) /\ IS_SOME (stdin_content fs) ==>
    app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
-     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) main_v
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+     compiler64Prog_main_v
        [semanticPrimitives_Conv NONE []] (STDIO fs * COMMANDLINE cl)
        (POSTv (\uv.
         cond (UNIT_TYPE one uv) * STDIO (full_compile_64 (TL cl) (get_stdin
@@ -391,7 +397,7 @@ let compiler64Prog_main_spec = prove
 (* main_whole_prog_spec *)
 let compiler64Prog_main_whole_prog_spec = prove
  (`~(has_repl_flag (TL cl)) /\ IS_SOME (stdin_content fs) ==>
-   whole_prog_spec main_v cl fs NONE
+   whole_prog_spec compiler64Prog_main_v cl fs NONE
                    ((=) (full_compile_64 (TL cl) (get_stdin fs) fs))`,
   CHEAT_TAC);;
 

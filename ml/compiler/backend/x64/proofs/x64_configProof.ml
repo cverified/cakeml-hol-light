@@ -15,6 +15,7 @@ needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/proofs/lab_to_targetProof.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
 needs "compiler/encoders/x64/proofs/x64_targetProof.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "x64_configProof"

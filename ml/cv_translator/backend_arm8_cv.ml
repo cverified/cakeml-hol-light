@@ -14,11 +14,12 @@ needs "compiler/backend/arm8/export_arm8.ml";;
 needs "compiler/backend/cv_compute/backend_arm8.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/wordLang.ml";;
+needs "compiler/encoders/arm8/arm8_target.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "cv_translator/backend_64_cv.ml";;
 needs "cv_translator/backend_cv.ml";;
 needs "cv_translator/to_data_cv.ml";;
-needs "lib/bitstring.ml";;
+needs "lib/arm8.ml";;
 needs "lib/cv_std.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
@@ -26,9 +27,9 @@ needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "backend_arm8_cv"
-  ["arm8_config"; "backend_64_cv"; "backend_arm8"; "backend_cv";
-   "export_arm8"; "to_data_cv"];;
-(* HOL4 ancestors outside the port: arm8 arm8_target *)
+  ["arm8_config"; "arm8_target"; "backend_64_cv"; "backend_arm8";
+   "backend_cv"; "export_arm8"; "to_data_cv"];;
+(* HOL4 ancestors outside the port: arm8 *)
 
 (*---------------------------------------------------------------------------*
   Translation of instruction encoder
@@ -52,7 +53,8 @@ let backend_arm8_cv_v2w_sing = v2w_sing;;
 (* e_load_store_pre, which the next block uses, is made by ML code of the
    source; this is what HOL4 knows of it *)
 let e_load_store_pre_def = new_specification ["e_load_store_pre"] (prove
- (`?(e_load_store_pre':LoadStore->bool). !(i:LoadStore). e_load_store_pre' i`,
+ (`?(e_load_store_pre':arm8_LoadStore->bool). !(i:arm8_LoadStore).
+  e_load_store_pre' i`,
   CHEAT_TAC));;
 
 (* [cv_pre] *)
@@ -63,19 +65,15 @@ let e_load_store_pre = prove
 (* HOL4 backend_arm8_cvScript.sml:32-35: ML code, not ported *)
 
 (* HOL4 backend_arm8_cvScript.sml:37-39: HOL4 computes this statement *)
-(* e_sf is a function of the machine model of ARMv8, which is outside the
-   port *)
-cake_declare "e_sf" `:(N)word->(1)word`;;
-
 (* [cv_inline,local] *)
 let e_sf_word32_F = prove
- (`!(sf:32 word). e_sf sf = n2w 0`,
+ (`!(sf:32 word). arm8_e_sf sf = n2w 0`,
   CHEAT_TAC);;
 
 (* HOL4 backend_arm8_cvScript.sml:41-43: HOL4 computes this statement *)
 (* [cv_inline,local] *)
 let e_sf_word64_T = prove
- (`!(sf:64 word). e_sf sf = n2w 1`,
+ (`!(sf:64 word). arm8_e_sf sf = n2w 1`,
   CHEAT_TAC);;
 
 (* HOL4 backend_arm8_cvScript.sml:45-47: ML code, not ported *)
@@ -91,11 +89,8 @@ let HighestSetBit_pre = prove
  (`!w. HighestSetBit_pre w`,
   CHEAT_TAC);;
 
-(* HOL4 backend_arm8_cvScript.sml:55: HOL4 computes this statement *)
 (* [cv_inline,local] *)
-let cv_inline_v2w_Ones = prove
- (`v2w (Ones (n:num)) = n2w (2 EXP n - 1)`,
-  CHEAT_TAC);;
+let cv_inline_v2w_Ones = v2w_Ones;;
 
 (* HOL4 backend_arm8_cvScript.sml:57-63: ML code, not ported *)
 
@@ -122,12 +117,13 @@ let CountTrailing_F_def,CountTrailing_F_ind = define_guess
 
 (* [cv_inline,local] *)
 let cv_inline_CountTrailing_T = prove
- (`!w. CountTrailing (T,w) = CountTrailing_T w`,
+ (`!w. arm8_CountTrailing (T,w) = CountTrailing_T w`,
   CHEAT_TAC);;
 
 (* [cv_inline,local] *)
 let cv_inline_CountTrailing_F = prove
- (`!w. CountTrailing (F,w) = if w = --(n2w 1) then 0 else CountTrailing_F w`,
+ (`!w. arm8_CountTrailing (F,w) = if w = --(n2w 1) then 0 else
+  CountTrailing_F w`,
   CHEAT_TAC);;
 
 (* HOL4 backend_arm8_cvScript.sml:123-133: ML code, not ported *)

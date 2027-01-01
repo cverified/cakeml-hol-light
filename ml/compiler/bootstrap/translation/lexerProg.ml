@@ -2,7 +2,7 @@
 (*  lexerProg: ported from HOL4's
     compiler/bootstrap/translation/lexerProgScript.sml
     A definition theory, with no definitions and 3 theorems.  Needed
-    by parserProg.ml.  *)
+    by parserProg.ml and sexp_parserProg.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -11,6 +11,7 @@
 
 needs "compiler/bootstrap/translation/to_dataProg.ml";;
 needs "compiler/parsing/lexer_impl.ml";;
+needs "lib/location.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "translator/ml_translator.ml";;
 
@@ -53,6 +54,9 @@ let lexerProg_NOT_NIL_AND_LEMMA = prove
 
 (* HOL4 lexerProgScript.sml:75-76: ML code, not ported *)
 
+cake_declare "l2n_side"
+  `:num->(num)list->bool`;;
+
 let l2n_side = prove
  (`!b a. ~(a = 0) ==> l2n_side a b`,
   CHEAT_TAC);;
@@ -64,6 +68,9 @@ let l2n_side = prove
 
 (* HOL4 lexerProgScript.sml:99-109: a theorem that HOL4 states as the value
    of an ML expression: num_from_hex_string_alt_side *)
+
+cake_declare "next_sym_alt_side"
+  `:(char)list->locn->bool`;;
 
 (* [local] *)
 let next_sym_alt_side = prove

@@ -14,19 +14,21 @@ needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/backend/x64/export_x64.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "cv_translator/backend_64_cv.ml";;
 needs "cv_translator/backend_cv.ml";;
 needs "cv_translator/to_data_cv.ml";;
 needs "lib/cv_std.ml";;
 needs "lib/sptree.ml";;
+needs "lib/x64.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "backend_x64_cv"
   ["backend_64_cv"; "backend_cv"; "backend_x64"; "export_x64"; "to_data_cv";
-   "x64_config"];;
-(* HOL4 ancestors outside the port: x64 x64_target *)
+   "x64_config"; "x64_target"];;
+(* HOL4 ancestors outside the port: x64 *)
 
 (*---------------------------------------------------------------------------*
   Translation of instruction encoder
@@ -42,22 +44,23 @@ let backend_x64_cv_NOT_IN_EMPTY = NOT_IN_EMPTY;;
 (* [local] *)
 let total_num2Zreg = prove
  (`total_num2Zreg n =
-       if n = 1 then RCX else if n = 2 then RDX else if n = 3 then RBX
-         else if n = 4 then RSP else if n = 5 then RBP else if n = 6 then RSI
-         else if n = 7 then RDI else if n = 8 then zR8 else if n = 9 then zR9
-         else if n = 10 then zR10 else if n = 11 then zR11 else if n = 12
-         then zR12 else if n = 13 then zR13 else if n = 14 then zR14 else if
-         n = 15 then zR15 else RAX`,
+       if n = 1 then x64_RCX else if n = 2 then x64_RDX else if n = 3 then
+         x64_RBX else if n = 4 then x64_RSP else if n = 5 then x64_RBP else
+         if n = 6 then x64_RSI else if n = 7 then x64_RDI else if n = 8 then
+         x64_zR8 else if n = 9 then x64_zR9 else if n = 10 then x64_zR10 else
+         if n = 11 then x64_zR11 else if n = 12 then x64_zR12 else if n = 13
+         then x64_zR13 else if n = 14 then x64_zR14 else if n = 15 then
+         x64_zR15 else x64_RAX`,
   CHEAT_TAC);;
 
 (* [cv_inline] *)
 let num2Zreg_w2n = prove
- (`num2Zreg (w2n r) = total_num2Zreg (w2n (r:word4))`,
+ (`x64_num2Zreg (w2n r) = total_num2Zreg (w2n (r:word4))`,
   CHEAT_TAC);;
 
 (* [cv_inline] *)
 let num2Zreg_w2n_w3 = prove
- (`num2Zreg (w2n r) = total_num2Zreg (w2n (r:word3))`,
+ (`x64_num2Zreg (w2n r) = total_num2Zreg (w2n (r:word3))`,
   CHEAT_TAC);;
 
 (* HOL4 backend_x64_cvScript.sml:54-58: ML code, not ported *)

@@ -9,6 +9,7 @@
   Translate the backend phase from flatLang to closLang.
 *)
 
+needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_annotate.ml";;
 needs "compiler/backend/clos_call.ml";;
 needs "compiler/backend/clos_known.ml";;
@@ -16,6 +17,7 @@ needs "compiler/backend/clos_mti.ml";;
 needs "compiler/backend/clos_number.ml";;
 needs "compiler/backend/flat_to_clos.ml";;
 needs "compiler/bootstrap/translation/to_flatProg.ml";;
+needs "lib/sptree.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -187,6 +189,9 @@ let clos_known_get_size_sc_aux_ind = prove
 
 (* HOL4 to_closProgScript.sml:301-307: a theorem that HOL4 states as the
    value of an ML expression: clos_call_free_side *)
+
+cake_declare "clos_call_calls_side"
+  `:(clos_exp)list->(1)spt#(num#num#clos_exp)list->bool`;;
 
 let clos_call_calls_side = prove
  (`!a b. clos_call_calls_side a b <=> T`,

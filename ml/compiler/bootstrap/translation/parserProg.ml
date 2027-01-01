@@ -2,7 +2,8 @@
 (*  parserProg: ported from HOL4's
     compiler/bootstrap/translation/parserProgScript.sml
     A definition theory, with no definitions and 13 theorems.
-    Needed by caml_lexProg.ml and inferProg.ml.  *)
+    Needed by caml_lexProg.ml, compiler32Prog.ml, compiler64Prog.ml
+    and inferProg.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -70,6 +71,9 @@ let locnle = prove
 
 (* HOL4 parserProgScript.sml:88: ML code, not ported *)
 
+cake_declare "validaddsym_side"
+  `:(char)list->bool`;;
+
 (* [local] *)
 let validaddsym_side_lemma = prove
  (`!x. validaddsym_side x = T`,
@@ -84,6 +88,15 @@ let not_mlstring_emp = prove
      0 < strlen x`,
   CHEAT_TAC);;
 add_simp not_mlstring_emp;;
+
+cake_declare "peg_longv_side"
+  `:bool`;;
+cake_declare "peg_uqconstructorname_side"
+  `:bool`;;
+cake_declare "peg_v_side"
+  `:bool`;;
+cake_declare "cmlpeg_side"
+  `:bool`;;
 
 (* [local] *)
 let cmlpeg_side = prove

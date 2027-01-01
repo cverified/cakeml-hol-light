@@ -33,7 +33,7 @@ let _ = cake_theory "word_allocProof"
    "reg_alloc"; "reg_allocProof"; "wordConvs"; "wordLang"; "wordProps";
    "wordSem"; "word_alloc"];;
 
-let _ = do_list hide_constant ["C"; "conf"; "not"; "sloc"; "unit"; "val"];;
+let _ = do_list hide_constant ["conf"; "not"; "sloc"; "unit"; "val"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
@@ -2871,8 +2871,7 @@ let word_alloc_full_inst_ok_less = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["C";
-   "conf";
+  ["conf";
    "mem";
    "not";
    "sloc";

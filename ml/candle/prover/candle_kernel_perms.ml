@@ -513,10 +513,16 @@ let perms_ok_flatten_v = prove
   CHEAT_TAC);;
 add_simp perms_ok_flatten_v;;
 
+cake_declare "get_size_v"
+  `:semanticPrimitives_v`;;
+
 let perms_ok_get_size_v = prove
  (`perms_ok ps get_size_v`,
   CHEAT_TAC);;
 add_simp perms_ok_get_size_v;;
+
+cake_declare "get_next_size_v"
+  `:semanticPrimitives_v`;;
 
 let perms_ok_get_next_size_v = prove
  (`perms_ok ps get_next_size_v`,
@@ -672,6 +678,9 @@ let perms_ok_app_type_v = prove
  (`perms_ok ps app_type_v`,
   CHEAT_TAC);;
 add_simp perms_ok_app_type_v;;
+
+cake_declare "num2bit_v"
+  `:semanticPrimitives_v`;;
 
 let perms_ok_num2bit_v = prove
  (`perms_ok ps num2bit_v`,

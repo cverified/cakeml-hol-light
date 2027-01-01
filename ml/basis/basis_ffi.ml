@@ -44,7 +44,7 @@ let _ = cake_theory "basis_ffi"
   ["CommandLineProof"; "RuntimeProof"; "TextIOProg"; "TextIOProof"; "cf";
    "clFFI"; "fsFFI"; "fsFFIProps"; "ml_prog"; "ml_translator"; "runtimeFFI"];;
 
-let _ = do_list hide_constant ["C"; "conf"; "fv"];;
+let _ = do_list hide_constant ["conf"; "fv"; "main_v"];;
 
 (*---------------------------------------------------------------------------*)
 (* GENERALISED FFI *)
@@ -660,9 +660,9 @@ let basis_refs_eqs = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["C";
-   "conf";
-   "fv"];;
+  ["conf";
+   "fv";
+   "main_v"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

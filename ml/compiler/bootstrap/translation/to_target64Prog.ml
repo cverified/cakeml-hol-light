@@ -9,6 +9,7 @@
   Translate the final part of the compiler backend for 64-bit targets.
 *)
 
+needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/lab_filter.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/stack_alloc.ml";;
@@ -190,11 +191,17 @@ let to_target64Prog_NOT_NIL_AND_LEMMA = prove
 
 (* HOL4 to_target64ProgScript.sml:294: ML code, not ported *)
 
+cake_declare "monadic_enc64_enc_line_hash_64_ls_side"
+  `:((64)asm->((8)word)list)->num->num->((64)line)list->enc_state_64->bool`;;
+
 (* [local] *)
 let monadic_enc64_enc_line_hash_64_ls_side_def = prove
  (`!a b c d e. ~(d = 0) ==>
    monadic_enc64_enc_line_hash_64_ls_side a b c d e <=> T`,
   CHEAT_TAC);;
+
+cake_declare "monadic_enc64_enc_sec_hash_64_ls_side"
+  `:((64)asm->((8)word)list)->num->num->((64)sec)list->enc_state_64->bool`;;
 
 (* [local] *)
 let monadic_enc64_enc_sec_hash_64_ls_side_def = prove

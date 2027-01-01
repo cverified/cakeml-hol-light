@@ -3,7 +3,7 @@
     src/finite_maps/sptreeScript.sml
     A HOL4 library theory, of which the port has the definitions and
     103 theorems that CakeML needs, 88 of them from LightCake.
-    Needed by 143 files of the port.  *)
+    Needed by 144 files of the port.  *)
 (* ======================================================== *)
 
 needs "lib/indexedLists.ml";;

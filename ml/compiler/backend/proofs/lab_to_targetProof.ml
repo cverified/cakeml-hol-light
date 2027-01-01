@@ -38,7 +38,7 @@ let _ = cake_theory "lab_to_targetProof"
    "lab_filterProof"; "lab_to_target"; "stack_removeProof"; "targetProps";
    "targetSem"; "wordSem"];;
 
-let _ = do_list hide_constant ["conf"; "contain"; "info"; "invariant";
+let _ = do_list hide_constant ["conf"; "contain"; "enc"; "info"; "invariant";
        "lab_to_target"; "not"];;
 
 (* this file reads the name of a record field as a variable and
@@ -4755,6 +4755,7 @@ let lab_to_targetProof_semantics_compile = prove
 let _ = do_list unhide_constant
   ["conf";
    "contain";
+   "enc";
    "info";
    "invariant";
    "lab_to_target";

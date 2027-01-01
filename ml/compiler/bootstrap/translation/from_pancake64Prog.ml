@@ -11,6 +11,7 @@
 
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/word_to_word.ml";;
+needs "compiler/bootstrap/translation/from_pancake32Prog.ml";;
 needs "compiler/bootstrap/translation/to_target64Prog.ml";;
 needs "lib/integer_word.ml";;
 needs "pancake/crepLang.ml";;
@@ -39,6 +40,9 @@ let _ = cake_theory "from_pancake64Prog"
    "panLang"; "panPtreeConversion"; "pan_globals"; "pan_simp"; "pan_structs";
    "pan_to_crep"; "pan_to_target"; "pan_to_word"; "std_prelude";
    "to_target64Prog"; "word_to_word"];;
+
+let _ = do_list hide_constant ["panptreeconversion_conv_nat_side";
+       "panptreeconversion_conv_shape_side"];;
 
 (* HOL4 from_pancake64ProgScript.sml:14-16: ML code, not ported *)
 
@@ -565,6 +569,11 @@ let from_pancake64Prog_panptreeconversion_localise_prog_ind = prove
 (* HOL4 from_pancake64ProgScript.sml:622: ML code, not ported *)
 
 (* HOL4 from_pancake64ProgScript.sml:624: ML code, not ported *)
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["panptreeconversion_conv_nat_side";
+   "panptreeconversion_conv_shape_side"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

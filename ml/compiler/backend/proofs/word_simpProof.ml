@@ -25,7 +25,14 @@ needs "lib/sptree.ml";;
 let _ = cake_theory "word_simpProof"
   ["mllist"; "wordLang"; "wordProps"; "wordSem"; "word_simp"];;
 
-let _ = do_list hide_constant ["addr"; "dummy"];;
+let _ = do_list hide_constant ["dummy"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["addr","asmSem_addr";
+   "addr","labSem_addr"];;
 (* HOL4 ancestors outside the port: alist *)
 
 (* HOL4 word_simpProofScript.sml:10: the ML values that the definitions
@@ -588,8 +595,7 @@ let compile_exp_thm = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["addr";
-   "dummy"];;
+  ["dummy"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

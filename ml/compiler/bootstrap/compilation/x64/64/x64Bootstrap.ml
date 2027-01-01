@@ -16,6 +16,7 @@ needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/serialiser/backend_enc_dec.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "lib/sptree.ml";;
 needs "translator/ml_prog.ml";;
 
@@ -44,7 +45,7 @@ let init_conf_def = new_definition
    configuration, and makes the register allocations (oracle) and the
    final configuration (info) from this theorem *)
 cake_declare "x64Bootstrap_code" `:word8 list`;;
-cake_declare "x64Bootstrap_data" `:64 word list`;;
+cake_declare "x64Bootstrap_data" `:((64)word)list`;;
 cake_declare "x64Bootstrap_conf" `:char list`;;
 
 let compiler64_compiled = new_specification

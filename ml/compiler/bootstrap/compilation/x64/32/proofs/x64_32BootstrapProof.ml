@@ -18,6 +18,7 @@ needs "compiler/bootstrap/compilation/x64/32/x64_32Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler32Prog.ml";;
 needs "compiler/bootstrap/translation/decProg.ml";;
 needs "compiler/bootstrap/translation/decodeProg.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/sptree.ml";;
 needs "semantics/proofs/semanticsProps.ml";;

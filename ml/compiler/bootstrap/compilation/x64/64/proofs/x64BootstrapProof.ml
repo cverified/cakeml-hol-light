@@ -41,6 +41,7 @@ needs "compiler/bootstrap/compilation/x64/64/x64Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
 needs "compiler/bootstrap/translation/decProg.ml";;
 needs "compiler/bootstrap/translation/decodeProg.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/balanced_map.ml";;
 needs "lib/sptree.ml";;

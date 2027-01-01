@@ -9,6 +9,7 @@
   Translate the final part of the compiler backend for 32-bit targets.
 *)
 
+needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/lab_filter.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/stack_alloc.ml";;
@@ -190,11 +191,17 @@ let to_target32Prog_NOT_NIL_AND_LEMMA = prove
 
 (* HOL4 to_target32ProgScript.sml:294: ML code, not ported *)
 
+cake_declare "monadic_enc32_enc_line_hash_32_ls_side"
+  `:((32)asm->((8)word)list)->num->num->((32)line)list->enc_state_32->bool`;;
+
 (* [local] *)
 let monadic_enc32_enc_line_hash_32_ls_side_def = prove
  (`!a b c d e. ~(d = 0) ==>
    monadic_enc32_enc_line_hash_32_ls_side a b c d e <=> T`,
   CHEAT_TAC);;
+
+cake_declare "monadic_enc32_enc_sec_hash_32_ls_side"
+  `:((32)asm->((8)word)list)->num->num->((32)sec)list->enc_state_32->bool`;;
 
 (* [local] *)
 let monadic_enc32_enc_sec_hash_32_ls_side_def = prove

@@ -28,7 +28,7 @@ let _ = cake_theory "ml_monadStore"
   ["cf"; "cfApp"; "cfHeapsBase"; "cfStore"; "cfTactics"; "evaluate";
    "ml_monad_translatorBase"; "semanticPrimitives"];;
 
-let _ = do_list hide_constant ["C"; "TYPE"];;
+let _ = do_list hide_constant ["TYPE"];;
 
 (* HOL4 ml_monadStoreScript.sml:11-12: HOL4 computes this statement *)
 let HCOND_EXTRACT = prove
@@ -172,8 +172,7 @@ let ml_monadStore_H_STAR_TRUE = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["C";
-   "TYPE"];;
+  ["TYPE"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -35,7 +35,7 @@ let ri2bits_eq = prove
 
 (* [local] *)
 let enc_eq = prove
- (`enc (func,w,a,b,opc') =
+ (`ag32__enc (func,w,a,b,opc') =
        (w2w (ri2bits w) << 25 ||
         w2w (ri2bits a) << 17 ||
         w2w (ri2bits b) << 10 ||

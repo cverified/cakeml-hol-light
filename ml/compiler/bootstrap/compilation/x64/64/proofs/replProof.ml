@@ -23,7 +23,9 @@ needs "compiler/backend/x64/proofs/x64_configProof.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
 needs "compiler/bootstrap/translation/decProg.ml";;
 needs "compiler/bootstrap/translation/decodeProg.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "compiler/inference/infer.ml";;
+needs "compiler/printing/addPrintVals.ml";;
 needs "compiler/repl/repl_check_and_tweak.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "compiler/repl/repl_init.ml";;
@@ -313,6 +315,11 @@ let evaluate_decs_with_NONE = prove
 
 (* HOL4 replProofScript.sml:491-492: the overload TYPES_TYPE, which the port
    expands *)
+
+cake_declare "ADDPRINTVALS_TYPE_NAMES_TYPE"
+  `:addPrintVals_type_names->semanticPrimitives_v->bool`;;
+cake_declare "INFER_INF_ENV_TYPE"
+  `:inf_env->semanticPrimitives_v->bool`;;
 
 let evaluate_repl = prove
  (`!(st:'ffi semanticPrimitives_state) s repl_str arg_str

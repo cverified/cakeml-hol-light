@@ -971,7 +971,9 @@ class Db:
     # not hidden: hiding it would take those with it, and only the
     # constant that the file cannot see is taken out of the
     # interface (ml/lib/theorem.ml's cake_hide_consts)
-    flds = self.field_tokens()
+    # (C is a flag of the machine models, and a constant of HOL4's
+    # library that no statement means)
+    flds = self.field_tokens() - {'C'}
     consts = []
     # only a constant that is there when the file loads can come
     # out of the interface, so a theory that comes after this one

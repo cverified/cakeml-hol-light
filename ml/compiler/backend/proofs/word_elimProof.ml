@@ -25,13 +25,13 @@ needs "misc/misc.ml";;
 let _ = cake_theory "word_elimProof"
   ["mllist"; "wordConvs"; "wordLang"; "wordProps"; "wordSem"; "word_elim"];;
 
-let _ = do_list hide_constant ["addr"];;
-
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code","ag32Bootstrap_code";
+  ["addr","asmSem_addr";
+   "addr","labSem_addr";
+   "code","ag32Bootstrap_code";
    "code","arm8Bootstrap_code";
    "code","x64Bootstrap_code";
    "code","x64_32Bootstrap_code"];;
@@ -624,8 +624,7 @@ let word_removal_thm = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["addr";
-   "mem"];;
+  ["mem"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

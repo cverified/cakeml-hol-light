@@ -15,12 +15,12 @@ needs "compiler/backend/bvl_to_bvi.ml";;
 needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/presLang.ml";;
+needs "compiler/encoders/arm8/arm8_target.ml";;
 needs "lib/sptree.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "arm8_config"
-  ["asmProps"; "asmSem"; "backend"];;
-(* HOL4 ancestors outside the port: arm8_target *)
+  ["arm8_target"; "backend"];;
 
 let arm8_names_def = new_definition
   `arm8_names =

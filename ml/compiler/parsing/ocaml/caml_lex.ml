@@ -3,7 +3,7 @@
     compiler/parsing/ocaml/caml_lexScript.sml
     A definition theory, with 40 definitions, 2 datatypes and 35
     theorems.  Needed by camlPEG.ml, camlPtreeConversion.ml,
-    caml_lexProg.ml and caml_parser.ml.  *)
+    caml_lexProg.ml, caml_parser.ml and caml_parserProg.ml.  *)
 (* ======================================================== *)
 
 (*

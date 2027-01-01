@@ -11,13 +11,14 @@
 
 needs "compiler/bootstrap/translation/riscvProg.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "compiler/encoders/mips/mips_target.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "mipsProg"
-  ["evaluate"; "ml_translator"; "riscvProg"];;
-(* HOL4 ancestors outside the port: mips_target mips *)
+  ["evaluate"; "mips_target"; "ml_translator"; "riscvProg"];;
+(* HOL4 ancestors outside the port: mips *)
 
 (* HOL4 mipsProgScript.sml:10-15: ML code, not ported *)
 

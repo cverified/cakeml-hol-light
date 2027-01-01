@@ -97,7 +97,7 @@ let _ = cake_theory "backendProof"
    "source_to_flatProof"; "source_to_sourceProof"; "stack_to_labProof";
    "word_to_stack"; "word_to_stackProof"];;
 
-let _ = do_list hide_constant ["cf"; "conf"; "data"; "done"; "exps"];;
+let _ = do_list hide_constant ["cf"; "conf"; "data"; "enc"; "exps"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
@@ -107,6 +107,7 @@ let _ = hide_overloads
    "code","arm8Bootstrap_code";
    "code","x64Bootstrap_code";
    "code","x64_32Bootstrap_code";
+   "done","pegexec_done";
    "oracle","ag32Bootstrap_oracle";
    "oracle","arm8Bootstrap_oracle";
    "oracle","x64Bootstrap_oracle";
@@ -1876,7 +1877,7 @@ let _ = do_list unhide_constant
   ["cf";
    "conf";
    "data";
-   "done";
+   "enc";
    "exps"];;
 
 (* and the interface *)

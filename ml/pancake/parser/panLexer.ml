@@ -2,8 +2,8 @@
 (*  panLexer: ported from HOL4's
     pancake/parser/panLexerScript.sml
     A definition theory, with 23 definitions, 3 datatypes and 3
-    theorems.  Needed by compiler.ml, panPEG.ml,
-    panPtreeConversion.ml and pancake_lexProg.ml.  *)
+    theorems.  Needed by compiler.ml, from_pancake32Prog.ml,
+    panPEG.ml, panPtreeConversion.ml and pancake_lexProg.ml.  *)
 (* ======================================================== *)
 
 (**

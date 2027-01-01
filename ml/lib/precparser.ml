@@ -2,7 +2,8 @@
 (*  precparser: ported from HOL4's
     examples/formal-languages/context-free/precparserScript.sml
     A HOL4 library theory, of which the port has the definitions
-    that CakeML needs.  Needed by camlPtreeConversion.ml.  *)
+    that CakeML needs.  Needed by camlPtreeConversion.ml and
+    caml_parserProg.ml.  *)
 (* ======================================================== *)
 
 (* this file needs nothing of the port *)

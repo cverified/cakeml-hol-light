@@ -11,16 +11,18 @@
 
 needs "compiler/bootstrap/translation/from_pancake32Prog.ml";;
 needs "compiler/bootstrap/translation/to_target32Prog.ml";;
+needs "compiler/encoders/arm7/arm7_target.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "lib/arm.ml";;
 needs "lib/bitstring.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "arm7Prog"
-  ["asmProps"; "asmSem"; "evaluate"; "from_pancake32Prog"; "ml_translator";
+  ["arm7_target"; "evaluate"; "from_pancake32Prog"; "ml_translator";
    "to_target32Prog"];;
-(* HOL4 ancestors outside the port: arm7_target arm *)
+(* HOL4 ancestors outside the port: arm *)
 
 (* HOL4 arm7ProgScript.sml:11-16: ML code, not ported *)
 
@@ -59,13 +61,13 @@ let notw = prove
 let if_ARM_BadCode = prove
  (`(match
    (if P then
-      ARM c
-   else BadCode d) with
-     ARM w -> f w
-   | BadCode w -> g w
-   | Thumb w -> h w
-   | Thumb2 w -> i w
-   | ThumbEE w -> j w) =
+      arm_ARM c
+   else arm_BadCode d) with
+     arm_ARM w -> f w
+   | arm_BadCode w -> g w
+   | arm_Thumb w -> h w
+   | arm_Thumb2 w -> i w
+   | arm_ThumbEE w -> j w) =
    if P then f c else g d`,
   CHEAT_TAC);;
 

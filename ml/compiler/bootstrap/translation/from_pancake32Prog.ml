@@ -2,7 +2,7 @@
 (*  from_pancake32Prog: ported from HOL4's
     compiler/bootstrap/translation/from_pancake32ProgScript.sml
     A definition theory, with no definitions and 14 theorems.
-    Needed by arm7Prog.ml.  *)
+    Needed by arm7Prog.ml and from_pancake64Prog.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -12,6 +12,7 @@
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/word_to_word.ml";;
 needs "compiler/bootstrap/translation/to_target32Prog.ml";;
+needs "lib/grammar.ml";;
 needs "lib/integer_word.ml";;
 needs "pancake/crepLang.ml";;
 needs "pancake/crep_arith.ml";;
@@ -28,6 +29,8 @@ needs "pancake/pan_structs.ml";;
 needs "pancake/pan_to_crep.ml";;
 needs "pancake/pan_to_target.ml";;
 needs "pancake/pan_to_word.ml";;
+needs "pancake/parser/panLexer.ml";;
+needs "pancake/parser/panPEG.ml";;
 needs "pancake/parser/panPtreeConversion.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
@@ -410,6 +413,9 @@ let conv_const_thm = prove
 
 (* HOL4 from_pancake32ProgScript.sml:432: ML code, not ported *)
 
+cake_declare "panptreeconversion_conv_nat_side"
+  `:(panLexer_token,A,B)parsetree->bool`;;
+
 (* [local] *)
 let conv_nat_side = prove
  (`!x. panptreeconversion_conv_nat_side x`,
@@ -434,6 +440,9 @@ let OPT_MMAP_eq_MAP = prove
 (* HOL4 from_pancake32ProgScript.sml:457: ML code, not ported *)
 
 (* HOL4 from_pancake32ProgScript.sml:459-462: ML code, not ported *)
+
+cake_declare "panptreeconversion_conv_shape_side"
+  `:(panLexer_token,pancakeNT,A)parsetree->bool`;;
 
 (* [local] *)
 let panptreeconversion_conv_shape_side = prove

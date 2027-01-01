@@ -429,6 +429,9 @@ val (ag32_ffi_get_arg_length_loop_SPEC,
 
 (* HOL4 ag32_ffi_codeProofScript.sml:3075-3077: ML code, not ported *)
 
+cake_declare "ag32_ffi_get_arg_length_store_decomp"
+  `:ag32_state#((32)word->bool)->ag32_state#((32)word->bool)`;;
+
 let ag32_ffi_get_arg_length_store_decomp_thm = prove
  (`FST (ag32_ffi_get_arg_length_store_decomp (s,md)) =
   ag32_ffi_get_arg_length_store s`,
@@ -474,9 +477,15 @@ let ag32_ffi_get_arg_length_code_thm = prove
 
 (* HOL4 ag32_ffi_codeProofScript.sml:3363-3370: ML code, not ported *)
 
+cake_declare "ag32_ffi_get_arg_setup_decomp"
+  `:ag32_state#((32)word->bool)->ag32_state#((32)word->bool)`;;
+
 let ag32_ffi_get_arg_setup_decomp_thm = prove
  (`FST (ag32_ffi_get_arg_setup_decomp (s,md)) = ag32_ffi_get_arg_setup s`,
   CHEAT_TAC);;
+
+cake_declare "ag32_ffi_get_arg_find_decomp1"
+  `:ag32_state->ag32_state`;;
 
 let ag32_ffi_get_arg_find_decomp1_thm = prove
  (`!s.
@@ -484,10 +493,16 @@ let ag32_ffi_get_arg_find_decomp1_thm = prove
     (ag32_ffi_get_arg_find_decomp1 s = ag32_ffi_get_arg_find1 s)`,
   CHEAT_TAC);;
 
+cake_declare "ag32_ffi_get_arg_find_decomp"
+  `:ag32_state#((32)word->bool)->ag32_state#((32)word->bool)`;;
+
 let ag32_ffi_get_arg_find_decomp_thm = prove
  (`!s. (?n. ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) = (n2w 0)) ==>
   (FST (ag32_ffi_get_arg_find_decomp (s,md)) = ag32_ffi_get_arg_find s)`,
   CHEAT_TAC);;
+
+cake_declare "ag32_ffi_get_arg_store_decomp"
+  `:ag32_state#((32)word->bool)->ag32_state#((32)word->bool)`;;
 
 let ag32_ffi_get_arg_store_decomp_thm = prove
  (`!s.
@@ -497,11 +512,17 @@ let ag32_ffi_get_arg_store_decomp_thm = prove
     FST (ag32_ffi_get_arg_store_decomp (s,md)) = ag32_ffi_get_arg_store s`,
   CHEAT_TAC);;
 
+cake_declare "ag32_ffi_get_arg_find_decomp1_pre"
+  `:ag32_state->bool`;;
+
 let ag32_ffi_get_arg_find_decomp1_pre' = prove
  (`!off s. ag32_state_MEM
      s (ag32_state_R s (n2w 5) + n2w off) = (n2w 0) ==>
        ag32_ffi_get_arg_find_decomp1_pre s`,
   CHEAT_TAC);;
+
+cake_declare "ag32_ffi_get_arg_find_decomp_pre"
+  `:ag32_state#((32)word->bool)->bool`;;
 
 let ag32_ffi_get_arg_find_decomp_pre' = prove
  (`!c md s.
@@ -521,6 +542,9 @@ let ag32_ffi_get_arg_setup_decomp_thm' = prove
   CHEAT_TAC);;
 
 (* HOL4 ag32_ffi_codeProofScript.sml:3597-3612: ML code, not ported *)
+
+cake_declare "ag32_ffi_get_arg_store_decomp_pre"
+  `:ag32_state#((32)word->bool)->bool`;;
 
 let ag32_ffi_get_arg_store_decomp_pre' = prove
  (`!n md s.
@@ -566,6 +590,9 @@ let ag32_ffi_open_in_fail_code_def = new_definition
 
 (* HOL4 ag32_ffi_codeProofScript.sml:3787-3789: ML code, not ported *)
 
+cake_declare "ag32_ffi_open_in_fail_decomp"
+  `:ag32_state#((32)word->bool)->ag32_state#((32)word->bool)`;;
+
 let ag32_ffi_open_in_intro = prove
  (`ag32_ffi_return (FST (ag32_ffi_open_in_fail_decomp (s,md))) =
          ag32_ffi_open_in s`,
@@ -596,6 +623,9 @@ let ag32_ffi_open_out_fail_code_def = new_definition
 
 (* HOL4 ag32_ffi_codeProofScript.sml:3845-3847: ML code, not ported *)
 
+cake_declare "ag32_ffi_open_out_fail_decomp"
+  `:ag32_state#((32)word->bool)->ag32_state#((32)word->bool)`;;
+
 let ag32_ffi_open_out_intro = prove
  (`ag32_ffi_return (FST (ag32_ffi_open_out_fail_decomp (s,md))) =
          ag32_ffi_open_out s`,
@@ -624,6 +654,9 @@ let ag32_ffi_close_fail_code_def = new_definition
 (* HOL4 ag32_ffi_codeProofScript.sml:3897-3899: ML code, not ported *)
 
 (* HOL4 ag32_ffi_codeProofScript.sml:3901-3903: ML code, not ported *)
+
+cake_declare "ag32_ffi_close_fail_decomp"
+  `:ag32_state#((32)word->bool)->ag32_state#((32)word->bool)`;;
 
 let ag32_ffi_close_intro = prove
  (`ag32_ffi_return (FST (ag32_ffi_close_fail_decomp (s,md))) =

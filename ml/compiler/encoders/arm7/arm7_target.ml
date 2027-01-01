@@ -1,6 +1,8 @@
 (* ======================================================== *)
 (*  arm7_target: ported from HOL4's
-    compiler/encoders/arm7/arm7_targetScript.sml  *)
+    compiler/encoders/arm7/arm7_targetScript.sml
+    A definition theory, with 14 definitions and 2 theorems.  Needed
+    by arm7Prog.ml, arm7_config.ml and compiler.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -342,10 +344,112 @@ let arm7_target_def = new_definition
 
 (* HOL4 arm7_targetScript.sml:314: ML code, not ported *)
 
-(* HOL4 arm7_targetScript.sml:316: a theorem that HOL4 states as the value
-   of an ML expression: arm7_config *)
-(* HOL4 arm7_targetScript.sml:317: a theorem that HOL4 states as the value
-   of an ML expression: arm7_asm_ok *)
+(* HOL4 arm7_targetScript.sml:316: HOL4 computes this statement *)
+let arm7_config = prove
+ (`asm_config_ISA arm7_config = ARMv7 /\ asm_config_encode arm7_config =
+  arm7_enc /\ (asm_config_big_endian arm7_config <=> F)
+  /\ asm_config_code_alignment arm7_config = 2 /\ asm_config_link_reg
+  arm7_config = SOME 14 /\ asm_config_avoid_regs arm7_config = [13; 15]
+  /\ asm_config_reg_count arm7_config = 16 /\ asm_config_fp_reg_count
+  arm7_config = 32 /\ (asm_config_two_reg_arith arm7_config <=> F)
+  /\ asm_config_valid_imm arm7_config = (\(c:asm_binop+cmp) (i:32 word).
+  IS_SOME (arm_EncodeARMImmediate i)) /\ asm_config_addr_offset arm7_config =
+  (n2w 4294963201,n2w 4095) /\ asm_config_hw_offset arm7_config = (n2w
+  4294967041,n2w 255) /\ asm_config_byte_offset arm7_config = (n2w
+  4294963201,n2w 4095) /\ asm_config_jump_offset arm7_config = (n2w
+  4261412872,n2w 33554439) /\ asm_config_cjump_offset arm7_config = (n2w
+  4261412876,n2w 33554443) /\ asm_config_loc_offset arm7_config = (n2w
+  2147483648,n2w 2147483647)`,
+  CHEAT_TAC);;
+(* HOL4 arm7_targetScript.sml:317: HOL4 computes this statement *)
+let arm7_asm_ok = prove
+ (`(asm_ok (asm_Inst asm_Skip) arm7_config <=> T) /\ (asm_ok (asm_Inst
+  (asm_Const (r:num) (w:32 word))) arm7_config <=> r < 16 /\ ~(r = 13) /\ ~(r
+  = 15)) /\ (asm_ok (asm_Inst (asm_Arith (asm_Binop (b:asm_binop) (r1:num)
+  (r2:num) (asm_Reg (r3:num))))) arm7_config <=> (r1 < 16 /\ ~(r1 = 13)
+  /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15)) /\ r3 < 16 /\ ~(r3
+  = 13) /\ ~(r3 = 15)) /\ (asm_ok (asm_Inst (asm_Arith (asm_Binop b r1 r2
+  (asm_Imm w)))) arm7_config <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2
+  < 16 /\ ~(r2 = 13) /\ ~(r2 = 15)) /\ (b = asm_Xor /\ w = --(n2w 1) \/
+  IS_SOME (arm_EncodeARMImmediate w))) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_Shift (s:ast_shift) r1 r2 (n:32 asm_reg_imm)))) arm7_config <=> (r1 <
+  16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15))
+  /\ (match n with asm_Reg r -> r < 16 /\ ~(r = 13) /\ ~(r = 15) | asm_Imm i
+  -> ((i:32 word) = n2w 0 ==> s = Lsl) /\ w2n i < 32)) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_Div r1 r2 r3))) arm7_config <=> F) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_LongMul r1 r2 r3 (r4:num)))) arm7_config <=> (r1 < 16
+  /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15))
+  /\ (r3 < 16 /\ ~(r3 = 13) /\ ~(r3 = 15)) /\ (r4 < 16 /\ ~(r4 = 13) /\ ~(r4
+  = 15)) /\ ~(r1 = r2)) /\ (asm_ok (asm_Inst (asm_Arith (asm_LongDiv r1 r2 r3
+  r4 (r5:num)))) arm7_config <=> F) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_AddCarry r1 r2 r3 r4))) arm7_config <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1
+  = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15)) /\ (r3 < 16 /\ ~(r3 = 13)
+  /\ ~(r3 = 15)) /\ r4 < 16 /\ ~(r4 = 13) /\ ~(r4 = 15)) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_AddOverflow r1 r2 r3 r4))) arm7_config <=> (r1 < 16 /\ ~(r1
+  = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15)) /\ (r3 < 16
+  /\ ~(r3 = 13) /\ ~(r3 = 15)) /\ r4 < 16 /\ ~(r4 = 13) /\ ~(r4 = 15))
+  /\ (asm_ok (asm_Inst (asm_Arith (asm_SubOverflow r1 r2 r3 r4))) arm7_config
+  <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2
+  = 15)) /\ (r3 < 16 /\ ~(r3 = 13) /\ ~(r3 = 15)) /\ r4 < 16 /\ ~(r4 = 13)
+  /\ ~(r4 = 15)) /\ (asm_ok (asm_Inst (asm_Mem asm_Load r1 (Addr r2 w)))
+  arm7_config <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 =
+  13) /\ ~(r2 = 15)) /\ n2w 4294963201 <= w /\ w <= n2w 4095) /\ (asm_ok
+  (asm_Inst (asm_Mem asm_Load8 r1 (Addr r2 w))) arm7_config <=> (r1 < 16
+  /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15))
+  /\ n2w 4294963201 <= w /\ w <= n2w 4095) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Load16 r1 (Addr r2 w))) arm7_config <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1
+  = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15)) /\ n2w 4294967041 <= w /\ w
+  <= n2w 255) /\ (asm_ok (asm_Inst (asm_Mem asm_Load32 r1 (Addr r2 w)))
+  arm7_config <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 =
+  13) /\ ~(r2 = 15)) /\ n2w 4294963201 <= w /\ w <= n2w 4095) /\ (asm_ok
+  (asm_Inst (asm_Mem asm_Store r1 (Addr r2 w))) arm7_config <=> (r1 < 16
+  /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15))
+  /\ n2w 4294963201 <= w /\ w <= n2w 4095) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Store8 r1 (Addr r2 w))) arm7_config <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1
+  = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15)) /\ n2w 4294963201 <= w /\ w
+  <= n2w 4095) /\ (asm_ok (asm_Inst (asm_Mem asm_Store16 r1 (Addr r2 w)))
+  arm7_config <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 =
+  13) /\ ~(r2 = 15)) /\ n2w 4294967041 <= w /\ w <= n2w 255) /\ (asm_ok
+  (asm_Inst (asm_Mem asm_Store32 r1 (Addr r2 w))) arm7_config <=> (r1 < 16
+  /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15))
+  /\ n2w 4294963201 <= w /\ w <= n2w 4095) /\ (asm_ok (asm_Inst (asm_FP
+  (FPLess r (d1:num) (d2:num)))) arm7_config <=> (r < 16 /\ ~(r = 13) /\ ~(r
+  = 15)) /\ d1 < 32 /\ d2 < 32) /\ (asm_ok (asm_Inst (asm_FP (FPLessEqual r
+  d1 d2))) arm7_config <=> (r < 16 /\ ~(r = 13) /\ ~(r = 15)) /\ d1 < 32
+  /\ d2 < 32) /\ (asm_ok (asm_Inst (asm_FP (FPEqual r d1 d2))) arm7_config
+  <=> (r < 16 /\ ~(r = 13) /\ ~(r = 15)) /\ d1 < 32 /\ d2 < 32) /\ (asm_ok
+  (asm_Inst (asm_FP (FPMov d1 d2))) arm7_config <=> d1 < 32 /\ d2 < 32)
+  /\ (asm_ok (asm_Inst (asm_FP (FPMovToReg r1 r2 (d:num)))) arm7_config <=>
+  (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (~(r1 = r2) /\ r2 < 16 /\ ~(r2 =
+  13) /\ ~(r2 = 15)) /\ d < 32) /\ (asm_ok (asm_Inst (asm_FP (FPMovFromReg d
+  r1 r2))) arm7_config <=> (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ (~(r1 =
+  r2) /\ r2 < 16 /\ ~(r2 = 13) /\ ~(r2 = 15)) /\ d < 32) /\ (asm_ok (asm_Inst
+  (asm_FP (FPToInt r d))) arm7_config <=> r < 32 /\ d < 32) /\ (asm_ok
+  (asm_Inst (asm_FP (FPFromInt d r))) arm7_config <=> r < 32 /\ d < 32)
+  /\ (asm_ok (asm_Inst (asm_FP (FPAbs d1 d2))) arm7_config <=> d1 < 32 /\ d2
+  < 32) /\ (asm_ok (asm_Inst (asm_FP (FPNeg d1 d2))) arm7_config <=> d1 < 32
+  /\ d2 < 32) /\ (asm_ok (asm_Inst (asm_FP (FPSqrt d1 d2))) arm7_config <=>
+  d1 < 32 /\ d2 < 32) /\ (asm_ok (asm_Inst (asm_FP (FPAdd d1 d2 (d3:num))))
+  arm7_config <=> d1 < 32 /\ d2 < 32 /\ d3 < 32) /\ (asm_ok (asm_Inst (asm_FP
+  (FPSub d1 d2 d3))) arm7_config <=> d1 < 32 /\ d2 < 32 /\ d3 < 32)
+  /\ (asm_ok (asm_Inst (asm_FP (FPMul d1 d2 d3))) arm7_config <=> d1 < 32
+  /\ d2 < 32 /\ d3 < 32) /\ (asm_ok (asm_Inst (asm_FP (FPDiv d1 d2 d3)))
+  arm7_config <=> d1 < 32 /\ d2 < 32 /\ d3 < 32) /\ (asm_ok (asm_Inst (asm_FP
+  (FPFma d1 d2 d3))) arm7_config <=> d1 < 32 /\ d2 < 32 /\ d3 < 32)
+  /\ (asm_ok (asm_Jump w) arm7_config <=> n2w 4261412872 <= w /\ w <= n2w
+  33554439 /\ alignment_aligned 2 w) /\ (asm_ok (asm_JumpCmp (x:cmp) r1
+  (asm_Reg r2) w) arm7_config <=> (n2w 4261412876 <= w /\ w <= n2w 33554443
+  /\ alignment_aligned 2 w) /\ (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15)) /\ r2 <
+  16 /\ ~(r2 = 13) /\ ~(r2 = 15)) /\ (asm_ok (asm_JumpCmp x r1 (asm_Imm i) w)
+  arm7_config <=> (n2w 4261412876 <= w /\ w <= n2w 33554443
+  /\ alignment_aligned 2 w) /\ (r1 < 16 /\ ~(r1 = 13) /\ ~(r1 = 15))
+  /\ IS_SOME (arm_EncodeARMImmediate i)) /\ (asm_ok (asm_Call (r6:32 word))
+  arm7_config <=> n2w 4261412872 <= r6 /\ r6 <= n2w 33554439
+  /\ alignment_aligned 2 r6) /\ (asm_ok (asm_JumpReg r) arm7_config <=> r <
+  16 /\ ~(r = 13) /\ ~(r = 15)) /\ (asm_ok (asm_Loc r w) arm7_config <=> (r <
+  16 /\ ~(r = 13) /\ ~(r = 15)) /\ n2w 2147483648 <= w /\ w <= n2w 2147483647
+  /\ alignment_aligned 2 w)`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

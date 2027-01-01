@@ -1230,15 +1230,19 @@ let ag32_good_init_state = prove
      data))
      (ITER startup_clock Next ms0)
      code 0
-     (mem_domain_fupd (K (machine_config_prog_addresses (ag32_machine_config
+     (asm_state_mem_domain_fupd (K (machine_config_prog_addresses
+       (ag32_machine_config
        ffi_names (LENGTH code) (LENGTH data)))) (init_asm_state code data
        ffi_names (cl,inp)))
      (\k. word_Word
-       (word_of_bytes F (n2w 0) (list_of_seq (\i. mem (init_asm_state code
+       (word_of_bytes F (n2w 0) (list_of_seq (\i. asm_state_mem (init_asm_state
+         code
          data ffi_names (cl,inp)) (k + n2w i)) 4)))
        (
-        {w | regs (init_asm_state code data ffi_names (cl,inp)) 2 <=+ w /\
-             w <+ regs (init_asm_state code data ffi_names (cl,inp)) 4}
+        {w | asm_state_regs (init_asm_state code data ffi_names (cl,inp)) 2 <=+
+          w /\
+             w <+ asm_state_regs (init_asm_state code data ffi_names (cl,inp))
+               4}
                UNION {w | n2w (code_start_offset (LENGTH ffi_names) + LENGTH
                code) <=+ w /\
                w <+ n2w (code_start_offset (LENGTH ffi_names) + LENGTH code

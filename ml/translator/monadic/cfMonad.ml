@@ -30,7 +30,7 @@ let _ = cake_theory "cfMonad"
   ["cfHeapsBase"; "cfStore"; "cfTactics"; "evaluate"; "ml_monad_translator";
    "ml_monad_translatorBase"; "ml_translator"; "semanticPrimitives"];;
 
-let _ = do_list hide_constant ["C"; "fv"];;
+let _ = do_list hide_constant ["fv"];;
 (* HOL4 ancestors outside the port: pred_set *)
 
 (* Theorems to convert monadic specifications to cf specifications *)
@@ -222,8 +222,7 @@ let EvalM_from_app_unit = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["C";
-   "fv"];;
+  ["fv"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

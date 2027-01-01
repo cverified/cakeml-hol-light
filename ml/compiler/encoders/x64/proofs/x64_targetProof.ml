@@ -1,8 +1,8 @@
 (* ======================================================== *)
 (*  x64_targetProof: ported from HOL4's
     compiler/encoders/x64/proofs/x64_targetProofScript.sml
-    A proof theory, with no definitions and 33 theorems.  Needed by
-    x64_configProof.ml.  *)
+    A proof theory about x64_target.ml, with no definitions and 33
+    theorems.  Needed by x64_configProof.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -10,14 +10,15 @@
 *)
 
 needs "compiler/encoders/asm/asmProps.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "lib/binary_ieee.ml";;
 needs "lib/bitstring.ml";;
 needs "lib/integer_word.ml";;
+needs "lib/x64.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "x64_targetProof"
-  ["asm"; "asmProps"; "asmSem"];;
-(* HOL4 ancestors outside the port: x64_target *)
+  ["asm"; "x64_target"];;
 
 (* HOL4 x64_targetProofScript.sml:14: ML code, not ported *)
 
@@ -102,8 +103,8 @@ let mem_lem1 = prove
         target_state_rel x64_target s state /\ n < 16 /\ ~(n = 4) /\ ~(n =
           5) /\ asm_state_regs
         s n + a IN asm_state_mem_domain s ==>
-        (?_MEM state (?_REG state (num2Zreg n) + a) = asm_state_mem s
-          (asm_state_regs s n + a))`,
+        (x64_state_MEM state (x64_state_REG state (x64_num2Zreg n) + a) =
+          asm_state_mem s (asm_state_regs s n + a))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -115,8 +116,8 @@ let mem_lem2 = prove
      s n + a + (n2w 1) IN asm_state_mem_domain s /\ asm_state_regs
      s n + a + (n2w 2) IN asm_state_mem_domain s /\ asm_state_regs
      s n + a + (n2w 3) IN asm_state_mem_domain s ==>
-     (read_mem32 (?_MEM state) (?_REG state (num2Zreg n) + a) =
-       asm_state_mem
+     (x64_read_mem32 (x64_state_MEM state) (x64_state_REG state
+       (x64_num2Zreg n) + a) = asm_state_mem
       s (asm_state_regs s n + a + (n2w 3)) @@ asm_state_mem s
         (asm_state_regs s n + a + (n2w 2)) @@ asm_state_mem
       s (asm_state_regs s n + a + (n2w 1)) @@ asm_state_mem s
@@ -130,8 +131,8 @@ let mem_lem2b = prove
        /\ asm_state_regs
      s n + a IN asm_state_mem_domain s /\ asm_state_regs
      s n + a + (n2w 1) IN asm_state_mem_domain s ==>
-     (read_mem16 (?_MEM state) (?_REG state (num2Zreg n) + a) =
-       asm_state_mem
+     (x64_read_mem16 (x64_state_MEM state) (x64_state_REG state
+       (x64_num2Zreg n) + a) = asm_state_mem
       s (asm_state_regs s n + a + (n2w 1)) @@ asm_state_mem s
         (asm_state_regs s n + a))`,
   CHEAT_TAC);;
@@ -149,8 +150,8 @@ let mem_lem3 = prove
      s n + a + (n2w 5) IN asm_state_mem_domain s /\ asm_state_regs
      s n + a + (n2w 6) IN asm_state_mem_domain s /\ asm_state_regs
      s n + a + (n2w 7) IN asm_state_mem_domain s ==>
-     (read_mem64 (?_MEM state) (?_REG state (num2Zreg n) + a) =
-       asm_state_mem
+     (x64_read_mem64 (x64_state_MEM state) (x64_state_REG state
+       (x64_num2Zreg n) + a) = asm_state_mem
       s (asm_state_regs s n + a + (n2w 7)) @@ asm_state_mem s
         (asm_state_regs s n + a + (n2w 6)) @@ asm_state_mem
       s (asm_state_regs s n + a + (n2w 5)) @@ asm_state_mem s
@@ -168,20 +169,20 @@ let mem_lem3 = prove
 (* [local] *)
 let mem_lem6 = prove
  (`!r. ~((2 >< 0) r = ((n2w 4):word3)) /\ ~((2 >< 0) r = ((n2w 5):word3)) ==>
-         (r = RegNot4or5 r)`,
+         (r = x64_RegNot4or5 r)`,
   CHEAT_TAC);;
 
 (* [local] *)
 let mem_lem7 = prove
- (`!r. ~((2 >< 0) r = ((n2w 4):word3)) ==> (r = RegNot4 r)`,
+ (`!r. ~((2 >< 0) r = ((n2w 4):word3)) ==> (r = x64_RegNot4 r)`,
   CHEAT_TAC);;
 
 (* [local] *)
 let mem_lem8 = prove
  (`!(r:word4) n.
-        ~(3 < n) /\ Abbrev (r = n2w n) ==> ~(num2Zreg (w2n r) = RSP)
-          /\ ~(num2Zreg (w2n r) = RBP) /\ ~(num2Zreg (w2n r) = RSI)
-          /\ ~(num2Zreg (w2n r) = RDI)`,
+        ~(3 < n) /\ Abbrev (r = n2w n) ==> ~(x64_num2Zreg (w2n r) =
+          x64_RSP) /\ ~(x64_num2Zreg (w2n r) = x64_RBP) /\ ~(x64_num2Zreg
+          (w2n r) = x64_RSI) /\ ~(x64_num2Zreg (w2n r) = x64_RDI)`,
   CHEAT_TAC);;
 
 (* HOL4 x64_targetProofScript.sml:270-292: code that the source has in a
@@ -262,7 +263,7 @@ let cmp_lem6 = prove
 
 (* [local] *)
 let cmp_lem7 = prove
- (`!rm. is_rax rm = (Zr RAX = rm)`,
+ (`!rm. x64_is_rax rm = (x64_Zr x64_RAX = rm)`,
   CHEAT_TAC);;
 
 (* HOL4 x64_targetProofScript.sml:407-411: ML code, not ported *)
@@ -290,12 +291,12 @@ let cmp_lem7 = prove
 
 (* [local] *)
 let is_rax = prove
- (`!n. n < 16 ==> ((RAX = num2Zreg n) = (n = 0))`,
+ (`!n. n < 16 ==> ((x64_RAX = x64_num2Zreg n) = (n = 0))`,
   CHEAT_TAC);;
 
 (* [local] *)
 let is_rdx = prove
- (`!n. n < 16 ==> ((RDX = num2Zreg n) = (n = 2))`,
+ (`!n. n < 16 ==> ((x64_RDX = x64_num2Zreg n) = (n = 2))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -315,11 +316,12 @@ let xmm_reg = prove
 let xmm_reg2 = prove
  (`(!n (r:word4).
        n < 8 /\ Abbrev (r = n2w n) ==>
-       (RexReg (F,v2w [FAPPLY r 2; FAPPLY r 1; FAPPLY r 0]) = num2Zreg n))
-         /\
+       (x64_RexReg (F,v2w [FAPPLY r 2; FAPPLY r 1; FAPPLY r 0]) =
+         x64_num2Zreg n)) /\
     (!n (r:word4).
        ~(n < 8) /\ n < 16 /\ Abbrev (r = n2w n) ==>
-       (RexReg (T,v2w [FAPPLY r 2; FAPPLY r 1; FAPPLY r 0]) = num2Zreg n))`,
+       (x64_RexReg (T,v2w [FAPPLY r 2; FAPPLY r 1; FAPPLY r 0]) =
+         x64_num2Zreg n))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -387,7 +389,7 @@ let x64_encoding = prove
 
 (* [local] *)
 let x64_cmp_neq_p = prove
- (`!cmp. ~(x64_cmp cmp = Z_P)`,
+ (`!cmp. ~(x64_cmp cmp = x64_Z_P)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -405,12 +407,6 @@ let word_extract_6 = prove
  (`w <+ (n2w 64) ==>
    (((5 >< 0) (w:word64)):word6) = (w2w w)`,
   CHEAT_TAC);;
-
-(* HOL4 x64_targetScript.sml:256-267: the target, a record with the
-   functions of the machine model of x64, which is outside the port *)
-new_type ("x64_state",0);;
-new_type ("x64_proj",0);;
-cake_declare "x64_target" `:(64,x64_state,x64_proj)target`;;
 
 let x64_encoder_correct = prove
  (`encoder_correct x64_target`,

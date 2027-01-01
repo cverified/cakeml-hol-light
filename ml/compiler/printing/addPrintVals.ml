@@ -2,8 +2,8 @@
 (*  addPrintVals: ported from HOL4's
     compiler/printing/addPrintValsScript.sml
     A definition theory, with 21 definitions, 1 datatype and no
-    theorems.  Needed by printTweaks.ml, repl_check_and_tweak.ml and
-    repl_init_types.ml.  *)
+    theorems.  Needed by printTweaks.ml, replProof.ml,
+    repl_check_and_tweak.ml and repl_init_types.ml.  *)
 (* ======================================================== *)
 
 (*

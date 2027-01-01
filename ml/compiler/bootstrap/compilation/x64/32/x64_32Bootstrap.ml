@@ -14,6 +14,7 @@ needs "compiler/backend/backend.ml";;
 needs "compiler/backend/serialiser/backend_enc_dec.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
 needs "compiler/bootstrap/translation/compiler32Prog.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "translator/ml_prog.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -25,7 +26,7 @@ let _ = cake_theory "x64_32Bootstrap"
    configuration, and makes the register allocations (oracle) and the
    final configuration (info) from this theorem *)
 cake_declare "x64_32Bootstrap_code" `:word8 list`;;
-cake_declare "x64_32Bootstrap_data" `:64 word list`;;
+cake_declare "x64_32Bootstrap_data" `:((64)word)list`;;
 cake_declare "x64_32Bootstrap_conf" `:char list`;;
 
 let compiler32_compiled = new_specification

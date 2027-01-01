@@ -11,17 +11,17 @@
 
 needs "compiler/bootstrap/translation/from_pancake64Prog.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "lib/bitstring.ml";;
+needs "lib/x64.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "x64Prog"
-  ["asmProps"; "asmSem"; "evaluate"; "from_pancake64Prog"; "ml_translator"];;
-
-let _ = do_list hide_constant ["C"];;
-(* HOL4 ancestors outside the port: x64_target x64 *)
+  ["evaluate"; "from_pancake64Prog"; "ml_translator"; "x64_target"];;
+(* HOL4 ancestors outside the port: x64 *)
 
 (* HOL4 x64ProgScript.sml:10-15: ML code, not ported *)
 
@@ -51,12 +51,12 @@ let x64Prog_v2w_rw = prove
 
 (* [local] *)
 let zreg2num_totalnum2zerg = prove
- (`Zreg2num (total_num2Zreg n) = if n < 16 then n else 0`,
+ (`x64_Zreg2num (total_num2Zreg n) = if n < 16 then n else 0`,
   CHEAT_TAC);;
 
 (* [local] *)
 let zreg2num_num2zerg_MOD8 = prove
- (`Zreg2num (num2Zreg (n MOD 8)) = n MOD 8`,
+ (`x64_Zreg2num (x64_num2Zreg (n MOD 8)) = n MOD 8`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -68,7 +68,7 @@ let n2w_MOD8_simps = prove
 
 (* Zbinop_name2num_x64_sh[local] *)
 let zbinop_name2num_x64_sh = prove
- (`!s. Zbinop_name2num (x64_sh s) =
+ (`!s. x64_Zbinop_name2num (x64_sh s) =
    match s with
      Lsl -> 12
    | Lsr -> 13
@@ -78,23 +78,23 @@ let zbinop_name2num_x64_sh = prove
 
 (* [local] *)
 let x64_sh_notZtest = prove
- (`!s. ~((x64_sh s) = Ztest)`,
+ (`!s. ~((x64_sh s) = x64_Ztest)`,
   CHEAT_TAC);;
 
 (* [local] *)
 let exh_if_collapse = prove
- (`((if P then Ztest else Zcmp) = Ztest) <=> P`,
+ (`((if P then x64_Ztest else x64_Zcmp) = x64_Ztest) <=> P`,
   CHEAT_TAC);;
 
 (* [local] *)
 let is_rax_zr_thm = prove
- (`is_rax (Zr (total_num2Zreg n)) <=>
+ (`x64_is_rax (x64_Zr (total_num2Zreg n)) <=>
    n = 0 \/ n >= 16`,
   CHEAT_TAC);;
 
 (* [local] *)
 let eq_rcx_thm = prove
- (`total_num2Zreg n = RCX <=> n = 1`,
+ (`total_num2Zreg n = x64_RCX <=> n = 1`,
   CHEAT_TAC);;
 
 (* commute list case, option case and if *)
@@ -276,10 +276,6 @@ let x64_enc_Const_def = new_definition
 (* HOL4 x64ProgScript.sml:611: ML code, not ported *)
 
 (* HOL4 x64ProgScript.sml:613: ML code, not ported *)
-
-(* and the names it reads as variables are constants again *)
-let _ = do_list unhide_constant
-  ["C"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -18,6 +18,7 @@ needs "compiler/bootstrap/compilation/arm8/64/arm8Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
 needs "compiler/bootstrap/translation/decProg.ml";;
 needs "compiler/bootstrap/translation/decodeProg.ml";;
+needs "compiler/encoders/arm8/arm8_target.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/sptree.ml";;
 needs "semantics/proofs/semanticsProps.ml";;

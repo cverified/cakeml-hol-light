@@ -84,6 +84,13 @@ let OPTREL_def = new_definition
    (x = NONE) /\ (y = NONE) \/
    ?x0 y0. (x = SOME x0) /\ (y = SOME y0) /\ R x0 y0`;;
 
+(* and its SUM_REL (sumTheory) *)
+
+let SUM_REL_def = new_definition
+  `SUM_REL P Q x y <=>
+   (?a b. (x = INL a) /\ (y = INL b) /\ P a b) \/
+   (?a b. (x = INR a) /\ (y = INR b) /\ Q a b)`;;
+
 let OPTREL_MONO = prove
  (`(!x:A y:B. P x y ==> Q x y) ==> OPTREL P x y ==> OPTREL Q x y`,
   REWRITE_TAC[OPTREL_def] THEN MESON_TAC[]);;

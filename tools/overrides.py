@@ -1000,6 +1000,10 @@ ALSO_NEEDED = set([
 # hand written constants of ml/lib, so sptree's needs a name of
 # its own
 RENAME = {
+  ('from_pancake64Prog', 'panptreeconversion_conv_shape_side'):
+    'from_pancake64Prog_panptreeconversion_conv_shape_side',
+  ('from_pancake64Prog', 'panptreeconversion_conv_nat_side'):
+    'from_pancake64Prog_panptreeconversion_conv_nat_side',
   # (ag32_enc is ag32_target's encoder)
   ('ag32', 'enc'): 'ag32__enc',
   # the C of combinTheory, which relationTheory hides from HOL4's
@@ -1058,7 +1062,6 @@ RENAME = {
   ('DoubleProg', 'sign'): 'DoubleProg_sign',
   ('cf', 'cf'): 'cf_cf',
   ('setSpec', 'pair'): 'setSpec_pair',
-  ('basis_ffi', 'post'): 'basis_ffi_post',
   ('errorLogMonad', 'log'): 'errorLogMonad_log',
 }
 
@@ -5178,6 +5181,39 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  ('ag32BootstrapProof', 'target_state_rel_cake_start_asm_state'):
+    [("(io_events (", "(ag32_state_io_events ("),
+     ("= io_events ms", "= ag32_state_io_events ms")] +
+    [("?_MEM", "ag32_state_MEM")] * 2,
+  ('ag32BootstrapProof', 'cake_ag32_next'):
+    [("asm_Jump (fAdd,(n2w 0),asm_Imm (n2w 0))",
+      "ag32_Jump (fAdd,(n2w 0),ag32_Imm (n2w 0))"),
+     ("(io_events ms)", "(ag32_state_io_events ms)"),
+     ("?_MEM", "ag32_state_MEM"), ("?_R", "ag32_state_R")] +
+    [("?_PC", "ag32_state_PC")] * 2,
+  ('stack_removeProof', 'addresses_thm'): [
+    ("bytes_in_word'", "bytes_in_word")],
+  ('repl_init', 'repl_types_clock'): [
+    ("state_clock_fupd (K (state_clock s",
+     "semanticPrimitives_state_clock_fupd (K "
+     "(semanticPrimitives_state_clock s")],
+  ('unify', 'cwc_OR'): [("cwc (bool (\\/) b)", "cwc ((\\/) b)")],
+  ('ml_monad_translator', 'write_list_eq'): [
+    ("(sem_env (Bind", "(mk_sem_env (Bind"),
+    ("= sem_env (Bind", "= mk_sem_env (Bind")],
+  # the case constant of the type of one element
+  ('ml_hol_kernel_funsProg', 'axioms_eq'): [
+    ("1_CASE u get_the_axioms", "(\\(u:1). get_the_axioms) u")],
+  ('ml_hol_kernel_funsProg', 'types_eq'): [
+    ("1_CASE u get_the_type_constants",
+     "(\\(u:1). get_the_type_constants) u")],
+  ('ml_hol_kernel_funsProg', 'constants_eq'): [
+    ("1_CASE u get_the_term_constants",
+     "(\\(u:1). get_the_term_constants) u")],
+  ('compute_evalProof', 'compute_eval_value'): [
+    ("!ck ceqs cvs s xs s'.", "!ck ceqs cvs s xs (s':hol_refs).")],
+  ('compute_execProof', 'exec_thm'): [
+    ("env e1 s s1 acc.", "env e1 s (s1:hol_refs) acc.")],
   # fields of a record whose type nothing in the statement says early
   # enough, and the bind of the monad of this theory
   ('stackProps', 'with_clock_ffi'): [
@@ -5262,9 +5298,6 @@ THM_PATCH = {
     ("i <= 2147483647", "i <= &2147483647")],
   ('compiler64Prog', 'main_spec'): [
     ("&(UNIT_TYPE one uv)", "cond (UNIT_TYPE one uv)")],
-  ('ag32BootstrapProof', 'cake_ag32_next'): [
-    ("asm_Jump (fAdd,(n2w 0),asm_Imm (n2w 0))",
-     "ag32_Jump (fAdd,(n2w 0),ag32_Imm (n2w 0))")],
   ('word_to_stackProof', 'evaluate_const_inst_clock'): [
     ("wordSem_evaluate", "stackSem_evaluate"),
     ("wordSem_evaluate", "stackSem_evaluate"),
@@ -5520,7 +5553,6 @@ THM_PATCH = {
     # failed and the mem of an asm state are asm_state's
     ('~(failed (asmSem_inst i t1))',
      '~(asm_state_failed (asmSem_inst i t1))'),
-    ('mem (asmSem_inst i t1) a', 'asm_state_mem (asmSem_inst i t1) a'),
   ],
   # full_make_init gives back a state of stackSem, and the state
   # h that these two read the same field off is labSem's: the
@@ -6351,6 +6383,13 @@ DEF_PATCH = {
     ("hol4_C LIST_BIND arm8_encode", "(\\l. LIST_BIND l arm8_encode)")],
   ('arm8_target', 'arm8_ast_def'): [
     ("arm8_enc_mov_imm (~i)", "arm8_enc_mov_imm (word_not i)")],
+  ('arm8_target', 'arm8_encode_def'): [
+    ("| _ -> [(n2w 0); (n2w 0); (n2w 0); (n2w 0)]",
+     "| _ -> [(n2w 0); (n2w 0); (n2w 0); (n2w 0)]:word8 list")],
+  # a field that the source gives no value
+  ('ag32_target', 'ag32_target_def'): [("ARB", "(target_get_fp_reg ARB)")],
+  ('arm8_target', 'arm8_target_def'): [("ARB", "(target_get_fp_reg ARB)")],
+  ('riscv_target', 'riscv_target_def'): [("ARB", "(target_get_fp_reg ARB)")],
   ('mips_target', 'mips_enc_def'): [
     ("hol4_C LIST_BIND mips_encode", "(\\l. LIST_BIND l mips_encode)")],
   ('riscv_target', 'riscv_enc_def'): [

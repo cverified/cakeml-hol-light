@@ -45,7 +45,7 @@ let _ = cake_theory "candle_kernel_funs"
    "ml_prog"; "namespaceProps"; "perms"; "semanticPrimitives";
    "semanticPrimitivesProps"];;
 
-let _ = do_list hide_constant ["C"; "abort"; "fv"];;
+let _ = do_list hide_constant ["abort"; "fv"];;
 
 
 (* Arrow1 *)
@@ -309,8 +309,7 @@ let kernel_vals_ok = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["C";
-   "abort";
+  ["abort";
    "fv"];;
 
 (* and the interface *)

@@ -1,6 +1,8 @@
 (* ======================================================== *)
 (*  mips_target: ported from HOL4's
-    compiler/encoders/mips/mips_targetScript.sml  *)
+    compiler/encoders/mips/mips_targetScript.sml
+    A definition theory, with 18 definitions and 3 theorems.  Needed
+    by compiler.ml, mipsProg.ml and mips_config.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -413,10 +415,110 @@ let mips_reg_ok = GSYM (SIMP_RULE [mips_config_def] mips_reg_ok_def);;
 
 (* HOL4 mips_targetScript.sml:367-368: ML code, not ported *)
 
-(* HOL4 mips_targetScript.sml:370-371: a theorem that HOL4 states as the
-   value of an ML expression: mips_config *)
-(* HOL4 mips_targetScript.sml:372-373: a theorem that HOL4 states as the
-   value of an ML expression: mips_asm_ok *)
+(* HOL4 mips_targetScript.sml:370-371: HOL4 computes this statement *)
+let mips_config = prove
+ (`asm_config_ISA mips_config = MIPS /\ asm_config_encode mips_config =
+  mips_enc /\ (asm_config_big_endian mips_config <=> T)
+  /\ asm_config_code_alignment mips_config = 2 /\ asm_config_link_reg
+  mips_config = SOME 31 /\ asm_config_avoid_regs mips_config = [0; 1; 25; 26;
+  27; 28; 29; 30] /\ asm_config_reg_count mips_config = 32
+  /\ asm_config_fp_reg_count mips_config = 0 /\ (asm_config_two_reg_arith
+  mips_config <=> F) /\ asm_config_valid_imm mips_config =
+  (\(b:asm_binop+cmp) (i:64 word). (if b IN INL asm_And INSERT INL asm_Or
+  INSERT INL asm_Xor INSERT INR asm_Test INSERT INR asm_NotTest INSERT EMPTY
+  then n2w 0 <= i /\ i <= n2w 65535 else (if b = INL asm_Sub then n2w
+  18446744073709518848 < i else n2w 18446744073709518848 <= i) /\ i <= n2w
+  32767)) /\ asm_config_addr_offset mips_config = (n2w
+  18446744073709518848,n2w 32767) /\ asm_config_hw_offset mips_config = (n2w
+  18446744073709518848,n2w 32767) /\ asm_config_byte_offset mips_config =
+  (n2w 18446744073709518848,n2w 32767) /\ asm_config_jump_offset mips_config
+  = (n2w 18446744071562067980,n2w 2147483655) /\ asm_config_cjump_offset
+  mips_config = (n2w 18446744073709420552,n2w 131075)
+  /\ asm_config_loc_offset mips_config = (n2w 18446744071562067980,n2w
+  2147483655)`,
+  CHEAT_TAC);;
+(* HOL4 mips_targetScript.sml:372-373: HOL4 computes this statement *)
+let mips_asm_ok = prove
+ (`(asm_ok (asm_Inst asm_Skip) mips_config <=> T) /\ (asm_ok (asm_Inst
+  (asm_Const (r:num) (w:64 word))) mips_config <=> r < 32 /\ mips_reg_ok r)
+  /\ (asm_ok (asm_Inst (asm_Arith (asm_Binop (b:asm_binop) (r1:num) (r2:num)
+  (asm_Reg (r3:num))))) mips_config <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 <
+  32 /\ mips_reg_ok r2) /\ r3 < 32 /\ mips_reg_ok r3) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_Binop b r1 r2 (asm_Imm w)))) mips_config <=> (r1 < 32
+  /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2) /\ (b = asm_Xor /\ w =
+  --(n2w 1) \/ (if b = asm_And \/ b = asm_Or \/ b = asm_Xor then n2w 0 <= w
+  /\ w <= n2w 65535 else (if b = asm_Sub then n2w 18446744073709518848 < w
+  else n2w 18446744073709518848 <= w) /\ w <= n2w 32767))) /\ (asm_ok
+  (asm_Inst (asm_Arith (asm_Shift (s:ast_shift) r1 r2 (n:64 asm_reg_imm))))
+  mips_config <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2)
+  /\ (match n with asm_Reg r -> r < 32 /\ mips_reg_ok r | asm_Imm i -> ((i:64
+  word) = n2w 0 ==> s = Lsl) /\ w2n i < 64)) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_Div r1 r2 r3))) mips_config <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 <
+  32 /\ mips_reg_ok r2) /\ r3 < 32 /\ mips_reg_ok r3) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_LongMul r1 r2 r3 (r4:num)))) mips_config <=> (r1 < 32
+  /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2) /\ (r3 < 32
+  /\ mips_reg_ok r3) /\ r4 < 32 /\ mips_reg_ok r4) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_LongDiv r1 r2 r3 r4 (r5:num)))) mips_config <=> F)
+  /\ (asm_ok (asm_Inst (asm_Arith (asm_AddCarry r1 r2 r3 r4))) mips_config
+  <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2) /\ (r3 < 32
+  /\ mips_reg_ok r3) /\ (r4 < 32 /\ mips_reg_ok r4) /\ ~(r1 = r3) /\ ~(r1 =
+  r4)) /\ (asm_ok (asm_Inst (asm_Arith (asm_AddOverflow r1 r2 r3 r4)))
+  mips_config <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2)
+  /\ (r3 < 32 /\ mips_reg_ok r3) /\ (r4 < 32 /\ mips_reg_ok r4) /\ ~(r1 =
+  r3)) /\ (asm_ok (asm_Inst (asm_Arith (asm_SubOverflow r1 r2 r3 r4)))
+  mips_config <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2)
+  /\ (r3 < 32 /\ mips_reg_ok r3) /\ (r4 < 32 /\ mips_reg_ok r4) /\ ~(r1 =
+  r3)) /\ (asm_ok (asm_Inst (asm_Mem asm_Load r1 (Addr r2 w))) mips_config
+  <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2) /\ n2w
+  18446744073709518848 <= w /\ w <= n2w 32767) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Load8 r1 (Addr r2 w))) mips_config <=> (r1 < 32 /\ mips_reg_ok r1)
+  /\ (r2 < 32 /\ mips_reg_ok r2) /\ n2w 18446744073709518848 <= w /\ w <= n2w
+  32767) /\ (asm_ok (asm_Inst (asm_Mem asm_Load16 r1 (Addr r2 w)))
+  mips_config <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2)
+  /\ n2w 18446744073709518848 <= w /\ w <= n2w 32767) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Load32 r1 (Addr r2 w))) mips_config <=> (r1 < 32
+  /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2) /\ n2w
+  18446744073709518848 <= w /\ w <= n2w 32767) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Store r1 (Addr r2 w))) mips_config <=> (r1 < 32 /\ mips_reg_ok r1)
+  /\ (r2 < 32 /\ mips_reg_ok r2) /\ n2w 18446744073709518848 <= w /\ w <= n2w
+  32767) /\ (asm_ok (asm_Inst (asm_Mem asm_Store8 r1 (Addr r2 w)))
+  mips_config <=> (r1 < 32 /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2)
+  /\ n2w 18446744073709518848 <= w /\ w <= n2w 32767) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Store16 r1 (Addr r2 w))) mips_config <=> (r1 < 32
+  /\ mips_reg_ok r1) /\ (r2 < 32 /\ mips_reg_ok r2) /\ n2w
+  18446744073709518848 <= w /\ w <= n2w 32767) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Store32 r1 (Addr r2 w))) mips_config <=> (r1 < 32 /\ mips_reg_ok r1)
+  /\ (r2 < 32 /\ mips_reg_ok r2) /\ n2w 18446744073709518848 <= w /\ w <= n2w
+  32767) /\ (asm_ok (asm_Inst (asm_FP (FPLess r (d1:num) (d2:num))))
+  mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPLessEqual r d1 d2)))
+  mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPEqual r d1 d2)))
+  mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPMov d1 d2))) mips_config
+  <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPMovToReg r1 r2 (d:num))))
+  mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPMovFromReg d r1 r2)))
+  mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPToInt r d))) mips_config
+  <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPFromInt d r))) mips_config <=> F)
+  /\ (asm_ok (asm_Inst (asm_FP (FPAbs d1 d2))) mips_config <=> F) /\ (asm_ok
+  (asm_Inst (asm_FP (FPNeg d1 d2))) mips_config <=> F) /\ (asm_ok (asm_Inst
+  (asm_FP (FPSqrt d1 d2))) mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP
+  (FPAdd d1 d2 (d3:num)))) mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP
+  (FPSub d1 d2 d3))) mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPMul
+  d1 d2 d3))) mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPDiv d1 d2
+  d3))) mips_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPFma d1 d2 d3)))
+  mips_config <=> F) /\ (asm_ok (asm_Jump w) mips_config <=> n2w
+  18446744071562067980 <= w /\ w <= n2w 2147483655 /\ alignment_aligned 2 w)
+  /\ (asm_ok (asm_JumpCmp (x:cmp) r1 (asm_Reg r2) w) mips_config <=> (n2w
+  18446744073709420552 <= w /\ w <= n2w 131075 /\ alignment_aligned 2 w)
+  /\ (r1 < 32 /\ mips_reg_ok r1) /\ r2 < 32 /\ mips_reg_ok r2) /\ (asm_ok
+  (asm_JumpCmp x r1 (asm_Imm i) w) mips_config <=> (n2w 18446744073709420552
+  <= w /\ w <= n2w 131075 /\ alignment_aligned 2 w) /\ (r1 < 32
+  /\ mips_reg_ok r1) /\ (if x = asm_Test \/ x = asm_NotTest then n2w 0 <= i
+  /\ i <= n2w 65535 else n2w 18446744073709518848 <= i /\ i <= n2w 32767))
+  /\ (asm_ok (asm_Call (r6:64 word)) mips_config <=> mips_reg_ok 31 /\ n2w
+  18446744071562067980 <= r6 /\ r6 <= n2w 2147483655 /\ alignment_aligned 2
+  r6) /\ (asm_ok (asm_JumpReg r) mips_config <=> r < 32 /\ mips_reg_ok r)
+  /\ (asm_ok (asm_Loc r w) mips_config <=> (r < 32 /\ mips_reg_ok r) /\ n2w
+  18446744071562067980 <= w /\ w <= n2w 2147483655 /\ alignment_aligned 2 w)`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

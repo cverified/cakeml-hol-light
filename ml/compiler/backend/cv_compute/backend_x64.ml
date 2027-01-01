@@ -9,12 +9,11 @@
   Define x64 specialised backend functions.
 *)
 
-(* this file needs nothing of the port *)
+needs "compiler/encoders/x64/x64_target.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "backend_x64"
-  ["asmProps"; "asmSem"; "backend_asm"];;
-(* HOL4 ancestors outside the port: x64_target *)
+  ["backend_asm"; "x64_target"];;
 
 
 (* HOL4 backend_x64Script.sml:11: ML code, not ported *)

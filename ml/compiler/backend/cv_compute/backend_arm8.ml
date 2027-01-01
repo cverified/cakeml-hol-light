@@ -9,12 +9,11 @@
   Define arm8 specialised backend functions.
 *)
 
-(* this file needs nothing of the port *)
+needs "compiler/encoders/arm8/arm8_target.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "backend_arm8"
-  ["asmProps"; "asmSem"; "backend_asm"];;
-(* HOL4 ancestors outside the port: arm8_target *)
+  ["arm8_target"; "backend_asm"];;
 
 
 (* HOL4 backend_arm8Script.sml:11: ML code, not ported *)

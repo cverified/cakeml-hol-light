@@ -14,12 +14,12 @@ needs "compiler/backend/bvl_to_bvi.ml";;
 needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/presLang.ml";;
+needs "compiler/encoders/x64/x64_target.ml";;
 needs "lib/sptree.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "x64_config"
-  ["asmProps"; "asmSem"; "backend"];;
-(* HOL4 ancestors outside the port: x64_target *)
+  ["backend"; "x64_target"];;
 
 let x64_names_def = new_definition
   `x64_names =

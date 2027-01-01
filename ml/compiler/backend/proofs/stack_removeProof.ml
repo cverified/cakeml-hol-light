@@ -30,7 +30,7 @@ needs "semantics/proofs/semanticsProps.ml";;
 let _ = cake_theory "stack_removeProof"
   ["semanticsProps"; "stackLang"; "stackProps"; "stackSem"; "stack_remove"];;
 
-let _ = do_list hide_constant ["C"; "conf"; "gen_gc"; "num_stubs"; "shift"];;
+let _ = do_list hide_constant ["conf"; "gen_gc"; "num_stubs"; "shift"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
@@ -1540,8 +1540,7 @@ let stack_remove_call_args = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["C";
-   "conf";
+  ["conf";
    "gen_gc";
    "num_stubs";
    "shift"];;

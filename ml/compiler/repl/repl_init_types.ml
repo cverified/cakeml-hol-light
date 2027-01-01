@@ -14,7 +14,6 @@
 needs "basis/CommandLineProof.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
-needs "compiler/backend/flat_pattern.ml";;
 needs "compiler/inference/infer.ml";;
 needs "compiler/inference/infer_cv.ml";;
 needs "compiler/printing/addPrintVals.ml";;
@@ -41,7 +40,7 @@ let _ = cake_theory "repl_init_types"
    below antiquote *)
 (* repl_prog_types: the value that the evaluation of this term gives *)
 let repl_prog_types_thm = new_specification ["repl_prog_types"] (prove
- (`?types. infertype_prog_inc (init_config,start_type_id) repl_prog =
+ (`?types. infertype_prog_inc (infer_init_config,start_type_id) repl_prog =
            M_success types`,
   CHEAT_TAC));;
 (* HOL4 repl_init_typesScript.sml:40-41: ML code, not ported *)

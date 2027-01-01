@@ -1,6 +1,8 @@
 (* ======================================================== *)
 (*  riscv_target: ported from HOL4's
-    compiler/encoders/riscv/riscv_targetScript.sml  *)
+    compiler/encoders/riscv/riscv_targetScript.sml
+    A definition theory, with 15 definitions and 2 theorems.  Needed
+    by compiler.ml, riscvProg.ml and riscv_config.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -371,10 +373,139 @@ let riscv_target_def = new_definition
 
 (* HOL4 riscv_targetScript.sml:329: ML code, not ported *)
 
-(* HOL4 riscv_targetScript.sml:331-332: a theorem that HOL4 states as the
-   value of an ML expression: riscv_config *)
-(* HOL4 riscv_targetScript.sml:333-334: a theorem that HOL4 states as the
-   value of an ML expression: riscv_asm_ok *)
+(* HOL4 riscv_targetScript.sml:331-332: HOL4 computes this statement *)
+let riscv_config = prove
+ (`asm_config_ISA riscv_config = RISC_V /\ asm_config_encode riscv_config =
+  riscv_enc /\ (asm_config_big_endian riscv_config <=> F)
+  /\ asm_config_code_alignment riscv_config = 2 /\ asm_config_link_reg
+  riscv_config = SOME 1 /\ asm_config_avoid_regs riscv_config = [0; 2; 3; 4;
+  31] /\ asm_config_reg_count riscv_config = 32 /\ asm_config_fp_reg_count
+  riscv_config = 0 /\ (asm_config_two_reg_arith riscv_config <=> F)
+  /\ asm_config_valid_imm riscv_config = (\(b:asm_binop+cmp) (i:64 word). (if
+  b = INL asm_Sub then n2w 18446744073709549568 < i else n2w
+  18446744073709549568 <= i) /\ i <= n2w 2047) /\ asm_config_addr_offset
+  riscv_config = (n2w 18446744073709549568,n2w 2047) /\ asm_config_hw_offset
+  riscv_config = (n2w 18446744073709549568,n2w 2047)
+  /\ asm_config_byte_offset riscv_config = (n2w 18446744073709549568,n2w
+  2047) /\ asm_config_jump_offset riscv_config = (n2w
+  18446744071562067968,n2w 2147481599) /\ asm_config_cjump_offset
+  riscv_config = (n2w 18446744073708503048,n2w 1048579)
+  /\ asm_config_loc_offset riscv_config = (n2w 18446744071562067968,n2w
+  2147481599)`,
+  CHEAT_TAC);;
+(* HOL4 riscv_targetScript.sml:333-334: HOL4 computes this statement *)
+let riscv_asm_ok = prove
+ (`(asm_ok (asm_Inst asm_Skip) riscv_config <=> T) /\ (asm_ok (asm_Inst
+  (asm_Const (r:num) (w:64 word))) riscv_config <=> r < 32 /\ ~(r = 0) /\ ~(r
+  = 2) /\ ~(r = 3) /\ ~(r = 4) /\ ~(r = 31)) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_Binop (b:asm_binop) (r1:num) (r2:num) (asm_Reg (r3:num)))))
+  riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 =
+  4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0) /\ ~(r2 = 2) /\ ~(r2 = 3)
+  /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ r3 < 32 /\ ~(r3 = 0) /\ ~(r3 = 2) /\ ~(r3 =
+  3) /\ ~(r3 = 4) /\ ~(r3 = 31)) /\ (asm_ok (asm_Inst (asm_Arith (asm_Binop b
+  r1 r2 (asm_Imm w)))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1 = 2)
+  /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0) /\ ~(r2 =
+  2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ (b = asm_Xor /\ w = --(n2w
+  1) \/ (if b = asm_Sub then n2w 18446744073709549568 < w else n2w
+  18446744073709549568 <= w) /\ w <= n2w 2047)) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_Shift (s:ast_shift) r1 r2 (n:64 asm_reg_imm))))
+  riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 =
+  4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0) /\ ~(r2 = 2) /\ ~(r2 = 3)
+  /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ (match n with asm_Reg r -> r < 32 /\ ~(r =
+  0) /\ ~(r = 2) /\ ~(r = 3) /\ ~(r = 4) /\ ~(r = 31) | asm_Imm i -> ((i:64
+  word) = n2w 0 ==> s = Lsl) /\ w2n i < 64)) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_Div r1 r2 r3))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1 = 2)
+  /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0) /\ ~(r2 =
+  2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ r3 < 32 /\ ~(r3 = 0) /\ ~(r3
+  = 2) /\ ~(r3 = 3) /\ ~(r3 = 4) /\ ~(r3 = 31)) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_LongMul r1 r2 r3 (r4:num)))) riscv_config <=> (r1 < 32
+  /\ ~(r1 = 0) /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 <
+  32 /\ ~(r2 = 0) /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31))
+  /\ (r3 < 32 /\ ~(r3 = 0) /\ ~(r3 = 2) /\ ~(r3 = 3) /\ ~(r3 = 4) /\ ~(r3 =
+  31)) /\ (r4 < 32 /\ ~(r4 = 0) /\ ~(r4 = 2) /\ ~(r4 = 3) /\ ~(r4 = 4)
+  /\ ~(r4 = 31)) /\ ~(r1 = r3) /\ ~(r1 = r4)) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_LongDiv r1 r2 r3 r4 (r5:num)))) riscv_config <=> F) /\ (asm_ok
+  (asm_Inst (asm_Arith (asm_AddCarry r1 r2 r3 r4))) riscv_config <=> (r1 < 32
+  /\ ~(r1 = 0) /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 <
+  32 /\ ~(r2 = 0) /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31))
+  /\ (r3 < 32 /\ ~(r3 = 0) /\ ~(r3 = 2) /\ ~(r3 = 3) /\ ~(r3 = 4) /\ ~(r3 =
+  31)) /\ (r4 < 32 /\ ~(r4 = 0) /\ ~(r4 = 2) /\ ~(r4 = 3) /\ ~(r4 = 4)
+  /\ ~(r4 = 31)) /\ ~(r1 = r3) /\ ~(r1 = r4)) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_AddOverflow r1 r2 r3 r4))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0)
+  /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 =
+  0) /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ (r3 < 32
+  /\ ~(r3 = 0) /\ ~(r3 = 2) /\ ~(r3 = 3) /\ ~(r3 = 4) /\ ~(r3 = 31)) /\ (r4 <
+  32 /\ ~(r4 = 0) /\ ~(r4 = 2) /\ ~(r4 = 3) /\ ~(r4 = 4) /\ ~(r4 = 31))
+  /\ ~(r1 = r3)) /\ (asm_ok (asm_Inst (asm_Arith (asm_SubOverflow r1 r2 r3
+  r4))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1 = 2) /\ ~(r1 = 3)
+  /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0) /\ ~(r2 = 2) /\ ~(r2 =
+  3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ (r3 < 32 /\ ~(r3 = 0) /\ ~(r3 = 2)
+  /\ ~(r3 = 3) /\ ~(r3 = 4) /\ ~(r3 = 31)) /\ (r4 < 32 /\ ~(r4 = 0) /\ ~(r4 =
+  2) /\ ~(r4 = 3) /\ ~(r4 = 4) /\ ~(r4 = 31)) /\ ~(r1 = r3)) /\ (asm_ok
+  (asm_Inst (asm_Mem asm_Load r1 (Addr r2 w))) riscv_config <=> (r1 < 32
+  /\ ~(r1 = 0) /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 <
+  32 /\ ~(r2 = 0) /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31))
+  /\ n2w 18446744073709549568 <= w /\ w <= n2w 2047) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Load8 r1 (Addr r2 w))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0)
+  /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 =
+  0) /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ n2w
+  18446744073709549568 <= w /\ w <= n2w 2047) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Load16 r1 (Addr r2 w))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1
+  = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0)
+  /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ n2w
+  18446744073709549568 <= w /\ w <= n2w 2047) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Load32 r1 (Addr r2 w))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1
+  = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0)
+  /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ n2w
+  18446744073709549568 <= w /\ w <= n2w 2047) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Store r1 (Addr r2 w))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1 =
+  2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0)
+  /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ n2w
+  18446744073709549568 <= w /\ w <= n2w 2047) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Store8 r1 (Addr r2 w))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1
+  = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0)
+  /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ n2w
+  18446744073709549568 <= w /\ w <= n2w 2047) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Store16 r1 (Addr r2 w))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1
+  = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0)
+  /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ n2w
+  18446744073709549568 <= w /\ w <= n2w 2047) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Store32 r1 (Addr r2 w))) riscv_config <=> (r1 < 32 /\ ~(r1 = 0) /\ ~(r1
+  = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 0)
+  /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2 = 31)) /\ n2w
+  18446744073709549568 <= w /\ w <= n2w 2047) /\ (asm_ok (asm_Inst (asm_FP
+  (FPLess r (d1:num) (d2:num)))) riscv_config <=> F) /\ (asm_ok (asm_Inst
+  (asm_FP (FPLessEqual r d1 d2))) riscv_config <=> F) /\ (asm_ok (asm_Inst
+  (asm_FP (FPEqual r d1 d2))) riscv_config <=> F) /\ (asm_ok (asm_Inst
+  (asm_FP (FPMov d1 d2))) riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP
+  (FPMovToReg r1 r2 (d:num)))) riscv_config <=> F) /\ (asm_ok (asm_Inst
+  (asm_FP (FPMovFromReg d r1 r2))) riscv_config <=> F) /\ (asm_ok (asm_Inst
+  (asm_FP (FPToInt r d))) riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP
+  (FPFromInt d r))) riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPAbs
+  d1 d2))) riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPNeg d1 d2)))
+  riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPSqrt d1 d2)))
+  riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPAdd d1 d2 (d3:num))))
+  riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPSub d1 d2 d3)))
+  riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPMul d1 d2 d3)))
+  riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPDiv d1 d2 d3)))
+  riscv_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPFma d1 d2 d3)))
+  riscv_config <=> F) /\ (asm_ok (asm_Jump w) riscv_config <=> n2w
+  18446744071562067968 <= w /\ w <= n2w 2147481599 /\ alignment_aligned 2 w)
+  /\ (asm_ok (asm_JumpCmp (x:cmp) r1 (asm_Reg r2) w) riscv_config <=> (n2w
+  18446744073708503048 <= w /\ w <= n2w 1048579 /\ alignment_aligned 2 w)
+  /\ (r1 < 32 /\ ~(r1 = 0) /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 =
+  31)) /\ r2 < 32 /\ ~(r2 = 0) /\ ~(r2 = 2) /\ ~(r2 = 3) /\ ~(r2 = 4) /\ ~(r2
+  = 31)) /\ (asm_ok (asm_JumpCmp x r1 (asm_Imm i) w) riscv_config <=> (n2w
+  18446744073708503048 <= w /\ w <= n2w 1048579 /\ alignment_aligned 2 w)
+  /\ (r1 < 32 /\ ~(r1 = 0) /\ ~(r1 = 2) /\ ~(r1 = 3) /\ ~(r1 = 4) /\ ~(r1 =
+  31)) /\ n2w 18446744073709549568 <= i /\ i <= n2w 2047) /\ (asm_ok
+  (asm_Call (r6:64 word)) riscv_config <=> n2w 18446744071562067968 <= r6
+  /\ r6 <= n2w 2147481599 /\ alignment_aligned 2 r6) /\ (asm_ok (asm_JumpReg
+  r) riscv_config <=> r < 32 /\ ~(r = 0) /\ ~(r = 2) /\ ~(r = 3) /\ ~(r = 4)
+  /\ ~(r = 31)) /\ (asm_ok (asm_Loc r w) riscv_config <=> (r < 32 /\ ~(r = 0)
+  /\ ~(r = 2) /\ ~(r = 3) /\ ~(r = 4) /\ ~(r = 31)) /\ n2w
+  18446744071562067968 <= w /\ w <= n2w 2147481599 /\ alignment_aligned 2 w)`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

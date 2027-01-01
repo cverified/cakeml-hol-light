@@ -1,6 +1,8 @@
 (* ======================================================== *)
 (*  x64_target: ported from HOL4's
-    compiler/encoders/x64/x64_targetScript.sml  *)
+    compiler/encoders/x64/x64_targetScript.sml
+    A definition theory, with 13 definitions and 2 theorems.  Needed
+    by 13 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -301,10 +303,109 @@ let x64_target_def = new_definition
 
 (* HOL4 x64_targetScript.sml:269-270: ML code, not ported *)
 
-(* HOL4 x64_targetScript.sml:272: a theorem that HOL4 states as the value of
-   an ML expression: x64_config *)
-(* HOL4 x64_targetScript.sml:273: a theorem that HOL4 states as the value of
-   an ML expression: x64_asm_ok *)
+(* HOL4 x64_targetScript.sml:272: HOL4 computes this statement *)
+let x64_config = prove
+ (`asm_config_ISA x64_config = x86_64 /\ asm_config_encode x64_config =
+  x64_enc /\ (asm_config_big_endian x64_config <=> F)
+  /\ asm_config_code_alignment x64_config = 0 /\ asm_config_link_reg
+  x64_config = NONE /\ asm_config_avoid_regs x64_config = [4; 5]
+  /\ asm_config_reg_count x64_config = 16 /\ asm_config_fp_reg_count
+  x64_config = 8 /\ (asm_config_two_reg_arith x64_config <=> T)
+  /\ asm_config_valid_imm x64_config = (\(b:asm_binop+cmp) (i:64 word). n2w
+  18446744071562067968 <= i /\ i <= n2w 2147483647) /\ asm_config_addr_offset
+  x64_config = (n2w 18446744071562067968,n2w 2147483647)
+  /\ asm_config_hw_offset x64_config = (n2w 18446744071562067968,n2w
+  2147483647) /\ asm_config_byte_offset x64_config = (n2w
+  18446744071562067968,n2w 2147483647) /\ asm_config_jump_offset x64_config =
+  (n2w 18446744071562067981,n2w 2147483652) /\ asm_config_cjump_offset
+  x64_config = (n2w 18446744071562067981,n2w 2147483652)
+  /\ asm_config_loc_offset x64_config = (n2w 18446744071562067975,n2w
+  2147483654)`,
+  CHEAT_TAC);;
+(* HOL4 x64_targetScript.sml:273: HOL4 computes this statement *)
+let x64_asm_ok = prove
+ (`(asm_ok (asm_Inst asm_Skip) x64_config <=> T) /\ (asm_ok (asm_Inst
+  (asm_Const (r:num) (w:64 word))) x64_config <=> r < 16 /\ ~(r = 4) /\ ~(r =
+  5)) /\ (asm_ok (asm_Inst (asm_Arith (asm_Binop (b:asm_binop) (r1:num)
+  (r2:num) (asm_Reg (r3:num))))) x64_config <=> (r1 = r2 \/ b = asm_Or /\ r3
+  = r2) /\ (r1 < 16 /\ ~(r1 = 4) /\ ~(r1 = 5)) /\ (r2 < 16 /\ ~(r2 = 4)
+  /\ ~(r2 = 5)) /\ r3 < 16 /\ ~(r3 = 4) /\ ~(r3 = 5)) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_Binop b r1 r2 (asm_Imm w)))) x64_config <=> r1 = r2 /\ (r2
+  < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ (b = asm_Xor /\ w = --(n2w 1) \/ n2w
+  18446744071562067968 <= w /\ w <= n2w 2147483647)) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_Shift (s:ast_shift) r1 r2 (n:64 asm_reg_imm)))) x64_config
+  <=> r1 = r2 /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ (match n with asm_Reg
+  r -> r = 1 | asm_Imm i -> ((i:64 word) = n2w 0 ==> s = Lsl) /\ w2n i < 64))
+  /\ (asm_ok (asm_Inst (asm_Arith (asm_Div r1 r2 r3))) x64_config <=> F)
+  /\ (asm_ok (asm_Inst (asm_Arith (asm_LongMul r1 r2 r3 (r4:num))))
+  x64_config <=> (r4 < 16 /\ ~(r4 = 4) /\ ~(r4 = 5)) /\ r1 = 2 /\ r2 = 0
+  /\ r3 = 0) /\ (asm_ok (asm_Inst (asm_Arith (asm_LongDiv r1 r2 r3 r4
+  (r5:num)))) x64_config <=> r1 = 0 /\ r2 = 2 /\ r3 = 2 /\ r4 = 0 /\ r5 < 16
+  /\ ~(r5 = 4) /\ ~(r5 = 5)) /\ (asm_ok (asm_Inst (asm_Arith (asm_AddCarry r1
+  r2 r3 r4))) x64_config <=> r1 = r2 /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5))
+  /\ (r3 < 16 /\ ~(r3 = 4) /\ ~(r3 = 5)) /\ r4 < 16 /\ ~(r4 = 4) /\ ~(r4 =
+  5)) /\ (asm_ok (asm_Inst (asm_Arith (asm_AddOverflow r1 r2 r3 r4)))
+  x64_config <=> r1 = r2 /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ (r3 < 16
+  /\ ~(r3 = 4) /\ ~(r3 = 5)) /\ r4 < 16 /\ ~(r4 = 4) /\ ~(r4 = 5)) /\ (asm_ok
+  (asm_Inst (asm_Arith (asm_SubOverflow r1 r2 r3 r4))) x64_config <=> r1 = r2
+  /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ (r3 < 16 /\ ~(r3 = 4) /\ ~(r3 =
+  5)) /\ r4 < 16 /\ ~(r4 = 4) /\ ~(r4 = 5)) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Load r1 (Addr r2 w))) x64_config <=> (r1 < 16 /\ ~(r1 = 4) /\ ~(r1 =
+  5)) /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ n2w 18446744071562067968 <= w
+  /\ w <= n2w 2147483647) /\ (asm_ok (asm_Inst (asm_Mem asm_Load8 r1 (Addr r2
+  w))) x64_config <=> (r1 < 16 /\ ~(r1 = 4) /\ ~(r1 = 5)) /\ (r2 < 16 /\ ~(r2
+  = 4) /\ ~(r2 = 5)) /\ n2w 18446744071562067968 <= w /\ w <= n2w 2147483647)
+  /\ (asm_ok (asm_Inst (asm_Mem asm_Load16 r1 (Addr r2 w))) x64_config <=>
+  (r1 < 16 /\ ~(r1 = 4) /\ ~(r1 = 5)) /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5))
+  /\ n2w 18446744071562067968 <= w /\ w <= n2w 2147483647) /\ (asm_ok
+  (asm_Inst (asm_Mem asm_Load32 r1 (Addr r2 w))) x64_config <=> (r1 < 16
+  /\ ~(r1 = 4) /\ ~(r1 = 5)) /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ n2w
+  18446744071562067968 <= w /\ w <= n2w 2147483647) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Store r1 (Addr r2 w))) x64_config <=> (r1 < 16 /\ ~(r1 = 4)
+  /\ ~(r1 = 5)) /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ n2w
+  18446744071562067968 <= w /\ w <= n2w 2147483647) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Store8 r1 (Addr r2 w))) x64_config <=> (r1 < 16 /\ ~(r1 = 4)
+  /\ ~(r1 = 5)) /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ n2w
+  18446744071562067968 <= w /\ w <= n2w 2147483647) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Store16 r1 (Addr r2 w))) x64_config <=> (r1 < 16 /\ ~(r1 = 4)
+  /\ ~(r1 = 5)) /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ n2w
+  18446744071562067968 <= w /\ w <= n2w 2147483647) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Store32 r1 (Addr r2 w))) x64_config <=> (r1 < 16 /\ ~(r1 = 4)
+  /\ ~(r1 = 5)) /\ (r2 < 16 /\ ~(r2 = 4) /\ ~(r2 = 5)) /\ n2w
+  18446744071562067968 <= w /\ w <= n2w 2147483647) /\ (asm_ok (asm_Inst
+  (asm_FP (FPLess r (d1:num) (d2:num)))) x64_config <=> (r < 16 /\ ~(r = 4)
+  /\ ~(r = 5)) /\ d1 < 8 /\ d2 < 8) /\ (asm_ok (asm_Inst (asm_FP (FPLessEqual
+  r d1 d2))) x64_config <=> (r < 16 /\ ~(r = 4) /\ ~(r = 5)) /\ d1 < 8 /\ d2
+  < 8) /\ (asm_ok (asm_Inst (asm_FP (FPEqual r d1 d2))) x64_config <=> (r <
+  16 /\ ~(r = 4) /\ ~(r = 5)) /\ d1 < 8 /\ d2 < 8) /\ (asm_ok (asm_Inst
+  (asm_FP (FPMov d1 d2))) x64_config <=> d1 < 8 /\ d2 < 8) /\ (asm_ok
+  (asm_Inst (asm_FP (FPMovToReg r1 r2 (d:num)))) x64_config <=> (r1 < 16
+  /\ ~(r1 = 4) /\ ~(r1 = 5)) /\ d < 8) /\ (asm_ok (asm_Inst (asm_FP
+  (FPMovFromReg d r1 r2))) x64_config <=> (r1 < 16 /\ ~(r1 = 4) /\ ~(r1 = 5))
+  /\ d < 8) /\ (asm_ok (asm_Inst (asm_FP (FPToInt r d))) x64_config <=> r < 8
+  /\ d < 8) /\ (asm_ok (asm_Inst (asm_FP (FPFromInt d r))) x64_config <=> r <
+  8 /\ d < 8) /\ (asm_ok (asm_Inst (asm_FP (FPAbs d1 d2))) x64_config <=>
+  ~(d1 = d2) /\ d1 < 8 /\ d2 < 8) /\ (asm_ok (asm_Inst (asm_FP (FPNeg d1
+  d2))) x64_config <=> ~(d1 = d2) /\ d1 < 8 /\ d2 < 8) /\ (asm_ok (asm_Inst
+  (asm_FP (FPSqrt d1 d2))) x64_config <=> d1 < 8 /\ d2 < 8) /\ (asm_ok
+  (asm_Inst (asm_FP (FPAdd d1 d2 (d3:num)))) x64_config <=> d1 = d2 /\ d2 < 8
+  /\ d3 < 8) /\ (asm_ok (asm_Inst (asm_FP (FPSub d1 d2 d3))) x64_config <=>
+  d1 = d2 /\ d2 < 8 /\ d3 < 8) /\ (asm_ok (asm_Inst (asm_FP (FPMul d1 d2
+  d3))) x64_config <=> d1 = d2 /\ d2 < 8 /\ d3 < 8) /\ (asm_ok (asm_Inst
+  (asm_FP (FPDiv d1 d2 d3))) x64_config <=> d1 = d2 /\ d2 < 8 /\ d3 < 8)
+  /\ (asm_ok (asm_Inst (asm_FP (FPFma d1 d2 d3))) x64_config <=> F)
+  /\ (asm_ok (asm_Jump w) x64_config <=> n2w 18446744071562067981 <= w /\ w
+  <= n2w 2147483652) /\ (asm_ok (asm_JumpCmp (x:cmp) r1 (asm_Reg r2) w)
+  x64_config <=> (n2w 18446744071562067981 <= w /\ w <= n2w 2147483652)
+  /\ (r1 < 16 /\ ~(r1 = 4) /\ ~(r1 = 5)) /\ r2 < 16 /\ ~(r2 = 4) /\ ~(r2 =
+  5)) /\ (asm_ok (asm_JumpCmp x r1 (asm_Imm i) w) x64_config <=> (n2w
+  18446744071562067981 <= w /\ w <= n2w 2147483652) /\ (r1 < 16 /\ ~(r1 = 4)
+  /\ ~(r1 = 5)) /\ n2w 18446744071562067968 <= i /\ i <= n2w 2147483647)
+  /\ (asm_ok (asm_Call (r6:64 word)) x64_config <=> F) /\ (asm_ok
+  (asm_JumpReg r) x64_config <=> r < 16 /\ ~(r = 4) /\ ~(r = 5)) /\ (asm_ok
+  (asm_Loc r w) x64_config <=> (r < 16 /\ ~(r = 4) /\ ~(r = 5)) /\ n2w
+  18446744071562067975 <= w /\ w <= n2w 2147483654)`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

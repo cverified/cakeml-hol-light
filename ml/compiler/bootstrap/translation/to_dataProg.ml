@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/backend/backend.ml";;
+needs "compiler/backend/bvi.ml";;
 needs "compiler/bootstrap/translation/to_bviProg.ml";;
 needs "translator/ml_translator.ml";;
 
@@ -72,6 +73,9 @@ let bvi_to_data_compile_ind = prove
   CHEAT_TAC);;
 
 (* HOL4 to_dataProgScript.sml:101: ML code, not ported *)
+
+cake_declare "bvi_to_data_compile_side"
+  `:num->(num)list->bool->(num)list->(bvi_exp)list->bool`;;
 
 (* [local] *)
 let bvi_to_data_compile_side = prove

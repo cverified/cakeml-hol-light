@@ -14,6 +14,7 @@ needs "compiler/backend/arm8/arm8_config.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/serialiser/backend_enc_dec.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
+needs "compiler/encoders/arm8/arm8_target.ml";;
 needs "translator/ml_prog.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -25,7 +26,7 @@ let _ = cake_theory "arm8Bootstrap"
    configuration, and makes the register allocations (oracle) and the
    final configuration (info) from this theorem *)
 cake_declare "arm8Bootstrap_code" `:word8 list`;;
-cake_declare "arm8Bootstrap_data" `:64 word list`;;
+cake_declare "arm8Bootstrap_data" `:((64)word)list`;;
 cake_declare "arm8Bootstrap_conf" `:char list`;;
 
 let compiler64_compiled = new_specification

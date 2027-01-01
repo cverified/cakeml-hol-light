@@ -13,6 +13,7 @@
 needs "compiler/backend/arm8/arm8_config.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/proofs/lab_to_targetProof.ml";;
+needs "compiler/encoders/arm8/arm8_target.ml";;
 needs "compiler/encoders/arm8/proofs/arm8_targetProof.ml";;
 
 (* the theory of this file, and the ones its statements read *)

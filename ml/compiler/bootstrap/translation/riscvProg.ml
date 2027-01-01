@@ -11,14 +11,15 @@
 
 needs "compiler/bootstrap/translation/arm8Prog.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "compiler/encoders/riscv/riscv_target.ml";;
 needs "lib/bitstring.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "riscvProg"
-  ["arm8Prog"; "evaluate"; "ml_translator"];;
-(* HOL4 ancestors outside the port: riscv_target riscv *)
+  ["arm8Prog"; "evaluate"; "ml_translator"; "riscv_target"];;
+(* HOL4 ancestors outside the port: riscv *)
 
 (* HOL4 riscvProgScript.sml:10-15: ML code, not ported *)
 

@@ -9,12 +9,17 @@
   Translation of the functions in caml_parserScript.sml
  *)
 
+needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
 needs "compiler/bootstrap/translation/caml_lexProg.ml";;
 needs "compiler/parsing/ocaml/camlPEG.ml";;
 needs "compiler/parsing/ocaml/camlPtreeConversion.ml";;
+needs "compiler/parsing/ocaml/caml_lex.ml";;
 needs "compiler/parsing/ocaml/caml_parser.ml";;
+needs "lib/grammar.ml";;
+needs "lib/location.ml";;
 needs "lib/pegexec.ml";;
+needs "lib/precparser.ml";;
 needs "misc/misc.ml";;
 needs "translator/ml_translator.ml";;
 
@@ -79,6 +84,9 @@ let bind_thm = prove
 
 (* HOL4 caml_parserProgScript.sml:94: ML code, not ported *)
 
+cake_declare "camlptreeconversion_ptree_op_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+
 (* [local] *)
 let ptree_op_side = prove
  (`!x. camlptreeconversion_ptree_op_side x`,
@@ -87,6 +95,9 @@ let ptree_op_side = prove
 (* HOL4 caml_parserProgScript.sml:104: ML code, not ported *)
 
 (* HOL4 caml_parserProgScript.sml:106: ML code, not ported *)
+
+cake_declare "camlptreeconversion_ptree_literal_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
 
 (* [local] *)
 let ptree_literal_side = prove
@@ -99,6 +110,9 @@ let ptree_literal_side = prove
 
 (* HOL4 caml_parserProgScript.sml:121: ML code, not ported *)
 
+cake_declare "precparser_precparse_side"
+  `:(A,B)pMachine->(A+B)list#(A)list->bool`;;
+
 let precparse_side = prove
  (`!x y. precparser_precparse_side x y`,
   CHEAT_TAC);;
@@ -108,6 +122,14 @@ let precparse_side = prove
 (* HOL4 caml_parserProgScript.sml:136: ML code, not ported *)
 
 (* HOL4 caml_parserProgScript.sml:138: ML code, not ported *)
+
+cake_declare "camlptreeconversion_grabpairs_side"
+  `:(pp_op+ppat+(mlstring)list)list->((caml_lex_token,camlNT
+    ,locs)parsetree)list->bool`;;
+cake_declare "camlptreeconversion_ptree_ppattern_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_ppatternlist_side"
+  `:((caml_lex_token,camlNT,locs)parsetree)list->bool`;;
 
 (* [local] *)
 let ptree_PPattern_side = prove
@@ -124,6 +146,31 @@ let ptree_PPattern_side = prove
  *)
 
 (* HOL4 caml_parserProgScript.sml:157: ML code, not ported *)
+
+cake_declare "camlptreeconversion_ptree_expr_side"
+  `:camlNT->(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_exprcommas_side"
+  `:((caml_lex_token,camlNT,locs)parsetree)list->bool`;;
+cake_declare "camlptreeconversion_ptree_exprlist_side"
+  `:((caml_lex_token,camlNT,locs)parsetree)list->bool`;;
+cake_declare "camlptreeconversion_ptree_index_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_letbinding_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_letbindings_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_letrecbinding_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_letrecbindings_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_patternmatch_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_patternmatches_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_update_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_updates_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
 
 (* [local] *)
 let ptree_Expr_preconds = prove
@@ -162,10 +209,24 @@ let camlptreeconversion_partition_types_side = prove
 
 (* HOL4 caml_parserProgScript.sml:222-223: ML code, not ported *)
 
+cake_declare "pegexec_destresult_side"
+  `:(A,B,C,D)evalcase->bool`;;
+
 (* [local] *)
 let destresult_side = prove
  (`pegexec_destresult_side v = (?r. v = pegexec_Result r)`,
   CHEAT_TAC);;
+
+cake_declare "camlptreeconversion_ptree_definition_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_exprordefn_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_modexpr_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_moduleitem_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
+cake_declare "camlptreeconversion_ptree_moduleitems_side"
+  `:(caml_lex_token,camlNT,locs)parsetree->bool`;;
 
 let ptree_definition_side = prove
  (`(!x. camlptreeconversion_ptree_definition_side x) /\
@@ -197,6 +258,9 @@ let and_or_imp_lemma = prove
 
 (* HOL4 caml_parserProgScript.sml:273-274: ML code, not ported *)
 
+cake_declare "caml_parser_run_parser_side"
+  `:(caml_lex_token#locs)list->bool`;;
+
 (* [local] *)
 let run_parser_side = prove
  (`!x. caml_parser_run_parser_side x`,
@@ -205,6 +269,9 @@ let run_parser_side = prove
 (* HOL4 caml_parserProgScript.sml:287: ML code, not ported *)
 
 (* HOL4 caml_parserProgScript.sml:289: ML code, not ported *)
+
+cake_declare "caml_parser_run_side"
+  `:(char)list->bool`;;
 
 (* [local] *)
 let run_side = prove

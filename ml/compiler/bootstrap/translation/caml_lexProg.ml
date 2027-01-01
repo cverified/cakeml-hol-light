@@ -11,6 +11,7 @@
 
 needs "compiler/bootstrap/translation/parserProg.ml";;
 needs "compiler/parsing/ocaml/caml_lex.ml";;
+needs "lib/location.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -46,12 +47,18 @@ let caml_lexProg_NOT_NIL_AND_LEMMA = prove
 
 (* HOL4 caml_lexProgScript.sml:75-78: ML code, not ported *)
 
+cake_declare "hex2num_side"
+  `:(char)list->bool`;;
+
 (* [local] *)
 let hex2num_side = prove
  (`!x. hex2num_side x`,
   CHEAT_TAC);;
 
 (* HOL4 caml_lexProgScript.sml:89: ML code, not ported *)
+
+cake_declare "oct2num_side"
+  `:(char)list->bool`;;
 
 (* [local] *)
 let oct2num_side = prove
@@ -60,12 +67,18 @@ let oct2num_side = prove
 
 (* HOL4 caml_lexProgScript.sml:100: ML code, not ported *)
 
+cake_declare "bin2num_side"
+  `:(char)list->bool`;;
+
 (* [local] *)
 let bin2num_side = prove
  (`!x. bin2num_side x`,
   CHEAT_TAC);;
 
 (* HOL4 caml_lexProgScript.sml:111: ML code, not ported *)
+
+cake_declare "dec2num_side"
+  `:(char)list->bool`;;
 
 (* [local] *)
 let dec2num_side = prove
@@ -75,6 +88,9 @@ let dec2num_side = prove
 (* HOL4 caml_lexProgScript.sml:122: ML code, not ported *)
 
 (* HOL4 caml_lexProgScript.sml:124: ML code, not ported *)
+
+cake_declare "scan_escseq_side"
+  `:(char)list->locn->bool`;;
 
 (* [local] *)
 let scan_escseq_side = prove

@@ -111,8 +111,8 @@ let app_frame_POSTv = prove
 
 let repl_types_clock = prove
  (`repl_types T x (types,s,env) ==>
-   (!k. repl_types T x (types,semanticPrimitives_state_clock_fupd (K
-     (semanticPrimitives_state_clock s - k)) s,env))`,
+   (!k. repl_types T x (types,state_clock_fupd (K (state_clock s - k))
+     s,env))`,
   CHEAT_TAC);;
 
 let repl_types_refs = prove

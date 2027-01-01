@@ -13,7 +13,6 @@ needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "compiler/inference/infer_t.ml";;
 needs "compiler/inference/unify.ml";;
-needs "compiler/parsing/cmlPEG.ml";;
 needs "misc/misc.ml";;
 needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;
@@ -275,14 +274,14 @@ let ignore_bind_guard = prove
   CHEAT_TAC);;
 
 let st_ex_bind_pair = prove
- (`monad_bind x f =
+ (`st_ex_bind x f =
    (\s.
       match x s with (M_success (y,z),s) -> f (y,z) s
       | (M_failure x,s) -> (M_failure x,s))`,
   CHEAT_TAC);;
 
 let st_ex_bind_triple = prove
- (`monad_bind x f =
+ (`st_ex_bind x f =
    (\s.
       match x s with (M_success (y,z,q),s) -> f (y,z,q) s
       | (M_failure x,s) -> (M_failure x,s))`,

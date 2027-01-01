@@ -1,21 +1,22 @@
 (* ======================================================== *)
 (*  arm8_targetProof: ported from HOL4's
     compiler/encoders/arm8/proofs/arm8_targetProofScript.sml
-    A proof theory, with no definitions and 21 theorems.  Needed by
-    arm8_configProof.ml.  *)
+    A proof theory about arm8_target.ml, with no definitions and 21
+    theorems.  Needed by arm8_configProof.ml.  *)
 (* ======================================================== *)
 
 (*
   Prove `encoder_correct` for ARMv8
 *)
 
+needs "compiler/encoders/arm8/arm8_target.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
+needs "lib/arm8.ml";;
 needs "lib/bitstring.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "arm8_targetProof"
-  ["asm"; "asmProps"; "asmSem"];;
-(* HOL4 ancestors outside the port: arm8_target *)
+  ["arm8_target"; "asm"];;
 
 (* HOL4 arm8_targetProofScript.sml:14: ML code, not ported *)
 
@@ -25,11 +26,11 @@ let _ = cake_theory "arm8_targetProof"
 
 let Decode_EncodeBitMask = prove
  (`(!(w:word32) n s r.
-       (EncodeBitMask w = SOME (n,s,r)) ==>
-       (?v. DecodeBitMasks (n,s,r,T) = SOME (w,v))) /\
+       (arm8_EncodeBitMask w = SOME (n,s,r)) ==>
+       (?v. arm8_DecodeBitMasks (n,s,r,T) = SOME (w,v))) /\
    (!(w:word64) n s r.
-       (EncodeBitMask w = SOME (n,s,r)) ==>
-       (?v. DecodeBitMasks (n,s,r,T) = SOME (w,v)))`,
+       (arm8_EncodeBitMask w = SOME (n,s,r)) ==>
+       (?v. arm8_DecodeBitMasks (n,s,r,T) = SOME (w,v)))`,
   CHEAT_TAC);;
 
 (* HOL4 arm8_targetProofScript.sml:42: ML code, not ported *)
@@ -74,7 +75,7 @@ let lsl = prove
        n < 64 /\
        Abbrev (r = n2w ((64 - n) MOD 64)) /\
        Abbrev (q = r + (n2w 63)) /\
-       (DecodeBitMasks ((n2w 1),q,r,F) = SOME (wmask,tmask)) ==>
+       (arm8_DecodeBitMasks ((n2w 1),q,r,F) = SOME (wmask,tmask)) ==>
        (((tmask && wmask) && x #>> (w2n r)) = x << n)`,
   CHEAT_TAC);;
 
@@ -91,7 +92,8 @@ let lsr_lem2 = prove
 let lsr = prove
  (`!n x (wmask:word64) tmask.
        n < 64 /\
-       (DecodeBitMasks ((n2w 1),(n2w 63),n2w n,F) = SOME (wmask,tmask)) ==>
+       (arm8_DecodeBitMasks ((n2w 1),(n2w 63),n2w n,F) = SOME (wmask,tmask))
+         ==>
        (((tmask && wmask) && x #>> n) = x >>> n)`,
   CHEAT_TAC);;
 
@@ -106,7 +108,8 @@ let asr_lem1 = prove
 let asr2 = prove
  (`!n x (wmask:word64) tmask.
        n < 64 /\
-       (DecodeBitMasks ((n2w 1),(n2w 63),n2w n,F) = SOME (wmask,tmask)) ==>
+       (arm8_DecodeBitMasks ((n2w 1),(n2w 63),n2w n,F) = SOME (wmask,tmask))
+         ==>
        (n2w (18446744073709551616 - 2 EXP (64 - MIN n 64)) =
         ((n2w 0xFFFFFFFFFFFFFFFF) && ~tmask))`,
   CHEAT_TAC);;
@@ -166,12 +169,6 @@ let arm8_target_ok = prove
 
 (* HOL4 arm8_targetProofScript.sml:330-331: the ML values that the
    definitions below antiquote *)
-
-(* HOL4 arm8_targetScript.sml:349-360: the target, a record with the
-   functions of the machine model of ARMv8, which is outside the port *)
-new_type ("arm8_state",0);;
-new_type ("arm8_proj",0);;
-cake_declare "arm8_target" `:(64,arm8_state,arm8_proj)target`;;
 
 let arm8_encoder_correct = prove
  (`encoder_correct arm8_target`,

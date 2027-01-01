@@ -12,6 +12,7 @@
 needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "compiler/bootstrap/translation/decodeProg.ml";;
+needs "compiler/bootstrap/translation/lexerProg.ml";;
 needs "compiler/parsing/fromSexp.ml";;
 needs "compiler/parsing/lexer_impl.ml";;
 needs "lib/ASCIInumbers.ml";;
@@ -24,8 +25,6 @@ needs "translator/ml_translator.ml";;
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "sexp_parserProg"
   ["decodeProg"; "fromSexp"; "ml_translator"];;
-
-let _ = do_list hide_constant ["C"];;
 
 (* HOL4 sexp_parserProgScript.sml:11-13: ML code, not ported *)
 
@@ -237,6 +236,9 @@ let l2n_side_thm = prove
  (`!n l. l2n_side n l <=> (~(l = []) ==> ~(n = 0))`,
   CHEAT_TAC);;
 
+cake_declare "s2n_side"
+  `:num->(char->num)->(char)list->bool`;;
+
 (* [local] *)
 let s2n_side_thm = prove
  (`!n f l. s2n_side n f l <=> (~(l = []) ==> ~(n = 0))`,
@@ -283,10 +285,6 @@ let num_to_hex_string_alt_intro = prove
 (* HOL4 sexp_parserProgScript.sml:466-478: ML code, not ported *)
 
 (* HOL4 sexp_parserProgScript.sml:480: ML code, not ported *)
-
-(* and the names it reads as variables are constants again *)
-let _ = do_list unhide_constant
-  ["C"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

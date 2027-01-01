@@ -10,15 +10,17 @@
 *)
 
 needs "compiler/bootstrap/translation/x64Prog.ml";;
+needs "compiler/encoders/arm8/arm8_target.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "lib/arm8.ml";;
 needs "lib/bitstring.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "arm8Prog"
-  ["evaluate"; "ml_translator"; "x64Prog"];;
-(* HOL4 ancestors outside the port: arm8_target arm8 *)
+  ["arm8_target"; "evaluate"; "ml_translator"; "x64Prog"];;
+(* HOL4 ancestors outside the port: arm8 *)
 
 (* HOL4 arm8ProgScript.sml:10-15: ML code, not ported *)
 
@@ -64,9 +66,9 @@ let exh_machine_code = prove
    (match
    (match v with
      (n,imms,immr) ->
-       ARM8 (f n imms immr)) with
-   ARM8 w -> g w
-   | BadCode v3 -> h) =
+       arm8_ARM8 (f n imms immr)) with
+   arm8_ARM8 w -> g w
+   | arm8_BadCode v3 -> h) =
    match v with (n,imms,immr) ->
    g (f n imms immr)`,
   CHEAT_TAC);;
@@ -181,7 +183,7 @@ let ct_curr_def,ct_curr_ind = define_guess
 
 (* [local] *)
 let CountTrailing_eq = prove
- (`!b w. CountTrailing (b,w) = ct_curr b w`,
+ (`!b w. arm8_CountTrailing (b,w) = ct_curr b w`,
   CHEAT_TAC);;
 
 (* HOL4 arm8ProgScript.sml:305: ML code, not ported *)

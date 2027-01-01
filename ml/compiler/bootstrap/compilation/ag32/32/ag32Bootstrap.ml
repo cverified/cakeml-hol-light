@@ -27,7 +27,7 @@ let _ = cake_theory "ag32Bootstrap"
    configuration, and makes the register allocations (oracle) and the
    final configuration (info) from this theorem *)
 cake_declare "ag32Bootstrap_code" `:word8 list`;;
-cake_declare "ag32Bootstrap_data" `:32 word list`;;
+cake_declare "ag32Bootstrap_data" `:((32)word)list`;;
 cake_declare "ag32Bootstrap_conf" `:char list`;;
 
 let compiler32_compiled = new_specification

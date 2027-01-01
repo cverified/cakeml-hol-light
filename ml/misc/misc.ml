@@ -33,7 +33,7 @@ needs "lib/toto.ml";;
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "misc" [];;
 
-let _ = do_list hide_constant ["C"; "num_cmp"];;
+let _ = do_list hide_constant ["num_cmp"];;
 (* HOL4 ancestors outside the port: alist arithmetic blast bag combin
    container list pred_set finite_map rich_list llist option pair relation
    bit words string address path res_quan *)
@@ -2531,8 +2531,7 @@ let TotOrd_pair_cmp = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["C";
-   "num_cmp"];;
+  ["num_cmp"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

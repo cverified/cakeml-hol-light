@@ -23,13 +23,15 @@ needs "lib/sptree.ml";;
 let _ = cake_theory "word_copyProof"
   ["wordConvs"; "wordLang"; "wordProps"; "wordSem"; "word_copy"];;
 
-let _ = do_list hide_constant ["addr"; "db"; "val"];;
+let _ = do_list hide_constant ["db"; "val"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code","ag32Bootstrap_code";
+  ["addr","asmSem_addr";
+   "addr","labSem_addr";
+   "code","ag32Bootstrap_code";
    "code","arm8Bootstrap_code";
    "code","x64Bootstrap_code";
    "code","x64_32Bootstrap_code";
@@ -695,8 +697,7 @@ let evaluate_copy_prop = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["addr";
-   "db";
+  ["db";
    "val"];;
 
 (* and the interface *)

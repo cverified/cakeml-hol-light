@@ -234,9 +234,15 @@ let ty_var_name_eq = prove
 (* HOL4 inferProgScript.sml:424: the ML values that the definitions below
    antiquote *)
 
+cake_declare "add_constraint_side"
+  `:loc_err_info->infer_t->infer_t->infer_st->bool`;;
+
 let add_constraint_side_thm = prove
  (`!l x y z. t_wfs (infer_st_subst z) ==> add_constraint_side l x y z`,
   CHEAT_TAC);;
+
+cake_declare "add_constraints_side"
+  `:loc_err_info->(infer_t)list->(infer_t)list->infer_st->bool`;;
 
 let add_constraints_side_thm = prove
  (`!l x y z. t_wfs (infer_st_subst z) ==> add_constraints_side l x y z`,
@@ -302,6 +308,11 @@ let EVERY_EQ_EVERY = prove
 
 (* HOL4 inferProgScript.sml:522: ML code, not ported *)
 
+cake_declare "infer_p_side"
+  `:loc_err_info->inf_env->ast_pat->infer_st->bool`;;
+cake_declare "infer_ps_side"
+  `:loc_err_info->inf_env->(ast_pat)list->infer_st->bool`;;
+
 let infer_p_side_thm = prove
  (`(!l cenv p st. t_wfs (infer_st_subst st) ==> infer_p_side l cenv p st) /\
    (!l cenv ps st. t_wfs (infer_st_subst st) ==> infer_ps_side l cenv ps
@@ -320,6 +331,16 @@ let infer_p_side_thm = prove
 (* HOL4 inferProgScript.sml:566: ML code, not ported *)
 
 (* HOL4 inferProgScript.sml:568-572: ML code, not ported *)
+
+cake_declare "infer_e_side"
+  `:loc_err_info->inf_env->ast_exp->infer_st->bool`;;
+cake_declare "infer_es_side"
+  `:loc_err_info->inf_env->(ast_exp)list->infer_st->bool`;;
+cake_declare "infer_funs_side"
+  `:loc_err_info->inf_env->(mlstring#mlstring#ast_exp)list->infer_st->bool`;;
+cake_declare "infer_pes_side"
+  `:loc_err_info->inf_env->(ast_pat
+    #ast_exp)list->infer_t->infer_t->infer_st->bool`;;
 
 let infer_e_side_thm = prove
  (`(!l menv e st. t_wfs (infer_st_subst st) ==> infer_e_side l menv e st) /\
@@ -356,6 +377,11 @@ let gen_d_ind_def,gen_d_ind_ind = define_guess
    (gen_ds_ind (CONS x xs) = (gen_d_ind x /\ gen_ds_ind xs))`;;
 
 (* HOL4 inferProgScript.sml:650-653: ML code, not ported *)
+
+cake_declare "infer_d_side"
+  `:inf_env->dec->infer_st->bool`;;
+cake_declare "infer_ds_side"
+  `:inf_env->(dec)list->infer_st->bool`;;
 
 let infer_d_side_thm = prove
  (`(!d ienv s. t_wfs (infer_st_subst s) ==> infer_d_side ienv d s) /\

@@ -1,6 +1,8 @@
 (* ======================================================== *)
 (*  arm8_target: ported from HOL4's
-    compiler/encoders/arm8/arm8_targetScript.sml  *)
+    compiler/encoders/arm8/arm8_targetScript.sml
+    A definition theory, with 18 definitions and 5 theorems.  Needed
+    by 9 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -374,10 +376,117 @@ let arm8_target_def = new_definition
 
 (* HOL4 arm8_targetScript.sml:361-364: ML code, not ported *)
 
-(* HOL4 arm8_targetScript.sml:366-367: a theorem that HOL4 states as the
-   value of an ML expression: arm8_config *)
-(* HOL4 arm8_targetScript.sml:368-369: a theorem that HOL4 states as the
-   value of an ML expression: arm8_asm_ok *)
+(* HOL4 arm8_targetScript.sml:366-367: HOL4 computes this statement *)
+let arm8_config = prove
+ (`asm_config_ISA arm8_config = ARMv8 /\ asm_config_encode arm8_config =
+  arm8_enc /\ (asm_config_big_endian arm8_config <=> F)
+  /\ asm_config_code_alignment arm8_config = 2 /\ asm_config_link_reg
+  arm8_config = SOME 30 /\ asm_config_avoid_regs arm8_config = [18; 26; 31]
+  /\ asm_config_reg_count arm8_config = 32 /\ asm_config_fp_reg_count
+  arm8_config = 0 /\ (asm_config_two_reg_arith arm8_config <=> F)
+  /\ asm_config_valid_imm arm8_config = arm8_target_valid_immediate
+  /\ asm_config_addr_offset arm8_config = (n2w 18446744073709547265,n2w 4350)
+  /\ asm_config_hw_offset arm8_config = (n2w 18446744073709547265,n2w 4350)
+  /\ asm_config_byte_offset arm8_config = (n2w 18446744073709551360,n2w 4095)
+  /\ asm_config_jump_offset arm8_config = (n2w 18446744073575333888,n2w
+  134217727) /\ asm_config_cjump_offset arm8_config = (n2w
+  18446744073708503044,n2w 1048579) /\ asm_config_loc_offset arm8_config =
+  (n2w 18446744071562067968,n2w 2147483647)`,
+  CHEAT_TAC);;
+(* HOL4 arm8_targetScript.sml:368-369: HOL4 computes this statement *)
+let arm8_asm_ok = prove
+ (`(asm_ok (asm_Inst asm_Skip) arm8_config <=> T) /\ (asm_ok (asm_Inst
+  (asm_Const (r:num) (w:64 word))) arm8_config <=> r < 32 /\ ~(r = 18) /\ ~(r
+  = 26) /\ ~(r = 31)) /\ (asm_ok (asm_Inst (asm_Arith (asm_Binop
+  (b:asm_binop) (r1:num) (r2:num) (asm_Reg (r3:num))))) arm8_config <=> (r1 <
+  32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 18)
+  /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ r3 < 32 /\ ~(r3 = 18) /\ ~(r3 = 26) /\ ~(r3
+  = 31)) /\ (asm_ok (asm_Inst (asm_Arith (asm_Binop b r1 r2 (asm_Imm w))))
+  arm8_config <=> (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2
+  < 32 /\ ~(r2 = 18) /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ (b = asm_Xor /\ w =
+  --(n2w 1) \/ arm8_target_valid_immediate (INL b) w)) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_Shift (s:ast_shift) r1 r2 (n:64 asm_reg_imm)))) arm8_config
+  <=> (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2
+  = 18) /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ (match n with asm_Reg r -> r < 32
+  /\ ~(r = 18) /\ ~(r = 26) /\ ~(r = 31) | asm_Imm i -> ((i:64 word) = n2w 0
+  ==> s = Lsl) /\ w2n i < 64)) /\ (asm_ok (asm_Inst (asm_Arith (asm_Div r1 r2
+  r3))) arm8_config <=> (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31))
+  /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ r3 < 32 /\ ~(r3 =
+  18) /\ ~(r3 = 26) /\ ~(r3 = 31)) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_LongMul r1 r2 r3 (r4:num)))) arm8_config <=> (r1 < 32 /\ ~(r1 = 18)
+  /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26)
+  /\ ~(r2 = 31)) /\ (r3 < 32 /\ ~(r3 = 18) /\ ~(r3 = 26) /\ ~(r3 = 31))
+  /\ (r4 < 32 /\ ~(r4 = 18) /\ ~(r4 = 26) /\ ~(r4 = 31)) /\ ~(r1 = r3)
+  /\ ~(r1 = r4)) /\ (asm_ok (asm_Inst (asm_Arith (asm_LongDiv r1 r2 r3 r4
+  (r5:num)))) arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_AddCarry r1 r2 r3 r4))) arm8_config <=> (r1 < 32 /\ ~(r1 = 18) /\ ~(r1
+  = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26) /\ ~(r2 = 31))
+  /\ (r3 < 32 /\ ~(r3 = 18) /\ ~(r3 = 26) /\ ~(r3 = 31)) /\ r4 < 32 /\ ~(r4 =
+  18) /\ ~(r4 = 26) /\ ~(r4 = 31)) /\ (asm_ok (asm_Inst (asm_Arith
+  (asm_AddOverflow r1 r2 r3 r4))) arm8_config <=> (r1 < 32 /\ ~(r1 = 18)
+  /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26)
+  /\ ~(r2 = 31)) /\ (r3 < 32 /\ ~(r3 = 18) /\ ~(r3 = 26) /\ ~(r3 = 31)) /\ r4
+  < 32 /\ ~(r4 = 18) /\ ~(r4 = 26) /\ ~(r4 = 31)) /\ (asm_ok (asm_Inst
+  (asm_Arith (asm_SubOverflow r1 r2 r3 r4))) arm8_config <=> (r1 < 32 /\ ~(r1
+  = 18) /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26)
+  /\ ~(r2 = 31)) /\ (r3 < 32 /\ ~(r3 = 18) /\ ~(r3 = 26) /\ ~(r3 = 31)) /\ r4
+  < 32 /\ ~(r4 = 18) /\ ~(r4 = 26) /\ ~(r4 = 31)) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Load r1 (Addr r2 w))) arm8_config <=> (r1 < 32 /\ ~(r1 = 18)
+  /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26)
+  /\ ~(r2 = 31)) /\ n2w 18446744073709547265 <= w /\ w <= n2w 4350)
+  /\ (asm_ok (asm_Inst (asm_Mem asm_Load8 r1 (Addr r2 w))) arm8_config <=>
+  (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 =
+  18) /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ n2w 18446744073709551360 <= w /\ w <=
+  n2w 4095) /\ (asm_ok (asm_Inst (asm_Mem asm_Load16 r1 (Addr r2 w)))
+  arm8_config <=> (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2
+  < 32 /\ ~(r2 = 18) /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ n2w 18446744073709547265
+  <= w /\ w <= n2w 4350) /\ (asm_ok (asm_Inst (asm_Mem asm_Load32 r1 (Addr r2
+  w))) arm8_config <=> (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31))
+  /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ n2w
+  18446744073709547265 <= w /\ w <= n2w 4350) /\ (asm_ok (asm_Inst (asm_Mem
+  asm_Store r1 (Addr r2 w))) arm8_config <=> (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 =
+  26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26) /\ ~(r2 = 31))
+  /\ n2w 18446744073709547265 <= w /\ w <= n2w 4350) /\ (asm_ok (asm_Inst
+  (asm_Mem asm_Store8 r1 (Addr r2 w))) arm8_config <=> (r1 < 32 /\ ~(r1 = 18)
+  /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26)
+  /\ ~(r2 = 31)) /\ n2w 18446744073709551360 <= w /\ w <= n2w 4095)
+  /\ (asm_ok (asm_Inst (asm_Mem asm_Store16 r1 (Addr r2 w))) arm8_config <=>
+  (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2 < 32 /\ ~(r2 =
+  18) /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ n2w 18446744073709547265 <= w /\ w <=
+  n2w 4350) /\ (asm_ok (asm_Inst (asm_Mem asm_Store32 r1 (Addr r2 w)))
+  arm8_config <=> (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31)) /\ (r2
+  < 32 /\ ~(r2 = 18) /\ ~(r2 = 26) /\ ~(r2 = 31)) /\ n2w 18446744073709547265
+  <= w /\ w <= n2w 4350) /\ (asm_ok (asm_Inst (asm_FP (FPLess r (d1:num)
+  (d2:num)))) arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPLessEqual r
+  d1 d2))) arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPEqual r d1
+  d2))) arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPMov d1 d2)))
+  arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPMovToReg r1 r2
+  (d:num)))) arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPMovFromReg d
+  r1 r2))) arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPToInt r d)))
+  arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPFromInt d r)))
+  arm8_config <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPAbs d1 d2))) arm8_config
+  <=> F) /\ (asm_ok (asm_Inst (asm_FP (FPNeg d1 d2))) arm8_config <=> F)
+  /\ (asm_ok (asm_Inst (asm_FP (FPSqrt d1 d2))) arm8_config <=> F) /\ (asm_ok
+  (asm_Inst (asm_FP (FPAdd d1 d2 (d3:num)))) arm8_config <=> F) /\ (asm_ok
+  (asm_Inst (asm_FP (FPSub d1 d2 d3))) arm8_config <=> F) /\ (asm_ok
+  (asm_Inst (asm_FP (FPMul d1 d2 d3))) arm8_config <=> F) /\ (asm_ok
+  (asm_Inst (asm_FP (FPDiv d1 d2 d3))) arm8_config <=> F) /\ (asm_ok
+  (asm_Inst (asm_FP (FPFma d1 d2 d3))) arm8_config <=> F) /\ (asm_ok
+  (asm_Jump w) arm8_config <=> n2w 18446744073575333888 <= w /\ w <= n2w
+  134217727 /\ alignment_aligned 2 w) /\ (asm_ok (asm_JumpCmp (x:cmp) r1
+  (asm_Reg r2) w) arm8_config <=> (n2w 18446744073708503044 <= w /\ w <= n2w
+  1048579 /\ alignment_aligned 2 w) /\ (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26)
+  /\ ~(r1 = 31)) /\ r2 < 32 /\ ~(r2 = 18) /\ ~(r2 = 26) /\ ~(r2 = 31))
+  /\ (asm_ok (asm_JumpCmp x r1 (asm_Imm i) w) arm8_config <=> (n2w
+  18446744073708503044 <= w /\ w <= n2w 1048579 /\ alignment_aligned 2 w)
+  /\ (r1 < 32 /\ ~(r1 = 18) /\ ~(r1 = 26) /\ ~(r1 = 31))
+  /\ arm8_target_valid_immediate (INR x) i) /\ (asm_ok (asm_Call (r6:64
+  word)) arm8_config <=> n2w 18446744073575333888 <= r6 /\ r6 <= n2w
+  134217727 /\ alignment_aligned 2 r6) /\ (asm_ok (asm_JumpReg r) arm8_config
+  <=> r < 32 /\ ~(r = 18) /\ ~(r = 26) /\ ~(r = 31)) /\ (asm_ok (asm_Loc r w)
+  arm8_config <=> (r < 32 /\ ~(r = 18) /\ ~(r = 26) /\ ~(r = 31)) /\ n2w
+  18446744071562067968 <= w /\ w <= n2w 2147483647 /\ alignment_aligned 2 w)`,
+  CHEAT_TAC);;
 
 (* lemmas used in bootstrap translation *)
 

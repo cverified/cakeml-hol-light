@@ -20,6 +20,8 @@ needs "translator/ml_translator.ml";;
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "num_list_enc_dec"
   ["misc"; "ml_translator"; "namespace"];;
+
+let _ = do_list hide_constant ["enc"];;
 (* HOL4 ancestors outside the port: integer *)
 
 (* definitions of what good enc/dec functions are *)
@@ -538,6 +540,10 @@ let rev_nums_to_chars_thm = prove
  (`!ns res. rev_nums_to_chars ns res = APPEND (nums_to_chars (REVERSE ns))
   res`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["enc"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

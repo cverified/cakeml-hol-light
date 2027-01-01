@@ -26,7 +26,7 @@ needs "semantics/ffi/ffi.ml";;
 let _ = cake_theory "stackProps"
   ["backendProps"; "stackSem"; "stack_names"];;
 
-let _ = do_list hide_constant ["exps"];;
+let _ = do_list hide_constant ["enc"; "exps"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
@@ -572,8 +572,8 @@ let stackProps_evaluate_add_clock = prove
 
 (* with_clock_ffi *)
 let stackProps_with_clock_ffi = prove
- (`state_ffi
-      (state_clock_fupd (K k) s) = state_ffi s`,
+ (`stackSem_state_ffi (stackSem_state_clock_fupd (K k) s) =
+   stackSem_state_ffi s`,
   CHEAT_TAC);;
 
 (* evaluate_add_clock_io_events_mono *)
@@ -1168,7 +1168,8 @@ let no_shmemop_def,no_shmemop_ind = define_wf
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["exps"];;
+  ["enc";
+   "exps"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

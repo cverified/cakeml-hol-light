@@ -2,7 +2,7 @@
 (*  cmlPEG: ported from HOL4's
     compiler/parsing/cmlPEGScript.sml
     A definition theory, with 25 definitions and 17 theorems.
-    Needed by 10 files of the port.  *)
+    Needed by 9 files of the port.  *)
 (* ======================================================== *)
 
 (*

@@ -2,7 +2,7 @@
 (*  asmProps: ported from HOL4's
     compiler/encoders/asm/asmPropsScript.sml
     A proof theory about asm.ml, with 9 definitions, 1 datatype and
-    31 theorems.  Needed by 12 files of the port.  *)
+    31 theorems.  Needed by 17 files of the port.  *)
 (* ======================================================== *)
 
 (*

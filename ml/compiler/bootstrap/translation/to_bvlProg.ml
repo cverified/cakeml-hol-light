@@ -10,6 +10,8 @@
 *)
 
 needs "compiler/backend/backend.ml";;
+needs "compiler/backend/bvl.ml";;
+needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_letop.ml";;
 needs "compiler/bootstrap/translation/to_closProg.ml";;
 needs "translator/ml_translator.ml";;
@@ -107,6 +109,9 @@ add_simp to_bvlProg_same_type_def;;
 (* HOL4 to_bvlProgScript.sml:179-182: ML code, not ported *)
 (* HOL4 to_bvlProgScript.sml:183: code that the source has in a comment *)
 (* HOL4 to_bvlProgScript.sml:184: ML code, not ported *)
+
+cake_declare "bvl_const_smartop2_side"
+  `:clos_op#bvl_exp#bvl_exp->bool`;;
 
 let bvl_const_smartop2_size = prove
  (`bvl_const_smartop2_side v = T`,

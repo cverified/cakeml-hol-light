@@ -26,8 +26,6 @@ needs "semantics/semanticPrimitives.ml";;
 let _ = cake_theory "flatProps"
   ["ast"; "evaluateProps"; "flatLang"; "flatSem"; "semanticPrimitivesProps"];;
 
-let _ = do_list hide_constant ["C"];;
-
 let ctor_same_type_OPTREL = prove
  (`!c1 c2. flatSem_ctor_same_type c1 c2 <=> OPTREL (inv_image (=) SND) c1 c2`,
   CHEAT_TAC);;
@@ -837,10 +835,6 @@ add_simp no_Mat_decs_def;;
 let mk_flat_install_conf_def = new_definition
   `flatProps_mk_flat_install_conf cc co =
      (mk_install_config cc co:'c install_config)`;;
-
-(* and the names it reads as variables are constants again *)
-let _ = do_list unhide_constant
-  ["C"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

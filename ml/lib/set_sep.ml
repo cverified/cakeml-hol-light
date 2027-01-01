@@ -2,7 +2,7 @@
 (*  set_sep: ported from HOL4's
     examples/machine-code/hoare-triple/set_sepScript.sml
     A HOL4 library theory, of which the port has the definitions and
-    18 theorems that CakeML needs.  Needed by 47 files of the port.  *)
+    18 theorems that CakeML needs.  Needed by 52 files of the port.  *)
 (* ======================================================== *)
 
 (* this file needs nothing of the port *)

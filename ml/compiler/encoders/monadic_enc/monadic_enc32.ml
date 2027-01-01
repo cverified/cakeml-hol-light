@@ -21,6 +21,8 @@ needs "translator/monadic/monad_base/ml_monadBase.ml";;
 let _ = cake_theory "monadic_enc32"
   ["asm"; "lab_to_target"; "ml_monadBase"; "monadic_enc"];;
 
+let _ = do_list hide_constant ["enc"];;
+
 (* Data type for the exceptions *)
 let state_exn_32_INDUCT,state_exn_32_RECURSION = define_datatype
   "state_exn_32 =
@@ -276,6 +278,10 @@ let enc_secs_32_correct = prove
  (`enc_secs_32 enc n xs =
    (lab_to_target_enc_sec_list enc xs)`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["enc"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

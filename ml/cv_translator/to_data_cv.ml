@@ -954,9 +954,6 @@ let closLang_has_install_pre = prove
 
 (* HOL4 to_data_cvScript.sml:899: ML code, not ported *)
 
-(* the clauses in 5 quotations: es is (exp list) and (_)list; fs is (_#_)list
-   and (_)list; funs is ((num # exp) list) and (_)list; t is tra, mlstring
-   and (mlstring list), which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE (\x. match x with INL (n,_,_) -> n
                                    | INR (INL (n,_,_)) -> n
@@ -964,56 +961,56 @@ let closLang_has_install_pre = prove
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 let intro_multi_alt_def,intro_multi_alt_ind = define_guess_clauses
-  [`(intro_multi_alt 0 max_app exp = (clos_Var (backend_common_SourceLoc 0 0
-    0 0) 0)) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Var t n) = (clos_Var t n)) /\
-    (intro_multi_alt (SUC ck) max_app (clos_If t e1 e2 e3) =
+  [`intro_multi_alt 0 max_app exp = (clos_Var (backend_common_SourceLoc 0 0
+    0 0) 0)`;
+   `intro_multi_alt (SUC ck) max_app (clos_Var t n) = (clos_Var t n)`;
+   `intro_multi_alt (SUC ck) max_app (clos_If t e1 e2 e3) =
        (clos_If t ((intro_multi_alt ck max_app (e1)))
              ((intro_multi_alt ck max_app (e2)))
-             ((intro_multi_alt ck max_app (e3))))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Let t es e) =
+             ((intro_multi_alt ck max_app (e3))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Let t es e) =
         (clos_Let t (intro_multis_alt ck max_app es) ((intro_multi_alt
-            ck max_app (e))))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Raise t e) =
-        (clos_Raise t ((intro_multi_alt ck max_app (e))))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Handle t e1 e2) =
+            ck max_app (e))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Raise t e) =
+        (clos_Raise t ((intro_multi_alt ck max_app (e))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Handle t e1 e2) =
         (clos_Handle t ((intro_multi_alt ck max_app (e1)))
-            ((intro_multi_alt ck max_app (e2))))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Tick t e) =
-        (clos_Tick t ((intro_multi_alt ck max_app (e))))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Call t ticks n es) =
-        (clos_Call t ticks n (intro_multis_alt ck max_app es))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_App t NONE e es) =
+            ((intro_multi_alt ck max_app (e2))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Tick t e) =
+        (clos_Tick t ((intro_multi_alt ck max_app (e))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Call t ticks n es) =
+        (clos_Call t ticks n (intro_multis_alt ck max_app es))`;
+   `intro_multi_alt (SUC ck) max_app (clos_App t NONE e es) =
         let (es',e') = collect_apps max_app es e in
           (clos_App t NONE ((intro_multi_alt ck max_app (e')))
-              (intro_multis_alt ck max_app es'))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_App t (SOME l) e es) =
+              (intro_multis_alt ck max_app es'))`;
+   `intro_multi_alt (SUC ck) max_app (clos_App t (SOME l) e es) =
         (clos_App t (SOME l) ((intro_multi_alt ck max_app (e)))
-            (intro_multis_alt ck max_app es)))`;
-   `(intro_multi_alt (SUC ck) max_app (clos_Fn t NONE NONE num_args e) =
+            (intro_multis_alt ck max_app es))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Fn t NONE NONE num_args e) =
         let (num_args',e') = collect_args max_app num_args e in
           (clos_Fn t NONE NONE num_args' ((intro_multi_alt ck max_app
-              (e'))))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Fn t loc fvs num_args e) =
+              (e'))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Fn t loc fvs num_args e) =
           (clos_Fn t loc fvs num_args ((intro_multi_alt ck max_app
-              (e)))))`;
-   `(intro_multi_alt (SUC ck) max_app (clos_Letrec t NONE NONE funs e) =
+              (e))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Letrec t NONE NONE funs e) =
         (clos_Letrec t NONE NONE (intro_multi_collect_alt ck max_app funs)
-                ((intro_multi_alt ck max_app (e))))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Letrec t (SOME loc) fvs funs e) =
+                ((intro_multi_alt ck max_app (e))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Letrec t (SOME loc) fvs funs e) =
          (clos_Letrec t (SOME loc) fvs funs ((intro_multi_alt ck
-             max_app (e))))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Letrec t NONE (SOME fvs) funs e) =
+             max_app (e))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Letrec t NONE (SOME fvs) funs e) =
          (clos_Letrec t NONE (SOME fvs) funs ((intro_multi_alt ck
-             max_app (e)))))`;
-   `(intro_multi_alt (SUC ck) max_app (clos_Op t op es) =
-        (clos_Op t op (intro_multis_alt ck max_app es))) /\
-    (intro_multis_alt 0 max_app _ = []) /\
-    (intro_multis_alt (SUC ck) max_app [] = []) /\
-    (intro_multis_alt (SUC ck) max_app (CONS e1 es) = CONS (intro_multi_alt
-    ck max_app e1) (intro_multis_alt ck max_app es)) /\
-    (intro_multi_collect_alt 0 max_app _ = []) /\
-    (intro_multi_collect_alt (SUC ck) max_app [] = [])`;
+             max_app (e))))`;
+   `intro_multi_alt (SUC ck) max_app (clos_Op t op es) =
+        (clos_Op t op (intro_multis_alt ck max_app es))`;
+   `intro_multis_alt 0 max_app _ = []`;
+   `intro_multis_alt (SUC ck) max_app [] = []`;
+   `intro_multis_alt (SUC ck) max_app (CONS e1 es) = CONS (intro_multi_alt
+    ck max_app e1) (intro_multis_alt ck max_app es)`;
+   `intro_multi_collect_alt 0 max_app _ = []`;
+   `intro_multi_collect_alt (SUC ck) max_app [] = []`;
    `intro_multi_collect_alt (SUC ck) max_app (CONS (num_args,e) fs) =
        let (num_args',e') = collect_args max_app num_args e in
          (CONS (num_args',intro_multi_alt ck max_app e')

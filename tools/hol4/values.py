@@ -50,13 +50,18 @@ def main():
   if os.path.exists(T + 'printed.txt'):
     for l in open(T + 'printed.txt'):
       if l.strip(): printed.setdefault(l.split()[0], []).append(l.split()[1])
+  # a statement that is there is printed again: the port has no
+  # pointer for it any more, and this printer may have changed
+  old = {}
+  for thy, n in out: old.setdefault(thy, []).append(n)
   for a, _, fs in sorted(os.walk(sys.argv[1])):
     for f in sorted(fs):
       if not f.endswith('.ml'): continue
       thy = f[:-3]
       ns = PTR.findall(re.sub(r'\s+', ' ',
                               open(os.path.join(a, f)).read()))
-      ns += printed.get(thy, [])
+      ns += printed.get(thy, []) + old.get(thy, [])
+      ns = list(dict.fromkeys(ns))
       if not ns: continue
       if not os.path.exists(totext.C + 'tmp/hol4/%s.txt' % thy):
         nodump.add(thy); continue
