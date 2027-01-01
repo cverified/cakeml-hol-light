@@ -8,7 +8,11 @@
    no variable of the block has it.  A record field f is there as
    fld_f (and its update as fld_f_fupd), and what it means is the
    theory and the record, thy$rec.  Only names that more than one
-   theory has are written, because the others need no answer."""
+   theory has are written, because the others need no answer.
+
+   HOL4 has a case split as the case constant of the type and not as
+   its patterns, so the constructors of every type that a block splits
+   on count as names of the block."""
 import collections, glob, os, re, sys
 
 T = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -19,6 +23,24 @@ REC = re.compile(r'recordtype\.(\w+)\.seldef\.(.*)$')
 SUF = re.compile(r'_(rules|cases|strongind|ind|def)$')
 
 
+ALIAS = re.compile(
+  r"""^Overload\s+"?([A-Za-z_][\w']*)"?\s*(?:\[[^]]*\])?\s*="""
+  r"""\s*(?:\u201c|``)\s*\(?\$?(?:\w+\$)?([A-Za-z_][\w']*)"""
+  r"""\s*(?::[^`\u201d]*)?\)?\s*(?:\u201d|``)""", re.M)
+
+
+def aliases():
+  """the names that the sources overload with one constant: the name ->
+     the constants"""
+  out = collections.defaultdict(set)
+  for a, _, fs in os.walk(C + 'cakeml-src'):
+    for f in fs:
+      if not f.endswith('Script.sml'): continue
+      for n, c in ALIAS.findall(open(os.path.join(a, f)).read()):
+        if n != c: out[n].add(c)
+  return out
+
+
 def main():
   sys.path.insert(0, C + 'tools')
   import db as dbmod
@@ -27,25 +49,47 @@ def main():
   varsof = collections.defaultdict(set)
   owners = collections.defaultdict(set)
   rows = []
+  cons = {}          # (theory, type) -> its constructors
   for f in glob.glob(C + 'tmp/hol4/*.txt'):
     for l in open(f, encoding='ascii'):
       thy, n, k, t = l.rstrip('\n').split('\t', 3)
-      if k == 'type': continue
+      if k == 'type':
+        cons[thy, n] = re.findall(r'\(K (\S+) "([^"]*)"\)', t)
+        continue
       if thy not in port: continue
       cs = set(CON.findall(t))
       rows.append((thy, n, cs))
       varsof[thy, n] = set(VAR.findall(t))
       for a, c in cs: owners[c].add(a)
+  unknown = collections.Counter()
   for thy, n, cs in rows:
+    skip = False
+    for a, c in list(cs):
+      if not c.endswith('_CASE'): continue
+      if (a, c[:-5]) in cons: cs |= set(cons[a, c[:-5]])
+      elif a in port: skip = True; unknown[a + '$' + c] += 1
+    if skip: continue
     for key in {n, SUF.sub('', n)}:
       e = blocks.setdefault((thy, key), collections.defaultdict(set))
       for a, c in cs:
         m = REC.match(c)
         if m: e['fld_' + m.group(2)].add(a + '$' + m.group(1))
-        else: e[c].add(a if a in port else '*lib*')
+        # (the Num of HOL4's cv is another than integer's, and the
+        # port has both)
+        else: e[c].add(a if a in port else
+                       a if a == 'cv' else '*lib*')
       varsof[thy, key] |= varsof[thy, n]
   out = []
+  al = aliases()
   for (thy, n), e in blocks.items():
+    # a name that is no constant here and is overloaded with one that
+    # is: the constant is said with its theory
+    for x, cs in al.items():
+      if x in e or x in varsof[thy, n]: continue
+      ts = {(t, c) for c in cs for t in e.get(c, ())}
+      if len(ts) == 1:
+        t, c = min(ts)
+        if t != '*lib*': out.append((thy, n, x, t + '$' + c))
     for c, ts in e.items():
       if len(ts) != 1 or c in varsof[thy, n]: continue
       if not c.startswith('fld_') and len(owners[c]) < 2: continue
@@ -53,6 +97,7 @@ def main():
       out.append((thy, n, c, min(ts)))
   with open(T + 'names.txt', 'w') as g:
     for r in sorted(out): g.write('\t'.join(r) + '\n')
+  if unknown: print('types not dumped:', unknown.most_common(5))
   print('%d names of %d blocks, %d theories' %
         (len(out), len({r[:2] for r in out}), len({r[0] for r in out})))
 

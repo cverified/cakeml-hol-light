@@ -3183,7 +3183,8 @@ class Porter:
        the arguments that are there, and of those the one that
        comes last among the ones in scope, which is the one HOL4's
        overload resolution takes"""
-    if getattr(nm, 'thy', None) not in (None, '*lib*'): return nm.thy
+    if getattr(nm, 'thy', None) not in (None, '*lib*'):
+      return nm.thy.split('$')[0]
     t, n = nm.split('$') if '$' in nm else (None, nm)
     # with CONDBG=<name> the two overrides that decide before
     # anything else say what they have, which is how an entry

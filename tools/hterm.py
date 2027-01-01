@@ -1609,8 +1609,17 @@ class Ctx:
        own where it gave none"""
     n2 = str(n)
     if n.thy == '*lib*': return self.libcand.get(n2)
+    # an overload of a constant of another name
+    if '$' in n.thy:
+      t, c = n.thy.split('$')
+      return self.names.get((t, c), self.names.get(c, c)
+                            if t == self.thy else c)
     r = self.names.get((n.thy, n2))
     if r is None and n.thy == self.thy: r = self.names.get(n2)
+    # the size and the case constant of a datatype are called after
+    # the type, and the rules of the name below know how
+    if r is None and re.search('_(size|CASE)$', n2):
+      return self.size_name(n2, n.thy) or self.case_name(n2, n.thy)
     return r or n2
 
   def tyname(self, n):
