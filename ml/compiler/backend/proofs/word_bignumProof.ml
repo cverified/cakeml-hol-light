@@ -1213,8 +1213,47 @@ let word_bignumProof_code_subset_refl = prove
 
 (* HOL4 word_bignumProofScript.sml:2287: ML code, not ported *)
 
-(* HOL4 word_bignumProofScript.sml:2289-2333: a theorem that HOL4 states as
-   the value of an ML expression: evaluate_mc_iop *)
+(* HOL4 word_bignumProofScript.sml:2289-2333: HOL4 computes this statement *)
+let evaluate_mc_iop = prove
+ (`!(i1:int) (i2:int) (l':num) (frame:('a word#'a word_loc->bool)->bool)
+  (zs:('a word) list) (t:('a,'c,'d)wordSem_state) (ret_val:'a word_loc)
+  (n:num) (l:num) (iop:mw_op) (p1:'a word_prog) (l1:num) (i':num) (cs:num#('a
+  mini#num#'a word_prog) list). word_bignumProof_state_rel
+  (word_bignumProof_state_regs_fupd (K (FEMPTY |+ (0,mc_header (i2mw i1)) |+
+  (1,mc_header (i2mw i2)) |+ (3,int_op_rep iop)))
+  (word_bignumProof_state_arrays_fupd (K (UPDATE word_bignum_In1 (SND (i2mw
+  i1)) (UPDATE word_bignum_In2 (SND (i2mw i2)) (K zs))))
+  (word_bignumProof_state_clock_fupd (K l) ARB))) t cs t frame ==> (iop =
+  multiword_Div \/ iop = multiword_Mod ==> ~(i2 = &0)) ==>
+  word_bignum_compile n l' 1 (n + 1,[]) mc_iop_code = (p1,l1,i',cs) ==>
+  wordSem_get_var 0 t = SOME ret_val ==> (mc_header (i2mw i2) = n2w 0 <=> SND
+  (i2mw i2) = []) ==> (mc_header (i2mw i1) = n2w 0 <=> SND (i2mw i1) = [])
+  ==> mc_div_max (SND (i2mw i1)) (SND (i2mw i2)) zs + 2 * LENGTH zs + 2 <= l
+  ==> LENGTH (SND (i2mw i1)) + LENGTH (SND (i2mw i2)) < LENGTH zs ==> 3 <
+  dimindex (:'a) ==> LENGTH zs < dimword (:'a) DIV 2 ==> ~(iop =
+  multiword_Lt) ==> ~(iop = multiword_Eq) ==> ~(iop = multiword_Dec) ==>
+  good_dimindex (:'a) ==> (?(zs1:('a word) list) (l2:num)
+  (t2:('a,'c,'d)wordSem_state). mc_iop (l,mc_header (i2mw i1),mc_header (i2mw
+  i2),int_op_rep iop,SND (i2mw i1),SND (i2mw i2),zs) = (l2,mc_header (i2mw
+  (multiword_int_op iop i1 i2)),SND (i2mw i1),SND (i2mw i2),APPEND (SND (i2mw
+  (multiword_int_op iop i1 i2))) zs1) /\ LENGTH (APPEND (SND (i2mw
+  (multiword_int_op iop i1 i2))) zs1) = LENGTH zs /\ l <= l2 + mc_div_max
+  (SND (i2mw i1)) (SND (i2mw i2)) zs + 2 * LENGTH zs + 2 /\ wordSem_evaluate
+  (word_Seq p1 (word_Return 0 [0]),t) = wordSem_evaluate (word_Return 0
+  [0],t2) /\ 0 < i' /\ wordSem_state_stack t2 = wordSem_state_stack t
+  /\ wordSem_get_var 0 t2 = SOME ret_val /\ word_bignumProof_state_rel
+  (delete_vars [21; 17; 15; 14; 16; 19; 18; 20; 6; 13; 4; 11; 8; 12; 9; 7; 2;
+  3; 1; 0] (clock_write l2 (reg_write 10 (SOME (mc_header (i2mw
+  (multiword_int_op iop i1 i2)))) (array_write word_bignum_In1 (SND (i2mw
+  i1)) (array_write word_bignum_In2 (SND (i2mw i2)) (array_write
+  word_bignum_Out (APPEND (SND (i2mw (multiword_int_op iop i1 i2))) zs1)
+  (word_bignumProof_state_regs_fupd (K (FEMPTY |+ (0,mc_header (i2mw i1)) |+
+  (1,mc_header (i2mw i2)) |+ (3,int_op_rep iop)))
+  (word_bignumProof_state_arrays_fupd (K (UPDATE word_bignum_In1 (SND (i2mw
+  i1)) (UPDATE word_bignum_In2 (SND (i2mw i2)) (K zs))))
+  (word_bignumProof_state_clock_fupd (K l) ARB))))))))) t2 cs t frame
+  /\ wordSem_state_code t2 = wordSem_state_code t)`,
+  CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

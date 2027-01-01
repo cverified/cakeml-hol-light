@@ -62,8 +62,16 @@ let lift_lets_mod_local = prove
   CHEAT_TAC);;
 add_simp lift_lets_mod_local;;
 
-(* HOL4 source_letProofScript.sml:105-107: a theorem that HOL4 states as the
-   value of an ML expression: evaluate_lift_start *)
+(* HOL4 source_letProofScript.sml:105-107: HOL4 computes this statement *)
+(* [local] *)
+let evaluate_lift_start = prove
+ (`!(d:dec) (s:'a semanticPrimitives_state) (env:semanticPrimitives_v
+  sem_env) (s2:'a semanticPrimitives_state) (res:(semanticPrimitives_v
+  sem_env,semanticPrimitives_v)semanticPrimitives_result) (ds1:dec list)
+  (ds2:dec). evaluate_evaluate_decs s env [d] = (s2,res) /\ ~(res = Rerr
+  (Rabort Rtype_error)) /\ lift_lets [] d = SOME (ds1,ds2) ==>
+  evaluate_evaluate_decs s env [Dlocal ds1 [ds2]] = (s2,res)`,
+  CHEAT_TAC);;
 
 (* compile_decs_correct *)
 let source_letProof_compile_decs_correct = prove

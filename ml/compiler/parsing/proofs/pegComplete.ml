@@ -107,8 +107,15 @@ let peg_eval_tok_CONS_NONE = prove
   CHEAT_TAC);;
 add_simp peg_eval_tok_CONS_NONE;;
 
-(* HOL4 pegCompleteScript.sml:153-155: a theorem that HOL4 states as the
-   value of an ML expression: peg_eval_tok *)
+(* HOL4 pegCompleteScript.sml:153-155: HOL4 computes this statement *)
+let peg_eval_tok = prove
+ (`peg_eval (G:('a,'b,'c,'d)peg) ((i0:('a#locs) list),peg_tok (P:'a->bool)
+  (f:'a#locs->'c)) (r:(('a#locs) list,'c,'d)pegresult) <=> (?(p_1:'a)
+  (p_2:locs) (t:('a#locs) list). i0 = CONS (p_1,p_2) t /\ r = peg_Success t
+  (f (p_1,p_2)) NONE /\ P p_1) \/ (?(p_1:'a) (p_2:locs) (t:('a#locs) list).
+  i0 = CONS (p_1,p_2) t /\ r = peg_Failure p_2 (peg_tokFALSE G) /\ ~(P p_1))
+  \/ i0 = [] /\ r = peg_Failure (Locs EOFpt EOFpt) (peg_tokEOF G)`,
+  CHEAT_TAC);;
 
 let peg_eval_tok_NIL = prove
  (`peg_eval G ([],peg_tok P f) r <=> r = peg_Failure (Locs EOFpt EOFpt)
@@ -144,8 +151,13 @@ let ptree_head_eq_tok0 = prove
  (`(ptree_head pt = grammar_TOK tk) <=> (?l. pt = Lf (grammar_TOK tk,l))`,
   CHEAT_TAC);;
 
-(* HOL4 pegCompleteScript.sml:197-199: a theorem that HOL4 states as the
-   value of an ML expression: ptree_head_eq_tok *)
+(* HOL4 pegCompleteScript.sml:197-199: HOL4 computes this statement *)
+let ptree_head_eq_tok = prove
+ (`(ptree_head (pt:('a,'b,'c)parsetree) = grammar_TOK (tk:'a) <=> (?(l:'c).
+  pt = Lf (grammar_TOK tk,l))) /\ (grammar_TOK tk = ptree_head pt <=>
+  (?(l:'c). pt = Lf (grammar_TOK tk,l)))`,
+  CHEAT_TAC);;
+add_simp ptree_head_eq_tok;;
 
 (* HOL4 pegCompleteScript.sml:201-203: ML code, not ported *)
 
@@ -173,8 +185,25 @@ let peg_respects_firstSets = prove
 
 (* HOL4 pegCompleteScript.sml:263-265: ML code, not ported *)
 
-(* HOL4 pegCompleteScript.sml:267-269: a theorem that HOL4 states as the
-   value of an ML expression: peg_respects_firstSets_rwt *)
+(* fFAIL1, which the next block uses, is made by ML code of the source; no
+   theorem of HOL4 is its definition *)
+cake_declare "fFAIL1"
+  `:MMLnonT+num->(tokens_token#locs) list->tokens_token->locs->locs`;;
+
+(* fFAIL2, which the next block uses, is made by ML code of the source; no
+   theorem of HOL4 is its definition *)
+cake_declare "fFAIL2"
+  `:MMLnonT+num->(tokens_token#locs) list->tokens_token->locs->char list`;;
+
+(* HOL4 pegCompleteScript.sml:267-269: HOL4 computes this statement *)
+let peg_respects_firstSets_rwt = prove
+ (`~((t:tokens_token) IN firstSet cmlG [grammar_NT (N:MMLnonT+num)])
+  /\ ~(peg0 cmlPEG (peg_nt N I)) /\ peg_nt N I IN Gexprs cmlPEG ==>
+  (!(sr':((tokens_token#locs) list,((tokens_token,MMLnonT,locs)parsetree)
+  list,char list)pegresult). peg_eval cmlPEG (CONS (t,(l:locs))
+  (i0:(tokens_token#locs) list),peg_nt N I) sr' <=> sr' = peg_Failure (fFAIL1
+  N i0 t l) (fFAIL2 N i0 t l))`,
+  CHEAT_TAC);;
 
 let peg_eval_NIL_NT = prove
  (`peg_eval cmlPEG ([],peg_nt N I) (peg_Success i r eo) ==>
@@ -898,8 +927,13 @@ let nConstructorName_input_monotone = prove
      (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
-(* HOL4 pegCompleteScript.sml:1030-1032: a theorem that HOL4 states as the
-   value of an ML expression: peg_eval_NT_NONE *)
+(* HOL4 pegCompleteScript.sml:1030-1032: HOL4 computes this statement *)
+let peg_eval_NT_NONE = prove
+ (`peg_eval cmlPEG ((i0:(tokens_token#locs) list),peg_nt (INL (n:MMLnonT)) I)
+  (peg_Failure (fl:locs) (fe:char list)) <=> INL n IN FDOM (peg_rules cmlPEG)
+  /\ peg_eval cmlPEG (i0,FAPPLY (peg_rules cmlPEG) (INL n)) (peg_Failure fl
+  fe)`,
+  CHEAT_TAC);;
 
 let nConstructorName_NONE_input_monotone = prove
  (`peg_eval cmlPEG (CONS (tk,l) i,peg_nt ((INL:MMLnonT->MMLnonT+num)
@@ -938,8 +972,16 @@ let nUQTyOp_input_monotone = prove
      nUQTyOp) I) (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
-(* HOL4 pegCompleteScript.sml:1085-1086: a theorem that HOL4 states as the
-   value of an ML expression: nUQTyOp_input_monotone' *)
+(* HOL4 pegCompleteScript.sml:1085-1086: HOL4 computes this statement *)
+let nUQTyOp_input_monotone' = prove
+ (`peg_eval cmlPEG ((i0:(tokens_token#locs) list),peg_nt (INL nUQTyOp) I)
+  (peg_Success (i:(tokens_token#locs) list)
+  (r:((tokens_token,MMLnonT,locs)parsetree) list) (eo:(locs#char list)
+  option)) ==> (!(sr':((tokens_token#locs)
+  list,((tokens_token,MMLnonT,locs)parsetree) list,char list)pegresult).
+  peg_eval cmlPEG (APPEND i0 (sfx:(tokens_token#locs) list),peg_nt (INL
+  nUQTyOp) I) sr' <=> sr' = peg_Success (APPEND i sfx) r eo)`,
+  CHEAT_TAC);;
 
 let nTyOp_input_monotone = prove
  (`peg_eval cmlPEG (i0,peg_nt ((INL:MMLnonT->MMLnonT+num) nTyOp) I)
@@ -948,8 +990,16 @@ let nTyOp_input_monotone = prove
      nTyOp) I) (peg_Success (APPEND i sfx) r eo)`,
   CHEAT_TAC);;
 
-(* HOL4 pegCompleteScript.sml:1102-1103: a theorem that HOL4 states as the
-   value of an ML expression: nTyOp_input_monotone' *)
+(* HOL4 pegCompleteScript.sml:1102-1103: HOL4 computes this statement *)
+let nTyOp_input_monotone' = prove
+ (`peg_eval cmlPEG ((i0:(tokens_token#locs) list),peg_nt (INL nTyOp) I)
+  (peg_Success (i:(tokens_token#locs) list)
+  (r:((tokens_token,MMLnonT,locs)parsetree) list) (eo:(locs#char list)
+  option)) ==> (!(sr':((tokens_token#locs)
+  list,((tokens_token,MMLnonT,locs)parsetree) list,char list)pegresult).
+  peg_eval cmlPEG (APPEND i0 (sfx:(tokens_token#locs) list),peg_nt (INL
+  nTyOp) I) sr' <=> sr' = peg_Success (APPEND i sfx) r eo)`,
+  CHEAT_TAC);;
 
 let nTyOplist_input_monotone = prove
  (`!pts res i0 i sfx.

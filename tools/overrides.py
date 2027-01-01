@@ -6365,11 +6365,14 @@ THM_PATCH = {
   # asm_state, which are words and not word_locs, so it is asm's
   # and gives back a bool
   ('lab_to_targetProof', 'word_cmp_lemma'): [
-    ('(x = wordSem_word_cmp cmp (asm_state_regs t1 rr)'
-     ' (labSem_reg_imm ri t1))',
-     '(x = asm_word_cmp cmp (asmSem_read_reg rr t1)'
-     ' (asmSem_reg_imm ri t1))'),
+    ('(labSem_state_regs t1 rr)', '(asmSem_read_reg rr t1)'),
   ],
+  # HOL4's update of a field may give a record of another type, and
+  # HOL Light's may not
+  ('source_evalProof', 'env_rel_nsEmpty'): [
+    ("(x1:'a sem_env)", "(x1:semanticPrimitives_v sem_env)"),
+    ("(x1:'a  sem_env)", "(x1:semanticPrimitives_v sem_env)"),
+    ("(y:'b sem_env)", "(y:'a sem_env)")],
 }
 
 

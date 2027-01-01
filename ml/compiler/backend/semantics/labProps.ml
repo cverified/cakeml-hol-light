@@ -10,12 +10,14 @@
   Properties about labLang and its semantics
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/semantics/labSem.ml";;
 needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
+needs "compiler/backend/wordLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/alignment.ml";;
 needs "misc/misc.ml";;
@@ -325,8 +327,58 @@ let LENGTH_line_bytes = prove
   CHEAT_TAC);;
 add_simp LENGTH_line_bytes;;
 
-(* HOL4 labPropsScript.sml:271-277: a theorem that HOL4 states as the value
-   of an ML expression: case_eq_thms *)
+(* HOL4 labPropsScript.sml:271-277: HOL4 computes this statement *)
+(* case_eq_thms *)
+let labProps_case_eq_thms = prove
+ (`((match (p:'b#'c) with (y1,y2) -> (f19:'b->'c->'a) y1 y2) = (v:'a) <=>
+  (?(x10:'b) (y:'c). p = (x10,y) /\ f19 x10 y = v)) /\ ((if (x9:bool) then
+  (t1:'a) else (t2:'a)) = v <=> (x9 <=> T) /\ t1 = v \/ (x9 <=> F) /\ t2 = v)
+  /\ ((match (x8:'a line) with lab_Label y1 y2 y3 -> (f18:num->num->num->'b)
+  y1 y2 y3 | lab_Asm y1 y2 y3 -> (f14:'a asm_or_cbw->(8 word) list->num->'b)
+  y1 y2 y3 | lab_LabAsm y1 y2 y3 y4 -> (f23:'a asm_with_lab->'a word->(8
+  word) list->num->'b) y1 y2 y3 y4) = (v2:'b) <=> (?(n:num) (n0:num)
+  (n1:num). x8 = lab_Label n n0 n1 /\ f18 n n0 n1 = v2) \/ (?(a4:'a
+  asm_or_cbw) (l:(8 word) list) (n:num). x8 = lab_Asm a4 l n /\ f14 a4 l n =
+  v2) \/ (?(a3:'a asm_with_lab) (c:'a word) (l:(8 word) list) (n:num). x8 =
+  lab_LabAsm a3 c l n /\ f23 a3 c l n = v2)) /\ ((match (x7:'a option) with
+  NONE -> v2 | SOME y1 -> (f17:'a->'b) y1) = (v':'b) <=> x7 = NONE /\ v2 = v'
+  \/ (?(a:'a). x7 = SOME a /\ f17 a = v')) /\ ((match (x6:'a asm_with_lab)
+  with lab_Jump y1 -> (f16:lab->'b) y1 | lab_JumpCmp y1 y2 y3 y4 ->
+  (f13:cmp->num->'a asm_reg_imm->lab->'b) y1 y2 y3 y4 | lab_Call y1 ->
+  (f22:lab->'b) y1 | lab_LocValue y1 y2 -> (f31:num->lab->'b) y1 y2 |
+  lab_CallFFI y1 -> (f41:mlstring->'b) y1 | lab_Install -> v2 | lab_Halt ->
+  (v1:'b)) = v' <=> (?(l3:lab). x6 = lab_Jump l3 /\ f16 l3 = v') \/
+  (?(c1:cmp) (n:num) (r:'a asm_reg_imm) (l3:lab). x6 = lab_JumpCmp c1 n r l3
+  /\ f13 c1 n r l3 = v') \/ (?(l3:lab). x6 = lab_Call l3 /\ f22 l3 = v') \/
+  (?(n:num) (l3:lab). x6 = lab_LocValue n l3 /\ f31 n l3 = v') \/
+  (?(m1:mlstring). x6 = lab_CallFFI m1 /\ f41 m1 = v') \/ x6 = lab_Install
+  /\ v2 = v' \/ x6 = lab_Halt /\ v1 = v') /\ ((match (x5:'a asm_or_cbw) with
+  Asmi y1 -> (f15:'a asm->'b) y1 | Cbw y1 y2 -> (f11:num->num->'b) y1 y2 |
+  ShareMem y1 y2 y3 -> (f21:memop->num->'a asm_addr->'b) y1 y2 y3) = v2 <=>
+  (?(a2:'a asm). x5 = Asmi a2 /\ f15 a2 = v2) \/ (?(n:num) (n0:num). x5 = Cbw
+  n n0 /\ f11 n n0 = v2) \/ (?(m:memop) (n:num) (a1:'a asm_addr). x5 =
+  ShareMem m n a1 /\ f21 m n a1 = v2)) /\ ((match (x4:'a asm) with asm_Inst
+  y1 -> (f10:'a asm_inst->'b) y1 | asm_Jump y1 -> (f12:'a word->'b) y1 |
+  asm_JumpCmp y1 y2 y3 y4 -> (f2:cmp->num->'a asm_reg_imm->'a word->'b) y1 y2
+  y3 y4 | asm_Call y1 -> (f3:'a word->'b) y1 | asm_JumpReg y1 -> (f4:num->'b)
+  y1 | asm_Loc y1 y2 -> (f5:num->'a word->'b) y1 y2) = v2 <=> (?(i:'a
+  asm_inst). x4 = asm_Inst i /\ f10 i = v2) \/ (?(c:'a word). x4 = asm_Jump c
+  /\ f12 c = v2) \/ (?(c1:cmp) (n:num) (r:'a asm_reg_imm) (c0:'a word). x4 =
+  asm_JumpCmp c1 n r c0 /\ f2 c1 n r c0 = v2) \/ (?(c:'a word). x4 = asm_Call
+  c /\ f3 c = v2) \/ (?(n:num). x4 = asm_JumpReg n /\ f4 n = v2) \/ (?(n:num)
+  (c:'a word). x4 = asm_Loc n c /\ f5 n c = v2)) /\ ((match (x3:'a word_loc)
+  with word_Word y1 -> (f9:'a word->'b) y1 | word_Loc y1 y2 -> f11 y1 y2) =
+  v2 <=> (?(c:'a word). x3 = word_Word c /\ f9 c = v2) \/ (?(n:num) (n0:num).
+  x3 = word_Loc n n0 /\ f11 n n0 = v2)) /\ ((match (x2:'a list) with [] -> v2
+  | (CONS y1 y2) -> (f8:'a->'a list->'b) y1 y2) = v' <=> x2 = [] /\ v2 = v'
+  \/ (?(a:'a) (l2:'a list). x2 = CONS a l2 /\ f8 a l2 = v')) /\ ((match
+  (x1:'a sec) with Section y1 y2 -> (f7:num->('a line) list->'b) y1 y2) = v2
+  <=> (?(n:num) (l1:('a line) list). x1 = Section n l1 /\ f7 n l1 = v2))
+  /\ ((match (x:'ffi ffi_ffi_result) with FFI_return y1 y2 -> (f:'ffi
+  ffi_state->(8 word) list->'a) y1 y2 | FFI_final y1 -> (f1:final_event->'a)
+  y1) = v <=> (?(f6:'ffi ffi_state) (l:(8 word) list). x = FFI_return f6 l
+  /\ f f6 l = v) \/ (?(f':final_event). x = FFI_final f' /\ f1 f' = v))`,
+  CHEAT_TAC);;
 
 (* evaluate_io_events_mono *)
 let labProps_evaluate_io_events_mono = prove

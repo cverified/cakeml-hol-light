@@ -110,8 +110,31 @@ let clos_ticksProof_v_rel = cake_inductive
         clos_ticksProof_v_rel (closSem_Recclosure loc args1 env1 funs1 k)
           (closSem_Recclosure loc args2 env2 funs2 k))`;;
 
-(* HOL4 clos_ticksProofScript.sml:93-105: a theorem that HOL4 states as the
-   value of an ML expression: v_rel_simps *)
+(* HOL4 clos_ticksProofScript.sml:93-105: HOL4 computes this statement *)
+(* v_rel_simps *)
+let clos_ticksProof_v_rel_simps = prove
+ (`(clos_ticksProof_v_rel (x:closSem_v) (closSem_Number (n1:int)) <=> x =
+  closSem_Number n1) /\ (clos_ticksProof_v_rel x (closSem_Block (n:num)
+  (p3:closSem_v list)) <=> (?(xs:closSem_v list). x = closSem_Block n xs
+  /\ ALL2 clos_ticksProof_v_rel xs p3)) /\ (clos_ticksProof_v_rel x
+  (closSem_Word64 (p2:64 word)) <=> x = closSem_Word64 p2)
+  /\ (clos_ticksProof_v_rel x (closSem_ByteVector (p1:(8 word) list)) <=> x =
+  closSem_ByteVector p1) /\ (clos_ticksProof_v_rel x (closSem_RefPtr (b:bool)
+  (p:num)) <=> x = closSem_RefPtr b p) /\ (clos_ticksProof_v_rel x
+  (closSem_Closure (x1:num option) (x2:closSem_v list) (x3:closSem_v list)
+  (x4:num) (x5:clos_exp)) <=> (?(args1:closSem_v list) (env1:closSem_v list)
+  (e1:clos_exp). x = closSem_Closure x1 args1 env1 x4 e1 /\ ALL2
+  clos_ticksProof_v_rel env1 x3 /\ ALL2 clos_ticksProof_v_rel args1 x2
+  /\ clos_ticksProof_code_rel [e1] [x5])) /\ (clos_ticksProof_v_rel x
+  (closSem_Recclosure (y1:num option) (y2:closSem_v list) (y3:closSem_v list)
+  (y4:(num#clos_exp) list) (y5:num)) <=> (?(funs1:(num#clos_exp) list)
+  (args1:closSem_v list) (env1:closSem_v list). x = closSem_Recclosure y1
+  args1 env1 funs1 y5 /\ ALL2 clos_ticksProof_v_rel env1 y3 /\ ALL2
+  clos_ticksProof_v_rel args1 y2 /\ ALL2 clos_ticksProof_f_rel funs1 y4))
+  /\ (clos_ticksProof_v_rel x (closSem_Boolv b) <=> x = closSem_Boolv b)
+  /\ (clos_ticksProof_v_rel x closSem_Unit <=> x = closSem_Unit)`,
+  CHEAT_TAC);;
+add_simp clos_ticksProof_v_rel_simps;;
 
 (* state relation *)
 

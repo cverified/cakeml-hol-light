@@ -14,7 +14,9 @@
 
 needs "lib/NTproperties.ml";;
 needs "lib/grammar.ml";;
+needs "lib/location.ml";;
 needs "semantics/gram.ml";;
+needs "semantics/tokens.ml";;
 needs "semantics/typeSystem.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -182,8 +184,16 @@ let fringe_lengths_V = prove
  (`fringe_lengths cmlG [grammar_NT ((INL:MMLnonT->MMLnonT+num) nV)] = {1}`,
   CHEAT_TAC);;
 
-(* HOL4 gramPropsScript.sml:340-350: a theorem that HOL4 states as the value
-   of an ML expression: parsing_ind *)
+(* HOL4 gramPropsScript.sml:340-350: HOL4 computes this statement *)
+let parsing_ind = prove
+ (`!(P:(tokens_token,MMLnonT,locs)parsetree->bool).
+  (!(x:(tokens_token,MMLnonT,locs)parsetree).
+  (!(y:(tokens_token,MMLnonT,locs)parsetree). LENGTH (real_fringe y) < LENGTH
+  (real_fringe x) \/ real_fringe y = real_fringe x /\ (match ptree_head y
+  with grammar_TOK v -> 0 | grammar_NT n -> NT_rank n) < (match ptree_head x
+  with grammar_TOK v -> 0 | grammar_NT n -> NT_rank n) ==> P y) ==> P x) ==>
+  (!(x:(tokens_token,MMLnonT,locs)parsetree). P x)`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

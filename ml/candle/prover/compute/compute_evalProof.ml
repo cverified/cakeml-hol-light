@@ -394,7 +394,7 @@ let compute_eval_thm = prove
            "timeout")) /\
          (!cv'. res = M_success cv' ==> (|-) (thy,[]) ((===) (cexp2term cv)
            (cexp2term cv')))) /\
-     (!ck eqs cvs s res s' tm.
+     (!ck eqs cvs s res (s':hol_refs) tm.
        compute_eval_list ck eqs cvs s = (res,s') /\
        ALL (holSyntax_term_ok (FST thy)) (MAP cexp2term cvs) /\
        ALL (\cv. cexp_vars cv = {}) cvs /\

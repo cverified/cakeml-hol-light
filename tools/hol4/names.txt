@@ -179362,7 +179362,6 @@ word_cseProof	add_to_data_aux_correct	fld_instrs_mem_fupd	word_cse$knowledge
 word_cseProof	add_to_data_aux_correct	fld_to_canonical	word_cse$knowledge
 word_cseProof	add_to_data_aux_correct	fld_to_canonical_fupd	word_cse$knowledge
 word_cseProof	add_to_data_aux_correct	get_var	wordSem	1
-word_cseProof	add_to_data_aux_correct	insert	balanced_map,sptree,sptree
 word_cseProof	add_to_data_aux_correct	lookup	sptree,balanced_map
 word_cseProof	add_to_data_aux_correct	set_var	wordSem	4
 word_cseProof	add_to_data_const_correct	Word	wordLang	2
@@ -179376,7 +179375,6 @@ word_cseProof	add_to_load_aux_correct	fld_loads_mem_fupd	word_cse$knowledge
 word_cseProof	add_to_load_aux_correct	fld_to_canonical	word_cse$knowledge
 word_cseProof	add_to_load_aux_correct	fld_to_canonical_fupd	word_cse$knowledge
 word_cseProof	add_to_load_aux_correct	get_var	wordSem	1
-word_cseProof	add_to_load_aux_correct	insert	balanced_map,sptree,sptree
 word_cseProof	add_to_load_aux_correct	lookup	sptree,balanced_map
 word_cseProof	add_to_load_aux_correct	set_var	wordSem	4
 word_cseProof	add_to_load_correct	Inst	wordLang	2
@@ -179701,7 +179699,6 @@ word_cseProof	wf_add_to_data_aux	fld_instrs_mem	word_cse$knowledge
 word_cseProof	wf_add_to_data_aux	fld_instrs_mem_fupd	word_cse$knowledge
 word_cseProof	wf_add_to_data_aux	fld_to_canonical	word_cse$knowledge
 word_cseProof	wf_add_to_data_aux	fld_to_canonical_fupd	word_cse$knowledge
-word_cseProof	wf_add_to_data_aux	insert	balanced_map,sptree,sptree
 word_cseProof	wf_add_to_data_aux	lookup	sptree	1
 word_cseProof	wf_add_to_data_const	fld_to_canonical	word_cse$knowledge
 word_cseProof	wf_add_to_data_const	lookup	sptree	1
@@ -179709,7 +179706,6 @@ word_cseProof	wf_add_to_load_aux	fld_loads_mem	word_cse$knowledge
 word_cseProof	wf_add_to_load_aux	fld_loads_mem_fupd	word_cse$knowledge
 word_cseProof	wf_add_to_load_aux	fld_to_canonical	word_cse$knowledge
 word_cseProof	wf_add_to_load_aux	fld_to_canonical_fupd	word_cse$knowledge
-word_cseProof	wf_add_to_load_aux	insert	balanced_map,sptree,sptree
 word_cseProof	wf_add_to_load_aux	lookup	sptree	1
 word_cseProof	wf_data	Arith	asm
 word_cseProof	wf_data	domain	sptree

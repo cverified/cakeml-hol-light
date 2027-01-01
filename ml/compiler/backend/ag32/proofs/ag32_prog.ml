@@ -208,8 +208,15 @@ let BYTES_TO_WORD_LEMMA = prove
  (`!w. (31 >< 24) w @@ (23 >< 16) w @@ (15 >< 8) w @@ (7 >< 0) w = w`,
   CHEAT_TAC);;
 
-(* HOL4 ag32_progScript.sml:323-326: a theorem that HOL4 states as the value
-   of an ML expression: IMP_AG32_SPEC *)
+(* HOL4 ag32_progScript.sml:323-326: HOL4 computes this statement *)
+let IMP_AG32_SPEC = prove
+ (`(!(fs:bool) (ms:32 word->bool) (pc':bool) (s:ag32_state).
+  ?(s':ag32_state). ((p':(ag32_el->bool)->bool) * CODE_POOL ag32_instr (c:32
+  word#32 word->bool)) (ag32_proj' (fs,ms,pc') s) ==> Next s = s'
+  /\ ((q':(ag32_el->bool)->bool) * CODE_POOL ag32_instr c) (ag32_proj'
+  (fs,ms,pc') s') /\ ag32_proj'' (fs,ms,pc') s = ag32_proj'' (fs,ms,pc') s')
+  ==> SPEC AG32_MODEL p' c q'`,
+  CHEAT_TAC);;
 
 let mem_unchanged_def = new_definition
   `mem_unchanged md m1 m2 = (!a. ~(a IN md) ==> m1 a = m2 a)`;;

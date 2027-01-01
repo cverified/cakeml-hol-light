@@ -9,6 +9,7 @@
   Part of the correctness proof for data_to_word
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/backend/backend_common.ml";;
@@ -45,6 +46,7 @@ needs "lib/set_sep.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
+needs "semantics/fpSem.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/proofs/semanticsProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
@@ -226,8 +228,16 @@ let reorder_2_lemma = prove
        (wordSem_state_mdomain t) (CONS x2 (CONS x1 xs))`),
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_assignProofScript.sml:263-289: a theorem that HOL4
-   states as the value of an ML expression: evaluate_StoreEach *)
+(* HOL4 data_to_word_assignProofScript.sml:263-289: HOL4 computes this
+   statement *)
+let evaluate_StoreEach = prove
+ (`!(ys:('a word_loc) list) (xs:num list) (t:('a,'b,'c)wordSem_state) (i:num)
+  (a:'a word) (m1:'a word->'a word_loc). data_to_word_memoryProof_store_list
+  a ys (wordSem_state_memory t) (wordSem_state_mdomain t) = SOME m1
+  /\ wordSem_get_vars xs t = SOME ys /\ wordSem_get_var i t = SOME (word_Word
+  a) ==> wordSem_evaluate (StoreEach i xs (n2w 0),t) =
+  (NONE,wordSem_state_memory_fupd (K m1) t)`,
+  CHEAT_TAC);;
 
 let get_vars_adjust_var = prove
  (`ODD k ==>
@@ -455,11 +465,19 @@ let size_of_Number_head = prove
      refs seen)`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_assignProofScript.sml:707-710: a theorem that HOL4
-   states as the value of an ML expression: ADD4DIV4 *)
+(* HOL4 data_to_word_assignProofScript.sml:707-710: HOL4 computes this
+   statement *)
+(* [local] *)
+let ADD4DIV4 = prove
+ (`((i:num) + 4) DIV 4 = i DIV 4 + 1`,
+  CHEAT_TAC);;
 
-(* HOL4 data_to_word_assignProofScript.sml:712-715: a theorem that HOL4
-   states as the value of an ML expression: ADD8DIV8 *)
+(* HOL4 data_to_word_assignProofScript.sml:712-715: HOL4 computes this
+   statement *)
+(* [local] *)
+let ADD8DIV8 = prove
+ (`((i:num) + 8) DIV 8 = i DIV 8 + 1`,
+  CHEAT_TAC);;
 
 let RefByte_thm = prove
  (`data_to_word_gcProof_state_rel c l1 l2 s (t:('a,'c,'ffi)wordSem_state) NONE
@@ -1221,6 +1239,7 @@ let get_var_consts = prove
   s`,
   CHEAT_TAC);;
 
+make_size "dataSem_stack";;
 let CopyByteAdd_thm = prove
  (`!be' n a1 a2 m dm ret_val l1 l2 (s:('a,'c,'ffi)wordSem_state) m1.
       word_copy_fwd be' n a1 a2 m dm = SOME m1 /\ wordSem_state_memory
@@ -1241,7 +1260,8 @@ let CopyByteAdd_thm = prove
                    (if n <+ (n2w 4) then wordSem_state_stack_max
                      s
                    else OPTION_MAP2 MAX (wordSem_state_stack_max s)
-                       (OPTION_MAP2 (+) (stack_size (wordSem_state_stack s))
+                       (OPTION_MAP2 (+) (dataSem_stack_size
+                         (wordSem_state_stack s))
                        (sptree_lookup ByteCopyAdd_location
                          (wordSem_state_stack_size s)))))
                          (wordSem_state_locals_size_fupd (K (SOME 0))
@@ -1272,7 +1292,8 @@ let CopyByteSub_thm = prove
                    (if n <+ (n2w 4) then wordSem_state_stack_max
                      s
                    else OPTION_MAP2 MAX (wordSem_state_stack_max s)
-                       (OPTION_MAP2 (+) (stack_size (wordSem_state_stack s))
+                       (OPTION_MAP2 (+) (dataSem_stack_size
+                         (wordSem_state_stack s))
                        (sptree_lookup ByteCopySub_location
                          (wordSem_state_stack_size s)))))
                          (wordSem_state_locals_size_fupd (K (SOME 0))
@@ -1420,7 +1441,8 @@ let evaluate_StringCmpLoop = prove
         t1)))) /\
        (~(max_stack = wordSem_state_stack_max t1) ==>
         max_stack = OPTION_MAP2 MAX (wordSem_state_stack_max t1)
-                      (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t1))
+                      (OPTION_MAP2 (+) (dataSem_stack_size
+                        (wordSem_state_stack t1))
                          (sptree_lookup StringCmpLoop_location
                            (wordSem_state_stack_size t1)))))`,
   CHEAT_TAC);;
@@ -1497,7 +1519,8 @@ let evaluate_XorLoop = prove
         t1))))) /\
        (~(max_stack = wordSem_state_stack_max t1) ==>
         max_stack = OPTION_MAP2 MAX (wordSem_state_stack_max t1)
-                      (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t1))
+                      (OPTION_MAP2 (+) (dataSem_stack_size
+                        (wordSem_state_stack t1))
                          (sptree_lookup XorLoop_location
                            (wordSem_state_stack_size t1)))))`,
   CHEAT_TAC);;
@@ -1576,7 +1599,7 @@ let evaluate_AppendMainLoop_code = prove
                               (wordSem_state_stack_size t))
                             (sptree_lookup AppendLenLoop_location
                               (wordSem_state_stack_size t)))
-                          (stack_size (wordSem_state_stack t)))) /\
+                          (dataSem_stack_size (wordSem_state_stack t)))) /\
        (misc_word_list next_free (append_writes c ptr hdr ws tmp0) * frame)
          (fun2set (m1,wordSem_state_mdomain t)) /\
        memory_rel c (wordSem_state_be t) ts (dataSem_state_refs s) sp
@@ -1629,12 +1652,12 @@ let evaluate_AppendMainLoop_code_alt = prove
            ww2; word_Word (n2w 0)]))
              t))))) with (res,s) -> if wordSem_bad_fun_return res then (SOME
                wordSem_Error,s) else (res,s)) /\
-       option_le (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
-         (sptree_lookup AppendLenLoop_location (wordSem_state_stack_size t)))
-         smx /\
+       option_le (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack
+         t)) (sptree_lookup AppendLenLoop_location (wordSem_state_stack_size
+         t))) smx /\
        option_le smx
          (OPTION_MAP2 MAX (wordSem_state_stack_max t)
-            (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
+            (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack t))
             (OPTION_MAP2 MAX
                (sptree_lookup AppendLenLoop_location
                  (wordSem_state_stack_size t))
@@ -1680,7 +1703,8 @@ let evaluate_AppendLenLoop_code = prove
          xs)))) /\
        option_le (wordSem_state_stack_max t) smx /\
        option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
-                       (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
+                       (OPTION_MAP2 (+) (dataSem_stack_size
+                         (wordSem_state_stack t))
                        (sptree_lookup AppendLenLoop_location
                          (wordSem_state_stack_size t)))))`,
   CHEAT_TAC);;
@@ -1916,7 +1940,7 @@ let FromList1_code_thm = prove
         a3; a4; a5; a6] NONE,r) =
         (SOME (wordSem_Result (word_Loc l1 l2)
           [ret_val]),wordSem_state_stack_max_fupd (K (OPTION_MAP2 MAX
-          (wordSem_state_stack_max r) (OPTION_MAP2 (+) (stack_size
+          (wordSem_state_stack_max r) (OPTION_MAP2 (+) (dataSem_stack_size
           (wordSem_state_stack r))
                               (sptree_lookup FromList1_location
                                 (wordSem_state_stack_size r)))))
@@ -3131,7 +3155,7 @@ let compare1_code_thm = prove
             (wordSem_state_locals_fupd (K LN) (wordSem_state_clock_fupd (K ck)
            t)))) /\
         option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
-                              (OPTION_MAP2 (+) (stack_size
+                              (OPTION_MAP2 (+) (dataSem_stack_size
                                 (wordSem_state_stack t))
                                 (wordSem_state_locals_size t)))
                                 /\ wordSem_state_clock
@@ -3177,8 +3201,8 @@ let compare_code_thm = prove
          t)))) /\
         option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max
                          t)
-                           (OPTION_MAP2 (+) (stack_size (wordSem_state_stack
-                             t))
+                           (OPTION_MAP2 (+) (dataSem_stack_size
+                             (wordSem_state_stack t))
                               (sptree_lookup Compare1_location
                                 (wordSem_state_stack_size t)))))`,
   CHEAT_TAC);;
@@ -3379,7 +3403,7 @@ let equal_code_lemma = prove
           t))))) /\
         option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
                               (OPTION_MAP2 (+)
-                              (stack_size (wordSem_state_stack t))
+                              (dataSem_stack_size (wordSem_state_stack t))
                               (eq_code_stack_max (wck + 1)
                                 (wordSem_state_stack_size t)))) /\
         l' <= ck)) /\
@@ -3414,7 +3438,7 @@ let equal_code_lemma = prove
            t))))) /\
         option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
                               (OPTION_MAP2 (+)
-                              (stack_size (wordSem_state_stack t))
+                              (dataSem_stack_size (wordSem_state_stack t))
                               (eq_code_stack_max (wck + 1)
                                 (wordSem_state_stack_size t)))) /\
         l' <= ck))`,
@@ -3451,7 +3475,7 @@ let equal_code_thm = prove
         t))))) /\
      option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
                               (OPTION_MAP2 (+)
-                              (stack_size (wordSem_state_stack t))
+                              (dataSem_stack_size (wordSem_state_stack t))
                               (eq_code_stack_max (wck + 1)
                                 (wordSem_state_stack_size t)))) /\
      l' <= ck)`,
@@ -4120,7 +4144,7 @@ let MemCopy_thm = prove
          s))))) /\
       option_le smx
         (OPTION_MAP2 MAX (wordSem_state_stack_max s)
-          (OPTION_MAP2 (+) (stack_size (wordSem_state_stack s))
+          (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack s))
                           (sptree_lookup MemCopy_location
                             (wordSem_state_stack_size s)))))`,
   CHEAT_TAC);;
@@ -4482,8 +4506,68 @@ let join_lemma = prove
  (`(b1 ==> x) /\ (b2 ==> x) ==> (b1 \/ b2 ==> x)`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_assignProofScript.sml:16931-16933: a theorem that HOL4
-   states as the value of an ML expression: imp_assign *)
+(* HOL4 data_to_word_assignProofScript.sml:16931-16933: HOL4 computes this
+   statement *)
+(* [local] *)
+let imp_assign = prove
+ (`(?(ev:thunk_mode). (op:clos_op) = clos_ThunkOp (AllocThunk ev)) \/ op =
+  clos_BlockOp clos_BoolNot \/ (?(test:ast_test). op = clos_BlockOp
+  (clos_BoolTest test)) \/ op = clos_MemOp clos_BoundsCheckArray \/ op =
+  clos_BlockOp clos_BoundsCheckBlock \/ (?(leq:bool). op = clos_MemOp
+  (clos_BoundsCheckByte leq)) \/ (?(parts':const_part list). op =
+  clos_BlockOp (clos_Build parts')) \/ op = clos_MemOp clos_ConfigGC \/
+  (?(tag:num). op = clos_BlockOp (clos_Cons tag)) \/ (?(tag:num). op =
+  clos_BlockOp (clos_ConsExtend tag)) \/ (?(i1:int). op = clos_IntOp
+  (clos_Const i1)) \/ (?(new_flag:bool). op = clos_MemOp (clos_CopyByte
+  new_flag) /\ ~new_flag) \/ op = clos_MemOp clos_DerefByte \/ op =
+  clos_IntOp clos_Div \/ op = clos_MemOp clos_El \/ (?(n:num). op =
+  clos_BlockOp (clos_ElemAt n)) \/ op = clos_BlockOp clos_Equal \/
+  (?(p:const_part). op = clos_BlockOp (clos_EqualConst p)) \/
+  (?(n1:mlstring). op = clos_FFI n1) \/ op = clos_MemOp clos_FinaliseCons \/
+  (?(fpb:fp_bop). op = clos_WordOp (FP_bop fpb)) \/ (?(fpc:fp_cmp). op =
+  clos_WordOp (FP_cmp fpc)) \/ (?(fpt:fp_top). op = clos_WordOp (FP_top fpt))
+  \/ (?(fpu:fp_uop). op = clos_WordOp (FP_uop fpu)) \/ (?(tag:num). op =
+  clos_BlockOp (clos_FromList tag)) \/ (?(n:num). op = clos_GlobOp
+  (clos_Global n)) \/ op = clos_GlobOp clos_GlobalsPtr \/ op = clos_Install
+  \/ (?(lab:num). op = clos_Label lab) \/ (?(len:num). op = clos_BlockOp
+  (clos_LenEq len)) \/ op = clos_MemOp clos_Length \/ op = clos_BlockOp
+  clos_LengthBlock \/ op = clos_MemOp clos_LengthByte \/ op = clos_IntOp
+  clos_Less \/ op = clos_IntOp clos_LessEq \/ (?(i:num). op = clos_IntOp
+  (clos_LessConstSmall i)) \/ op = clos_BlockOp clos_ListAppend \/ op =
+  clos_IntOp clos_Mod \/ op = clos_IntOp clos_Mult \/ (?(t1:num) (k:num). op
+  = clos_MemOp (clos_MutCons t1 k)) \/ op = clos_MemOp clos_Ref \/ op =
+  clos_MemOp clos_RefArray \/ (?(fl:bool). op = clos_MemOp (clos_RefByte fl))
+  \/ (?(n:num). op = clos_GlobOp (clos_SetGlobal n)) \/ op = clos_GlobOp
+  clos_SetGlobalsPtr \/ (?(b:bool) (cmp:opb). op = clos_MemOp (clos_StringCmp
+  b cmp)) \/ op = clos_IntOp clos_Sub \/ (?(tag:num). op = clos_BlockOp
+  (clos_TagEq tag)) \/ (?(tag:num) (len:num). op = clos_BlockOp
+  (clos_TagLenEq tag len)) \/ op = clos_MemOp clos_Update \/ op = clos_MemOp
+  clos_UpdateByte \/ op = clos_MemOp clos_UpdateCons \/ (?(ev:thunk_mode). op
+  = clos_ThunkOp (UpdateThunk ev)) \/ op = clos_WordOp WordFromInt \/
+  (?(b:bool). op = clos_WordOp (WordFromWord b)) \/ (?(opw:opw). op =
+  clos_WordOp (WordOpw ast_W64 opw)) \/ (?(opw:opw). op = clos_WordOp
+  (WordOpw ast_W8 opw)) \/ (?(sh:ast_shift) (n:num). op = clos_WordOp
+  (WordShift ast_W64 sh n)) \/ (?(sh:ast_shift) (n:num). op = clos_WordOp
+  (WordShift ast_W8 sh n)) \/ (?(ws:word_size) (test:ast_test). op =
+  clos_WordOp (WordTest ws test)) \/ op = clos_WordOp WordToInt \/ op =
+  clos_MemOp clos_XorByte \/ op = clos_IntOp clos_Add ==>
+  data_to_word_gcProof_state_rel (c:data_to_word_config) (l1:num) (l2:num)
+  (s:('c,'ffi)dataSem_state) (t:('a,'c,'ffi)wordSem_state) NONE
+  (locs:(num#num) list) /\ ~(op_requires_names op <=> (names_opt:(1 spt)
+  option) = NONE) /\ dataSem_cut_state_opt names_opt s = SOME
+  (x:('c,'ffi)dataSem_state) /\ dataSem_get_vars (args:num list)
+  (dataSem_state_locals s) = SOME (vals:dataSem_v list)
+  /\ wordSem_state_termdep t > 1 /\ dataSem_do_app op vals x = Rval
+  ((v:dataSem_v),(s2:('c,'ffi)dataSem_state)) ==> (?(q:('a wordSem_result)
+  option) (r:('a,'c,'ffi)wordSem_state). wordSem_evaluate (FST
+  (data_to_word_assign c n (l:num) (dest:num) op args names_opt),t) = (q,r)
+  /\ (q = SOME wordSem_NotEnoughSpace ==> wordSem_state_ffi r =
+  wordSem_state_ffi t /\ option_le (wordSem_state_stack_max r)
+  (dataSem_state_stack_max s2) /\ (~(data_to_word_config_gc_kind c =
+  data_to_word_None) ==> ~(dataSem_state_safe_for_space s2))) /\ (~(q = SOME
+  wordSem_NotEnoughSpace) ==> data_to_word_gcProof_state_rel c l1 l2
+  (dataSem_set_var dest v s2) r NONE locs /\ q = NONE))`,
+  CHEAT_TAC);;
 
 let assign_thm = prove
  (`(

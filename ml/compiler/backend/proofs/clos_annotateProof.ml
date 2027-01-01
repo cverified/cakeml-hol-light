@@ -158,8 +158,56 @@ let clos_annotateProof_v_rel = cake_inductive
     clos_annotateProof_v_rel (EL n env2) (EL (l + v) env2') ==>
     clos_annotateProof_env_ok m l i env2 env2' n)`;;
 
-(* HOL4 clos_annotateProofScript.sml:148-164: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_simp *)
+(* HOL4 clos_annotateProofScript.sml:148-164: HOL4 computes this statement *)
+let v_rel_simp = prove
+ (`(clos_annotateProof_v_rel (closSem_Number (x6:int)) (y:closSem_v) <=> y =
+  closSem_Number x6) /\ (clos_annotateProof_v_rel (closSem_Word64 (n1:64
+  word)) y <=> y = closSem_Word64 n1) /\ (clos_annotateProof_v_rel
+  (closSem_Block (n:num) (l:closSem_v list)) y <=> (?(ys:closSem_v list). y =
+  closSem_Block n ys /\ ALL2 clos_annotateProof_v_rel l ys))
+  /\ (clos_annotateProof_v_rel (closSem_ByteVector (ws:(8 word) list)) y <=>
+  y = closSem_ByteVector ws) /\ (clos_annotateProof_v_rel (closSem_RefPtr
+  (b:bool) (x:num)) y <=> y = closSem_RefPtr b x)
+  /\ (clos_annotateProof_v_rel (closSem_Closure (n2:num option) l
+  (v:closSem_v list) x (w:clos_exp)) y <=> (?(c':clos_exp) (env':closSem_v
+  list) (i:num spt) (vals':closSem_v list). y = closSem_Closure n2 vals' env'
+  x c' /\ clos_annotate_shift (FST (alt_free [w])) (LENGTH v) x i = [c']
+  /\ (!(n:num). alt_fv1 n w /\ x <= n ==> clos_annotateProof_env_ok (LENGTH
+  v) 0 i v env' (n - x)) /\ every_Fn_vs_NONE [w] /\ ALL2
+  clos_annotateProof_v_rel l vals')) /\ (clos_annotateProof_v_rel
+  (closSem_Recclosure (x1:num option) (x2:closSem_v list) (x3:closSem_v list)
+  (x4:(num#clos_exp) list) (x5:num)) y <=> (?(cs':(num#clos_exp) list)
+  (env':closSem_v list) (vals':closSem_v list). y = closSem_Recclosure x1
+  vals' env' cs' x5 /\ ALL2 (\((num_args:num),(c1:clos_exp))
+  ((num_args':num),(c1':clos_exp)). ?(i:num spt). num_args' = num_args
+  /\ clos_annotate_shift (FST (alt_free [c1])) (LENGTH x3) (LENGTH x4 +
+  num_args) i = [c1'] /\ (!(n:num). alt_fv1 n c1 /\ num_args + LENGTH x4 <= n
+  ==> clos_annotateProof_env_ok (LENGTH x3) 0 i x3 env' (n - (num_args +
+  LENGTH x4))) /\ every_Fn_vs_NONE [c1]) x4 cs' /\ ALL2
+  clos_annotateProof_v_rel x2 vals' /\ x5 < LENGTH x4))
+  /\ (clos_annotateProof_v_rel y (closSem_Number x6) <=> y = closSem_Number
+  x6) /\ (clos_annotateProof_v_rel y (closSem_Block n l) <=> (?(xs:closSem_v
+  list). y = closSem_Block n xs /\ ALL2 clos_annotateProof_v_rel xs l))
+  /\ (clos_annotateProof_v_rel y (closSem_ByteVector ws) <=> y =
+  closSem_ByteVector ws) /\ (clos_annotateProof_v_rel y (closSem_RefPtr b x)
+  <=> y = closSem_RefPtr b x) /\ (clos_annotateProof_v_rel y (closSem_Closure
+  n2 l v x w) <=> (?(c:clos_exp) (env:closSem_v list) (i:num spt)
+  (vals:closSem_v list). y = closSem_Closure n2 vals env x c
+  /\ clos_annotate_shift (FST (alt_free [c])) (LENGTH env) x i = [w]
+  /\ (!(n:num). alt_fv1 n c /\ x <= n ==> clos_annotateProof_env_ok (LENGTH
+  env) 0 i env v (n - x)) /\ every_Fn_vs_NONE [c] /\ ALL2
+  clos_annotateProof_v_rel vals l)) /\ (clos_annotateProof_v_rel y
+  (closSem_Word64 n1) <=> y = closSem_Word64 n1) /\ (clos_annotateProof_v_rel
+  y (closSem_Recclosure x1 x2 x3 x4 x5) <=> (?(cs:(num#clos_exp) list)
+  (env:closSem_v list) (vals:closSem_v list). y = closSem_Recclosure x1 vals
+  env cs x5 /\ ALL2 (\((num_args:num),(c1:clos_exp))
+  ((num_args':num),(c1':clos_exp)). ?(i:num spt). num_args' = num_args
+  /\ clos_annotate_shift (FST (alt_free [c1])) (LENGTH env) (LENGTH cs +
+  num_args) i = [c1'] /\ (!(n:num). alt_fv1 n c1 /\ num_args + LENGTH cs <= n
+  ==> clos_annotateProof_env_ok (LENGTH env) 0 i env x3 (n - (num_args +
+  LENGTH cs))) /\ every_Fn_vs_NONE [c1]) cs x4 /\ ALL2
+  clos_annotateProof_v_rel vals x2 /\ x5 < LENGTH cs))`,
+  CHEAT_TAC);;
 
 (* v_rel_Boolv *)
 let clos_annotateProof_v_rel_Boolv = prove

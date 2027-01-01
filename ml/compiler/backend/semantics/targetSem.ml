@@ -2,7 +2,7 @@
 (*  targetSem: ported from HOL4's
     compiler/backend/semantics/targetSemScript.sml
     A definition theory, with 19 definitions, 2 datatypes and no
-    theorems.  Needed by 11 files of the port.  *)
+    theorems.  Needed by 14 files of the port.  *)
 (* ======================================================== *)
 
 (*

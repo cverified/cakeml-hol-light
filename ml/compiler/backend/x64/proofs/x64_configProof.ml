@@ -11,11 +11,20 @@
   instantiate the compiler correctness theorem.
 *)
 
+needs "compiler/backend/backend.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/proofs/lab_to_targetProof.ml";;
+needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
 needs "compiler/encoders/x64/proofs/x64_targetProof.ml";;
 needs "compiler/encoders/x64/x64_target.ml";;
+needs "lib/x64.ml";;
+needs "semantics/ast.ml";;
+needs "semantics/ffi/ffi.ml";;
+needs "semantics/primTypes.ml";;
+needs "semantics/proofs/semanticsProps.ml";;
+needs "semantics/semanticPrimitives.ml";;
+needs "semantics/semantics.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "x64_configProof"
@@ -47,8 +56,21 @@ let x64_init_ok = prove
 
 (* HOL4 x64_configProofScript.sml:76: ML code, not ported *)
 
-(* HOL4 x64_configProofScript.sml:78-85: a theorem that HOL4 states as the
-   value of an ML expression: x64_compile_correct *)
+(* HOL4 x64_configProofScript.sml:78-85: HOL4 computes this statement *)
+let x64_compile_correct = prove
+ (`is_x64_machine_config (mc:(64,x64_state,64 word#(x64_Zreg->64 word)#(3
+  word->128 word)#(64 word#8 word->bool)#(x64_Zeflags->bool
+  option)#x64_MXCSR#x64_exception)machine_config) ==> backend_compile
+  x64_config x64_backend_config (prog:dec list) = SOME ((bytes:(8 word)
+  list),(bitmaps:(64 word) list),(c':backend_config)) ==> (let ((s:'ffi
+  semanticPrimitives_state),(env:semanticPrimitives_v sem_env)) = THE
+  (prim_sem_env (ffi:'ffi ffi_state)) in ~(semantics_prog s env prog
+  ffi_Fail) /\ installed bytes (cbspace:num) bitmaps (data_sp:num)
+  (lab_to_target_config_ffi_names (backend_config_lab_conf c')) (6,1) mc
+  (lab_to_target_config_shmem_extra (backend_config_lab_conf c'))
+  (ms:x64_state) ==> targetSem_machine_sem mc ffi ms SUBSET
+  extend_with_resource_limit (semantics_prog s env prog))`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

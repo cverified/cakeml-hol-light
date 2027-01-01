@@ -707,8 +707,64 @@ let clos_to_bvlProof_v_rel_Boolv = prove
   CHEAT_TAC);;
 add_simp clos_to_bvlProof_v_rel_Boolv;;
 
-(* HOL4 clos_to_bvlProofScript.sml:984-995: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_SIMP *)
+(* HOL4 clos_to_bvlProofScript.sml:984-995: HOL4 computes this statement *)
+let v_rel_SIMP = prove
+ (`(clos_to_bvlProof_v_rel (max_app:num) (f:(num,num)fmap)
+  (refs:(num,bvlSem_v bvlSem_ref)fmap) (code:(num#bvl_exp) spt)
+  (closSem_RefPtr (b:bool) (p:num)) (y:bvlSem_v) <=> (?(r2:num). y =
+  bvlSem_RefPtr b r2 /\ FLOOKUP f p = SOME r2)) /\ (clos_to_bvlProof_v_rel
+  max_app f refs code (closSem_Block (tag:num) (xs:closSem_v list)) y <=>
+  (?(ys:bvlSem_v list). y = bvlSem_Block (clos_tag_shift tag) ys /\ ALL2
+  (clos_to_bvlProof_v_rel max_app f refs code) xs ys))
+  /\ (clos_to_bvlProof_v_rel max_app f refs code (closSem_ByteVector (bs:(8
+  word) list)) y <=> (?(p:num). y = bvlSem_RefPtr T p /\ FLOOKUP refs p =
+  SOME (bvlSem_ByteArray T bs) /\ ~(p IN FRANGE f)))
+  /\ (clos_to_bvlProof_v_rel max_app f refs code (closSem_Number (i1:int)) y
+  <=> y = bvlSem_Number i1) /\ (clos_to_bvlProof_v_rel max_app f refs code
+  (y1:closSem_v) (bvlSem_Number i1) <=> y1 = closSem_Number i1)
+  /\ (clos_to_bvlProof_v_rel max_app f refs code (closSem_Word64 (i:64 word))
+  y <=> y = bvlSem_Word64 i) /\ (clos_to_bvlProof_v_rel max_app f refs code
+  y1 (bvlSem_Word64 i) <=> y1 = closSem_Word64 i) /\ (clos_to_bvlProof_v_rel
+  max_app f refs code (closSem_Closure (loc:num option) (args:closSem_v list)
+  (env:closSem_v list) (num_args:num) (exp1:clos_exp)) y <=>
+  (?(env':closSem_v list) (fvs:bvlSem_v list) (n:int) (p:num) (ys:bvlSem_v
+  list). y = bvlSem_Block closure_tag (CONS (bvlSem_CodePtr p) (CONS
+  (bvlSem_Number n) ys)) /\ ALL2 (clos_to_bvlProof_v_rel max_app f refs code)
+  env' fvs /\ cl_rel max_app (FRANGE f) refs code (env',fvs) (closSem_Closure
+  loc args env num_args exp1) (bvlSem_Block closure_tag (CONS (bvlSem_CodePtr
+  p) (CONS (bvlSem_Number n) ys)))) \/ (?(arg_env:closSem_v list)
+  (cl:closSem_v) (cl':bvlSem_v) (env':closSem_v list) (fvs:bvlSem_v list)
+  (num_args':num) (ys:bvlSem_v list). y = bvlSem_Block partial_app_tag (CONS
+  (bvlSem_CodePtr (partial_app_fn_location max_app (num_args' - 1) (LENGTH ys
+  - 1))) (CONS (bvlSem_Number (&(num_args' - 1 - LENGTH arg_env))) (CONS cl'
+  ys))) /\ ALL2 (clos_to_bvlProof_v_rel max_app f refs code) env' fvs /\ ALL2
+  (clos_to_bvlProof_v_rel max_app f refs code) arg_env ys /\ ~(arg_env = [])
+  /\ LENGTH arg_env < num_args' /\ sptree_lookup (partial_app_fn_location
+  max_app (num_args' - 1) (LENGTH ys - 1)) code = SOME (num_args' - LENGTH
+  arg_env + 1,generate_partial_app_closure_fn (num_args' - 1) (LENGTH ys -
+  1)) /\ add_args cl arg_env = SOME (closSem_Closure loc args env num_args
+  exp1) /\ get_num_args cl = SOME num_args' /\ cl_rel max_app (FRANGE f) refs
+  code (env',fvs) cl cl')) /\ (clos_to_bvlProof_v_rel max_app f refs code
+  (closSem_Recclosure loc args env (exp:(num#clos_exp) list) (k:num)) y <=>
+  (?(env':closSem_v list) (fvs:bvlSem_v list) (n:int) (p:num) (ys:bvlSem_v
+  list). y = bvlSem_Block closure_tag (CONS (bvlSem_CodePtr p) (CONS
+  (bvlSem_Number n) ys)) /\ ALL2 (clos_to_bvlProof_v_rel max_app f refs code)
+  env' fvs /\ cl_rel max_app (FRANGE f) refs code (env',fvs)
+  (closSem_Recclosure loc args env exp k) (bvlSem_Block closure_tag (CONS
+  (bvlSem_CodePtr p) (CONS (bvlSem_Number n) ys)))) \/ (?(arg_env:closSem_v
+  list) (cl:closSem_v) (cl':bvlSem_v) (env':closSem_v list) (fvs:bvlSem_v
+  list) (num_args:num) (ys:bvlSem_v list). y = bvlSem_Block partial_app_tag
+  (CONS (bvlSem_CodePtr (partial_app_fn_location max_app (num_args - 1)
+  (LENGTH ys - 1))) (CONS (bvlSem_Number (&(num_args - 1 - LENGTH arg_env)))
+  (CONS cl' ys))) /\ ALL2 (clos_to_bvlProof_v_rel max_app f refs code) env'
+  fvs /\ ALL2 (clos_to_bvlProof_v_rel max_app f refs code) arg_env ys
+  /\ ~(arg_env = []) /\ LENGTH arg_env < num_args /\ sptree_lookup
+  (partial_app_fn_location max_app (num_args - 1) (LENGTH ys - 1)) code =
+  SOME (num_args - LENGTH arg_env + 1,generate_partial_app_closure_fn
+  (num_args - 1) (LENGTH ys - 1)) /\ add_args cl arg_env = SOME
+  (closSem_Recclosure loc args env exp k) /\ get_num_args cl = SOME num_args
+  /\ cl_rel max_app (FRANGE f) refs code (env',fvs) cl cl'))`,
+  CHEAT_TAC);;
 
 make_size "bvlSem_v";;
 make_size "closSem_v";;
@@ -1567,8 +1623,14 @@ let cl_rel_subspt = prove
        code2 a b c`,
   CHEAT_TAC);;
 
-(* HOL4 clos_to_bvlProofScript.sml:2866-2880: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_subspt *)
+(* HOL4 clos_to_bvlProofScript.sml:2866-2880: HOL4 computes this statement *)
+(* v_rel_subspt *)
+let clos_to_bvlProof_v_rel_subspt = prove
+ (`clos_to_bvlProof_v_rel (max_app:num) (f:(num,num)fmap) (refs:(num,bvlSem_v
+  bvlSem_ref)fmap) (code1:(num#bvl_exp) spt) (x:closSem_v) (y:bvlSem_v)
+  /\ subspt code1 (code2:(num#bvl_exp) spt) ==> clos_to_bvlProof_v_rel
+  max_app f refs code2 x y`,
+  CHEAT_TAC);;
 
 let env_rel_subspt = prove
  (`!x y z code e1 e2.
@@ -2752,7 +2814,7 @@ let clos_to_bvlProof_compile_prog_semantics = prove
   CHEAT_TAC);;
 
 let clos_to_bvlProof_syntax_oracle_ok_def = assume_definition
-  "free: known_co:(clos_known_config)option->(num->((val_approx"
+  "the port cannot make this definition"
   `clos_to_bvlProof_syntax_oracle_ok c c' es co <=>
     (!n. SND (SND (co n)) = []) /\
     (clos_to_bvl_config_do_mti c ==> 1 <= clos_to_bvl_config_max_app c

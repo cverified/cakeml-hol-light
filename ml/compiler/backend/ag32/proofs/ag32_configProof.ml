@@ -16,10 +16,16 @@ needs "compiler/backend/backend.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/proofs/lab_to_targetProof.ml";;
+needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/ag32/proofs/ag32_targetProof.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
+needs "semantics/primTypes.ml";;
+needs "semantics/proofs/semanticsProps.ml";;
+needs "semantics/semanticPrimitives.ml";;
+needs "semantics/semantics.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ag32_configProof"
@@ -51,8 +57,20 @@ let ag32_init_ok = prove
 
 (* HOL4 ag32_configProofScript.sml:79: ML code, not ported *)
 
-(* HOL4 ag32_configProofScript.sml:81-88: a theorem that HOL4 states as the
-   value of an ML expression: ag32_compile_correct *)
+(* HOL4 ag32_configProofScript.sml:81-88: HOL4 computes this statement *)
+let ag32_compile_correct = prove
+ (`is_ag32_machine_config (mc:(32,ag32_state,32 word#(6 word->32 word)#(32
+  word#8 word->bool)#bool#bool)machine_config) ==> backend_compile
+  ag32_config ag32_backend_config (prog:dec list) = SOME ((bytes:(8 word)
+  list),(bitmaps:(32 word) list),(c':backend_config)) ==> (let ((s:'ffi
+  semanticPrimitives_state),(env:semanticPrimitives_v sem_env)) = THE
+  (prim_sem_env (ffi:'ffi ffi_state)) in ~(semantics_prog s env prog
+  ffi_Fail) /\ installed bytes (cbspace:num) bitmaps (data_sp:num)
+  (lab_to_target_config_ffi_names (backend_config_lab_conf c')) (2,4) mc
+  (lab_to_target_config_shmem_extra (backend_config_lab_conf c'))
+  (ms:ag32_state) ==> targetSem_machine_sem mc ffi ms SUBSET
+  extend_with_resource_limit (semantics_prog s env prog))`,
+  CHEAT_TAC);;
 
 let get_shmem_info_LENGTH = prove
  (`!xs c l1 l2.

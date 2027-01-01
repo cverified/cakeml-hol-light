@@ -9,6 +9,7 @@
   Properties about closLang and its semantics
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
@@ -529,8 +530,18 @@ let fv_REPLICATE = prove
   CHEAT_TAC);;
 add_simp fv_REPLICATE;;
 
-(* HOL4 closPropsScript.sml:536-543: a theorem that HOL4 states as the value
-   of an ML expression: v_ind *)
+(* HOL4 closPropsScript.sml:536-543: HOL4 computes this statement *)
+let v_ind = prove
+ (`!(P:closSem_v->bool). (!(i:int). P (closSem_Number i)) /\ (!(c:64 word). P
+  (closSem_Word64 c)) /\ (!(l:closSem_v list). ALL P l ==> (!(n:num). P
+  (closSem_Block n l))) /\ (!(l2:(8 word) list). P (closSem_ByteVector l2))
+  /\ (!(b:bool) (n:num). P (closSem_RefPtr b n)) /\ (!(l:closSem_v list)
+  (l0:closSem_v list). ALL P l /\ ALL P l0 ==> (!(e:clos_exp) (n:num) (o':num
+  option). P (closSem_Closure o l l0 n e))) /\ (!(l:closSem_v list)
+  (l0:closSem_v list). ALL P l /\ ALL P l0 ==> (!(n:num) (l1:(num#clos_exp)
+  list) (o':num option). P (closSem_Recclosure o l l0 l1 n))) ==>
+  (!(v:closSem_v). P v)`,
+  CHEAT_TAC);;
 
 (* do_app_err *)
 let closProps_do_app_err = prove
@@ -562,8 +573,16 @@ let do_eq_list_rel = prove
 
 (* HOL4 closPropsScript.sml:599-604: a proof *)
 
-(* HOL4 closPropsScript.sml:606-607: a theorem that HOL4 states as the value
-   of an ML expression: evaluate_LENGTH *)
+(* HOL4 closPropsScript.sml:606-607: HOL4 computes this statement *)
+(* evaluate_LENGTH *)
+let closProps_evaluate_LENGTH = prove
+ (`(!(p_1:clos_exp list) (p_1':closSem_v list) (p_2:('c,'ffi)closSem_state).
+  (match closSem_evaluate (p_1,p_1',p_2) with (v2,s1) -> (match v2 with Rval
+  res -> LENGTH p_1 = LENGTH res | Rerr v7 -> T))) /\ (!(v0:num option)
+  (v1:closSem_v) (v21:closSem_v list) (v3:('c,'ffi)closSem_state). (match
+  evaluate_app v0 v1 v21 v3 with (v2,s1) -> (match v2 with Rval res -> LENGTH
+  res = 1 | Rerr v7 -> T)))`,
+  CHEAT_TAC);;
 
 (* evaluate_IMP_LENGTH *)
 let closProps_evaluate_IMP_LENGTH = prove
@@ -720,11 +739,16 @@ let evaluate_app_rw = prove
 
 (* HOL4 closPropsScript.sml:931-934: a proof *)
 
-(* HOL4 closPropsScript.sml:936-970: a theorem that HOL4 states as the value
-   of an ML expression: EVERY_pure_correct *)
+(* HOL4 closPropsScript.sml:936-970: HOL4 computes this statement *)
+let EVERY_pure_correct = prove
+ (`!(es:clos_exp list) (E:closSem_v list) (s:('c,'ffi)closSem_state). ALL
+  pure es ==> (match closSem_evaluate (es,E,s) with (v,s') -> (match v with
+  Rval vs -> s' = s /\ LENGTH vs = LENGTH es | Rerr v3 -> (match v3 with
+  Rraise a -> F | Rabort a'' -> a'' = Rtype_error)))`,
+  CHEAT_TAC);;
 
-(* HOL4 closPropsScript.sml:972-974: a theorem that HOL4 states as the value
-   of an ML expression: pure_correct *)
+let pure_correct =
+  SIMP_RULE [] (CAKE_SPECL [`[e]`; `env`; `s`] EVERY_pure_correct);;
 
 let evaluate_pure = prove
  (`closSem_evaluate (xs,env,s) = (res,(t:('c,'ffi)closSem_state)) /\ ALL pure
@@ -1211,8 +1235,21 @@ let vsgc_free_def,vsgc_free_ind = define_wf
      | closSem_Block _ VL -> ALL vsgc_free VL
      | _ -> T`;;
 
-(* HOL4 closPropsScript.sml:1814-1815: a theorem that HOL4 states as the
-   value of an ML expression: vsgc_free_def *)
+(* HOL4 closPropsScript.sml:1814-1815: HOL4 computes this statement *)
+(* vsgc_free_def[allow_rebind] *)
+let closProps_vsgc_free_def = prove
+ (`(vsgc_free (closSem_Closure (v0:num option) (VL1:closSem_v list)
+  (VL2:closSem_v list) (v1:num) (body:clos_exp)) <=> closProps_set_globals
+  body = EMPTY_BAG /\ ALL vsgc_free VL1 /\ ALL vsgc_free VL2) /\ (vsgc_free
+  (closSem_Recclosure (v2:num option) VL1 VL2 (bods:(num#clos_exp) list)
+  (v3:num)) <=> closProps_elist_globals (MAP SND bods) = EMPTY_BAG /\ ALL
+  vsgc_free VL1 /\ ALL vsgc_free VL2) /\ (vsgc_free (closSem_Block (v4:num)
+  (VL:closSem_v list)) <=> ALL vsgc_free VL) /\ vsgc_free (closSem_Number
+  (v:int)) /\ vsgc_free (closSem_Word64 (v6:64 word)) /\ vsgc_free
+  (closSem_ByteVector (v9:(8 word) list)) /\ vsgc_free (closSem_RefPtr
+  (v10:bool) (v11:num))`,
+  CHEAT_TAC);;
+add_simp closProps_vsgc_free_def;;
 
 let vsgc_free_Unit = prove
  (`vsgc_free closSem_Unit`,
@@ -1264,8 +1301,31 @@ let esgc_free_def,esgc_free_ind = define_shaped_rec_clauses
     (closProps_esgc_free (clos_Op _ _ args) <=> ALL closProps_esgc_free
     args)`];;
 
-(* HOL4 closPropsScript.sml:1854-1855: a theorem that HOL4 states as the
-   value of an ML expression: esgc_free_def *)
+(* HOL4 closPropsScript.sml:1854-1855: HOL4 computes this statement *)
+(* esgc_free_def[compute,allow_rebind] *)
+let closProps_esgc_free_def = prove
+ (`closProps_esgc_free (clos_Var (v0:tra) (v1:num)) /\ (closProps_esgc_free
+  (clos_If (v2:tra) (e1:clos_exp) (e2:clos_exp) (e3:clos_exp)) <=>
+  closProps_esgc_free e1 /\ closProps_esgc_free e2 /\ closProps_esgc_free e3)
+  /\ (closProps_esgc_free (clos_Let (v3:tra) (binds1:clos_exp list)
+  (e:clos_exp)) <=> ALL closProps_esgc_free binds1 /\ closProps_esgc_free e)
+  /\ (closProps_esgc_free (clos_Raise (v4:tra) e) <=> closProps_esgc_free e)
+  /\ (closProps_esgc_free (clos_Handle (v5:tra) e1 e2) <=>
+  closProps_esgc_free e1 /\ closProps_esgc_free e2) /\ (closProps_esgc_free
+  (clos_Tick (v6:tra) e) <=> closProps_esgc_free e) /\ (closProps_esgc_free
+  (clos_Call (v7:tra) (v8:num) (v9:num) (args:clos_exp list)) <=> ALL
+  closProps_esgc_free args) /\ (closProps_esgc_free (clos_App (v10:tra)
+  (v11:num option) e args) <=> closProps_esgc_free e /\ ALL
+  closProps_esgc_free args) /\ (closProps_esgc_free (clos_Fn (v12:mlstring)
+  (v13:num option) (v14:(num list) option) (v15:num) (b:clos_exp)) <=>
+  closProps_set_globals b = EMPTY_BAG) /\ (closProps_esgc_free (clos_Letrec
+  (v16:mlstring list) (v17:num option) (v18:(num list) option)
+  (binds:(num#clos_exp) list) (bod:clos_exp)) <=> closProps_elist_globals
+  (MAP SND binds) = EMPTY_BAG /\ closProps_esgc_free bod)
+  /\ (closProps_esgc_free (clos_Op (v19:tra) (v20:clos_op) args) <=> ALL
+  closProps_esgc_free args)`,
+  CHEAT_TAC);;
+add_simp closProps_esgc_free_def;;
 
 (* state is setglobal-closure free *)
 let ssgc_free_def = new_definition
@@ -1612,12 +1672,27 @@ add_simp PAIR_REL_SIMP;;
 (*TODO remove once its in Typebase and automatically
  simp*)
 (* HOL4 closPropsScript.sml:2294-2296: ML code, not ported *)
-(* HOL4 closPropsScript.sml:2297: a theorem that HOL4 states as the value of
-   an ML expression: v_case_const *)
-(* HOL4 closPropsScript.sml:2298: a theorem that HOL4 states as the value of
-   an ML expression: option_case_const *)
-(* HOL4 closPropsScript.sml:2299: a theorem that HOL4 states as the value of
-   an ML expression: list_case_const *)
+(* HOL4 closPropsScript.sml:2297: HOL4 computes this statement *)
+(* [local] *)
+let v_case_const = prove
+ (`(match (x:closSem_v) with closSem_Number i -> (y:'a) | closSem_Word64 c ->
+  y | closSem_Block n l -> y | closSem_ByteVector l2 -> y | closSem_RefPtr b
+  n -> y | closSem_Closure o' l l0 n e -> y | closSem_Recclosure o' l l0 l1 n
+  -> y) = y`,
+  CHEAT_TAC);;
+add_simp v_case_const;;
+(* HOL4 closPropsScript.sml:2298: HOL4 computes this statement *)
+(* [local] *)
+let option_case_const = prove
+ (`(match (x1:'a option) with NONE -> (y:'b) | SOME x -> y) = y`,
+  CHEAT_TAC);;
+add_simp option_case_const;;
+(* HOL4 closPropsScript.sml:2299: HOL4 computes this statement *)
+(* [local] *)
+let list_case_const = prove
+ (`(match (x:'a list) with [] -> (y:'b) | (CONS h t) -> y) = y`,
+  CHEAT_TAC);;
+add_simp list_case_const;;
 
 let LIST_REL_REFL_EVERY = prove
  (`!l.
@@ -1980,8 +2055,28 @@ let obeys_max_app_def,obeys_max_app_ind = assume_definition_rec_clauses
     SND es) /\ obeys_max_app m e`;
    `obeys_max_app m (clos_Op _ _ es) <=> ALL (obeys_max_app m) es`];;
 
-(* HOL4 closPropsScript.sml:3562-3564: a theorem that HOL4 states as the
-   value of an ML expression: obeys_max_app_def *)
+(* HOL4 closPropsScript.sml:3562-3564: HOL4 computes this statement *)
+(* obeys_max_app_def[compute,allow_rebind] *)
+let closProps_obeys_max_app_def = prove
+ (`obeys_max_app (m:num) (clos_Var (v0:tra) (v1:num)) /\ (obeys_max_app m
+  (clos_If (v2:tra) (e1:clos_exp) (e2:clos_exp) (e3:clos_exp)) <=>
+  obeys_max_app m e1 /\ obeys_max_app m e2 /\ obeys_max_app m e3)
+  /\ (obeys_max_app m (clos_Let (v3:tra) (es:clos_exp list) (e:clos_exp)) <=>
+  ALL (obeys_max_app m) es /\ obeys_max_app m e) /\ (obeys_max_app m
+  (clos_Raise (v4:tra) e) <=> obeys_max_app m e) /\ (obeys_max_app m
+  (clos_Handle (v5:tra) e1 e2) <=> obeys_max_app m e1 /\ obeys_max_app m e2)
+  /\ (obeys_max_app m (clos_Tick (v6:tra) e) <=> obeys_max_app m e)
+  /\ (obeys_max_app m (clos_Call (v7:tra) (v8:num) (v9:num) es) <=> ALL
+  (obeys_max_app m) es) /\ (obeys_max_app m (clos_App (v10:tra) (v11:num
+  option) e es) <=> LENGTH es <= m /\ obeys_max_app m e /\ ALL (obeys_max_app
+  m) es) /\ (obeys_max_app m (clos_Fn (v12:mlstring) (v13:num option)
+  (v14:(num list) option) (v15:num) e) <=> obeys_max_app m e)
+  /\ (obeys_max_app m (clos_Letrec (v16:mlstring list) (v17:num option)
+  (v18:(num list) option) (es1:(num#clos_exp) list) e) <=> ALL (obeys_max_app
+  m) (MAP SND es1) /\ obeys_max_app m e) /\ (obeys_max_app m (clos_Op
+  (v19:tra) (v20:clos_op) es) <=> ALL (obeys_max_app m) es)`,
+  CHEAT_TAC);;
+add_simp closProps_obeys_max_app_def;;
 
 (* the clauses in three quotations: es is (exp list), ((num # exp) list) and
    (_#_)list, which one quotation cannot typecheck *)
@@ -2002,8 +2097,25 @@ let no_Labels_def,no_Labels_ind = assume_definition_rec_clauses
    `no_Labels (clos_Op _ op es) <=> (!n. ~(op = clos_Label n)) /\ ALL
     no_Labels es`];;
 
-(* HOL4 closPropsScript.sml:3586-3588: a theorem that HOL4 states as the
-   value of an ML expression: no_Labels_def *)
+(* HOL4 closPropsScript.sml:3586-3588: HOL4 computes this statement *)
+(* no_Labels_def[compute,allow_rebind] *)
+let closProps_no_Labels_def = prove
+ (`no_Labels (clos_Var (v0:tra) (v1:num)) /\ (no_Labels (clos_If (v2:tra)
+  (e1:clos_exp) (e2:clos_exp) (e3:clos_exp)) <=> no_Labels e1 /\ no_Labels e2
+  /\ no_Labels e3) /\ (no_Labels (clos_Let (v3:tra) (es:clos_exp list)
+  (e:clos_exp)) <=> ALL no_Labels es /\ no_Labels e) /\ (no_Labels
+  (clos_Raise (v4:tra) e) <=> no_Labels e) /\ (no_Labels (clos_Handle
+  (v5:tra) e1 e2) <=> no_Labels e1 /\ no_Labels e2) /\ (no_Labels (clos_Tick
+  (v6:tra) e) <=> no_Labels e) /\ (no_Labels (clos_Call (v7:tra) (v8:num)
+  (v9:num) es) <=> ALL no_Labels es) /\ (no_Labels (clos_App (v10:tra)
+  (v11:num option) e es) <=> no_Labels e /\ ALL no_Labels es) /\ (no_Labels
+  (clos_Fn (v12:mlstring) (v13:num option) (v14:(num list) option) (v15:num)
+  e) <=> no_Labels e) /\ (no_Labels (clos_Letrec (v16:mlstring list) (v17:num
+  option) (v18:(num list) option) (es1:(num#clos_exp) list) e) <=> ALL
+  no_Labels (MAP SND es1) /\ no_Labels e) /\ (no_Labels (clos_Op (v19:tra)
+  (op:clos_op) es) <=> (!(n:num). ~(op = clos_Label n)) /\ ALL no_Labels es)`,
+  CHEAT_TAC);;
+add_simp closProps_no_Labels_def;;
 
 let app_call_dests_def,app_call_dests_ind = assume_definition_rec
   "termination (CHEAT_TAC)"
@@ -2130,8 +2242,37 @@ let closProps_get_code_labels_def,closProps_get_code_labels_ind =
         UNIONS (set_of_list (MAP closProps_get_code_labels es)) UNION
         assign_get_code_label op`];;
 
-(* HOL4 closPropsScript.sml:3733-3735: a theorem that HOL4 states as the
-   value of an ML expression: get_code_labels_def *)
+(* HOL4 closPropsScript.sml:3733-3735: HOL4 computes this statement *)
+(* get_code_labels_def[compute,allow_rebind] *)
+let closProps_get_code_labels_def = prove
+ (`closProps_get_code_labels (clos_Var (v0:tra) (v1:num)) = EMPTY
+  /\ closProps_get_code_labels (clos_If (v2:tra) (e1:clos_exp) (e2:clos_exp)
+  (e3:clos_exp)) = closProps_get_code_labels e1 UNION
+  closProps_get_code_labels e2 UNION closProps_get_code_labels e3
+  /\ closProps_get_code_labels (clos_Let (v3:tra) (es:clos_exp list)
+  (e:clos_exp)) = UNIONS (set_of_list (MAP closProps_get_code_labels es))
+  UNION closProps_get_code_labels e /\ closProps_get_code_labels (clos_Raise
+  (v4:tra) e) = closProps_get_code_labels e /\ closProps_get_code_labels
+  (clos_Handle (v5:tra) e1 e2) = closProps_get_code_labels e1 UNION
+  closProps_get_code_labels e2 /\ closProps_get_code_labels (clos_Tick
+  (v6:tra) e) = closProps_get_code_labels e /\ closProps_get_code_labels
+  (clos_Call (v7:tra) (v8:num) (l1:num) es) = (l1 INSERT EMPTY) UNION UNIONS
+  (set_of_list (MAP closProps_get_code_labels es))
+  /\ closProps_get_code_labels (clos_App (v9:tra) (l:num option) e es) =
+  (match l with NONE -> EMPTY | SOME n -> n INSERT EMPTY) UNION
+  closProps_get_code_labels e UNION UNIONS (set_of_list (MAP
+  closProps_get_code_labels es)) /\ closProps_get_code_labels (clos_Fn
+  (v10:mlstring) l (v11:(num list) option) (v12:num) e) = (match l with NONE
+  -> EMPTY | SOME n -> n INSERT EMPTY) UNION closProps_get_code_labels e
+  /\ closProps_get_code_labels (clos_Letrec (v13:mlstring list) l (v14:(num
+  list) option) (es1:(num#clos_exp) list) e) = (match l with NONE -> EMPTY |
+  SOME n -> IMAGE (\(k:num). n + 2 * k) (count (LENGTH es1))) UNION
+  closProps_get_code_labels e UNION UNIONS (set_of_list (MAP
+  (closProps_get_code_labels o SND) es1)) /\ closProps_get_code_labels
+  (clos_Op (v15:tra) (op:clos_op) es) = UNIONS (set_of_list (MAP
+  closProps_get_code_labels es)) UNION assign_get_code_label op`,
+  CHEAT_TAC);;
+add_simp closProps_get_code_labels_def;;
 
 (* HOL4 closPropsScript.sml:3737: ML code, not ported *)
 

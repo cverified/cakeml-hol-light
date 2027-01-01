@@ -25,19 +25,29 @@ Word8ArrayProg Word8Prog alist_tree ast ml_prog mlstring namespace semanticPrimi
 Word8ArrayProof Word8ArrayProg cfApp cfFFIType cfHeapsBase ml_translator mlstring semanticPrimitives set_sep std_prelude
 Word8Prog Word64Prog alist_tree ast integer_word ml_prog ml_translator mlstring namespace semanticPrimitives
 addPrintVals ast infer infer_t location mlint mlstring namespace sptree typeDecToPP typeSystem
+ag32_basis_ffiProof CommandLineProof Marshalling ag32_config ag32_ffi_codeProof ag32_machine_config ag32_memory ag32_memoryProof ag32_target alignment asm asmProps asmSem backend backendProof basis_ffi byte cfHeapsBase clFFI ffi fsFFI fsFFIProps lab_to_target misc mlstring semanticsProps sptree stack_to_lab targetSem wordLang
 ag32_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
+ag32_configProof ag32_config ag32_target asm asmProps ast backend backendProof ffi labLang lab_to_target lab_to_targetProof misc mlstring primTypes semanticPrimitives semantics semanticsProps targetSem
+ag32_ffi_codeProof Marshalling ag32_memory ag32_prog alignment bitstring ffi lab_to_target misc mlstring tailrec
+ag32_machine_config Marshalling ag32_configProof ag32_memory ag32_target asm asmProps asmSem ffi lab_to_target misc mlstring targetSem
 ag32_memory Marshalling ag32_target alignment asm bitstring byte lab_to_target misc mlstring
+ag32_memoryProof ag32_machine_config ag32_memory ag32_target alignment asm asmProps asmSem byte lab_to_target misc mlstring targetSem
+ag32_prog ag32_memory alignment bitstring prog set_sep
 ag32_target alignment asm asmProps ast set_sep
+ag32_targetProof ag32_target asmProps
 arm7_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
 arm7_target alignment asm asmProps ast set_sep
 arm8_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
+arm8_configProof arm8_config arm8_target asm asmProps ast backend backendProof ffi lab_to_target lab_to_targetProof primTypes semanticPrimitives semantics semanticsProps targetSem
 arm8_target alignment asm asmProps asmSem ast bitstring integer_word set_sep
+arm8_targetProof arm8_target asm asmProps bitstring
 asm alignment ast
 asmProps asm asmSem misc
 asmSem alignment asm ast binary_ieee integer_word machine_ieee misc
 ast location mlstring namespace
 ast_extras ast location mlstring namespace semanticPrimitives
 backend asm ast backend_common bvi bvi_to_data bvl bvl_to_bvi closLang clos_to_bvl dataLang data_to_word ffi flatLang flat_pattern flat_to_clos labLang lab_to_target misc ml_monadBase mlstring namespace presLang primTypes reg_alloc source_to_flat source_to_source sptree stackLang stack_alloc stack_remove stack_to_lab wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
+backendProof alignment asm asmProps ast backend backendProps backend_common bvi bviSem bvi_inline bvi_tailrec bvi_tmc bvi_to_data bvl bvlSem bvl_inline bvl_to_bvi bvl_to_bviProof byte closLang closProps closSem clos_annotate clos_call clos_interp clos_known clos_knownProof clos_mti clos_number clos_to_bvl clos_to_bvlProof dataLang dataSem data_to_word ffi flatLang flatProps flatSem flat_pattern flat_to_clos labLang labProps labSem lab_to_target lab_to_targetProof misc mlstring namespace primTypes semanticPrimitives semantics semanticsProps set_sep sorting source_evalProof source_to_flat source_to_flatProof source_to_source sptree stackLang stackProps stackSem stack_alloc stack_names stack_remove stack_removeProof stack_to_lab stack_to_labProof targetSem wordConvs wordLang word_to_stack word_to_word
 backendProps misc
 backend_32_cv alignment asm ast backend_common backend_cv basis_cv byte closLang cv_std cv_type dataLang data_to_word ffi fpSem labLang lab_to_target misc mlstring multiword reg_alloc sorting source_cv sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab to_data_cv wordLang word_alloc word_bignum word_cse word_inst word_remove word_simp word_to_stack
 backend_64_cv alignment asm ast backend_common backend_cv basis_cv byte closLang cv_std cv_type dataLang data_to_word ffi fpSem labLang lab_to_target misc mlstring multiword reg_alloc sorting source_cv sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab to_data_cv wordLang word_alloc word_bignum word_cse word_inst word_remove word_simp word_to_stack
@@ -57,19 +67,31 @@ basis_cv cv_std cv_type misc mlint mlsexp mlstring sptree
 basis_ffi CharProg CommandLineProof DoubleProg IntProg MapProg PrettyPrinterProg RuntimeProof SetProg TextIOProg TextIOProof ast cfApp cfFFIType cfHeapsBase cfStore clFFI evaluateProps evaluate_dec ffi fsFFI fsFFIProps location ml_prog ml_translator mlstring namespace runtimeFFI semanticPrimitives set_sep
 binary_ieee
 bvi closLang
+bviProps ast backendProps backend_common bvi bviSem bvl bvlSem closLang ffi fpSem misc mlstring semanticPrimitives semanticPrimitivesProps sptree
 bviSem ast backend_common bvi bvl bvlSem closLang ffi integer_word lprefix_lub misc mlstring semanticPrimitives sptree
 bvi_inline ast bvi closLang mlstring sptree
+bvi_inlineProof backendProps bvi bviProps bviSem bvi_inline bvlSem closLang ffi semanticPrimitives sptree
 bvi_let bvi closLang
+bvi_letProof bvi bviProps bviSem bvi_let bvlSem semanticPrimitives
 bvi_tailrec ast backend_common bvi closLang mlstring patternMatches
+bvi_tailrecProof backendProps backend_common bvi bviProps bviSem bvi_tailrec bvlSem closLang ffi semanticPrimitives sptree
 bvi_tmc ast backend_common bvi closLang mlstring
+bvi_tmcProof ast backendProps backend_common bvi bviProps bviSem bvi_tmc bvlSem closLang ffi mlstring semanticPrimitives semanticPrimitivesProps sptree
 bvi_to_data ast bvi closLang dataLang data_live data_simp data_space misc mlstring patternMatches sptree
+bvi_to_dataProof ast backend_common bvi bviProps bviSem bvi_to_data bvlSem closLang dataLang dataProps dataSem ffi mlstring semanticPrimitives sptree
 bvl backend_common closLang
+bvlProps ast backend_common bvl bvlSem closLang closSem clos_to_bvl ffi fpSem misc mlstring semanticPrimitives semanticPrimitivesProps sptree
 bvlSem ast backend_common bvl closLang closSem clos_to_bvl ffi fpSem integer_word lprefix_lub misc mlstring semanticPrimitives semanticPrimitivesProps sptree
 bvl_const ast bvl closLang mlstring patternMatches
+bvl_constProof bvl bvlProps bvlSem bvl_const closLang semanticPrimitives
 bvl_handle ast bvl bvl_const closLang db_vars indexedLists patternMatches sptree
+bvl_handleProof bvl bvlProps bvlSem bvl_handle closLang db_vars indexedLists semanticPrimitives sptree
 bvl_inline bvl bvl_handle closLang sptree
+bvl_inlineProof backendProps bvl bvlProps bvlSem bvl_handle bvl_handleProof bvl_inline closLang ffi semanticPrimitives sptree
 bvl_jump bvl closLang
+bvl_jumpProof bvl bvlProps bvlSem bvl_jump semanticPrimitives
 bvl_to_bvi ast backend_common bvi bvi_inline bvi_let bvi_tailrec bvi_tmc bvl bvl_inline closLang misc mlstring patternMatches sptree
+bvl_to_bviProof ast backendProps backend_common bvi bviProps bviSem bvi_inline bvi_let bvi_tailrec bvi_tailrecProof bvi_tmc bvi_tmcProof bvl bvlProps bvlSem bvl_handleProof bvl_inline bvl_to_bvi closLang ffi misc mlstring semanticPrimitives semanticPrimitivesProps sorting sptree
 camlPEG caml_lex grammar location mlstring peg pegexec
 camlPtreeConversion ast camlPEG caml_lex cmlPEG cmlPtreeConversion gram grammar lexer_fun location mllist mlstring namespace patternMatches peg pegexec precparser sorting tokens
 caml_lex ASCIInumbers lexer_fun lexer_impl location mlstring patternMatches
@@ -81,6 +103,7 @@ candle_kernel_perms CharProg IntProg ListProg SexpProg StringProg Word8Prog ast 
 candle_kernel_vals CharProg DoubleProg IntProg MapProg PrettyPrinterProg SetProg TextIOProg ast ast_extras candle_kernelProg evaluate ffi holKernel holKernelProof holSyntax ml_hol_kernel_funsProg ml_prog ml_translator mlstring namespace perms print_thm semanticPrimitives
 candle_prover_evaluate ast candle_kernel_vals candle_prover_inv evaluate ffi holKernel holKernelProof holSyntax mlstring namespace semanticPrimitives
 candle_prover_inv ast ast_extras candle_kernel_vals evaluate ffi holKernel holKernelProof holSyntax location ml_hol_kernel_funsProg ml_prog ml_translator mlstring namespace perms semanticPrimitives
+candle_prover_semantics ast basisProg candle_basis_evaluate candle_kernelProg candle_kernel_vals candle_prover_inv ffi holKernel holKernelProof holSyntax ml_hol_kernel_funsProg ml_prog mlstring semanticPrimitives semantics
 cf ast cfApp cfFFIType cfHeaps cfHeapsBase cfNormalise cfStore evaluate ffi integer_word location lprefix_lub ml_translator mlstring namespace semanticPrimitives set_sep
 cfApp ast cfFFIType cfHeaps cfHeapsBase cfStore evaluate ffi indexedLists lprefix_lub ml_translator mlstring semanticPrimitives set_sep
 cfDiv alist_tree ast cfApp cfFFIType cfHeapsBase cfNormalise cfStore evaluate evaluateProps ffi location lprefix_lub ml_prog mlstring namespace semanticPrimitives set_sep std_prelude
@@ -95,28 +118,45 @@ cfStore cfFFIType cfHeapsBase ffi mlstring semanticPrimitives
 cfTactics ast cf cfHeaps cfHeapsBase ml_translator mlstring namespace semanticPrimitives set_sep
 clFFI cfFFIType cfHeapsBase mlstring
 closLang ast backend_common fpSem mlstring
+closProps ast backendProps backend_common closLang closSem ffi indexedLists misc mlstring semanticPrimitives semanticPrimitivesProps
 closSem ast backend_common closLang ffi fpSem integer_word lprefix_lub misc mlstring semanticPrimitives semanticPrimitivesProps
 clos_annotate backend_common closLang db_vars misc mlstring sptree
+clos_annotateProof backendProps backend_common closLang closProps closSem clos_annotate db_vars ffi misc mlstring semanticPrimitives semanticPrimitivesProps sptree
 clos_call backend_common closLang db_vars mlstring sptree
+clos_callProof ast backendProps backend_common closLang closProps closSem clos_call db_vars ffi indexedLists misc mlstring semanticPrimitives semanticPrimitivesProps sptree
+clos_constantProof backend_common closLang closSem clos_to_bvl mlstring sptree
 clos_fvs backend_common closLang mlstring
+clos_fvsProof ast backendProps closLang closProps closSem clos_fvs ffi misc semanticPrimitives semanticPrimitivesProps
 clos_interp ast backend_common closLang mlstring patternMatches
+clos_interpProof ast backendProps backend_common closLang closProps closSem clos_interp ffi misc mlstring semanticPrimitives
 clos_known ast backend_common closLang clos_fvs clos_letop clos_op clos_ticks db_vars misc mlstring patternMatches sptree
+clos_knownProof ast backendProps backend_common closLang closProps closSem clos_fvs clos_known clos_knownProps clos_letop clos_op clos_ticks db_vars ffi misc mlstring semanticPrimitives semanticPrimitivesProps sptree
+clos_knownProps backend_common closLang clos_known sptree
 clos_letop backend_common closLang mlstring
+clos_letopProof ast backendProps backend_common closLang closProps closSem clos_letop ffi misc semanticPrimitives semanticPrimitivesProps
 clos_mti backend_common closLang mlstring
+clos_mtiProof ast backendProps backend_common closLang closProps closSem clos_mti ffi mlstring semanticPrimitives semanticPrimitivesProps
 clos_number backend_common closLang misc mlstring
+clos_numberProof backendProps closLang closProps closSem clos_number ffi misc semanticPrimitives semanticPrimitivesProps sorting
 clos_op ast backend_common closLang indexedLists misc mlstring patternMatches
+clos_opProof backend_common closLang closProps closSem clos_op misc mlstring semanticPrimitives
 clos_ticks backend_common closLang mlstring
+clos_ticksProof ast backendProps backend_common closLang closProps closSem clos_ticks ffi misc mlstring semanticPrimitives semanticPrimitivesProps
 clos_to_bvl ast backend_common bvl bvl_jump closLang clos_annotate clos_call clos_known clos_mti clos_number mlstring patternMatches sptree
+clos_to_bvlProof ast backendProps backend_common bvl bvlProps bvlSem closLang closProps closSem clos_annotate clos_call clos_callProof clos_constantProof clos_fvs clos_known clos_knownProof clos_letop clos_mti clos_number clos_ticks clos_to_bvl ffi misc mlstring semanticPrimitives semanticPrimitivesProps sorting sptree
+cmlNTProps NTproperties gram grammar mlstring tokens
 cmlPEG gram grammar location mlstring peg pegexec tokenUtils tokens
 cmlParse ast cmlPEG cmlPtreeConversion gram grammar location peg pegexec tokens
 cmlPtreeConversion ast gram grammar location mlstring namespace patternMatches tokenUtils tokens
 compiler TextIOProof ag32_config ag32_target arm7_config arm7_target arm8_config arm8_target asm ast backend backend_common backend_passes basisProg bvl_to_bvi clos_known clos_to_bvl cmlParse data_to_word errorMonad export_ag32 export_arm7 export_arm8 export_mips export_riscv export_x64 ffi fromSexp fsFFI fsFFIProps infer lab_to_target lexer_fun location mips_config mips_target misc ml_monadBase ml_translator mlint mlstring panLang panLexer panPtreeConversion panStatic pan_passes peg presLang riscv_config riscv_target simpleSexp simpleSexpParse stack_to_lab tokens word_to_word x64_config x64_target
+compilerProof asm ast backend backendProof backend_passes cmlParse compiler envRel ffi infer inferProps lab_to_target lab_to_targetProof lexer_fun location misc ml_monadBase mlstring panStatic peg primTypes semanticPrimitives semantics semanticsProps sptree stack_to_lab targetSem tokens typeSoundInvariants typeSystem type_dCanon
 compute compute_eval compute_exec compute_syntax holKernel holSyntax ml_monadBase mlstring regexp_compiler
 computeProof compute compute_eval compute_evalProof compute_exec compute_execProof compute_syntax compute_syntaxProof holKernel holKernelProof holSyntax ml_monadBase mlstring
 compute_eval compute_syntax holKernel holSyntax ml_monadBase mlstring
 compute_evalProof compute_eval compute_syntax compute_syntaxProof holKernel holKernelProof holSyntax ml_monadBase mlstring
 compute_exec compute_syntax holKernel holSyntax indexedLists ml_monadBase mlstring regexp_compiler
 compute_execProof compute_eval compute_evalProof compute_exec compute_syntax compute_syntaxProof holKernel ml_monadBase mlstring regexp_compiler
+compute_pmatch compute_eval compute_syntax holKernel holSyntax ml_monadBase mlstring patternMatches
 compute_syntax holSyntax mlstring
 compute_syntaxProof compute_syntax holSyntax mlstring
 copying_gc gc_shared
@@ -126,13 +166,23 @@ crep_inline asm crepLang mlstring panLang
 crep_to_loop asm ast crepLang crep_arith indexedLists loopLang loop_live mlstring panLang sptree
 cv_std byte cv_type indexedLists sptree
 dataLang ast closLang mlstring sptree
+dataProps ast backendProps backend_common bvlSem closLang dataLang dataSem data_space ffi misc mlstring semanticPrimitives semanticPrimitivesProps semanticsProps sptree
 dataSem ast backend_common bvlSem closLang closSem dataLang data_space data_to_word ffi fpSem integer_word lprefix_lub misc mlstring semanticPrimitives semanticPrimitivesProps sptree word_depth
 data_live ast backend_common closLang dataLang fpSem mlstring patternMatches sptree
+data_liveProof backend_common bvlSem closLang dataLang dataProps dataSem data_live ffi semanticPrimitives sptree
 data_simp closLang dataLang sptree
+data_simpProof dataLang dataProps dataSem data_simp semanticPrimitives
 data_space ast backend_common closLang dataLang fpSem mlstring patternMatches sptree
+data_spaceProof closLang dataLang dataProps dataSem data_space semanticPrimitives sptree
 data_to_word asm ast backend_common byte closLang dataLang fpSem mlstring multiword patternMatches sptree stackLang wordLang word_bignum word_depth word_to_word
+data_to_wordProof asm ast backend backendProps backend_common bvlSem closLang dataLang dataProps dataSem data_to_word data_to_word_gcProof data_to_word_memoryProof ffi gc_shared misc semanticPrimitives semanticsProps sptree stackLang wordConvs wordLang wordProps wordSem word_gcFunctions word_to_word word_to_wordProof
+data_to_word_assignProof alignment asm ast backendProps backend_common bvlSem byte closLang closSem dataLang dataSem data_to_word data_to_word_gcProof data_to_word_memoryProof ffi fpSem gc_combined gc_shared integer_word machine_ieee misc mlstring multiword semanticPrimitives semanticPrimitivesProps set_sep sptree stackLang wordLang wordSem word_bignum
+data_to_word_bignumProof asm ast backendProps bvlSem byte dataSem data_to_word data_to_word_gcProof data_to_word_memoryProof ffi gc_shared mc_multiword misc mlstring multiword set_sep sptree stackLang wordLang wordSem word_bignum word_bignumProof word_depth
+data_to_word_gcProof alignment asm ast backendProps backend_common bvlSem byte copying_gc dataLang dataSem data_to_word data_to_word_memoryProof ffi gc_combined gc_shared gen_gc gen_gc_partial misc multiword semanticPrimitives set_sep sorting sptree stackLang wordLang wordProps wordSem word_gcFunctions word_simpProof
+data_to_word_memoryProof alignment ast backend_common bvlSem byte closLang copying_gc dataSem data_space data_to_word gc_combined gc_shared gen_gc gen_gc_partial integer_word misc mlstring multiword semanticPrimitives set_sep sorting sptree stackLang ternaryComparisons wordLang wordSem word_gcFunctions
 db_vars sptree
 displayLang backend_common jsonLang mlint mlsexp mlstring
+envRel infer inferProps infer_t mlstring namespace typeSoundInvariants typeSystem unify
 evaluate ast ffi location mlstring namespace semanticPrimitives
 evaluateProps ast evaluate ffi mlstring namespace semanticPrimitives semanticPrimitivesProps
 evaluate_dec ast evaluate evaluateProps ffi location lprefix_lub mlstring namespace semanticPrimitives
@@ -147,10 +197,14 @@ export_riscv export misc mlstring
 export_x64 export misc mlstring
 ffi mlstring
 flatLang ast backend_common mlstring patternMatches
+flatProps ast backend_common evaluate ffi flatLang flatSem misc mlstring semanticPrimitives semanticPrimitivesProps
 flatSem ast backend_common evaluate ffi flatLang fpSem lprefix_lub machine_ieee misc mlstring semanticPrimitives semanticPrimitivesProps
 flat_elim ast backend_common flatLang mlstring spt_closure sptree
+flat_elimProof ast backend_common evaluate ffi flatLang flatProps flatSem flat_elim mlstring semanticPrimitives semanticPrimitivesProps spt_closure sptree
 flat_pattern ast backend_common flatLang indexedLists misc mlstring pattern_common pattern_comp pattern_semantics sptree
+flat_patternProof ast backendProps backend_common ffi flatLang flatProps flatSem flat_pattern indexedLists misc mlstring pattern_common pattern_comp pattern_semantics semanticPrimitives semanticPrimitivesProps sptree
 flat_to_clos ast backend_common closLang clos_interp flatLang fpSem indexedLists mlstring patternMatches
+flat_to_closProof ast backendProps backend_common closLang closProps closSem clos_interp evaluate ffi flatLang flatProps flatSem flat_to_clos indexedLists mlstring semanticPrimitives semanticPrimitivesProps
 fmap_cv cv_std cv_type mllist sorting
 fpSem ast binary_ieee machine_ieee
 fromSexp ASCIInumbers ast location mlstring namespace simpleSexp
@@ -161,6 +215,7 @@ gc_shared
 gen_gc gc_shared
 gen_gc_partial gc_shared gen_gc
 gram grammar location mlstring tokens
+gramProps NTproperties gram grammar location mlstring tokens
 grammar location
 holAxioms holAxiomsSyntax holBool holBoolSyntax holSemantics holSemanticsExtra holSyntax mlstring setSpec
 holAxiomsSyntax holSyntax holSyntaxLib mlstring
@@ -179,17 +234,25 @@ holSyntax holSyntaxLib mlstring sorting ternaryComparisons toto
 holSyntaxExtra holSyntax holSyntaxLib misc mlstring ternaryComparisons toto
 holSyntaxLib mlstring sorting
 infer ast infer_t location ml_monadBase mlint mlstring namespace patternMatches primTypes typeSystem unify
+inferComplete ast envRel infer inferProps infer_t location misc ml_monadBase mlstring namespace typeSystem type_dCanon unify
 inferProps ast infer infer_t location ml_monadBase mlstring namespace semanticPrimitives typeSoundInvariants typeSystem unify
+inferSound ast envRel infer infer_t location ml_monadBase mlstring namespace typeSystem unify
 infer_cv ast basis_cv cv_std cv_type infer infer_t location ml_monadBase mlstring namespace source_cv typeSystem unify unify_cv
+infer_eComplete ast envRel infer inferProps infer_t location ml_monadBase mlstring namespace typeSoundInvariants typeSystem unify
+infer_eSound ast envRel infer inferProps infer_t location ml_monadBase mlstring namespace typeSoundInvariants typeSysProps typeSystem unify
 infer_t mlint mlstring namespace typeSystem
 jsonLang misc mlint mlstring
 labLang asm mlstring
+labProps alignment asm ffi labLang labSem lab_to_target misc mlstring semanticsProps targetSem wordLang wordSem
 labSem alignment asm asmSem ast binary_ieee byte ffi fpSem integer_word labLang lprefix_lub machine_ieee misc mlstring semanticPrimitives targetSem wordLang wordSem
 lab_filter asm labLang
+lab_filterProof asm ffi labLang labProps labSem lab_filter targetSem wordLang
 lab_to_target asm ffi labLang lab_filter misc mlstring sptree
+lab_to_targetProof alignment asm asmProps asmSem backendProps byte evaluateProps ffi labLang labProps labSem lab_filter lab_filterProof lab_to_target misc mlstring semanticsProps sptree targetProps targetSem wordLang wordSem
 lexer_fun ASCIInumbers location mlstring tokens
 lexer_impl ASCIInumbers lexer_fun location mlstring tokens
 linear_scan misc ml_monadBase mllist reg_alloc sptree
+linear_scanProof linear_scan misc ml_monadBase reg_alloc reg_allocProof sorting sptree
 location
 loopLang asm ast mlstring panLang sptree
 loop_call asm ast backend_common loopLang mlstring panLang sptree
@@ -243,16 +306,20 @@ pattern_comp ast pattern_common pattern_exh pattern_semantics
 pattern_exh ast pattern_common pattern_semantics
 pattern_semantics ast pattern_common semanticPrimitives
 peg location
+pegComplete NTproperties cmlPEG gram grammar location mlstring peg tokens
+pegSound NTproperties cmlPEG gram grammar location mlstring peg tokens
 pegexec location peg
 perms ast ast_extras evaluate ffi location mlstring namespace semanticPrimitives
 presLang ASCIInumbers asm ast backend_common bvi bvl closLang clos_to_bvl dataLang displayLang flatLang fpSem jsonLang labLang location misc mlint mlsexp mlstring namespace sptree stackLang wordLang
 primSemEnv ffi mlstring namespace primTypes semanticPrimitives typeSoundInvariants typeSystem
 primTypes ast evaluate ffi location mlstring namespace semanticPrimitives typeSystem
 printTweaks addPrintVals ast infer location ml_monadBase mlstring namespace typeDecToPP
+print_thm holKernel holSyntax mlint mlsexp mlstring
 rat
 reg_alloc misc ml_monadBase mllist sorting sptree
 reg_allocProof ml_monadBase reg_alloc sorting sptree
 repl_decs_allowed ast ast_extras candle_kernel_vals candle_prover_inv mlstring namespace patternMatches
+repl_init_envProg CharProg DoubleProg IntProg MapProg PrettyPrinterProg SetProg TextIOProg alist_tree candle_kernelProg ffi ml_hol_kernel_funsProg ml_prog mlstring namespace repl_moduleProg semanticPrimitives
 repl_moduleProg CharProg DoubleProg IntProg MapProg PrettyPrinterProg SetProg TextIOProg TextIOProof alist_tree ast candle_kernelProg cfApp cfFFIType cfHeapsBase ffi fsFFI location ml_hol_kernel_funsProg ml_prog ml_translator mllist mlstring namespace semanticPrimitives set_sep
 riscv_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
 riscv_target alignment asm asmProps ast set_sep
@@ -266,18 +333,29 @@ setModel setSpec
 setSpec
 simpleSexp grammar
 source_cv ast basis_cv cv_type location mlstring namespace
+source_evalProof ast evaluate ffi misc mlstring namespace semanticPrimitives semanticPrimitivesProps semantics
 source_let ast location mlstring namespace
+source_letProof ast evaluate ffi mlstring namespace semanticPrimitives semantics source_evalProof source_let
 source_to_flat ast backend_common flatLang flat_elim flat_pattern indexedLists location mlstring namespace sptree
+source_to_flatProof ast backendProps backend_common evaluate ffi flatLang flatProps flatSem flat_elim flat_pattern flat_patternProof indexedLists location misc mlstring namespace semanticPrimitives semantics source_evalProof source_to_flat sptree
 source_to_source ast source_let
+source_to_sourceProof ast ffi semanticPrimitives semantics source_evalProof source_to_source
 sptree indexedLists sorting
 stackLang asm backend_common mlstring
+stackProps asm ast backendProps ffi misc mlstring sptree stackLang stackSem wordLang wordSem
 stackSem alignment asm ast backend_common binary_ieee byte ffi fpSem integer_word lprefix_lub machine_ieee misc mlstring sptree stackLang wordLang wordSem
 stack_alloc asm ast backend_common byte data_to_word mlstring patternMatches stackLang
+stack_allocProof alignment asm backend_common byte data_to_word ffi misc mlstring sptree stackLang stackProps stackSem stack_alloc wordLang wordSem word_gcFunctions
 stack_names asm ast misc mlstring patternMatches sptree stackLang
+stack_namesProof asm ffi misc sptree stackLang stackProps stackSem stack_names wordLang wordSem
 stack_rawcall asm mlstring patternMatches sptree stackLang
+stack_rawcallProof asm ffi sptree stackLang stackProps stackSem stack_rawcall wordLang wordSem
 stack_remove asm ast backend_common byte misc mlstring stackLang
+stack_removeProof alignment asm backend_common byte ffi misc set_sep sptree stackLang stackProps stackSem stack_remove wordLang wordSem
 stack_to_lab asm bvl_to_bvi data_to_word labLang misc mlstring patternMatches sptree stackLang stack_alloc stack_names stack_rawcall stack_remove
+stack_to_labProof alignment asm asmSem ast backendProps backend_common bvl_to_bvi byte data_to_word data_to_word_gcProof ffi labLang labProps labSem misc mlstring set_sep sptree stackLang stackProps stackSem stack_alloc stack_allocProof stack_names stack_namesProof stack_rawcall stack_remove stack_removeProof stack_to_lab targetSem wordConvs wordLang wordSem word_to_stack word_to_stackProof
 std_prelude alist_tree ast ffi misc ml_prog ml_translator mlstring namespace semanticPrimitives ternaryComparisons
+targetProps alignment asm asmProps asmSem byte ffi lab_to_target misc mlstring targetSem
 targetSem alignment asm asmProps asmSem byte ffi lab_to_target lprefix_lub misc mlstring set_sep wordLang
 ternaryComparisons
 to_data_cv asm ast backend backend_common backend_passes basis_cv bvi bvi_inline bvi_let bvi_tailrec bvi_tmc bvi_to_data bvl bvl_const bvl_handle bvl_inline bvl_jump bvl_to_bvi closLang clos_annotate clos_call clos_fvs clos_interp clos_known clos_letop clos_mti clos_number clos_op clos_ticks clos_to_bvl cv_std cv_type dataLang data_live data_simp data_space data_to_word db_vars displayLang ffi flatLang flat_elim flat_pattern flat_to_clos fpSem indexedLists jsonLang labLang lab_to_target location misc mlint mlsexp mlstring namespace pattern_common pattern_comp pattern_exh pattern_semantics presLang source_cv source_let source_to_flat source_to_source spt_closure sptree stackLang stack_alloc stack_remove stack_to_lab wordLang word_to_stack word_to_word
@@ -289,23 +367,42 @@ typeSound ast evaluate ffi mlstring namespace semanticPrimitives semantics typeS
 typeSoundInvariants ast mlstring namespace semanticPrimitives typeSystem
 typeSysProps ast mlstring namespace semanticPrimitives typeSoundInvariants typeSystem
 typeSystem ast location mlstring namespace semanticPrimitives
+type_dCanon ast inferProps location mlstring namespace typeSoundInvariants typeSystem
+type_eDeterm ast envRel infer inferProps infer_t location ml_monadBase mlstring namespace typeSoundInvariants typeSystem unify
 unify collapse fmsp infer_t rmfmap sptree subst term unifDef walk walkstar
 unify_cv cv_std cv_type fmsp infer_t sptree term unify
 weakening ast mlstring namespace semanticPrimitives typeSoundInvariants typeSystem
 wordConvs asm ast mlstring reg_alloc sorting sptree stackLang wordLang
+wordConvsProof asm reg_alloc sptree stackLang wordConvs wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_word word_unreach
 wordLang asm ast backend_common misc mlstring sptree stackLang
+wordProps asm ast backendProps ffi misc mlstring sorting sptree stackLang wordConvs wordLang wordSem
 wordSem alignment asm ast backend_common binary_ieee byte ffi fpSem integer_word lprefix_lub machine_ieee misc mllist mlstring sptree stackLang wordLang
 word_alloc asm ast linear_scan ml_monadBase mllist mlstring patternMatches reg_alloc sptree stackLang wordLang
+word_allocProof asm ast ffi misc ml_monadBase mllist mlstring reg_alloc reg_allocProof sorting sptree stackLang wordConvs wordLang wordProps wordSem word_alloc
 word_bignum asm ast backend_common sptree stackLang wordLang
+word_bignumProof asm ast backend_common byte ffi mc_multiword misc multiword set_sep sptree stackLang tailrec wordLang wordSem word_bignum
 word_copy asm ast mlstring reg_alloc sptree stackLang wordLang
+word_copyProof asm ast ffi reg_alloc sptree stackLang wordLang wordSem word_copy
 word_cse asm ast balanced_map misc mlstring sptree stackLang ternaryComparisons wordLang
+word_cseProof asm ast balanced_map comparison misc sptree stackLang ternaryComparisons toto wordConvs wordLang wordSem word_cse
 word_depth asm mlstring sptree stackLang wordLang
+word_depthProof backendProps sptree wordLang wordSem word_depth
 word_elim asm mlstring spt_closure sptree stackLang wordLang
+word_elimProof asm ffi misc mllist spt_closure sptree stackLang wordConvs wordLang wordProps wordSem word_elim
+word_gcFunctions alignment backend_common byte data_to_word gc_shared misc stackLang wordLang wordSem word_simpProof
 word_inst asm ast mlstring patternMatches sorting sptree stackLang wordLang
+word_instProof asm ast ffi sorting sptree stackLang wordConvs wordLang wordProps wordSem word_inst
 word_remove asm mlstring patternMatches sptree stackLang wordLang
+word_removeProof asm ffi sptree stackLang wordLang wordSem word_remove
 word_simp asm ast mlstring patternMatches sptree stackLang wordLang
+word_simpProof asm ffi sorting sptree stackLang wordLang wordSem word_simp
 word_to_stack asm ast misc mlstring parmove sptree stackLang wordLang
+word_to_stackProof asm ast bitstring byte ffi misc mllist parmove reg_alloc semanticsProps sorting sptree stackLang stackProps stackSem wordConvs wordLang wordProps wordSem word_to_stack
 word_to_word asm mlstring sptree wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_unreach
+word_to_wordProof asm ffi sptree stackLang wordConvs wordLang wordProps wordSem word_alloc word_allocProof word_inst word_remove word_simpProof word_to_word
 word_unreach asm misc mlstring sptree stackLang wordLang
+word_unreachProof misc sptree wordLang wordSem word_unreach
 x64_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
+x64_configProof asm asmProps ast backend backendProof ffi lab_to_target lab_to_targetProof primTypes semanticPrimitives semantics semanticsProps targetSem x64_config x64_target
 x64_target asm asmProps asmSem ast set_sep
+x64_targetProof asmProps x64_target

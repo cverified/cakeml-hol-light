@@ -791,8 +791,12 @@ let evaluate_SeqStackFree = prove
 (* HOL4 word_to_stackProofScript.sml:983-993: code that the source has in a
    comment *)
 
-(* HOL4 word_to_stackProofScript.sml:995-996: a theorem that HOL4 states as
-   the value of an ML expression: DROP_list_LUPDATE_lemma *)
+(* HOL4 word_to_stackProofScript.sml:995-996: HOL4 computes this statement *)
+(* [local] *)
+let DROP_list_LUPDATE_lemma = prove
+ (`!(ys:'a list) (xs:'a list). DROP (m:num) (list_LUPDATE ys m xs) =
+  list_LUPDATE ys 0 (DROP m xs)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let bits_to_word_bit = prove
@@ -1595,8 +1599,13 @@ let IS_SOME_get_vars_EVERY = prove
        x s)) xs`,
   CHEAT_TAC);;
 
-(* HOL4 word_to_stackProofScript.sml:3127-3128: a theorem that HOL4 states
-   as the value of an ML expression: with_same_locals *)
+(* HOL4 word_to_stackProofScript.sml:3127-3128: HOL4 computes this statement *)
+(* with_same_locals *)
+let word_to_stackProof_with_same_locals = prove
+ (`wordSem_state_locals_fupd (K (wordSem_state_locals
+  (s:('a,'b,'c)wordSem_state))) s = s`,
+  CHEAT_TAC);;
+add_simp word_to_stackProof_with_same_locals;;
 
 let evaluate_wMoveAux_seqsem = prove
  (`!ms s t r.
@@ -2656,8 +2665,8 @@ let evaluate_const_inst = prove
 let evaluate_const_inst_clock = prove
  (`stackSem_evaluate ((\r w. stack_Inst (asm_Const r w)) k
   i,stackSem_state_clock_fupd (K clk) t) =
-   (I ## (\t. stackSem_state_clock_fupd (K clk) t)) (stackSem_evaluate ((\r
-     w. stack_Inst (asm_Const r w)) k i,t))`,
+   (I ## (\t. stackSem_state_clock_fupd (K clk) t)) (stackSem_evaluate
+     ((\r w. stack_Inst (asm_Const r w)) k i,t))`,
   CHEAT_TAC);;
 
 (* HOL4 word_to_stackProofScript.sml:6767-6773: a proof *)
@@ -3195,7 +3204,7 @@ let word_to_stackProof_compile_semantics = prove
            (asm_config_avoid_regs asm_conf))) /\
          init_state_ok asm_conf k t coracle /\
          (ALOOKUP code raise_stub_location = NONE) /\
-         (ALOOKUP code stack_store_consts_stub_location = NONE) /\
+         (ALOOKUP code word_store_consts_stub_location = NONE) /\
          FST (word_to_stack_compile asm_conf F code) <<=
            stackSem_state_bitmaps t /\
          ALL (\(n,m,prog). flat_exp_conventions prog /\

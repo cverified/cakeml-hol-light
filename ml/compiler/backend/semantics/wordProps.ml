@@ -22,6 +22,7 @@ needs "lib/sorting.ml";;
 needs "lib/sptree.ml";;
 needs "lib/toto.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
@@ -128,8 +129,71 @@ let ALL_DISTINCT_MEM_IMP_ALOOKUP_SOME = prove
 (* HOL4 wordPropsScript.sml:87: ML code, not ported *)
 (* Clock lemmas *)
 
-(* HOL4 wordPropsScript.sml:90-96: a theorem that HOL4 states as the value
-   of an ML expression: case_eq_thms *)
+(* HOL4 wordPropsScript.sml:90-96: HOL4 computes this statement *)
+(* case_eq_thms *)
+let wordProps_case_eq_thms = prove
+ (`((match (p:'b#'c) with (y1,y2) -> (f20:'b->'c->'a) y1 y2) = (v:'a) <=>
+  (?(x10:'b) (y:'c). p = (x10,y) /\ f20 x10 y = v)) /\ ((if (x9:bool) then
+  (t1:'a) else (t2:'a)) = v <=> (x9 <=> T) /\ t1 = v \/ (x9 <=> F) /\ t2 = v)
+  /\ ((match (x8:'a option) with NONE -> (v8:'b) | SOME y1 -> (f19:'a->'b)
+  y1) = (v9:'b) <=> x8 = NONE /\ v8 = v9 \/ (?(a2:'a). x8 = SOME a2 /\ f19 a2
+  = v9)) /\ ((match (x7:'a list) with [] -> v8 | (CONS y1 y2) -> (f18:'a->'a
+  list->'b) y1 y2) = v9 <=> x7 = [] /\ v8 = v9 \/ (?(a2:'a) (l2:'a list). x7
+  = CONS a2 l2 /\ f18 a2 l2 = v9)) /\ ((match (x6:'a word_loc) with word_Word
+  y1 -> (f17:'a word->'b) y1 | word_Loc y1 y2 -> (f14:num->num->'b) y1 y2) =
+  v8 <=> (?(c:'a word). x6 = word_Word c /\ f17 c = v8) \/ (?(n:num)
+  (n0:num). x6 = word_Loc n n0 /\ f14 n n0 = v8)) /\ ((match (x5:'a asm_inst)
+  with asm_Skip -> v8 | asm_Const y1 y2 -> (f15:num->'a word->'b) y1 y2 |
+  asm_Arith y1 -> (f13:'a asm_arith->'b) y1 | asm_Mem y1 y2 y3 ->
+  (f22:memop->num->'a asm_addr->'b) y1 y2 y3 | asm_FP y1 -> (f32:fp->'b) y1)
+  = v9 <=> x5 = asm_Skip /\ v8 = v9 \/ (?(n:num) (c:'a word). x5 = asm_Const
+  n c /\ f15 n c = v9) \/ (?(a1:'a asm_arith). x5 = asm_Arith a1 /\ f13 a1 =
+  v9) \/ (?(m:memop) (n:num) (a:'a asm_addr). x5 = asm_Mem m n a /\ f22 m n a
+  = v9) \/ (?(f9:fp). x5 = asm_FP f9 /\ f32 f9 = v9)) /\ ((match (x4:'a
+  asm_arith) with asm_Binop y1 y2 y3 y4 -> (f16:asm_binop->num->num->'a
+  asm_reg_imm->'b) y1 y2 y3 y4 | asm_Shift y1 y2 y3 y4 ->
+  (f12:ast_shift->num->num->'a asm_reg_imm->'b) y1 y2 y3 y4 | asm_Div y1 y2
+  y3 -> (f21:num->num->num->'b) y1 y2 y3 | asm_LongMul y1 y2 y3 y4 ->
+  (f31:num->num->num->num->'b) y1 y2 y3 y4 | asm_LongDiv y1 y2 y3 y4 y5 ->
+  (f41:num->num->num->num->num->'b) y1 y2 y3 y4 y5 | asm_AddCarry y1 y2 y3 y4
+  -> (f5:num->num->num->num->'b) y1 y2 y3 y4 | asm_AddOverflow y1 y2 y3 y4 ->
+  (f6:num->num->num->num->'b) y1 y2 y3 y4 | asm_SubOverflow y1 y2 y3 y4 ->
+  (f7:num->num->num->num->'b) y1 y2 y3 y4) = v8 <=> (?(b:asm_binop) (n:num)
+  (n0:num) (r:'a asm_reg_imm). x4 = asm_Binop b n n0 r /\ f16 b n n0 r = v8)
+  \/ (?(s:ast_shift) (n:num) (n0:num) (r:'a asm_reg_imm). x4 = asm_Shift s n
+  n0 r /\ f12 s n n0 r = v8) \/ (?(n:num) (n0:num) (n1:num). x4 = asm_Div n
+  n0 n1 /\ f21 n n0 n1 = v8) \/ (?(n:num) (n0:num) (n1:num) (n2:num). x4 =
+  asm_LongMul n n0 n1 n2 /\ f31 n n0 n1 n2 = v8) \/ (?(n:num) (n0:num)
+  (n1:num) (n2:num) (n3:num). x4 = asm_LongDiv n n0 n1 n2 n3 /\ f41 n n0 n1
+  n2 n3 = v8) \/ (?(n:num) (n0:num) (n1:num) (n2:num). x4 = asm_AddCarry n n0
+  n1 n2 /\ f5 n n0 n1 n2 = v8) \/ (?(n:num) (n0:num) (n1:num) (n2:num). x4 =
+  asm_AddOverflow n n0 n1 n2 /\ f6 n n0 n1 n2 = v8) \/ (?(n:num) (n0:num)
+  (n1:num) (n2:num). x4 = asm_SubOverflow n n0 n1 n2 /\ f7 n n0 n1 n2 = v8))
+  /\ ((match (x3:'a asm_addr) with Addr y1 y2 -> f15 y1 y2) = v8 <=>
+  (?(n:num) (c:'a word). x3 = Addr n c /\ f15 n c = v8)) /\ ((match
+  (x2:memop) with asm_Load -> (v0:'a) | asm_Load8 -> (v1:'a) | asm_Load16 ->
+  (v2:'a) | asm_Load32 -> (v3:'a) | asm_Store -> (v4:'a) | asm_Store8 ->
+  (v5:'a) | asm_Store16 -> (v6:'a) | asm_Store32 -> (v7:'a)) = v <=> x2 =
+  asm_Load /\ v0 = v \/ x2 = asm_Load8 /\ v1 = v \/ x2 = asm_Load16 /\ v2 = v
+  \/ x2 = asm_Load32 /\ v3 = v \/ x2 = asm_Store /\ v4 = v \/ x2 = asm_Store8
+  /\ v5 = v \/ x2 = asm_Store16 /\ v6 = v \/ x2 = asm_Store32 /\ v7 = v)
+  /\ ((match (x1:'w wordSem_result) with wordSem_Result y1 y2 -> (f10:'w
+  word_loc->('w word_loc) list->'a) y1 y2 | wordSem_Exception y1 y2 ->
+  (f11:'w word_loc->'w word_loc->'a) y1 y2 | wordSem_Break y1 -> (f2:num->'a)
+  y1 | wordSem_Continue y1 -> (f3:num->'a) y1 | wordSem_TimeOut -> v |
+  wordSem_NotEnoughSpace -> v1 | wordSem_FinalFFI y1 -> (f4:final_event->'a)
+  y1 | wordSem_Error -> v2) = (v':'a) <=> (?(w:'w word_loc) (l1:('w word_loc)
+  list). x1 = wordSem_Result w l1 /\ f10 w l1 = v') \/ (?(w:'w word_loc)
+  (w0:'w word_loc). x1 = wordSem_Exception w w0 /\ f11 w w0 = v') \/
+  (?(n:num). x1 = wordSem_Break n /\ f2 n = v') \/ (?(n:num). x1 =
+  wordSem_Continue n /\ f3 n = v') \/ x1 = wordSem_TimeOut /\ v = v' \/ x1 =
+  wordSem_NotEnoughSpace /\ v1 = v' \/ (?(f':final_event). x1 =
+  wordSem_FinalFFI f' /\ f4 f' = v') \/ x1 = wordSem_Error /\ v2 = v')
+  /\ ((match (x:'ffi ffi_ffi_result) with FFI_return y1 y2 -> (f:'ffi
+  ffi_state->(8 word) list->'a) y1 y2 | FFI_final y1 -> (f1:final_event->'a)
+  y1) = v <=> (?(f8:'ffi ffi_state) (l:(8 word) list). x = FFI_return f8 l
+  /\ f f8 l = v) \/ (?(f':final_event). x = FFI_final f' /\ f1 f' = v))`,
+  CHEAT_TAC);;
 
 (*helps with existence proofs
 ?l'. (s with locals := l) = (s with locals := l')*)

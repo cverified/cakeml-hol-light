@@ -10,6 +10,7 @@
   be switched to one that includes an oracle.
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
@@ -185,8 +186,17 @@ let env_rel_nsLift = prove
        env'))`,
   CHEAT_TAC);;
 
-(* HOL4 source_evalProofScript.sml:144-148: a theorem that HOL4 states as
-   the value of an ML expression: env_rel_nsEmpty *)
+(* HOL4 source_evalProofScript.sml:144-148: HOL4 computes this statement *)
+let env_rel_nsEmpty = prove
+ (`(!(env':'a sem_env). source_evalProof_env_rel
+  (R:semanticPrimitives_v->'a->bool) (sem_env_v_fupd (K nsEmpty) (x1:'a
+  sem_env)) env' <=> sem_env_c x1 = sem_env_c env' /\ nsDom nsEmpty = nsDom
+  (sem_env_v env') /\ nsDomMod nsEmpty = nsDomMod (sem_env_v env'))
+  /\ (source_evalProof_env_rel R (x:semanticPrimitives_v sem_env)
+  (sem_env_v_fupd (K nsEmpty) (y:'b sem_env)) <=> sem_env_c x = sem_env_c y
+  /\ nsDom (sem_env_v x) = nsDom nsEmpty /\ nsDomMod (sem_env_v x) = nsDomMod
+  nsEmpty)`,
+  CHEAT_TAC);;
 
 (* HOL4 source_evalProofScript.sml:150: ML code, not ported *)
 
@@ -265,8 +275,39 @@ let source_evalProof_v_rel = cake_inductive
    (source_evalProof_v_rel es (semanticPrimitives_Loc br n)
      (semanticPrimitives_Loc br n))`;;
 
-(* HOL4 source_evalProofScript.sml:229-237: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_l_simps *)
+(* HOL4 source_evalProofScript.sml:229-237: HOL4 computes this statement *)
+let v_rel_l_simps = prove
+ (`(!(v:semanticPrimitives_v) (l1:lit) (es:eval_oracle_state).
+  source_evalProof_v_rel es (semanticPrimitives_Litv l1) v <=> v =
+  semanticPrimitives_Litv l1) /\ (!(vs:semanticPrimitives_v list)
+  (v:semanticPrimitives_v) (es:eval_oracle_state) (cn:stamp option).
+  source_evalProof_v_rel es (semanticPrimitives_Conv cn vs) v <=>
+  (?(ys:semanticPrimitives_v list). v = semanticPrimitives_Conv cn ys /\ ALL2
+  (source_evalProof_v_rel es) vs ys)) /\ (!(v:semanticPrimitives_v) (l:num)
+  (es:eval_oracle_state) (b:bool). source_evalProof_v_rel es
+  (semanticPrimitives_Loc b l) v <=> v = semanticPrimitives_Loc b l)
+  /\ (!(vs:semanticPrimitives_v list) (v:semanticPrimitives_v)
+  (es:eval_oracle_state). source_evalProof_v_rel es
+  (semanticPrimitives_Vectorv vs) v <=> (?(ys:semanticPrimitives_v list). v =
+  semanticPrimitives_Vectorv ys /\ ALL2 (source_evalProof_v_rel es) vs ys))
+  /\ (!(v:semanticPrimitives_v) (id:num#num) (es:eval_oracle_state)
+  (e:semanticPrimitives_v sem_env). source_evalProof_v_rel es
+  (semanticPrimitives_Env e id) v <=> (?(env':semanticPrimitives_v sem_env).
+  v_to_env_id v = SOME id /\ lookup_env es id = SOME env'
+  /\ source_evalProof_env_rel (source_evalProof_v_rel es) e env'))
+  /\ (!(v:semanticPrimitives_v) (nm:mlstring)
+  (funs:(mlstring#mlstring#ast_exp) list) (es:eval_oracle_state)
+  (env:semanticPrimitives_v sem_env). source_evalProof_v_rel es
+  (semanticPrimitives_Recclosure env funs nm) v <=>
+  (?(env'':semanticPrimitives_v sem_env). v = semanticPrimitives_Recclosure
+  env'' funs nm /\ source_evalProof_env_rel (source_evalProof_v_rel es) env
+  env'')) /\ (!(x:ast_exp) (v:semanticPrimitives_v) (nm:mlstring)
+  (es:eval_oracle_state) (env:semanticPrimitives_v sem_env).
+  source_evalProof_v_rel es (semanticPrimitives_Closure env nm x) v <=>
+  (?(env'':semanticPrimitives_v sem_env). v = semanticPrimitives_Closure
+  env'' nm x /\ source_evalProof_env_rel (source_evalProof_v_rel es) env
+  env''))`,
+  CHEAT_TAC);;
 
 (* v_rel_Boolv *)
 let source_evalProof_v_rel_Boolv = prove
@@ -529,8 +570,17 @@ let vs_to_string = prove
    semanticPrimitives_vs_to_string ys = SOME s`,
   CHEAT_TAC);;
 
-(* HOL4 source_evalProofScript.sml:600-604: a theorem that HOL4 states as
-   the value of an ML expression: sv_rel_l_cases *)
+(* HOL4 source_evalProofScript.sml:600-604: HOL4 computes this statement *)
+let sv_rel_l_cases = prove
+ (`(!(v:'b store_v) (rv:'a) (R:'a->'b->bool). semanticPrimitivesProps_sv_rel
+  R (semanticPrimitives_Refv rv) v <=> (?(v2:'b). v = semanticPrimitives_Refv
+  v2 /\ R rv v2)) /\ (!(xs:(8 word) list) (v:'b store_v) (R:'a->'b->bool).
+  semanticPrimitivesProps_sv_rel R (semanticPrimitives_W8array xs) v <=> v =
+  semanticPrimitives_W8array xs) /\ (!(vs:'a list) (v:'b store_v)
+  (R:'a->'b->bool). semanticPrimitivesProps_sv_rel R
+  (semanticPrimitives_Varray vs) v <=> (?(vs2:'b list). v =
+  semanticPrimitives_Varray vs2 /\ ALL2 R vs vs2))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let v_rel_check_type = prove
@@ -909,8 +959,12 @@ let reset_env_generation_orac_eqs = prove
      eval_oracle_state_oracle (orac_s es3))`,
   CHEAT_TAC);;
 
-(* HOL4 source_evalProofScript.sml:1547-1548: a theorem that HOL4 states as
-   the value of an ML expression: record_forward_trans_sym *)
+(* HOL4 source_evalProofScript.sml:1547-1548: HOL4 computes this statement *)
+(* [local] *)
+let record_forward_trans_sym = prove
+ (`record_forward (es2:eval_state option) (es3:eval_state option)
+  /\ record_forward (es1:eval_state option) es2 ==> record_forward es1 es3`,
+  CHEAT_TAC);;
 
 let evaluate_is_record_forward = prove
  (`(!((s:'ffi semanticPrimitives_state)) env exps s' res.
@@ -1336,8 +1390,28 @@ let adjust_oracle_evaluate = prove
              (compile_decs o f)) s',res))`,
   CHEAT_TAC);;
 
-(* HOL4 source_evalProofScript.sml:2431-2435: a theorem that HOL4 states as
-   the value of an ML expression: adjust_oracle_ev_decs *)
+(* HOL4 source_evalProofScript.sml:2431-2435: HOL4 computes this statement *)
+(* [local] *)
+let adjust_oracle_ev_decs = prove
+ (`!(env:semanticPrimitives_v sem_env) (ds:dec list) (s':'ffi
+  semanticPrimitives_state) (res:(semanticPrimitives_v
+  sem_env,semanticPrimitives_v)semanticPrimitives_result). (!(s:'ffi
+  semanticPrimitives_state) (env:semanticPrimitives_v sem_env) (ds:dec list)
+  (s':'ffi semanticPrimitives_state) (res:(semanticPrimitives_v
+  sem_env,semanticPrimitives_v)semanticPrimitives_result).
+  evaluate_evaluate_decs s env ds = (s',res) /\ ~(res = Rerr (Rabort
+  Rtype_error)) ==> evaluate_evaluate_decs s env ((compile_decs:dec list->dec
+  list) ds) = (s',res)) ==> evaluate_evaluate_decs
+  (semanticPrimitives_state_clock_fupd (K (k:num)) s) env ds = (s',res)
+  /\ is_insert_oracle (ci:'a source_evalProof_compiler_instance) (f:dec
+  list->dec list) (semanticPrimitives_state_eval_state s) /\ ~(res = Rerr
+  (Rabort Rtype_error)) ==> is_insert_oracle ci f
+  (semanticPrimitives_state_eval_state s') /\ evaluate_evaluate_decs
+  (semanticPrimitives_state_clock_fupd (K k)
+  (semanticPrimitives_state_eval_state_fupd (adjust_oracle ci (compile_decs o
+  f)) s)) env ds = (semanticPrimitives_state_eval_state_fupd (adjust_oracle
+  ci (compile_decs o f)) s',res)`,
+  CHEAT_TAC);;
 
 let adjust_oracle_semantics_prog = prove
  (`!compile' f.

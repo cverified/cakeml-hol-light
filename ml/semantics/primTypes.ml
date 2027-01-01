@@ -2,8 +2,7 @@
 (*  primTypes: ported from HOL4's
     semantics/primTypesScript.sml
     A definition theory, with 5 definitions and no theorems.  Needed
-    by backend.ml, backendProof.ml, compilerProof.ml, infer.ml,
-    ml_prog.ml, primSemEnv.ml, repl_types.ml and semantics.ml.  *)
+    by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*

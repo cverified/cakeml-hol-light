@@ -74,7 +74,7 @@ let ag32_ffi_mem_update_def = new_definition
 
 let ag32_ffi_interfer_def = new_definition
   `ag32_ffi_interfer ffi_names' md (index,new_bytes,ms) =
-     (let name = EL index ffi_names' in
+     let name = EL index ffi_names' in
      let exitpc = THE (ALOOKUP ffi_exitpcs name) in
      if name = (implode "") then ag32_state_OverflowFlag_fupd (K F)
        (ag32_state_CarryFlag_fupd (K F) (ag32_state_R_fupd (K (((n2w 0) =+ n2w
@@ -107,7 +107,7 @@ let ag32_ffi_interfer_def = new_definition
                   (((n2w 7) =+ (n2w 0))
                   (((n2w 8) =+ (n2w 0)) (ag32_state_R ms)))))))))))
                     (ag32_state_PC_fupd (K (ag32_state_R ms (n2w 0)))
-       ms))))))`;;
+       ms)))))`;;
 
 let ag32_machine_config_def = new_definition
   `ag32_machine_config ffi_names' LENGTH_code LENGTH_data =

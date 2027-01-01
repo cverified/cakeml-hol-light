@@ -2,7 +2,7 @@
 (*  semanticsProps: ported from HOL4's
     semantics/proofs/semanticsPropsScript.sml
     A proof theory about semantics.ml, with 5 definitions and 20
-    theorems.  Needed by 21 files of the port.  *)
+    theorems.  Needed by 24 files of the port.  *)
 (* ======================================================== *)
 
 (*

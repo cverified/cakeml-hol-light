@@ -2959,7 +2959,12 @@ class Porter:
       self.ctx.overloaded.discard(nm)
       # the size function of a datatype is called after the type,
       # so the override names the theory of the type
-      if nm.endswith('_size') and (t, nm) not in self.ctx.names:
+      # (unless the theory defines the name itself: wordSem's
+      # stack_size is not the size of dataSem's stack)
+      own = any(x == t and k == 'def'
+                for x, k in self.db.defs.get(nm, ()))
+      if (nm.endswith('_size') and (t, nm) not in self.ctx.names
+          and not own):
         self.ctx.names[(self.thy, nm)] = (
             self.ctx.tyname(t + '$' + nm[:-len('_size')]) + '_size')
       else:

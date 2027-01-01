@@ -10,13 +10,16 @@
   Properties about flatLang and its semantics
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/flatLang.ml";;
 needs "compiler/backend/semantics/flatSem.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/sptree.ml";;
+needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
+needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
@@ -517,8 +520,30 @@ let flatProps_esgc_free_def,flatProps_esgc_free_ind = define_wf
          = EMPTY_BAG
      | _ -> T`;;
 
-(* HOL4 flatPropsScript.sml:858-859: a theorem that HOL4 states as the value
-   of an ML expression: esgc_free_def *)
+(* HOL4 flatPropsScript.sml:858-859: HOL4 computes this statement *)
+(* esgc_free_def[compute,allow_rebind] *)
+let flatProps_esgc_free_def = prove
+ (`(flatProps_esgc_free (flat_Raise (t1:tra) (e:flat_exp)) <=>
+  flatProps_esgc_free e) /\ (flatProps_esgc_free (flat_Handle t1 e
+  (pes:(flat_pat#flat_exp) list)) <=> flatProps_esgc_free e /\ ALL
+  flatProps_esgc_free (MAP SND pes)) /\ (flatProps_esgc_free (flat_Con t1
+  (id:(num#num option) option) (es:flat_exp list)) <=> ALL
+  flatProps_esgc_free es) /\ (flatProps_esgc_free (flat_Fun (t:mlstring)
+  (v1:mlstring) e) <=> flatProps_set_globals e = EMPTY_BAG)
+  /\ (flatProps_esgc_free (flat_App t1 (op:flat_op) es) <=> ALL
+  flatProps_esgc_free es) /\ (flatProps_esgc_free (flat_If t1 (e1:flat_exp)
+  (e2:flat_exp) (e3:flat_exp)) <=> flatProps_esgc_free e1
+  /\ flatProps_esgc_free e2 /\ flatProps_esgc_free e3)
+  /\ (flatProps_esgc_free (flat_Mat t1 e pes) <=> flatProps_esgc_free e
+  /\ ALL flatProps_esgc_free (MAP SND pes)) /\ (flatProps_esgc_free (flat_Let
+  t1 (v:mlstring option) e1 e2) <=> flatProps_esgc_free e1
+  /\ flatProps_esgc_free e2) /\ (flatProps_esgc_free (flat_Letrec t
+  (fs:(mlstring#mlstring#flat_exp) list) e) <=> flatProps_esgc_free e
+  /\ flatProps_elist_globals (MAP (SND o SND) fs) = EMPTY_BAG)
+  /\ flatProps_esgc_free (flat_Lit (v6:tra) (v7:lit)) /\ flatProps_esgc_free
+  (flat_Var_local (v11:tra) (v12:mlstring))`,
+  CHEAT_TAC);;
+add_simp flatProps_esgc_free_def;;
 
 let elist_globals_eq_empty = prove
  (`flatProps_elist_globals l = EMPTY_BAG <=> (!e. MEM e l ==>
@@ -570,8 +595,16 @@ let isClosure_def = new_definition
 
 (* HOL4 flatPropsScript.sml:921-923: ML code, not ported *)
 
-(* HOL4 flatPropsScript.sml:925-927: a theorem that HOL4 states as the value
-   of an ML expression: isClosure_simps *)
+(* HOL4 flatPropsScript.sml:925-927: HOL4 computes this statement *)
+let isClosure_simps = prove
+ (`~(isClosure (flatSem_Litv (l2:lit))) /\ ~(isClosure (flatSem_Conv
+  (o':(num#num option) option) (l:flatSem_v list))) /\ isClosure
+  (flatSem_Closure (e:flatSem_v flatSem_environment) (m:mlstring)
+  (e0:flat_exp)) /\ isClosure (flatSem_Recclosure e
+  (l1:(mlstring#mlstring#flat_exp) list) m) /\ ~(isClosure (flatSem_Loc
+  (b:bool) (n:num))) /\ ~(isClosure (flatSem_Vectorv l))`,
+  CHEAT_TAC);;
+add_simp isClosure_simps;;
 
 let simple_basic_val_rel_def = define_cases
   `(simple_basic_val_rel (flatSem_Litv l) v = (v = (flatSem_Litv
@@ -606,8 +639,23 @@ let simple_val_rel_rew =
   hd (tl (CONJUNCTS (REWRITE_RULE [flatProps_simple_val_rel_def] (ASSUME
   `flatProps_simple_val_rel vr`))));;
 
-(* HOL4 flatPropsScript.sml:956-960: a theorem that HOL4 states as the value
-   of an ML expression: simple_val_rel_simps *)
+(* HOL4 flatPropsScript.sml:956-960: HOL4 computes this statement *)
+let simple_val_rel_simps = prove
+ (`(flatProps_simple_val_rel (vr:flatSem_v->flatSem_v->bool) ==>
+  (!(v2:flatSem_v). vr (flatSem_Litv (l1:lit)) v2 <=> simple_basic_val_rel
+  (flatSem_Litv l1) v2 /\ ALL2 vr (v_container_xs (flatSem_Litv l1))
+  (v_container_xs v2))) /\ (flatProps_simple_val_rel vr ==> (!(v2:flatSem_v).
+  vr (flatSem_Conv (o':(num#num option) option) (l:flatSem_v list)) v2 <=>
+  simple_basic_val_rel (flatSem_Conv o' l) v2 /\ ALL2 vr (v_container_xs
+  (flatSem_Conv o' l)) (v_container_xs v2))) /\ (flatProps_simple_val_rel vr
+  ==> (!(v2:flatSem_v). vr (flatSem_Loc (b:bool) (n:num)) v2 <=>
+  simple_basic_val_rel (flatSem_Loc b n) v2 /\ ALL2 vr (v_container_xs
+  (flatSem_Loc b n)) (v_container_xs v2))) /\ (flatProps_simple_val_rel vr
+  ==> (!(v2:flatSem_v). vr (flatSem_Vectorv l) v2 <=> simple_basic_val_rel
+  (flatSem_Vectorv l) v2 /\ ALL2 vr (v_container_xs (flatSem_Vectorv l))
+  (v_container_xs v2)))`,
+  CHEAT_TAC);;
+add_simp simple_val_rel_simps;;
 
 let simple_val_rel_isClosure = prove
  (`flatProps_simple_val_rel vr /\ vr x y ==> (isClosure x = isClosure y)`,
@@ -779,8 +827,114 @@ let evaluate_match_CONS = prove
 (* HOL4 flatPropsScript.sml:1432-1446: the ML values that the definitions
    below antiquote *)
 
-(* HOL4 flatPropsScript.sml:1448: a theorem that HOL4 states as the value of
-   an ML expression: flat_evaluate_def *)
+(* HOL4 flatPropsScript.sml:1448: HOL4 computes this statement *)
+let flat_evaluate_def = prove
+ (`(!(s1:('c,'ffi)flatSem_state) (env:flatSem_v flatSem_environment).
+  flatSem_evaluate env s1 [] = (s1,Rval [])) /\ (!(s1:('c,'ffi)flatSem_state)
+  (es:flat_exp list) (env:flatSem_v flatSem_environment) (e2:flat_exp)
+  (e1:flat_exp). flatSem_evaluate env s1 (CONS e1 (CONS e2 es)) = (match
+  flatSem_evaluate env s1 [e1] with (s',v51) -> (match v51 with Rval v9 ->
+  (match flatSem_evaluate env s' (CONS e2 es) with (s'',v4) -> (match v4 with
+  Rval vs -> (s'',Rval (CONS (HD v9) vs)) | Rerr v8 -> (s'',Rerr v8))) | Rerr
+  v101 -> (s',Rerr v101)))) /\ (!(v0:tra) (s1:('c,'ffi)flatSem_state) (l:lit)
+  (env:flatSem_v flatSem_environment). flatSem_evaluate env s1 [flat_Lit v0
+  l] = (s1,Rval [flatSem_Litv l])) /\ (!(v17:tra) (s1:('c,'ffi)flatSem_state)
+  (env:flatSem_v flatSem_environment) (e:flat_exp). flatSem_evaluate env s1
+  [flat_Raise v17 e] = (match flatSem_evaluate env s1 [e] with (s',v4) ->
+  (match v4 with Rval v9 -> (s',Rerr (Rraise (HD v9))) | Rerr v8 -> (s',Rerr
+  v8)))) /\ (!(v32:tra) (s1:('c,'ffi)flatSem_state) (es:flat_exp list)
+  (env:flatSem_v flatSem_environment). flatSem_evaluate env s1 [flat_Con v32
+  NONE es] = (match flatSem_evaluate env s1 (REVERSE es) with (s',v3) ->
+  (match v3 with Rval vs -> (s',Rval [flatSem_Conv NONE (REVERSE vs)]) | Rerr
+  v71 -> (s',Rerr v71)))) /\ (!(v41:tra) (s1:('c,'ffi)flatSem_state)
+  (es:flat_exp list) (env:flatSem_v flatSem_environment) (cn:num#num option).
+  flatSem_evaluate env s1 [flat_Con v41 (SOME cn) es] = (match
+  flatSem_evaluate env s1 (REVERSE es) with (s',v3) -> (match v3 with Rval vs
+  -> (s',Rval [flatSem_Conv (SOME cn) (REVERSE vs)]) | Rerr v71 -> (s',Rerr
+  v71)))) /\ (!(v5:tra) (s1:('c,'ffi)flatSem_state) (n1:mlstring)
+  (env:flatSem_v flatSem_environment). flatSem_evaluate env s1
+  [flat_Var_local v5 n1] = (s1,(match ALOOKUP (flatSem_environment_v env) n1
+  with NONE -> Rerr (Rabort Rtype_error) | SOME v -> Rval [v])))
+  /\ (!(v6:mlstring) (s1:('c,'ffi)flatSem_state) (n1:mlstring) (env:flatSem_v
+  flatSem_environment) (e:flat_exp). flatSem_evaluate env s1 [flat_Fun v6 n1
+  e] = (s1,Rval [flatSem_Closure env n1 e])) /\ (!(v72:tra)
+  (s1:('c,'ffi)flatSem_state) (op:flat_op) (es:flat_exp list) (env:flatSem_v
+  flatSem_environment). flatSem_evaluate env s1 [flat_App v72 op es] = (match
+  flatSem_evaluate env s1 (REVERSE es) with (s',v7') -> (match v7' with Rval
+  vs -> (if op = flat_Src ast_Opapp then (match flatSem_do_opapp (REVERSE vs)
+  with NONE -> (s',Rerr (Rabort Rtype_error)) | SOME v15 -> (match v15 with
+  (env',e) -> (if flatSem_state_clock s' = 0 then (s',Rerr (Rabort
+  Rtimeout_error)) else flatSem_evaluate env' (flatSem_dec_clock s') [e])))
+  else (if op = flat_Src ast_Eval then (match flatSem_do_eval (REVERSE vs)
+  (flatSem_state_eval_config s') with NONE -> (s',Rerr (Rabort Rtype_error))
+  | SOME v14 -> (match v14 with (decs,v31) -> (match v31 with
+  (eval_config,retv) -> (let s'' = flatSem_state_eval_config_fupd (K
+  eval_config) s' in (if flatSem_state_clock s'' = 0 then (s'',Rerr (Rabort
+  Rtimeout_error)) else (match flatSem_evaluate_decs (flatSem_dec_clock s'')
+  decs with (s2,v1) -> (match v1 with NONE -> (s2,Rval [retv]) | SOME e4 ->
+  (s2,Rerr e4)))))))) else (if op = flat_Src (ast_ThunkOp ForceThunk) then
+  (match flatSem_dest_thunk vs (flatSem_state_refs s') with flatSem_BadRef ->
+  (s',Rerr (Rabort Rtype_error)) | flatSem_NotThunk -> (s',Rerr (Rabort
+  Rtype_error)) | flatSem_IsThunk v2 v -> (match v2 with Evaluated ->
+  (s',Rval [v]) | NotEvaluated -> (match flatSem_evaluate
+  (flatSem_environment_v_fupd (K [(implode "f",v)]) ARB) s' [flatSem_AppUnit
+  (flat_Var_local backend_common_None (implode "f"))] with (s'',v16) ->
+  (match v16 with Rval vs2 -> (match flatSem_update_thunk vs
+  (flatSem_state_refs s'') vs2 with NONE -> (s'',Rerr (Rabort Rtype_error)) |
+  SOME refs -> (flatSem_state_refs_fupd (K refs) s'',Rval vs2)) | Rerr e4 ->
+  (s'',Rerr e4))))) else (match flatSem_do_app s' op (REVERSE vs) with NONE
+  -> (s',Rerr (Rabort Rtype_error)) | SOME v13 -> (match v13 with (s',r) ->
+  (s',list_result r)))))) | Rerr v111 -> (s',Rerr v111)))) /\ (!(v81:tra)
+  (s1:('c,'ffi)flatSem_state) (env:flatSem_v flatSem_environment)
+  (e3:flat_exp) (e2:flat_exp) (e1:flat_exp). flatSem_evaluate env s1 [flat_If
+  v81 e1 e2 e3] = (match flatSem_evaluate env s1 [e1] with (s',v3) -> (match
+  v3 with Rval vs -> (match flatSem_do_if (HD vs) e2 e3 with NONE -> (s',Rerr
+  (Rabort Rtype_error)) | SOME e -> flatSem_evaluate env s' [e]) | Rerr v71
+  -> (s',Rerr v71)))) /\ (!(v10:tra) (s1:('c,'ffi)flatSem_state) (n:mlstring
+  option) (env:flatSem_v flatSem_environment) (e2:flat_exp) (e1:flat_exp).
+  flatSem_evaluate env s1 [flat_Let v10 n e1 e2] = (match flatSem_evaluate
+  env s1 [e1] with (s',v3) -> (match v3 with Rval vs -> flatSem_evaluate
+  (flatSem_environment_v_fupd (opt_bind n (HD vs)) env) s' [e2] | Rerr v71 ->
+  (s',Rerr v71)))) /\ (!(v11:mlstring) (s1:('c,'ffi)flatSem_state)
+  (funs:(mlstring#mlstring#flat_exp) list) (env:flatSem_v
+  flatSem_environment) (e:flat_exp). flatSem_evaluate env s1 [flat_Letrec v11
+  funs e] = (if ALL_DISTINCT (MAP FST funs) then flatSem_evaluate
+  (flatSem_environment_v_fupd (K (flatSem_build_rec_env funs env
+  (flatSem_environment_v env))) env) s1 [e] else (s1,Rerr (Rabort
+  Rtype_error)))) /\ (!(s1:('c,'ffi)flatSem_state) (e:flat_exp). evaluate_dec
+  s1 e = (match flatSem_evaluate (flatSem_environment_v_fupd (K []) ARB) s1
+  [e] with (s',v16) -> (match v16 with Rval x -> (if x = [Unitv] then
+  (s',NONE) else (s',SOME (Rabort Rtype_error))) | Rerr e4 -> (s',SOME e4))))
+  /\ (!(s1:('c,'ffi)flatSem_state). flatSem_evaluate_decs s1 [] = (s1,NONE))
+  /\ (!(s1:('c,'ffi)flatSem_state) (ds:flat_exp list) (d:flat_exp).
+  flatSem_evaluate_decs s1 (CONS d ds) = (match evaluate_dec s1 d with
+  (s',v1) -> (match v1 with NONE -> flatSem_evaluate_decs s' ds | SOME e4 ->
+  (s',SOME e4)))) /\ (!(s:('a,'b)flatSem_state) (pes:(flat_pat#flat_exp)
+  list) (env:flatSem_v flatSem_environment) (e:flat_exp) (_0':tra).
+  flatSem_evaluate env s [flat_Handle _0' e pes] = (match flatSem_evaluate
+  env s [e] with (s,v4) -> (match v4 with Rval v7 -> (s,Rval v7) | Rerr v8 ->
+  (match v8 with Rraise v -> (if ~(pmatch_rows pes s v = Match_type_error)
+  then flatProps_evaluate_match env s v pes v else (s,Rerr (Rabort
+  Rtype_error))) | Rabort v12 -> (s,Rerr (Rabort v12)))))) /\ (!(tra:tra)
+  (s:('a,'b)flatSem_state) (pes:(flat_pat#flat_exp) list) (env:flatSem_v
+  flatSem_environment) (e:flat_exp). flatSem_evaluate env s [flat_Mat tra e
+  pes] = (match flatSem_evaluate env s [e] with (s,v4) -> (match v4 with Rval
+  v9 -> (if ~(pmatch_rows pes s (HD v9) = Match_type_error) then
+  flatProps_evaluate_match env s (HD v9) pes flatSem_bind_exn_v else (s,Rerr
+  (Rabort Rtype_error))) | Rerr v8 -> (s,Rerr v8)))) /\ (!(v:flatSem_v)
+  (s:('a,'b)flatSem_state) (err_v:flatSem_v) (env:flatSem_v
+  flatSem_environment). flatProps_evaluate_match env s v [] err_v = (s,Rerr
+  (Rraise err_v))) /\ (!(v:flatSem_v) (s:('a,'b)flatSem_state)
+  (pes:(flat_pat#flat_exp) list) (p:flat_pat) (err_v:flatSem_v)
+  (env:flatSem_v flatSem_environment) (e:flat_exp). flatProps_evaluate_match
+  env s v (CONS (p,e) pes) err_v = (match flatSem_pmatch s p v [] with
+  No_match -> flatProps_evaluate_match env s v pes err_v | Match_type_error
+  -> (s,Rerr (Rabort Rtype_error)) | Match env_v' -> (if ALL_DISTINCT
+  (flat_pat_bindings p) /\ ~(pmatch_rows pes s v = Match_type_error) then
+  flatSem_evaluate (flatSem_environment_v_fupd (K (APPEND env_v'
+  (flatSem_environment_v env))) env) s [e] else (s,Rerr (Rabort
+  Rtype_error)))))`,
+  CHEAT_TAC);;
 
 let flatProps_store_v_vs_def = define_cases
   `(flatProps_store_v_vs (semanticPrimitives_Varray vs) = vs) /\

@@ -4939,7 +4939,6 @@ bvlProps	derive get_code_labels_def: '++ETA_ss)[]'
 bviProps	ML code skipped: val list_thms = { nchotomy = list_nchotomy, case_def = list_
 bviProps	derive case_elim_thms: not a name
 bviProps	derive case_eq_thms: a term
-bviProps	derive evaluate_LENGTH: no evaluate_LENGTH
 bviProps	derive get_code_labels_def: '++ETA_ss)[]'
 bvi_inlineProof	ML code skipped: Resume evaluate_inline[CONS]:   Cases_on `es1`   >- gvs []  
 bvi_inlineProof	ML code skipped: Resume evaluate_inline[Var]:   gvs [evaluate_def, AllCaseEqs
@@ -5167,7 +5166,6 @@ bvl_handleProof	derive evaluate_GENLIST: '++ETA_ss)[TA'
 bvl_handleProof	derive ALOOKUP_MAPi_SWAP: '\\\\ fs [o_DEF'
 bvl_handleProof	derive ALOOKUP_MAPi_APPEND2: '\\\\ fs [o_DEF'
 bvl_handleProof	derive compile_correct: '\\\\ recInduct'
-bvl_handleProof	derive compile_correct: no compile_correct
 bvl_inlineProof	ML code skipped: val state_rel_alt = state_rel_def
 bvl_inlineProof	ML code skipped: val state_rel_def =   state_rel_def |> SIMP_RULE (srw_ss()) 
 bvl_inlineProof	ML code skipped: val evaluate_remove_ticks_thm =   evaluate_remove_ticks   |>
@@ -5215,7 +5213,6 @@ closProps	ML code skipped: val evaluate_code_ind =   evaluate_ind   |> Q.SPEC `\
 closProps	ML code skipped: val evaluate_code_lemma = prove(   evaluate_code_ind |> conc
 closProps	ML code skipped: fun cases_on_op q = Cases_on q   >>> SELECT_LT_THEN (Q.RENAM
 closProps	derive EVERY_pure_correct: '>> simp[pure'
-closProps	derive pure_correct: no EVERY_pure_correct
 closProps	ML code skipped: val case_eq_thms = pair_case_eq::bool_case_eq::list_case_eq:
 closProps	ML code skipped: val s = ``s:('c,'ffi) closSem$state``;
 closProps	ML code skipped: val lemma = DECIDE``¬(x < y - z) ⇒ ((a:num) + x - (y - z) = 
@@ -5298,7 +5295,7 @@ clos_knownProof	ML code skipped: fun trivial x = x               |> concl       
 clos_knownProof	derive val_approx_no_Labels_simp: rule filter/1
 clos_knownProof	line 54 is 80 characters
 clos_knownProof	line 164 is 82 characters
-clos_knownProof	line 1351 is 83 characters
+clos_knownProof	line 1419 is 83 characters
 clos_mtiProof	ML code skipped: val _ = bring_fwd_ctors "closLang" ``:closLang$exp``
 clos_mtiProof	derive no_mti_def: conv ETA_CONV
 clos_mtiProof	derive v_rel_simps: '\\\\ fs [Boolv'
@@ -5384,11 +5381,11 @@ wordProps	ML code skipped: Finalise locals_rel_evaluate_thm;
 wordProps	Overload PERM_STACK
 wordProps	ML code skipped: Resume permute_swap_lemma2[Loop]:   fs[evaluate_def] >>   Ca
 wordProps	ML code skipped: Finalise permute_swap_lemma2;
-wordProps	line 135 is 81 characters
-wordProps	line 1890 is 106 characters
-wordProps	line 1992 is 85 characters
-wordProps	line 2021 is 87 characters
-wordProps	line 2374 is 84 characters
+wordProps	line 199 is 81 characters
+wordProps	line 1954 is 106 characters
+wordProps	line 2056 is 85 characters
+wordProps	line 2085 is 87 characters
+wordProps	line 2438 is 84 characters
 word_simpProof	ML code skipped: val s = ``s:('a,'c,'ffi) wordSem$state``
 word_simpProof	ML code skipped: Resume evaluate_sf_gc_consts[Call]:   rpt gen_tac \\ rpt DIS
 word_simpProof	ML code skipped: Resume evaluate_sf_gc_consts[Loop]:   rpt gen_tac \\ rpt DIS
@@ -5434,7 +5431,7 @@ data_to_word_memoryProof	ML code skipped: val list_copy_bwd_alias_def = list_cop
 data_to_word_memoryProof	ML code skipped: val memory_rel_copy_array_NONE_lemma =   memory_rel_RefByte_
 data_to_word_memoryProof	line 180 is 94 characters
 data_to_word_memoryProof	line 393 is 81 characters
-data_to_word_memoryProof	line 1951 is 81 characters
+data_to_word_memoryProof	line 1957 is 81 characters
 word_bignumProof	ML code skipped: val good_dimindex_def = miscTheory.good_dimindex_def; val en
 word_bignumProof	ML code skipped: val shift_def = backend_commonTheory.word_shift_def
 word_bignumProof	ML code skipped: val raw_eval_cases = eval_cases;
@@ -5508,7 +5505,7 @@ data_to_word_gcProof	ML code skipped: val alloc_fail_lemma = alloc_lemma   |> Q.
 data_to_word_gcProof	derive memory_rel_get_var_IMP: no PULL_EXISTS
 data_to_word_gcProof	derive word_ml_inv_get_var_IMP: rule Once/0
 data_to_word_gcProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
-data_to_word_gcProof	line 3226 is 81 characters
+data_to_word_gcProof	line 3353 is 81 characters
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Call]:   rpt gen_tac   \\ 
 word_depthProof	ML code skipped: \\ PairCases_on `x` \\ simp []   \\ TOP_CASE_TAC \\ simp [] 
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Loop]:   rpt gen_tac \\ si
@@ -5558,15 +5555,15 @@ data_to_word_assignProof	derive imp_assign: '"-"] “_ ==> '
 data_to_word_assignProof	FILE_PATCH matches nothing: (wordSem_state_code\s+\((?:wordSem_set_var r v s|wordSem_push_env x y s)\)\s*=\s*)dataSem_state_code
 data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
 data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_cut_env(\s+kept_names\s+s_locals)
-data_to_word_assignProof	line 955 is 80 characters
-data_to_word_assignProof	line 980 is 86 characters
-data_to_word_assignProof	line 1991 is 80 characters
-data_to_word_assignProof	line 1992 is 81 characters
-data_to_word_assignProof	line 1993 is 80 characters
-data_to_word_assignProof	line 2023 is 80 characters
-data_to_word_assignProof	line 2128 is 80 characters
-data_to_word_assignProof	line 2189 is 85 characters
-data_to_word_assignProof	line 2240 is 83 characters
+data_to_word_assignProof	line 973 is 80 characters
+data_to_word_assignProof	line 998 is 86 characters
+data_to_word_assignProof	line 2015 is 80 characters
+data_to_word_assignProof	line 2016 is 81 characters
+data_to_word_assignProof	line 2017 is 80 characters
+data_to_word_assignProof	line 2047 is 80 characters
+data_to_word_assignProof	line 2152 is 80 characters
+data_to_word_assignProof	line 2213 is 85 characters
+data_to_word_assignProof	line 2264 is 83 characters
 wordConvsProof	ML code skipped: fun FIRST_THEN tacs tac = FIRST (map (fn t => t \\ tac) tacs
 wordConvsProof	ML code skipped: val try_cancel_labels_rel_append =   FIRST_THEN [ALL_TAC, ir
 wordConvsProof	derive const_fp_loop_Seq: '=> total (fs'
@@ -6001,8 +5998,8 @@ lab_filterProof	ML code skipped: val upd_pc_tac =   first_assum(qspec_then`0` as
 lab_filterProof	ML code skipped: val share_mem_load_filter_correct_tac =   qexists `t1 with  
 lab_filterProof	ML code skipped: val share_mem_store_filter_correct_tac =   qexists `t1 with 
 stackProps	derive case_eq_thms: not a name
-stackProps	line 911 is 80 characters
-stackProps	line 1045 is 81 characters
+stackProps	line 979 is 80 characters
+stackProps	line 1113 is 81 characters
 stack_removeProof	ML code skipped: val word_shift_def = backend_commonTheory.word_shift_def
 stack_removeProof	Overload num_stubs
 stack_removeProof	ML code skipped: val write_fun2set2 = write_fun2set |> SIMP_RULE std_ss [GSYM
@@ -6103,13 +6100,13 @@ lab_to_targetProof	ML code skipped: \\ spose_not_then assume_tac >> gvs[NOT_LESS
 lab_to_targetProof	ML code skipped: Resume IMP_state_rel_make_init[ISR17]:   drule_then (drule_t
 lab_to_targetProof	ML code skipped: Finalise IMP_state_rel_make_init;
 lab_to_targetProof	derive semantics_make_init: no PULL_EXISTS
-lab_to_targetProof	line 3252 is 92 characters
-lab_to_targetProof	line 3293 is 84 characters
-lab_to_targetProof	line 4514 is 93 characters
-lab_to_targetProof	line 4677 is 89 characters
-lab_to_targetProof	line 4680 is 81 characters
-lab_to_targetProof	line 4737 is 89 characters
-lab_to_targetProof	line 4740 is 81 characters
+lab_to_targetProof	line 3254 is 92 characters
+lab_to_targetProof	line 3295 is 84 characters
+lab_to_targetProof	line 4516 is 93 characters
+lab_to_targetProof	line 4722 is 89 characters
+lab_to_targetProof	line 4725 is 81 characters
+lab_to_targetProof	line 4782 is 89 characters
+lab_to_targetProof	line 4785 is 81 characters
 flat_elimProof	ML code skipped: val find_v_globals_ind = theorem "find_v_globals_ind";
 flat_elimProof	ML code skipped: val find_refs_globals_ind = theorem "find_refs_globals_ind";
 flat_elimProof	ML code skipped: val find_result_globals_ind = theorem "find_result_globals_i
@@ -6179,7 +6176,7 @@ source_to_flatProof	derive v_rel_global_eqn: rule Once/0
 source_to_flatProof	ML code skipped: val s_i1 = ``s_i1 : ('f_orac_st, 'ffi) flatSem$state``; val 
 source_to_flatProof	ML code skipped: val result_rel_imp = hd (RES_CANON result_rel_cases);
 source_to_flatProof	ML code skipped: val s = mk_var("s",   ``evaluate$evaluate`` |> type_of |> st
-source_to_flatProof	derive v_rel_eqns_non_global: no v_rel_eqns
+source_to_flatProof	derive v_rel_eqns_non_global: rule filter/1
 source_to_flatProof	ML code skipped: val extend_env_v_empty =   ``extend_env <| c := c; v := nsEm
 source_to_flatProof	ML code skipped: val extend_dec_env_v_empty =   ``extend_dec_env <| c := c; v
 source_to_flatProof	ML code skipped: val trans_thms = [SUBMAP_TRANS, SUBSET_TRANS,     subglobals
@@ -6221,7 +6218,7 @@ source_to_flatProof	ML code skipped: rveq >>   fs [] >>   first_x_assum (drule_t
 source_to_flatProof	ML code skipped: Finalise compile_correct;
 source_to_flatProof	ML code skipped: val COUNT_LIST_ADD_SYM = COUNT_LIST_ADD   |> CONV_RULE (SIMP
 source_to_flatProof	derive compile_flat_BAG_ALL_DISTINCT: no BAG_ALL_DISTINCT_SUB_BAG
-source_to_flatProof	line 231 is 81 characters
+source_to_flatProof	line 232 is 81 characters
 source_letProof	derive evaluate_lift_start: rule Once/0
 stack_allocProof	ML code skipped: val _ = (max_print_depth := 18);
 stack_allocProof	ML code skipped: val word_shift_def = backend_commonTheory.word_shift_def val
@@ -6393,7 +6390,6 @@ backendProof	ML code skipped: fun qsubpat_x_assum tac = let     fun m t = can (f
 backendProof	derive stack_to_lab_orac_eq_std_sym: no stack_to_lab_orac_eq
 backendProof	derive is_state_oracle_cake_orac: no combinTheory.I_o_ID
 backendProof	derive data_to_word_orac_eq_std: no data_to_word_orac_eq
-backendProof	derive data_to_word_orac_eq_sym_std: no data_to_word_orac_eq_std
 backendProof	Overload mk_flat_install_conf
 backendProof	ML code skipped: val mk_flat_install_conf_def = flatPropsTheory.mk_flat_insta
 gramProps	ML code skipped: fun dsimp thl = asm_simp_tac (srw_ss() ++ DNF_ss) thl fun as

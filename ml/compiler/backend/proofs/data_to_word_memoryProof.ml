@@ -819,8 +819,14 @@ let all_reachable_from_roots_def = new_definition
         heap_lookup p heap = SOME (DataElement xs l d) ==>
         p IN reachable_addresses roots heap)`;;
 
-(* HOL4 data_to_word_memoryProofScript.sml:1196-1198: a theorem that HOL4
-   states as the value of an ML expression: IN_reachable_addresses *)
+(* HOL4 data_to_word_memoryProofScript.sml:1196-1198: HOL4 computes this
+   statement *)
+(* [local] *)
+let IN_reachable_addresses = prove
+ (`(x:num) IN reachable_addresses (roots:('a heap_address) list)
+  (heap:(('b,'c)heap_element) list) <=> (?(t:'a) (x':num). gc_shared_Pointer
+  x' t IN set_of_list roots /\ RTC (gc_edge heap) x' x)`,
+  CHEAT_TAC);;
 
 let reachable_addresses_related = prove
  (`k IN reachable_addresses roots heap /\ gc_related f heap heap2 /\
@@ -2167,8 +2173,28 @@ let v_inv_Thunk_insert_lemma = prove
          (x,f,tf,heap2)`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_memoryProofScript.sml:4636-4640: a theorem that HOL4
-   states as the value of an ML expression: v_inv_Thunk_insert *)
+(* HOL4 data_to_word_memoryProofScript.sml:4636-4640: HOL4 computes this
+   statement *)
+let v_inv_Thunk_insert = prove
+ (`v_inv (conf:data_to_word_config) (v1:dataSem_v) (refs:(dataSem_v
+  bvlSem_ref) spt) ((x:('a word_loc)
+  heap_address),(f:(num,num)fmap),(tf:(num,num)fmap),(heap:(('a
+  word_loc,data_to_word_memoryProof_tag#('a word_loc) list)heap_element)
+  list)) /\ INJ (FAPPLY f) (FDOM f) {(a:num) | isSomeDataElement (heap_lookup
+  a heap)} /\ (ptr:num) IN FDOM f /\ sptree_lookup ptr refs = SOME
+  (bvlSem_Thunk NotEvaluated (v:dataSem_v)) /\ heap_lookup (FAPPLY f ptr)
+  heap = SOME (ThunkBlock NotEvaluated (y:('a word_loc) heap_address))
+  /\ v_inv conf v refs (y,f,tf,heap) /\ ((ev:thunk_mode) = Evaluated ==>
+  dataSem_dest_thunk (h:dataSem_v) refs = dataSem_NotThunk) /\ heap_store
+  (FAPPLY f ptr) [ThunkBlock ev (q:('a word_loc) heap_address)] heap =
+  ((heap2:(('a word_loc,data_to_word_memoryProof_tag#('a word_loc)
+  list)heap_element) list),T) /\ heap_lookup (FAPPLY f ptr) heap2 = SOME
+  (ThunkBlock ev q) /\ (!(m:num) (x1:('a
+  word_loc,data_to_word_memoryProof_tag#('a word_loc) list)heap_element). ~(m
+  = FAPPLY f ptr) /\ heap_lookup m heap = SOME x1 ==> heap_lookup m heap2 =
+  SOME x1) /\ v_inv conf h refs (q,f,tf,heap) ==> v_inv conf v1
+  (sptree_insert ptr (bvlSem_Thunk ev h) refs) (x,f,tf,heap2)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let heap_lookup_heap_split = prove
@@ -2371,8 +2397,21 @@ let v_inv_BlockRep_upd_lemma = prove
 
 (* the binders are renamed apart from the names used at the application sites,
    so that qexists can name the witnesses *)
-(* HOL4 data_to_word_memoryProofScript.sml:5514-5518: a theorem that HOL4
-   states as the value of an ML expression: v_inv_BlockRep_upd *)
+(* HOL4 data_to_word_memoryProofScript.sml:5514-5518: HOL4 computes this
+   statement *)
+(* [local] *)
+let v_inv_BlockRep_upd = prove
+ (`v_inv (conf:data_to_word_config) (v1:dataSem_v) (refs:(dataSem_v
+  bvlSem_ref) spt) ((x:('a word_loc)
+  heap_address),(f:(num,num)fmap),(tf:(num,num)fmap),(hp:(('a
+  word_loc,data_to_word_memoryProof_tag#('a word_loc) list)heap_element)
+  list)) /\ heap_lookup (pp:num) hp = SOME (BlockRep (tg:num) (zss:(('a
+  word_loc) heap_address) list)) /\ (!(t:num). t IN FDOM tf ==> ~(FAPPLY tf t
+  = pp)) /\ (!(m:num) (y:('a word_loc,data_to_word_memoryProof_tag#('a
+  word_loc) list)heap_element). ~(m = pp) /\ heap_lookup m hp = SOME y ==>
+  heap_lookup m (hp2:(('a word_loc,data_to_word_memoryProof_tag#('a word_loc)
+  list)heap_element) list) = SOME y) ==> v_inv conf v1 refs (x,f,tf,hp2)`,
+  CHEAT_TAC);;
 
 (* v_inv cannot see what sits in a MutBlock's hole, only how long the two
    sides of it are *)
@@ -2614,8 +2653,18 @@ let v_inv_new_Thunk_insert_lemma = prove
          (x,f,tf,heap)`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_memoryProofScript.sml:6472-6476: a theorem that HOL4
-   states as the value of an ML expression: v_inv_new_Thunk_insert *)
+(* HOL4 data_to_word_memoryProofScript.sml:6472-6476: HOL4 computes this
+   statement *)
+let v_inv_new_Thunk_insert = prove
+ (`v_inv (conf:data_to_word_config) (v:dataSem_v) (refs:(dataSem_v
+  bvlSem_ref) spt) ((x:('a word_loc)
+  heap_address),(f:(num,num)fmap),(tf:(num,num)fmap),(heap:(('a
+  word_loc,data_to_word_memoryProof_tag#('a word_loc) list)heap_element)
+  list)) /\ ~((ptr:num) IN FDOM f) /\ ~(ptr IN sptree_domain refs)
+  /\ ((ev:thunk_mode) = Evaluated ==> dataSem_dest_thunk (h:dataSem_v) refs =
+  dataSem_NotThunk) ==> v_inv conf v (sptree_insert ptr (bvlSem_Thunk ev h)
+  refs) (x,f,tf,heap)`,
+  CHEAT_TAC);;
 
 (* the names of record fields that this statement uses for
    variables of its own are read as variables *)
@@ -4141,8 +4190,25 @@ let memory_rel_REPLICATE = prove
         vars)`),
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_memoryProofScript.sml:10078-10084: a theorem that HOL4
-   states as the value of an ML expression: memory_rel_RefArray *)
+(* HOL4 data_to_word_memoryProofScript.sml:10078-10084: HOL4 computes this
+   statement *)
+let memory_rel_RefArray = prove
+ (`memory_rel (c:data_to_word_config) (be':bool) (ts:num) (refs:(dataSem_v
+  bvlSem_ref) spt) (sp:num) (st:(store_name,'a word_loc)fmap) (m:'a word->'a
+  word_loc) (dm:'a word->bool) (CONS ((v:dataSem_v),(w:'a word_loc))
+  (vars:(dataSem_v#'a word_loc) list)) /\ encode_header c 2 (n:num) = SOME
+  (hd:'a word) /\ ~((new:num) IN sptree_domain refs) /\ n < sp
+  /\ good_dimindex (:'a) ==> (?(eoh:'a word) (curr:'a word) (trig:'a word)
+  (m1:'a word->'a word_loc). FLOOKUP st EndOfHeap = SOME (word_Word eoh)
+  /\ FLOOKUP st TriggerGC = SOME (word_Word trig) /\ FLOOKUP st CurrHeap =
+  SOME (word_Word curr) /\ (let w' = eoh - bytes_in_word * n2w (n + 1) in
+  (let w1 = trig - bytes_in_word * n2w (n + 1) in
+  data_to_word_memoryProof_store_list w' (CONS (word_Word hd) (REPLICATE n
+  w)) m dm = SOME m1 /\ memory_rel c be' ts (sptree_insert new
+  (bvlSem_ValueArray (REPLICATE n v)) refs) (sp - (n + 1)) (st |+
+  (EndOfHeap,word_Word w') |+ (TriggerGC,word_Word w1)) m1 dm (CONS
+  (dataSem_RefPtr T new,make_ptr c (w' - curr) (n2w 0) n) vars))))`,
+  CHEAT_TAC);;
 
 let word_of_byte_def = new_definition
   `word_of_byte (w:'a word) =
@@ -4150,8 +4216,13 @@ let word_of_byte_def = new_definition
      let w = (w << 16 || w) in
        if dimindex (:'a) = 32 then w else w << 32 || w`;;
 
-(* HOL4 data_to_word_memoryProofScript.sml:10093-10096: a theorem that HOL4
-   states as the value of an ML expression: ADD_DIV_EQ *)
+(* HOL4 data_to_word_memoryProofScript.sml:10093-10096: HOL4 computes this
+   statement *)
+let ADD_DIV_EQ = prove
+ (`(!(n:num). 0 < n ==> (!(x:num) (r:num). x + r DIV n = (x * n + r) DIV n))
+  /\ (!(n:num). 0 < n ==> (!(x:num) (r:num). r DIV n + x = (r + x * n) DIV
+  n))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 (* the names of record fields that this statement uses for
@@ -4350,8 +4421,16 @@ let last_bytes_def,last_bytes_ind = define_wf
      if k = 0 then w else set_byte a b (last_bytes (k - 1) b (a + (n2w
        1)) w be') be'`;;
 
-(* HOL4 data_to_word_memoryProofScript.sml:10399-10403: a theorem that HOL4
-   states as the value of an ML expression: last_bytes_simp *)
+(* HOL4 data_to_word_memoryProofScript.sml:10399-10403: HOL4 computes this
+   statement *)
+let last_bytes_simp = prove
+ (`(!(w:'a word) (be':bool) (b:8 word) (a:'a word). last_bytes 0 b a w be' =
+  w) /\ (!(w:'a word) (n:num) (be':bool) (b:8 word) (a:'a word). last_bytes
+  (NUMERAL (BIT1 n)) b a w be' = set_byte a b (last_bytes (NUMERAL (BIT1 n) -
+  1) b (a + n2w 1) w be') be') /\ (!(w:'a word) (n:num) (be':bool) (b:8 word)
+  (a:'a word). last_bytes (NUMERAL (BIT2 n)) b a w be' = set_byte a b
+  (last_bytes (NUMERAL (BIT1 n)) b (a + n2w 1) w be') be')`,
+  CHEAT_TAC);;
 
 (* the names of record fields that this statement uses for
    variables of its own are read as variables *)
@@ -4546,8 +4625,22 @@ let copy_list_def,copy_list_ind = define_wf
            let a = m (a + (n2w 2) * bytes_in_word) in
              if c then copy_list c' st (k - 1) (a,x,b,m,dm) else NONE)`;;
 
-(* HOL4 data_to_word_memoryProofScript.sml:10872-10965: a theorem that HOL4
-   states as the value of an ML expression: copy_list_thm *)
+(* HOL4 data_to_word_memoryProofScript.sml:10872-10965: HOL4 computes this
+   statement *)
+let copy_list_thm = prove
+ (`!(v:dataSem_v) (vs:dataSem_v list) (b:'a word) (m:'a word->'a word_loc)
+  (vars:(dataSem_v#'a word_loc) list) (a:'a word_loc) (x:'a word_loc)
+  (frame:('a word#'a word_loc->bool)->bool). memory_rel
+  (c:data_to_word_config) (be':bool) (ts:num) (refs:(dataSem_v bvlSem_ref)
+  spt) (sp:num) (st:(store_name,'a word_loc)fmap) m (dm:'a word->bool) (CONS
+  (v,a) vars) /\ dataSem_v_to_list v = SOME vs /\ (word_list_exists b (SUC
+  (LENGTH vs)) * frame) (fun2set (m,dm)) /\ good_dimindex (:'a) /\ FLOOKUP st
+  NextFree = SOME (word_Word b) /\ LENGTH vs < sp ==> (?(xs:('a word_loc)
+  list) (m1:'a word->'a word_loc). copy_list c st (LENGTH vs) (a,x,b,m,dm) =
+  SOME (b + bytes_in_word * n2w (LENGTH vs + 1),m1) /\ LENGTH vs = LENGTH xs
+  /\ memory_rel c be' ts refs sp st m1 dm (APPEND (ZIP vs xs) vars)
+  /\ (misc_word_list b (CONS x xs) * frame) (fun2set (m1,dm)))`,
+  CHEAT_TAC);;
 
 (* the names of record fields that this statement uses for
    variables of its own are read as variables *)
@@ -5430,8 +5523,12 @@ let memory_rel_Number_cmp = prove
        else T))`),
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_memoryProofScript.sml:13234-13244: a theorem that HOL4
-   states as the value of an ML expression: word_cmp_loop_refl *)
+(* HOL4 data_to_word_memoryProofScript.sml:13234-13244: HOL4 computes this
+   statement *)
+let word_cmp_loop_refl = prove
+ (`!(l:'a word) (b:'a word) (dm:'a word->bool) (m:'a word->'a word_loc) (x:'a
+  word). word_cmp_loop l b b dm m = SOME x ==> x = n2w 1`,
+  CHEAT_TAC);;
 
 (* HOL4 data_to_word_memoryProofScript.sml:13246: ML code, not ported *)
 
@@ -5542,8 +5639,15 @@ let memory_rel_rotate3 = prove
        vars)))`),
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_memoryProofScript.sml:13328-13410: a theorem that HOL4
-   states as the value of an ML expression: memory_rel_pointer_eq *)
+(* HOL4 data_to_word_memoryProofScript.sml:13328-13410: HOL4 computes this
+   statement *)
+let memory_rel_pointer_eq = prove
+ (`!(v1:dataSem_v) (v2:dataSem_v) (w:'a word_loc) (b:bool). memory_rel
+  (c:data_to_word_config) (be':bool) (ts:num) (refs:(dataSem_v bvlSem_ref)
+  spt) (sp:num) (st:(store_name,'a word_loc)fmap) (m:'a word->'a word_loc)
+  (dm:'a word->bool) (CONS (v1,w) (CONS (v2,w) (vars:(dataSem_v#'a word_loc)
+  list))) /\ good_dimindex (:'a) /\ dataSem_do_eq refs v1 v2 = Eq_val b ==> b`,
+  CHEAT_TAC);;
 
 let v1_size_map = prove
  (`!ls. list_size dataSem_v_size ls = SUM (MAP dataSem_v_size ls) + LENGTH ls`,
@@ -7763,7 +7867,7 @@ let word_str_cmp_loop_def,word_str_cmp_loop_ind = define_wf
 
 let word_str_cmp_def = new_definition
   `word_str_cmp b (a1:'a word) (a2:'a word) dm m be' c =
-     (let k = (dimindex (:'a) - data_to_word_config_len_size c -
+     let k = (dimindex (:'a) - data_to_word_config_len_size c -
        backend_common_word_shift (:'a)) in
        if a1 IN dm /\ a2 IN dm /\ isWord (m a1) /\ isWord (m a2) then
          let l1 = (theWord (m a1) >>> k) in
@@ -7775,7 +7879,7 @@ let word_str_cmp_def = new_definition
            else (let l = n2w (MIN (w2n l1) (w2n l2)) in
                 word_str_cmp_loop (a1 + bytes_in_word) (a2 + bytes_in_word)
                   l1 l2 l dm m be' (dimword (:'a)))
-       else NONE)`;;
+       else NONE`;;
 
 let find_diff_def,find_diff_ind = define_guess
   `(find_diff [] [] r1 r2 = (r1,r2)) /\

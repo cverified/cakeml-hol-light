@@ -241,8 +241,14 @@ let labels_rel_append_imp = prove
 
 (* HOL4 wordConvsProofScript.sml:254-260: ML code, not ported *)
 
-(* HOL4 wordConvsProofScript.sml:262-265: a theorem that HOL4 states as the
-   value of an ML expression: const_fp_loop_Seq *)
+(* HOL4 wordConvsProofScript.sml:262-265: HOL4 computes this statement *)
+(* [local] *)
+let const_fp_loop_Seq = prove
+ (`const_fp_loop (word_Seq (p1:'a word_prog) (p2:'a word_prog)) (cs:('a word)
+  spt) = (let ((p1':'a word_prog),(cs':('a word) spt)) = const_fp_loop p1 cs
+  in (let ((p2':'a word_prog),(cs'':('a word) spt)) = const_fp_loop p2 cs' in
+  (word_Seq p1' p2',cs'')))`,
+  CHEAT_TAC);;
 
 (* The tricky part: to prove this syntactic property (and only for this) we
    have to show that the strategy actually works, and that any program which
@@ -1245,8 +1251,14 @@ let MEM_extract_labels_Seq_assoc_right_lemma = prove
        (wordConvs_extract_labels p2)`,
   CHEAT_TAC);;
 
-(* HOL4 wordConvsProofScript.sml:2491-2492: a theorem that HOL4 states as
-   the value of an ML expression: helper *)
+(* HOL4 wordConvsProofScript.sml:2491-2492: HOL4 computes this statement *)
+(* helper[local] *)
+let wordConvsProof_helper = prove
+ (`!(p1:'a word_prog) (p2:'a word_prog) (x:num#num). ~(x IN set_of_list
+  (wordConvs_extract_labels p1) \/ x IN set_of_list (wordConvs_extract_labels
+  p2)) ==> ~(x IN set_of_list (wordConvs_extract_labels (Seq_assoc_right p1
+  p2)))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let ALL_DISTINCT_extract_labels_Seq_assoc_right_lemma = prove

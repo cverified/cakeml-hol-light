@@ -14,6 +14,7 @@ needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/flatLang.ml";;
 needs "compiler/backend/flat_elim.ml";;
+needs "compiler/backend/flat_pattern.ml";;
 needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "compiler/backend/proofs/flat_elimProof.ml";;
 needs "compiler/backend/proofs/flat_patternProof.ml";;
@@ -289,14 +290,130 @@ let source_to_flatProof_v_rel = cake_inductive
 (* HOL4 source_to_flatProofScript.sml:275-334: code that the source has in a
    comment *)
 
-(* HOL4 source_to_flatProofScript.sml:336-343: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_eqns *)
+(* HOL4 source_to_flatProofScript.sml:336-343: HOL4 computes this statement *)
+(* [local] *)
+let v_rel_eqns = prove
+ (`(!(v:flatSem_v) (l1:lit) (genv:global_env). source_to_flatProof_v_rel genv
+  (semanticPrimitives_Litv l1) v <=> v = flatSem_Litv l1)
+  /\ (!(vs:semanticPrimitives_v list) (v:flatSem_v) (genv:global_env)
+  (cn:stamp option). source_to_flatProof_v_rel genv (semanticPrimitives_Conv
+  cn vs) v <=> (?(cn':stamp) (cn'':num#num option) (vs'':flatSem_v list). cn
+  = SOME cn' /\ v = flatSem_Conv (SOME cn'') vs'' /\ ALL2
+  (source_to_flatProof_v_rel genv) vs vs'' /\ FLOOKUP (global_env_c genv)
+  (cn'',LENGTH vs) = SOME cn') \/ (?(vs'':flatSem_v list). cn = NONE /\ v =
+  flatSem_Conv NONE vs'' /\ ALL2 (source_to_flatProof_v_rel genv) vs vs''))
+  /\ (!(v:flatSem_v) (l:num) (genv:global_env) (b:bool).
+  source_to_flatProof_v_rel genv (semanticPrimitives_Loc b l) v <=> v =
+  flatSem_Loc b (l + 1)) /\ (!(vs:semanticPrimitives_v list) (v:flatSem_v)
+  (genv:global_env). source_to_flatProof_v_rel genv
+  (semanticPrimitives_Vectorv vs) v <=> (?(vs'':flatSem_v list). v =
+  flatSem_Vectorv vs'' /\ ALL2 (source_to_flatProof_v_rel genv) vs vs''))
+  /\ (!(genv:global_env) (env':(mlstring#flatSem_v) list).
+  source_to_flatProof_env_rel genv nsEmpty env' <=> env' = [])
+  /\ (!(x:mlstring) (v1:semanticPrimitives_v) (genv:global_env)
+  (env':(mlstring#flatSem_v) list)
+  (env:(mlstring,mlstring,semanticPrimitives_v)namespace).
+  source_to_flatProof_env_rel genv (nsBind x v1 env) env' <=>
+  (?(env1:(mlstring#flatSem_v) list) (v'':flatSem_v). env' = CONS (x,v'')
+  env1 /\ source_to_flatProof_env_rel genv env env1
+  /\ source_to_flatProof_v_rel genv v1 v'')) /\ (!(v:flatSem_v) (id:num#num)
+  (genv:global_env) (e:semanticPrimitives_v sem_env).
+  source_to_flatProof_v_rel genv (semanticPrimitives_Env e id) v <=> F)`,
+  CHEAT_TAC);;
 
-(* HOL4 source_to_flatProofScript.sml:345-351: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_more_eqns *)
+(* HOL4 source_to_flatProofScript.sml:345-351: HOL4 computes this statement *)
+let v_rel_more_eqns = prove
+ (`((!(v:flatSem_v) (l1:lit) (genv:global_env). source_to_flatProof_v_rel
+  genv (semanticPrimitives_Litv l1) v <=> v = flatSem_Litv l1)
+  /\ (!(vs:semanticPrimitives_v list) (v:flatSem_v) (genv:global_env)
+  (cn:stamp option). source_to_flatProof_v_rel genv (semanticPrimitives_Conv
+  cn vs) v <=> (?(cn':stamp) (cn'':num#num option) (vs'':flatSem_v list). cn
+  = SOME cn' /\ v = flatSem_Conv (SOME cn'') vs'' /\ ALL2
+  (source_to_flatProof_v_rel genv) vs vs'' /\ FLOOKUP (global_env_c genv)
+  (cn'',LENGTH vs) = SOME cn') \/ (?(vs'':flatSem_v list). cn = NONE /\ v =
+  flatSem_Conv NONE vs'' /\ ALL2 (source_to_flatProof_v_rel genv) vs vs''))
+  /\ (!(v:flatSem_v) (l:num) (genv:global_env) (b:bool).
+  source_to_flatProof_v_rel genv (semanticPrimitives_Loc b l) v <=> v =
+  flatSem_Loc b (l + 1)) /\ (!(vs:semanticPrimitives_v list) (v:flatSem_v)
+  (genv:global_env). source_to_flatProof_v_rel genv
+  (semanticPrimitives_Vectorv vs) v <=> (?(vs'':flatSem_v list). v =
+  flatSem_Vectorv vs'' /\ ALL2 (source_to_flatProof_v_rel genv) vs vs''))
+  /\ (!(genv:global_env) (env2:(mlstring#flatSem_v) list).
+  source_to_flatProof_env_rel genv nsEmpty env2 <=> env2 = [])
+  /\ (!(x:mlstring) (v1:semanticPrimitives_v) (genv:global_env)
+  (env2:(mlstring#flatSem_v) list)
+  (env1:(mlstring,mlstring,semanticPrimitives_v)namespace).
+  source_to_flatProof_env_rel genv (nsBind x v1 env1) env2 <=>
+  (?(env3:(mlstring#flatSem_v) list) (v'':flatSem_v). env2 = CONS (x,v'')
+  env3 /\ source_to_flatProof_env_rel genv env1 env3
+  /\ source_to_flatProof_v_rel genv v1 v'')) /\ (!(v:flatSem_v) (id:num#num)
+  (genv:global_env) (e1:semanticPrimitives_v sem_env).
+  source_to_flatProof_v_rel genv (semanticPrimitives_Env e1 id) v <=> F))
+  /\ (!(v:flatSem_v) (nm:mlstring) (genv:global_env) (exp:ast_exp)
+  (env:semanticPrimitives_v sem_env). source_to_flatProof_v_rel genv
+  (semanticPrimitives_Closure env nm exp) v <=>
+  (?(comp_map:source_to_flat_environment) (env':semanticPrimitives_v sem_env)
+  (env_v_local:(mlstring,mlstring,semanticPrimitives_v)namespace)
+  (env_v_local':flatSem_v flatSem_environment) (t:mlstring list) (ts:tra
+  list). env = sem_env_v_fupd (K (nsAppend env_v_local (sem_env_v env')))
+  env' /\ v = flatSem_Closure env_v_local' nm (source_to_flat_compile_exp t
+  (source_to_flat_environment_v_fupd (K (bind_locals ts (CONS nm (MAP FST
+  (flatSem_environment_v env_v_local'))) (source_to_flat_environment_v
+  comp_map))) comp_map) exp) /\ source_to_flatProof_env_rel genv env_v_local
+  (flatSem_environment_v env_v_local') /\ global_env_inv genv comp_map
+  (set_of_list (MAP FST (flatSem_environment_v env_v_local'))) env' /\ LENGTH
+  ts = LENGTH (flatSem_environment_v env_v_local') + 1)) /\ (!(x:mlstring)
+  (v:flatSem_v) (genv:global_env) (funs:(mlstring#mlstring#ast_exp) list)
+  (env:semanticPrimitives_v sem_env). source_to_flatProof_v_rel genv
+  (semanticPrimitives_Recclosure env funs x) v <=>
+  (?(comp_map:source_to_flat_environment) (env':semanticPrimitives_v sem_env)
+  (env_v_local:(mlstring,mlstring,semanticPrimitives_v)namespace)
+  (env_v_local':flatSem_v flatSem_environment) (t:mlstring list) (ts:tra
+  list). env = sem_env_v_fupd (K (nsAppend env_v_local (sem_env_v env')))
+  env' /\ v = flatSem_Recclosure env_v_local' (compile_funs t
+  (source_to_flat_environment_v_fupd (K (bind_locals ts (APPEND (MAP FST
+  funs) (MAP FST (flatSem_environment_v env_v_local')))
+  (source_to_flat_environment_v comp_map))) comp_map) funs) x
+  /\ source_to_flatProof_env_rel genv env_v_local (flatSem_environment_v
+  env_v_local') /\ global_env_inv genv comp_map (set_of_list (MAP FST
+  (flatSem_environment_v env_v_local'))) env' /\ LENGTH ts = LENGTH funs +
+  LENGTH (flatSem_environment_v env_v_local')) \/
+  (?(comp_map:source_to_flat_environment) (flat_env:flatSem_v
+  flatSem_environment) (y:mlstring) (e:ast_exp) (new_vars:(mlstring#var_name)
+  list) (t11:mlstring list) (t21:tra). v = flatSem_Closure flat_env y
+  (source_to_flat_compile_exp t11 (source_to_flat_environment_v_fupd (K
+  (nsBindList (CONS (y,source_to_flat_Local t21 y) new_vars)
+  (source_to_flat_environment_v comp_map))) comp_map) e) /\ MAP FST new_vars
+  = MAP FST (REVERSE funs) /\ global_env_inv genv comp_map EMPTY env
+  /\ flatSem_environment_v flat_env = [] /\ find_recfun x funs = SOME (y,e)
+  /\ (!(x:mlstring). x IN set_of_list (MAP FST funs) ==> (?(n:num)
+  (y:mlstring) (e:ast_exp) (t1:tra) (t2:mlstring list) (t3:tra). ALOOKUP
+  new_vars x = SOME (source_to_flat_Glob t1 n) /\ n < LENGTH (global_env_v
+  genv) /\ find_recfun x funs = SOME (y,e) /\ EL n (global_env_v genv) = SOME
+  (flatSem_Closure flat_env y (source_to_flat_compile_exp t2
+  (source_to_flat_environment_v_fupd (K (nsBindList (CONS
+  (y,source_to_flat_Local t3 y) new_vars) (source_to_flat_environment_v
+  comp_map))) comp_map) e))))))`,
+  CHEAT_TAC);;
 
-(* HOL4 source_to_flatProofScript.sml:353-354: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_global_eqn *)
+(* HOL4 source_to_flatProofScript.sml:353-354: HOL4 computes this statement *)
+let v_rel_global_eqn = prove
+ (`global_env_inv (genv:global_env) (comp_map:source_to_flat_environment)
+  (shadowers:mlstring->bool) (env:semanticPrimitives_v sem_env) <=>
+  (!(x:(mlstring,mlstring)namespace_id) (v:semanticPrimitives_v).
+  (!(x':mlstring). ~(x = Short x') \/ ~(x' IN shadowers)) /\ nsLookup
+  (sem_env_v env) x = SOME v ==> (?(n:num) (v':flatSem_v) (t:tra). nsLookup
+  (source_to_flat_environment_v comp_map) x = SOME (source_to_flat_Glob t n)
+  /\ n < LENGTH (global_env_v genv) /\ EL n (global_env_v genv) = SOME v'
+  /\ source_to_flatProof_v_rel genv v v'))
+  /\ (!(x:(mlstring,mlstring)namespace_id) (arity:num) (stamp:stamp).
+  nsLookup (sem_env_c env) x = SOME (arity,stamp) ==> (?(cn:num)
+  (ty_gp:(num#(num#num) list) option). nsLookup (source_to_flat_environment_c
+  comp_map) x = SOME (cn,ty_gp) /\ FLOOKUP (global_env_c genv)
+  ((cn,OPTION_MAP FST ty_gp),arity) = SOME stamp /\ (!(ty_id:num)
+  (ctors:(num#num) list). ty_gp = SOME (ty_id,ctors) ==> FLOOKUP
+  (global_env_tys genv) ty_id = SOME ctors)))`,
+  CHEAT_TAC);;
 
 let env_rel_LIST_REL = prove
  (`!xs ys. source_to_flatProof_env_rel genv (alist_to_ns xs) ys <=>
@@ -1344,8 +1461,8 @@ let invariant_dec_clock = prove
  (`source_to_flatProof_invariant interp g gen genv env st1 st2 ==>
   semanticPrimitives_state_clock
    st1 = flatSem_state_clock st2 /\
-   source_to_flatProof_invariant interp g gen genv env (evaluate_dec_clock st1)
-     (flatSem_dec_clock st2)`,
+   source_to_flatProof_invariant interp g gen genv env (evaluate_dec_clock
+     st1) (flatSem_dec_clock st2)`,
   CHEAT_TAC);;
 
 let v_rel_Bool_eqn = prove
@@ -1405,8 +1522,37 @@ let compile_decs_env_gen_inv = prove
        (environment_generation_store_envs envs')`,
   CHEAT_TAC);;
 
-(* HOL4 source_to_flatProofScript.sml:2556-2559: a theorem that HOL4 states
-   as the value of an ML expression: v_rel_eqns_non_global *)
+(* HOL4 source_to_flatProofScript.sml:2556-2559: HOL4 computes this
+   statement *)
+(* [local] *)
+let v_rel_eqns_non_global = prove
+ (`(!(v:flatSem_v) (l1:lit) (genv:global_env). source_to_flatProof_v_rel genv
+  (semanticPrimitives_Litv l1) v <=> v = flatSem_Litv l1)
+  /\ (!(vs:semanticPrimitives_v list) (v:flatSem_v) (genv:global_env)
+  (cn:stamp option). source_to_flatProof_v_rel genv (semanticPrimitives_Conv
+  cn vs) v <=> (?(cn':stamp) (cn'':num#num option) (vs'':flatSem_v list). cn
+  = SOME cn' /\ v = flatSem_Conv (SOME cn'') vs'' /\ ALL2
+  (source_to_flatProof_v_rel genv) vs vs'' /\ FLOOKUP (global_env_c genv)
+  (cn'',LENGTH vs) = SOME cn') \/ (?(vs'':flatSem_v list). cn = NONE /\ v =
+  flatSem_Conv NONE vs'' /\ ALL2 (source_to_flatProof_v_rel genv) vs vs''))
+  /\ (!(v:flatSem_v) (l:num) (genv:global_env) (b:bool).
+  source_to_flatProof_v_rel genv (semanticPrimitives_Loc b l) v <=> v =
+  flatSem_Loc b (l + 1)) /\ (!(vs:semanticPrimitives_v list) (v:flatSem_v)
+  (genv:global_env). source_to_flatProof_v_rel genv
+  (semanticPrimitives_Vectorv vs) v <=> (?(vs'':flatSem_v list). v =
+  flatSem_Vectorv vs'' /\ ALL2 (source_to_flatProof_v_rel genv) vs vs''))
+  /\ (!(genv:global_env) (env':(mlstring#flatSem_v) list).
+  source_to_flatProof_env_rel genv nsEmpty env' <=> env' = [])
+  /\ (!(x:mlstring) (v1:semanticPrimitives_v) (genv:global_env)
+  (env':(mlstring#flatSem_v) list)
+  (env:(mlstring,mlstring,semanticPrimitives_v)namespace).
+  source_to_flatProof_env_rel genv (nsBind x v1 env) env' <=>
+  (?(env1:(mlstring#flatSem_v) list) (v'':flatSem_v). env' = CONS (x,v'')
+  env1 /\ source_to_flatProof_env_rel genv env env1
+  /\ source_to_flatProof_v_rel genv v1 v'')) /\ (!(v:flatSem_v) (id:num#num)
+  (genv:global_env) (e:semanticPrimitives_v sem_env).
+  source_to_flatProof_v_rel genv (semanticPrimitives_Env e id) v <=> F)`,
+  CHEAT_TAC);;
 
 let ALL_DISJOINT_SUBSETS = prove
  (`!xs ys. ALL_DISJOINT xs /\ ALL2 (\x y. y SUBSET x) xs ys ==>
@@ -1672,8 +1818,8 @@ let subglobals_add_NONE = prove
 
 let do_eval = prove
  (`!vs'.
-   semanticPrimitives_do_eval vs (semanticPrimitives_state_eval_state s) = SOME
-     (env,decs,eval_state) /\
+   semanticPrimitives_do_eval vs (semanticPrimitives_state_eval_state s) =
+     SOME (env,decs,eval_state) /\
    source_to_flatProof_invariant interp g gen genv idxs s t /\
    ALL2 (source_to_flatProof_v_rel genv) vs vs' ==>
    (?genv' env_id c decs' eval_config' c' idx end_idx fin_idx other.
@@ -2249,8 +2395,8 @@ let source_to_flatProof_compile_prog_semantics = prove
 (* - connect semantics theorems of flat-to-flat passes --------------------- *)
 
 let compile_flat_correct = prove
- (`install_conf_rel cfg ec1 ec2 /\ ~(flatSem_semantics ec1 ffi prog =
-  ffi_Fail) ==>
+ (`install_conf_rel cfg ec1 ec2 /\ ~(flatSem_semantics ec1 ffi prog = ffi_Fail)
+  ==>
    flatSem_semantics ec1 ffi prog =
    flatSem_semantics ec2 ffi (compile_flat cfg prog)`,
   CHEAT_TAC);;
@@ -2414,8 +2560,14 @@ let compile_flat_sub_bag = prove
    flatProps_elist_globals p`,
   CHEAT_TAC);;
 
-(* HOL4 source_to_flatProofScript.sml:5885-5887: a theorem that HOL4 states
-   as the value of an ML expression: compile_flat_BAG_ALL_DISTINCT *)
+(* HOL4 source_to_flatProofScript.sml:5885-5887: HOL4 computes this
+   statement *)
+(* [local] *)
+let compile_flat_BAG_ALL_DISTINCT = prove
+ (`BAG_ALL_DISTINCT (flatProps_elist_globals (p:flat_exp list)) ==>
+  BAG_ALL_DISTINCT (flatProps_elist_globals (compile_flat
+  (cfg:flat_pattern_config) p))`,
+  CHEAT_TAC);;
 
 let compile_globals_BAG_ALL_DISTINCT = prove
  (`BAG_ALL_DISTINCT (flatProps_elist_globals (SND (source_to_flat_compile c

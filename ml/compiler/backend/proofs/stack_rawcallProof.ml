@@ -71,8 +71,37 @@ let stack_rawcallProof_state_rel_def = new_definition
          (?i. stack_rawcallProof_state_ok i (stackSem_state_code s) /\
              sptree_lookup n c = SOME (comp_top i b))))`;;
 
-(* HOL4 stack_rawcallProofScript.sml:46-47: a theorem that HOL4 states as
-   the value of an ML expression: state_rel_thm *)
+(* HOL4 stack_rawcallProofScript.sml:46-47: HOL4 computes this statement *)
+(* state_rel_thm *)
+let stack_rawcallProof_state_rel_thm = prove
+ (`!(i:num spt) (s:('a,'b,'c)stackSem_state) (t:('a,'b,'c)stackSem_state).
+  stack_rawcallProof_state_rel i s t <=> sptree_domain (stackSem_state_code
+  t) = sptree_domain (stackSem_state_code s) /\ stackSem_state_regs t =
+  stackSem_state_regs s /\ stackSem_state_fp_regs t = stackSem_state_fp_regs
+  s /\ stackSem_state_store t = stackSem_state_store s
+  /\ stackSem_state_stack t = stackSem_state_stack s
+  /\ stackSem_state_stack_space t = stackSem_state_stack_space s
+  /\ stackSem_state_memory t = stackSem_state_memory s
+  /\ stackSem_state_mdomain t = stackSem_state_mdomain s
+  /\ stackSem_state_sh_mdomain t = stackSem_state_sh_mdomain s
+  /\ stackSem_state_bitmaps t = stackSem_state_bitmaps s
+  /\ stackSem_state_compile t = stackSem_state_compile s
+  /\ stackSem_state_compile_oracle t = stackSem_state_compile_oracle s
+  /\ stackSem_state_code_buffer t = stackSem_state_code_buffer s
+  /\ stackSem_state_data_buffer t = stackSem_state_data_buffer s
+  /\ stackSem_state_gc_fun t = stackSem_state_gc_fun s
+  /\ (stackSem_state_use_stack t <=> stackSem_state_use_stack s)
+  /\ (stackSem_state_use_store t <=> stackSem_state_use_store s)
+  /\ (stackSem_state_use_alloc t <=> stackSem_state_use_alloc s)
+  /\ stackSem_state_clock t = stackSem_state_clock s /\ stackSem_state_ffi t
+  = stackSem_state_ffi s /\ stackSem_state_ffi_save_regs t =
+  stackSem_state_ffi_save_regs s /\ (stackSem_state_be t <=>
+  stackSem_state_be s) /\ stack_rawcallProof_state_ok i (stackSem_state_code
+  s) /\ (!(n:num) (b:'a stack_prog). sptree_lookup n (stackSem_state_code s)
+  = SOME b ==> (?(i:num spt). stack_rawcallProof_state_ok i
+  (stackSem_state_code s) /\ sptree_lookup n (stackSem_state_code t) = SOME
+  (comp_top i b)))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let with_stack_space = prove

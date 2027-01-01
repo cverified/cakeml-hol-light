@@ -136,8 +136,18 @@ let jump_exc_locals = prove
  (`wordSem_jump_exc (wordSem_state_locals_fupd (K l) t) = wordSem_jump_exc t`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_wordProofScript.sml:123-126: a theorem that HOL4 states as
-   the value of an ML expression: state_rel_cut_env_IMP_cut_env *)
+(* HOL4 data_to_wordProofScript.sml:123-126: HOL4 computes this statement *)
+let state_rel_cut_env_IMP_cut_env = prove
+ (`!(t:('c,'a,'b)wordSem_state) (s:('a,'b)dataSem_state) (locs:(num#num)
+  list) (l2:num) (l1:num) (kept_names:1 spt) (c:data_to_word_config)
+  (env:dataSem_v spt). data_to_word_gcProof_state_rel c l1 l2 s t NONE locs
+  /\ dataSem_cut_env kept_names (dataSem_state_locals s) = SOME env ==>
+  (?(y:('c word_loc) spt). wordSem_cut_env (adjust_sets kept_names)
+  (wordSem_state_locals t) = SOME y /\ data_to_word_gcProof_state_rel c l1 l2
+  (dataSem_state_locals_fupd (K env) s) t NONE locs
+  /\ data_to_word_gcProof_state_rel c l1 l2 (dataSem_state_locals_fupd (K
+  env) s) (wordSem_state_locals_fupd (K y) t) NONE locs)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let v_inv_Loc = prove
@@ -819,8 +829,10 @@ let stubs_fst_def = new_definition
   `stubs_fst = MAP FST (data_to_word_stubs (:1)
                  (ARB:data_to_word_config))`;;
 
-(* HOL4 data_to_wordProofScript.sml:2757-2758: a theorem that HOL4 states as
-   the value of an ML expression: stubs_fst_eq *)
+(* HOL4 data_to_wordProofScript.sml:2757-2758: HOL4 computes this statement *)
+let stubs_fst_eq = prove
+ (`MAP FST (data_to_word_stubs (:'a) (c:data_to_word_config)) = stubs_fst`,
+  CHEAT_TAC);;
 
 (* The incremental version ONLY does data_to_word
   TODO: MAP FST stubs is independent of the data conf,

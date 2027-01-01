@@ -35,9 +35,9 @@ let _ = cake_theory "mips_target"
 
 let mips_next_def = new_definition
   `mips_next s =
-   (let s' = THE (mips_NextStateMIPS s) in
+   let s' = THE (mips_NextStateMIPS s) in
      if IS_SOME (mips_state_BranchDelay s') then THE (mips_NextStateMIPS
-       s') else s')`;;
+       s') else s'`;;
 
 (* --- Valid MIPS states --- *)
 

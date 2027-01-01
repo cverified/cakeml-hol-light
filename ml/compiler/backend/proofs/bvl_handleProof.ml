@@ -118,8 +118,11 @@ let handle_ok_def,handle_ok_ind = define_wf_cheat
    (handle_ok [bvl_Force loc n] <=> T) /\
    (handle_ok [bvl_Call ticks dest xs] <=> handle_ok xs)`;;
 
-(* HOL4 bvl_handleProofScript.sml:192-195: a theorem that HOL4 states as the
-   value of an ML expression: evaluate_GENLIST *)
+(* HOL4 bvl_handleProofScript.sml:192-195: HOL4 computes this statement *)
+let evaluate_GENLIST = prove
+ (`bvlSem_evaluate (list_of_seq bvl_Var (LENGTH (env:bvlSem_v list)),APPEND
+  env (ys:bvlSem_v list),(s:('a,'b)bvlSem_state)) = (Rval env,s)`,
+  CHEAT_TAC);;
 
 let bvl_handleProof_env_rel_def = new_definition
   `bvl_handleProof_env_rel l env env1 =
@@ -145,11 +148,17 @@ let IMP_EL_SING = prove
  (`k = LENGTH xs ==> EL k (APPEND (APPEND xs [x]) ys) = x`,
   CHEAT_TAC);;
 
-(* HOL4 bvl_handleProofScript.sml:228-233: a theorem that HOL4 states as the
-   value of an ML expression: ALOOKUP_MAPi_SWAP *)
+(* HOL4 bvl_handleProofScript.sml:228-233: HOL4 computes this statement *)
+let ALOOKUP_MAPi_SWAP = prove
+ (`!(n:'a) (k:'a) (xs:'a list). ~(n = k) ==> ALOOKUP (MAPi (\(i:num) (x:'a).
+  (x,i)) (APPEND xs [k])) n = ALOOKUP (MAPi (\(i:num) (x:'a). (x,i)) xs) n`,
+  CHEAT_TAC);;
 
-(* HOL4 bvl_handleProofScript.sml:235-239: a theorem that HOL4 states as the
-   value of an ML expression: ALOOKUP_MAPi_APPEND2 *)
+(* HOL4 bvl_handleProofScript.sml:235-239: HOL4 computes this statement *)
+let ALOOKUP_MAPi_APPEND2 = prove
+ (`!(xs:'a list) (k:'a). ~(k IN set_of_list xs) ==> ALOOKUP (MAPi (\(i:num)
+  (x:'a). (x,i)) (APPEND xs [k])) k = SOME (LENGTH xs)`,
+  CHEAT_TAC);;
 
 let IS_SOME_lookup_db_to_set = prove
  (`!n. IS_SOME (sptree_lookup n (db_to_set l)) = has_var n l`,
@@ -203,11 +212,18 @@ let OptionalLetLet_nr = prove
       nr' = nr`),
   CHEAT_TAC);;
 
-(* HOL4 bvl_handleProofScript.sml:352-473: a theorem that HOL4 states as the
-   value of an ML expression: compile_correct *)
+(* HOL4 bvl_handleProofScript.sml:352-473: HOL4 computes this statement *)
+(* compile_correct *)
+let bvl_handleProof_compile_correct = prove
+ (`bvlSem_evaluate ([(x:bvl_exp)],(env:bvlSem_v
+  list),(s1:('a,'b)bvlSem_state)) = ((res:(bvlSem_v
+  list,bvlSem_v)semanticPrimitives_result),(s2:('a,'b)bvlSem_state)) /\ ~(res
+  = Rerr (Rabort Rtype_error)) /\ (k:num) = LENGTH env ==> bvlSem_evaluate
+  ([bvl_handle_compile_exp (l:num) k x],env,s1) = (res,s2)`,
+  CHEAT_TAC);;
 
-(* HOL4 bvl_handleProofScript.sml:475-476: a theorem that HOL4 states as the
-   value of an ML expression: compile_correct *)
+(* [allow_rebind] *)
+let bvl_handleProof_compile_correct = bvl_handleProof_compile_correct;;
 
 (* compile_correct[allow_rebind] *)
 let bvl_handleProof_compile_correct = prove

@@ -2,7 +2,7 @@
 (*  stack_names: ported from HOL4's
     compiler/backend/stack_namesScript.sml
     A definition theory, with 7 definitions and 1 theorem.  Needed
-    by 10 files of the port.  *)
+    by 9 files of the port.  *)
 (* ======================================================== *)
 
 (*

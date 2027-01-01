@@ -81,6 +81,9 @@ def parse(t):
   return st[0][0]
 
 
+UPD = re.compile(r'recordtype\..*_fupd$')
+
+
 def in_order(t, cons):
   """the constants of a term in the order in which a source has them:
      what a let binds comes before its body, and the constructor of a
@@ -106,6 +109,23 @@ def in_order(t, cons):
         todo.append((x, ((me, i), at)))
         if i < len(cs): todo.append((cs[i], ((me, i), at)))
       seq = [f, xs[0]]
+    elif isinstance(f, tuple) and UPD.match(f[1]) and len(xs) == 2:
+      # r with <|a := x; b := y|> and (r with b := y) with a := x are
+      # one term, so that the values are in any order, and r is first
+      me, vs = (len(out), len(todo)), []
+      while True:
+        vs.append((f, xs[0])); r = xs[1]
+        g, ys = r, []
+        while isinstance(g, list) and len(g) == 2:
+          ys.append(g[1]); g = g[0]
+        ys.reverse()
+        if not (isinstance(g, tuple) and UPD.match(g[1])
+                and len(ys) == 2): break
+        f, xs = g, ys
+      for i, (g, x) in reversed(list(enumerate(vs))):
+        todo.append((x, ((me, i), at))); todo.append((g, at))
+      todo.append((r, at))
+      continue
     elif isinstance(f, list): seq = f + xs
     else: seq = [f] + xs
     todo.extend((x, at) for x in reversed(seq))

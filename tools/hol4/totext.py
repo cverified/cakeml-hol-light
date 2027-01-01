@@ -193,7 +193,8 @@ class Text:
     """a variable, with its type where it is bound, and a free one
        where the text says it first"""
     # (HOL4 binds a variable of the name () in a do block)
-    n = 'u_' if v[1] == '()' else v[1]
+    # (a variable o would be read as the infix)
+    n = {'()': 'u_', 'o': 'o_'}.get(v[1], v[1])
     if bind or v in self.free:
       self.free.discard(v)
       return '(%s:%s)' % (n, typ(v[2]))

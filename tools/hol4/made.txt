@@ -20,6 +20,8 @@ infer_cv	IMP_infer_p_pre	infer_p_pre	name	?(infer_p_pre:infer$loc_err_info -> in
 infer_cv	IMP_infer_e_pre	infer_pes_pre	name	?(infer_pes_pre:infer$loc_err_info -> infer$inf_env -> (ast$pat # ast$exp) list -> infer_t$infer_t -> infer_t$infer_t -> infer$infer_st -> bool). T
 infer_cv	IMP_infer_p_pre	infer_ps_pre	name	?(infer_ps_pre:infer$loc_err_info -> infer$inf_env -> ast$pat list -> infer$infer_st -> bool). T
 infer_cv	IMP_map_t_walkstar_pre	map_t_walkstar_pre	name	?(map_t_walkstar_pre:(num, infer_t$infer_t) finite_map$fmap -> infer_t$infer_t list -> bool). T
+pegComplete	peg_respects_firstSets_rwt	fFAIL1	name	?(fFAIL1:gram$MMLnonT + num -> (tokens$token # location$locs) list -> tokens$token -> location$locs -> location$locs). T
+pegComplete	peg_respects_firstSets_rwt	fFAIL2	name	?(fFAIL2:gram$MMLnonT + num -> (tokens$token # location$locs) list -> tokens$token -> location$locs -> string$char list). T
 repl_moduleProg	count_eval_thm	count_init_val	name	?(count_init_val:semanticPrimitives$v). T
 repl_moduleProg	count_eval_thm	count_loc	name	?(count_loc:semanticPrimitives$v). T
 repl_moduleProg	errorMessage_def	errorMessage_init_val	name	?(errorMessage_init_val:semanticPrimitives$v). T

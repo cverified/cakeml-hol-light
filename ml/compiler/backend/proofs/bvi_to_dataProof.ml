@@ -284,8 +284,19 @@ let data_to_bvi_v_eq = prove
   CHEAT_TAC);;
 add_simp data_to_bvi_v_eq;;
 (*flip LHS equalities*)
-(* HOL4 bvi_to_dataProofScript.sml:351-353: a theorem that HOL4 states as
-   the value of an ML expression: data_to_bvi_v_eq' *)
+(* HOL4 bvi_to_dataProofScript.sml:351-353: HOL4 computes this statement *)
+let data_to_bvi_v_eq' = prove
+ (`(!(v:dataSem_v) (n4:'a) (i:int). bvlSem_Number i = data_to_bvi_v v <=> v =
+  dataSem_Number i) /\ (!(v:dataSem_v) (n3:'b) (w:64 word). bvlSem_Word64 w =
+  data_to_bvi_v v <=> v = dataSem_Word64 w) /\ (!(v:dataSem_v) (n2:'c)
+  (p:num). bvlSem_CodePtr p = data_to_bvi_v v <=> v = dataSem_CodePtr p)
+  /\ (!(v:dataSem_v) (n1:'d) (r:num) (b:bool). bvlSem_RefPtr b r =
+  data_to_bvi_v v <=> v = dataSem_RefPtr b r) /\ (!(v:dataSem_v) (n:num)
+  (l:bvlSem_v list). bvlSem_Block n l = data_to_bvi_v v <=> (?(ts:num)
+  (l':dataSem_v list). v = dataSem_Block ts n l' /\ l = MAP data_to_bvi_v
+  l'))`,
+  CHEAT_TAC);;
+add_simp data_to_bvi_v_eq';;
 
 (* HOL4 bvi_to_dataProofScript.sml:355-361: ML code, not ported *)
 
@@ -306,8 +317,22 @@ let data_to_bvi_ref_eq = prove
   CHEAT_TAC);;
 add_simp data_to_bvi_ref_eq;;
 
-(* HOL4 bvi_to_dataProofScript.sml:377-379: a theorem that HOL4 states as
-   the value of an ML expression: data_to_bvi_ref_eq' *)
+(* HOL4 bvi_to_dataProofScript.sml:377-379: HOL4 computes this statement *)
+let data_to_bvi_ref_eq' = prove
+ (`(!(v:dataSem_v bvlSem_ref) (fl:bool) (ds:(8 word) list). bvlSem_ByteArray
+  fl ds = data_to_bvi_ref v <=> v = bvlSem_ByteArray fl ds) /\ (!(v:dataSem_v
+  bvlSem_ref) (l:bvlSem_v list). bvlSem_ValueArray l = data_to_bvi_ref v <=>
+  (?(l':dataSem_v list). v = bvlSem_ValueArray l' /\ l = MAP data_to_bvi_v
+  l')) /\ (!(v:dataSem_v bvlSem_ref) (m:thunk_mode) (w:bvlSem_v).
+  bvlSem_Thunk m w = data_to_bvi_ref v <=> (?(w':dataSem_v). v = bvlSem_Thunk
+  m w' /\ w = data_to_bvi_v w')) /\ (!(v:dataSem_v bvlSem_ref) (tg:num)
+  (fin:bool) (ls:bvlSem_v list) (c:bvlSem_v) (rs:bvlSem_v list).
+  bvlSem_MutBlock tg fin ls c rs = data_to_bvi_ref v <=> (?(ls':dataSem_v
+  list) (c':dataSem_v) (rs':dataSem_v list). v = bvlSem_MutBlock tg fin ls'
+  c' rs' /\ ls = MAP data_to_bvi_v ls' /\ c = data_to_bvi_v c' /\ rs = MAP
+  data_to_bvi_v rs'))`,
+  CHEAT_TAC);;
+add_simp data_to_bvi_ref_eq';;
 
 (* HOL4 bvi_to_dataProofScript.sml:381-385: ML code, not ported *)
 
@@ -447,8 +472,8 @@ let jump_exc_lss = prove
 (* state_rel_dest_thunk *)
 let bvi_to_dataProof_state_rel_dest_thunk = prove
  (`bvi_to_dataProof_state_rel s t /\
-   bvlSem_dest_thunk (data_to_bvi_v z) (bviSem_state_refs s) = bvlSem_IsThunk
-     ev v ==>
+   bviSem_dest_thunk (data_to_bvi_v z) (bviSem_state_refs s) =
+     bviSem_IsThunk ev v ==>
      (?v'. dataSem_dest_thunk z (dataSem_state_refs t) = dataSem_IsThunk ev
        v' /\
           data_to_bvi_v v' = v)`,

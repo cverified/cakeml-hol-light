@@ -188,8 +188,50 @@ let state_rel_code = prove
   /\ closSem_state_code t = FEMPTY`,
   CHEAT_TAC);;
 
-(* HOL4 clos_numberProofScript.sml:246-262: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_simp *)
+(* HOL4 clos_numberProofScript.sml:246-262: HOL4 computes this statement *)
+(* v_rel_simp *)
+let clos_numberProof_v_rel_simp = prove
+ (`(clos_numberProof_v_rel (max_app:num) (closSem_Number (x7:int))
+  (y:closSem_v) <=> y = closSem_Number x7) /\ (clos_numberProof_v_rel max_app
+  (closSem_Word64 (n2:64 word)) y <=> y = closSem_Word64 n2)
+  /\ (clos_numberProof_v_rel max_app (closSem_Block (n:num) (l:closSem_v
+  list)) y <=> (?(ys:closSem_v list). y = closSem_Block n ys /\ ALL2
+  (clos_numberProof_v_rel max_app) l ys)) /\ (clos_numberProof_v_rel max_app
+  (closSem_ByteVector (ws:(8 word) list)) y <=> y = closSem_ByteVector ws)
+  /\ (clos_numberProof_v_rel max_app (closSem_RefPtr (b:bool) (x6:num)) y <=>
+  y = closSem_RefPtr b x6) /\ (clos_numberProof_v_rel max_app
+  (closSem_Closure (n1:num option) (a:closSem_v list) l (narg:num)
+  (x:clos_exp)) y <=> (?(argenv':closSem_v list) (env':closSem_v list)
+  (n':num) (p':num option). y = closSem_Closure p' argenv' env' narg (SND
+  (renumber_code_locs n' x)) /\ ALL2 (clos_numberProof_v_rel max_app) l env'
+  /\ ALL2 (clos_numberProof_v_rel max_app) a argenv' /\ ~(contains_App_SOME
+  max_app [x]))) /\ (clos_numberProof_v_rel max_app (closSem_Recclosure
+  (x1:num option) (x2:closSem_v list) (x3:closSem_v list) (x4:(num#clos_exp)
+  list) (x5:num)) y <=> (?(argenv':closSem_v list) (env':closSem_v list)
+  (n:num) (p':num option). y = closSem_Recclosure p' argenv' env' (ZIP (MAP
+  FST x4) (SND (renumber_code_locs_list n (MAP SND x4)))) x5 /\ ALL2
+  (clos_numberProof_v_rel max_app) x3 env' /\ ALL2 (clos_numberProof_v_rel
+  max_app) x2 argenv' /\ ~(contains_App_SOME max_app (MAP SND x4))))
+  /\ (clos_numberProof_v_rel max_app y (closSem_Number x7) <=> y =
+  closSem_Number x7) /\ (clos_numberProof_v_rel max_app y (closSem_Word64 n2)
+  <=> y = closSem_Word64 n2) /\ (clos_numberProof_v_rel max_app y
+  (closSem_Block n l) <=> (?(xs:closSem_v list). y = closSem_Block n xs
+  /\ ALL2 (clos_numberProof_v_rel max_app) xs l)) /\ (clos_numberProof_v_rel
+  max_app y (closSem_ByteVector ws) <=> y = closSem_ByteVector ws)
+  /\ (clos_numberProof_v_rel max_app y (closSem_RefPtr b x6) <=> y =
+  closSem_RefPtr b x6) /\ (clos_numberProof_v_rel max_app y (closSem_Closure
+  n1 a l narg x) <=> (?(argenv:closSem_v list) (c:clos_exp) (env:closSem_v
+  list) (n':num) (p:num option). y = closSem_Closure p argenv env narg c /\ x
+  = SND (renumber_code_locs n' c) /\ ALL2 (clos_numberProof_v_rel max_app)
+  env l /\ ALL2 (clos_numberProof_v_rel max_app) argenv a
+  /\ ~(contains_App_SOME max_app [c]))) /\ (clos_numberProof_v_rel max_app y
+  (closSem_Recclosure x1 x2 x3 x4 x5) <=> (?(argenv:closSem_v list)
+  (env:closSem_v list) (es:(num#clos_exp) list) (n:num) (p:num option). y =
+  closSem_Recclosure p argenv env es x5 /\ x4 = ZIP (MAP FST es) (SND
+  (renumber_code_locs_list n (MAP SND es))) /\ ALL2 (clos_numberProof_v_rel
+  max_app) env x3 /\ ALL2 (clos_numberProof_v_rel max_app) argenv x2
+  /\ ~(contains_App_SOME max_app (MAP SND es))))`,
+  CHEAT_TAC);;
 
 (* v_rel_Boolv *)
 let clos_numberProof_v_rel_Boolv = prove

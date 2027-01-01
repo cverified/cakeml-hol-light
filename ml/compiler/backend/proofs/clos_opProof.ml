@@ -271,8 +271,10 @@ let red_rel = cake_inductive
        red_rel [x] x1 /\ red_rel [y] x2 /\ red_rel [z] x3 ==>
        red_rel [clos_If t x y z] (APPEND (APPEND x1 x2) x3)))`;;
 
-(* HOL4 clos_opProofScript.sml:733-734: a theorem that HOL4 states as the
-   value of an ML expression: red_rel_nil *)
+(* HOL4 clos_opProofScript.sml:733-734: HOL4 computes this statement *)
+let red_rel_nil = prove
+ (`red_rel [] (ys:clos_exp list) <=> ys = []`,
+  CHEAT_TAC);;
 
 let red_rel_ConjList = prove
  (`!xs. red_rel xs [] ==> red_rel [ConjList xs] []`,

@@ -12,7 +12,6 @@
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/stackSem.ml";;
-needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/stack_names.ml";;
 needs "compiler/backend/wordLang.ml";;
@@ -40,8 +39,77 @@ let _ = hide_overloads
    "data_buffer","data_buffer"];;
 
 
-(* HOL4 stackPropsScript.sml:11-18: a theorem that HOL4 states as the value
-   of an ML expression: case_eq_thms *)
+(* HOL4 stackPropsScript.sml:11-18: HOL4 computes this statement *)
+(* case_eq_thms *)
+let stackProps_case_eq_thms = prove
+ (`((match (p:'b#'c) with (y1,y2) -> (f22:'b->'c->'a) y1 y2) = (v:'a) <=>
+  (?(x12:'b) (y:'c). p = (x12,y) /\ f22 x12 y = v)) /\ ((if (x11:bool) then
+  (t1:'a) else (t2:'a)) = v <=> (x11 <=> T) /\ t1 = v \/ (x11 <=> F) /\ t2 =
+  v) /\ ((match (x10:'a option) with NONE -> (v8:'b) | SOME y1 ->
+  (f21:'a->'b) y1) = (v9:'b) <=> x10 = NONE /\ v8 = v9 \/ (?(a2:'a). x10 =
+  SOME a2 /\ f21 a2 = v9)) /\ ((match (x9:'a list) with [] -> v8 | (CONS y1
+  y2) -> (f20:'a->'a list->'b) y1 y2) = v9 <=> x9 = [] /\ v8 = v9 \/
+  (?(a2:'a) (l1:'a list). x9 = CONS a2 l1 /\ f20 a2 l1 = v9)) /\ ((match
+  (x8:'a word_loc) with word_Word y1 -> (f19:'a word->'b) y1 | word_Loc y1 y2
+  -> (f15:num->num->'b) y1 y2) = v8 <=> (?(c:'a word). x8 = word_Word c
+  /\ f19 c = v8) \/ (?(n:num) (n0:num). x8 = word_Loc n n0 /\ f15 n n0 = v8))
+  /\ ((match (x7:'a asm_inst) with asm_Skip -> v8 | asm_Const y1 y2 ->
+  (f16:num->'a word->'b) y1 y2 | asm_Arith y1 -> (f14:'a asm_arith->'b) y1 |
+  asm_Mem y1 y2 y3 -> (f24:memop->num->'a asm_addr->'b) y1 y2 y3 | asm_FP y1
+  -> (f32:fp->'b) y1) = v9 <=> x7 = asm_Skip /\ v8 = v9 \/ (?(n:num) (c:'a
+  word). x7 = asm_Const n c /\ f16 n c = v9) \/ (?(a1:'a asm_arith). x7 =
+  asm_Arith a1 /\ f14 a1 = v9) \/ (?(m:memop) (n:num) (a:'a asm_addr). x7 =
+  asm_Mem m n a /\ f24 m n a = v9) \/ (?(f9:fp). x7 = asm_FP f9 /\ f32 f9 =
+  v9)) /\ ((match (x6:asm_binop) with asm_Add -> (v0:'a) | asm_Sub -> (v1:'a)
+  | asm_And -> (v2:'a) | asm_Or -> (v3:'a) | asm_Xor -> (v4:'a)) = v <=> x6 =
+  asm_Add /\ v0 = v \/ x6 = asm_Sub /\ v1 = v \/ x6 = asm_And /\ v2 = v \/ x6
+  = asm_Or /\ v3 = v \/ x6 = asm_Xor /\ v4 = v) /\ ((match (x5:'a
+  asm_reg_imm) with asm_Reg y1 -> (f18:num->'b) y1 | asm_Imm y1 -> (f13:'a
+  word->'b) y1) = v8 <=> (?(n:num). x5 = asm_Reg n /\ f18 n = v8) \/ (?(c:'a
+  word). x5 = asm_Imm c /\ f13 c = v8)) /\ ((match (x4:'a asm_arith) with
+  asm_Binop y1 y2 y3 y4 -> (f17:asm_binop->num->num->'a asm_reg_imm->'b) y1
+  y2 y3 y4 | asm_Shift y1 y2 y3 y4 -> (f12:ast_shift->num->num->'a
+  asm_reg_imm->'b) y1 y2 y3 y4 | asm_Div y1 y2 y3 -> (f23:num->num->num->'b)
+  y1 y2 y3 | asm_LongMul y1 y2 y3 y4 -> (f31:num->num->num->num->'b) y1 y2 y3
+  y4 | asm_LongDiv y1 y2 y3 y4 y5 -> (f41:num->num->num->num->num->'b) y1 y2
+  y3 y4 y5 | asm_AddCarry y1 y2 y3 y4 -> (f51:num->num->num->num->'b) y1 y2
+  y3 y4 | asm_AddOverflow y1 y2 y3 y4 -> (f6:num->num->num->num->'b) y1 y2 y3
+  y4 | asm_SubOverflow y1 y2 y3 y4 -> (f7:num->num->num->num->'b) y1 y2 y3
+  y4) = v8 <=> (?(b:asm_binop) (n:num) (n0:num) (r:'a asm_reg_imm). x4 =
+  asm_Binop b n n0 r /\ f17 b n n0 r = v8) \/ (?(s:ast_shift) (n:num)
+  (n0:num) (r:'a asm_reg_imm). x4 = asm_Shift s n n0 r /\ f12 s n n0 r = v8)
+  \/ (?(n:num) (n0:num) (n1:num). x4 = asm_Div n n0 n1 /\ f23 n n0 n1 = v8)
+  \/ (?(n:num) (n0:num) (n1:num) (n2:num). x4 = asm_LongMul n n0 n1 n2 /\ f31
+  n n0 n1 n2 = v8) \/ (?(n:num) (n0:num) (n1:num) (n2:num) (n3:num). x4 =
+  asm_LongDiv n n0 n1 n2 n3 /\ f41 n n0 n1 n2 n3 = v8) \/ (?(n:num) (n0:num)
+  (n1:num) (n2:num). x4 = asm_AddCarry n n0 n1 n2 /\ f51 n n0 n1 n2 = v8) \/
+  (?(n:num) (n0:num) (n1:num) (n2:num). x4 = asm_AddOverflow n n0 n1 n2 /\ f6
+  n n0 n1 n2 = v8) \/ (?(n:num) (n0:num) (n1:num) (n2:num). x4 =
+  asm_SubOverflow n n0 n1 n2 /\ f7 n n0 n1 n2 = v8)) /\ ((match (x3:'a
+  asm_addr) with Addr y1 y2 -> f16 y1 y2) = v8 <=> (?(n:num) (c:'a word). x3
+  = Addr n c /\ f16 n c = v8)) /\ ((match (x2:memop) with asm_Load -> v0 |
+  asm_Load8 -> v1 | asm_Load16 -> v2 | asm_Load32 -> v3 | asm_Store -> v4 |
+  asm_Store8 -> (v5:'a) | asm_Store16 -> (v6:'a) | asm_Store32 -> (v7:'a)) =
+  v <=> x2 = asm_Load /\ v0 = v \/ x2 = asm_Load8 /\ v1 = v \/ x2 =
+  asm_Load16 /\ v2 = v \/ x2 = asm_Load32 /\ v3 = v \/ x2 = asm_Store /\ v4 =
+  v \/ x2 = asm_Store8 /\ v5 = v \/ x2 = asm_Store16 /\ v6 = v \/ x2 =
+  asm_Store32 /\ v7 = v) /\ ((match (x1:'w stackSem_result) with
+  stackSem_Result y1 -> (f10:'w word_loc->'a) y1 | stackSem_Exception y1 ->
+  (f11:'w word_loc->'a) y1 | stackSem_Break y1 -> (f2:num->'a) y1 |
+  stackSem_Continue y1 -> (f3:num->'a) y1 | stackSem_Halt y1 -> (f4:'w
+  word_loc->'a) y1 | stackSem_TimeOut -> v | stackSem_FinalFFI y1 ->
+  (f5:final_event->'a) y1 | stackSem_Error -> v1) = (v':'a) <=> (?(w:'w
+  word_loc). x1 = stackSem_Result w /\ f10 w = v') \/ (?(w:'w word_loc). x1 =
+  stackSem_Exception w /\ f11 w = v') \/ (?(n:num). x1 = stackSem_Break n
+  /\ f2 n = v') \/ (?(n:num). x1 = stackSem_Continue n /\ f3 n = v') \/
+  (?(w:'w word_loc). x1 = stackSem_Halt w /\ f4 w = v') \/ x1 =
+  stackSem_TimeOut /\ v = v' \/ (?(f':final_event). x1 = stackSem_FinalFFI f'
+  /\ f5 f' = v') \/ x1 = stackSem_Error /\ v1 = v') /\ ((match (x:'ffi
+  ffi_ffi_result) with FFI_return y1 y2 -> (f:'ffi ffi_state->(8 word)
+  list->'a) y1 y2 | FFI_final y1 -> (f1:final_event->'a) y1) = v <=>
+  (?(f8:'ffi ffi_state) (l:(8 word) list). x = FFI_return f8 l /\ f f8 l = v)
+  \/ (?(f':final_event). x = FFI_final f' /\ f1 f' = v))`,
+  CHEAT_TAC);;
 
 (* set_store_const *)
 let stackProps_set_store_const = prove
@@ -543,9 +611,9 @@ let stackProps_evaluate_mono = prove
 (* evaluate_io_events_mono *)
 let stackProps_evaluate_io_events_mono = prove
  (`!exps s1 res s2.
-    wordSem_evaluate (exps,s1) = (res,s2) ==> ffi_state_io_events
-      (wordSem_state_ffi
-    s1) <<= ffi_state_io_events (wordSem_state_ffi s2)`,
+    stackSem_evaluate (exps,s1) = (res,s2) ==> ffi_state_io_events
+      (stackSem_state_ffi
+    s1) <<= ffi_state_io_events (stackSem_state_ffi s2)`,
   CHEAT_TAC);;
 
 let pair_map_eq = prove
@@ -572,8 +640,8 @@ let stackProps_evaluate_add_clock = prove
 
 (* with_clock_ffi *)
 let stackProps_with_clock_ffi = prove
- (`stackSem_state_ffi (stackSem_state_clock_fupd (K k) s) =
-   stackSem_state_ffi s`,
+ (`stackSem_state_ffi
+      (stackSem_state_clock_fupd (K k) s) = stackSem_state_ffi s`,
   CHEAT_TAC);;
 
 (* evaluate_add_clock_io_events_mono *)

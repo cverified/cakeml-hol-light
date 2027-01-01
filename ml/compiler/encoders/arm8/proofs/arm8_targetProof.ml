@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/encoders/arm8/arm8_target.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "lib/arm8.ml";;
 needs "lib/bitstring.ml";;
@@ -97,8 +98,11 @@ let lsr = prove
        (((tmask && wmask) && x #>> n) = x >>> n)`,
   CHEAT_TAC);;
 
-(* HOL4 arm8_targetProofScript.sml:196-200: a theorem that HOL4 states as
-   the value of an ML expression: asr *)
+(* HOL4 arm8_targetProofScript.sml:196-200: HOL4 computes this statement *)
+let asr = prove
+ (`!(n:num) (w:64 word). w >> n = (if word_bit 63 w then n2w (dimword (:64) -
+  2 EXP (dimindex (:64) - MIN n (dimindex (:64)))) || w >>> n else w >>> n)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let asr_lem1 = prove
@@ -155,8 +159,12 @@ let arm8_encoding = prove
  (`!i. let l = arm8_enc i in (LENGTH l MOD 4 = 0) /\ ~(l = [])`,
   CHEAT_TAC);;
 
-(* HOL4 arm8_targetProofScript.sml:309-311: a theorem that HOL4 states as
-   the value of an ML expression: arm8_encoding *)
+(* HOL4 arm8_targetProofScript.sml:309-311: HOL4 computes this statement *)
+(* arm8_encoding *)
+let arm8_targetProof_arm8_encoding = prove
+ (`!(i:64 asm). LENGTH (FLAT (MAP arm8_encode (arm8_ast i))) MOD 4 = 0
+  /\ ~(FLAT (MAP arm8_encode (arm8_ast i)) = [])`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let arm8_target_ok = prove

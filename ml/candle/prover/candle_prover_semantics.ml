@@ -168,8 +168,50 @@ let candle_init_state_state_ok = prove
 
 (* HOL4 candle_prover_semanticsScript.sml:197-204: a proof *)
 
-(* HOL4 candle_prover_semanticsScript.sml:206-210: a theorem that HOL4
-   states as the value of an ML expression: v_ok_kernel_funs *)
+(* HOL4 candle_prover_semanticsScript.sml:206-210: HOL4 computes this
+   statement *)
+(* [local] *)
+let v_ok_kernel_funs = prove
+ (`candle_prover_inv_v_ok (ctxt:holSyntax_update list) types_v
+  /\ candle_prover_inv_v_ok ctxt get_type_arity_v /\ candle_prover_inv_v_ok
+  ctxt call_new_type_v /\ candle_prover_inv_v_ok ctxt mk_type_v
+  /\ candle_prover_inv_v_ok ctxt mk_vartype_v /\ candle_prover_inv_v_ok ctxt
+  dest_type_v /\ candle_prover_inv_v_ok ctxt dest_vartype_v
+  /\ candle_prover_inv_v_ok ctxt is_type_v /\ candle_prover_inv_v_ok ctxt
+  is_vartype_v /\ candle_prover_inv_v_ok ctxt call_tyvars_v
+  /\ candle_prover_inv_v_ok ctxt call_type_subst_v /\ candle_prover_inv_v_ok
+  ctxt constants_v /\ candle_prover_inv_v_ok ctxt get_const_type_v
+  /\ candle_prover_inv_v_ok ctxt new_constant_v /\ candle_prover_inv_v_ok
+  ctxt call_type_of_v /\ candle_prover_inv_v_ok ctxt is_var_v
+  /\ candle_prover_inv_v_ok ctxt is_const_v /\ candle_prover_inv_v_ok ctxt
+  is_abs_v /\ candle_prover_inv_v_ok ctxt is_comb_v /\ candle_prover_inv_v_ok
+  ctxt mk_var_v /\ candle_prover_inv_v_ok ctxt mk_const_v
+  /\ candle_prover_inv_v_ok ctxt mk_abs_v /\ candle_prover_inv_v_ok ctxt
+  mk_comb_v /\ candle_prover_inv_v_ok ctxt dest_var_v
+  /\ candle_prover_inv_v_ok ctxt dest_const_v /\ candle_prover_inv_v_ok ctxt
+  dest_comb_v /\ candle_prover_inv_v_ok ctxt dest_abs_v
+  /\ candle_prover_inv_v_ok ctxt call_frees_v /\ candle_prover_inv_v_ok ctxt
+  freesl_v /\ candle_prover_inv_v_ok ctxt call_freesin_v
+  /\ candle_prover_inv_v_ok ctxt call_vfree_in_v /\ candle_prover_inv_v_ok
+  ctxt call_type_vars_in_term_v /\ candle_prover_inv_v_ok ctxt call_variant_v
+  /\ candle_prover_inv_v_ok ctxt vsubst_v /\ candle_prover_inv_v_ok ctxt
+  inst_v /\ candle_prover_inv_v_ok ctxt rand_v /\ candle_prover_inv_v_ok ctxt
+  rator_v /\ candle_prover_inv_v_ok ctxt dest_eq_v /\ candle_prover_inv_v_ok
+  ctxt dest_thm_v /\ candle_prover_inv_v_ok ctxt hyp_v
+  /\ candle_prover_inv_v_ok ctxt concl_v /\ candle_prover_inv_v_ok ctxt
+  refl_v /\ candle_prover_inv_v_ok ctxt trans_v /\ candle_prover_inv_v_ok
+  ctxt mk_comb_1_v /\ candle_prover_inv_v_ok ctxt abs_1_v
+  /\ candle_prover_inv_v_ok ctxt beta_v /\ candle_prover_inv_v_ok ctxt
+  assume_v /\ candle_prover_inv_v_ok ctxt eq_mp_v /\ candle_prover_inv_v_ok
+  ctxt deduct_antisym_rule_v /\ candle_prover_inv_v_ok ctxt inst_type_v
+  /\ candle_prover_inv_v_ok ctxt inst_1_v /\ candle_prover_inv_v_ok ctxt
+  axioms_v /\ candle_prover_inv_v_ok ctxt new_axiom_v
+  /\ candle_prover_inv_v_ok ctxt new_basic_definition_v
+  /\ candle_prover_inv_v_ok ctxt new_basic_type_definition_v
+  /\ candle_prover_inv_v_ok ctxt new_specification_v
+  /\ candle_prover_inv_v_ok ctxt Kernel_print_thm_v /\ candle_prover_inv_v_ok
+  ctxt compute_add_v /\ candle_prover_inv_v_ok ctxt compute_v`,
+  CHEAT_TAC);;
 
 (* --------------------------------------------------------------------------
  * Now prove that candle_init_env is env_ok.

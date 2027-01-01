@@ -740,7 +740,8 @@ let compile_no_stubs_wrap_pure_co = prove
   CHEAT_TAC);;
 
 let full_make_init_semantics2 =
-  REWRITE_RULE [compile_no_stubs_wrap_pure_co] full_make_init_semantics;;
+  REWRITE_RULE [compile_no_stubs_wrap_pure_co]
+  stack_to_labProof_full_make_init_semantics;;
 
 let data_num_stubs_LE_tailrec_compile = prove
  (`data_num_stubs <= nn2 /\ ALL ((<=) data_num_stubs) (MAP FST (orac n)) ==>
@@ -808,8 +809,19 @@ let bvl_num_stubs_LE_bvi_prog = prove
        backend_progs_bvi_prog ps) n)))`,
   CHEAT_TAC);;
 
-(* HOL4 backendProofScript.sml:1003-1005: a theorem that HOL4 states as the
-   value of an ML expression: stack_to_lab_orac_eq_std_sym *)
+(* HOL4 backendProofScript.sml:1003-1005: HOL4 computes this statement *)
+let stack_to_lab_orac_eq_std_sym = prove
+ (`backend_compile (asm_conf:'a asm_config) (c:backend_config) (prog:dec
+  list) = SOME ((b:(8 word) list),(bm:('a word) list),(c':backend_config))
+  ==> cake_orac asm_conf c' (src:num->(num#num)#dec list)
+  (f5:backend_config->'e) (\(ps:'a backend_progs). backend_progs_lab_prog ps)
+  = pure_co (compile_no_stubs (stack_to_lab_config_reg_names
+  (backend_config_stack_conf c)) (stack_to_lab_config_jump
+  (backend_config_stack_conf c)) (asm_config_addr_offset asm_conf)
+  (asm_config_reg_count asm_conf - (LENGTH (asm_config_avoid_regs asm_conf) +
+  3)) o FST) o cake_orac asm_conf c' src f5 (\(ps:'a backend_progs).
+  (backend_progs_stack_prog ps,backend_progs_cur_bm ps))`,
+  CHEAT_TAC);;
 
 let state_co_fun_def = new_definition
   `state_co_fun f_inc x =
@@ -831,8 +843,17 @@ let is_state_oracle_cake_orac_comp = prove
    is_state_oracle f_inc (f o cake_orac asm_conf c' syntax g h)`,
   CHEAT_TAC);;
 
-(* HOL4 backendProofScript.sml:1039-1041: a theorem that HOL4 states as the
-   value of an ML expression: is_state_oracle_cake_orac *)
+(* HOL4 backendProofScript.sml:1039-1041: HOL4 computes this statement *)
+let is_state_oracle_cake_orac = prove
+ (`(!(i:num) (ps':'z). (let ((c'':backend_config),(ps:'b backend_progs)) =
+  compile_inc_progs T (asm_conf:'b asm_config) (cake_configs asm_conf
+  (c':backend_config) (syntax:num->(num#num)#dec list) i) (syntax i) in (let
+  (((f_c:'x),(_0':'y)),(f_p:'z)) = I ((g:backend_config->'x#'y) (cake_configs
+  asm_conf c' syntax i),(h:'b backend_progs->'z) ps) in (let
+  (((f_c':'x),(_1:'y)),(_2:'z)) = I (g c'',ps') in f_c' = FST
+  ((f_inc:'x->'z->'x#'f) f_c f_p))))) ==> is_state_oracle f_inc (cake_orac
+  asm_conf c' syntax g h)`,
+  CHEAT_TAC);;
 
 let cake_orac_clos_is_state = prove
  (`is_state_oracle clos_to_bvl_clos_to_bvl_compile_inc
@@ -1336,11 +1357,27 @@ let to_lab_good_code_lemma = prove
    lab_to_targetProof_good_code conf LN code`,
   CHEAT_TAC);;
 
-(* HOL4 backendProofScript.sml:2670-2671: a theorem that HOL4 states as the
-   value of an ML expression: data_to_word_orac_eq_std *)
+(* HOL4 backendProofScript.sml:2670-2671: HOL4 computes this statement *)
+let data_to_word_orac_eq_std = prove
+ (`!(tr_c:bool) (src:num->(num#num)#dec list) (reg_c:num) (reg_alg:num)
+  (prog:dec list) (dc:data_to_word_config) (c':backend_config)
+  (c:backend_config) (bm:('a word) list) (b:(8 word) list) (asm_conf:'a
+  asm_config). backend_compile asm_conf c prog = SOME (b,bm,c') /\ dc =
+  ensure_fp_conf_ok asm_conf (backend_config_data_conf c) /\ (tr_c <=>
+  asm_config_two_reg_arith asm_conf) /\ reg_c = asm_config_reg_count asm_conf
+  - (LENGTH (asm_config_avoid_regs asm_conf) + 5) /\ reg_alg =
+  word_to_word_config_reg_alg (backend_config_word_to_word_conf c) ==>
+  pure_co (MAP (\(p:num#num#'a word_prog). full_compile_single tr_c reg_c
+  reg_alg asm_conf (p,NONE))) o pure_co (MAP (data_to_word_compile_part dc))
+  o cake_orac asm_conf c' src (SND o SND o SND o SND o SND o config_tuple2)
+  (\(ps:'a backend_progs). backend_progs_data_prog ps) = cake_orac asm_conf
+  c' src (SND o SND o SND o SND o SND o config_tuple2) (\(ps:'a
+  backend_progs). backend_progs_word_prog ps)`,
+  CHEAT_TAC);;
 
-(* HOL4 backendProofScript.sml:2673-2675: a theorem that HOL4 states as the
-   value of an ML expression: data_to_word_orac_eq_sym_std *)
+let data_to_word_orac_eq_sym_std =
+  GEN_ALL (DISCH_ALL (GSYM (UNDISCH_ALL (SPEC_ALL (SIMP_RULE []
+  data_to_word_orac_eq_std)))));;
 
 (*
 max_print_depth := 20
@@ -1348,14 +1385,14 @@ max_print_depth := 20
 
 let compute_stack_frame_sizes_def = new_definition
   `compute_stack_frame_sizes c word_prog =
-     (let reg_count = asm_config_reg_count c - LENGTH (asm_config_avoid_regs
+     let reg_count = asm_config_reg_count c - LENGTH (asm_config_avoid_regs
        c) - 5 in
        sptree_mapi (\n (arg_count,prog).
                let stack_arg_count' = arg_count - reg_count in let
                    stack_var_count = MAX ((max_var prog DIV 2 + 1) -
                      reg_count) stack_arg_count' in if stack_var_count = 0 then
                      0 else stack_var_count + 1)
-         (fromAList (word_prog)))`;;
+         (fromAList (word_prog))`;;
 
 let compute_stack_frame_sizes_thm = prove
  (`compute_stack_frame_sizes c word_prog =

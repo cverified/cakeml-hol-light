@@ -90,8 +90,40 @@ let flat_to_closProof_v_rel = cake_inductive
                           m))
                         [x]))) funs) n))`;;
 
-(* HOL4 flat_to_closProofScript.sml:55-68: a theorem that HOL4 states as the
-   value of an ML expression: v_rel_def *)
+(* HOL4 flat_to_closProofScript.sml:55-68: HOL4 computes this statement *)
+(* v_rel_def *)
+let flat_to_closProof_v_rel_def = prove
+ (`(flat_to_closProof_v_rel (flatSem_Loc (b1:bool) (n:num)) (x1:closSem_v)
+  <=> x1 = closSem_RefPtr b1 n) /\ (flat_to_closProof_v_rel (flatSem_Litv
+  (ast_IntLit (l1:int))) x1 <=> x1 = closSem_Number l1)
+  /\ (flat_to_closProof_v_rel (flatSem_Litv (ast_StrLit (s:mlstring))) x1 <=>
+  x1 = closSem_ByteVector (MAP (n2w o ORD) (explode s)))
+  /\ (flat_to_closProof_v_rel (flatSem_Litv (ast_Char (c:char))) x1 <=> x1 =
+  closSem_Number (&(ORD c))) /\ (flat_to_closProof_v_rel (flatSem_Litv
+  (ast_Word8 (b:8 word))) x1 <=> x1 = closSem_Number (&(w2n b)))
+  /\ (flat_to_closProof_v_rel (flatSem_Litv (ast_Word64 (w:64 word))) x1 <=>
+  x1 = closSem_Word64 w) /\ (flat_to_closProof_v_rel (flatSem_Litv
+  (ast_Float64 w)) x1 <=> x1 = closSem_Word64 w) /\ (flat_to_closProof_v_rel
+  (flatSem_Vectorv (y2:flatSem_v list)) x1 <=> (?(ws:closSem_v list). x1 =
+  closSem_Block 0 ws /\ ALL2 flat_to_closProof_v_rel y2 ws))
+  /\ (flat_to_closProof_v_rel (flatSem_Conv (x3:(num#num option) option) y2)
+  x1 <=> (?(ws:closSem_v list). x3 = NONE /\ x1 = closSem_Block 0 ws /\ ALL2
+  flat_to_closProof_v_rel y2 ws) \/ (?(ws:closSem_v list) (t1:num) (r:num
+  option). x3 = SOME (t1,r) /\ x1 = closSem_Block t1 ws /\ ALL2
+  flat_to_closProof_v_rel y2 ws)) /\ (flat_to_closProof_v_rel
+  (flatSem_Closure (x:flatSem_v flatSem_environment) (y1:mlstring)
+  (z:flat_exp)) x1 <=> (?(m:(mlstring option) list) (db:closSem_v list). x1 =
+  closSem_Closure NONE [] db 1 (HD (flat_to_clos_compile (CONS (SOME y1) m)
+  [z])) /\ flat_to_closProof_env_rel x m db /\ no_Mat z))
+  /\ (flat_to_closProof_v_rel (flatSem_Recclosure x
+  (y:(mlstring#mlstring#flat_exp) list) (t:mlstring)) x1 <=> (?(n:num)
+  (m:(mlstring option) list) (db:closSem_v list). t = FST (EL n y) /\ x1 =
+  closSem_Recclosure NONE [] db (MAP
+  (\((f:mlstring),(v:mlstring),(x2:flat_exp)). (1,HD (flat_to_clos_compile
+  (CONS (SOME v) (APPEND (MAP (\(n1:mlstring#mlstring#flat_exp). SOME (FST
+  n1)) y) m)) [x2]))) y) n /\ n < LENGTH y /\ flat_to_closProof_env_rel x m
+  db /\ ALL_DISTINCT (MAP FST y) /\ ALL no_Mat (MAP (SND o SND) y)))`,
+  CHEAT_TAC);;
 
 let flat_to_closProof_env_rel_def =
   ONCE_REWRITE_CONV [cake_cases flat_to_closProof_v_rel]

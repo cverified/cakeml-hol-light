@@ -11,7 +11,9 @@
   compilation.
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfFFIType.ml";;
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_mti.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
@@ -29,8 +31,29 @@ let _ = cake_theory "clos_mtiProof"
 
 (* code relation *)
 
-(* HOL4 clos_mtiProofScript.sml:22-23: a theorem that HOL4 states as the
-   value of an ML expression: no_mti_def *)
+(* HOL4 clos_mtiProofScript.sml:22-23: HOL4 computes this statement *)
+(* no_mti_def *)
+let clos_mtiProof_no_mti_def = prove
+ (`(!(t:tra) (n:num). no_mti (clos_Var t n) <=> T) /\ (!(t:tra) (e3:clos_exp)
+  (e2:clos_exp) (e1:clos_exp). no_mti (clos_If t e1 e2 e3) <=> no_mti e1
+  /\ no_mti e2 /\ no_mti e3) /\ (!(t:tra) (es:clos_exp list) (e:clos_exp).
+  no_mti (clos_Let t es e) <=> ALL no_mti es /\ no_mti e) /\ (!(t:tra)
+  (e:clos_exp). no_mti (clos_Raise t e) <=> no_mti e) /\ (!(t:tra)
+  (e2:clos_exp) (e1:clos_exp). no_mti (clos_Handle t e1 e2) <=> no_mti e1
+  /\ no_mti e2) /\ (!(t:tra) (e:clos_exp). no_mti (clos_Tick t e) <=> no_mti
+  e) /\ (!(ticks:num) (t:tra) (n:num) (es:clos_exp list). no_mti (clos_Call t
+  ticks n es) <=> F) /\ (!(t:tra) (opt:num option) (es:clos_exp list)
+  (e:clos_exp). no_mti (clos_App t opt e es) <=> LENGTH es = 1 /\ opt = NONE
+  /\ ALL no_mti es /\ no_mti e) /\ (!(t2:mlstring) (opt2:(num list) option)
+  (opt1:num option) (num_args:num) (e:clos_exp). no_mti (clos_Fn t2 opt1 opt2
+  num_args e) <=> num_args = 1 /\ opt1 = NONE /\ opt2 = NONE /\ no_mti e)
+  /\ (!(t1:mlstring list) (opt2:(num list) option) (opt1:num option)
+  (funs:(num#clos_exp) list) (e:clos_exp). no_mti (clos_Letrec t1 opt1 opt2
+  funs e) <=> no_mti e /\ opt1 = NONE /\ opt2 = NONE /\ ALL
+  (\(x:num#clos_exp). FST x = 1 /\ no_mti (SND x)) funs) /\ (!(t:tra)
+  (op:clos_op) (es:clos_exp list). no_mti (clos_Op t op es) <=> ALL no_mti
+  es)`,
+  CHEAT_TAC);;
 
 let clos_mtiProof_code_rel_def = new_definition
   `clos_mtiProof_code_rel max_app e1 e2 <=>
@@ -362,8 +385,47 @@ let LIST_REL_f_rel_IMP = prove
   (0,x) fns))`,
   CHEAT_TAC);;
 
-(* HOL4 clos_mtiProofScript.sml:494-507: a theorem that HOL4 states as the
-   value of an ML expression: v_rel_simps *)
+(* HOL4 clos_mtiProofScript.sml:494-507: HOL4 computes this statement *)
+(* v_rel_simps *)
+let clos_mtiProof_v_rel_simps = prove
+ (`(!(x:closSem_v) (n1:int) (max_app:num). clos_mtiProof_v_rel max_app x
+  (closSem_Number n1) <=> x = closSem_Number n1) /\ (!(x:closSem_v)
+  (p3:closSem_v list) (n:num) (max_app:num). clos_mtiProof_v_rel max_app x
+  (closSem_Block n p3) <=> (?(xs:closSem_v list). x = closSem_Block n xs
+  /\ ALL2 (clos_mtiProof_v_rel max_app) xs p3)) /\ (!(x:closSem_v) (p2:64
+  word) (max_app:num). clos_mtiProof_v_rel max_app x (closSem_Word64 p2) <=>
+  x = closSem_Word64 p2) /\ (!(x:closSem_v) (p1:(8 word) list) (max_app:num).
+  clos_mtiProof_v_rel max_app x (closSem_ByteVector p1) <=> x =
+  closSem_ByteVector p1) /\ (!(x:closSem_v) (p:num) (max_app:num) (b:bool).
+  clos_mtiProof_v_rel max_app x (closSem_RefPtr b p) <=> x = closSem_RefPtr b
+  p) /\ (!(x5:clos_exp) (x4:num) (x3:closSem_v list) (x2:closSem_v list)
+  (x1:num option) (x:closSem_v) (max_app:num). clos_mtiProof_v_rel max_app x
+  (closSem_Closure x1 x2 x3 x4 x5) <=> (?(args1:closSem_v list)
+  (env1:closSem_v list) (e1:clos_exp) (ts:mlstring list). x = closSem_Closure
+  NONE [] (APPEND args1 env1) 1 (mk_Fns ts e1) /\ x1 = NONE /\ x4 = 1 +
+  LENGTH ts + LENGTH args1 /\ clos_mtiProof_code_rel max_app [e1] [x5]
+  /\ ALL2 (clos_mtiProof_v_rel max_app) env1 x3 /\ ALL2 (clos_mtiProof_v_rel
+  max_app) args1 x2)) /\ (!(y5:num) (y4:(num#clos_exp) list) (y3:closSem_v
+  list) (y2:closSem_v list) (y1:num option) (x:closSem_v) (max_app:num).
+  clos_mtiProof_v_rel max_app x (closSem_Recclosure y1 y2 y3 y4 y5) <=>
+  (?(env1:closSem_v list) (funs1:(num#clos_exp) list). x = closSem_Recclosure
+  NONE [] env1 funs1 y5 /\ y1 = NONE /\ y2 = [] /\ ALL2 (clos_mtiProof_f_rel
+  max_app) funs1 y4 /\ ALL2 (clos_mtiProof_v_rel max_app) env1 y3 /\ y5 <
+  LENGTH y4) \/ (?(args1:closSem_v list) (env1:closSem_v list)
+  (funs1:(num#clos_exp) list) (recc:closSem_v list) (ts:mlstring list)
+  (e1:clos_exp) (e2:clos_exp). x = closSem_Closure NONE [] (APPEND (APPEND
+  args1 recc) env1) 1 (mk_Fns ts e1) /\ y1 = NONE /\ ALL2
+  (clos_mtiProof_f_rel max_app) funs1 y4 /\ ALL2 (clos_mtiProof_v_rel
+  max_app) env1 y3 /\ ALL2 (clos_mtiProof_v_rel max_app) args1 y2 /\ ~(y2 =
+  []) /\ y5 < LENGTH y4 /\ EL y5 y4 = (1 + LENGTH ts + LENGTH args1,e2)
+  /\ clos_mtiProof_code_rel max_app [e1] [e2] /\ ALL2 (clos_mtiProof_v_rel
+  max_app) recc (list_of_seq (closSem_Recclosure NONE [] y3 y4) (LENGTH
+  y4)))) /\ (!(x:closSem_v) (max_app:num) (b:bool). clos_mtiProof_v_rel
+  max_app x (closSem_Boolv b) <=> x = closSem_Boolv b) /\ (!(x:closSem_v)
+  (max_app:num). clos_mtiProof_v_rel max_app x closSem_Unit <=> x =
+  closSem_Unit)`,
+  CHEAT_TAC);;
+add_simp clos_mtiProof_v_rel_simps;;
 
 (* [local] *)
 let v_rel_opt_thm = prove

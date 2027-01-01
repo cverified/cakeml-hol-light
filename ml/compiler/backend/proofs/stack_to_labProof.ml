@@ -271,8 +271,12 @@ let code_installed'_cons_label = prove
       code_installed' pos lines (CONS (Section n xs) other)`,
   CHEAT_TAC);;
 
-(* HOL4 stack_to_labProofScript.sml:342-349: a theorem that HOL4 states as
-   the value of an ML expression: code_installed'_cons_non_label *)
+(* HOL4 stack_to_labProofScript.sml:342-349: HOL4 computes this statement *)
+let code_installed'_cons_non_label = prove
+ (`~(is_Label (h:'a line)) ==> (code_installed' 1 (lines:('a line) list)
+  (CONS (Section (n:num) (CONS h (xs:('a line) list))) (other:('a sec) list))
+  <=> code_installed' 0 lines (CONS (Section n xs) other))`,
+  CHEAT_TAC);;
 
 let code_installed'_simp = prove
  (`!lines. code_installed' 0 lines (CONS (Section n (APPEND lines rest))
@@ -782,7 +786,7 @@ let stack_to_labProof_make_init_def = new_definition
 let full_make_init_def = new_definition
   `full_make_init stack_conf data_conf max_heap sp offset bitmaps code s4
   save_regs data_sp coracle =
-   (let ggc = is_gen_gc (data_to_word_config_gc_kind data_conf) in
+   let ggc = is_gen_gc (data_to_word_config_gc_kind data_conf) in
    let jump = stack_to_lab_config_jump stack_conf in
    let code1 = stack_alloc_compile data_conf (stack_rawcall_compile code) in
    let code2 = stack_remove_compile jump offset ggc max_heap sp
@@ -802,7 +806,7 @@ let full_make_init_def = new_definition
      sp (fromAList code1) s2 in
      (stack_allocProof_make_init data_conf (fromAList code) coracle s1,
       make_init_opt ggc max_heap bitmaps data_sp coracle1 jump offset sp
-        (fromAList code1) s2))`;;
+        (fromAList code1) s2)`;;
 
 let full_make_init_buffer = prove
  (`buffer_buffer (stackSem_state_code_buffer
@@ -1018,8 +1022,43 @@ let full_make_init_semantics = prove
    labSem_semantics t = stackSem_semantics InitGlobals_location s))`,
   CHEAT_TAC);;
 
-(* HOL4 stack_to_labProofScript.sml:3617-3618: a theorem that HOL4 states as
-   the value of an ML expression: full_make_init_semantics *)
+(* HOL4 stack_to_labProofScript.sml:3617-3618: HOL4 computes this statement *)
+(* full_make_init_semantics[allow_rebind] *)
+let stack_to_labProof_full_make_init_semantics = prove
+ (`full_make_init (stack_conf:stack_to_lab_config)
+  (data_conf:data_to_word_config) (max_heap:num) (sp:num) (offset:'a word#'a
+  word) (bitmaps:('a word) list) (code:(num#'a stack_prog) list)
+  (t:('a,'b,'c)labSem_state) (save_regs:num->bool) (data_sp:num)
+  (coracle:num->'b#(num#'a stack_prog) list#('a word) list) =
+  ((s:('a,'b,'c)stackSem_state),(opt:(('a,'b,'c)stackSem_state) option))
+  /\ good_dimindex (:'a) /\ labSem_state_code t = stack_to_lab_compile
+  stack_conf data_conf max_heap sp offset code /\ labSem_state_compile_oracle
+  t = (\(n:num). (let ((c:'b),(p:(num#'a stack_prog) list),(b:('a word)
+  list)) = coracle n in (c,compile_no_stubs (stack_to_lab_config_reg_names
+  stack_conf) (stack_to_lab_config_jump stack_conf) offset sp p)))
+  /\ ~(labSem_state_failed t) /\ memory_assumption
+  (stack_to_lab_config_reg_names stack_conf) bitmaps data_sp t
+  /\ max_stack_alloc <= max_heap /\ ~(labSem_state_link_reg t IN save_regs)
+  /\ labSem_state_pc t = 0 /\ (!(k:num) (i:ffiname) (n:num). k IN save_regs
+  ==> labSem_state_io_regs t n i k = NONE) /\ (!(k:num) (n:num). k IN
+  save_regs ==> labSem_state_cc_regs t n k = NONE) /\ (!(x:'a word). x IN
+  labSem_state_mem_domain t ==> w2n x MOD (dimindex (:'a) DIV 8) = 0)
+  /\ (!(x:'a word). x IN labSem_state_shared_mem_domain t ==> w2n x MOD
+  (dimindex (:'a) DIV 8) = 0) /\ stack_to_labProof_good_code sp code
+  /\ (!(n:num). stack_to_labProof_good_code sp (FST (SND (coracle n)))) /\ 10
+  <= sp /\ ALL (\(r:num). tlookup (stack_to_lab_config_reg_names stack_conf)
+  ((r + sp) - 2) IN save_regs) [2; 3; 4] /\ tlookup
+  (stack_to_lab_config_reg_names stack_conf) 4 = labSem_state_len2_reg t
+  /\ tlookup (stack_to_lab_config_reg_names stack_conf) 3 =
+  labSem_state_ptr2_reg t /\ tlookup (stack_to_lab_config_reg_names
+  stack_conf) 2 = labSem_state_len_reg t /\ tlookup
+  (stack_to_lab_config_reg_names stack_conf) 1 = labSem_state_ptr_reg t
+  /\ tlookup (stack_to_lab_config_reg_names stack_conf) 0 =
+  labSem_state_link_reg t /\ BIJ (tlookup (stack_to_lab_config_reg_names
+  stack_conf)) UNIV UNIV ==> ~(opt = NONE) /\ (~(stackSem_semantics
+  InitGlobals_location s = ffi_Fail) ==> labSem_semantics t =
+  stackSem_semantics InitGlobals_location s)`,
+  CHEAT_TAC);;
 
 let EVERY_sec_ends_with_label_MAP_prog_to_section = prove
  (`!prog. ALL sec_ends_with_label (MAP prog_to_section prog)`,

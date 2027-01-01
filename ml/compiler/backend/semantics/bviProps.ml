@@ -9,15 +9,20 @@
   Properties about BVI and its semantics
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfFFIType.ml";;
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/bviSem.ml";;
 needs "compiler/backend/semantics/bvlProps.ml";;
+needs "compiler/backend/semantics/bvlSem.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
+needs "semantics/fpSem.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
@@ -132,17 +137,184 @@ let pair_case_elim = prove
  (`pair_CASE p f <=> (?x y. p = (x,y) /\ f x y)`,
   CHEAT_TAC);;
 
-(* HOL4 bviPropsScript.sml:116-119: a theorem that HOL4 states as the value
-   of an ML expression: case_elim_thms *)
+(* HOL4 bviPropsScript.sml:116-119: HOL4 computes this statement *)
+let case_elim_thms = prove
+ (`((match (p:'a#'b) with (y1,y2) -> (f5:'a->'b->bool) y1 y2) <=> (?(x4:'a)
+  (y:'b). p = (x4,y) /\ f5 x4 y)) /\ ((match (x3:'a list) with [] -> (v:bool)
+  | (CONS y1 y2) -> (f4:'a->'a list->bool) y1 y2) <=> x3 = [] /\ v \/
+  (?(h:'a) (t:'a list). x3 = CONS h t /\ f4 h t)) /\ ((match (x2:'a option)
+  with NONE -> v | SOME y1 -> (f3:'a->bool) y1) <=> x2 = NONE /\ v \/
+  (?(x':'a). x2 = SOME x' /\ f3 x')) /\ ((match
+  (x1:('a,'b)semanticPrimitives_result) with Rval y1 -> f3 y1 | Rerr y1 ->
+  (f11:'b error_result->bool) y1) <=> (?(a:'a). x1 = Rval a /\ f3 a) \/
+  (?(e:'b error_result). x1 = Rerr e /\ f11 e)) /\ ((match (x:'ffi
+  ffi_ffi_result) with FFI_return y1 y2 -> (f:'ffi ffi_state->(8 word)
+  list->bool) y1 y2 | FFI_final y1 -> (f1:final_event->bool) y1) <=>
+  (?(f2:'ffi ffi_state) (l:(8 word) list). x = FFI_return f2 l /\ f f2 l) \/
+  (?(f':final_event). x = FFI_final f' /\ f1 f'))`,
+  CHEAT_TAC);;
 
-(* HOL4 bviPropsScript.sml:121-125: a theorem that HOL4 states as the value
-   of an ML expression: case_eq_thms *)
+(* HOL4 bviPropsScript.sml:121-125: HOL4 computes this statement *)
+(* case_eq_thms *)
+let bviProps_case_eq_thms = prove
+ (`((match (x20:bvi_exp) with bvi_Var y1 -> (f20:num->'a) y1 | bvi_If y1 y2
+  y3 -> (f117:bvi_exp->bvi_exp->bvi_exp->'a) y1 y2 y3 | bvi_Let y1 y2 ->
+  (f216:bvi_exp list->bvi_exp->'a) y1 y2 | bvi_Raise y1 -> (f35:bvi_exp->'a)
+  y1 | bvi_Tick y1 -> (f45:bvi_exp->'a) y1 | bvi_Call y1 y2 y3 y4 ->
+  (f53:num->num option->bvi_exp list->bvi_exp option->'a) y1 y2 y3 y4 |
+  bvi_Force y1 y2 -> (f63:num->num->'a) y1 y2 | bvi_Op y1 y2 ->
+  (f73:clos_op->bvi_exp list->'a) y1 y2 | bvi_LetCall y1 y2 y3 y4 y5 ->
+  (f81:num->num->num->bvi_exp list->bvi_exp->'a) y1 y2 y3 y4 y5 | bvi_Return
+  y1 -> (f91:bvi_exp list->'a) y1) = (v:'a) <=> (?(n:num). x20 = bvi_Var n
+  /\ f20 n = v) \/ (?(e2:bvi_exp) (e0:bvi_exp) (e1:bvi_exp). x20 = bvi_If e2
+  e0 e1 /\ f117 e2 e0 e1 = v) \/ (?(l5:bvi_exp list) (e2:bvi_exp). x20 =
+  bvi_Let l5 e2 /\ f216 l5 e2 = v) \/ (?(e2:bvi_exp). x20 = bvi_Raise e2
+  /\ f35 e2 = v) \/ (?(e2:bvi_exp). x20 = bvi_Tick e2 /\ f45 e2 = v) \/
+  (?(n:num) (o0:num option) (l5:bvi_exp list) (o3:bvi_exp option). x20 =
+  bvi_Call n o0 l5 o3 /\ f53 n o0 l5 o3 = v) \/ (?(n:num) (n0:num). x20 =
+  bvi_Force n n0 /\ f63 n n0 = v) \/ (?(o2:clos_op) (l5:bvi_exp list). x20 =
+  bvi_Op o2 l5 /\ f73 o2 l5 = v) \/ (?(n1:num) (n0:num) (n:num) (l5:bvi_exp
+  list) (e2:bvi_exp). x20 = bvi_LetCall n1 n0 n l5 e2 /\ f81 n1 n0 n l5 e2 =
+  v) \/ (?(l5:bvi_exp list). x20 = bvi_Return l5 /\ f91 l5 = v)) /\ ((match
+  (x19:exn_or_ret) with bviSem_Exn y1 -> (f30:bvlSem_v->'a) y1 | bviSem_Ret
+  y1 -> (f116:bvlSem_v list->'a) y1) = v <=> (?(v21:bvlSem_v). x19 =
+  bviSem_Exn v21 /\ f30 v21 = v) \/ (?(l3:bvlSem_v list). x19 = bviSem_Ret l3
+  /\ f116 l3 = v)) /\ ((if (x18:bool) then (t1:'a) else (t2:'a)) = v <=> (x18
+  <=> T) /\ t1 = v \/ (x18 <=> F) /\ t2 = v) /\ ((match (p:'b#'c) with
+  (y1,y2) -> (f29:'b->'c->'a) y1 y2) = v <=> (?(x17:'b) (y1:'c). p = (x17,y1)
+  /\ f29 x17 y1 = v)) /\ ((match (x16:eq_result) with Eq_val y1 ->
+  (f23:bool->'a) y1 | Eq_type_error -> v) = (v':'a) <=> (?(b:bool). x16 =
+  Eq_val b /\ f23 b = v') \/ x16 = Eq_type_error /\ v = v') /\ ((match
+  (x15:const_part) with clos_Con y1 y2 -> (f28:num->num list->'a) y1 y2 |
+  clos_Int y1 -> (f115:int->'a) y1 | clos_Str y1 -> (f215:mlstring->'a) y1 |
+  clos_W64 y1 -> (f34:64 word->'a) y1) = v <=> (?(n:num) (l4:num list). x15 =
+  clos_Con n l4 /\ f28 n l4 = v) \/ (?(i:int). x15 = clos_Int i /\ f115 i =
+  v) \/ (?(m1:mlstring). x15 = clos_Str m1 /\ f215 m1 = v) \/ (?(c2:64 word).
+  x15 = clos_W64 c2 /\ f34 c2 = v)) /\ ((match (x14:word_size) with ast_W8 ->
+  (v0:'a) | ast_W64 -> (v1:'a)) = v <=> x14 = ast_W8 /\ v0 = v \/ x14 =
+  ast_W64 /\ v1 = v) /\ ((match (x13:('a,'b)semanticPrimitives_result) with
+  Rval y1 -> (f24:'a->'c) y1 | Rerr y1 -> (f114:'b error_result->'c) y1) =
+  (v18:'c) <=> (?(a:'a). x13 = Rval a /\ f24 a = v18) \/ (?(e:'b
+  error_result). x13 = Rerr e /\ f114 e = v18)) /\ ((match (x12:'a
+  error_result) with Rraise y1 -> (f26:'a->'b) y1 | Rabort y1 ->
+  (f113:semanticPrimitives_abort->'b) y1) = (v19:'b) <=> (?(a:'a). x12 =
+  Rraise a /\ f26 a = v19) \/ (?(a1:semanticPrimitives_abort). x12 = Rabort
+  a1 /\ f113 a1 = v19)) /\ ((match (x11:bvlSem_v) with bvlSem_Number y1 ->
+  (f22:int->'a) y1 | bvlSem_Word64 y1 -> (f112:64 word->'a) y1 | bvlSem_Block
+  y1 y2 -> (f214:num->bvlSem_v list->'a) y1 y2 | bvlSem_CodePtr y1 ->
+  (f3:num->'a) y1 | bvlSem_RefPtr y1 y2 -> (f44:bool->num->'a) y1 y2) = v <=>
+  (?(i:int). x11 = bvlSem_Number i /\ f22 i = v) \/ (?(c2:64 word). x11 =
+  bvlSem_Word64 c2 /\ f112 c2 = v) \/ (?(n:num) (l3:bvlSem_v list). x11 =
+  bvlSem_Block n l3 /\ f214 n l3 = v) \/ (?(n:num). x11 = bvlSem_CodePtr n
+  /\ f3 n = v) \/ (?(b:bool) (n:num). x11 = bvlSem_RefPtr b n /\ f44 b n =
+  v)) /\ ((match (x10:'a bvlSem_ref) with bvlSem_ValueArray y1 -> (f27:'a
+  list->'b) y1 | bvlSem_ByteArray y1 y2 -> (f111:bool->(8 word) list->'b) y1
+  y2 | bvlSem_Thunk y1 y2 -> (f213:thunk_mode->'a->'b) y1 y2 |
+  bvlSem_MutBlock y1 y2 y3 y4 y5 -> (f33:num->bool->'a list->'a->'a list->'b)
+  y1 y2 y3 y4 y5) = v19 <=> (?(l2:'a list). x10 = bvlSem_ValueArray l2 /\ f27
+  l2 = v19) \/ (?(b:bool) (l:(8 word) list). x10 = bvlSem_ByteArray b l
+  /\ f111 b l = v19) \/ (?(t4:thunk_mode) (a:'a). x10 = bvlSem_Thunk t4 a
+  /\ f213 t4 a = v19) \/ (?(n:num) (b:bool) (l2:'a list) (a:'a) (l0:'a list).
+  x10 = bvlSem_MutBlock n b l2 a l0 /\ f33 n b l2 a l0 = v19)) /\ ((match
+  (x9:'a option) with NONE -> v19 | SOME y1 -> f26 y1) = (v20:'b) <=> x9 =
+  NONE /\ v19 = v20 \/ (?(a:'a). x9 = SOME a /\ f26 a = v20)) /\ ((match
+  (x8:'a list) with [] -> v19 | (CONS y1 y2) -> (f25:'a->'a list->'b) y1 y2)
+  = v20 <=> x8 = [] /\ v19 = v20 \/ (?(a:'a) (l2:'a list). x8 = CONS a l2
+  /\ f25 a l2 = v20)) /\ ((match (x7:'a+'b) with INL y1 -> f24 y1 | INR y1 ->
+  (f110:'b->'c) y1) = v18 <=> (?(x':'a). x7 = INL x' /\ f24 x' = v18) \/
+  (?(y:'b). x7 = INR y /\ f110 y = v18)) /\ ((match (x6:clos_op) with
+  clos_Label y1 -> f20 y1 | clos_FFI y1 -> (f19:mlstring->'a) y1 | clos_IntOp
+  y1 -> (f212:clos_int_op->'a) y1 | clos_WordOp y1 -> (f32:clos_word_op->'a)
+  y1 | clos_BlockOp y1 -> (f43:block_op->'a) y1 | clos_GlobOp y1 ->
+  (f52:glob_op->'a) y1 | clos_MemOp y1 -> (f62:clos_mem_op->'a) y1 |
+  clos_Install -> v | clos_ThunkOp y1 -> (f72:ast_thunk_op->'a) y1) = v' <=>
+  (?(n:num). x6 = clos_Label n /\ f20 n = v') \/ (?(m1:mlstring). x6 =
+  clos_FFI m1 /\ f19 m1 = v') \/ (?(i1:clos_int_op). x6 = clos_IntOp i1
+  /\ f212 i1 = v') \/ (?(w1:clos_word_op). x6 = clos_WordOp w1 /\ f32 w1 =
+  v') \/ (?(b1:block_op). x6 = clos_BlockOp b1 /\ f43 b1 = v') \/
+  (?(g:glob_op). x6 = clos_GlobOp g /\ f52 g = v') \/ (?(m:clos_mem_op). x6 =
+  clos_MemOp m /\ f62 m = v') \/ x6 = clos_Install /\ v = v' \/
+  (?(t3:ast_thunk_op). x6 = clos_ThunkOp t3 /\ f72 t3 = v')) /\ ((match
+  (x5:clos_mem_op) with clos_Ref -> v | clos_Update -> v1 | clos_El ->
+  (v2:'a) | clos_Length -> (v3:'a) | clos_LengthByte -> (v4:'a) |
+  clos_RefByte y1 -> f23 y1 | clos_RefArray -> (v5:'a) | clos_DerefByte ->
+  (v6:'a) | clos_UpdateByte -> (v7:'a) | clos_ConcatByteVec -> (v8:'a) |
+  clos_CopyByte y1 -> (f18:bool->'a) y1 | clos_FromListByte -> (v9:'a) |
+  clos_ToListByte -> (v10:'a) | clos_LengthByteVec -> (v11:'a) |
+  clos_DerefByteVec -> (v12:'a) | clos_StringCmp y1 y2 ->
+  (f211:bool->opb->'a) y1 y2 | clos_XorByte -> (v13:'a) |
+  clos_BoundsCheckArray -> (v14:'a) | clos_BoundsCheckByte y1 ->
+  (f31:bool->'a) y1 | clos_MutCons y1 y2 -> (f42:num->num->'a) y1 y2 |
+  clos_UpdateCons -> (v15:'a) | clos_FinaliseCons -> (v16:'a) | clos_ConfigGC
+  -> (v17:'a)) = v' <=> x5 = clos_Ref /\ v = v' \/ x5 = clos_Update /\ v1 =
+  v' \/ x5 = clos_El /\ v2 = v' \/ x5 = clos_Length /\ v3 = v' \/ x5 =
+  clos_LengthByte /\ v4 = v' \/ (?(b:bool). x5 = clos_RefByte b /\ f23 b =
+  v') \/ x5 = clos_RefArray /\ v5 = v' \/ x5 = clos_DerefByte /\ v6 = v' \/
+  x5 = clos_UpdateByte /\ v7 = v' \/ x5 = clos_ConcatByteVec /\ v8 = v' \/
+  (?(b:bool). x5 = clos_CopyByte b /\ f18 b = v') \/ x5 = clos_FromListByte
+  /\ v9 = v' \/ x5 = clos_ToListByte /\ v10 = v' \/ x5 = clos_LengthByteVec
+  /\ v11 = v' \/ x5 = clos_DerefByteVec /\ v12 = v' \/ (?(b:bool) (o1:opb).
+  x5 = clos_StringCmp b o1 /\ f211 b o1 = v') \/ x5 = clos_XorByte /\ v13 =
+  v' \/ x5 = clos_BoundsCheckArray /\ v14 = v' \/ (?(b:bool). x5 =
+  clos_BoundsCheckByte b /\ f31 b = v') \/ (?(n:num) (n0:num). x5 =
+  clos_MutCons n n0 /\ f42 n n0 = v') \/ x5 = clos_UpdateCons /\ v15 = v' \/
+  x5 = clos_FinaliseCons /\ v16 = v' \/ x5 = clos_ConfigGC /\ v17 = v')
+  /\ ((match (x4:clos_int_op) with clos_Const y1 -> f22 y1 | clos_Add -> v |
+  clos_Sub -> v1 | clos_Mult -> v2 | clos_Div -> v3 | clos_Mod -> v4 |
+  clos_Less -> v5 | clos_LessEq -> v6 | clos_Greater -> v7 | clos_GreaterEq
+  -> v8 | clos_LessConstSmall y1 -> (f16:num->'a) y1) = v' <=> (?(i:int). x4
+  = clos_Const i /\ f22 i = v') \/ x4 = clos_Add /\ v = v' \/ x4 = clos_Sub
+  /\ v1 = v' \/ x4 = clos_Mult /\ v2 = v' \/ x4 = clos_Div /\ v3 = v' \/ x4 =
+  clos_Mod /\ v4 = v' \/ x4 = clos_Less /\ v5 = v' \/ x4 = clos_LessEq /\ v6
+  = v' \/ x4 = clos_Greater /\ v7 = v' \/ x4 = clos_GreaterEq /\ v8 = v' \/
+  (?(n:num). x4 = clos_LessConstSmall n /\ f16 n = v')) /\ ((match
+  (x3:clos_word_op) with WordOpw y1 y2 -> (f21:word_size->opw->'a) y1 y2 |
+  WordShift y1 y2 y3 -> (f17:word_size->ast_shift->num->'a) y1 y2 y3 |
+  WordTest y1 y2 -> (f210:word_size->ast_test->'a) y1 y2 | WordFromInt -> v |
+  WordToInt -> v1 | WordFromWord y1 -> f31 y1 | FP_cmp y1 -> (f41:fp_cmp->'a)
+  y1 | FP_uop y1 -> (f51:fp_uop->'a) y1 | FP_bop y1 -> (f61:fp_bop->'a) y1 |
+  FP_top y1 -> (f71:fp_top->'a) y1) = v' <=> (?(w:word_size) (o':opw). x3 =
+  WordOpw w o' /\ f21 w o' = v') \/ (?(w:word_size) (s:ast_shift) (n:num). x3
+  = WordShift w s n /\ f17 w s n = v') \/ (?(w:word_size) (t:ast_test). x3 =
+  WordTest w t /\ f210 w t = v') \/ x3 = WordFromInt /\ v = v' \/ x3 =
+  WordToInt /\ v1 = v' \/ (?(b:bool). x3 = WordFromWord b /\ f31 b = v') \/
+  (?(f15:fp_cmp). x3 = FP_cmp f15 /\ f41 f15 = v') \/ (?(f14:fp_uop). x3 =
+  FP_uop f14 /\ f51 f14 = v') \/ (?(f13:fp_bop). x3 = FP_bop f13 /\ f61 f13 =
+  v') \/ (?(f12:fp_top). x3 = FP_top f12 /\ f71 f12 = v')) /\ ((match
+  (x2:block_op) with clos_Cons y1 -> f20 y1 | clos_ElemAt y1 -> f16 y1 |
+  clos_TagLenEq y1 y2 -> (f2:num->num->'a) y1 y2 | clos_LenEq y1 -> f3 y1 |
+  clos_TagEq y1 -> (f4:num->'a) y1 | clos_LengthBlock -> v | clos_BoolTest y1
+  -> (f5:ast_test->'a) y1 | clos_BoolNot -> v1 | clos_BoundsCheckBlock -> v2
+  | clos_ConsExtend y1 -> (f6:num->'a) y1 | clos_FromList y1 -> (f7:num->'a)
+  y1 | clos_ListAppend -> v3 | clos_Constant y1 -> (f8:const->'a) y1 |
+  clos_Equal -> v4 | clos_EqualConst y1 -> (f9:const_part->'a) y1 |
+  clos_Build y1 -> (f10:const_part list->'a) y1) = v' <=> (?(n:num). x2 =
+  clos_Cons n /\ f20 n = v') \/ (?(n:num). x2 = clos_ElemAt n /\ f16 n = v')
+  \/ (?(n:num) (n0:num). x2 = clos_TagLenEq n n0 /\ f2 n n0 = v') \/
+  (?(n:num). x2 = clos_LenEq n /\ f3 n = v') \/ (?(n:num). x2 = clos_TagEq n
+  /\ f4 n = v') \/ x2 = clos_LengthBlock /\ v = v' \/ (?(t:ast_test). x2 =
+  clos_BoolTest t /\ f5 t = v') \/ x2 = clos_BoolNot /\ v1 = v' \/ x2 =
+  clos_BoundsCheckBlock /\ v2 = v' \/ (?(n:num). x2 = clos_ConsExtend n /\ f6
+  n = v') \/ (?(n:num). x2 = clos_FromList n /\ f7 n = v') \/ x2 =
+  clos_ListAppend /\ v3 = v' \/ (?(c1:const). x2 = clos_Constant c1 /\ f8 c1
+  = v') \/ x2 = clos_Equal /\ v4 = v' \/ (?(c:const_part). x2 =
+  clos_EqualConst c /\ f9 c = v') \/ (?(l1:const_part list). x2 = clos_Build
+  l1 /\ f10 l1 = v')) /\ ((match (x1:glob_op) with clos_Global y1 -> f20 y1 |
+  clos_SetGlobal y1 -> f16 y1 | clos_AllocGlobal -> v | clos_GlobalsPtr -> v1
+  | clos_SetGlobalsPtr -> v2) = v' <=> (?(n:num). x1 = clos_Global n /\ f20 n
+  = v') \/ (?(n:num). x1 = clos_SetGlobal n /\ f16 n = v') \/ x1 =
+  clos_AllocGlobal /\ v = v' \/ x1 = clos_GlobalsPtr /\ v1 = v' \/ x1 =
+  clos_SetGlobalsPtr /\ v2 = v') /\ ((match (x:'ffi ffi_ffi_result) with
+  FFI_return y1 y2 -> (f:'ffi ffi_state->(8 word) list->'a) y1 y2 | FFI_final
+  y1 -> (f1:final_event->'a) y1) = v <=> (?(f11:'ffi ffi_state) (l:(8 word)
+  list). x = FFI_return f11 l /\ f f11 l = v) \/ (?(f':final_event). x =
+  FFI_final f' /\ f1 f' = v))`,
+  CHEAT_TAC);;
 
 (* HOL4 bviPropsScript.sml:127-137: a theorem that HOL4 states as the value
    of an ML expression: evaluate_LENGTH *)
 
-(* HOL4 bviPropsScript.sml:139-140: a theorem that HOL4 states as the value
-   of an ML expression: evaluate_LENGTH *)
+let bviProps_evaluate_LENGTH = evaluate_LENGTH;;
 
 (* evaluate_IMP_LENGTH *)
 let bviProps_evaluate_IMP_LENGTH = prove
@@ -478,10 +650,10 @@ add_simp inc_clock_eq_0;;
 
 (* evaluate_add_to_clock_io_events_mono *)
 let bviProps_evaluate_add_to_clock_io_events_mono = prove
- (`!exps env s extra. ffi_state_io_events (bviSem_state_ffi (SND
-   (bviSem_evaluate
-  (exps,env,s)))) <<= ffi_state_io_events (bviSem_state_ffi (SND
-  (bviSem_evaluate (exps,env,bviProps_inc_clock extra s))))`,
+ (`!exps env s extra. ffi_state_io_events (bviSem_state_ffi
+    (SND (bviSem_evaluate (exps,env,s)))) <<= ffi_state_io_events
+      (bviSem_state_ffi
+    (SND (bviSem_evaluate (exps,env,bviProps_inc_clock extra s))))`,
   CHEAT_TAC);;
 
 (* take_drop_lem[local] *)
@@ -526,8 +698,31 @@ let bviProps_get_code_labels_def,bviProps_get_code_labels_ind =
         {d} UNION bviProps_get_code_labels y UNION UNIONS (set_of_list
             (MAP bviProps_get_code_labels es))`];;
 
-(* HOL4 bviPropsScript.sml:720-721: a theorem that HOL4 states as the value
-   of an ML expression: get_code_labels_def *)
+(* HOL4 bviPropsScript.sml:720-721: HOL4 computes this statement *)
+(* get_code_labels_def[compute,allow_rebind] *)
+let bviProps_get_code_labels_def = prove
+ (`bviProps_get_code_labels (bvi_Var (v0:num)) = EMPTY
+  /\ bviProps_get_code_labels (bvi_If (e1:bvi_exp) (e2:bvi_exp) (e3:bvi_exp))
+  = bviProps_get_code_labels e1 UNION bviProps_get_code_labels e2 UNION
+  bviProps_get_code_labels e3 /\ bviProps_get_code_labels (bvi_Let
+  (es:bvi_exp list) (e:bvi_exp)) = UNIONS (set_of_list (MAP
+  bviProps_get_code_labels es)) UNION bviProps_get_code_labels e
+  /\ bviProps_get_code_labels (bvi_Raise e) = bviProps_get_code_labels e
+  /\ bviProps_get_code_labels (bvi_Tick e) = bviProps_get_code_labels e
+  /\ bviProps_get_code_labels (bvi_Force (loc:num) (v:num)) = loc INSERT
+  EMPTY /\ bviProps_get_code_labels (bvi_Call (v1:num) (d1:num option) es
+  (h:bvi_exp option)) = (match d1 with NONE -> EMPTY | SOME n -> n INSERT
+  EMPTY) UNION (match h with NONE -> EMPTY | SOME y1 ->
+  bviProps_get_code_labels y1) UNION UNIONS (set_of_list (MAP
+  bviProps_get_code_labels es)) /\ bviProps_get_code_labels (bvi_Op
+  (op:clos_op) es) = assign_get_code_label op UNION UNIONS (set_of_list (MAP
+  bviProps_get_code_labels es)) /\ bviProps_get_code_labels (bvi_Return es) =
+  UNIONS (set_of_list (MAP bviProps_get_code_labels es))
+  /\ bviProps_get_code_labels (bvi_LetCall (v2:num) (v3:num) (d:num) es
+  (y:bvi_exp)) = (d INSERT EMPTY) UNION bviProps_get_code_labels y UNION
+  UNIONS (set_of_list (MAP bviProps_get_code_labels es))`,
+  CHEAT_TAC);;
+add_simp bviProps_get_code_labels_def;;
 
 let bviProps_good_code_labels_def = new_definition
   `bviProps_good_code_labels p elabs <=>

@@ -2,7 +2,7 @@
 (*  bvlSem: ported from HOL4's
     compiler/backend/semantics/bvlSemScript.sml
     A definition theory, with 23 definitions, 4 datatypes and 10
-    theorems.  Needed by 18 files of the port.  *)
+    theorems.  Needed by 20 files of the port.  *)
 (* ======================================================== *)
 
 (*

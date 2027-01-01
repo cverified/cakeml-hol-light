@@ -13,6 +13,7 @@
 needs "compiler/parsing/cmlPEG.ml";;
 needs "lib/NTproperties.ml";;
 needs "lib/grammar.ml";;
+needs "lib/location.ml";;
 needs "lib/peg.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/proofs/gramProps.ml";;
@@ -93,8 +94,16 @@ let peg_eval_seql_CONS = prove
             x = peg_Success i (f (APPEND rh rt)) eopt2)`,
   CHEAT_TAC);;
 
-(* HOL4 pegSoundScript.sml:100-107: a theorem that HOL4 states as the value
-   of an ML expression: peg_eval_choicel_SING *)
+(* HOL4 pegSoundScript.sml:100-107: HOL4 computes this statement *)
+let peg_eval_choicel_SING = prove
+ (`(peg_eval (G:('a,'b,'c list,'d)peg) ((i0:('a#locs) list),cmlPEG_choicel
+  [(sym:('a,'b,'c list,'d)pegsym)]) (peg_Success (i:('a#locs) list) (r:'c
+  list) (eo:(locs#'d) option)) <=> peg_eval G (i0,sym) (peg_Success i r eo))
+  /\ (peg_eval G (i0,cmlPEG_choicel [sym]) (peg_Failure (fl:locs) (fe:'d))
+  <=> (?(fl1:locs) (fe1:'d). peg_eval G (i0,sym) (peg_Failure fl1 fe1)
+  /\ peg_Failure fl fe = UNCURRY peg_Failure (MAXerr (fl1,fe1) (sloc
+  i0,peg_notFAIL G))))`,
+  CHEAT_TAC);;
 
 let not_peg0_LENGTH_decreases = prove
  (`~(peg0 G s) ==> peg_eval G (i0,s) (peg_Success i r eo) ==> LENGTH i <

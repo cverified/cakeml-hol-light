@@ -20,7 +20,6 @@ needs "compiler/backend/semantics/stackSem.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/stack_alloc.ml";;
-needs "compiler/backend/stack_names.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/alignment.ml";;
@@ -97,7 +96,7 @@ add_simp stack_allocProof_FST_prog_comp;;
 let lookup_IMP_lookup_compile = prove
  (`sptree_lookup dest (stackSem_state_code s) = SOME x /\ ~(dest =
   gc_stub_location) ==>
-    (?m1 n1. sptree_lookup dest (fromAList (stack_names_compile c (toAList
+    (?m1 n1. sptree_lookup dest (fromAList (stack_alloc_compile c (toAList
       (stackSem_state_code s)))) =
             SOME (FST (stack_alloc_comp m1 n1 x)))`,
   CHEAT_TAC);;
@@ -2359,7 +2358,7 @@ let loc_check_compile = prove
  (`loc_check (stackSem_state_code s) (l1,l2) /\
     (!k prog. sptree_lookup k (stackSem_state_code s) = SOME prog ==> ~(k =
       gc_stub_location)) ==>
-    loc_check (fromAList (stack_names_compile c (toAList
+    loc_check (fromAList (stack_alloc_compile c (toAList
       (stackSem_state_code s)))) (l1,l2)`,
   CHEAT_TAC);;
 
@@ -2391,14 +2390,14 @@ let inst_correct = prove
      s SUBMAP regs ==>
      (?regs1.
      stackSem_inst i (stackSem_state_code_fupd (K (fromAList
-       (stack_names_compile c (toAList (stackSem_state_code s)))))
+       (stack_alloc_compile c (toAList (stackSem_state_code s)))))
        (stackSem_state_use_alloc_fupd (K F) (stackSem_state_use_store_fupd (K
        T) (stackSem_state_use_stack_fupd (K T) (stackSem_state_gc_fun_fupd (K
        anything) (stackSem_state_compile_oracle_fupd (K ((I ## MAP
        stack_alloc_prog_comp ## I) o stackSem_state_compile_oracle s))
        (stackSem_state_compile_fupd (K compile_rest) (stackSem_state_regs_fupd
        (K regs) s)))))))) =
-       SOME (stackSem_state_code_fupd (K (fromAList (stack_names_compile c
+       SOME (stackSem_state_code_fupd (K (fromAList (stack_alloc_compile c
          (toAList (stackSem_state_code t))))) (stackSem_state_use_alloc_fupd (K
          F) (stackSem_state_use_store_fupd (K T) (stackSem_state_use_stack_fupd
          (K T) (stackSem_state_gc_fun_fupd (K anything)
@@ -2571,8 +2570,10 @@ let stack_allocProof_make_init_semantics = prove
        code) oracle s)`),
   CHEAT_TAC);;
 
-(* HOL4 stack_allocProofScript.sml:6111-6121: a theorem that HOL4 states as
-   the value of an ML expression: next_lab_EQ_MAX *)
+(* HOL4 stack_allocProofScript.sml:6111-6121: HOL4 computes this statement *)
+let next_lab_EQ_MAX = prove
+ (`!(q:'a stack_prog) (aux:num). next_lab q aux = MAX aux (next_lab q 0)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let MAX_SIMP = prove
@@ -2641,12 +2642,12 @@ let stack_alloc_reg_bound = prove
     ALL (\p. reg_bound p sp)
        (MAP SND prog1) ==>
     ALL (\p. reg_bound p sp)
-       (MAP SND (stack_names_compile dc prog1))`,
+       (MAP SND (stack_alloc_compile dc prog1))`,
   CHEAT_TAC);;
 
 let stack_alloc_call_args = prove
  (`ALL (\p. call_args p 1 2 3 4 0) (MAP SND prog1) ==>
-   ALL (\p. call_args p 1 2 3 4 0) (MAP SND (stack_names_compile dc
+   ALL (\p. call_args p 1 2 3 4 0) (MAP SND (stack_alloc_compile dc
      prog1))`,
   CHEAT_TAC);;
 

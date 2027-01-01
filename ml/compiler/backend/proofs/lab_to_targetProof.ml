@@ -9,6 +9,7 @@
   Correctness proof for lab_to_target
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/lab_filter.ml";;
 needs "compiler/backend/lab_to_target.ml";;
@@ -1644,7 +1645,7 @@ let arith_upd_lemma = prove
 
 (* The lab and asm versions should be in their individual props *)
 let arith_upd_fp_regs = prove
- (`(asm_state_fp_regs (asmSem_arith_upd a s) = asm_state_fp_regs s
+ (`(labSem_state_fp_regs (labSem_arith_upd a s) = labSem_state_fp_regs s
   /\ asm_state_fp_regs
    (asmSem_arith_upd a (t:'a asm_state)) = asm_state_fp_regs t)`,
   CHEAT_TAC);;
@@ -1767,7 +1768,8 @@ let word_cmp_lemma = prove
  (`lab_to_targetProof_state_rel (mc_conf,code2,labs,p) s1 t1 ms1 /\
      (wordSem_word_cmp cmp (labSem_state_regs s1 rr) (labSem_reg_imm ri s1)
        = SOME x) ==>
-     (x = asm_word_cmp cmp (asm_state_regs t1 rr) (asmSem_reg_imm ri t1))`,
+     (x = asm_word_cmp cmp (labSem_state_regs t1 rr) (asmSem_reg_imm ri
+       t1))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -4532,8 +4534,51 @@ let make_init_simp = prove
   CHEAT_TAC);;
 add_simp make_init_simp;;
 
-(* HOL4 lab_to_targetProofScript.sml:10524-10538: a theorem that HOL4 states
-   as the value of an ML expression: semantics_make_init *)
+(* HOL4 lab_to_targetProofScript.sml:10524-10538: HOL4 computes this
+   statement *)
+let semantics_make_init = prove
+ (`encoder_correct (machine_config_target
+  (mc_conf:('a,'state,'b)machine_config)) /\ lab_to_targetProof_good_code
+  (target_config (machine_config_target mc_conf)) LN (code:('a sec) list)
+  /\ mc_conf_ok mc_conf /\ (no_share_mem_inst code ==> compiler_oracle_ok
+  (coracle:num->lab_to_target_config#('a sec) list) (labs:(num spt) spt)
+  (LENGTH (prog_to_bytes (code2:('a sec) list))) (target_config
+  (machine_config_target mc_conf)) (machine_config_ffi_names mc_conf))
+  /\ list_subset (FILTER (\(x:ffiname). ?(s:mlstring). x = ffi_ExtCall s)
+  (find_ffi_names code)) (TAKE (i:num) (machine_config_ffi_names mc_conf))
+  /\ remove_labels (clock:num) (target_config (machine_config_target
+  mc_conf)) 0 LN (TAKE i (machine_config_ffi_names mc_conf)) code = SOME
+  (code2,labs) /\ good_init_state mc_conf (ms:'state) (prog_to_bytes code2)
+  (cbspace:num) (t:'a asm_state) (m:'a word->'a word_loc) (dm:'a word->bool)
+  (sdm:'a word->bool) /\ get_shmem_info code2 0 [] [] =
+  ((new_ffi_names:ffiname list),(shmem_info:shmem_info_num list))
+  /\ (new_shmem_info:shmem_info_num list) = MAP (\(rec:shmem_info_num).
+  shmem_info_num_entry_pc_fupd (K (w2n (target_get_pc (machine_config_target
+  mc_conf) ms) + shmem_info_num_entry_pc rec)) (shmem_info_num_exit_pc_fupd
+  (K (w2n (target_get_pc (machine_config_target mc_conf) ms) +
+  shmem_info_num_exit_pc rec)) rec)) shmem_info /\ DROP i
+  (machine_config_ffi_names mc_conf) = new_ffi_names /\ mmio_pcs_min_index
+  (machine_config_ffi_names mc_conf) = SOME i /\ MAP (\(rec:shmem_info_num).
+  shmem_info_num_entry_pc rec) new_shmem_info = DROP i (MAP w2n
+  (machine_config_ffi_entry_pcs mc_conf)) /\ machine_config_mmio_info mc_conf
+  = ZIP (list_of_seq (\(index:num). index + i) (LENGTH new_shmem_info)) (MAP
+  (\(rec:shmem_info_num). (shmem_info_num_nbytes rec,Addr
+  (shmem_info_num_addr_reg rec) (n2w (shmem_info_num_addr_off
+  rec)),shmem_info_num_reg rec,n2w (shmem_info_num_exit_pc rec)))
+  new_shmem_info) /\ no_install_or_no_share_mem code
+  (machine_config_ffi_names mc_conf) /\ (!(bn:num). bn < cbspace ==> ~(n2w bn
+  + n2w (LENGTH (prog_to_bytes code2)) + target_get_pc (machine_config_target
+  mc_conf) ms IN set_of_list (TAKE i (machine_config_ffi_entry_pcs
+  mc_conf)))) /\ ~(labSem_semantics (lab_to_targetProof_make_init mc_conf
+  (ffi:'ffi ffi_state) t m dm sdm ms code (lab_to_target_compile_lab
+  (target_config (machine_config_target mc_conf))) (target_get_pc
+  (machine_config_target mc_conf) ms + n2w (LENGTH (prog_to_bytes code2)))
+  cbspace coracle) = ffi_Fail) ==> targetSem_machine_sem mc_conf ffi ms =
+  labSem_semantics (lab_to_targetProof_make_init mc_conf ffi t m dm sdm ms
+  code (lab_to_target_compile_lab (target_config (machine_config_target
+  mc_conf))) (target_get_pc (machine_config_target mc_conf) ms + n2w (LENGTH
+  (prog_to_bytes code2))) cbspace coracle) INSERT EMPTY`,
+  CHEAT_TAC);;
 
 let make_init_filter_skip = prove
  (`labSem_semantics (lab_to_targetProof_make_init mc_conf ffi t m dm sdm ms

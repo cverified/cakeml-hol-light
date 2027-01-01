@@ -207,8 +207,18 @@ let val_approx_sgc_free_def,val_approx_sgc_free_ind = define_wf
      | clos_known_Tuple tag vas -> ALL val_approx_sgc_free vas
      | _ -> T`;;
 
-(* HOL4 clos_knownProofScript.sml:257-258: a theorem that HOL4 states as the
-   value of an ML expression: val_approx_sgc_free_def *)
+(* HOL4 clos_knownProofScript.sml:257-258: HOL4 computes this statement *)
+(* val_approx_sgc_free_def[allow_rebind] *)
+let clos_knownProof_val_approx_sgc_free_def = prove
+ (`val_approx_sgc_free (clos_known_ClosNoInline (m:num) (n:num))
+  /\ (val_approx_sgc_free (clos_known_Clos m n (e:clos_exp) (s:num)) <=>
+  closProps_set_globals e = EMPTY_BAG) /\ (val_approx_sgc_free
+  (clos_known_Tuple (tag:num) (vas:val_approx list)) <=> ALL
+  val_approx_sgc_free vas) /\ val_approx_sgc_free (clos_known_Int (v8:int))
+  /\ val_approx_sgc_free clos_known_Other /\ val_approx_sgc_free
+  clos_known_Impossible`,
+  CHEAT_TAC);;
+add_simp clos_knownProof_val_approx_sgc_free_def;;
 
 let val_approx_sgc_free_merge = prove
  (`!a1 a2. val_approx_sgc_free a1 /\ val_approx_sgc_free a2 ==>
@@ -236,8 +246,21 @@ let val_approx_val = cake_inductive
    (!m n b s env. val_approx_val (clos_known_Clos m n b s)
      (closSem_Closure (SOME m) [] env n b))`;;
 
-(* HOL4 clos_knownProofScript.sml:294-302: a theorem that HOL4 states as the
-   value of an ML expression: val_approx_val_simps *)
+(* HOL4 clos_knownProofScript.sml:294-302: HOL4 computes this statement *)
+let val_approx_val_simps = prove
+ (`(val_approx_val clos_known_Other (v:closSem_v) <=> T) /\ (val_approx_val
+  (clos_known_Int (i:int)) v <=> v = closSem_Number i) /\ (val_approx_val
+  (clos_known_Tuple (tg:num) (vas:val_approx list)) v <=> (?(vs:closSem_v
+  list). v = closSem_Block tg vs /\ ALL2 val_approx_val vas vs))
+  /\ (val_approx_val (clos_known_ClosNoInline (m:num) (n:num)) v <=>
+  (?(env:closSem_v list) (b:clos_exp). v = closSem_Closure (SOME m) [] env n
+  b) \/ (?(env:closSem_v list) (base:num) (fs:(num#clos_exp) list) (j:num).
+  (m = base + 2 * j /\ n = FST (EL j fs)) /\ v = closSem_Recclosure (SOME
+  base) [] env fs j /\ j < LENGTH fs)) /\ (val_approx_val (clos_known_Clos m
+  n (b1:clos_exp) (s:num)) v <=> (?(env:closSem_v list). v = closSem_Closure
+  (SOME m) [] env n b1)) /\ (val_approx_val clos_known_Impossible v <=> F)`,
+  CHEAT_TAC);;
+add_simp val_approx_val_simps;;
 
 let val_approx_val_merge_I_lemma = prove
  (`!a1 v. val_approx_val a1 v ==> (!a2. val_approx_val (clos_known_merge a1
@@ -1046,8 +1069,42 @@ let clos_knownProof_v_rel_def,clos_knownProof_v_rel_ind =
            v = closSem_Recclosure loc_opt args2 (APPEND env2a env2b)
                funs2 i else F)`];;
 
-(* HOL4 clos_knownProofScript.sml:2619-2620: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_def *)
+(* HOL4 clos_knownProofScript.sml:2619-2620: HOL4 computes this statement *)
+(* v_rel_def[compute,allow_rebind] *)
+let clos_knownProof_v_rel_def = prove
+ (`(clos_knownProof_v_rel (c:clos_known_config) (g:val_approx spt)
+  (closSem_Number (i1:int)) (v:closSem_v) <=> v = closSem_Number i1)
+  /\ (clos_knownProof_v_rel c g (closSem_Word64 (w:64 word)) v <=> v =
+  closSem_Word64 w) /\ (clos_knownProof_v_rel c g (closSem_ByteVector (ws:(8
+  word) list)) v <=> v = closSem_ByteVector ws) /\ (clos_knownProof_v_rel c g
+  (closSem_RefPtr (b:bool) (n:num)) v <=> v = closSem_RefPtr b n)
+  /\ (clos_knownProof_v_rel c g (closSem_Block n (xs:closSem_v list)) v <=>
+  (?(ys:closSem_v list). v = closSem_Block n ys /\ ALL2
+  (clos_knownProof_v_rel c g) xs ys)) /\ (clos_knownProof_v_rel c g
+  (closSem_Closure (loc_opt:num option) (args1:closSem_v list)
+  (env1:closSem_v list) (num_args:num) (e1:clos_exp)) v <=> every_Fn_vs_NONE
+  [e1] /\ (?(aenv:val_approx list) (env1a:closSem_v list) (env1b:closSem_v
+  list) (args2:closSem_v list) (env2a:closSem_v list) (env2b:closSem_v list)
+  (e2:clos_exp). env1 = APPEND env1a env1b /\ fv_max (num_args + LENGTH
+  env1a) [e1] /\ ALL2 (clos_knownProof_v_rel c g) args1 args2 /\ ALL2
+  (clos_knownProof_v_rel c g) env1a env2a /\ ALL2 val_approx_val aenv env1a
+  /\ clos_knownProof_exp_rel c (APPEND (REPLICATE num_args clos_known_Other)
+  aenv) g e1 e2 /\ v = closSem_Closure loc_opt args2 (APPEND env2a env2b)
+  num_args e2)) /\ (clos_knownProof_v_rel c g (closSem_Recclosure loc_opt
+  args1 env1 (funs1:(num#clos_exp) list) (i:num)) v <=> ALL
+  (\((n:num),(e:clos_exp)). every_Fn_vs_NONE [e]) funs1 /\ (let clos = (match
+  loc_opt with NONE -> REPLICATE (LENGTH funs1) clos_known_Other | SOME loc
+  -> clos_gen_noinline loc 0 funs1) in ?(aenv:val_approx list)
+  (env1a:closSem_v list) (env1b:closSem_v list) (args2:closSem_v list)
+  (env2a:closSem_v list) (env2b:closSem_v list) (funs2:(num#clos_exp) list).
+  env1 = APPEND env1a env1b /\ ALL (\((num_args:num),(exp:clos_exp)). fv_max
+  (num_args + LENGTH funs1 + LENGTH env1a) [exp]) funs1 /\ ALL2
+  (clos_knownProof_v_rel c g) args1 args2 /\ ALL2 (clos_knownProof_v_rel c g)
+  env1a env2a /\ ALL2 val_approx_val aenv env1a /\ ALL2
+  (clos_knownProof_f_rel c (APPEND clos aenv) g) funs1 funs2 /\ v =
+  closSem_Recclosure loc_opt args2 (APPEND env2a env2b) funs2 i))`,
+  CHEAT_TAC);;
+add_simp clos_knownProof_v_rel_def;;
 
 (* HOL4 clos_knownProofScript.sml:2622: ML code, not ported *)
 
@@ -1297,11 +1354,22 @@ let evaluate_app_exact_rw = prove
 (* HOL4 clos_knownProofScript.sml:2960-2970: the ML values that the
    definitions below antiquote *)
 
-(* HOL4 clos_knownProofScript.sml:2972-2974: a theorem that HOL4 states as
-   the value of an ML expression: loptrel_arg1_SOME *)
+(* HOL4 clos_knownProofScript.sml:2972-2974: HOL4 computes this statement *)
+let loptrel_arg1_SOME = prove
+ (`loptrel (fv':closSem_v) (numargs:num) (SOME (loc1:num)) (lopt2:num option)
+  <=> lopt2 = SOME loc1`,
+  CHEAT_TAC);;
 
-(* HOL4 clos_knownProofScript.sml:2976-2978: a theorem that HOL4 states as
-   the value of an ML expression: loptrel_arg1_NONE *)
+(* HOL4 clos_knownProofScript.sml:2976-2978: HOL4 computes this statement *)
+let loptrel_arg1_NONE = prove
+ (`loptrel (fv':closSem_v) (numargs:num) NONE (lopt2:num option) <=> lopt2 =
+  NONE \/ (?(loc2:num). lopt2 = SOME loc2 /\ ((?(v32:closSem_v list)
+  (bod:clos_exp). fv' = closSem_Closure (SOME loc2) [] v32 numargs bod) \/
+  (?(v35:num option) (ae':closSem_v list) (v37:closSem_v list)
+  (fns:(num#clos_exp) list) (i:num). fv' = closSem_Recclosure v35 ae' v37 fns
+  i /\ (?(loc1':num). v35 = SOME loc1' /\ i < LENGTH fns /\ loc2 = loc1' + 2
+  * i /\ numargs = FST (EL i fns) /\ ae' = []))))`,
+  CHEAT_TAC);;
 
 (* dest_closure_SOME_IMP *)
 let clos_knownProof_dest_closure_SOME_IMP = prove
@@ -1763,8 +1831,15 @@ let val_approx_no_Labels_def,val_approx_no_Labels_ind = define_wf
      | _ -> T`;;
 (* HOL4 clos_knownProofScript.sml:5516-5522: ML code, not ported *)
 
-(* HOL4 clos_knownProofScript.sml:5524-5527: a theorem that HOL4 states as
-   the value of an ML expression: val_approx_no_Labels_simp *)
+(* HOL4 clos_knownProofScript.sml:5524-5527: HOL4 computes this statement *)
+(* [local] *)
+let val_approx_no_Labels_simp = prove
+ (`(!(n:num) (m:num). val_approx_no_Labels (clos_known_ClosNoInline m n) <=>
+  T) /\ (!(v8:int). val_approx_no_Labels (clos_known_Int v8) <=> T)
+  /\ (val_approx_no_Labels clos_known_Other <=> T) /\ (val_approx_no_Labels
+  clos_known_Impossible <=> T)`,
+  CHEAT_TAC);;
+add_simp val_approx_no_Labels_simp;;
 
 let decide_inline_no_Labels = prove
  (`val_approx_no_Labels b /\ decide_inline a b c d = inlD_LetInline e ==>

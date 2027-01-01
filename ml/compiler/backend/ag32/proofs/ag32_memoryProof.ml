@@ -363,30 +363,24 @@ let init_asm_state_RTC_asm_step = prove
    (
       read_bytearray (asm_state_pc iasmstate) (LENGTH code)
       (\a. if a IN machine_config_prog_addresses mc then SOME (asm_state_mem
-        iasmstate
-        a) else NONE) = SOME code) /\
+        iasmstate a) else NONE) = SOME code) /\
     (asm_state_regs iasmstate 2 = hs) /\
     (asm_state_regs iasmstate 4 = hs + n2w heap_size) /\
     (
-     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+) (hs +
-       (n2w
-       0) * (n2w 4))) o n2w) 4) = ds) /\
+     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+)
+       (hs + (n2w 0) * (n2w 4))) o n2w) 4) = ds) /\
     (
-     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+) (hs +
-       (n2w
-       1) * (n2w 4))) o n2w) 4) = ds + n2w (4 * LENGTH data)) /\
+     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+)
+       (hs + (n2w 1) * (n2w 4))) o n2w) 4) = ds + n2w (4 * LENGTH data)) /\
     (
-     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+) (hs +
-       (n2w
-       2) * (n2w 4))) o n2w) 4) = ds + n2w (4 * LENGTH data)) /\
+     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+)
+       (hs + (n2w 2) * (n2w 4))) o n2w) 4) = ds + n2w (4 * LENGTH data)) /\
     (
-     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+) (hs +
-       (n2w
-       3) * (n2w 4))) o n2w) 4) = ds) /\
+     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+)
+       (hs + (n2w 3) * (n2w 4))) o n2w) 4) = ds) /\
     (
-     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+) (hs +
-       (n2w
-       4) * (n2w 4))) o n2w) 4) = ds) /\
+     word_of_bytes F (n2w 0) (list_of_seq (asm_state_mem iasmstate o ((+)
+       (hs + (n2w 4) * (n2w 4))) o n2w) 4) = ds) /\
     (!k. k < 4 * LENGTH data + 4 ==>
       (asm_state_mem iasmstate (ds + n2w k) =
        im (cl,inp) (ds + n2w k))))`,

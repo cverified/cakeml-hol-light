@@ -2,7 +2,7 @@
 (*  tokens: ported from HOL4's
     semantics/tokensScript.sml
     A definition theory, with no definitions, 2 datatypes and no
-    theorems.  Needed by 11 files of the port.  *)
+    theorems.  Needed by 12 files of the port.  *)
 (* ======================================================== *)
 
 (*

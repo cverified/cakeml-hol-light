@@ -15,6 +15,7 @@ needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/flatLang.ml";;
 needs "compiler/backend/flat_pattern.ml";;
 needs "compiler/backend/pattern_matching/pattern_common.ml";;
+needs "compiler/backend/pattern_matching/pattern_comp.ml";;
 needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/flatProps.ml";;
@@ -118,8 +119,13 @@ let FILTER_EQ_MONO =
   REWRITE_RULE [LIST_REL_eq] (ISPEC `(=)` (CAKE_GEN `R`
   LIST_REL_FILTER_MONO));;
 
-(* HOL4 flat_patternProofScript.sml:168-171: a theorem that HOL4 states as
-   the value of an ML expression: FILTER_EQ_MONO_TRANS *)
+(* HOL4 flat_patternProofScript.sml:168-171: HOL4 computes this statement *)
+let FILTER_EQ_MONO_TRANS = prove
+ (`!(xs:'a list) (ys:'a list). FILTER (P1:'a->bool) xs = ys /\ (!(x:'a). x IN
+  set_of_list xs /\ (P3:'a->bool) x ==> P1 x) /\ (!(x:'a) (y:'a). x IN
+  set_of_list xs /\ y IN set_of_list ys /\ x = y ==> (P3 x <=> P3 y)) ==>
+  FILTER P3 xs = FILTER P3 ys`,
+  CHEAT_TAC);;
 
 let FILTER_EQ_ALOOKUP_EQ = prove
  (`!xs ys. FILTER P xs = ys /\ (!z. P (x,z)) ==>
@@ -312,8 +318,30 @@ let flat_patternProof_v_rel = cake_inductive
         (flatSem_environment_v env1) (flatSem_environment_v env2) ==>
       flat_patternProof_env_rel N env1 env2)`;;
 
-(* HOL4 flat_patternProofScript.sml:680-686: a theorem that HOL4 states as
-   the value of an ML expression: v_rel_l_cases *)
+(* HOL4 flat_patternProofScript.sml:680-686: HOL4 computes this statement *)
+let v_rel_l_cases = prove
+ (`(flat_patternProof_v_rel (flatSem_Litv (l2:lit)) (v2:flatSem_v) <=> v2 =
+  flatSem_Litv l2 /\ v_container_xs v2 = []) /\ (flat_patternProof_v_rel
+  (flatSem_Conv (o':(num#num option) option) (l:flatSem_v list)) v2 <=>
+  (?(vs2:flatSem_v list). v2 = flatSem_Conv o' vs2) /\ ALL2
+  flat_patternProof_v_rel l (v_container_xs v2)) /\ (flat_patternProof_v_rel
+  (flatSem_Closure (e1:flatSem_v flatSem_environment) (m:mlstring)
+  (e0:flat_exp)) v2 <=> (?(N:num) (env2:flatSem_v flatSem_environment)
+  (cfg:flat_pattern_config). v2 = flatSem_Closure env2 m (SND (SND
+  (flat_pattern_compile_exp cfg e0))) /\ flat_patternProof_env_rel N e1 env2
+  /\ FST (flat_pattern_compile_exp cfg e0) < N)) /\ (flat_patternProof_v_rel
+  (flatSem_Recclosure e1 (l1:(mlstring#mlstring#flat_exp) list) m) v2 <=>
+  (?(N:num) (env2:flatSem_v flatSem_environment) (cfg:flat_pattern_config).
+  v2 = flatSem_Recclosure env2 (MAP
+  (\((n1:mlstring),(m:mlstring),(e:flat_exp)). (n1,m,SND (SND
+  (flat_pattern_compile_exp cfg e)))) l1) m /\ flat_patternProof_env_rel N e1
+  env2 /\ ALL (\((n1:mlstring),(m:mlstring),(e:flat_exp)). FST
+  (flat_pattern_compile_exp cfg e) < N) l1)) /\ (flat_patternProof_v_rel
+  (flatSem_Loc (b:bool) (n:num)) v2 <=> v2 = flatSem_Loc b n
+  /\ v_container_xs v2 = []) /\ (flat_patternProof_v_rel (flatSem_Vectorv l)
+  v2 <=> (?(vs2:flatSem_v list). v2 = flatSem_Vectorv vs2) /\ ALL2
+  flat_patternProof_v_rel l (v_container_xs v2))`,
+  CHEAT_TAC);;
 
 (* HOL4 flat_patternProofScript.sml:688-689: the ML values that the
    definitions below antiquote *)
@@ -651,8 +679,14 @@ let pmatch_rows_same_FST = prove
          pmatch_rows pats2 s v = Match (env,EL i pats2)))`,
   CHEAT_TAC);;
 
-(* HOL4 flat_patternProofScript.sml:1358-1360: a theorem that HOL4 states as
-   the value of an ML expression: comp_thm *)
+(* HOL4 flat_patternProofScript.sml:1358-1360: HOL4 computes this statement *)
+(* comp_thm[local] *)
+let flat_patternProof_comp_thm = prove
+ (`!(x:matchResult). pattern_semantics_match
+  (refs:(num,pattern_semantics_term)fmap) (rows:(pattern_semantics_pat#num)
+  list) (v:pattern_semantics_term) = SOME x ==> dt_eval refs v
+  (pattern_comp_comp rows) = SOME x`,
+  CHEAT_TAC);;
 
 let evaluate_compile_pats = prove
  (`~(pmatch_rows pats s v = Match_type_error) /\

@@ -26,6 +26,7 @@ needs "compiler/backend/proofs/word_bignumProof.ml";;
 needs "compiler/backend/proofs/word_gcFunctions.ml";;
 needs "compiler/backend/proofs/word_simpProof.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
+needs "compiler/backend/semantics/bvlSem.ml";;
 needs "compiler/backend/semantics/dataProps.ml";;
 needs "compiler/backend/semantics/dataSem.ml";;
 needs "compiler/backend/semantics/wordProps.ml";;
@@ -808,8 +809,17 @@ let gc_move_list_ok_irr = prove
       t2`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_gcProofScript.sml:1485-1505: a theorem that HOL4 states
-   as the value of an ML expression: gc_move_list_with_NIL_LEMMA *)
+(* HOL4 data_to_word_gcProofScript.sml:1485-1505: HOL4 computes this
+   statement *)
+let gc_move_list_with_NIL_LEMMA = prove
+ (`!(x:('a heap_address) list) (s:('a,'b)gc_state) (y1:('a heap_address)
+  list) (t1:('a,'b)gc_state). gen_gc_gc_move_list (gen_conf:'b gen_gc_conf) s
+  x = (y1,t1) /\ gc_state_ok t1 ==> (?(x1:(('a,'b)heap_element) list)
+  (x2:(('a,'b)heap_element) list). gc_state_h2 t1 = APPEND (gc_state_h2 s) x1
+  /\ gc_state_r4 t1 = APPEND x2 (gc_state_r4 s) /\ gen_gc_gc_move_list
+  gen_conf (gc_state_h2_fupd (K []) (gc_state_r4_fupd (K []) s)) x =
+  (y1,gc_state_h2_fupd (K x1) (gc_state_r4_fupd (K x2) t1)))`,
+  CHEAT_TAC);;
 
 let gc_move_list_with_NIL = prove
  (`!x s y t.
@@ -859,11 +869,46 @@ let word_gen_gc_move_roots_thm = prove
         s1)))`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_gcProofScript.sml:1571-1631: a theorem that HOL4 states
-   as the value of an ML expression: word_gen_gc_move_list_thm *)
+(* HOL4 data_to_word_gcProofScript.sml:1571-1631: HOL4 computes this
+   statement *)
+let word_gen_gc_move_list_thm = prove
+ (`!(x:(('a word_loc) heap_address) list) (xs:('a word_loc) list) (x1:(('a
+  word_loc) heap_address) list) (s1:('a
+  word_loc,data_to_word_memoryProof_tag#('a word_loc) list)gc_state) (s:('a
+  word_loc,data_to_word_memoryProof_tag#('a word_loc) list)gc_state) (pb1:'a
+  word) (pa1:'a word) (pa:'a word) (m1:'a word->'a word_loc) (m:'a word->'a
+  word_loc) (ib1:'a word) (i1:'a word) (frame:('a word#'a
+  word_loc->bool)->bool) (dm:'a word->bool) (curr:'a word) (c1:bool) (k:'a
+  word) (k1:'a word). gen_gc_gc_move_list
+  (gen_conf:(data_to_word_memoryProof_tag#('a word_loc) list) gen_gc_conf) s
+  x = (x1,s1) /\ gc_state_ok s1 /\ gc_state_h2 s = [] /\ gc_state_r4 s = []
+  /\ heap_length (gc_state_heap s) <= dimword (:'a) DIV 2 EXP shift_length
+  (conf:data_to_word_config) /\ (!(t:data_to_word_memoryProof_tag) (r:('a
+  word_loc) list). gen_gc_conf_isRef gen_conf (t,r) <=> isMutTag t)
+  /\ data_to_word_config_len_size conf + 5 <= dimindex (:'a) /\ (word_heap
+  curr (gc_state_heap s) conf * misc_word_list pa xs * misc_word_list k (MAP
+  (word_addr conf) x) * frame) (fun2set (m,dm)) /\ word_gen_gc_move_list conf
+  (k,n2w (LENGTH x),n2w (gc_state_a s),pa,n2w (gc_state_a s + gc_state_n
+  s),pa + bytes_in_word * n2w (gc_state_n s),curr,m,dm) =
+  (k1,i1,pa1,ib1,pb1,m1,c1) /\ ALL (is_Ref (gen_gc_conf_isRef gen_conf))
+  (APPEND (APPEND (APPEND (gc_state_r4 s) (gc_state_r3 s)) (gc_state_r2 s))
+  (gc_state_r1 s)) /\ LENGTH xs = gc_state_n s /\ good_dimindex (:'a)
+  /\ LENGTH x < dimword (:'a) ==> (?(xs1:('a word_loc) list). (word_heap curr
+  (gc_state_heap s1) conf * word_heap pa (gc_state_h2 s1) conf * word_heap
+  pb1 (gc_state_r4 s1) conf * misc_word_list pa1 xs1 * misc_word_list k (MAP
+  (word_addr conf) x1) * frame) (fun2set (m1,dm)) /\ heap_length
+  (gc_state_heap s1) = heap_length (gc_state_heap s) /\ c1 /\ i1 = n2w
+  (gc_state_a s1) /\ ib1 = n2w (gc_state_a s1 + gc_state_n s1) /\ gc_state_n
+  s1 = LENGTH xs1 /\ gc_state_n s = heap_length (gc_state_h2 s1) + gc_state_n
+  s1 + heap_length (gc_state_r4 s1) /\ k1 = k + n2w (LENGTH x) *
+  bytes_in_word /\ pa1 = pa + bytes_in_word * n2w (heap_length (gc_state_h2
+  s1)) /\ pb1 = pa1 + bytes_in_word * n2w (gc_state_n s1) /\ ALL (is_Ref
+  (gen_gc_conf_isRef gen_conf)) (APPEND (APPEND (APPEND (gc_state_r4 s1)
+  (gc_state_r3 s1)) (gc_state_r2 s1)) (gc_state_r1 s1)))`,
+  CHEAT_TAC);;
 
 let word_heap_parts_def = assume_definition
-  "free: word_heap:(?1655030)word->((?1655018,?1655019)heap_ele"
+  "the port cannot make this definition"
   `word_heap_parts conf p s xs =
      word_heap p (APPEND (gc_state_h1 s) (gc_state_h2 s)) conf *
      misc_word_list (p + bytes_in_word * n2w (heap_length (APPEND
@@ -969,7 +1014,7 @@ let word_heap_IMP_limit = prove
   CHEAT_TAC);;
 
 let muttag_header_def = assume_definition
-  "free: thunk_tag_to_bits:thunk_mode->(?1655824)word"
+  "the port cannot make this definition"
   `muttag_header x1' =
    match x1' with
      ThunkTag e -> (thunk_tag_to_bits e << 3 || (n2w 6))
@@ -1371,8 +1416,18 @@ let gc_partial_move_with_NIL_LEMMA = prove
           (y1,gc_state_r4_fupd (K x2) (gc_state_h2_fupd (K x1) t1)))`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_gcProofScript.sml:2935-2955: a theorem that HOL4 states
-   as the value of an ML expression: gc_partial_move_list_with_NIL_LEMMA *)
+(* HOL4 data_to_word_gcProofScript.sml:2935-2955: HOL4 computes this
+   statement *)
+let gc_partial_move_list_with_NIL_LEMMA = prove
+ (`!(x:('a heap_address) list) (s:('a,'b)gc_state) (y1:('a heap_address)
+  list) (t1:('a,'b)gc_state). gen_gc_partial_gc_move_list (gen_conf:'b
+  gen_gc_partial_conf) s x = (y1,t1) /\ gc_state_ok t1 ==>
+  (?(x1:(('a,'b)heap_element) list) (x2:(('a,'b)heap_element) list).
+  gc_state_h2 t1 = APPEND (gc_state_h2 s) x1 /\ gc_state_r4 t1 = APPEND x2
+  (gc_state_r4 s) /\ gen_gc_partial_gc_move_list gen_conf (gc_state_h2_fupd
+  (K []) (gc_state_r4_fupd (K []) s)) x = (y1,gc_state_h2_fupd (K x1)
+  (gc_state_r4_fupd (K x2) t1)))`,
+  CHEAT_TAC);;
 
 let gc_partial_move_list_with_NIL = prove
  (`!x s y t.
@@ -1384,8 +1439,18 @@ let gc_partial_move_list_with_NIL = prove
          s1))) = (y,t)`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_gcProofScript.sml:2967-2989: a theorem that HOL4 states
-   as the value of an ML expression: gc_partial_move_ref_list_with_NIL_LEMMA *)
+(* HOL4 data_to_word_gcProofScript.sml:2967-2989: HOL4 computes this
+   statement *)
+let gc_partial_move_ref_list_with_NIL_LEMMA = prove
+ (`!(x:(('a,'b)heap_element) list) (s:('a,'c)gc_state)
+  (y1:(('a,'b)heap_element) list) (t1:('a,'c)gc_state). gc_move_ref_list
+  (gen_conf:'c gen_gc_partial_conf) s x = (y1,t1) /\ gc_state_ok t1 ==>
+  (?(x1:(('a,'c)heap_element) list) (x2:(('a,'c)heap_element) list).
+  gc_state_h2 t1 = APPEND (gc_state_h2 s) x1 /\ gc_state_r4 t1 = APPEND x2
+  (gc_state_r4 s) /\ gc_move_ref_list gen_conf (gc_state_h2_fupd (K [])
+  (gc_state_r4_fupd (K []) s)) x = (y1,gc_state_h2_fupd (K x1)
+  (gc_state_r4_fupd (K x2) t1)))`,
+  CHEAT_TAC);;
 
 let gc_partial_move_ref_list_with_NIL = prove
  (`!x s y t.
@@ -1765,8 +1830,32 @@ let glob_real_inv = prove
  (`glob_real_inv c other (SOME w) (SOME (glob_real c other w)) <=> isWord w`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_gcProofScript.sml:3819-3873: a theorem that HOL4 states
-   as the value of an ML expression: word_gc_fun_lemma_Simple *)
+(* HOL4 data_to_word_gcProofScript.sml:3819-3873: HOL4 computes this
+   statement *)
+let word_gc_fun_lemma_Simple = prove
+ (`abs_ml_inv (c:data_to_word_config) (CONS (v1:dataSem_v) (MAP FST
+  (stack':(dataSem_v#'a word_loc) list))) (refs:(dataSem_v bvlSem_ref) spt)
+  (CONS (v':('a word_loc) heap_address) (xs:(('a word_loc) heap_address)
+  list),(heap:(('a word_loc,data_to_word_memoryProof_tag#('a word_loc)
+  list)heap_element)
+  list),(be':bool),(a:num),(sp:num),(sp1:num),(gens:gen_state)) (limit':num)
+  (ts:num) /\ good_dimindex (:'a) /\ heap_in_memory_store heap a sp sp1 gens
+  c (s:(store_name,'a word_loc)fmap) (m:'a word->'a word_loc) (dm:'a
+  word->bool) limit' /\ word_addr c v' = FAPPLY s Globals /\ ALL2 (\(v:('a
+  word_loc) heap_address) (w:'a word_loc). word_addr c v = w) xs (MAP SND
+  stack') /\ full_gc (CONS v' xs,heap,limit') = ((roots2:(('a word_loc)
+  heap_address) list),(heap2:(('a word_loc,data_to_word_memoryProof_tag#('a
+  word_loc) list)heap_element) list),heap_length heap2,T)
+  /\ data_to_word_config_gc_kind c = data_to_word_Simple ==> (?(stack1:('a
+  word_loc) list) (m1:'a word->'a word_loc) (s1:(store_name,'a word_loc)fmap)
+  (v:('a word_loc) heap_address) (xs:(('a word_loc) heap_address) list).
+  word_gc_fun c (MAP SND stack',m,dm,s) = SOME (stack1,m1,s1)
+  /\ heap_in_memory_store (APPEND heap2 (heap_expand (limit' - heap_length
+  heap2))) (heap_length heap2) (limit' - heap_length heap2) 0 gens c s1 m1 dm
+  limit' /\ roots2 = CONS v xs /\ word_addr c v = FAPPLY s1 Globals /\ ALL2
+  (\(v:('a word_loc) heap_address) (w:'a word_loc). word_addr c v = w) xs
+  (MAP SND (ZIP (MAP FST stack') stack1)) /\ LENGTH stack1 = LENGTH stack')`,
+  CHEAT_TAC);;
 
 let do_partial_def = new_definition
   `do_partial c s =
@@ -1843,8 +1932,41 @@ let alloc_size_def = new_definition
                      n2w (k * (dimindex (:'a) DIV 8))
                    else (--(n2w 1))):'a word)`;;
 
-(* HOL4 data_to_word_gcProofScript.sml:4045-4319: a theorem that HOL4 states
-   as the value of an ML expression: word_gc_fun_lemma *)
+(* HOL4 data_to_word_gcProofScript.sml:4045-4319: HOL4 computes this
+   statement *)
+let word_gc_fun_lemma = prove
+ (`abs_ml_inv (c:data_to_word_config) (CONS (v1:dataSem_v) (MAP FST
+  (stack':(dataSem_v#'a word_loc) list))) (refs:(dataSem_v bvlSem_ref) spt)
+  (CONS (v':('a word_loc) heap_address) (xs:(('a word_loc) heap_address)
+  list),(heap:(('a word_loc,data_to_word_memoryProof_tag#('a word_loc)
+  list)heap_element)
+  list),(be':bool),(a:num),(sp:num),(sp1:num),(gens:gen_state)) (limit':num)
+  (ts:num) /\ good_dimindex (:'a) /\ heap_in_memory_store heap a sp sp1 gens
+  c (s:(store_name,'a word_loc)fmap) (m:'a word->'a word_loc) (dm:'a
+  word->bool) limit' /\ word_addr c v' = FAPPLY s Globals /\ ALL2 (\(v:('a
+  word_loc) heap_address) (w:'a word_loc). word_addr c v = w) xs (MAP SND
+  stack') /\ gc_combined (make_gc_conf limit') (data_to_word_config_gc_kind
+  c) (CONS v' xs,heap,gens,a + sp + sp1,do_partial c s) = ((roots2:(('a
+  word_loc) heap_address) list),(heap2:(('a
+  word_loc,data_to_word_memoryProof_tag#('a word_loc) list)heap_element)
+  list),(a2:num),(n2:num),(gens2:gen_state),T) ==> (?(stack1:('a word_loc)
+  list) (m1:'a word->'a word_loc) (s1:(store_name,'a word_loc)fmap) (k2:num)
+  (k3:num) (v:('a word_loc) heap_address) (xs:(('a word_loc) heap_address)
+  list). word_gc_fun c (MAP SND stack',m,dm,s) = SOME (stack1,m1,s1)
+  /\ heap_in_memory_store heap2 a2 k2 k3 gens2 c s1 m1 dm limit' /\ k2 + k3 =
+  n2 /\ (!(l:num list). FLOOKUP s AllocSize = SOME (word_Word (alloc_size
+  (k:num))) /\ data_to_word_config_gc_kind c = data_to_word_Generational l
+  /\ word_gen_gc_can_do_partial l s ==> wordSem_has_space (word_Word
+  (alloc_size k)) (wordSem_state_store_fupd (K s1) ARB) = SOME T)
+  /\ (data_to_word_config_gc_kind c = data_to_word_None \/
+  data_to_word_config_gc_kind c = data_to_word_Simple ==> k3 = 0) /\ (!(l:num
+  list) (k:num). FLOOKUP s AllocSize = SOME (word_Word (alloc_size k))
+  /\ data_to_word_config_gc_kind c = data_to_word_Generational l
+  /\ ~(word_gen_gc_can_do_partial l s) /\ k <= n2 ==> k <= k2) /\ roots2 =
+  CONS v xs /\ word_addr c v = FAPPLY s1 Globals /\ ALL2 (\(v:('a word_loc)
+  heap_address) (w:'a word_loc). word_addr c v = w) xs (MAP SND (ZIP (MAP FST
+  stack') stack1)) /\ LENGTH stack1 = LENGTH stack')`,
+  CHEAT_TAC);;
 
 (* [local] *)
 (* the names of record fields that this statement uses for
@@ -1981,7 +2103,7 @@ let limits_inv_def = new_definition
    definitions below antiquote *)
 
 let state_rel_thm = assume_definition
-  "free: memory_rel:data_to_word_config->bool->num->((dataSem_v"
+  "the port cannot make this definition"
   `data_to_word_gcProof_state_rel c l1 l2 (s:('c,'ffi)dataSem_state)
   (t:('a,'c,'ffi)wordSem_state) v1 locs <=>
      (wordSem_state_ffi
@@ -2215,8 +2337,8 @@ let jump_exc_call_env = prove
  (`wordSem_jump_exc (wordSem_call_env x y s) =
    wordSem_jump_exc (wordSem_state_stack_max_fupd (K
                (OPTION_MAP2 MAX (wordSem_state_stack_max s)
-                 (OPTION_MAP2 (+) (stack_size (wordSem_state_stack s))
-                   y))) s)`,
+                 (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack
+                   s)) y))) s)`,
   CHEAT_TAC);;
 
 let jump_exc_dec_clock = prove
@@ -2224,8 +2346,12 @@ let jump_exc_dec_clock = prove
   s)`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_gcProofScript.sml:4836-4838: a theorem that HOL4 states
-   as the value of an ML expression: LASTN_ADD1 *)
+(* HOL4 data_to_word_gcProofScript.sml:4836-4838: HOL4 computes this
+   statement *)
+(* [allow_rebind] *)
+let LASTN_ADD1 = prove
+ (`LASTN (LENGTH (xs:'a list) + 1) (CONS (x:'a) xs) = CONS x xs`,
+  CHEAT_TAC);;
 
 let jump_exc_push_env_NONE = prove
  (`mk_loc (wordSem_jump_exc (wordSem_dec_clock s)) =
@@ -2238,11 +2364,12 @@ let jump_exc_push_env_NONE = prove
   CHEAT_TAC);;
 
 let option_le_stack_size_cons = prove
- (`option_le (stack_size ys) (stack_size (CONS y ys))`,
+ (`option_le (dataSem_stack_size ys) (dataSem_stack_size (CONS y ys))`,
   CHEAT_TAC);;
 
 let option_le_stack_size_append = prove
- (`!xs ys. option_le (stack_size ys) (stack_size (APPEND xs ys))`,
+ (`!xs ys. option_le (dataSem_stack_size ys) (dataSem_stack_size (APPEND xs
+  ys))`,
   CHEAT_TAC);;
 
 (* HOL4 data_to_word_gcProofScript.sml:4878: ML code, not ported *)
@@ -2254,9 +2381,9 @@ let is_some_lookup_union = prove
   CHEAT_TAC);;
 
 let option_le_tl = prove
- (`option_le (OPTION_MAP2 (+) (stack_size (CONS (StackFrame opt ws vs x) ys))
-  s) t ==>
-   option_le (OPTION_MAP2 (+) (stack_size ys) opt) t`,
+ (`option_le (OPTION_MAP2 (+) (dataSem_stack_size (CONS (StackFrame opt ws vs
+  x) ys)) s) t ==>
+   option_le (OPTION_MAP2 (+) (dataSem_stack_size ys) opt) t`,
   CHEAT_TAC);;
 
 let inter_union_lemma = prove
@@ -2323,7 +2450,7 @@ let lookup_adjust_var_fromList2 = prove
 let stack_rel_IMP_size_of_stack = prove
  (`!xs ys.
      ALL2 data_to_word_gcProof_stack_rel xs ys ==>
-     stack_size ys = size_of_stack xs`,
+     dataSem_stack_size ys = size_of_stack xs`,
   CHEAT_TAC);;
 
 let state_rel_call_env = prove
@@ -3813,8 +3940,21 @@ let memory_rel_get_vars_IMP = prove
              (dataSem_state_locals s)))))) envs)`),
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_gcProofScript.sml:8671-8674: a theorem that HOL4 states
-   as the value of an ML expression: memory_rel_get_var_IMP *)
+(* HOL4 data_to_word_gcProofScript.sml:8671-8674: HOL4 computes this
+   statement *)
+let memory_rel_get_var_IMP = prove
+ (`!(u:num) (ts:num) (t:('a,'c,'ffi)wordSem_state) (st:(store_name,'a
+  word_loc)fmap) (sp:num) (s:('c,'ffi)dataSem_state) (m:'a word->'a word_loc)
+  (envs':(dataSem_v#'a word_loc) list) (dm:'a word->bool)
+  (c:data_to_word_config) (be':bool) (y:dataSem_v) (y':'a word_loc).
+  memory_rel c be' ts (dataSem_state_refs s) sp st m dm (APPEND (join_env
+  (dataSem_state_locals s) (toAList (inter (wordSem_state_locals t)
+  (adjust_set (dataSem_state_locals s))))) envs') /\ dataSem_get_var u
+  (dataSem_state_locals s) = SOME y /\ wordSem_get_var (adjust_var u) t =
+  SOME y' ==> memory_rel c be' ts (dataSem_state_refs s) sp st m dm (CONS
+  (y,y') (APPEND (join_env (dataSem_state_locals s) (toAList (inter
+  (wordSem_state_locals t) (adjust_set (dataSem_state_locals s))))) envs'))`,
+  CHEAT_TAC);;
 
 let lookup_RefByte_location = prove
  (`data_to_word_gcProof_state_rel c l1 l2 x t NONE locs ==>
@@ -3950,8 +4090,26 @@ let get_vars_sing = prove
   [x1] /\ x = [x1])`,
   CHEAT_TAC);;
 
-(* HOL4 data_to_word_gcProofScript.sml:8846-8850: a theorem that HOL4 states
-   as the value of an ML expression: word_ml_inv_get_var_IMP *)
+(* HOL4 data_to_word_gcProofScript.sml:8846-8850: HOL4 computes this
+   statement *)
+(* word_ml_inv_get_var_IMP[allow_rebind] *)
+(* the names of record fields that this statement uses for
+   variables of its own are read as variables *)
+let data_to_word_gcProof_word_ml_inv_get_var_IMP = prove
+ (cake_as_vars (fun () ->
+    `!(x1:dataSem_v) (ts:num) (t:('a,'d,'e)wordSem_state) (sp1:num) (sp:num)
+  (s:('b,'c)dataSem_state) (refs:(dataSem_v bvlSem_ref) spt) (n1:num)
+  (limit':num) (heap:(('a word_loc,data_to_word_memoryProof_tag#('a word_loc)
+  list)heap_element) list) (gens:gen_state) (envs':(dataSem_v#'a word_loc)
+  list) (c:data_to_word_config) (be':bool) (a:num) (x1':'a word_loc).
+  word_ml_inv (heap,be',a,sp,sp1,gens) limit' ts c refs (APPEND (join_env
+  (dataSem_state_locals s) (toAList (inter (wordSem_state_locals t)
+  (adjust_set (dataSem_state_locals s))))) envs') /\ dataSem_get_var n1
+  (dataSem_state_locals s) = SOME x1 /\ wordSem_get_var (adjust_var n1) t =
+  SOME x1' ==> word_ml_inv (heap,be',a,sp,sp1,gens) limit' ts c refs (CONS
+  (x1,x1') (APPEND (join_env (dataSem_state_locals s) (toAList (inter
+  (wordSem_state_locals t) (adjust_set (dataSem_state_locals s))))) envs'))`),
+  CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
