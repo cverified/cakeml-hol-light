@@ -1888,6 +1888,14 @@ class Porter:
                % self.thy
                + ('\n' + ';\n'.join(lines) + '];;' if lines
                   else ' [];;'))
+    # a name that the source writes with its theory and never without is
+    # the constant, in scope or not (clos_to_bvlProof's
+    # clos_knownProof$known_co)
+    if hide:
+      src = hol4.strip_comments(open(self.path, encoding='utf-8').read())
+      hide = [n for n in hide
+              if not re.search(r"\w\$%s(?![\w'])" % re.escape(n), src) or
+                 re.search(r"(?<![\w'$])%s(?![\w'])" % re.escape(n), src)]
     if hide:
       # a Parse.hide of the source: the name is a variable in this
       # file and a constant again at the end of it, which is what

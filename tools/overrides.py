@@ -3645,7 +3645,21 @@ CFDIV_REPEAT = CFDIV_FX + (
   'Var(Short « v0»)])')
 
 
+def checked(pats):
+  """what makes runtime_check's functions look at every constructor"""
+  return lambda v: '(case %s of %s)' % (
+    v, ' | '.join(p + ' => ()' for p in pats.split(' | ')))
+
+
+check_type = checked('Tyvar v3 | Tyapp v4 v5')
+check_term = checked('Var v8 v9 | Const v10 v11 | Comb v12 v13 | Abs v14 v15')
+
 ANTIQUOTE = {
+  ('runtime_check', 't1'): check_type('t1'),
+  ('runtime_check', 't2'): check_type('t2'),
+  ('runtime_check', 'tm'): check_term('tm'),
+  ('runtime_check', "tm'"): check_term("tm'"),
+  ('runtime_check', 'th'): checked('Sequent v v1')('th'),
   ('cfDiv', 'tailrec_clos'):
     '[(«tailrec», «f», Fun «x» (' + CFDIV_TAILREC + '))]',
   ('cfDiv', 'tailrec_body'): '(' + CFDIV_TAILREC + ')',
@@ -5186,6 +5200,7 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  ('fromSexp', 'monad_bind_FAIL'): [('monad_bind m1', 'OPTION_BIND m1')],
   ('RatProg', 'int_divides_ABS'): [
     ('x int_divides y', 'x divides (y:int)'),
     ('x int_divides (abs y)', 'x divides (abs y)')],
