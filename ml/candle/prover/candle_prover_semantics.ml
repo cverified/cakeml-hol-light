@@ -75,7 +75,7 @@ let LPREFIX_LNTH = prove
  * ------------------------------------------------------------------------- *)
 
 let post_state_ok_basis_state = prove
- (`post_state_ok (basis_state ffi)`,
+ (`post_state_ok (basisProg_st_0 ffi)`,
   CHEAT_TAC);;
 
 let basis_decs_ok = prove
@@ -84,7 +84,7 @@ let basis_decs_ok = prove
   CHEAT_TAC);;
 
 let env_ok_basis_env = prove
- (`candle_prover_inv_env_ok ctxt basis_env`,
+ (`candle_prover_inv_env_ok ctxt basisProg_env_9`,
   CHEAT_TAC);;
 
 (* --------------------------------------------------------------------------

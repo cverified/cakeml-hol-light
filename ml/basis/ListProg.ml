@@ -459,6 +459,12 @@ let member_v_def = new_specification ["member_v"] (prove
  (`?(member_v':semanticPrimitives_v). T`,
   CHEAT_TAC));;
 
+(* filter_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let ListProg_filter_v_def = new_specification ["ListProg_filter_v"] (prove
+ (`?(filter_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
 (* every_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
 let every_v_def = new_specification ["every_v"] (prove

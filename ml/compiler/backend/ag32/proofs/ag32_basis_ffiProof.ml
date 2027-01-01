@@ -284,7 +284,8 @@ let RTC_asm_step_target_configured = prove
 
 let ag32_io_events_unchanged = prove
  (`~(Decode (
-   let v:word32 = ((31 >< 2) (ag32_state_PC ms):word30) in
+   let v:word32 = ((31 >< 2) (ag32_state_PC ms):word30) @@ ((n2w 0):word2)
+     in
      (ag32_state_MEM ms (v + (n2w 3)) @@
       ((ag32_state_MEM ms (v + (n2w 2)) @@
         ((ag32_state_MEM ms (v + (n2w 1)) @@ ag32_state_MEM

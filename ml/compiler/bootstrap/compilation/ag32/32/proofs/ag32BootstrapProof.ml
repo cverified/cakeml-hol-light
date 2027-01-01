@@ -28,7 +28,6 @@ needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/bootstrap/compilation/ag32/32/ag32Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler32Prog.ml";;
 needs "compiler/compiler.ml";;
-needs "compiler/encoders/asm/asm.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/sptree.ml";;
@@ -244,7 +243,7 @@ let cake_ag32_next = prove
          (extcalls (lab_to_target_config_ffi_names (backend_config_lab_conf
          info))) (LENGTH code) (LENGTH data)))) /\
        (get_mem_word (ag32_state_MEM ms) (ag32_state_PC ms) = Encode
-         (asm_Jump (fAdd,(n2w 0),asm_Imm (n2w 0)))) /\
+         (ag32_Jump (fAdd,(n2w 0),ag32_Imm (n2w 0)))) /\
        outs <<= MAP get_output_io_event (cake_io_events cl (stdin_fs inp))
          /\
        ((ag32_state_R ms (n2w (machine_config_ptr_reg ((ag32_machine_config

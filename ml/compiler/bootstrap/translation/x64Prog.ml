@@ -61,8 +61,8 @@ let zreg2num_num2zerg_MOD8 = prove
 
 (* [local] *)
 let n2w_MOD8_simps = prove
- (`(n2w (n MOD 8):word4) = (n2w 0) /\
-   (n2w (n MOD 8):word4) = n2w (n MOD 8) /\
+ (`(n2w (n MOD 8):word4) >>> 3 = (n2w 0) /\
+   ((n2w (n MOD 8):word4) && (n2w 7)) = n2w (n MOD 8) /\
    BITS 3 0 (n MOD 8) = n MOD 8`,
   CHEAT_TAC);;
 
@@ -136,7 +136,8 @@ let if_neq = prove
 
 (* [local] *)
 let simp_rw = prove
- (`(if (((n2w 1):word4) = (n2w 1)) then (n2w 1) else (n2w 0):word4) =
+ (`(if ((((n2w 1):word4) && n2w (if n < 16 then n else 0) >>> 3) = (n2w 1))
+  then (n2w 1) else (n2w 0):word4) =
    ((n2w 1) && n2w (if n < 16 then n else 0) >>> 3)`,
   CHEAT_TAC);;
 

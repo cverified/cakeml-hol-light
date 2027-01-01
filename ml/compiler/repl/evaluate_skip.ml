@@ -529,7 +529,7 @@ let do_arith_update = prove
  (`evaluate_skip_state_rel l fr ft fe s t /\
    ALL2 (evaluate_skip_v_rel fr ft fe) vs ws /\
    ALL (semanticPrimitives_check_type ty) vs ==>
-   OPTREL (extend_dec_env (evaluate_skip_v_rel fr ft fe)
+   OPTREL (SUM_REL (evaluate_skip_v_rel fr ft fe)
      (evaluate_skip_v_rel fr ft fe))
      (semanticPrimitives_do_arith a ty vs) (semanticPrimitives_do_arith a
        ty ws)`,

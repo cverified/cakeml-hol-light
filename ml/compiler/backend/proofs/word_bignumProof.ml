@@ -364,7 +364,7 @@ let exp_ok_def,exp_ok_ind = define_wf
   `exp_ok x1 =
      match x1 with
        word_Const _ -> T
-     | word_Var i -> i < (25)
+     | word_Var i -> i < 25
      | word_Op _ [x; y] -> exp_ok x /\ exp_ok y
      | word_Shift sh e n -> exp_ok e
      | _ -> F`;;
@@ -376,28 +376,28 @@ let syntax_ok_aux_def,syntax_ok_aux_ind = define_shaped_rec
      word_bignum_Loop r vs body -> syntax_ok_aux body
    | word_bignum_LoopBody body -> F
    | word_bignum_Seq p1 p2 -> syntax_ok_aux p1 /\ syntax_ok_aux p2
-   | word_bignum_Assign t1 e -> t1 < (25) /\ exp_ok e
-   | word_bignum_Load t1 t2 _ -> t1 < (25) /\ t2 < (25)
-   | word_bignum_Store t1 t2 -> t1 < (25) /\ t2 < (25)
+   | word_bignum_Assign t1 e -> t1 < 25 /\ exp_ok e
+   | word_bignum_Load t1 t2 _ -> t1 < 25 /\ t2 < 25
+   | word_bignum_Store t1 t2 -> t1 < 25 /\ t2 < 25
    | word_bignum_If t1 t2 t3 p1 p2 ->
-      t2 < (25) /\ (!r. t3 = asm_Reg r ==> r < (25)) /\
+      t2 < 25 /\ (!r. t3 = asm_Reg r ==> r < 25) /\
       syntax_ok_aux p1 /\ syntax_ok_aux p2
    | word_bignum_Add n1 n2 n3 n4 n5 ->
-      n1 < (25) /\ n2 < (25) /\ n3 < (25) /\
-      (!r. n4 = asm_Reg r ==> r < (25)) /\
-      (!r. n5 = asm_Reg r ==> r < (25))
+      n1 < 25 /\ n2 < 25 /\ n3 < 25 /\
+      (!r. n4 = asm_Reg r ==> r < 25) /\
+      (!r. n5 = asm_Reg r ==> r < 25)
    | word_bignum_Sub n1 n2 n3 n4 n5 ->
-      n1 < (25) /\ n2 < (25) /\ n3 < (25) /\
-      (!r. n4 = asm_Reg r ==> r < (25)) /\
-      (!r. n5 = asm_Reg r ==> r < (25))
+      n1 < 25 /\ n2 < 25 /\ n3 < 25 /\
+      (!r. n4 = asm_Reg r ==> r < 25) /\
+      (!r. n5 = asm_Reg r ==> r < 25)
    | word_bignum_Mul n1 n2 n3 n4 ->
-      n1 < (25) /\ n2 < (25) /\
-      n3 < (25) /\ n4 < (25)
+      n1 < 25 /\ n2 < 25 /\
+      n3 < 25 /\ n4 < 25
    | word_bignum_Div n1 n2 n3 n4 n5 ->
-      n1 < (25) /\ n2 < (25) /\
-      n3 < (25) /\ n4 < (25) /\ n5 < (25)
+      n1 < 25 /\ n2 < 25 /\
+      n3 < 25 /\ n4 < 25 /\ n5 < 25
    | word_bignum_Rec save_regs _ ->
-      ALL (\n. n < (25)) save_regs /\ ALL_DISTINCT save_regs
+      ALL (\n. n < 25) save_regs /\ ALL_DISTINCT save_regs
    | _ -> T`;;
 
 let word_bignumProof_syntax_ok_def = new_definition
@@ -549,7 +549,7 @@ let list_update_alist_insert = prove
 let evaluate_LoadRegs = prove
  (`!save_regs vals t1.
      word_bignumProof_state_rel s1 t1 cs2 t0 frame /\
-     ALL (\n. n < (25)) save_regs /\ ALL_DISTINCT save_regs /\
+     ALL (\n. n < 25) save_regs /\ ALL_DISTINCT save_regs /\
      ALL2 (\n v. FLOOKUP (word_bignumProof_state_regs s1) n = SOME v)
        save_regs vals ==>
      wordSem_evaluate (LoadRegs save_regs p,t1) =
@@ -572,8 +572,8 @@ let list_store_def,list_store_ind = define_rec
 (* [local] *)
 let list_store_FUPDATE = prove
  (`!save_regs st ys.
-     ~(MEM h save_regs) /\ h < (25) /\
-     ALL (\n. n < (25)) save_regs ==>
+     ~(MEM h save_regs) /\ h < 25 /\
+     ALL (\n. n < 25) save_regs ==>
      list_store save_regs ys (st |+ (Temp (n2w h),word_Word v)) =
      list_store save_regs ys st |+ (Temp (n2w h),word_Word v)`,
   CHEAT_TAC);;
@@ -583,7 +583,7 @@ let evaluate_SaveRegs = prove
  (`!save_regs t7 vals.
      ALL2 (\n v. sptree_lookup (n + 2) (wordSem_state_locals t7) = SOME
        (word_Word v)) save_regs vals /\
-     ALL_DISTINCT save_regs /\ ALL (\n. n < (25)) save_regs ==>
+     ALL_DISTINCT save_regs /\ ALL (\n. n < 25) save_regs ==>
      wordSem_evaluate (SaveRegs save_regs,t7) =
        (NONE,wordSem_state_store_fupd (K (list_store save_regs (MAP
          word_Word vals) (wordSem_state_store t7))) t7)`,
@@ -592,7 +592,7 @@ let evaluate_SaveRegs = prove
 (* [local] *)
 let FLOOKUP_list_store_ignore = prove
  (`!save_regs vals st.
-   ALL (\n. n < (25)) save_regs ==>
+   ALL (\n. n < 25) save_regs ==>
    FLOOKUP (list_store save_regs vals st) TempIn1 = FLOOKUP st TempIn1 /\
    FLOOKUP (list_store save_regs vals st) TempIn2 = FLOOKUP st TempIn2 /\
    FLOOKUP (list_store save_regs vals st) TempOut = FLOOKUP st TempOut /\
@@ -620,8 +620,8 @@ let lookup_list_update_ADD_2 = prove
 let copy_vars_ignore = prove
  (`!save_regs regs' s2 s3.
      word_bignumProof_copy_vars save_regs regs' s2 = SOME s3 /\
-     ~(MEM a save_regs) /\ a < (25) /\
-     ALL (\n. n < (25)) save_regs ==> FAPPLY (word_bignumProof_state_regs
+     ~(MEM a save_regs) /\ a < 25 /\
+     ALL (\n. n < 25) save_regs ==> FAPPLY (word_bignumProof_state_regs
      s3) a = FAPPLY (word_bignumProof_state_regs s2) a`,
   CHEAT_TAC);;
 

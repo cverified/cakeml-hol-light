@@ -2,7 +2,7 @@
 (*  flatSem: ported from HOL4's
     compiler/backend/semantics/flatSemScript.sml
     A definition theory, with 40 definitions, 5 datatypes and 10
-    theorems.  Needed by 7 files of the port.  *)
+    theorems.  Needed by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -780,6 +780,7 @@ let flatSem_AppUnit_def = new_definition
   flat_Con backend_common_None NONE []]`;;
 
 make_size "flat_op";;
+make_size "flat_pat";;
 make_size "lit";;
 make_size "mlstring";;
 make_size "tra";;

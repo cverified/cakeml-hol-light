@@ -9,14 +9,12 @@
   Translate the backend phase from flatLang to closLang.
 *)
 
-needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/clos_annotate.ml";;
 needs "compiler/backend/clos_call.ml";;
 needs "compiler/backend/clos_known.ml";;
 needs "compiler/backend/clos_mti.ml";;
 needs "compiler/backend/clos_number.ml";;
 needs "compiler/backend/flat_to_clos.ml";;
-needs "compiler/bootstrap/translation/decProg.ml";;
 needs "compiler/bootstrap/translation/to_flatProg.ml";;
 needs "translator/ml_translator.ml";;
 
@@ -129,8 +127,7 @@ let to_closProg_NOT_NIL_AND_LEMMA = prove
 
 (* [local] *)
 let num_abs_intro = prove
- (`!x. (decProg_Tyapp (implode "num") []) x = if 0 <= x then (decProg_Tyapp
-  (implode "num") []) (abs x) else (decProg_Tyapp (implode "num") []) x`,
+ (`!x. num_of_int x = if (&0) <= x then num_of_int (abs x) else num_of_int x`,
   CHEAT_TAC);;
 
 (* HOL4 to_closProgScript.sml:192-194: ML code, not ported *)
@@ -144,6 +141,10 @@ let num_abs_intro = prove
    value of an ML expression: clos_known_free_side *)
 
 (* HOL4 to_closProgScript.sml:216: ML code, not ported *)
+
+let clos_known_get_size_sc_aux_ind_def = translator_ind
+  "clos_known_get_size_sc_aux_ind"
+  [] get_size_sc_aux_ind;;
 
 (* [local] *)
 let clos_known_get_size_sc_aux_ind = prove

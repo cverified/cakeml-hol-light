@@ -2131,7 +2131,7 @@ let forwardFD_lineForwardFD_not_in_buffer = prove
   get_file_content fs fd = SOME ((content:char list),(pos:num)) /\ (isPREFIX
   extra (dropUntilIncl ((=) (n2w 10)) (MAP (n2w o ORD) (DROP pos content)))
   \/ extra = []) /\ ~(EX ((=) (n2w 10)) buff) ==> forwardFD fs fd (LENGTH
-  extra + LENGTH (takeUntilIncl ((=) (CHR 10)) (DROP pos content))) =
+  extra + LENGTH (takeUntilIncl ((=) (CHR' 10)) (DROP pos content))) =
   TextIOProof_lineForwardFD buff fs fd extra`,
   CHEAT_TAC);;
 
@@ -2990,12 +2990,12 @@ let inputAllTokensFrom_SOME = prove
  (`CHAR (c0:char) (c0v:semanticPrimitives_v) /\ OPTION_TYPE FILENAME (SOME
   (fname:mlstring)) (fnamev:semanticPrimitives_v) /\ CARD (set_of_list (MAP
   FST (IO_fs_infds (fs:IO_fs)))) < MIN (IO_fs_maxFD fs) (256 EXP 8) /\ Arrow
-  CHAR BOOL (f:char->bool) (fv:semanticPrimitives_v) /\ Arrow STRING_TYPE
+  CHAR BOOL (f:char->bool) (fv':semanticPrimitives_v) /\ Arrow STRING_TYPE
   (a:'a->semanticPrimitives_v->bool) (g:mlstring->'a)
   (gv:semanticPrimitives_v) /\ f c0 ==> app
   (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
   word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
-  TextIO_inputAllTokensFrom_v [c0v; fnamev; fv; gv] (STDIO fs) (POSTv
+  TextIO_inputAllTokensFrom_v [c0v; fnamev; fv'; gv] (STDIO fs) (POSTv
   (\(sv:semanticPrimitives_v). cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
   (if inFS_fname fs fname then SOME (MAP (MAP g o tokens f)
   (all_lines_file_gen c0 fs fname)) else NONE) sv) * STDIO fs))`,
@@ -3019,12 +3019,12 @@ let STDIO_INSTREAM_STR_fastForwardFD_forwardFD = prove
 let inputAllTokensFrom_NONE = prove
  (`CHAR (c0:char) (c0v:semanticPrimitives_v) /\ OPTION_TYPE FILENAME NONE
   (fnamev:semanticPrimitives_v) /\ stdin_content (fs:IO_fs) = SOME (text:char
-  list) /\ Arrow CHAR BOOL (f:char->bool) (fv:semanticPrimitives_v) /\ Arrow
+  list) /\ Arrow CHAR BOOL (f:char->bool) (fv':semanticPrimitives_v) /\ Arrow
   STRING_TYPE (a:'a->semanticPrimitives_v->bool) (g:mlstring->'a)
   (gv:semanticPrimitives_v) /\ f c0 ==> app
   (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
   word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
-  TextIO_inputAllTokensFrom_v [c0v; fnamev; fv; gv] (STDIO fs) (POSTv
+  TextIO_inputAllTokensFrom_v [c0v; fnamev; fv'; gv] (STDIO fs) (POSTv
   (\(sv:semanticPrimitives_v). STDIO (fastForwardFD fs 0) * cond (OPTION_TYPE
   (LIST_TYPE (LIST_TYPE a)) (SOME (MAP (MAP g o tokens f) (lines_of_gen c0
   (implode text)))) sv)))`,

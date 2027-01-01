@@ -108,7 +108,7 @@ bvi_tmc	line 169 is 124 characters
 bvi_tmc	line 170 is 102 characters
 bvi_tmc	line 171 is 137 characters
 bvi_tmc	line 218 is 94 characters
-bvi_tmc	line 534 is 98 characters
+bvi_tmc	line 535 is 98 characters
 bvl	Overload mk_unit
 bvl	Overload mk_elem_at
 bvl_const	ML code skipped: val tm = (SmartOp2_quotation |>    map (fn QUOTE s => Portab
@@ -134,8 +134,8 @@ clos_ticks	ML code skipped: val remove_ticks_ind = theorem "remove_ticks_ind";
 clos_known	ML code skipped: val get_size_aux_ind = theorem "get_size_aux_ind";
 clos_known	ML code skipped: val val_approx_size_def = definition "val_approx_size_def"
 clos_known	derive merge_def: '++ ETA_ss) ['
-clos_known	line 527 is 87 characters
-clos_known	line 528 is 80 characters
+clos_known	line 528 is 87 characters
+clos_known	line 529 is 80 characters
 clos_mti	ML code skipped: val collect_args_ind = theorem "collect_args_ind";
 clos_mti	ML code skipped: val collect_apps_ind = theorem "collect_apps_ind";
 clos_mti	ML code skipped: val intro_multi_ind = theorem "intro_multi_ind";
@@ -179,7 +179,7 @@ semanticPrimitives	ML code skipped: val _ = set_fixity "+++" (Infixl 480);
 semanticPrimitives	line 26 is 87 characters
 semanticPrimitives	line 44 is 86 characters
 semanticPrimitives	line 375 is 80 characters
-semanticPrimitives	line 763 is 80 characters
+semanticPrimitives	line 764 is 80 characters
 ml_monadBase	ML code skipped: DefnBase.export_cong "st_ex_ignore_bind_CONG";
 ml_monadBase	ML code skipped: DefnBase.export_cong "st_ex_bind_CONG";
 ml_monadBase	ML code skipped: val _ = add_infix ("otherwise", 400, HOLgrammars.RIGHT);
@@ -493,7 +493,7 @@ unify	derive svwalk_result_encodable': rule INST_TYPE/1
 unify	derive tcunify_thm: rule Once/0
 unify	derive t_vwalk_ind: rule UNDISCH/3
 unify	ML code skipped: val encode_walkstar_reverse = encode_walkstar |>            
-unify	line 1804 is 91 characters
+unify	line 1805 is 91 characters
 infer	ML code skipped: val type_name_check_subst_alt =   type_name_check_subst_def 
 infer	Overload Tem
 infer	line 148 is 124 characters
@@ -620,7 +620,7 @@ cf	ML code skipped: Resume cf_sound[Log]:   cf_strip_sound_full_tac \\   fs [sou
 cf	ML code skipped: Resume cf_sound[If]:   cf_strip_sound_full_tac \\ fs [do_if_
 cf	ML code skipped: Resume cf_sound[Mat]:   cf_strip_sound_full_tac   \\ `EVERY 
 cf	ML code skipped: Finalise cf_sound
-cf	line 1841 is 87 characters
+cf	line 1842 is 87 characters
 std_prelude	ML code skipped: val _ = (use_full_type_names := false)
 std_prelude	ML code skipped: val _ = register_type ``:ordering``; val _ = register_type `
 std_prelude	ML code skipped: val res = translate FST; val res = translate SND; val res = 
@@ -1423,7 +1423,7 @@ dataSem	Overload do_app_peak
 dataSem	ML code skipped: val evaluate_ind = theorem"evaluate_ind";
 dataSem	derive case_eq_thms: not a name
 dataSem	ML code skipped: val _ = map delete_binding ["evaluate_AUX_def", "evaluate_pr
-dataSem	line 413 is 85 characters
+dataSem	line 414 is 85 characters
 flatSem	ML code skipped: val s = ``s:('c,'ffi) flatSem$state``
 flatSem	ML code skipped: val eqs = LIST_CONJ (map TypeBase.case_eq_of   [``:op``, ``:
 flatSem	derive case_eq_thms: no eqs
@@ -1598,7 +1598,7 @@ holSyntaxExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ct
 holSyntaxExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+types_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSyntaxExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+consts_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSyntaxExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+set_of_list\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+\(\\upd\.\s+APPEND\s+\(axexts_of_upd\s+upd\)\s+\(conexts_of_upd\s+upd\)\)\s+ctxt\)\)\s+ctxt\)\)\s+thy
-holSyntaxExtra	line 1416 is 80 characters
+holSyntaxExtra	line 1417 is 80 characters
 holBoolSyntax	Overload True
 holBoolSyntax	Overload And
 holBoolSyntax	Overload Implies
@@ -1946,7 +1946,7 @@ to_closProg	ML code skipped: val r = translate clos_annotateTheory.compile_def;
 to_closProg	ML code skipped: val r = translate clos_annotateTheory.compile_inc_def;
 to_closProg	ML code skipped: val r = translate clos_letopTheory.compile_inc_def; val r = 
 to_closProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.close_mo
-to_closProg	line 58 is 80 characters
+to_closProg	line 56 is 80 characters
 to_bvlProg	ML code skipped: open preamble ml_translatorLib ml_translatorTheory to_closPr
 to_bvlProg	ML code skipped: val _ = translation_extends "to_closProg";
 to_bvlProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -2123,9 +2123,9 @@ camlPtreeConversion	ML code skipped: val _ = disable_monad "option";
 camlPtreeConversion	derive ptree_PPattern_ind: '++ CONJ_ss) '
 camlPtreeConversion	derive ptree_Expr_ind: '++ CONJ_ss) '
 camlPtreeConversion	Overload cmlpegexec
-camlPtreeConversion	line 1438 is 80 characters
-camlPtreeConversion	line 1559 is 82 characters
-camlPtreeConversion	line 3425 is 80 characters
+camlPtreeConversion	line 1454 is 80 characters
+camlPtreeConversion	line 1575 is 82 characters
+camlPtreeConversion	line 3441 is 80 characters
 caml_lexProg	ML code skipped: open preamble caml_lexTheory; open parserProgTheory ml_trans
 caml_lexProg	ML code skipped: val _ = translation_extends "parserProg";
 caml_lexProg	ML code skipped: val RW = REWRITE_RULE val RW1 = ONCE_REWRITE_RULE fun list_d
@@ -2456,8 +2456,8 @@ sexp_parserProg	ML code skipped: val _ = translate SEXSTR_def;
 sexp_parserProg	ML code skipped: val _ = translate litsexp_def;
 sexp_parserProg	ML code skipped: val _ = translate optsexp_def; val _ = translate idsexp_def;
 sexp_parserProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.close_mo
-sexp_parserProg	line 134 is 87 characters
-sexp_parserProg	line 179 is 94 characters
+sexp_parserProg	line 137 is 87 characters
+sexp_parserProg	line 182 is 94 characters
 basis_defProg	ML code skipped: open preamble ml_translatorLib ml_translatorTheory; open sex
 basis_defProg	ML code skipped: val _ = translation_extends "sexp_parserProg"; val _ = ml_tr
 basis_defProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -3607,7 +3607,7 @@ arm8Prog	ML code skipped: val _ = translate (valid_immediate_def |> SIMP_RULE bo
 arm8Prog	derive arm8_config_v_thm: rule econv/0
 arm8Prog	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.close_mo
 arm8Prog	ML code skipped: val _ = (ml_translatorLib.clean_on_exit := true);
-arm8Prog	line 59 is 100 characters
+arm8Prog	line 58 is 100 characters
 riscvProg	ML code skipped: open preamble; open evaluateTheory open ml_translatorLib ml_
 riscvProg	ML code skipped: val _ = translation_extends "arm8Prog"; val _ = ml_translato
 riscvProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -4084,8 +4084,8 @@ to_data_cv	ML code skipped: val _ = cv_auto_trans (presLangTheory.data_prog_to_d
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_exp_to_display_def
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_prog_to_display_de
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.stack_prog_to_display_d
-to_data_cv	line 1481 is 87 characters
-to_data_cv	line 1482 is 80 characters
+to_data_cv	line 1471 is 87 characters
+to_data_cv	line 1472 is 80 characters
 backend_cv	ML code skipped: val _ = cv_memLib.use_long_names := true;
 backend_cv	ML code skipped: val pre = cv_trans_pre "" $ measure_args [1,1,1,1] collect_c
 backend_cv	ML code skipped: val pre = cv_trans_pre "" do_con_checks_def;
@@ -4437,12 +4437,6 @@ perms	derive perms_ok_exp_thm: not a name
 perms	derive perms_ok_dec_thm: not a name
 perms	derive perms_ok_def: not a name
 perms	derive perms_ok_env_def: rule Once/0
-candle_kernel_vals	the overload type_ctors_set is dropped: unparsed input at 32: ';'
-candle_kernel_vals	the overload term_ctors_set is dropped: unparsed input at 32: ';'
-candle_kernel_vals	the overload thm_ctors_set is dropped: unparsed input at 31: ';'
-candle_kernel_vals	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-candle_kernel_vals	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-candle_kernel_vals	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 candle_kernel_vals	ML code skipped: val _ = (max_print_depth := 10);
 candle_kernel_vals	derive kernel_funs_v_def: '=> not (mem '
 candle_kernel_vals	ML code skipped: val context_refs_defs = the_context_def |> concl |> find_ter
@@ -4458,24 +4452,12 @@ candle_kernel_vals	Overload thm_stamp_n
 candle_kernel_vals	ML code skipped: val s = “s:α semanticPrimitives$state”
 candle_kernel_vals	ML code skipped: val safe_error_goal =     “∃k. s' = ((s:α semanticPrimitives
 candle_kernel_vals	ML code skipped: val prove_head_tac =   rewrite_tac[kernel_funs_v_def]   \\ T
-candle_prover_inv	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-candle_prover_inv	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-candle_prover_inv	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 candle_prover_inv	derive safe_exp_simps: not a name
 candle_prover_inv	derive safe_dec_simps: not a name
 candle_prover_inv	derive v_ok_def: not a name
 candle_prover_inv	derive env_ok_def: rule Once/0
-candle_kernel_perms	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-candle_kernel_perms	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-candle_kernel_perms	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 candle_kernel_perms	ML code skipped: val eval_nsLookup_tac =   rewrite_tac [ml_progTheory.nsLooku
-candle_kernel_funs	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-candle_kernel_funs	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-candle_kernel_funs	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 candle_kernel_funs	ML code skipped: val p = “p:('a -> (mlstring |-> ffi)) # (mlstring list #    
-candle_prover_evaluate	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-candle_prover_evaluate	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-candle_prover_evaluate	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 candle_prover_evaluate	ML code skipped: local   val ind_thm =     full_evaluate_ind     |> Q.SPECL [
 candle_prover_evaluate	ML code skipped: Resume evaluate_v_ok[Nil]:   rw [evaluate_def]   \\ first_as
 candle_prover_evaluate	ML code skipped: Resume evaluate_v_ok[Cons]:   rw [evaluate_def]   \\ gvs [Ca
@@ -4509,9 +4491,6 @@ candle_prover_evaluate	ML code skipped: Resume evaluate_v_ok[decs_Dexn]:   rw [e
 candle_prover_evaluate	ML code skipped: Resume evaluate_v_ok[decs_Dmod]:   rw [evaluate_decs_def]   
 candle_prover_evaluate	ML code skipped: Resume evaluate_v_ok[decs_Dlocal]:   rw [evaluate_decs_def] 
 candle_prover_evaluate	ML code skipped: Finalise evaluate_v_ok;
-candle_basis_evaluate	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-candle_basis_evaluate	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-candle_basis_evaluate	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 candle_basis_evaluate	derive simple_exp_simps: not a name
 candle_basis_evaluate	derive simple_dec_simps: not a name
 candle_basis_evaluate	ML code skipped: local   val ind_thm =     full_evaluate_ind     |> Q.SPECL [
@@ -4532,11 +4511,6 @@ candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[decs_Dexn]:   
 candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[decs_Dmod]:   rw [evaluate_decs_d
 candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[decs_Dlocal]:   rw [evaluate_decs
 candle_basis_evaluate	ML code skipped: Finalise evaluate_basis_v_ok;
-candle_prover_semantics	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-candle_prover_semantics	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-candle_prover_semantics	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
-candle_prover_semantics	the overload basis_env is dropped: expected ')' but found '|>' at 17
-candle_prover_semantics	the overload basis_state is dropped: expected ')' but found '|>' at 17
 candle_prover_semantics	ML code skipped: val _ = translation_extends "candle_kernelProg";
 candle_prover_semantics	Overload basis_env
 candle_prover_semantics	Overload basis_state
@@ -4876,15 +4850,6 @@ holLightConsistency	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\
 holLightConsistency	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+consts_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holLightConsistency	FILE_PATCH matches nothing: \(\\\(ctxt:holSyntax_update\s+list\)\.\s+\(\(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+types_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+ctxt,\(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+consts_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holLightConsistency	FILE_PATCH matches nothing: \(\\ctxt\.\s+set_of_list\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+\(\\upd\.\s+APPEND\s+\(axexts_of_upd\s+upd\)\s+\(conexts_of_upd\s+upd\)\)\s+ctxt\)\)\s+ctxt\)\)\s+thy
-repl_decs_allowed	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-repl_decs_allowed	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-repl_decs_allowed	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
-repl_check_and_tweak	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-repl_check_and_tweak	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-repl_check_and_tweak	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
-repl_init_types	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-repl_init_types	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-repl_init_types	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 repl_init_types	ML code skipped: val _ = cv_trans_deep_embedding EVAL repl_moduleProgTheory.r
 repl_init_types	ML code skipped: val _ = cv_auto_trans inferTheory.init_config_def;
 repl_init_types	ML code skipped: val eval_res_thm =   cv_eval “infertype_prog_inc (init_confi
@@ -4896,21 +4861,12 @@ repl_init_types	ML code skipped: val env = Decls_repl_prog |> concl |> rator |> 
 repl_init_types	ML code skipped: val _ = cv_trans locationTheory.unknown_loc_def
 repl_init_types	derive CommandLine_arguments_lemma: conv cv_eval
 repl_init_types	derive Repl_charsFrom_lemma: conv cv_eval
-repl_types	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-repl_types	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-repl_types	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 repl_types	ML code skipped: val ref_ok_tac =   fs[EVERY_MEM, FORALL_PROD] \\ rw[]   \\ f
-repl_init	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-repl_init	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-repl_init	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 repl_init	the overload repl_prog_env is dropped: expected ')' but found '|>' at 5
 repl_init	the overload repl_init_env is dropped: tokenize: '“Env _”)) |> rand);'
 repl_init	ML code skipped: val _ = (max_print_depth := 12);
 repl_init	ML code skipped: val th2 = Decls_repl_prog |> REWRITE_RULE [GSYM repl_prog_de
 repl_init	Overload repl_prog_env
-repl_init	repl_prog_st_def: the ML of its body: no th2
-repl_init	several_clauses cannot read the body: expected ')' but found '|>' at 34
-repl_init	Definition repl_prog_st_def: expected ')' but found '|>' at 34
 repl_init	ML code skipped: val th2 = REWRITE_RULE [GSYM repl_prog_st_def] th2;
 repl_init	Overload repl_init_env
 repl_init	derive CommandLine_arguments_lemma: '++helperLib.'
@@ -5431,9 +5387,9 @@ data_to_word_memoryProof	ML code skipped: val word_eq_ind = theorem "word_eq_ind
 data_to_word_memoryProof	ML code skipped: val list_copy_bwd_def = list_copy_bwd_def |> REWRITE_RULE [m
 data_to_word_memoryProof	ML code skipped: val list_copy_bwd_alias_def = list_copy_bwd_alias_def       
 data_to_word_memoryProof	ML code skipped: val memory_rel_copy_array_NONE_lemma =   memory_rel_RefByte_
-data_to_word_memoryProof	line 183 is 94 characters
-data_to_word_memoryProof	line 396 is 81 characters
-data_to_word_memoryProof	line 1954 is 81 characters
+data_to_word_memoryProof	line 182 is 94 characters
+data_to_word_memoryProof	line 395 is 81 characters
+data_to_word_memoryProof	line 1953 is 81 characters
 word_bignumProof	ML code skipped: val good_dimindex_def = miscTheory.good_dimindex_def; val en
 word_bignumProof	ML code skipped: val shift_def = backend_commonTheory.word_shift_def
 word_bignumProof	ML code skipped: val raw_eval_cases = eval_cases;
@@ -6610,11 +6566,8 @@ ag32_basis_ffiProof	Overload nxt
 ag32_basis_ffiProof	ML code skipped: val is_ag32_init_state_def = ag32_targetTheory.is_ag32_init_
 ag32_basis_ffiProof	ML code skipped: val ag32_ffi_get_arg_count_entrypoint_thm =     EVAL “ag32_f
 ag32_basis_ffiProof	ML code skipped: fun ffi_tac   ag32_ffi_interfer_xxx   ag32_ffi_xxx_code =   
-ag32_basis_ffiProof	line 448 is 85 characters
-ag32_basis_ffiProof	line 470 is 88 characters
-ag32BootstrapProof	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-ag32BootstrapProof	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-ag32BootstrapProof	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
+ag32_basis_ffiProof	line 449 is 85 characters
+ag32_basis_ffiProof	line 471 is 88 characters
 ag32BootstrapProof	Overload cake_config
 ag32BootstrapProof	ML code skipped: val cake_io_events_def = new_specification("cake_io_events_d
 ag32BootstrapProof	ML code skipped: val (cake_sem,cake_output) = cake_io_events_def |> SPEC_ALL 
@@ -6640,9 +6593,6 @@ arm8_targetProof	ML code skipped: val ext12 = ``(11 >< 0) : word64 -> word12`` v
 arm8_configProof	ML code skipped: val names_tac =   simp[tlookup_bij_iff] \\ EVAL_TAC   \\ REW
 arm8_configProof	ML code skipped: val is_arm8_machine_config_mc = arm8_init_ok |> concl |> des
 arm8_configProof	derive arm8_compile_correct: rule ADD_ASSUM/1
-arm8BootstrapProof	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-arm8BootstrapProof	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-arm8BootstrapProof	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 arm8BootstrapProof	ML code skipped: val cake_io_events_def = new_specification("cake_io_events_d
 arm8BootstrapProof	ML code skipped: val (cake_sem,cake_output) = cake_io_events_def |> SPEC_ALL 
 arm8BootstrapProof	ML code skipped: val compile_correct_applied =   MATCH_MP compile_correct_eva
@@ -6722,9 +6672,6 @@ x64_targetProof	ML code skipped: val print_tac = asmLib.print_tac "";
 x64_configProof	ML code skipped: val names_tac =   simp[tlookup_bij_iff] \\ EVAL_TAC   \\ REW
 x64_configProof	ML code skipped: val is_x64_machine_config_mc = x64_init_ok |> concl |> dest_
 x64_configProof	derive x64_compile_correct: rule ADD_ASSUM/1
-replProof	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-replProof	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-replProof	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 replProof	the overload repl_prog_env is dropped: expected ')' but found '|>' at 5
 replProof	the overload repl_init_env is dropped: tokenize: '“Env _”)) |> rand);'
 replProof	the overload eval_res_stamp is dropped: tokenize: '“TypeStamp _ _”)) |>'
@@ -6743,11 +6690,6 @@ source_cv	ML code skipped: val res = from_to_thm_for “:location$locn”; val r
 source_cv	ML code skipped: val res = from_to_thm_for “:('n, 'm) namespace$id”; val res 
 source_cv	ML code skipped: val res = from_to_thm_for “:ast$dec”;
 x64BootstrapProof	the overload ≉ is dropped: tokenize: '≈ b)'
-x64BootstrapProof	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-x64BootstrapProof	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-x64BootstrapProof	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
-x64BootstrapProof	the overload basis_env is dropped: expected ')' but found '|>' at 17
-x64BootstrapProof	the overload basis_state is dropped: expected ')' but found '|>' at 17
 x64BootstrapProof	the overload repl_prog_env is dropped: expected ')' but found '|>' at 5
 x64BootstrapProof	the overload repl_init_env is dropped: tokenize: '“Env _”)) |> rand);'
 x64BootstrapProof	ML code skipped: val cake_io_events_def = new_specification("cake_io_events_d
@@ -6764,9 +6706,6 @@ x64BootstrapProof	ML code skipped: local   fun cross [] xs = []     | cross (y::
 x64BootstrapProof	ML code skipped: val tac =   rewrite_tac [safe_dec_thm,EVERY_DEF,safe_dec'_de
 x64BootstrapProof	ML code skipped: val _ = print "Checking that no cheats were used in the proo
 x64BootstrapProof	line 3 is 80 characters
-x64_32BootstrapProof	the overload type_stamp_n is dropped: unparsed input at 33: ';'
-x64_32BootstrapProof	the overload term_stamp_n is dropped: unparsed input at 33: ';'
-x64_32BootstrapProof	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 x64_32BootstrapProof	ML code skipped: val cake_io_events_def = new_specification("cake_io_events_d
 x64_32BootstrapProof	ML code skipped: val (cake_sem,cake_output) = cake_io_events_def |> SPEC_ALL 
 x64_32BootstrapProof	ML code skipped: val compile_correct_applied =   MATCH_MP compile_correct_eva

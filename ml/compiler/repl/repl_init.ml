@@ -17,6 +17,7 @@ needs "basis/fsFFIProps.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
+needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfStore.ml";;
@@ -46,9 +47,13 @@ let _ = do_list hide_constant ["types"];;
 (* HOL4 repl_initScript.sml:20: the overload repl_prog_env, which the port
    expands *)
 
-(* PORT FAILED: Definition repl_prog_st_def: expected ')' but found '|>' at
-   34 *)
-(* HOL4 repl_initScript.sml:22-24: the definition *)
+(* repl_prog_st: HOL4 takes the state after the whole program of the REPL
+   from a theorem that ML code of the source makes; its value is a program
+   that the port leaves out *)
+cake_declare "repl_prog_st"
+  (let args,res = splitlist dest_fun_ty (type_of `basis_ffi`) in
+   itlist mk_fun_ty args
+     (mk_type("semanticPrimitives_state",snd(dest_type res))));;
 
 (* HOL4 repl_initScript.sml:26: ML code, not ported *)
 
@@ -71,6 +76,8 @@ let repl_rs_def = new_definition
 
 (* HOL4 repl_initScript.sml:45-47: the overload repl_init_env, which the
    port expands *)
+
+cake_declare "repl_init_env" `:(semanticPrimitives_v)sem_env`;;
 
 let repl_rs_thm = prove
  (`ALL (check_ref_types (FST repl_prog_types) repl_init_env) repl_rs`,

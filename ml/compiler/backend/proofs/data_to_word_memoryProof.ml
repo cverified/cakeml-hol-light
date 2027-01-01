@@ -13,7 +13,6 @@ needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
-needs "compiler/backend/clos_known.ml";;
 needs "compiler/backend/data_space.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/gc/copying_gc.ml";;
@@ -7494,12 +7493,12 @@ let memory_rel_do_build_const = prove
      good_dimindex (:'a) ==>
      (?m1.
        let nf = free + bytes_in_word * n2w (LENGTH ws) in
-       let adjust = word_cond_add c (clos_known_free - (curr:'a word)) in
+       let adjust = word_cond_add c (free - (curr:'a word)) in
          memory_rel c be ts1 refs1 (sp - LENGTH ws)
            (st |+ (NextFree,word_Word nf)) m1 dm (CONS (v,adjust w) vars)
              /\
-         data_to_word_memoryProof_store_list clos_known_free (MAP adjust
-           ws) m dm = SOME m1)`),
+         data_to_word_memoryProof_store_list free (MAP adjust ws) m dm =
+           SOME m1)`),
   CHEAT_TAC);;
 
 let read_word_def = new_definition

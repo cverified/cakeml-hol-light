@@ -9,6 +9,7 @@
   Translation of the functions in caml_parserScript.sml
  *)
 
+needs "candle/standard/monadic/holKernel.ml";;
 needs "compiler/bootstrap/translation/caml_lexProg.ml";;
 needs "compiler/parsing/ocaml/camlPEG.ml";;
 needs "compiler/parsing/ocaml/camlPtreeConversion.ml";;
@@ -143,6 +144,10 @@ let ptree_Expr_preconds = prove
 (* HOL4 caml_parserProgScript.sml:193: ML code, not ported *)
 
 (* HOL4 caml_parserProgScript.sml:195: ML code, not ported *)
+
+cake_declare "camlptreeconversion_partition_types_side"
+  (mk_fun_ty (type_of (rand (lhand (concl (SPEC_ALL
+     partition_types_def))))) bool_ty);;
 
 (* [local] *)
 let camlptreeconversion_partition_types_side = prove

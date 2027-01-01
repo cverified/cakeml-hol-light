@@ -186,9 +186,13 @@ let from_pancake64Prog_lem = prove
 
 (* HOL4 from_pancake64ProgScript.sml:185: ML code, not ported *)
 
+let from_pancake64Prog_pan_globals_compile_decs_ind_def = translator_ind
+  "from_pancake64Prog_pan_globals_compile_decs_ind"
+  [`:64`] pan_globals_compile_decs_ind;;
+
 (* pan_globals_compile_decs_ind[local] *)
 let from_pancake64Prog_pan_globals_compile_decs_ind = prove
- (`pan_globals_compile_decs_ind`,
+ (`from_pancake64Prog_pan_globals_compile_decs_ind`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake64ProgScript.sml:200: ML code, not ported *)
@@ -471,9 +475,14 @@ let from_pancake64Prog_FOLDR_eta = prove
 
 (* HOL4 from_pancake64ProgScript.sml:512-516: ML code, not ported *)
 
+let from_pancake64Prog_panptreeconversion_conv_arglist_ind_def =
+  translator_ind
+  "from_pancake64Prog_panptreeconversion_conv_arglist_ind"
+  [`:64`] conv_Exp_ind;;
+
 (* panptreeconversion_conv_arglist_ind[local] *)
 let from_pancake64Prog_panptreeconversion_conv_arglist_ind = prove
- (`panptreeconversion_conv_arglist_ind (:'b)`,
+ (`from_pancake64Prog_panptreeconversion_conv_arglist_ind (:'b)`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake64ProgScript.sml:535: ML code, not ported *)
@@ -494,9 +503,13 @@ let from_pancake64Prog_panptreeconversion_conv_arglist_ind = prove
 
 (* HOL4 from_pancake64ProgScript.sml:551: ML code, not ported *)
 
+let from_pancake64Prog_panptreeconversion_conv_prog_ind_def =
+  translator_ind "from_pancake64Prog_panptreeconversion_conv_prog_ind"
+  [`:64`] conv_Prog_ind;;
+
 (* conv_Prog_ind *)
 let from_pancake64Prog_conv_Prog_ind = prove
- (`panptreeconversion_conv_prog_ind`,
+ (`from_pancake64Prog_panptreeconversion_conv_prog_ind`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake64ProgScript.sml:566: ML code, not ported *)
@@ -513,9 +526,14 @@ let from_pancake64Prog_conv_Prog_ind = prove
 
 (* HOL4 from_pancake64ProgScript.sml:578: ML code, not ported *)
 
+let from_pancake64Prog_panptreeconversion_conv_topdeclist_ind_def =
+  translator_ind
+  "from_pancake64Prog_panptreeconversion_conv_topdeclist_ind"
+  [`:64`] conv_TopDecList_ind;;
+
 (* panptreeconversion_conv_topdeclist_ind[local] *)
 let from_pancake64Prog_panptreeconversion_conv_topdeclist_ind = prove
- (`panptreeconversion_conv_topdeclist_ind`,
+ (`from_pancake64Prog_panptreeconversion_conv_topdeclist_ind`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake64ProgScript.sml:593: ML code, not ported *)
@@ -528,9 +546,14 @@ let from_pancake64Prog_panptreeconversion_conv_topdeclist_ind = prove
 
 (* HOL4 from_pancake64ProgScript.sml:601: ML code, not ported *)
 
+let from_pancake64Prog_panptreeconversion_localise_prog_ind_def =
+  translator_ind
+  "from_pancake64Prog_panptreeconversion_localise_prog_ind"
+  [`:64`] localise_prog_ind;;
+
 (* panptreeconversion_localise_prog_ind[local] *)
 let from_pancake64Prog_panptreeconversion_localise_prog_ind = prove
- (`panptreeconversion_localise_prog_ind`,
+ (`from_pancake64Prog_panptreeconversion_localise_prog_ind`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake64ProgScript.sml:616: ML code, not ported *)

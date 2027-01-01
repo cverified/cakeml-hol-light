@@ -352,9 +352,9 @@ let in_funspace_abstract = prove
 
 (* HOL4 setSpecScript.sml:452-467: HOL4 computes this statement *)
 let axiom_of_choice = prove
- (`is_set_theory (mem:'U->'U->bool) ==> (!(x:'U). (!(a:'U). mem a x ==>
-  (?(b:'U). mem b a)) ==> (?(f:'U). !(a:'U). mem a x ==> mem (apply mem f a)
-  a))`,
+ (`is_set_theory (mem':'U->'U->bool) ==> (!(x:'U). (!(a:'U). mem' a x ==>
+  (?(b:'U). mem' b a)) ==> (?(f:'U). !(a:'U). mem' a x ==> mem' (apply mem' f
+  a) a))`,
   CHEAT_TAC);;
 
 (* HOL4 setSpecScript.sml:469-471: the ML values that the definitions below

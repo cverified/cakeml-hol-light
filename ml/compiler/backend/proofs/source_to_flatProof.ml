@@ -500,9 +500,8 @@ let sv_rel_weak = prove
 let s_rel = cake_inductive
   `(!genv s s'.
      ~(NULL (flatSem_state_refs s')) /\
-     ALL2 (semanticPrimitivesProps_sv_rel genv)
-       (semanticPrimitives_state_refs s) (TL (flatSem_state_refs s'))
-       /\ semanticPrimitives_state_clock
+     ALL2 (source_to_flatProof_sv_rel genv) (semanticPrimitives_state_refs
+       s) (TL (flatSem_state_refs s')) /\ semanticPrimitives_state_clock
      s = flatSem_state_clock s' /\ semanticPrimitives_state_ffi
      s = flatSem_state_ffi s' ==>
      source_to_flatProof_s_rel genv s s')`;;
@@ -780,7 +779,7 @@ let do_app_rec_help = prove
         (MAP
            (\(fn,n,e).
               (fn,
-               semanticPrimitives_Recclosure env_v_local'
+               flatSem_Recclosure env_v_local'
                  (compile_funs t
                     (source_to_flat_environment_v_fupd (K
                       (ITLIST (\(x,v) e. nsBind x v e)

@@ -151,7 +151,7 @@ let struct_info_FIELDS = define_record "struct_info"
 
 make_size "shape";;
 let MEM_IMP_shape_size = prove
- (`!shapes a. MEM a shapes ==> (shape_size a < 1 + list_size pan_shape_size
+ (`!shapes a. MEM a shapes ==> (shape_size a < 1 + list_size shape_size
   shapes)`,
   CHEAT_TAC);;
 

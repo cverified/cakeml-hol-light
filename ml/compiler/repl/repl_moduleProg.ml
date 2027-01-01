@@ -58,7 +58,6 @@ needs "basis/pure/mlstring.ml";;
 needs "candle/prover/candle_kernelProg.ml";;
 needs "candle/standard/ml_kernel/ml_hol_kernel_funsProg.ml";;
 needs "characteristic/cfApp.ml";;
-needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "lib/set_sep.ml";;
 needs "semantics/ffi/ffi.ml";;

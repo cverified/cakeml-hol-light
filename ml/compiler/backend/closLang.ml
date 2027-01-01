@@ -237,6 +237,7 @@ let has_install_def,has_install_ind = define_shaped_rec
    (has_install_list [] = F) /\
    (has_install_list (CONS x xs) = (has_install x \/ has_install_list xs))`;;
 
+make_size "clos_exp";;
 let exp1_size_lemma = prove
  (`!fns n x. MEM (n,x) fns ==> clos_exp_size x < list_size (pair_size (\x. x)
   clos_exp_size) fns`,

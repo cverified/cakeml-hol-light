@@ -523,7 +523,7 @@ let state_rel_IMP_test_zero = prove
  (`data_to_word_gcProof_state_rel c l1 l2 s (t:('a,'c,'ffi)wordSem_state) vs
   locs /\
     dataSem_get_var i (dataSem_state_locals s) = SOME (dataSem_Number n) ==>
-    (?w. dataSem_get_var (adjust_var i) t = SOME (word_Word w) /\ (w =
+    (?w. wordSem_get_var (adjust_var i) t = SOME (word_Word w) /\ (w =
       (n2w 0) <=> (n = (&0))))`,
   CHEAT_TAC);;
 

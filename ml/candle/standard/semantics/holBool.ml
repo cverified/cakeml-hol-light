@@ -253,87 +253,87 @@ let extends_is_bool_interpretation = prove
 
 (* HOL4 holBoolScript.sml:554-599: this statement as HOL4 prints it *)
 let termsem_implies = prove
- (`is_set_theory (mem:'U->'U->bool) ==>
+ (`is_set_theory (mem':'U->'U->bool) ==>
   (!(s:(mlstring,num)fmap#(mlstring,type)fmap) (i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U))
-  (p1:holSyntax_term) (p2:holSyntax_term). is_valuation0 mem (FST s) (FST i)
-  v /\ is_interpretation0 mem s i /\ is_std_type_assignment0 mem (FST i)
+  (p1:holSyntax_term) (p2:holSyntax_term). is_valuation0 mem' (FST s) (FST i)
+  v /\ is_interpretation0 mem' s i /\ is_std_type_assignment0 mem' (FST i)
   /\ holSyntax_term_ok s p1 /\ holSyntax_term_ok s p2 /\ typeof p1 =
   holSyntax_Tyapp (implode "bool") [] /\ typeof p2 = holSyntax_Tyapp (implode
-  "bool") [] /\ is_implies_sig (SND s) /\ is_implies_interpretation0 mem (SND
-  i) ==> termsem0 mem (SND s) i v (holSyntax_Comb (holSyntax_Comb
+  "bool") [] /\ is_implies_sig (SND s) /\ is_implies_interpretation0 mem'
+  (SND i) ==> termsem0 mem' (SND s) i v (holSyntax_Comb (holSyntax_Comb
   (holSyntax_Const (implode "==>") (holSyntax_Tyapp (implode "fun")
   [holSyntax_Tyapp (implode "bool") []; holSyntax_Tyapp (implode "fun")
   [holSyntax_Tyapp (implode "bool") []; holSyntax_Tyapp (implode "bool")
-  []]])) p1) p2) = boolean mem (termsem0 mem (SND s) i v p1 = setSpec_true
-  mem ==> termsem0 mem (SND s) i v p2 = setSpec_true mem))`,
+  []]])) p1) p2) = boolean mem' (termsem0 mem' (SND s) i v p1 = setSpec_true
+  mem' ==> termsem0 mem' (SND s) i v p2 = setSpec_true mem'))`,
   CHEAT_TAC);;
 
 (* HOL4 holBoolScript.sml:601-649: this statement as HOL4 prints it *)
 let termsem_forall = prove
- (`is_set_theory (mem:'U->'U->bool) ==>
+ (`is_set_theory (mem':'U->'U->bool) ==>
   (!(s:(mlstring,num)fmap#(mlstring,type)fmap) (i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U))
-  (f:mlstring) (y:type) (b:holSyntax_term). is_valuation0 mem (FST s) (FST i)
-  v /\ is_interpretation0 mem s i /\ is_std_interpretation0 mem i /\ type_ok
-  (FST s) y /\ holSyntax_term_ok s b /\ typeof b = holSyntax_Tyapp (implode
-  "bool") [] /\ is_forall_sig (SND s) /\ is_forall_interpretation0 mem (SND
-  i) ==> termsem0 mem (SND s) i v (holSyntax_Comb (holSyntax_Const (implode
-  "!") (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "fun") [y;
-  holSyntax_Tyapp (implode "bool") []]; holSyntax_Tyapp (implode "bool")
-  []])) (holSyntax_Abs (holSyntax_Var f y) b)) = boolean mem (!(x:'U). mem x
-  (typesem (FST i) (FST v) y) ==> termsem0 mem (SND s) i (FST v,UPDATE (f,y)
-  x (SND v)) b = setSpec_true mem))`,
+  (f:mlstring) (y:type) (b:holSyntax_term). is_valuation0 mem' (FST s) (FST
+  i) v /\ is_interpretation0 mem' s i /\ is_std_interpretation0 mem' i
+  /\ type_ok (FST s) y /\ holSyntax_term_ok s b /\ typeof b = holSyntax_Tyapp
+  (implode "bool") [] /\ is_forall_sig (SND s) /\ is_forall_interpretation0
+  mem' (SND i) ==> termsem0 mem' (SND s) i v (holSyntax_Comb (holSyntax_Const
+  (implode "!") (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode
+  "fun") [y; holSyntax_Tyapp (implode "bool") []]; holSyntax_Tyapp (implode
+  "bool") []])) (holSyntax_Abs (holSyntax_Var f y) b)) = boolean mem'
+  (!(x:'U). mem' x (typesem (FST i) (FST v) y) ==> termsem0 mem' (SND s) i
+  (FST v,UPDATE (f,y) x (SND v)) b = setSpec_true mem'))`,
   CHEAT_TAC);;
 
 (* HOL4 holBoolScript.sml:651-699: this statement as HOL4 prints it *)
 let termsem_exists = prove
- (`is_set_theory (mem:'U->'U->bool) ==>
+ (`is_set_theory (mem':'U->'U->bool) ==>
   (!(s:(mlstring,num)fmap#(mlstring,type)fmap) (i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U))
-  (f:mlstring) (y:type) (b:holSyntax_term). is_valuation0 mem (FST s) (FST i)
-  v /\ is_interpretation0 mem s i /\ is_std_interpretation0 mem i /\ type_ok
-  (FST s) y /\ holSyntax_term_ok s b /\ typeof b = holSyntax_Tyapp (implode
-  "bool") [] /\ is_exists_sig (SND s) /\ is_exists_interpretation0 mem (SND
-  i) ==> termsem0 mem (SND s) i v (holSyntax_Comb (holSyntax_Const (implode
-  "?") (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "fun") [y;
-  holSyntax_Tyapp (implode "bool") []]; holSyntax_Tyapp (implode "bool")
-  []])) (holSyntax_Abs (holSyntax_Var f y) b)) = boolean mem (?(x:'U). mem x
-  (typesem (FST i) (FST v) y) /\ termsem0 mem (SND s) i (FST v,UPDATE (f,y) x
-  (SND v)) b = setSpec_true mem))`,
+  (f:mlstring) (y:type) (b:holSyntax_term). is_valuation0 mem' (FST s) (FST
+  i) v /\ is_interpretation0 mem' s i /\ is_std_interpretation0 mem' i
+  /\ type_ok (FST s) y /\ holSyntax_term_ok s b /\ typeof b = holSyntax_Tyapp
+  (implode "bool") [] /\ is_exists_sig (SND s) /\ is_exists_interpretation0
+  mem' (SND i) ==> termsem0 mem' (SND s) i v (holSyntax_Comb (holSyntax_Const
+  (implode "?") (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode
+  "fun") [y; holSyntax_Tyapp (implode "bool") []]; holSyntax_Tyapp (implode
+  "bool") []])) (holSyntax_Abs (holSyntax_Var f y) b)) = boolean mem'
+  (?(x:'U). mem' x (typesem (FST i) (FST v) y) /\ termsem0 mem' (SND s) i
+  (FST v,UPDATE (f,y) x (SND v)) b = setSpec_true mem'))`,
   CHEAT_TAC);;
 
 (* HOL4 holBoolScript.sml:701-746: this statement as HOL4 prints it *)
 let termsem_and = prove
- (`is_set_theory (mem:'U->'U->bool) ==>
+ (`is_set_theory (mem':'U->'U->bool) ==>
   (!(s:(mlstring,num)fmap#(mlstring,type)fmap) (i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U))
-  (p1:holSyntax_term) (p2:holSyntax_term). is_valuation0 mem (FST s) (FST i)
-  v /\ is_interpretation0 mem s i /\ is_std_type_assignment0 mem (FST i)
+  (p1:holSyntax_term) (p2:holSyntax_term). is_valuation0 mem' (FST s) (FST i)
+  v /\ is_interpretation0 mem' s i /\ is_std_type_assignment0 mem' (FST i)
   /\ holSyntax_term_ok s p1 /\ holSyntax_term_ok s p2 /\ typeof p1 =
   holSyntax_Tyapp (implode "bool") [] /\ typeof p2 = holSyntax_Tyapp (implode
-  "bool") [] /\ is_and_sig (SND s) /\ is_and_interpretation0 mem (SND i) ==>
-  termsem0 mem (SND s) i v (holSyntax_Comb (holSyntax_Comb (holSyntax_Const
-  (implode [CHR 47; CHR 92]) (holSyntax_Tyapp (implode "fun")
+  "bool") [] /\ is_and_sig (SND s) /\ is_and_interpretation0 mem' (SND i) ==>
+  termsem0 mem' (SND s) i v (holSyntax_Comb (holSyntax_Comb (holSyntax_Const
+  (implode [CHR' 47; CHR' 92]) (holSyntax_Tyapp (implode "fun")
   [holSyntax_Tyapp (implode "bool") []; holSyntax_Tyapp (implode "fun")
   [holSyntax_Tyapp (implode "bool") []; holSyntax_Tyapp (implode "bool")
-  []]])) p1) p2) = boolean mem (termsem0 mem (SND s) i v p1 = setSpec_true
-  mem /\ termsem0 mem (SND s) i v p2 = setSpec_true mem))`,
+  []]])) p1) p2) = boolean mem' (termsem0 mem' (SND s) i v p1 = setSpec_true
+  mem' /\ termsem0 mem' (SND s) i v p2 = setSpec_true mem'))`,
   CHEAT_TAC);;
 
 (* HOL4 holBoolScript.sml:748-777: this statement as HOL4 prints it *)
 let termsem_not = prove
- (`is_set_theory (mem:'U->'U->bool) ==>
+ (`is_set_theory (mem':'U->'U->bool) ==>
   (!(s:(mlstring,num)fmap#(mlstring,type)fmap) (i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U))
-  (p1:holSyntax_term). is_valuation0 mem (FST s) (FST i) v
-  /\ is_interpretation0 mem s i /\ is_std_type_assignment0 mem (FST i)
+  (p1:holSyntax_term). is_valuation0 mem' (FST s) (FST i) v
+  /\ is_interpretation0 mem' s i /\ is_std_type_assignment0 mem' (FST i)
   /\ holSyntax_term_ok s p1 /\ typeof p1 = holSyntax_Tyapp (implode "bool")
-  [] /\ is_not_sig (SND s) /\ is_not_interpretation0 mem (SND i) ==> termsem0
-  mem (SND s) i v (holSyntax_Comb (holSyntax_Const (implode "~")
+  [] /\ is_not_sig (SND s) /\ is_not_interpretation0 mem' (SND i) ==>
+  termsem0 mem' (SND s) i v (holSyntax_Comb (holSyntax_Const (implode "~")
   (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "bool") [];
-  holSyntax_Tyapp (implode "bool") []])) p1) = boolean mem (~(termsem0 mem
-  (SND s) i v p1 = setSpec_true mem)))`,
+  holSyntax_Tyapp (implode "bool") []])) p1) = boolean mem' (~(termsem0 mem'
+  (SND s) i v p1 = setSpec_true mem')))`,
   CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)

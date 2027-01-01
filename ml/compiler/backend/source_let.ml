@@ -78,6 +78,7 @@ let lift_lets_def,lift_lets_ind = define_guess
          | _ -> SOME (REVERSE sofar,d))
      | SOME (d1,d2) -> lift_lets (CONS d1 sofar) d2`;;
 
+make_size "dec";;
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 let source_let_compile_decs_def,source_let_compile_decs_ind = define_wf

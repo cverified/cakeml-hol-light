@@ -186,6 +186,10 @@ let from_pancake32Prog_lem = prove
 
 (* HOL4 from_pancake32ProgScript.sml:181: ML code, not ported *)
 
+let pan_globals_compile_decs_ind_def = translator_ind
+  "pan_globals_compile_decs_ind"
+  [`:32`] pan_globals_compile_decs_ind;;
+
 (* [local] *)
 let pan_globals_compile_decs_ind = prove
  (`pan_globals_compile_decs_ind`,
@@ -472,6 +476,10 @@ let FOLDR_eta = prove
    time hol2deep ``(Panop i [(BaseAddr :32 panLang$exp); i'])``
 *)
 
+let panptreeconversion_conv_arglist_ind_def = translator_ind
+  "panptreeconversion_conv_arglist_ind"
+  [`:32`] conv_Exp_ind;;
+
 (* [local] *)
 let panptreeconversion_conv_arglist_ind = prove
  (`panptreeconversion_conv_arglist_ind (:'b)`,
@@ -495,6 +503,10 @@ let panptreeconversion_conv_arglist_ind = prove
 
 (* HOL4 from_pancake32ProgScript.sml:550: ML code, not ported *)
 
+let panptreeconversion_conv_prog_ind_def = translator_ind
+  "panptreeconversion_conv_prog_ind"
+  [`:32`] conv_Prog_ind;;
+
 let conv_Prog_ind = prove
  (`panptreeconversion_conv_prog_ind`,
   CHEAT_TAC);;
@@ -513,6 +525,10 @@ let conv_Prog_ind = prove
 
 (* HOL4 from_pancake32ProgScript.sml:577: ML code, not ported *)
 
+let panptreeconversion_conv_topdeclist_ind_def = translator_ind
+  "panptreeconversion_conv_topdeclist_ind"
+  [`:32`] conv_TopDecList_ind;;
+
 (* [local] *)
 let panptreeconversion_conv_topdeclist_ind = prove
  (`panptreeconversion_conv_topdeclist_ind`,
@@ -527,6 +543,10 @@ let panptreeconversion_conv_topdeclist_ind = prove
 (* HOL4 from_pancake32ProgScript.sml:598: ML code, not ported *)
 
 (* HOL4 from_pancake32ProgScript.sml:600: ML code, not ported *)
+
+let panptreeconversion_localise_prog_ind_def = translator_ind
+  "panptreeconversion_localise_prog_ind"
+  [`:32`] localise_prog_ind;;
 
 (* [local] *)
 let panptreeconversion_localise_prog_ind = prove

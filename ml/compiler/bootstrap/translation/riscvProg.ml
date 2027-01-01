@@ -105,7 +105,7 @@ let riscvProg_v2w_rw = prove
 
 (* [local] *)
 let notw2w = prove
- (`!a. ~(w2w a) = (--(n2w 1) ?? (w2w a))`,
+ (`!a. word_not (w2w a) = (--(n2w 1) ?? (w2w a))`,
   CHEAT_TAC);;
 
 (* HOL4 riscvProgScript.sml:182: ML code, not ported *)

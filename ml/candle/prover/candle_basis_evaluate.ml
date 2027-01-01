@@ -26,7 +26,6 @@ needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/namespaceProps.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
-needs "semantics/typeSystem.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "candle_basis_evaluate"
@@ -93,39 +92,18 @@ let simple_pat_def = new_definition
    | _ -> F`;;
 add_simp simple_pat_def;;
 
-(* HOL4 candle_basis_evaluateScript.sml:64-71: this definition as HOL4
-   prints it *)
 let simple_dec_def = new_definition
-  `simple_dec = every_dec (\(d:dec). (match d with Dlet l p v21 -> (match
-  v21 with ast_Raise v94 -> candle_basis_evaluate_simple_exp (ast_Raise v94)
-  /\ simple_pat p | ast_Handle v95 v96 -> candle_basis_evaluate_simple_exp
-  (ast_Handle v95 v96) /\ simple_pat p | ast_Lit v97 ->
-  candle_basis_evaluate_simple_exp (ast_Lit v97) /\ simple_pat p | ast_Con
-  v98 v99 -> candle_basis_evaluate_simple_exp (ast_Con v98 v99)
-  /\ simple_pat p | ast_Var v100 -> candle_basis_evaluate_simple_exp
-  (ast_Var v100) /\ simple_pat p | ast_Fun n x -> simple_pat p | ast_App
-  v103 v104 -> candle_basis_evaluate_simple_exp (ast_App v103 v104)
-  /\ simple_pat p | ast_Log v105 v106 v107 ->
-  candle_basis_evaluate_simple_exp (ast_Log v105 v106 v107) /\ simple_pat p
-  | ast_If v108 v109 v110 -> candle_basis_evaluate_simple_exp (ast_If v108
-  v109 v110) /\ simple_pat p | ast_Mat v111 v112 ->
-  candle_basis_evaluate_simple_exp (ast_Mat v111 v112) /\ simple_pat p |
-  ast_Let v113 v114 v115 -> candle_basis_evaluate_simple_exp (ast_Let v113
-  v114 v115) /\ simple_pat p | ast_Letrec v116 v117 ->
-  candle_basis_evaluate_simple_exp (ast_Letrec v116 v117) /\ simple_pat p |
-  ast_Tannot v118 v119 -> candle_basis_evaluate_simple_exp (ast_Tannot v118
-  v119) /\ simple_pat p | ast_Lannot v120 v121 ->
-  candle_basis_evaluate_simple_exp (ast_Lannot v120 v121) /\ simple_pat p) |
-  Dletrec l' f -> T | Dtype v24 v25 -> T | Dtabbrev v26 v27 v28 v29 -> T |
-  Dexn v30 v31 v32 -> T | Dmod v33 v34 -> T | Dlocal v35 v36 -> T | Denv v37
-  -> T))`;;
+  `simple_dec = every_dec (\d.
+       match d with
+         Dlet l p (ast_Fun n x) -> simple_pat p
+       | Dlet l p x -> candle_basis_evaluate_simple_exp x /\ simple_pat p
+       | Dletrec l f -> T
+       | _ -> T)`;;
 
-(* HOL4 candle_basis_evaluateScript.sml:73-79: this statement as HOL4 prints
-   it *)
 let simple_dec_Dlet = prove
- (`simple_dec (Dlet (l:locs) (p:ast_pat) (x:ast_exp)) <=> ((?(n:mlstring)
-  (e:ast_exp). x = ast_Fun n e) \/ candle_basis_evaluate_simple_exp x)
-  /\ simple_pat p`,
+ (`simple_dec (Dlet l p x) <=>
+     ((?n e. x = ast_Fun n e) \/ candle_basis_evaluate_simple_exp x)
+       /\ simple_pat p`,
   CHEAT_TAC);;
 add_simp simple_dec_Dlet;;
 

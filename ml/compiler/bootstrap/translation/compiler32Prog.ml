@@ -19,6 +19,7 @@ needs "candle/standard/monadic/holKernel.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
+needs "compiler/backend/backend.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/export.ml";;
 needs "compiler/bootstrap/translation/ag32Prog.ml";;
@@ -103,6 +104,9 @@ let max_heap_limit_32_thm = prove
 (* HOL4 compiler32ProgScript.sml:142: ML code, not ported *)
 
 (* HOL4 compiler32ProgScript.sml:144-147: ML code, not ported *)
+
+cake_declare "backend_passes_to_bvi_all_side"
+  `:backend_config->ast_dec list->bool`;;
 
 (* [local] *)
 let backend_passes_to_bvi_all_side = prove

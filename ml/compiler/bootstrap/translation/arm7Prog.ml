@@ -52,7 +52,7 @@ let v2w_rw = prove
 
 (* [local] *)
 let notw = prove
- (`!a. ~a = (--(n2w 1) ?? a)`,
+ (`!a. word_not a = (--(n2w 1) ?? a)`,
   CHEAT_TAC);;
 
 (* [local] *)

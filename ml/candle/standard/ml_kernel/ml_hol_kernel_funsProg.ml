@@ -213,20 +213,24 @@ add_simp call_variant_def;;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:260: ML code, not ported *)
 
-(* HOL4 ml_hol_kernel_funsProgScript.sml:262-281: this definition as HOL4
-   prints it *)
-let type_compare_def = define_cases
-  `(type_compare (t1:type) (t2:type) = (match (t1,t2) with (v2,v11) ->
-    (match v2 with holSyntax_Tyvar x1 -> (match v11 with holSyntax_Tyvar x2
-    -> mlstring_compare x1 x2 | holSyntax_Tyapp v6 v7 -> LESS) |
-    holSyntax_Tyapp x1' a1 -> (match v11 with holSyntax_Tyvar v8 -> GREATER
-    | holSyntax_Tyapp x2' a2 -> (match mlstring_compare x1' x2' with LESS
-    -> LESS | EQUAL -> type_list_compare a1 a2 | GREATER -> GREATER))))) /\
-   (type_list_compare (ts1:type list) (ts2:type list) = (match (ts1,ts2)
-    with (v,v1) -> (match v with [] -> (match v1 with [] -> EQUAL | (CONS
-    t2 ts2) -> LESS) | (CONS t1 ts1') -> (match v1 with [] -> GREATER |
-    (CONS t2' ts2') -> (match type_compare t1 t2' with LESS -> LESS |
-    EQUAL -> type_list_compare ts1' ts2' | GREATER -> GREATER)))))`;;
+let type_compare_def,type_compare_ind = define_guess
+  `(type_compare t1 t2 =
+         match (t1,t2) with (holSyntax_Tyvar x1,holSyntax_Tyvar x2) ->
+             mlstring_compare x1 x2
+         | (holSyntax_Tyvar x1,holSyntax_Tyapp _ _) -> LESS
+         | (holSyntax_Tyapp x1 a1,holSyntax_Tyvar _) -> GREATER
+         | (holSyntax_Tyapp x1 a1,holSyntax_Tyapp x2 a2) ->
+             (match mlstring_compare x1 x2 with EQUAL -> type_list_compare
+                 a1 a2
+             | other -> other)) /\
+   (type_list_compare ts1 ts2 =
+         match (ts1,ts2) with ([],[]) -> EQUAL
+         | ([],CONS t2 ts2) -> LESS
+         | (CONS t1 ts1,[]) -> GREATER
+         | (CONS t1 ts1,CONS t2 ts2) ->
+             (match type_compare t1 t2 with EQUAL -> type_list_compare ts1
+                 ts2
+              | other -> other))`;;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:283-293: a theorem that HOL4 states
    as the value of an ML expression: type_cmp_thm *)
@@ -250,26 +254,41 @@ let ml_hol_kernel_funsProg_type_cmp_ind = prove
   list). P1 v0 v1)`,
   CHEAT_TAC);;
 
-(* HOL4 ml_hol_kernel_funsProgScript.sml:300-335: this definition as HOL4
-   prints it *)
-let term_compare_def = new_definition
-  `term_compare (t1:holSyntax_term) (t2:holSyntax_term) = (match (t1,t2)
-  with (v,v1) -> (match v with holSyntax_Var x1 ty1 -> (match v1 with
-  holSyntax_Var x2 ty2 -> (match mlstring_compare x1 x2 with LESS -> LESS |
-  EQUAL -> type_cmp ty1 ty2 | GREATER -> GREATER) | holSyntax_Const v52 v53
-  -> LESS | holSyntax_Comb v54 v55 -> LESS | holSyntax_Abs v56 v57 -> LESS)
-  | holSyntax_Const x1' ty1' -> (match v1 with holSyntax_Var v66 v67 ->
-  GREATER | holSyntax_Const x2' ty2' -> (match mlstring_compare x1' x2' with
-  LESS -> LESS | EQUAL -> type_cmp ty1' ty2' | GREATER -> GREATER) |
-  holSyntax_Comb v70 v71 -> LESS | holSyntax_Abs v72 v73 -> LESS) |
-  holSyntax_Comb s1 t1' -> (match v1 with holSyntax_Var v82 v83 -> GREATER |
-  holSyntax_Const v84 v85 -> GREATER | holSyntax_Comb s2 t2' -> (match
-  term_compare s1 s2 with LESS -> LESS | EQUAL -> term_compare t1' t2' |
-  GREATER -> GREATER) | holSyntax_Abs v88 v89 -> LESS) | holSyntax_Abs s1'
-  t1' -> (match v1 with holSyntax_Var v98 v99 -> GREATER | holSyntax_Const
-  v100 v101 -> GREATER | holSyntax_Comb v102 v103 -> GREATER | holSyntax_Abs
-  s2' t2' -> (match term_compare s1' s2' with LESS -> LESS | EQUAL ->
-  term_compare t1' t2' | GREATER -> GREATER))))`;;
+let term_compare_def,term_compare_ind = define_guess
+  `term_compare t1 t2 =
+      match (t1,t2) with
+        (holSyntax_Var x1 ty1,holSyntax_Var x2 ty2) ->
+          (match mlstring_compare x1 x2 with
+             LESS -> LESS
+           | EQUAL -> type_cmp ty1 ty2
+           | GREATER -> GREATER)
+      | (holSyntax_Var x1 ty1,holSyntax_Const v52 v53) -> LESS
+      | (holSyntax_Var x1 ty1,holSyntax_Comb v54 v55) -> LESS
+      | (holSyntax_Var x1 ty1,holSyntax_Abs v56 v57) -> LESS
+      | (holSyntax_Const x1' ty1',holSyntax_Var v66 v67) -> GREATER
+      | (holSyntax_Const x1' ty1',holSyntax_Const x2' ty2') ->
+          (match mlstring_compare x1' x2' with
+             LESS -> LESS
+           | EQUAL -> type_cmp ty1' ty2'
+           | GREATER -> GREATER)
+      | (holSyntax_Const x1' ty1',holSyntax_Comb v70 v71) -> LESS
+      | (holSyntax_Const x1' ty1',holSyntax_Abs v72 v73) -> LESS
+      | (holSyntax_Comb s1 t1,holSyntax_Var v82 v83) -> GREATER
+      | (holSyntax_Comb s1 t1,holSyntax_Const v84 v85) -> GREATER
+      | (holSyntax_Comb s1 t1,holSyntax_Comb s2 t2) ->
+          (match term_compare s1 s2 with
+             LESS -> LESS
+           | EQUAL -> term_compare t1 t2
+           | GREATER -> GREATER)
+      | (holSyntax_Comb s1 t1,holSyntax_Abs v88 v89) -> LESS
+      | (holSyntax_Abs s1' t1',holSyntax_Var v98 v99) -> GREATER
+      | (holSyntax_Abs s1' t1',holSyntax_Const v100 v101) -> GREATER
+      | (holSyntax_Abs s1' t1',holSyntax_Comb v102 v103) -> GREATER
+      | (holSyntax_Abs s1' t1',holSyntax_Abs s2' t2') ->
+          (match term_compare s1' s2' with
+            LESS -> LESS
+          | EQUAL -> term_compare t1' t2'
+          | GREATER -> GREATER)`;;
 
 (* term_cmp_thm[local] *)
 let ml_hol_kernel_funsProg_term_cmp_thm = prove
@@ -796,7 +815,7 @@ let abs_v_thm = prove
  (`ArrowP F (HOL_STORE,(p:('ffi->(mlstring,ffi)fmap)#(mlstring
   list#(mlstring->(8 word) list->(8 word) list->ffi->(ffi
   cfHeapsBase_ffi_result) option)) list)) (PURE TERM_TYPE) (ArrowM F
-  (HOL_STORE,p) (PURE THM_TYPE) (MONAD THM_TYPE HOL_EXN_TYPE)) abs abs_1_v`,
+  (HOL_STORE,p) (PURE THM_TYPE) (MONAD THM_TYPE HOL_EXN_TYPE)) ABS abs_1_v`,
   CHEAT_TAC);;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:505: ML code, not ported *)

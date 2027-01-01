@@ -1861,9 +1861,10 @@ let kernel_perms_def = new_definition
    the port expands *)
 
 let kernel_ctors_def = new_definition
-  `kernel_ctors = type_ctors_set UNION
-                  term_ctors_set UNION
-                  thm_ctors_set`;;
+  `kernel_ctors = ({(implode "Tyvar"),(implode "Tyapp")}) UNION
+                  ({(implode "Var"),(implode "Const"),(implode
+                    "Comb"),(implode "Abs")}) UNION
+                  ({(implode "Sequent")})`;;
 
 (* HOL4 candle_kernel_valsScript.sml:155-156: ML code, not ported *)
 
@@ -1875,7 +1876,7 @@ let kernel_ctors_def = new_definition
    the port expands *)
 
 let kernel_types_def = new_definition
-  `kernel_types = ({type_stamp_n,term_stamp_n,thm_stamp_n}:num->bool)`;;
+  `kernel_types = ({21,22,23}:num->bool)`;;
 
 let inferred = cake_inductive
   `((!ctxt f.
@@ -1923,21 +1924,19 @@ let ok_event_def = new_definition
 
 let TYPE_TYPE_HEAD_def = new_definition
   `TYPE_TYPE_HEAD v <=>
-     (?s vs. v = semanticPrimitives_Conv (SOME (TypeStamp s type_stamp_n))
-       vs /\
-            s IN type_ctors_set)`;;
+     (?s vs. v = semanticPrimitives_Conv (SOME (TypeStamp s 21)) vs /\
+            s IN ({(implode "Tyvar"),(implode "Tyapp")}))`;;
 
 let TERM_TYPE_HEAD_def = new_definition
   `TERM_TYPE_HEAD v <=>
-     (?s vs. v = semanticPrimitives_Conv (SOME (TypeStamp s term_stamp_n))
-       vs /\
-            s IN term_ctors_set)`;;
+     (?s vs. v = semanticPrimitives_Conv (SOME (TypeStamp s 22)) vs /\
+            s IN ({(implode "Var"),(implode "Const"),(implode
+              "Comb"),(implode "Abs")}))`;;
 
 let THM_TYPE_HEAD_def = new_definition
   `THM_TYPE_HEAD v <=>
-     (?s vs. v = semanticPrimitives_Conv (SOME (TypeStamp s thm_stamp_n)) vs
-       /\
-            s IN thm_ctors_set)`;;
+     (?s vs. v = semanticPrimitives_Conv (SOME (TypeStamp s 23)) vs /\
+            s IN ({(implode "Sequent")}))`;;
 
 (* [allow_rebind] *)
 let candle_kernel_vals_THM_TYPE_HEAD_def = SIMP_RULE [] THM_TYPE_HEAD_def;;
@@ -1999,14 +1998,11 @@ let do_opapp_clos = prove
    env = env1 /\ e = e1`,
   CHEAT_TAC);;
 
-(* HOL4 candle_kernel_valsScript.sml:348-353: this statement as HOL4 prints
-   it *)
 let do_partial_app_clos = prove
- (`do_partial_app (semanticPrimitives_Closure (env:semanticPrimitives_v
-  sem_env) (v:mlstring) (ast_Fun (n:mlstring) (e:ast_exp)))
-  (argv:semanticPrimitives_v) = SOME (g:semanticPrimitives_v) <=>
-  semanticPrimitives_Closure (sem_env_v_fupd (K (nsBind v argv (sem_env_v
-  env))) env) n e = g`,
+ (`do_partial_app (semanticPrimitives_Closure env v (ast_Fun n e)) argv = SOME
+  g <=>
+   semanticPrimitives_Closure (sem_env_v_fupd (K (nsBind v argv (sem_env_v
+     env))) env) n e = g`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -2052,9 +2048,9 @@ let evaluate_ty_check = prove
             (ast_Pcon (SOME (Short (implode "Tyapp"))) [ast_Pvar a3;
               ast_Pvar a4],ast_Con NONE [])]) ee] = (s',res) /\
    nsLookup (sem_env_c env) (Short (implode "Tyvar")) = SOME (1,TypeStamp
-     (implode "Tyvar") type_stamp_n) /\
+     (implode "Tyvar") 21) /\
    nsLookup (sem_env_c env) (Short (implode "Tyapp")) = SOME (2,TypeStamp
-     (implode "Tyapp") type_stamp_n) /\
+     (implode "Tyapp") 21) /\
    nsLookup (sem_env_v env) (Short v) = SOME w ==>
    (?k. s' = (semanticPrimitives_state_clock_fupd (K k) (s:'a
      semanticPrimitives_state)) /\
@@ -2079,13 +2075,13 @@ let evaluate_tm_check = prove
             (ast_Pcon (SOME (Short (implode "Abs"))) [ast_Pvar a7; ast_Pvar
               a8],ast_Con NONE [])]) ee] = (s',res) /\
    nsLookup (sem_env_c env) (Short (implode "Var")) = SOME (2,TypeStamp
-     (implode "Var") term_stamp_n) /\
+     (implode "Var") 22) /\
    nsLookup (sem_env_c env) (Short (implode "Const")) = SOME (2,TypeStamp
-     (implode "Const") term_stamp_n) /\
+     (implode "Const") 22) /\
    nsLookup (sem_env_c env) (Short (implode "Comb")) = SOME (2,TypeStamp
-     (implode "Comb") term_stamp_n) /\
+     (implode "Comb") 22) /\
    nsLookup (sem_env_c env) (Short (implode "Abs")) = SOME (2,TypeStamp
-     (implode "Abs") term_stamp_n) /\
+     (implode "Abs") 22) /\
    nsLookup (sem_env_v env) (Short v) = SOME w ==>
    (?k. s' = (semanticPrimitives_state_clock_fupd (K k) (s:'a
      semanticPrimitives_state)) /\
@@ -2105,7 +2101,7 @@ let evaluate_thm_check = prove
            ast_Pvar a2],ast_Con NONE [])]) ee] =
      (s',res) /\
    nsLookup (sem_env_c env) (Short (implode "Sequent")) = SOME (2,TypeStamp
-     (implode "Sequent") thm_stamp_n) /\
+     (implode "Sequent") 23) /\
    nsLookup (sem_env_v env) (Short v) = SOME w ==>
    (?k. s' = (semanticPrimitives_state_clock_fupd (K k) (s:'a
      semanticPrimitives_state)) /\ (res = Rerr (Rabort Rtype_error) \/
@@ -2138,7 +2134,7 @@ let evaluate_mat_thm = prove
         [(ast_Pcon (SOME (Short (implode "Sequent"))) [ast_Pvar a1; ast_Pvar
           a2],ee)]] = (s',res) /\
    nsLookup (sem_env_c env) (Short (implode "Sequent")) = SOME (2,TypeStamp
-     (implode "Sequent") thm_stamp_n) /\
+     (implode "Sequent") 23) /\
    nsLookup (sem_env_v env) (Short v) = SOME w ==>
    (?k. s' = (semanticPrimitives_state_clock_fupd (K k) (s:'a
      semanticPrimitives_state)) /\

@@ -380,6 +380,7 @@ let cb_to_bvi_def,cb_to_bvi_ind = define_rec
          let args' = MAP (\n. bvi_Var n) args in
            bvi_Call ts (SOME loc) args' NONE)`;;
 
+make_size "bvi_exp";;
 (* [local] *)
 let bvi_to_cb_aux_size_lemma = prove
  (`(!n loc tag exp bs sum'.

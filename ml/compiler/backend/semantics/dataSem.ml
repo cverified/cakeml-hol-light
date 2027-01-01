@@ -2,7 +2,7 @@
 (*  dataSem: ported from HOL4's
     compiler/backend/semantics/dataSemScript.sml
     A definition theory, with 73 definitions, 5 datatypes and 16
-    theorems.  Needed by 12 files of the port.  *)
+    theorems.  Needed by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -259,6 +259,7 @@ let allowed_op_def = new_definition
   `allowed_op op _ = (~(op = clos_Install) /\ (!t i. ~(op = clos_MemOp
   (clos_MutCons t i))))`;;
 
+make_size "dataSem_v";;
 (* the termination relation is not in the HOL4 source; this one is
    what the port found for it *)
 let dataSem_v_to_list_def,dataSem_v_to_list_ind = define_wf

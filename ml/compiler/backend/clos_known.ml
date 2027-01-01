@@ -2,7 +2,7 @@
 (*  clos_known: ported from HOL4's
     compiler/backend/clos_knownScript.sml
     A definition theory, with 29 definitions, 4 datatypes and 12
-    theorems.  Needed by 14 files of the port.  *)
+    theorems.  Needed by 13 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -78,6 +78,7 @@ let get_size_sc_def = new_definition
      let n = get_size_sc_aux (limit' + 1) [e] in
        if n = 0 then NONE else SOME ((limit' + 1) - n)`;;
 
+make_size "clos_exp";;
 (* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
    tra, mlstring and (mlstring list); xs is (exp list) and (_)list, which one
    quotation cannot typecheck *)

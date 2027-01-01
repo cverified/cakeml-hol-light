@@ -9,12 +9,12 @@
   Translate the alternative s-expression parser.
 *)
 
+needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "compiler/bootstrap/translation/decodeProg.ml";;
 needs "compiler/parsing/fromSexp.ml";;
 needs "compiler/parsing/lexer_impl.ml";;
 needs "lib/ASCIInumbers.ml";;
-needs "lib/integer_word.ml";;
 needs "lib/peg.ml";;
 needs "lib/simpleSexp.ml";;
 needs "lib/simpleSexpPEG.ml";;
@@ -95,6 +95,9 @@ let lemma2 = prove
 (* HOL4 sexp_parserProgScript.sml:172: ML code, not ported *)
 
 (* HOL4 sexp_parserProgScript.sml:174-176: ML code, not ported *)
+
+let decode_control_ind_def = translator_ind "decode_control_ind"
+  [] decode_control_ind;;
 
 (* [local] *)
 let decode_control_ind = prove
@@ -189,7 +192,7 @@ let print_sexp_alt_def,print_sexp_alt_ind = define_guess
   `print_sexp_alt s =
      match s with
        SX_SYM s -> s
-     | SX_NUM n -> explode (integer_word_toString n)
+     | SX_NUM n -> explode (num_to_str n)
      | SX_STR s -> APPEND (APPEND "\"" (IMPLODE (escape_string s))) "\""
      | s ->
       (let (ls,n) = strip_dot s in
@@ -207,7 +210,7 @@ let strip_dot_EQ_NILSOME = prove
   CHEAT_TAC);;
 
 let toString_toString_explode = prove
- (`integer_word_toString n = explode (integer_word_toString (n:num))`,
+ (`num_to_dec_string n = explode (num_to_str (n:num))`,
   CHEAT_TAC);;
 
 let print_sexp_alt_thm = prove

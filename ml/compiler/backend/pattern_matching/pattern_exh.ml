@@ -170,6 +170,7 @@ let ctor_inter_def = new_definition
    | (xs,NONE) -> xs
    | (SOME xs,SOME ys) -> SOME (ctor_keep xs ys)`;;
 
+make_size "pattern_semantics_pat";;
 (* the termination relation is not in the HOL4 source; this one is
    what the port found for it *)
 let col_ctors_def,col_ctors_ind = define_wf

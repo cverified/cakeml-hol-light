@@ -2,7 +2,7 @@
 (*  panStatic: ported from HOL4's
     pancake/panStaticScript.sml
     A definition theory, with 50 definitions, 14 datatypes and no
-    theorems.  Needed by compiler.ml and replProof.ml.  *)
+    theorems.  Needed by compiler.ml.  *)
 (* ======================================================== *)
 
 (*

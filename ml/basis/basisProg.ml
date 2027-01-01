@@ -19,7 +19,6 @@ needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlprettyprinter.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfApp.ml";;
-needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "lib/set_sep.ml";;
 needs "misc/misc.ml";;

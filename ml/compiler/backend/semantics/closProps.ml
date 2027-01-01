@@ -410,6 +410,7 @@ let every_Fn_vs_SOME_APPEND = prove
   CHEAT_TAC);;
 add_simp every_Fn_vs_SOME_APPEND;;
 
+make_size "clos_exp";;
 (* exp3_size *)
 let closProps_exp3_size = prove
  (`list_size clos_exp_size xs = LENGTH xs + SUM (MAP clos_exp_size xs)`,

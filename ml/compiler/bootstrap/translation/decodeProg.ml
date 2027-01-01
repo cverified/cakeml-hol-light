@@ -99,6 +99,8 @@ let option_dec'_eq_OPTION_MAP = prove
 
 (* HOL4 decodeProgScript.sml:208-210: ML code, not ported *)
 
+cake_declare "bvi_exp_dec'_ind" `:bool`;;
+
 (* [local] *)
 let bvi_exp_dec'_ind = prove
  (`bvi_exp_dec'_ind`,
@@ -115,6 +117,8 @@ let pair_dec'_eq = prove
   CHEAT_TAC);;
 
 (* HOL4 decodeProgScript.sml:238-242: ML code, not ported *)
+
+cake_declare "closlang_exp_dec'_ind" `:bool`;;
 
 (* [local] *)
 let closlang_exp_dec'_ind = prove

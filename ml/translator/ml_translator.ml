@@ -403,8 +403,8 @@ let EqualityType_at_eq_Case_rearranged = prove
 
 (* HOL4 ml_translatorScript.sml:487-493: this statement as HOL4 prints it *)
 let EqualityType_def_rearranged = prove
- (`EqualityType (abs:'a->semanticPrimitives_v->bool) <=> (!(x:'a) (y:'a)
-  (vx:semanticPrimitives_v) (vy:semanticPrimitives_v). abs x vx /\ abs y vy
+ (`EqualityType (abs':'a->semanticPrimitives_v->bool) <=> (!(x:'a) (y:'a)
+  (vx:semanticPrimitives_v) (vy:semanticPrimitives_v). abs' x vx /\ abs' y vy
   ==> (x = y ==> vx = vy ==> no_closures vx) /\ (vx = vy <=> x = y)
   /\ types_match vx vy)`,
   CHEAT_TAC);;
@@ -2094,6 +2094,7 @@ let ALL_DISTINCT_MAP_FST_ASHADOW = prove
 
 (* size lemmas *)
 
+make_size "semanticPrimitives_v";;
 (* [local] *)
 let v1_size = prove
  (`!vs v. (MEM v vs ==> semanticPrimitives_v_size v < list_size

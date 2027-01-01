@@ -32,8 +32,8 @@ let _ = cake_theory "caml_parser"
 let run_lexer_def = new_definition
   `run_lexer inp =
      let toks = caml_lex_lexer_fun inp in let
-         errs = MAP SND (FILTER (\(peg_tok,locs). peg_tok =
-           caml_lex_LexErrorT) toks) in if NULL errs then
+         errs = MAP SND (FILTER (\(tok',locs). tok' = caml_lex_LexErrorT)
+           toks) in if NULL errs then
        camlPtreeConversion_return toks
      else camlPtreeConversion_fail errs`;;
 

@@ -172,8 +172,8 @@ let cexp2term_from_cv = prove
 
 let const_list_imp_cexp_consts_ok = prove
  (`!eqs cv.
-     ALL (\(p1,p2). MEM (p1,p2) (MAP (\(f,n,r). (f,LENGTH n)) eqs)) ((\ctxt.
-       FLAT (MAP consts_of_upd ctxt)) cv) ==>
+     ALL (\(p1,p2). MEM (p1,p2) (MAP (\(f,n,r). (f,LENGTH n)) eqs))
+       (compute_const_list cv) ==>
      cexp_consts_ok eqs cv`,
   CHEAT_TAC);;
 

@@ -2,8 +2,7 @@
 (*  decProg: ported from HOL4's
     compiler/bootstrap/translation/decProgScript.sml
     A definition theory, with no definitions, 1 datatype and 4
-    theorems.  Needed by arm8Prog.ml, to_closProg.ml,
-    to_flatProg.ml, to_word32Prog.ml and to_word64Prog.ml.  *)
+    theorems.  Needed by to_flatProg.ml.  *)
 (* ======================================================== *)
 
 (*

@@ -2647,8 +2647,8 @@ let evaluate_const_inst = prove
 
 (* [local] *)
 let evaluate_const_inst_clock = prove
- (`wordSem_evaluate ((\r w. stack_Inst (asm_Const r w)) k
-  i,wordSem_state_clock_fupd (K clk) t) =
+ (`stackSem_evaluate ((\r w. stack_Inst (asm_Const r w)) k
+  i,stackSem_state_clock_fupd (K clk) t) =
    (I ## (\t. wordSem_state_clock_fupd (K clk) t)) (wordSem_evaluate ((\r
      w. stack_Inst (asm_Const r w)) k i,t))`,
   CHEAT_TAC);;
@@ -3254,7 +3254,7 @@ let word_to_stack_compile_lab_pres = prove
      MAP FST p = (CONS raise_stub_location (CONS
        word_store_consts_stub_location (MAP FST prog))) /\
      ALL (\(n,p).
-       let labs = wordConvs_extract_labels p in
+       let labs = stackProps_extract_labels p in
        ALL (\(l1,l2). l1 = n /\ ~(l2 = 0) /\ ~(l2 = 1)) labs /\
        ALL_DISTINCT labs) p)`,
   CHEAT_TAC);;

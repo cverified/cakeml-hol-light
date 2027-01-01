@@ -21,6 +21,7 @@ needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "candle/syntax-lib/holSyntaxLib.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/regexp_compiler.ml";;
+needs "semantics/typeSystem.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -225,19 +226,19 @@ let compile_to_ce_def = new_definition
 let build_funs_def = new_definition
   `build_funs eqs = Vector ((MAP (compile_to_ce eqs) eqs):ce list)`;;
 
-(* HOL4 compute_execScript.sml:222-225: this definition as HOL4 prints it *)
-let cv2term_def = define_cases
-  `(cv2term (compute_exec_Num (n:num)) = holSyntax_Comb (holSyntax_Const
-    (implode "Cexp_num") (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp
-    (implode "num") []; holSyntax_Tyapp (implode "cval") []]))
-    (holSyntax_Comb (holSyntax_Const (implode "NUMERAL") (holSyntax_Tyapp
-    (implode "fun") [holSyntax_Tyapp (implode "num") []; holSyntax_Tyapp
-    (implode "num") []])) (num2bit n))) /\
-   (cv2term (compute_exec_Pair (p:compute_exec_cv) (q:compute_exec_cv)) =
-    holSyntax_Comb (holSyntax_Comb (holSyntax_Const (implode "Cexp_pair")
-    (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "cval") [];
-    holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "cval") [];
-    holSyntax_Tyapp (implode "cval") []]])) (cv2term p)) (cv2term q))`;;
+let cv2term_def,cv2term_ind = define_guess
+  `(cv2term ((compute_exec_Num n):compute_exec_cv) = (\tm. holSyntax_Comb
+    (holSyntax_Const (implode "Cexp_num") ((\s t. holSyntax_Tyapp (implode
+    "fun") [s; t]) compute_syntax_Num (holSyntax_Tyapp (implode "cval")
+    []))) tm) ((\tm. holSyntax_Comb (holSyntax_Const (implode "NUMERAL")
+    ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) compute_syntax_Num
+    compute_syntax_Num)) tm) (num2bit n))) /\
+   (cv2term (compute_exec_Pair p q) = (\t1 t2. holSyntax_Comb
+    (holSyntax_Comb (holSyntax_Const (implode "Cexp_pair") ((\s t.
+    holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp (implode
+    "cval") []) ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
+    (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp (implode
+    "cval") [])))) t1) t2) (cv2term p) (cv2term q))`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

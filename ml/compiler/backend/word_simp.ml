@@ -303,10 +303,10 @@ let const_fp_loop_def,const_fp_loop_ind = define_wf
      | word_Call ret dest args handler ->
        (match ret with NONE -> (word_simp_SmartSeq (drop_consts cs args)
          (word_Call ret dest args handler),
-                    filter_v is_gc_const cs)
+                    sptree_filter_v is_gc_const cs)
          | SOME (n,names,ret_handler,l1,l2) ->
            (if handler = NONE then
-              (let cs' = (\n l. ITLIST sptree_delete n l) n (filter_v
+              (let cs' = (\n l. ITLIST sptree_delete n l) n (sptree_filter_v
                 is_gc_const (inter cs (all_names names))) in
                let (ret_handler',cs'') = const_fp_loop ret_handler cs' in
                  (word_simp_SmartSeq (drop_consts cs args)
@@ -320,13 +320,13 @@ let const_fp_loop_def,const_fp_loop_ind = define_wf
      | word_LocValue v x3 -> (word_LocValue v x3,sptree_delete v cs)
      | word_Alloc n names ->
        (word_simp_SmartSeq (drop_consts cs [n]) (word_Alloc n
-         names),filter_v is_gc_const (inter cs (all_names names)))
+         names),sptree_filter_v is_gc_const (inter cs (all_names names)))
      | word_StoreConsts a b c d ws -> (word_StoreConsts a b c d
        ws,sptree_delete a (sptree_delete b (sptree_delete c (sptree_delete d
        cs))))
      | word_Install r1 r2 r3 r4 names ->
        (word_simp_SmartSeq (drop_consts cs [r1; r2; r3; r4])
-         (word_Install r1 r2 r3 r4 names),sptree_delete r1 (filter_v
+         (word_Install r1 r2 r3 r4 names),sptree_delete r1 (sptree_filter_v
            is_gc_const (inter cs (all_names names))))
      | word_Store e v ->
        (word_Store (const_fp_exp e cs) v,cs)

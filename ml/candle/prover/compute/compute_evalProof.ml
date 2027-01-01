@@ -159,15 +159,13 @@ let num2bit_dest_numeral = prove
        (num2bit y) x)`,
   CHEAT_TAC);;
 
-(* HOL4 compute_evalProofScript.sml:254-284: this statement as HOL4 prints
-   it *)
 let cexp2term_dest_numeral_opt = prove
- (`dest_numeral_opt (x:holSyntax_term) = SOME (y:num) /\ compute_thy_ok
-  (thy:((mlstring,num)fmap#(mlstring,type)fmap)#(holSyntax_term->bool)) ==>
-  (|-) (thy,[]) ((===) (cexp2term (compute_syntax_Num y)) (holSyntax_Comb
-  (holSyntax_Const (implode "Cexp_num") (holSyntax_Tyapp (implode "fun")
-  [holSyntax_Tyapp (implode "num") []; holSyntax_Tyapp (implode "cval") []]))
-  x))`,
+ (`dest_numeral_opt x = SOME y /\
+   compute_thy_ok thy ==> (|-) (thy,[]) ((===) (cexp2term
+     (compute_syntax_Num y)) ((\tm. holSyntax_Comb (holSyntax_Const (implode
+     "Cexp_num") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
+     (holSyntax_Tyapp (implode "num") []) (holSyntax_Tyapp (implode "cval")
+     []))) tm) x))`,
   CHEAT_TAC);;
 
 let dest_cexp_thm = prove
@@ -207,7 +205,7 @@ let closed_subst' = prove
 let VSUBST_FOLDL_Comb_push = prove
  (`!tms t.
      FOLDL holSyntax_Comb (VSUBST is t) (MAP (VSUBST is) tms) =
-     VSUBST is (FOLDL (holSyntax_Comb:holSyntax_term) t tms)`,
+     VSUBST is (FOLDL holSyntax_Comb t tms)`,
   CHEAT_TAC);;
 
 let VSUBST_bop2term = prove

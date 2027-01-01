@@ -139,7 +139,7 @@ let to_type_TS_def = define_cases
 let check_ref_types_TS_def = new_definition
   `check_ref_types_TS types' (env:semanticPrimitives_v sem_env) (name',ty,loc)
   <=>
-     nsLookup (sem_env_v types') name' = SOME (0,Tapp [to_type_TS ty]
+     nsLookup (type_env_v types') name' = SOME (0,Tapp [to_type_TS ty]
        Tref_num) /\
      nsLookup (sem_env_v env) name' = SOME (semanticPrimitives_Loc T loc)`;;
 

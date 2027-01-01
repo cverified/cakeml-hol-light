@@ -16,7 +16,6 @@ needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/word_alloc.ml";;
 needs "compiler/backend/word_inst.ml";;
 needs "compiler/backend/word_simp.ml";;
-needs "compiler/bootstrap/translation/decProg.ml";;
 needs "compiler/bootstrap/translation/printingProg.ml";;
 needs "lib/integer_word.ml";;
 needs "translator/ml_translator.ml";;
@@ -123,10 +122,10 @@ let to_word64Prog_i2w_eq_n2w_lemma = prove
 
 (* assign_rw[local] *)
 let to_word64Prog_assign_rw = prove
- (`(i < 0 ==> n2w ((decProg_Tyapp (implode "num") []) (4 * (0 - i))) = n2w
-  ((decProg_Tyapp (implode "num") []) (abs (4 * (0 - i))))) /\
-   (~(i < 0) ==> n2w ((decProg_Tyapp (implode "num") []) (4 * i)) = n2w
-     ((decProg_Tyapp (implode "num") []) (abs (4 * i))))`,
+ (`(i < 0 ==> n2w (num_of_int ((&4) * ((&0) - i))) = n2w (num_of_int (abs ((&4)
+  * ((&0) - i))))) /\
+   (~(i < 0) ==> n2w (num_of_int ((&4) * i)) = n2w (num_of_int (abs ((&4)
+     * i))))`,
   CHEAT_TAC);;
 
 (* TODO: word_mul should maybe target a real op ?
@@ -138,9 +137,8 @@ let to_word64Prog_assign_rw = prove
 (* Smallnum_alt[local] *)
 let to_word64Prog_Smallnum_alt = prove
  (`Smallnum i =
-   if i < (&0) then (n2w 0) - n2w ((decProg_Tyapp (implode "num") []) (abs
-     ((&4) * ((&0) - i))))
-            else n2w ((decProg_Tyapp (implode "num") []) (abs ((&4) * i)))`,
+   if i < (&0) then (n2w 0) - n2w (num_of_int (abs ((&4) * ((&0) - i))))
+            else n2w (num_of_int (abs ((&4) * i)))`,
   CHEAT_TAC);;
 
 (* HOL4 to_word64ProgScript.sml:161-162: ML code, not ported *)
@@ -249,9 +247,13 @@ let to_word64Prog_lemma = prove
 
 (* HOL4 to_word64ProgScript.sml:331-332: ML code, not ported *)
 
+let to_word64Prog_word_cse_word_cse_ind_def = translator_ind
+  "to_word64Prog_word_cse_word_cse_ind"
+  [`:64`] word_cse_ind;;
+
 (* word_cse_ind[local] *)
 let to_word64Prog_word_cse_ind = prove
- (`word_cse_word_cse_ind`,
+ (`to_word64Prog_word_cse_word_cse_ind`,
   CHEAT_TAC);;
 (* HOL4 to_word64ProgScript.sml:345: ML code, not ported *)
 
@@ -261,9 +263,13 @@ let to_word64Prog_word_cse_ind = prove
 
 (* HOL4 to_word64ProgScript.sml:351: ML code, not ported *)
 
+let to_word64Prog_misc_anub_ind_def = translator_ind
+  "to_word64Prog_misc_anub_ind"
+  [] anub_ind;;
+
 (* misc_anub_ind[local] *)
 let to_word64Prog_misc_anub_ind = prove
- (`misc_anub_ind (:'a) (:'b)`,
+ (`to_word64Prog_misc_anub_ind (:'a) (:'b)`,
   CHEAT_TAC);;
 
 (* HOL4 to_word64ProgScript.sml:366: ML code, not ported *)
@@ -313,9 +319,13 @@ let to_word64Prog_word_msb_rw = prove
 
 (* HOL4 to_word64ProgScript.sml:430-432: ML code, not ported *)
 
+let to_word64Prog_word_inst_inst_select_exp_ind_def = translator_ind
+  "to_word64Prog_word_inst_inst_select_exp_ind"
+  [`:64`] inst_select_exp_ind;;
+
 (* inst_select_exp_ind[local] *)
 let to_word64Prog_inst_select_exp_ind = prove
- (`word_inst_inst_select_exp_ind`,
+ (`to_word64Prog_word_inst_inst_select_exp_ind`,
   CHEAT_TAC);;
 
 (* HOL4 to_word64ProgScript.sml:460: ML code, not ported *)

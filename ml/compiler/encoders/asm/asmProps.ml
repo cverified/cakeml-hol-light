@@ -182,30 +182,31 @@ let sym_target_state_rel = prove
 (* HOL4 asmPropsScript.sml:197-205: ML code, not ported *)
 (* HOL4 asmPropsScript.sml:206-207: HOL4 computes this statement *)
 let asserts_eval = prove
- (`(asserts 0 (next:num->'a->'a) (s:'a) (P:'a->bool) (Q:'a->bool) <=> Q (next
-  0 s)) /\ (asserts 1 next s P Q <=> (let ms' = next 1 s in P ms' /\ asserts
-  0 next ms' P Q)) /\ (asserts 2 next s P Q <=> (let ms' = next 2 s in P ms'
-  /\ asserts 1 next ms' P Q)) /\ (asserts 3 next s P Q <=> (let ms' = next 3
-  s in P ms' /\ asserts 2 next ms' P Q)) /\ (asserts 4 next s P Q <=> (let
-  ms' = next 4 s in P ms' /\ asserts 3 next ms' P Q)) /\ (asserts 5 next s P
-  Q <=> (let ms' = next 5 s in P ms' /\ asserts 4 next ms' P Q)) /\ (asserts
-  6 next s P Q <=> (let ms' = next 6 s in P ms' /\ asserts 5 next ms' P Q))
-  /\ (asserts 7 next s P Q <=> (let ms' = next 7 s in P ms' /\ asserts 6 next
-  ms' P Q)) /\ (asserts 8 next s P Q <=> (let ms' = next 8 s in P ms'
-  /\ asserts 7 next ms' P Q)) /\ (asserts 9 next s P Q <=> (let ms' = next 9
-  s in P ms' /\ asserts 8 next ms' P Q)) /\ (asserts 10 next s P Q <=> (let
-  ms' = next 10 s in P ms' /\ asserts 9 next ms' P Q)) /\ (asserts 11 next s
-  P Q <=> (let ms' = next 11 s in P ms' /\ asserts 10 next ms' P Q))
-  /\ (asserts 12 next s P Q <=> (let ms' = next 12 s in P ms' /\ asserts 11
-  next ms' P Q)) /\ (asserts 13 next s P Q <=> (let ms' = next 13 s in P ms'
-  /\ asserts 12 next ms' P Q)) /\ (asserts 14 next s P Q <=> (let ms' = next
-  14 s in P ms' /\ asserts 13 next ms' P Q)) /\ (asserts 15 next s P Q <=>
-  (let ms' = next 15 s in P ms' /\ asserts 14 next ms' P Q)) /\ (asserts 16
-  next s P Q <=> (let ms' = next 16 s in P ms' /\ asserts 15 next ms' P Q))
-  /\ (asserts 17 next s P Q <=> (let ms' = next 17 s in P ms' /\ asserts 16
-  next ms' P Q)) /\ (asserts 18 next s P Q <=> (let ms' = next 18 s in P ms'
-  /\ asserts 17 next ms' P Q)) /\ (asserts 19 next s P Q <=> (let ms' = next
-  19 s in P ms' /\ asserts 18 next ms' P Q))`,
+ (`(asserts 0 (next':num->'a->'a) (s:'a) (P:'a->bool) (Q:'a->bool) <=> Q
+  (next' 0 s)) /\ (asserts 1 next' s P Q <=> (let ms' = next' 1 s in P ms'
+  /\ asserts 0 next' ms' P Q)) /\ (asserts 2 next' s P Q <=> (let ms' = next'
+  2 s in P ms' /\ asserts 1 next' ms' P Q)) /\ (asserts 3 next' s P Q <=>
+  (let ms' = next' 3 s in P ms' /\ asserts 2 next' ms' P Q)) /\ (asserts 4
+  next' s P Q <=> (let ms' = next' 4 s in P ms' /\ asserts 3 next' ms' P Q))
+  /\ (asserts 5 next' s P Q <=> (let ms' = next' 5 s in P ms' /\ asserts 4
+  next' ms' P Q)) /\ (asserts 6 next' s P Q <=> (let ms' = next' 6 s in P ms'
+  /\ asserts 5 next' ms' P Q)) /\ (asserts 7 next' s P Q <=> (let ms' = next'
+  7 s in P ms' /\ asserts 6 next' ms' P Q)) /\ (asserts 8 next' s P Q <=>
+  (let ms' = next' 8 s in P ms' /\ asserts 7 next' ms' P Q)) /\ (asserts 9
+  next' s P Q <=> (let ms' = next' 9 s in P ms' /\ asserts 8 next' ms' P Q))
+  /\ (asserts 10 next' s P Q <=> (let ms' = next' 10 s in P ms' /\ asserts 9
+  next' ms' P Q)) /\ (asserts 11 next' s P Q <=> (let ms' = next' 11 s in P
+  ms' /\ asserts 10 next' ms' P Q)) /\ (asserts 12 next' s P Q <=> (let ms' =
+  next' 12 s in P ms' /\ asserts 11 next' ms' P Q)) /\ (asserts 13 next' s P
+  Q <=> (let ms' = next' 13 s in P ms' /\ asserts 12 next' ms' P Q))
+  /\ (asserts 14 next' s P Q <=> (let ms' = next' 14 s in P ms' /\ asserts 13
+  next' ms' P Q)) /\ (asserts 15 next' s P Q <=> (let ms' = next' 15 s in P
+  ms' /\ asserts 14 next' ms' P Q)) /\ (asserts 16 next' s P Q <=> (let ms' =
+  next' 16 s in P ms' /\ asserts 15 next' ms' P Q)) /\ (asserts 17 next' s P
+  Q <=> (let ms' = next' 17 s in P ms' /\ asserts 16 next' ms' P Q))
+  /\ (asserts 18 next' s P Q <=> (let ms' = next' 18 s in P ms' /\ asserts 17
+  next' ms' P Q)) /\ (asserts 19 next' s P Q <=> (let ms' = next' 19 s in P
+  ms' /\ asserts 18 next' ms' P Q))`,
   CHEAT_TAC);;
 
 let asserts_IMP_FOLDR_COUNT_LIST = prove

@@ -430,6 +430,7 @@ let source_to_display_dec_def,source_to_display_dec_ind = assume_definition_rec
 
 (* flatLang *)
 
+make_size "flat_pat";;
 (* [local] *)
 let MEM_pat_size = prove
  (`!pats a. MEM a (pats:flat_pat list) ==> flat_pat_size a < list_size

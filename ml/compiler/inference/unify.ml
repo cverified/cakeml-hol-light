@@ -616,6 +616,7 @@ let kcocl_thm = prove
 
 new_type_abbrev("kcockont",`:(infer_t list) list`);;
 
+make_size "infer_t";;
 (* the termination relation is not in the HOL4 source; this one is
    what the port found for it *)
 let apply_kcockont_def,apply_kcockont_ind = define_wf

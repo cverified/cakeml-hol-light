@@ -1232,7 +1232,7 @@ let stack_names_get_code_labels = prove
 (* stack_remove *)
 (* get_code_labels_comp[local] *)
 let stack_to_labProof_get_code_labels_comp = prove
- (`!a b c p. stackProps_get_code_labels (data_to_word_comp a b c p) SUBSET
+ (`!a b c p. stackProps_get_code_labels (stack_remove_comp a b c p) SUBSET
   (stack_err_lab,0) INSERT stackProps_get_code_labels p`,
   CHEAT_TAC);;
 

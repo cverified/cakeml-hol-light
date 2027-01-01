@@ -284,10 +284,11 @@ let const_enc_aux_def = new_specification ["const_enc_aux"] (prove
   const_enc_aux' (ConstCons v03 v1) = Tree 0 [num_enc' v03; Tree 0
   (const_enc_aux_list v1)]) /\ (!(v02:int). const_enc_aux' (ConstInt v02) =
   Tree 1 [int_enc' v02]) /\ (!(v01:mlstring). const_enc_aux' (ConstStr v01) =
-  Tree 2 [mlstring_enc' v01]) /\ (!(v0:64 word). const_enc_aux' (ConstWord64
-  v0) = Tree 3 [word64_enc' v0]) /\ const_enc_aux_list [] = [] /\ (!(h:const)
-  (t:const list). const_enc_aux_list (CONS h t) = CONS (const_enc_aux' h)
-  (const_enc_aux_list t))`,
+  Tree 2 [backend_enc_dec_mlstring_enc' v01]) /\ (!(v0:64 word).
+  const_enc_aux' (ConstWord64 v0) = Tree 3 [word64_enc' v0])
+  /\ const_enc_aux_list [] = [] /\ (!(h:const) (t:const list).
+  const_enc_aux_list (CONS h t) = CONS (const_enc_aux' h) (const_enc_aux_list
+  t))`,
   CHEAT_TAC));;
 
 (* HOL4 backend_cvScript.sml:292-295: the definition *)
@@ -425,18 +426,18 @@ let closLang_exp_enc_aux_def = new_specification
   closLang_exp_enc_aux' v22; Tree 0 (closLang_exp_enc_aux_list v32)])
   /\ (!(v4:clos_exp) (v31:num) (v21:(num list) option) (v11:num option)
   (v02:mlstring). closLang_exp_enc_aux' (clos_Fn v02 v11 v21 v31 v4) = Tree 8
-  [mlstring_enc' v02; option_enc' num_enc' v11; option_enc' (list_enc'
-  num_enc') v21; num_enc' v31; closLang_exp_enc_aux' v4]) /\ (!(v4:clos_exp)
-  (v3:(num#clos_exp) list) (v21:(num list) option) (v11:num option)
-  (v01:mlstring list). closLang_exp_enc_aux' (clos_Letrec v01 v11 v21 v3 v4)
-  = Tree 9 [Tree 0 (MAP mlstring_enc' v01); option_enc' num_enc' v11;
-  option_enc' (list_enc' num_enc') v21; Tree 0 (closLang_exp_enc_aux_list1
-  v3); closLang_exp_enc_aux' v4]) /\ (!(v2:clos_exp list) (v1:clos_op)
-  (v0:tra). closLang_exp_enc_aux' (clos_Op v0 v1 v2) = Tree 10
-  [backend_common_tra_enc' v0; closLang_op_enc' v1; Tree 0
-  (closLang_exp_enc_aux_list v2)]) /\ closLang_exp_enc_aux_list [] = []
-  /\ (!(t1:clos_exp list) (h:clos_exp). closLang_exp_enc_aux_list (CONS h t1)
-  = CONS (closLang_exp_enc_aux' h) (closLang_exp_enc_aux_list t1))
+  [backend_enc_dec_mlstring_enc' v02; option_enc' num_enc' v11; option_enc'
+  (list_enc' num_enc') v21; num_enc' v31; closLang_exp_enc_aux' v4])
+  /\ (!(v4:clos_exp) (v3:(num#clos_exp) list) (v21:(num list) option)
+  (v11:num option) (v01:mlstring list). closLang_exp_enc_aux' (clos_Letrec
+  v01 v11 v21 v3 v4) = Tree 9 [Tree 0 (MAP backend_enc_dec_mlstring_enc'
+  v01); option_enc' num_enc' v11; option_enc' (list_enc' num_enc') v21; Tree
+  0 (closLang_exp_enc_aux_list1 v3); closLang_exp_enc_aux' v4])
+  /\ (!(v2:clos_exp list) (v1:clos_op) (v0:tra). closLang_exp_enc_aux'
+  (clos_Op v0 v1 v2) = Tree 10 [backend_common_tra_enc' v0; closLang_op_enc'
+  v1; Tree 0 (closLang_exp_enc_aux_list v2)]) /\ closLang_exp_enc_aux_list []
+  = [] /\ (!(t1:clos_exp list) (h:clos_exp). closLang_exp_enc_aux_list (CONS
+  h t1) = CONS (closLang_exp_enc_aux' h) (closLang_exp_enc_aux_list t1))
   /\ closLang_exp_enc_aux_list1 [] = [] /\ (!(t:(num#clos_exp) list)
   (p_2:clos_exp) (p_1:num). closLang_exp_enc_aux_list1 (CONS (p_1,p_2) t) =
   CONS (Tree 0 [num_enc' p_1; closLang_exp_enc_aux' p_2])
@@ -629,11 +630,11 @@ let apply_colour'_eq = prove
   (total_colour colour o FST) ls) (MAP (total_colour colour o SND) ls))
   /\ apply_colour' colour (word_Inst (i:'a asm_inst)) = word_Inst
   (apply_colour_inst' colour i) /\ apply_colour' colour (word_Assign
-  (num:num) (exp:'a word_exp)) = word_Assign (total_colour colour num)
-  (apply_colour_exp' colour exp) /\ apply_colour' colour (word_Get num
-  (store:store_name)) = word_Get (total_colour colour num) store
-  /\ apply_colour' colour (word_Store exp num) = word_Store
-  (apply_colour_exp' colour exp) (total_colour colour num) /\ apply_colour'
+  (num':num) (exp:'a word_exp)) = word_Assign (total_colour colour num')
+  (apply_colour_exp' colour exp) /\ apply_colour' colour (word_Get num'
+  (store:store_name)) = word_Get (total_colour colour num') store
+  /\ apply_colour' colour (word_Store exp num') = word_Store
+  (apply_colour_exp' colour exp) (total_colour colour num') /\ apply_colour'
   colour (word_Call (ret:(num list#(1 spt#1 spt)#'a word_prog#num#num)
   option) (dest:num option) (args:num list) (h:(num#'a word_prog#num#num)
   option)) = (let ret' = (match ret with NONE -> NONE | SOME v7 -> (match v7
@@ -663,13 +664,13 @@ let apply_colour'_eq = prove
   colour ptr1) (total_colour colour len1) (total_colour colour ptr2)
   (total_colour colour len2) (apply_nummaps_key' colour numset)
   /\ apply_colour' colour (word_LocValue (r:num) l1) = word_LocValue
-  (total_colour colour r) l1 /\ apply_colour' colour (word_Alloc num numset)
-  = word_Alloc (total_colour colour num) (apply_nummaps_key' colour numset)
+  (total_colour colour r) l1 /\ apply_colour' colour (word_Alloc num' numset)
+  = word_Alloc (total_colour colour num') (apply_nummaps_key' colour numset)
   /\ apply_colour' colour (word_StoreConsts (a:num) (b1:num) (c:num) (d:num)
   (ws:(bool#'a word) list)) = word_StoreConsts (total_colour colour a)
   (total_colour colour b1) (total_colour colour c) (total_colour colour d) ws
-  /\ apply_colour' colour (word_Raise num) = word_Raise (total_colour colour
-  num) /\ apply_colour' colour (word_Return (num1:num) (nums:num list)) =
+  /\ apply_colour' colour (word_Raise num') = word_Raise (total_colour colour
+  num') /\ apply_colour' colour (word_Return (num1:num) (nums:num list)) =
   word_Return (total_colour colour num1) (MAP (total_colour colour) nums)
   /\ apply_colour' colour word_Tick = word_Tick /\ apply_colour' colour
   (word_Set (n:store_name) exp) = word_Set n (apply_colour_exp' colour exp)
@@ -691,7 +692,7 @@ let apply_colour_inst'_eq = prove
   (asm_Binop (bop:asm_binop) (r1:num) (r2:num) (ri:'a asm_reg_imm))) =
   asm_Arith (asm_Binop bop (total_colour colour r1) (total_colour colour r2)
   (apply_colour_imm' colour ri)) /\ apply_colour_inst' colour (asm_Arith
-  (asm_Shift (shift:ast_shift) r1 r2 ri)) = asm_Arith (asm_Shift shift
+  (asm_Shift (shift':ast_shift) r1 r2 ri)) = asm_Arith (asm_Shift shift'
   (total_colour colour r1) (total_colour colour r2) (apply_colour_imm' colour
   ri)) /\ apply_colour_inst' colour (asm_Arith (asm_Div r1 r2 (r3:num))) =
   asm_Arith (asm_Div (total_colour colour r1) (total_colour colour r2)
@@ -771,8 +772,8 @@ let apply_colour_nummaps_key'_eq = prove
   CHEAT_TAC);;
 (* HOL4 backend_cvScript.sml:585-588: HOL4 computes this statement *)
 let apply_colour_exp'_eq = prove
- (`apply_colour_exp' (colour:num spt) (word_Var (num:num)) = word_Var
-  (total_colour colour num) /\ apply_colour_exp' colour (word_Load (exp:'a
+ (`apply_colour_exp' (colour:num spt) (word_Var (num':num)) = word_Var
+  (total_colour colour num') /\ apply_colour_exp' colour (word_Load (exp:'a
   word_exp)) = word_Load (apply_colour_exp' colour exp) /\ apply_colour_exp'
   colour (word_Op (wop:asm_binop) (ls:('a word_exp) list)) = word_Op wop
   (apply_colour_exp'_list colour ls) /\ apply_colour_exp' colour (word_Shift
@@ -810,7 +811,7 @@ let every_stack_var'_eq = prove
   v8 with (v9,v10) -> (match v10 with (v11,v12) -> every_name' m v9
   /\ every_stack_var' m v11 /\ (match h with NONE -> T | SOME v1 -> (match v1
   with (v2,v3) -> (match v3 with (v4,v5) -> every_stack_var' m v4))))))))
-  /\ (every_stack_var' m (word_Alloc (num:num) (numset:1 spt#1 spt)) <=>
+  /\ (every_stack_var' m (word_Alloc (num':num) (numset:1 spt#1 spt)) <=>
   every_name' m numset) /\ (every_stack_var' m (word_MustTerminate (s1:'a
   word_prog)) <=> every_stack_var' m s1) /\ (every_stack_var' m (word_Seq s1
   (s2:'a word_prog)) <=> every_stack_var' m s1 /\ every_stack_var' m s2)

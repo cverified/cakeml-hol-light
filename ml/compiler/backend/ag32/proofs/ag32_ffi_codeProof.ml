@@ -115,8 +115,8 @@ let ag32_ffi_read_num_written_code_thm = prove
  (`~(ag32_state_R
    s (n2w 3) IN
    {ag32_state_PC s + n2w k | k | k DIV 4 < LENGTH
-     ag32_ffi_read_num_written_code}) /\ ~((\(w:word32). (((31 >< 2) w):30
-     word):word32) (w2w (n2w stdin_offset:23 word)) IN
+     ag32_ffi_read_num_written_code}) /\ ~((\(w:word32). ((((31 >< 2) w):30
+     word) @@ ((n2w 0):2 word)):word32) (w2w (n2w stdin_offset:23 word)) IN
       {ag32_state_PC s + n2w k | k | k DIV 4 < LENGTH
         ag32_ffi_read_num_written_code}) /\
    (!k. k < LENGTH ag32_ffi_read_num_written_code ==>

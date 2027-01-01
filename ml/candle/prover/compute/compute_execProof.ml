@@ -38,11 +38,11 @@ let _ = hide_overloads
 
 (* verification *)
 
-(* HOL4 compute_execProofScript.sml:15-18: this definition as HOL4 prints it *)
-let from_cv_def = define_cases
-  `(from_cv (compute_exec_Num (n:num)) = compute_syntax_Num n) /\
-   (from_cv (compute_exec_Pair (x:compute_exec_cv) (y:compute_exec_cv)) =
-    compute_syntax_Pair (from_cv x) (from_cv y))`;;
+let from_cv_def,from_cv_ind = define_guess
+  `(from_cv ((compute_exec_Num n):compute_exec_cv) = (compute_syntax_Num
+    n:compute_exp)) /\
+   (from_cv (compute_exec_Pair x y) = ((compute_syntax_Pair (from_cv x)
+    (from_cv y)):compute_exp))`;;
 add_simp from_cv_def;;
 
 let from_res_def = define_cases
@@ -57,8 +57,8 @@ let code_rel = cake_inductive
         ((compute_exec_Var n):compute_exp) ((compute_exec_Var (LENGTH v1)):ce))
         /\
    (!eqs vars n.
-      compute_execProof_code_rel eqs vars ((holSyntax_Tyapp (implode "num")
-        []) n) (compute_exec_Const n)) /\
+      compute_execProof_code_rel eqs vars (compute_syntax_Num n)
+        (compute_exec_Const n)) /\
    (!eqs vars x y x1 y1.
       compute_execProof_code_rel eqs vars x x1 /\
       compute_execProof_code_rel eqs vars y y1 ==>

@@ -1402,7 +1402,7 @@ add_simp type_defsexp_11;;
 
 make_size "dec";;
 let dec1_size_eq = prove
- (`list_size ast_dec_size xs = list_size dec_size xs`,
+ (`list_size dec_size xs = list_size dec_size xs`,
   CHEAT_TAC);;
 
 let mem_size_lemma = prove

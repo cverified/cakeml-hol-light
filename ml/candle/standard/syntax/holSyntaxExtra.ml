@@ -2,7 +2,7 @@
 (*  holSyntaxExtra: ported from HOL4's
     candle/standard/syntax/holSyntaxExtraScript.sml
     A definition theory, with 24 definitions, 1 datatype and 239
-    theorems.  Needed by 26 files of the port.  *)
+    theorems.  Needed by 27 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -33,9 +33,10 @@ let type_ind = prove
   (!(t:type). P t)`,
   CHEAT_TAC);;
 
+make_size "type";;
 let type1_size_append = prove
- (`!l1 l2. list_size holSyntax_type_size (APPEND l1 l2) = list_size
-  holSyntax_type_size l1 + list_size holSyntax_type_size l2`,
+ (`!l1 l2. list_size type_size (APPEND l1 l2) = list_size type_size l1 +
+  list_size type_size l2`,
   CHEAT_TAC);;
 
 let extends_ind = prove

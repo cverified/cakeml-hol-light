@@ -14,13 +14,10 @@ needs "basis/TextIOProof.ml";;
 needs "basis/basis_ffi.ml";;
 needs "basis/fsFFIProps.ml";;
 needs "basis/pure/mlstring.ml";;
-needs "candle/prover/compute/compute_syntax.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/proofs/source_evalProof.ml";;
-needs "compiler/backend/semantics/dataSem.ml";;
-needs "compiler/backend/semantics/flatSem.ml";;
 needs "compiler/backend/serialiser/backend_enc_dec.ml";;
 needs "compiler/backend/x64/proofs/x64_configProof.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
@@ -31,7 +28,6 @@ needs "compiler/repl/repl_init.ml";;
 needs "compiler/repl/repl_init_types.ml";;
 needs "compiler/repl/repl_moduleProg.ml";;
 needs "compiler/repl/repl_types.ml";;
-needs "pancake/panStatic.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;
@@ -117,20 +113,20 @@ let evaluate_Eval = prove
      BACKEND_CONFIG_TYPE s2 s2_v /\
      LIST_TYPE WORD ws ws_v /\
      LIST_TYPE WORD bs bs_v /\
-     nsLookup (sem_env_v env) (Short (implode "env")) = SOME (dataSem_Env
-       env1 id1) ==>
+     nsLookup (sem_env_v env) (Short (implode "env")) = SOME
+       (semanticPrimitives_Env env1 id1) ==>
      nsLookup (sem_env_v env) (Short (implode "decs")) = SOME decs_v ==>
      nsLookup (sem_env_v env) (Short (implode "s1")) = SOME s1_v ==>
      nsLookup (sem_env_v env) (Short (implode "s2")) = SOME s2_v ==>
      nsLookup (sem_env_v env) (Short (implode "bs")) = SOME bs_v ==>
      nsLookup (sem_env_v env) (Short (implode "ws")) = SOME ws_v ==>
      decs_allowed decs ==>
-     evaluate st env [compute_syntax_App ast_Eval [panStatic_Var (Short
-       (implode "env")); panStatic_Var (Short (implode "s1"));
-                              panStatic_Var (Short (implode "decs"));
-                                panStatic_Var (Short (implode "s2"));
-                              panStatic_Var (Short (implode "bs"));
-                                panStatic_Var (Short (implode "ws"))]] =
+     evaluate st env [ast_App ast_Eval [ast_Var (Short (implode "env"));
+       ast_Var (Short (implode "s1"));
+                              ast_Var (Short (implode "decs")); ast_Var
+                                (Short (implode "s2"));
+                              ast_Var (Short (implode "bs")); ast_Var (Short
+                                (implode "ws"))]] =
        (let st = (semanticPrimitives_state_eval_state_fupd (K (SOME
          (EvalDecs
                       (add_decs_generation
@@ -189,13 +185,13 @@ let evaluate_eval = prove
      s = v_fun_abs decs_allowed (LIST_v AST_DEC_v)
        /\ eval_decs_state_env_id_counter
      s = (cur_gen1,next_id1,next_gen1) /\
-     env_v = dataSem_Env env1 (env_id,0) /\ decs_allowed decs /\
+     env_v = semanticPrimitives_Env env1 (env_id,0) /\ decs_allowed decs /\
      nsLookup (sem_env_v env) (Short eval_str) = SOME eval_v ==>
      nsLookup (sem_env_v env) (Short arg_str) =
-     SOME (flatSem_Conv NONE [flatSem_Conv NONE [s1_v; flatSem_Litv
-       (ast_IntLit (&next_gen))];
-                      flatSem_Conv NONE [env_v; flatSem_Litv (ast_IntLit
-                        (&env_id))];
+     SOME (semanticPrimitives_Conv NONE [semanticPrimitives_Conv NONE [s1_v;
+       semanticPrimitives_Litv (ast_IntLit (&next_gen))];
+                      semanticPrimitives_Conv NONE [env_v;
+                        semanticPrimitives_Litv (ast_IntLit (&env_id))];
                       decs_v]) /\
      BACKEND_CONFIG_TYPE s1 s1_v /\
      LIST_TYPE AST_DEC_TYPE decs decs_v /\
@@ -208,13 +204,13 @@ let evaluate_eval = prove
                               decs = (st1,res) ==> ~(res = Rerr (Rabort
                                 Rtype_error))) ==>
      (?res s1 ck msg junk.
-       evaluate st env [compute_syntax_App ast_Opapp [panStatic_Var (Short
-         eval_str); panStatic_Var (Short arg_str)]] = (s1,res) /\
+       evaluate st env [ast_App ast_Opapp [ast_Var (Short eval_str); ast_Var
+         (Short arg_str)]] = (s1,res) /\
        (~(res = Rerr (Rabort Rtimeout_error)) ==>
         res = Rval
-              [flatSem_Conv (SOME (TypeStamp (implode "Compile_error")
-                eval_res_stamp))
-                    [flatSem_Litv (ast_StrLit msg)]] /\
+              [semanticPrimitives_Conv (SOME (TypeStamp (implode
+                "Compile_error") eval_res_stamp))
+                    [semanticPrimitives_Litv (ast_StrLit msg)]] /\
         s1 = semanticPrimitives_state_refs_fupd (K (APPEND
           (semanticPrimitives_state_refs st) junk))
           (semanticPrimitives_state_clock_fupd (K
@@ -228,10 +224,11 @@ let evaluate_eval = prove
              (semanticPrimitives_state_clock st - ck1)) st))) env1 decs =
              (st7,Rerr (Rraise exn')) /\
            BACKEND_CONFIG_TYPE s2 s2_v /\
-           res = Rval [flatSem_Conv (SOME (TypeStamp (implode "Eval_exn")
-             eval_res_stamp))
-                            [exn'; flatSem_Conv NONE [s2_v; flatSem_Litv
-                              (ast_IntLit (&next_gen + (&1)))]]] /\
+           res = Rval [semanticPrimitives_Conv (SOME (TypeStamp (implode
+             "Eval_exn") eval_res_stamp))
+                            [exn'; semanticPrimitives_Conv NONE [s2_v;
+                              semanticPrimitives_Litv (ast_IntLit (&next_gen +
+                              (&1)))]]] /\
            s1 = semanticPrimitives_state_eval_state_fupd (K (SOME (EvalDecs
                               (eval_decs_state_env_id_counter_fupd (K
                                 (cur_gen1,next_id1,next_gen1 + 1))
@@ -247,14 +244,16 @@ let evaluate_eval = prove
              (semanticPrimitives_state_clock st - ck1)) st))) env1 decs =
              (st7,Rval env2) /\
            BACKEND_CONFIG_TYPE s2 s2_v /\
-           res = Rval [flatSem_Conv (SOME (TypeStamp (implode "Eval_result")
-             eval_res_stamp))
-                            [flatSem_Conv NONE
-                              [dataSem_Env (extend_dec_env env2 env1)
-                                (next_gen1,0);
-                              flatSem_Litv (ast_IntLit (&next_gen))];
-                             flatSem_Conv NONE [s2_v; flatSem_Litv
-                               (ast_IntLit (&next_gen + (&1)))]]] /\
+           res = Rval [semanticPrimitives_Conv (SOME (TypeStamp (implode
+             "Eval_result") eval_res_stamp))
+                            [semanticPrimitives_Conv NONE
+                              [semanticPrimitives_Env (extend_dec_env env2
+                                env1) (next_gen1,0);
+                              semanticPrimitives_Litv (ast_IntLit
+                                (&next_gen))];
+                             semanticPrimitives_Conv NONE [s2_v;
+                               semanticPrimitives_Litv (ast_IntLit (&next_gen +
+                               (&1)))]]] /\
            s1 = semanticPrimitives_state_eval_state_fupd (K (SOME (EvalDecs
                               (eval_decs_state_env_id_counter_fupd (K
                                 (cur_gen1,next_id1,next_gen1 + 1))
@@ -263,6 +262,8 @@ let evaluate_eval = prove
                                 (K (semanticPrimitives_state_clock st7 -
                                 ck2)) st7))))`,
   CHEAT_TAC);;
+
+let _ = do_list hide_constant ["types"; "types_v"; "parse"; "parse_v"];;
 
 let repl_types_alt = prove
  (`repl_types T (ffi,rs) (types,s,env) /\
@@ -328,21 +329,20 @@ let evaluate_repl = prove
       STRING_TYPE input_str input_str_v /\
       (Arrow STRING_TYPE (SUM_TYPE STRING_TYPE (LIST_TYPE AST_DEC_TYPE)))
         parse' parse_v /\
-      env_v = flatSem_Conv NONE [dataSem_Env env1 (env_id,0); flatSem_Litv
-        (ast_IntLit (&env_id))] /\
-      conf_v = flatSem_Conv NONE [s1_v; flatSem_Litv (ast_IntLit
-        (&next_gen))] /\
+      env_v = semanticPrimitives_Conv NONE [semanticPrimitives_Env env1
+        (env_id,0); semanticPrimitives_Litv (ast_IntLit (&env_id))] /\
+      conf_v = semanticPrimitives_Conv NONE [s1_v; semanticPrimitives_Litv
+        (ast_IntLit (&next_gen))] /\
       repl_types T (ffi,repl_rs) (SND
         types',semanticPrimitives_state_eval_state_fupd (K NONE) st,env1) /\
       nsLookup (sem_env_v env) repl_str = SOME repl_v ==>
       nsLookup (sem_env_v env) arg_str =
-        SOME (flatSem_Conv NONE [parse_v; types_v'; conf_v; env_v; decs_v;
-          input_str_v]) ==>
+        SOME (semanticPrimitives_Conv NONE [parse_v; types_v'; conf_v;
+          env_v; decs_v; input_str_v]) ==>
       (?res s1.
-        evaluate st env [compute_syntax_App ast_Opapp [panStatic_Var
-          repl_str; panStatic_Var arg_str]] = (s1,res) /\ ~(res = Rerr (Rabort
-          Rtype_error)) /\
-        (!vs. res = Rval vs ==> vs = [flatSem_Conv NONE []]))`,
+        evaluate st env [ast_App ast_Opapp [ast_Var repl_str; ast_Var
+          arg_str]] = (s1,res) /\ ~(res = Rerr (Rabort Rtype_error)) /\
+        (!vs. res = Rval vs ==> vs = [semanticPrimitives_Conv NONE []]))`,
   CHEAT_TAC);;
 
 let evaluate_repl_thm =
@@ -364,13 +364,12 @@ let evaluate_start_repl = prove
                   (repl_prog_types,semanticPrimitives_state_eval_state_fupd
                     (K NONE) st,repl_init_env) /\
      nsLookup (sem_env_v env) start_repl_str = SOME start_repl_v ==>
-     nsLookup (sem_env_v env) arg_str = SOME (flatSem_Conv NONE [cl_v;
-       eval_decs_state_compiler_state s]) ==>
+     nsLookup (sem_env_v env) arg_str = SOME (semanticPrimitives_Conv NONE
+       [cl_v; eval_decs_state_compiler_state s]) ==>
      (?res s1.
-       evaluate st env [compute_syntax_App ast_Opapp [panStatic_Var
-         start_repl_str; panStatic_Var arg_str]] = (s1,res) /\ ~(res = Rerr
-         (Rabort Rtype_error)) /\
-       (!vs. res = Rval vs ==> vs = [flatSem_Conv NONE []]))`,
+       evaluate st env [ast_App ast_Opapp [ast_Var start_repl_str; ast_Var
+         arg_str]] = (s1,res) /\ ~(res = Rerr (Rabort Rtype_error)) /\
+       (!vs. res = Rval vs ==> vs = [semanticPrimitives_Conv NONE []]))`,
   CHEAT_TAC);;
 
 let BUTLAST_LAST = prove
@@ -429,6 +428,13 @@ let semantics_prog_compiler64_prog = prove
                 s))) (ml_prog_init_state (basis_ffi ext cl fs)))
               init_env compiler64_prog)`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["parse";
+   "parse_v";
+   "types";
+   "types_v"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

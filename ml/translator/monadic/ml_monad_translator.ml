@@ -2,7 +2,8 @@
 (*  ml_monad_translator: ported from HOL4's
     translator/monadic/ml_monad_translatorScript.sml
     A definition theory, with 19 definitions and 131 theorems.
-    Needed by 6 files of the port.  *)
+    Needed by CommandLineProof.ml, TextIOProof.ml,
+    candle_kernel_funs.ml, cfMonad.ml and ml_hol_kernel_funsProg.ml.  *)
 (* ======================================================== *)
 
 (*

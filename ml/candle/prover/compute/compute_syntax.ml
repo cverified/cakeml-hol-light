@@ -196,10 +196,12 @@ let bool2term_def = define_cases
  * ------------------------------------------------------------------------- *)
 
 let num2term_def,num2term_ind = define_guess
-  `(num2term 0 = (holSyntax_Const (implode "_0") compute_syntax_Num)) /\
+  `(num2term 0 = (holSyntax_Const (implode "_0") (holSyntax_Tyapp (implode
+    "num") []))) /\
    (num2term (SUC n) = (\tm. holSyntax_Comb (holSyntax_Const (implode
     "SUC") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-    compute_syntax_Num compute_syntax_Num)) tm) (num2term n))`;;
+    (holSyntax_Tyapp (implode "num") []) (holSyntax_Tyapp (implode "num")
+    []))) tm) (num2term n))`;;
 
 (* the termination relation that HOL4 gives is
      (<)
@@ -209,12 +211,14 @@ let num2term_def,num2term_ind = define_guess
    termination *)
 let num2bit_def,num2bit_ind = define_guess
   `num2bit n =
-     if n = 0 then (holSyntax_Const (implode "_0") compute_syntax_Num)
-       else holSyntax_Comb (if n MOD 2 = 0 then (holSyntax_Const (implode
-       "BIT0") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-       compute_syntax_Num compute_syntax_Num)) else (holSyntax_Const
-       (implode "BIT1") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
-       compute_syntax_Num compute_syntax_Num))) (num2bit (n DIV 2))`;;
+     if n = 0 then (holSyntax_Const (implode "_0") (holSyntax_Tyapp
+       (implode "num") [])) else holSyntax_Comb (if n MOD 2 = 0 then
+       (holSyntax_Const (implode "BIT0") ((\s t. holSyntax_Tyapp (implode
+       "fun") [s; t]) (holSyntax_Tyapp (implode "num") []) (holSyntax_Tyapp
+       (implode "num") []))) else (holSyntax_Const (implode "BIT1") ((\s t.
+       holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp (implode
+       "num") []) (holSyntax_Tyapp (implode "num") [])))) (num2bit (n DIV
+       2))`;;
 
 (* -------------------------------------------------------------------------
  * Compute expressions
@@ -318,43 +322,48 @@ let uop2term_def = define_cases
     (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp (implode
     "cval") []))) tm))`;;
 
-(* HOL4 compute_syntaxScript.sml:197-209: this definition as HOL4 prints it *)
-make_size "compute_exp";;
-let cexp2term_def = define_cases
-  `(cexp2term (compute_syntax_Num (n:num)) = holSyntax_Comb
-    (holSyntax_Const (implode "Cexp_num") (holSyntax_Tyapp (implode "fun")
-    [holSyntax_Tyapp (implode "num") []; holSyntax_Tyapp (implode "cval")
-    []])) (holSyntax_Comb (holSyntax_Const (implode "NUMERAL")
-    (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "num") [];
-    holSyntax_Tyapp (implode "num") []])) (num2bit n))) /\
-   (cexp2term (compute_syntax_Pair (p:compute_exp) (q:compute_exp)) =
-    holSyntax_Comb (holSyntax_Comb (holSyntax_Const (implode "Cexp_pair")
-    (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "cval") [];
-    holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "cval") [];
-    holSyntax_Tyapp (implode "cval") []]])) (cexp2term p)) (cexp2term q)) /\
-   (cexp2term (compute_syntax_Uop (uop:uop) p) = uop2term uop (cexp2term p)) /\
-   (cexp2term (compute_syntax_Binop (bop:compute_syntax_binop) p q) =
-    bop2term bop (cexp2term p) (cexp2term q)) /\
-   (cexp2term (compute_syntax_If p q (r:compute_exp)) = holSyntax_Comb
+(* the termination relation that HOL4 gives is
+     MEASURE compute_exp_size
+   which is not one that HOL Light takes here, so the
+   port lets its own machinery find one *)
+let cexp2term_def,cexp2term_ind = define_guess
+  `(cexp2term (compute_syntax_Num n) = (\tm. holSyntax_Comb
+    (holSyntax_Const (implode "Cexp_num") ((\s t. holSyntax_Tyapp (implode
+    "fun") [s; t]) (holSyntax_Tyapp (implode "num") []) (holSyntax_Tyapp
+    (implode "cval") []))) tm) ((\tm. holSyntax_Comb (holSyntax_Const
+    (implode "NUMERAL") ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
+    (holSyntax_Tyapp (implode "num") []) (holSyntax_Tyapp (implode "num")
+    []))) tm) (num2bit n))) /\
+   (cexp2term (compute_syntax_Pair p q) = (\t1 t2. holSyntax_Comb
+    (holSyntax_Comb (holSyntax_Const (implode "Cexp_pair") ((\s t.
+    holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp (implode
+    "cval") []) ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
+    (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp (implode "cval")
+    [])))) t1) t2) (cexp2term p) (cexp2term q)) /\
+   (cexp2term (compute_syntax_Uop uop p) = uop2term uop (cexp2term p)) /\
+   (cexp2term (compute_syntax_Binop bop p q) = bop2term bop (cexp2term p)
+    (cexp2term q)) /\
+   (cexp2term (compute_syntax_If p q r) = (\t1 t2 t3. holSyntax_Comb
     (holSyntax_Comb (holSyntax_Comb (holSyntax_Const (implode "Cexp_if")
-    (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "cval") [];
-    holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "cval") [];
-    holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp (implode "cval") [];
-    holSyntax_Tyapp (implode "cval") []]]])) (cexp2term p)) (cexp2term q))
+    ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp
+    (implode "cval") []) ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
+    (holSyntax_Tyapp (implode "cval") []) ((\s t. holSyntax_Tyapp (implode
+    "fun") [s; t]) (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
+    (implode "cval") []))))) t1) t2) t3) (cexp2term p) (cexp2term q)
     (cexp2term r)) /\
-   (cexp2term (compute_syntax_Let (s:mlstring) (x:compute_exp)
-    (y:compute_exp)) = holSyntax_Comb (holSyntax_Comb (holSyntax_Const
-    (implode "LET") (holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp
-    (implode "fun") [holSyntax_Tyapp (implode "cval") []; holSyntax_Tyapp
-    (implode "cval") []]; holSyntax_Tyapp (implode "fun") [holSyntax_Tyapp
-    (implode "cval") []; holSyntax_Tyapp (implode "cval") []]]))
-    (holSyntax_Abs (holSyntax_Var s (holSyntax_Tyapp (implode "cval") []))
-    (cexp2term y))) (cexp2term x)) /\
+   (cexp2term (compute_syntax_Let s x y) = (\t1 t2. holSyntax_Comb
+    (holSyntax_Comb (holSyntax_Const (implode "LET") ((\s t.
+    holSyntax_Tyapp (implode "fun") [s; t]) ((\s t. holSyntax_Tyapp
+    (implode "fun") [s; t]) (holSyntax_Tyapp (implode "cval") [])
+    (holSyntax_Tyapp (implode "cval") [])) ((\s t. holSyntax_Tyapp (implode
+    "fun") [s; t]) (holSyntax_Tyapp (implode "cval") []) (holSyntax_Tyapp
+    (implode "cval") [])))) t1) t2) (holSyntax_Abs (holSyntax_Var s
+    (holSyntax_Tyapp (implode "cval") [])) (cexp2term y)) (cexp2term x)) /\
    (cexp2term (compute_syntax_Var s) = holSyntax_Var s (holSyntax_Tyapp
     (implode "cval") [])) /\
-   (cexp2term (compute_syntax_App s (cs:compute_exp list)) = FOLDL
-    holSyntax_Comb (holSyntax_Const s (app_type (LENGTH cs))) (MAP
-    (\(a:compute_exp). cexp2term a) cs))`;;
+   (cexp2term (compute_syntax_App s cs) =
+      FOLDL holSyntax_Comb (holSyntax_Const s (app_type (LENGTH cs)))
+          (MAP cexp2term cs))`;;
 
 (* DIV and MOD definitions that are defined for zero (and as in HOL Light). *)
 

@@ -26,8 +26,8 @@ let _ = cake_theory "ag32Prog"
 
 (* [local] *)
 let ri2bits_eq = prove
- (`ri2bits ri = match ri with ag32_Imm v -> ((n2w 64):word7) | ag32_Reg i ->
-  w2w i`,
+ (`ri2bits ri = match ri with ag32_Imm v -> (((n2w 64):word7) || w2w v) |
+  ag32_Reg i -> w2w i`,
   CHEAT_TAC);;
 
 (* HOL4 ag32ProgScript.sml:27-29: ML code, not ported *)

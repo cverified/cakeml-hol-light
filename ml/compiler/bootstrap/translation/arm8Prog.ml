@@ -9,8 +9,7 @@
   Translate the ARMv8 instruction encoder and ARMv8-specific config.
 *)
 
-needs "basis/pure/mlstring.ml";;
-needs "compiler/bootstrap/translation/decProg.ml";;
+needs "candle/prover/compute/compute_syntax.ml";;
 needs "compiler/bootstrap/translation/x64Prog.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/bitstring.ml";;
@@ -87,7 +86,7 @@ let LIST_BIND_pair = prove
 
 (* notw[local] *)
 let arm8Prog_notw = prove
- (`!a. ~a = (--(n2w 1) ?? a)`,
+ (`!a. word_not a = (--(n2w 1) ?? a)`,
   CHEAT_TAC);;
 
 (* HOL4 arm8ProgScript.sml:112-118: ML code, not ported *)
@@ -202,7 +201,7 @@ let CountTrailing_eq = prove
 
 (* notw[local] *)
 let arm8Prog_notw = prove
- (`!a. ~a = (--(n2w 1) ?? (a))`,
+ (`!a. word_not a = (--(n2w 1) ?? (a))`,
   CHEAT_TAC);;
 
 (* HOL4 arm8ProgScript.sml:334: the ML values that the definitions below
@@ -211,9 +210,9 @@ let arm8Prog_notw = prove
 (* Num_rw[local] *)
 let num_rw = prove
  (`(if len < 1 then NONE
-   else f ((decProg_Tyapp (implode "num") []) len)) =
+   else f (compute_syntax_Num len)) =
    if len < 1 then NONE
-     else f ((decProg_Tyapp (implode "num") []) (abs len))`,
+     else f (compute_syntax_Num (abs len))`,
   CHEAT_TAC);;
 
 (* HOL4 arm8ProgScript.sml:348-354: ML code, not ported *)

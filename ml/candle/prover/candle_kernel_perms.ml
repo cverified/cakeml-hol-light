@@ -84,7 +84,7 @@ let perms_ok_member_v = prove
 add_simp perms_ok_member_v;;
 
 let perms_ok_filter_v = prove
- (`perms_ok ps filter_v`,
+ (`perms_ok ps ListProg_filter_v`,
   CHEAT_TAC);;
 add_simp perms_ok_filter_v;;
 

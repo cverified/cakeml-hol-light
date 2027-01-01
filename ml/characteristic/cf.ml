@@ -388,6 +388,7 @@ let pat_wildcards_def,pat_wildcards_ind = define_guess
    variables, produce a semantic value
 *)
 
+make_size "ast_pat";;
 let v_of_matching_pat_aux_measure_def = new_definition
   `v_of_matching_pat_aux_measure x =
      sum_CASE x

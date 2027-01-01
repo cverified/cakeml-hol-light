@@ -139,15 +139,15 @@ let termsem_consts = prove
 (* HOL4 holSemanticsExtraScript.sml:199-224: this statement as HOL4 prints
    it *)
 let termsem_Equal = prove
- (`is_set_theory (mem:'U->'U->bool) ==>
+ (`is_set_theory (mem':'U->'U->bool) ==>
   (!(Gamma:(mlstring,num)fmap#(mlstring,type)fmap) (i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U))
-  (ty:type). is_structure0 mem Gamma i v /\ type_ok (FST Gamma) ty ==>
-  termsem0 mem (SND Gamma) i v (holSyntax_Const (implode "=")
+  (ty:type). is_structure0 mem' Gamma i v /\ type_ok (FST Gamma) ty ==>
+  termsem0 mem' (SND Gamma) i v (holSyntax_Const (implode "=")
   (holSyntax_Tyapp (implode "fun") [ty; holSyntax_Tyapp (implode "fun") [ty;
-  holSyntax_Tyapp (implode "bool") []]])) = (\(l:'U list). abstract mem (HD
-  l) (funspace mem (HD l) (two mem)) (\(x:'U). abstract mem (HD l) (two mem)
-  (\(y:'U). boolean mem (x = y)))) [typesem (FST i) (FST v) ty])`,
+  holSyntax_Tyapp (implode "bool") []]])) = (\(l:'U list). abstract mem' (HD
+  l) (funspace mem' (HD l) (two mem')) (\(x:'U). abstract mem' (HD l) (two
+  mem') (\(y:'U). boolean mem' (x = y)))) [typesem (FST i) (FST v) ty])`,
   CHEAT_TAC);;
 
 (* equations *)
@@ -207,7 +207,7 @@ let termsem_tyfrees = prove
   (v2:(mlstring->'U)#(mlstring#type->'U)) (tmenv:(mlstring,type)fmap).
   holSyntax_term_ok Gamma t /\ SND v1 = SND v2 /\ (!(a:mlstring). a IN
   set_of_list (tvars t) ==> FST v1 a = FST v2 a) /\ tmenv = SND Gamma ==>
-  termsem0 (mem:'U->'U->bool) tmenv i v1 t = termsem0 mem tmenv i v2 t`,
+  termsem0 (mem':'U->'U->bool) tmenv i v1 t = termsem0 mem' tmenv i v2 t`,
   CHEAT_TAC);;
 
 (* semantics of substitution *)
@@ -253,8 +253,8 @@ let termsem_simple_inst = prove
   (set_of_list (bv_names tm)) {(x:mlstring) | ?(ty:type). VFREE_IN
   (holSyntax_Var x ty) tm} /\ tmenv = SND Gamma ==> (!(i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U)).
-  termsem0 (mem:'U->'U->bool) tmenv i v (simple_inst tyin tm) = termsem0 mem
-  tmenv i ((\(x:mlstring). typesem (FST i) (FST v) (TYPE_SUBST tyin
+  termsem0 (mem':'U->'U->bool) tmenv i v (simple_inst tyin tm) = termsem0
+  mem' tmenv i ((\(x:mlstring). typesem (FST i) (FST v) (TYPE_SUBST tyin
   (holSyntax_Tyvar x))),(\((x:mlstring),(ty:type)). SND v (x,TYPE_SUBST tyin
   ty))) tm)`,
   CHEAT_TAC);;
@@ -266,8 +266,8 @@ let termsem_INST = prove
   (tyin:(type#type) list) (tmenv:(mlstring,type)fmap). holSyntax_term_ok
   Gamma tm /\ tmenv = SND Gamma ==> (!(i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U)).
-  termsem0 (mem:'U->'U->bool) tmenv i v (holSyntax_INST tyin tm) = termsem0
-  mem tmenv i ((\(x:mlstring). typesem (FST i) (FST v) (TYPE_SUBST tyin
+  termsem0 (mem':'U->'U->bool) tmenv i v (holSyntax_INST tyin tm) = termsem0
+  mem' tmenv i ((\(x:mlstring). typesem (FST i) (FST v) (TYPE_SUBST tyin
   (holSyntax_Tyvar x))),(\((x:mlstring),(ty:type)). SND v (x,TYPE_SUBST tyin
   ty))) tm)`,
   CHEAT_TAC);;
@@ -369,8 +369,8 @@ let termsem_sig = prove
   (v:(mlstring->'U)#(mlstring#type->'U)) (i':(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (tmenv:(mlstring,type)fmap). is_std_sig
   Gamma /\ holSyntax_term_ok Gamma tm /\ tmenv = SND Gamma /\ equal_on Gamma
-  i i' ==> termsem0 (mem:'U->'U->bool) tmenv i' v tm = termsem0 mem tmenv i v
-  tm`,
+  i i' ==> termsem0 (mem':'U->'U->bool) tmenv i' v tm = termsem0 mem' tmenv i
+  v tm`,
   CHEAT_TAC);;
 
 let satisfies_sig = prove
@@ -436,8 +436,8 @@ let identity_instance = prove
    below antiquote *)
 (* HOL4 holSemanticsExtraScript.sml:781-783: HOL4 computes this statement *)
 let interprets_nil = prove
- (`is_set_theory (mem:'U->'U->bool) ==> (!(gamma:'a->'U list->'b) (name:'a)
-  (f:'U list->'b). interprets0 mem gamma name [] f <=> gamma name [] = f [])`,
+ (`is_set_theory (mem':'U->'U->bool) ==> (!(gamma:'a->'U list->'b) (name:'a)
+  (f:'U list->'b). interprets0 mem' gamma name [] f <=> gamma name [] = f [])`,
   CHEAT_TAC);;
 
 let interprets_one = prove

@@ -1762,8 +1762,8 @@ let evaluate_clock_const = prove
   wordSem_state_clock s' = wordSem_state_clock s) /\ (!k s r s'.
   wordSem_evaluate ((word_Break k),s) = (r,s') ==> wordSem_state_clock s' =
   wordSem_state_clock s) /\ (!k s r s'. wordSem_evaluate ((word_Continue
-  k),s) = (r,s') ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!r
-  l1 s r s'. wordSem_evaluate ((word_LocValue r l1),s) = (r,s') ==>
+  k),s) = (r,s') ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!r1 l1
+    s r s'. wordSem_evaluate ((word_LocValue r1 l1),s) = (r,s') ==>
   wordSem_state_clock s' = wordSem_state_clock s) /\ (!ptr len dptr dlen
   names s r s'. wordSem_evaluate ((word_Install ptr len dptr dlen names),s) =
   (r,s') ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!r1 r2 s r

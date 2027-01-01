@@ -256,11 +256,11 @@ let lookup_inter_eq_some = prove
   CHEAT_TAC);;
 
 let lookup_filter_v_SOME = prove
- (`!t k v f. sptree_lookup k (filter_v f t) = SOME v ==> f v`,
+ (`!t k v f. sptree_lookup k (sptree_filter_v f t) = SOME v ==> f v`,
   CHEAT_TAC);;
 
 let lookup_filter_v_SOME_imp = prove
- (`!t k v f. sptree_lookup k (filter_v f t) = SOME v ==>
+ (`!t k v f. sptree_lookup k (sptree_filter_v f t) = SOME v ==>
              sptree_lookup k t = SOME v`,
   CHEAT_TAC);;
 

@@ -97,9 +97,26 @@ add_simp backend_common_tra_enc'_thm;;
 
 (* HOL4 backend_enc_decScript.sml:171: ML code, not ported *)
 
+(* mlstring_enc', which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let backend_enc_dec_mlstring_enc'_def = new_specification
+  ["backend_enc_dec_mlstring_enc'"] (prove
+ (`?(mlstring_enc'':mlstring->num_tree). !(v0:char list). mlstring_enc''
+  (implode v0) = Tree 0 [list_enc' chr_enc' v0]`,
+  CHEAT_TAC));;
+
 cake_declare "closLang_const_enc'" `:const->num_tree`;;
 
 (* HOL4 backend_enc_decScript.sml:173-177: the definition *)
+
+(* mlstring_dec', which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let backend_enc_dec_mlstring_dec'_def = new_specification
+  ["backend_enc_dec_mlstring_dec'"] (prove
+ (`?(mlstring_dec'':num_tree->mlstring). !(n:num) (xs:num_tree list).
+  mlstring_dec'' (Tree n xs) = implode (num_tree_enc_dec_list_dec' chr_dec'
+  (num_tree_enc_dec_nth 0 xs))`,
+  CHEAT_TAC));;
 
 cake_declare "closLang_const_dec'" `:num_tree->const`;;
 
@@ -250,9 +267,9 @@ let closLang_const_part_enc'_def = new_specification
   list). closLang_const_part_enc'' (clos_Con v03 v1) = Tree 0 [num_enc' v03;
   list_enc' num_enc' v1]) /\ (!(v02:int). closLang_const_part_enc'' (clos_Int
   v02) = Tree 1 [int_enc' v02]) /\ (!(v01:mlstring).
-  closLang_const_part_enc'' (clos_Str v01) = Tree 2 [mlstring_enc' v01])
-  /\ (!(v0:64 word). closLang_const_part_enc'' (clos_W64 v0) = Tree 3
-  [word64_enc' v0])`,
+  closLang_const_part_enc'' (clos_Str v01) = Tree 2
+  [backend_enc_dec_mlstring_enc' v01]) /\ (!(v0:64 word).
+  closLang_const_part_enc'' (clos_W64 v0) = Tree 3 [word64_enc' v0])`,
   CHEAT_TAC));;
 
 (* closLang_block_op_enc', which the next block uses, is made by ML code of
@@ -343,8 +360,8 @@ let ast_thunk_op_enc'_def = new_specification ["ast_thunk_op_enc'"] (prove
 let closLang_op_enc'_def = new_specification ["closLang_op_enc'"] (prove
  (`?(closLang_op_enc'':clos_op->num_tree). (!(v07:num). closLang_op_enc''
   (clos_Label v07) = Tree 0 [num_enc' v07]) /\ (!(v06:mlstring).
-  closLang_op_enc'' (clos_FFI v06) = Tree 1 [mlstring_enc' v06])
-  /\ (!(v05:clos_int_op). closLang_op_enc'' (clos_IntOp v05) = Tree 2
+  closLang_op_enc'' (clos_FFI v06) = Tree 1 [backend_enc_dec_mlstring_enc'
+  v06]) /\ (!(v05:clos_int_op). closLang_op_enc'' (clos_IntOp v05) = Tree 2
   [closLang_int_op_enc' v05]) /\ (!(v04:clos_word_op). closLang_op_enc''
   (clos_WordOp v04) = Tree 3 [closLang_word_op_enc' v04])
   /\ (!(v03:block_op). closLang_op_enc'' (clos_BlockOp v03) = Tree 4
@@ -366,7 +383,7 @@ let closLang_int_op_dec'_def = new_specification
   ["closLang_int_op_dec'"] (prove
  (`?(closLang_int_op_dec'':num_tree->clos_int_op). !(n:num) (xs:num_tree
   list). closLang_int_op_dec'' (Tree n xs) = (if n = 0 then clos_Const
-  (int_dec' (num_tree_enc_dec_nth (&0) xs)) else (if n = 1 then clos_Add else
+  (int_dec' (num_tree_enc_dec_nth 0 xs)) else (if n = 1 then clos_Add else
   (if n = 2 then clos_Sub else (if n = 3 then clos_Mult else (if n = 4 then
   clos_Div else (if n = 5 then clos_Mod else (if n = 6 then clos_Less else
   (if n = 7 then clos_LessEq else (if n = 8 then clos_Greater else (if n = 9
@@ -477,9 +494,9 @@ let closLang_const_part_dec'_def = new_specification
   list). closLang_const_part_dec'' (Tree n xs) = (if n = 0 then clos_Con
   (num_dec' (num_tree_enc_dec_nth 0 xs)) (num_tree_enc_dec_list_dec' num_dec'
   (num_tree_enc_dec_nth 1 xs)) else (if n = 1 then clos_Int (int_dec'
-  (num_tree_enc_dec_nth (&0) xs)) else (if n = 2 then clos_Str (mlstring_dec'
-  (num_tree_enc_dec_nth 0 xs)) else clos_W64 (word64_dec'
-  (num_tree_enc_dec_nth 0 xs)))))`,
+  (num_tree_enc_dec_nth 0 xs)) else (if n = 2 then clos_Str
+  (backend_enc_dec_mlstring_dec' (num_tree_enc_dec_nth 0 xs)) else clos_W64
+  (word64_dec' (num_tree_enc_dec_nth 0 xs)))))`,
   CHEAT_TAC));;
 
 (* closLang_block_op_dec', which the next block uses, is made by ML code of
@@ -562,16 +579,16 @@ let ast_thunk_op_dec'_def = new_specification ["ast_thunk_op_dec'"] (prove
 let closLang_op_dec'_def = new_specification ["closLang_op_dec'"] (prove
  (`?(closLang_op_dec'':num_tree->clos_op). !(n:num) (xs:num_tree list).
   closLang_op_dec'' (Tree n xs) = (if n = 0 then clos_Label (num_dec'
-  (num_tree_enc_dec_nth 0 xs)) else (if n = 1 then clos_FFI (mlstring_dec'
-  (num_tree_enc_dec_nth 0 xs)) else (if n = 2 then clos_IntOp
-  (closLang_int_op_dec' (num_tree_enc_dec_nth 0 xs)) else (if n = 3 then
-  clos_WordOp (closLang_word_op_dec' (num_tree_enc_dec_nth 0 xs)) else (if n
-  = 4 then clos_BlockOp (closLang_block_op_dec' (num_tree_enc_dec_nth 0 xs))
-  else (if n = 5 then clos_GlobOp (closLang_glob_op_dec'
-  (num_tree_enc_dec_nth 0 xs)) else (if n = 6 then clos_MemOp
-  (closLang_mem_op_dec' (num_tree_enc_dec_nth 0 xs)) else (if n = 7 then
-  clos_Install else clos_ThunkOp (ast_thunk_op_dec' (num_tree_enc_dec_nth 0
-  xs))))))))))`,
+  (num_tree_enc_dec_nth 0 xs)) else (if n = 1 then clos_FFI
+  (backend_enc_dec_mlstring_dec' (num_tree_enc_dec_nth 0 xs)) else (if n = 2
+  then clos_IntOp (closLang_int_op_dec' (num_tree_enc_dec_nth 0 xs)) else (if
+  n = 3 then clos_WordOp (closLang_word_op_dec' (num_tree_enc_dec_nth 0 xs))
+  else (if n = 4 then clos_BlockOp (closLang_block_op_dec'
+  (num_tree_enc_dec_nth 0 xs)) else (if n = 5 then clos_GlobOp
+  (closLang_glob_op_dec' (num_tree_enc_dec_nth 0 xs)) else (if n = 6 then
+  clos_MemOp (closLang_mem_op_dec' (num_tree_enc_dec_nth 0 xs)) else (if n =
+  7 then clos_Install else clos_ThunkOp (ast_thunk_op_dec'
+  (num_tree_enc_dec_nth 0 xs))))))))))`,
   CHEAT_TAC));;
 
 cake_declare "closLang_exp_dec'" `:num_tree->clos_exp`;;
@@ -697,8 +714,8 @@ let source_to_flat_var_name_dec'_def = new_specification
   list). source_to_flat_var_name_dec'' (Tree n xs) = (if n = 0 then
   source_to_flat_Glob (backend_common_tra_dec' (num_tree_enc_dec_nth 0 xs))
   (num_dec' (num_tree_enc_dec_nth 1 xs)) else source_to_flat_Local
-  (backend_common_tra_dec' (num_tree_enc_dec_nth 0 xs)) (mlstring_dec'
-  (num_tree_enc_dec_nth 1 xs)))`,
+  (backend_common_tra_dec' (num_tree_enc_dec_nth 0 xs))
+  (num_tree_enc_dec_mlstring_dec' (num_tree_enc_dec_nth 1 xs)))`,
   CHEAT_TAC));;
 
 (* source_to_flat_var_name_dec, which the next block uses, is made by ML
@@ -854,9 +871,9 @@ let ffi_shmem_op_dec'_def = new_specification ["ffi_shmem_op_dec'"] (prove
    source; this is what HOL4 knows of it *)
 let ffi_ffiname_dec'_def = new_specification ["ffi_ffiname_dec'"] (prove
  (`?(ffi_ffiname_dec'':num_tree->ffiname). !(n:num) (xs:num_tree list).
-  ffi_ffiname_dec'' (Tree n xs) = (if n = 0 then ffi_ExtCall (mlstring_dec'
-  (num_tree_enc_dec_nth 0 xs)) else ffi_SharedMem (ffi_shmem_op_dec'
-  (num_tree_enc_dec_nth 0 xs)))`,
+  ffi_ffiname_dec'' (Tree n xs) = (if n = 0 then ffi_ExtCall
+  (backend_enc_dec_mlstring_dec' (num_tree_enc_dec_nth 0 xs)) else
+  ffi_SharedMem (ffi_shmem_op_dec' (num_tree_enc_dec_nth 0 xs)))`,
   CHEAT_TAC));;
 
 (* ffi_ffiname_dec, which the next block uses, is made by ML code of the
@@ -929,7 +946,7 @@ let source_to_flat_var_name_enc'_def = new_specification
   source_to_flat_var_name_enc'' (source_to_flat_Glob v0 v11) = Tree 0
   [backend_common_tra_enc' v0; num_enc' v11]) /\ (!(v0:tra) (v1:mlstring).
   source_to_flat_var_name_enc'' (source_to_flat_Local v0 v1) = Tree 1
-  [backend_common_tra_enc' v0; mlstring_enc' v1])`,
+  [backend_common_tra_enc' v0; num_tree_enc_dec_mlstring_enc' v1])`,
   CHEAT_TAC));;
 
 (* source_to_flat_var_name_enc, which the next block uses, is made by ML
@@ -1091,8 +1108,8 @@ let ffi_shmem_op_enc'_def = new_specification ["ffi_shmem_op_enc'"] (prove
    source; this is what HOL4 knows of it *)
 let ffi_ffiname_enc'_def = new_specification ["ffi_ffiname_enc'"] (prove
  (`?(ffi_ffiname_enc'':ffiname->num_tree). (!(v01:mlstring).
-  ffi_ffiname_enc'' (ffi_ExtCall v01) = Tree 0 [mlstring_enc' v01])
-  /\ (!(v0:shmem_op). ffi_ffiname_enc'' (ffi_SharedMem v0) = Tree 1
+  ffi_ffiname_enc'' (ffi_ExtCall v01) = Tree 0 [backend_enc_dec_mlstring_enc'
+  v01]) /\ (!(v0:shmem_op). ffi_ffiname_enc'' (ffi_SharedMem v0) = Tree 1
   [ffi_shmem_op_enc' v0])`,
   CHEAT_TAC));;
 

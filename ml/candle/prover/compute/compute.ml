@@ -1483,25 +1483,29 @@ let check_var_def = new_definition
      raise_Failure (implode (APPEND
        "Kernel.compute: non-variable argument on lhs of eq" "uation"))`;;
 
-(* HOL4 computeScript.sml:208-231: this definition as HOL4 prints it *)
 let check_eqn_def = new_definition
-  `check_eqn (holKernel_Sequent (h:holSyntax_term list) (c:holSyntax_term))
-  = st_ex_ignore_bind (if h = [] then st_ex_return one else raise_Failure
-  (implode "Kernel.compute: non-empty hypotheses in equation")) (st_ex_bind
-  (dest_eq c) (\((ls:holSyntax_term),(r:holSyntax_term)). st_ex_bind (match
-  list_dest_comb [] ls with [] -> raise_Failure (implode []) | (CONS f vs)
-  -> (if ALL_DISTINCT vs then st_ex_return (f,vs) else raise_Failure
-  (implode "Kernel.compute: variables not distinct")))
-  (\((f:holSyntax_term),(vs:holSyntax_term list)). st_ex_bind (otherwise
-  (holKernel_dest_const f) (raise_Failure (implode (APPEND
-  "Kernel.compute: not a constant being applied on lh" "s"))))
-  (\((nm:mlstring),(ty:type)). st_ex_bind (compute_eval_map check_var vs)
-  (\(args:mlstring list). (match dest_cexp r with NONE -> raise_Failure
-  (implode "Kernel.compute: rhs is not a cexp") | SOME cv ->
-  st_ex_ignore_bind (if ALL (\(v:mlstring). v IN set_of_list args)
-  (compute_var_list cv) then st_ex_return one else raise_Failure (implode
-  "Kernel.compute: rhs contains free variable")) (st_ex_return
-  (nm,args,cv))))))))`;;
+  `check_eqn (holKernel_Sequent h c) =
+         st_ex_ignore_bind (if h = [] then st_ex_return one else
+           raise_Failure (implode
+           "Kernel.compute: non-empty hypotheses in equation")) (st_ex_bind
+           (dest_eq c) (\(ls,r). st_ex_bind (match list_dest_comb [] ls with
+           CONS f vs ->
+                       if ALL_DISTINCT vs then st_ex_return (f,vs)
+                       else raise_Failure (implode
+                         "Kernel.compute: variables not distinct")
+                   | _ -> raise_Failure (implode "")) (\(f,vs). st_ex_bind
+                     (otherwise (holKernel_dest_const f)
+                 (raise_Failure (implode (APPEND
+                   "Kernel.compute: not a constant being applied on lh" "s"))))
+                   (\(nm,ty). st_ex_bind (compute_eval_map check_var vs)
+                   (\args.
+         match dest_cexp r with NONE -> raise_Failure (implode
+           "Kernel.compute: rhs is not a cexp")
+         | SOME cv ->
+               st_ex_ignore_bind (if ALL (\v. MEM v args) (compute_var_list
+                 cv) then st_ex_return one else raise_Failure (implode
+                 "Kernel.compute: rhs contains free variable")) (
+               st_ex_return (nm,args,cv)))))))`;;
 
 let compute_default_clock = new_definition
   `compute_default_clock = 1000000000`;;

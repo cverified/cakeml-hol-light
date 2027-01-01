@@ -11,7 +11,6 @@
 
 needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
-needs "basis/pure/mlvector.ml";;
 needs "compiler/bootstrap/translation/parserProg.ml";;
 needs "compiler/bootstrap/translation/reg_allocProg.ml";;
 needs "compiler/inference/infer.ml";;
@@ -168,7 +167,9 @@ let if_apply = prove
 
 (* [local] *)
 let option_case_apply = prove
- (`!oo. oo option_CASE (x1 x2 x) = oo option_CASE ((x1 x) (\y. x2 y x))`,
+ (`!oo. (match oo with NONE -> x1 | SOME y -> x2 y) x = (match oo with
+   NONE -> x1
+  x | SOME y -> x2 y x)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -216,8 +217,8 @@ into a case expression with the argument applied in each branch
 
 let ty_var_name_eq = prove
  (`ty_var_name n =
-     mlvector_concat [(implode "'");
-             if n < 28 then mlint_toString (CHR (n + ORD (CHR 97))) else
+     mlstring_concat [(implode "'");
+             if n < 28 then chr_to_str (CHR (n + ORD (CHR 97))) else
                mlint_toString (&n)]`,
   CHEAT_TAC);;
 

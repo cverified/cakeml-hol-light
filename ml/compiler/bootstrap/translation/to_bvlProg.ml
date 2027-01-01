@@ -57,6 +57,9 @@ let to_bvlProg_NOT_NIL_AND_LEMMA = prove
 
 (* HOL4 to_bvlProgScript.sml:78: ML code, not ported *)
 
+let bvl_jump_jumplist_ind_def = translator_ind "bvl_jump_jumplist_ind"
+  [] JumpList_ind;;
+
 (* [local] *)
 let bvl_jump_jumplist_ind = prove
  (`bvl_jump_jumplist_ind`,
@@ -144,6 +147,10 @@ let bvl_const_smartop2_size = prove
    value of an ML expression: bvl_inline_tick_inline_side *)
 
 (* HOL4 to_bvlProgScript.sml:267: ML code, not ported *)
+
+let bvl_inline_is_small_aux_ind_def = translator_ind
+  "bvl_inline_is_small_aux_ind"
+  [] is_small_aux_ind;;
 
 (* [local] *)
 let bvl_inline_is_small_aux_ind = prove

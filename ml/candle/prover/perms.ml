@@ -20,7 +20,6 @@ needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/namespaceProps.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
-needs "semantics/typeSystem.ml";;
 needs "translator/ml_prog.ml";;
 
 (* the theory of this file, and the ones its statements read *)

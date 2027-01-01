@@ -925,7 +925,7 @@ let term_type_Comb_Equal = prove
 
 (* HOL4 holKernelProofScript.sml:2011-2051: this statement as HOL4 prints it *)
 let ABS_thm = prove
- (`abs (tm:holSyntax_term) (th1:thm) (s:hol_refs) =
+ (`ABS (tm:holSyntax_term) (th1:thm) (s:hol_refs) =
   ((res:(thm,hol_exn)exc),(s':hol_refs)) /\ TERM (defs:holSyntax_update list)
   tm /\ THM defs th1 /\ STATE defs s ==> s' = s /\ (!(th:thm). res =
   M_success th ==> THM defs th)`,
@@ -1174,7 +1174,7 @@ add_simp safe_mk_eq_not_clash;;
 
 (* HOL4 holKernelProofScript.sml:3161-3166: this statement as HOL4 prints it *)
 let ABS_not_clash = prove
- (`~(abs (x:holSyntax_term) (y:thm) (z:hol_refs) = (M_failure
+ (`~(ABS (x:holSyntax_term) (y:thm) (z:hol_refs) = (M_failure
   (holKernel_Clash (tm:holSyntax_term)),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp ABS_not_clash;;

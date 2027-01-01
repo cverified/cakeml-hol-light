@@ -63,6 +63,9 @@ let to_dataProg_NOT_NIL_AND_LEMMA = prove
 
 (* HOL4 to_dataProgScript.sml:83: ML code, not ported *)
 
+let bvi_to_data_compile_ind_def = translator_ind "bvi_to_data_compile_ind"
+  [] bvi_to_data_compile_ind;;
+
 (* [local] *)
 let bvi_to_data_compile_ind = prove
  (`bvi_to_data_compile_ind`,

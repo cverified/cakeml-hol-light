@@ -17,7 +17,6 @@ needs "compiler/backend/word_alloc.ml";;
 needs "compiler/backend/word_inst.ml";;
 needs "compiler/backend/word_simp.ml";;
 needs "compiler/bootstrap/translation/basis_defProg.ml";;
-needs "compiler/bootstrap/translation/decProg.ml";;
 needs "lib/integer_word.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
@@ -123,10 +122,10 @@ let i2w_eq_n2w_lemma = prove
 
 (* [local] *)
 let assign_rw = prove
- (`(i < 0 ==> n2w ((decProg_Tyapp (implode "num") []) (4 * (0 - i))) = n2w
-  ((decProg_Tyapp (implode "num") []) (abs (4 * (0 - i))))) /\
-   (~(i < 0) ==> n2w ((decProg_Tyapp (implode "num") []) (4 * i)) = n2w
-     ((decProg_Tyapp (implode "num") []) (abs (4 * i))))`,
+ (`(i < 0 ==> n2w (num_of_int ((&4) * ((&0) - i))) = n2w (num_of_int (abs ((&4)
+  * ((&0) - i))))) /\
+   (~(i < 0) ==> n2w (num_of_int ((&4) * i)) = n2w (num_of_int (abs ((&4)
+     * i))))`,
   CHEAT_TAC);;
 
 (* TODO: word_mul should maybe target a real op ?
@@ -140,9 +139,8 @@ let assign_rw = prove
 (* Smallnum_alt[local] *)
 let smallnum_alt = prove
  (`Smallnum i =
-   if i < (&0) then (n2w 0) - n2w ((decProg_Tyapp (implode "num") []) (abs
-     ((&4) * ((&0) - i))))
-            else n2w ((decProg_Tyapp (implode "num") []) (abs ((&4) * i)))`,
+   if i < (&0) then (n2w 0) - n2w (num_of_int (abs ((&4) * ((&0) - i))))
+            else n2w (num_of_int (abs ((&4) * i)))`,
   CHEAT_TAC);;
 
 (* HOL4 to_word32ProgScript.sml:164-165: ML code, not ported *)
@@ -255,6 +253,9 @@ let to_word32Prog_lemma = prove
 
 (* HOL4 to_word32ProgScript.sml:340-341: ML code, not ported *)
 
+let word_cse_word_cse_ind_def = translator_ind "word_cse_word_cse_ind"
+  [`:32`] word_cse_ind;;
+
 (* [local] *)
 let word_cse_ind = prove
  (`word_cse_word_cse_ind`,
@@ -266,6 +267,9 @@ let word_cse_ind = prove
 (* HOL4 to_word32ProgScript.sml:358: ML code, not ported *)
 
 (* HOL4 to_word32ProgScript.sml:360: ML code, not ported *)
+
+let misc_anub_ind_def = translator_ind "misc_anub_ind"
+  [] anub_ind;;
 
 (* [local] *)
 let misc_anub_ind = prove
@@ -316,6 +320,10 @@ let word_msb_rw = prove
 (* HOL4 to_word32ProgScript.sml:435: ML code, not ported *)
 
 (* HOL4 to_word32ProgScript.sml:437-439: ML code, not ported *)
+
+let word_inst_inst_select_exp_ind_def = translator_ind
+  "word_inst_inst_select_exp_ind"
+  [`:32`] inst_select_exp_ind;;
 
 (* [local] *)
 let inst_select_exp_ind = prove

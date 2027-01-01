@@ -207,6 +207,7 @@ let state_rel_FLOOKUP_Thunk = prove
        (adjust_bv b v))`,
   CHEAT_TAC);;
 
+make_size "bvlSem_v";;
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 (* HOL4 bvl_to_bviProofScript.sml:172-176: the tactic that proves the

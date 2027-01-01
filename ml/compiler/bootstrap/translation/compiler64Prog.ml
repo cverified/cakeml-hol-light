@@ -24,11 +24,11 @@ needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/export.ml";;
 needs "compiler/bootstrap/translation/mipsProg.ml";;
 needs "compiler/compiler.ml";;
-needs "compiler/inference/infer.ml";;
 needs "compiler/parsing/cmlParse.ml";;
 needs "compiler/parsing/ocaml/caml_parser.ml";;
 needs "lib/peg.ml";;
 needs "lib/pegexec.ml";;
+needs "lib/set_sep.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "semantics/semanticPrimitives.ml";;
@@ -110,9 +110,12 @@ let max_heap_limit_64_thm = prove
 
 (* HOL4 compiler64ProgScript.sml:146-149: ML code, not ported *)
 
+cake_declare "compiler64Prog_backend_passes_to_bvi_all_side"
+  `:backend_config->ast_dec list->bool`;;
+
 (* backend_passes_to_bvi_all_side[local] *)
 let compiler64Prog_backend_passes_to_bvi_all_side = prove
- (`backend_passes_to_bvi_all_side c p`,
+ (`compiler64Prog_backend_passes_to_bvi_all_side c p`,
   CHEAT_TAC);;
 
 (* HOL4 compiler64ProgScript.sml:159: ML code, not ported *)
@@ -378,7 +381,7 @@ let compiler64Prog_main_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) main_v
        [semanticPrimitives_Conv NONE []] (STDIO fs * COMMANDLINE cl)
        (POSTv (\uv.
-        &(UNIT_TYPE one uv) * STDIO (full_compile_64 (TL cl) (get_stdin
+        cond (UNIT_TYPE one uv) * STDIO (full_compile_64 (TL cl) (get_stdin
           fs) fs) * COMMANDLINE cl))`,
   CHEAT_TAC);;
 
@@ -407,7 +410,7 @@ let semantics_compiler64_prog = prove
      semantics_dec_list
        (semanticPrimitives_state_eval_state_fupd (K (SOME (EvalDecs
          (eval_decs_state_env_id_counter_fupd (K (0,0,1)) eval_state_var))))
-         (infer_init_state
+         (ml_prog_init_state
          (basis_ffi ext cl fs)))
        init_env compiler64_prog (ffi_Terminate ffi_Success io_events') /\
      extract_fs ext (cl,fs) io_events' =

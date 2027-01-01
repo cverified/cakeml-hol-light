@@ -130,7 +130,7 @@ let reg_alloc_aux_trans_def = prove
  (`!k mtable ct forced fs x.
       reg_alloc_aux alg scost k mtable ct forced fs x =
       run_ira_state (do_reg_alloc alg scost k mtable ct forced fs x)
-        (mk_ra_state (SND (SND x),[]) (SND (SND x),Atemp) (SND (SND x),0)
+        (mk_ira_state (SND (SND x),[]) (SND (SND x),Atemp) (SND (SND x),0)
           (SND (SND x)) [] [] [] [] [] (SND (SND x),0) (SND (SND x),F) [])`,
   CHEAT_TAC);;
 

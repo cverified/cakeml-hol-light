@@ -465,6 +465,7 @@ let do_opapp_def = new_definition
       | _ -> NONE`;;
 
 (* If a value represents a list, get that list. Otherwise return Nothing *)
+make_size "semanticPrimitives_v";;
 (* the termination relation is not in the HOL4 source; this one is
    what the port found for it *)
 let v_to_list_def,v_to_list_ind = define_wf

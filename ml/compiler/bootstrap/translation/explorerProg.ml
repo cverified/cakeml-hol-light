@@ -34,6 +34,9 @@ let _ = cake_theory "explorerProg"
 
 (* HOL4 explorerProgScript.sml:44: ML code, not ported *)
 
+let json_to_mlstring_ind_def = translator_ind "json_to_mlstring_ind"
+  [] json_to_mlstring_ind;;
+
 (* [local] *)
 let json_to_mlstring_ind = prove
  (`json_to_mlstring_ind`,

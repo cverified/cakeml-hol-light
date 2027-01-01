@@ -340,13 +340,14 @@ add_simp word64_dec_enc';;
 (* mlstring *)
 
 let mlstring_enc'_def = new_definition
-  `mlstring_enc' (implode s) = list_enc' chr_enc' s`;;
+  `num_tree_enc_dec_mlstring_enc' (implode s) = list_enc' chr_enc' s`;;
 
 let mlstring_dec'_def = new_definition
-  `mlstring_dec' = implode o (num_tree_enc_dec_list_dec' chr_dec')`;;
+  `num_tree_enc_dec_mlstring_dec' = implode o (num_tree_enc_dec_list_dec'
+  chr_dec')`;;
 
 let mlstring_dec_enc' = prove
- (`mlstring_dec' (mlstring_enc' s) = s`,
+ (`num_tree_enc_dec_mlstring_dec' (num_tree_enc_dec_mlstring_enc' s) = s`,
   CHEAT_TAC);;
 add_simp mlstring_dec_enc';;
 

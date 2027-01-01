@@ -171,6 +171,9 @@ let ptree_Structure = prove
 
 (* HOL4 parserProgScript.sml:219: ML code, not ported *)
 
+let ptree_decl_ind_def = translator_ind "ptree_decl_ind"
+  [] ptree_Decl_ind;;
+
 (* [local] *)
 let ind_lemma = prove
  (`ptree_decl_ind`,

@@ -295,12 +295,13 @@ let subspt_eq,subspt_eq_ind = define_rec
          subspt t1 (spt_left t) /\ subspt t2 (spt_right t))`;;
 
 let filter_v_def,filter_v_ind = define_rec
-  `(filter_v f LN = LN) /\
-   (filter_v f (LS x) = if f x then LS x else LN) /\
-   (filter_v f (BN l r) = mk_BN (filter_v f l) (filter_v f r)) /\
-   (filter_v f (BS l x r) =
-        if f x then mk_BS (filter_v f l) x (filter_v f r)
-               else mk_BN (filter_v f l) (filter_v f r))`;;
+  `(sptree_filter_v f LN = LN) /\
+   (sptree_filter_v f (LS x) = if f x then LS x else LN) /\
+   (sptree_filter_v f (BN l r) = mk_BN (sptree_filter_v f l)
+    (sptree_filter_v f r)) /\
+   (sptree_filter_v f (BS l x r) =
+        if f x then mk_BS (sptree_filter_v f l) x (sptree_filter_v f r)
+               else mk_BN (sptree_filter_v f l) (sptree_filter_v f r))`;;
 
 let spt_fold_def,spt_fold_ind = define_rec
   `(spt_fold f acc LN = acc) /\

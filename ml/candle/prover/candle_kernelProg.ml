@@ -23,7 +23,6 @@ needs "candle/prover/compute/compute_syntax.ml";;
 needs "candle/standard/ml_kernel/ml_hol_kernel_funsProg.ml";;
 needs "candle/standard/ml_kernel/runtime_check.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
-needs "characteristic/cfFFIType.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/semanticPrimitives.ml";;
