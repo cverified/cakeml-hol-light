@@ -43,6 +43,36 @@ let rec strip_pair tm =
   if is_pair tm then let a,b = dest_pair tm in a :: strip_pair b
   else [tm];;
 
+(* a pattern and what it binds, with the variables of it other ones
+   than those that are there already *)
+
+let rename_apart avoid pat bdy =
+  let vs = frees pat in
+  let ws = variants avoid vs in
+  let th = filter (fun (w,v) -> w <> v) (zip ws vs) in
+  if th = [] then pat,bdy else vsubst th pat,vsubst th bdy;;
+
+(* can two patterns match the same value? *)
+
+let rec overlaps p q =
+  if is_var p || is_var q then true else
+  let h,a = strip_comb p and k,b = strip_comb q in
+  h = k && length a = length b && forall2 overlaps a b;;
+
+(* what it is not to match a pattern that comes first *)
+
+let not_matched avoid (p,q) =
+  let p,_ = rename_apart avoid p p in
+  let rec parts p q =
+    if is_var p then []
+    else if is_pair p && is_pair q then
+      let a,b = dest_pair p and c,d = dest_pair q in parts a c @ parts b d
+    else [mk_eq(q,p)] in
+  match parts p q with
+    [] -> []
+  | l -> [list_mk_forall(filter (fun v -> exists (vfree_in v) l) (frees p),
+                         mk_neg(list_mk_conj l))];;
+
 (* the clauses as (variables, head, pattern arguments, right hand
    side).  The head is a variable in a term that is to be defined
    and a constant in a definition that was made; the variables are
@@ -59,14 +89,22 @@ let definition_cases tm =
                    let l,r = dest_eq eq in
                    let h,args = strip_comb l in
                    h,args,r) cls in
+  (* the arms take the place of the clause where what they match on
+     is variables of it; a match on anything else stays where it is,
+     and says what it is under (calls_of_any) *)
   let rec expand (h,args,r) =
     try let scrut,arms = dest_match_term r in
         let ss = strip_pair scrut in
+        let avs = itlist (union o frees) args [] in
+        if not (forall (fun s -> is_var s && mem s avs) ss &&
+                length (setify ss) = length ss) then failwith "expand" else
         itlist (fun (_,pat,bdy) l ->
+                  let pat,bdy = rename_apart (union avs (frees r)) pat bdy in
                   let ps = strip_pair pat in
                   if length ps <> length ss then
                     failwith "expand" else
-                  expand (h,map (subst (zip ps ss)) args,bdy) @ l)
+                  let th = zip ps ss in
+                  expand (h,map (subst th) args,subst th bdy) @ l)
                arms []
     with Failure _ -> [h,args,r] in
   let cls = itlist (fun c l -> expand c @ l) raw [] in
@@ -92,19 +130,90 @@ let definition_functions cls =
    function it calls and the guards that lead to it, outermost
    first and in the order they occur *)
 
+(* A call can stand under something that binds: a let, an arm of a
+   match, or the function that a list is mapped with.  The hypothesis
+   then says of what it binds where it comes from, as HOL4's does (k =
+   l DIV 2, x = SOME y, MEM x l), and binds it itself
+   (close_hypothesis).  Of a call under any other lambda nothing is
+   known about the variable, and there is no hypothesis for it: the
+   theorem says less then, and what it says is so. *)
+
+let bare_gabs tm = try Some (dest_gabs tm) with Failure _ -> None;;
+
 let rec calls_of_any fs gs tm =
   if is_cond tm then
     let c,(a,b) = dest_cond tm in
     calls_of_any fs gs c @ calls_of_any fs (c::gs) a @
     calls_of_any fs (mk_neg c::gs) b
-  else if is_abs tm then
-    calls_of_any fs gs (snd(dest_abs tm))
+  else if is_let tm then
+    let eqs,bod = dest_let tm in
+    let pat = end_itlist (curry mk_pair) (map fst eqs) in
+    let pat,bod = rename_apart (calls_avoid fs gs tm) pat bod in
+    let rec parts n p =
+      if n = 1 then [p] else
+      let a,b = dest_pair p in a :: parts (n-1) b in
+    let es = map2 (fun p (_,t) -> mk_eq(p,t)) (parts (length eqs) pat) eqs in
+    (* an equation of a let that the call has nothing to do with is
+       not said *)
+    itlist (fun (_,t) l -> calls_of_any fs gs t @ l) eqs [] @
+    map (fun (g,hs,args) ->
+           g,itlist (fun h l ->
+                       if mem h es && not (exists
+                            (fun v -> exists (vfree_in v) (args @ l))
+                            (frees (lhand h)))
+                       then l else h :: l) hs [],args)
+        (calls_of_any fs (rev es @ gs) bod)
+  else if can dest_match_term tm then
+    let scrut,arms = dest_match_term tm in
+    let avoid = calls_avoid fs gs tm in
+    let rec go before arms =
+      match arms with
+        [] -> []
+      | (_,pat,bdy) :: rest ->
+          let pat,bdy = rename_apart avoid pat bdy in
+          let nots =
+            itlist (fun p l ->
+                      if overlaps p pat
+                      then not_matched (union avoid (frees pat)) (p,scrut) @ l
+                      else l) (rev before) [] in
+          let here = if is_var pat then vsubst [scrut,pat] bdy else bdy in
+          let gs' = if is_var pat then nots @ gs
+                    else mk_eq(scrut,pat) :: nots @ gs in
+          calls_of_any fs gs' here @ go (pat :: before) rest in
+    calls_of_any fs gs scrut @ go [] arms
+  else if is_abs tm || is_gabs tm then []
   else if is_comb tm then
     let h,args = strip_comb tm in
     let inner = itlist (fun a l -> calls_of_any fs gs a @ l) args [] in
     if (try assoc h fs = length args with Failure _ -> false)
-    then (h,rev gs,args) :: inner else inner
-  else [];;
+    then (h,rev gs,args) :: inner
+    else calls_of_map fs gs tm h args @ inner
+  else []
+(* the function that MAP and its like give every element of a list *)
+and calls_of_map fs gs tm h args =
+  match h,args with
+    Const(("MAP"|"ALL"|"EX"|"FILTER"),_),[f;l] ->
+      let avoid = calls_avoid fs gs tm in
+      let under pat bdy =
+        let pat,bdy = rename_apart avoid pat bdy in
+        let mem_ = mk_icomb(mk_icomb(mk_const("MEM",[]),pat),l) in
+        calls_of_any fs (mem_ :: gs) bdy in
+      (match bare_gabs f with
+         Some (pat,bdy) -> under pat bdy
+       | None ->
+           let k,as_ = strip_comb f in
+           if (try assoc k fs = length as_ + 1 with Failure _ -> false)
+           then let v = mk_var("a",fst(dest_fun_ty(type_of f))) in
+                under v (mk_comb(f,v))
+           else [])
+  | _ -> []
+and calls_avoid fs gs tm =
+  itlist (union o frees) (tm :: gs @ map fst fs) [];;
+
+(* a hypothesis with what a let or a match in it binds *)
+
+let close_hypothesis known tm =
+  list_mk_forall(subtract (frees tm) known,tm);;
 
 let calls_of f n gs tm =
   map (fun (_,gs,args) -> gs,args) (calls_of_any [f,n] gs tm);;
@@ -116,6 +225,24 @@ let is_recursive tm =
   let cls = definition_cases tm in
   let fs = definition_functions cls in
   exists (fun (_,_,_,r) -> calls_of_any fs [] r <> []) cls;;
+
+(* the clauses that come before each one and that can match what it
+   matches: a clause with a recursive call says that they did not *)
+
+let clauses_before cls =
+  let rec go before cls =
+    match cls with
+      [] -> []
+    | (vs,h,args,r) :: rest ->
+        let avoid = union vs (itlist (union o frees) (r::args) []) in
+        itlist (fun (k,ps) l ->
+                  if k = h && forall2 overlaps ps args
+                  then not_matched avoid
+                         (end_itlist (curry mk_pair) ps,
+                          end_itlist (curry mk_pair) args) @ l
+                  else l) (rev before) []
+        :: go ((h,args) :: before) rest in
+  go [] cls;;
 
 (* the types of the arguments a function is applied to *)
 
@@ -154,19 +281,21 @@ let induction_parts tm =
         p :: preds (if i < 0 then i else i + 1) (p :: av) rest in
   let ps = preds (if length fs = 1 then -1 else 0) avoid fs in
   let pred_of h = assoc h (zip (map fst fs) ps) in
-  let antecedent (vs,h,args,r) =
+  let known = ps @ avoid @ map fst fs in
+  let antecedent ((vs,h,args,r),nots) =
     let hyps =
       itlist (fun (g,gs,as_) l ->
                 let q = pred_of g in
                 let h = if gs = [] then list_mk_comb(q,as_)
                         else mk_imp(list_mk_conj gs,
                                     list_mk_comb(q,as_)) in
+                let h = close_hypothesis (vs @ known) h in
                 if exists (aconv h) l then l else h :: l)
              (calls_of_any fs [] r) [] in
     let conc = list_mk_comb(pred_of h,args) in
     list_mk_forall(vs,
       if hyps = [] then conc
-      else mk_imp(list_mk_conj hyps,conc)) in
+      else mk_imp(list_mk_conj (nots @ hyps),conc)) in
   let conclusion fn p =
     let tys = definition_argtys fn in
     let xs =
@@ -174,7 +303,8 @@ let induction_parts tm =
                                  (mk_var("x",ty)) :: l)
                   (rev tys) []) in
     list_mk_forall(xs,list_mk_comb(p,xs)) in
-  ps,map antecedent cls,list_mk_conj (map2 conclusion fs ps);;
+  ps,map antecedent (zip cls (clauses_before cls)),
+  list_mk_conj (map2 conclusion fs ps);;
 
 let induction_statement tm =
   let ps,ants,conc = induction_parts tm in
@@ -226,16 +356,19 @@ let termination_terms rel tm =
   let fs = definition_functions cls in
   let dtys = map (fun fn -> mk_tuple_type (definition_argtys fn)) fs in
   let idx f = index f (map fst fs) in
+  let known = frees tm @ map fst fs in
   itlist
-    (fun (vs,h,args,r) l ->
+    (fun ((vs,h,args,r),nots) l ->
        map (fun (g,gs,as_) ->
               let c = list_mk_comb(rel,
                         [mk_inj dtys (idx g) (tuple_of as_);
                          mk_inj dtys (idx h) (tuple_of args)]) in
+              let gs = nots @ gs in
               list_mk_forall(vs,
-                if gs = [] then c else mk_imp(list_mk_conj gs,c)))
+                close_hypothesis (vs @ known)
+                  (if gs = [] then c else mk_imp(list_mk_conj gs,c))))
            (calls_of_any fs [] r) @ l)
-    cls [];;
+    (zip cls (clauses_before cls)) [];;
 
 (* the components of a tuple variable, FST v, FST(SND v), ... *)
 
@@ -350,6 +483,16 @@ let prove_induction wf_th tcs tm =
                   (filter (fun (_,h,_,_) -> h = f) cls))
          ps fs in
   let wfind = sum_induction wf_th ps (map snd fs) in
+  (* that a clause before did not match, where the patterns are apart *)
+  let rec tycons ty =
+    if is_vartype ty then [] else
+    let c,l = dest_type ty in itlist (union o tycons) l [c] in
+  let differ =
+    NOT_SUC :: ARITH_EQ :: PAIR_EQ ::
+    mapfilter distinctness
+      (itlist (fun (_,_,args,_) ->
+                 union (itlist (union o tycons o type_of) args []))
+              cls []) in
   (* MATCH_MP_TAC looks at its theorem before it sees the goal, so
      the choice between it and MATCH_ACCEPT_TAC has to wait for
      the goal *)
@@ -368,12 +511,13 @@ let prove_induction wf_th tcs tm =
              is the other branch's would be taken and then leave
              the goal standing, so every way of going on has to
              close the goal or count as not having worked *)
-          let close t = use t THEN ASM_REWRITE_TAC[] THEN NO_TAC in
+          let close t = use t THEN ASM_REWRITE_TAC differ THEN NO_TAC in
           let step i = MATCH_MP_TAC i THEN FIRST (map close tcs) in
           let attempt ath =
             use ath THEN
-            REPEAT CONJ_TAC THEN REPEAT STRIP_TAC THEN
-            FIRST (map step (CONJUNCTS ih)) in
+            REPEAT CONJ_TAC THEN
+            ((ASM_REWRITE_TAC differ THEN NO_TAC) ORELSE
+             (REPEAT STRIP_TAC THEN FIRST (map step (CONJUNCTS ih)))) in
           FIRST (map (fun a -> attempt a THEN NO_TAC) aths)))));;
 
 (* the theorem, from a relation alone: the conditions are proved
