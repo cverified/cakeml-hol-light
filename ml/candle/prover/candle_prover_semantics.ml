@@ -23,7 +23,6 @@ needs "candle/standard/monadic/holKernelProof.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
-needs "lib/balanced_map.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/evaluate.ml";;
@@ -235,7 +234,7 @@ let semantics_thm = prove
           ALL ok_event io_list) /\
      (!io_trace.
         res = ffi_Diverge io_trace ==>
-          every ok_event io_trace)`,
+          LL_ALL ok_event io_trace)`,
   CHEAT_TAC);;
 
 let events_of_def = define_cases

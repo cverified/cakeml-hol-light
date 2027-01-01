@@ -987,6 +987,8 @@ RENAME = {
   # resolves a name over the whole namespace
   ('cmlPEG', 'assert'): 'OPTION_GUARD',
   ('fsFFI', 'assert'): 'OPTION_GUARD',
+  # the every of lazy lists, which HOL4 calls LL_ALL as well
+  ('llist', 'every'): 'LL_ALL', ('cfDiv', 'every'): 'LL_ALL',
   ('fsFFIProps', 'assert'): 'OPTION_GUARD',
   ('camlPEG', 'assert'): 'OPTION_GUARD',
   ('camlPtreeConversion', 'assert'): 'OPTION_GUARD',

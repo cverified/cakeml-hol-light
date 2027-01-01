@@ -18,7 +18,6 @@ needs "characteristic/cfHeaps.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfNormalise.ml";;
 needs "characteristic/cfStore.ml";;
-needs "lib/balanced_map.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/set_sep.ml";;
 needs "lib/sptree.ml";;
@@ -1717,7 +1716,7 @@ let remove_events_IMAGE2 = prove
 (* TODO: move every_LNTH *)
 (* HOL4 cfDivScript.sml:4357-4361: this statement as HOL4 prints it *)
 let every_LNTH = prove
- (`!(P:'a->bool) (ll:'a llist). every P ll <=> (!(n:num) (e:'a). LNTH n ll =
+ (`!(P:'a->bool) (ll:'a llist). LL_ALL P ll <=> (!(n:num) (e:'a). LNTH n ll =
   SOME e ==> P e)`,
   CHEAT_TAC);;
 
@@ -1730,7 +1729,7 @@ let LNTH_LUNFOLD_SOME = prove
 (* HOL4 cfDivScript.sml:4372-4377: this statement as HOL4 prints it *)
 (* [local] *)
 let every_LGENLIST = prove
- (`every (P:'a->bool) (LGENLIST (f:num->'a) NONE) <=> (!(x:num). P (f x))`,
+ (`LL_ALL (P:'a->bool) (LGENLIST (f:num->'a) NONE) <=> (!(x:num). P (f x))`,
   CHEAT_TAC);;
 
 let LFLATTEN_LAPPEND_fromList = prove

@@ -41,3 +41,5 @@ def made():
 VALUES = read()
 MADE = made()
 PRINTED = printed()
+# the texts that are HOL4's print and not a source's
+TEXTS = set(VALUES.values()) | {t for v in MADE.values() for _, _, t in v}

@@ -682,6 +682,10 @@ class Porter:
     return bool(done)
 
   def state(self, b, nm, at, body):
+    try: self.state_it(b, nm, at, body)
+    finally: self.ctx.printed = False
+
+  def state_it(self, b, nm, at, body):
     """the statement of a theorem of a source, with its name and
        its attributes; b is the block it comes from, which a
        pointer at the source needs"""
@@ -723,6 +727,7 @@ class Porter:
     at = [a for a in at if a != 'simp']
     attrs = ('[' + ','.join(at) + ']') if at else ''
     self.ctx.defining = set()
+    self.ctx.printed = body in hol4values.TEXTS
     self.ctx.intnums = self.ints((self.thy, nm))
     self.ctx.intneg = False
     self.intargs = set()
@@ -2719,6 +2724,7 @@ class Porter:
                        ' have' % b.name)
       self.out.append(self.at(b, 'the definition'))
       return
+    self.ctx.printed = False
     self.ctx.intnums = self.ints(key)
     self.ctx.intneg = key in overrides.INT_NEG
     self.intargs = (set(overrides.INT_ARGS.get(key, []))
@@ -5487,6 +5493,7 @@ class Porter:
           if c in self.ctx.overloaded: conof.setdefault(c, t)
     self.conof_said = {k: v for k, v in conof.items()
                        if not isinstance(v, dict)}
+    self.ctx.printed = False
     self.ctx.intnums = self.ints(key)
     self.ctx.intvars = set(overrides.INT_ARGS.get(key, []))
     self.ctx.reclit = overrides.RECORD_OF.get(key)

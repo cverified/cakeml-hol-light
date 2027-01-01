@@ -206,7 +206,7 @@ let DIV_GCD_NONZERO = prove
 (* HOL4 RatProgScript.sml:377-405: this statement as HOL4 prints it *)
 (* [local] *)
 let INT_NEG_DIV_FACTOR = prove
- (`0 < (x:num) ==> int_div (int_neg (&(x * (y:num)))) (&x) = int_neg (&y)`,
+ (`0 < (x:num) ==> int_div (--(&(x * (y:num)))) (&x) = --(&y)`,
   CHEAT_TAC);;
 
 (* [local] *)

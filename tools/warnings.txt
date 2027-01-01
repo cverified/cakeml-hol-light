@@ -661,8 +661,8 @@ cfDiv	ML code skipped: val _ = (append_prog o process_topdecs)   `fun repeat f x
 cfDiv	ML code skipped: val st = ml_translatorLib.get_ml_prog_state ();
 cfDiv	ML code skipped: val repeat_v = fetch "-" "repeat_v_def"
 cfDiv	ML code skipped: val [llist_upto_eq,llist_upto_rel,llist_upto_trans,llist_upt
-cfDiv	line 1639 is 87 characters
-cfDiv	line 1640 is 85 characters
+cfDiv	line 1638 is 87 characters
+cfDiv	line 1639 is 85 characters
 RuntimeProg	ML code skipped: val _ = translation_extends "cfDiv";
 RuntimeProg	ML code skipped: val _ = ml_prog_update (open_module "Runtime");
 RuntimeProg	ML code skipped: val () = next_ml_names := ["fullGC"]; val result = translate

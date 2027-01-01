@@ -262,3 +262,9 @@ let LFLATTEN = new_definition
 
 let LSET = new_definition
   `LSET (l:A llist) = \x. ?n. LNTH n l = SOME x`;;
+
+(* HOL4's every of a lazy list, by its other name: the one that is
+   called every here is the one of balanced_map *)
+
+let LL_ALL = new_definition
+  `LL_ALL P (l:A llist) <=> !x. x IN LSET l ==> P x`;;

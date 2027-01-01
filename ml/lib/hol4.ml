@@ -1058,3 +1058,9 @@ let marker_Case = new_definition
 
 let contify = new_definition
   `contify (k:A->B) v = k v`;;
+
+(* the other digit of HOL4's numerals, which HOL4 computes some
+   statements with (asmProps' all_pcs) *)
+
+let BIT2 = new_definition
+  `BIT2 n = 2 * n + 2`;;

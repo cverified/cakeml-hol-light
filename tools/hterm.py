@@ -1477,6 +1477,7 @@ class Ctx:
     self.armvars = {}                  # arm body -> its integer
                                        # variables (a match arm
                                        # binds its own)
+    self.printed = False               # is this a text of HOL4's?
     self.vars = {}                     # bound variables to rename
     self.wordnot = False               # is ~ the word complement?
     self.wordnotvars = set()           # ... of these variables
@@ -2624,6 +2625,10 @@ class Printer:
       # quotation is a variable of its own (ml/lib/wildcard.ml)
       if n == '_': return '_'
       if n in self.ctx.vars: return self.ctx.vars[n]
+      # a statement that HOL4 printed has the theory in front of
+      # every constant, so that a bare name of it is a variable
+      if self.ctx.printed and '$' not in n and n not in ('T', 'F', '()'):
+        return n
       # the binder of a lambda or a quantifier is not a name to
       # resolve (parse_binders)
       if getattr(e, 'binder', False): return n

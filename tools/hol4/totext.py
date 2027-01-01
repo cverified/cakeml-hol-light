@@ -65,6 +65,26 @@ for _t, _ns in (('integer', 'int_add + int_sub - int_mul * int_lt < '
   for _n, _s in zip(_v[::2], _v[1::2]):
     INFIX[_t, _n] = (_s, {'+': 500, '-': 500, '*': 600}.get(_s, 450),
                      'L' if _s in '+-*' else 'N')
+# (the precedences are the ones of the table of tools/hterm.py, which
+# reads this)
+for _t, _q, _ns in (
+    ('words', None, 'word_add + word_sub - word_mul * word_lt < word_le <= '
+     'word_gt > word_ge >= word_lo <+ word_ls <=+ word_hi >+ word_hs >=+'),
+    ('words', 680, 'word_lsl << word_asr >> word_lsr >>> word_ror #>> '
+     'word_rol #<<'),
+    ('words', 650, 'word_and && word_or || word_xor ??'),
+    ('words', 700, 'word_concat @@'),
+    ('finite_map', 500, 'FUPDATE |+ FUPDATE_LIST |++'),
+    ('finite_map', 600, 'fdomsub \\\\'),
+    ('integer', 700, 'int_exp **'),
+    ('pair', 490, '## ##')):
+  _v = _ns.split()
+  for _n, _s in zip(_v[::2], _v[1::2]):
+    _p = _q or {'+': 500, '-': 500, '*': 600}.get(_s, 450)
+    INFIX[_t, _n] = (_s, _p, 'N' if _p == 450 else
+                     'R' if _s in ('**', '##') else 'L')
+PREFIX = {('words', 'word_1comp'): '~', ('words', 'word_2comp'): '-',
+          ('integer', 'int_neg'): '-', ('realax', 'real_neg'): '-'}
 BINDER = {('bool', '!'): '!', ('bool', '?'): '?', ('bool', '?!'): '?!',
           ('min', '@'): '@'}
 
@@ -91,8 +111,9 @@ def typ(t, p=0):
   if (thy, n) == ('bool', 'itself'):
     return typ(('t', 'min', 'fun', a[0], ('t', 'min', 'bool')), p)
   if n == 'cart' and a[0] == ('t', 'min', 'bool'):
-    return '%s word' % typ(a[1], 9)
-  if n == 'cart': return '%s[%s]' % (typ(a[0], 9), typ(a[1]))
+    return '%s word' % (size(a[1]) or typ(a[1], 9))
+  if n == 'cart':
+    return '%s[%s]' % (typ(a[0], 9), size(a[1]) or typ(a[1]))
   q = n if thy in ('min', 'num', 'list', 'option', 'one', 'pair') \
       else thy + '$' + n
   if not a: return q
@@ -263,6 +284,20 @@ class Text:
     return s if not rest else '(%s)' % ' '.join(
       [s] + [self.tm(x, 999) for x in rest])
 
+  def comprehension(self, f):
+    """{e | x,y | p} for what \\(x,y). (e,p) makes the set of"""
+    b = self.binder(f)
+    if b is None: return None
+    h, a = strip(b[1])
+    if h[:3] != ('C', 'pair', ',') or len(a) != 2: return None
+    vs = ', '.join(v[1] for v in b[2])
+    if len(b[2]) == 1 and a[0] == b[2][0]:
+      return '{%s | %s}' % (b[0], self.tm(a[1]))
+    self.free |= set(b[2])
+    e = self.tm(a[0])
+    self.free -= set(b[2])
+    return '{%s | %s | %s}' % (e, vs, self.tm(a[1]))
+
   def result(self, ty, n):
     for _ in range(n): ty = ty[4]
     return ty
@@ -308,6 +343,15 @@ class Text:
           self.tm(a[1], q if assoc == 'R' else q + 1)))
       if k == ('bool', '~') and len(a) == 1:
         return par(900, '~%s' % self.tm(a[0], 901))
+      if k in PREFIX and len(a) == 1:
+        return par(900, '%s%s' % (PREFIX[k], self.tm(a[0], 901)))
+      if k in (('finite_map', 'FAPPLY'), ('fcp', 'fcp_index')) \
+         and len(a) == 2:
+        return par(950, "%s ' %s" % (self.tm(a[0], 951), self.tm(a[1], 951)))
+      if k == ('pred_set', 'GSPEC') and len(a) == 1:
+        # HOL Light's GSPEC is another one
+        s = self.comprehension(a[0])
+        if s: return s
       if k in (('integer', 'int_of_num'), ('real', 'real_of_num'),
                ('realax', 'real_of_num')) and len(a) == 1:
         return par(900, '&%s' % self.tm(a[0], 901))

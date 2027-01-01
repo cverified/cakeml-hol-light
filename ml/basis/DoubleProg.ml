@@ -315,8 +315,7 @@ let word_addR_concat = prove
 
 (* HOL4 DoubleProgScript.sml:602-614: this statement as HOL4 prints it *)
 let fp64_word_concat_assoc = prove
- (`word_concat (w1:1 word) (word_concat (w2:11 word) (w3:52 word)) =
-  word_concat (word_concat w1 w2) w3`,
+ (`(w1:1 word) @@ ((w2:11 word) @@ (w3:52 word)) = w1 @@ w2 @@ w3`,
   CHEAT_TAC);;
 
 (* HOL4 DoubleProgScript.sml:621-623: ML code, not ported *)

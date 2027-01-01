@@ -250,8 +250,8 @@ let termsem_simple_inst = prove
  (`!(Gamma:(mlstring,num)fmap#(mlstring,type)fmap) (tm:holSyntax_term)
   (tyin:(type#type) list) (tmenv:(mlstring,type)fmap). welltyped tm
   /\ holSyntax_term_ok Gamma tm /\ ALL_DISTINCT (bv_names tm) /\ DISJOINT
-  (set_of_list (bv_names tm)) (GSPEC (\(x:mlstring). (x,(?(ty:type). VFREE_IN
-  (holSyntax_Var x ty) tm)))) /\ tmenv = SND Gamma ==> (!(i:(mlstring->'U
+  (set_of_list (bv_names tm)) {(x:mlstring) | ?(ty:type). VFREE_IN
+  (holSyntax_Var x ty) tm} /\ tmenv = SND Gamma ==> (!(i:(mlstring->'U
   list->'U)#(mlstring->'U list->'U)) (v:(mlstring->'U)#(mlstring#type->'U)).
   termsem0 (mem:'U->'U->bool) tmenv i v (simple_inst tyin tm) = termsem0 mem
   tmenv i ((\(x:mlstring). typesem (FST i) (FST v) (TYPE_SUBST tyin

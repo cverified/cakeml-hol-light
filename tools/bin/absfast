@@ -76,6 +76,14 @@ if [ -n "$old" ] || ! tmux has-session -t "=hol-$A" 2> /dev/null; then
   rm -f /home/freek/claude/hol-light/bin/fifo/hol-$A
   touch tmp/$A.new
   python3 -I tools/mkfastparse.py tmp/fastparse.ml
+  # (and the library layer itself is in the session that is cloned)
+  if [ -n "$(cd ml/lib && find preamble.ml \
+    $(sed -n 's/^needs "lib\/\(.*\)";;.*/\1/p' preamble.ml) \
+    -newer $C/tmp/template-cakeml.stamp 2>&1)" ]; then
+    touch tmp/template-cakeml.new
+    tools/bin/retemplate || exit 1
+    mv tmp/template-cakeml.new tmp/template-cakeml.stamp
+  fi
   TIMEOUT=300 repl-clone hol-template-cakeml $A > /dev/null 2>&1 || {
     echo "absfast: cannot clone the template"; exit 1; }
   # without a timeout of its own repl-step gives up after its
