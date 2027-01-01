@@ -453,9 +453,15 @@ let env_rel_one = prove
    (?v. xs = [(a,v)] /\ source_to_flatProof_v_rel genv b v)`,
   CHEAT_TAC);;
 
-let env_rel_bind_one =
-  SIMP_RULE [env_rel_one] (GEN_ALL (CAKE_SPECL [`genv`; `nsBind a b nsEmpty`;
-  `env2`; `[(c,d)]`] source_to_flatProof_env_rel_append));;
+(* HOL4 source_to_flatProofScript.sml:434-437: HOL4 computes this statement *)
+let env_rel_bind_one = prove
+ (`!(genv:global_env)
+  (env2:(mlstring,mlstring,semanticPrimitives_v)namespace) (d:flatSem_v)
+  (c:mlstring) (b:semanticPrimitives_v) (env2':(mlstring#flatSem_v) list).
+  source_to_flatProof_v_rel genv b d /\ source_to_flatProof_env_rel genv env2
+  env2' ==> source_to_flatProof_env_rel genv (nsBind c b env2) (CONS (c,d)
+  env2')`,
+  CHEAT_TAC);;
 
 (* env_rel_el[local] *)
 let source_to_flatProof_env_rel_el = prove

@@ -1344,9 +1344,14 @@ let list_to_BlockReps_data_up_to_lem = prove
       data_up_to (heap_length h1) (APPEND h1 h2)`,
   CHEAT_TAC);;
 
-let list_to_BlockReps_data_up_to =
-  SIMP_RULE [] (CAKE_INST [`list_to_BlockReps conf x len xs`,`h1`]
-  list_to_BlockReps_data_up_to_lem);;
+(* HOL4 data_to_word_memoryProofScript.sml:2360-2363: HOL4 computes this
+   statement *)
+let list_to_BlockReps_data_up_to = prove
+ (`~((xs:(('a word_loc) heap_address) list) = []) ==> data_up_to (heap_length
+  (list_to_BlockReps (conf:data_to_word_config) (x:('a word_loc)
+  heap_address) (len:num) xs)) (APPEND (list_to_BlockReps conf x len xs)
+  (h2:(('a word_loc,data_to_word_memoryProof_tag#'b list)heap_element) list))`,
+  CHEAT_TAC);;
 
 let list_to_BlockReps_ForwardPointer = prove
  (`~(xs = []) ==> FILTER isForwardPointer (list_to_BlockReps conf x len xs) =
@@ -1387,8 +1392,19 @@ let list_to_BlockReps_Pointer_lem = prove
              (heap_lookup (ptr - len) allocd))`,
   CHEAT_TAC);;
 
-let list_to_BlockReps_Pointer =
-  SIMP_RULE [LET_DEF] list_to_BlockReps_Pointer_lem;;
+(* HOL4 data_to_word_memoryProofScript.sml:2435-2437: HOL4 computes this
+   statement *)
+let list_to_BlockReps_Pointer = prove
+ (`!(xs:(('a word_loc) heap_address) list) (len:num) (ys:(('a word_loc)
+  heap_address) list) (l:num) (d:data_to_word_memoryProof_tag#'b list)
+  (ptr:num) (u:'a word_loc). ~(xs = []) /\ DataElement ys l d IN set_of_list
+  (list_to_BlockReps (conf:data_to_word_config) (x:('a word_loc)
+  heap_address) len xs) /\ gc_shared_Pointer ptr u IN set_of_list ys ==>
+  gc_shared_Pointer ptr u = x \/ gc_shared_Pointer ptr u IN set_of_list xs \/
+  ptr < len + heap_length (list_to_BlockReps conf x len xs) /\ ptr > len
+  /\ isSomeDataElement (heap_lookup (ptr - len) (list_to_BlockReps conf x len
+  xs))`,
+  CHEAT_TAC);;
 
 let list_to_v_get_refs = prove
  (`!xs t r ts.
@@ -1460,7 +1476,26 @@ let v_inv_list_to_v_lem = prove
             (APPEND ha hm) (heap_expand (sp - heap_length hm))) hb)`,
   CHEAT_TAC);;
 
-let v_inv_list_to_v = SIMP_RULE [LET_DEF] v_inv_list_to_v_lem;;
+(* HOL4 data_to_word_memoryProofScript.sml:2670-2671: HOL4 computes this
+   statement *)
+let v_inv_list_to_v = prove
+ (`!(rs:(('a word_loc) heap_address) list) (xs:dataSem_v list) (t:dataSem_v)
+  (rt:('a word_loc) heap_address) (ha:(('a
+  word_loc,data_to_word_memoryProof_tag#('a word_loc) list)heap_element)
+  list) (hb:(('a word_loc,data_to_word_memoryProof_tag#('a word_loc)
+  list)heap_element) list) (sp:num) (ts:num). ~(rs = []) /\ v_inv
+  (conf:data_to_word_config) t (refs:(dataSem_v bvlSem_ref) spt)
+  (rt,(f:(num,num)fmap),(tf:(num,num)fmap),APPEND (APPEND ha (heap_expand
+  sp)) hb) /\ ALL2 (\(v:dataSem_v) (x:('a word_loc) heap_address). v_inv conf
+  v refs (x,f,tf,APPEND (APPEND ha (heap_expand sp)) hb)) xs rs
+  /\ heap_length (list_to_BlockReps conf rt (heap_length ha) rs) <= sp
+  /\ (!(t1:num). t1 IN FDOM tf ==> t1 < ts) ==> v_inv conf (dataSem_list_to_v
+  ts t xs) refs (gc_shared_Pointer (heap_length ha) (word_Word (ptr_bits conf
+  cons_tag 2)),f,bind_each tf ts (heap_length ha) 3 (LENGTH xs),APPEND
+  (APPEND (APPEND ha (list_to_BlockReps conf rt (heap_length ha) rs))
+  (heap_expand (sp - heap_length (list_to_BlockReps conf rt (heap_length ha)
+  rs)))) hb)`,
+  CHEAT_TAC);;
 
 (* A timestamp that is not in the  *)
 
@@ -2543,9 +2578,12 @@ let gen_state_ok_update_byte = prove
      gen_state_ok a k (APPEND (APPEND ha [Bytes be fl ys ws]) hb) gens`),
   CHEAT_TAC);;
 
-let heap_length_Bytes =
-  SIMP_RULE [LENGTH_write_bytes] (CAKE_EVAL [heap_length_def; bytes_def;
-  el_length_def] `heap_length [Bytes be fl bs ws]`);;
+(* HOL4 data_to_word_memoryProofScript.sml:5900-5902: HOL4 computes this
+   statement *)
+let heap_length_Bytes = prove
+ (`heap_length [Bytes (be':bool) (fl:bool) (bs:(8 word) list) (ws:('a word)
+  list)] = LENGTH ws + 1`,
+  CHEAT_TAC);;
 
 (* [local] *)
 (* the names of record fields that this statement uses for
@@ -3347,8 +3385,8 @@ let data_to_word_memoryProof_FORALL_WORD = prove
 
 let BlockNil_and_lemma = prove
  (`good_dimindex (:'a) ==>
-    (--(n2w 2) && (n2w 16) * tag + (n2w 2)) = (n2w 16) * tag + ((n2w 2):'a
-      word)`,
+    (--(n2w 2) && ((n2w 16) * tag + (n2w 2))) = (n2w 16) * tag + ((n2w
+      2):'a word)`,
   CHEAT_TAC);;
 
 let word_ml_inv_num_lemma = prove
@@ -3368,7 +3406,18 @@ let word_ml_inv_num = prove
         (CONS (dataSem_Number (&n),word_Word (n2w (4 * n):'a word)) ws)`),
   CHEAT_TAC);;
 
-let word_ml_inv_zero = SIMP_RULE [] (CAKE_INST [`0`,`n`] word_ml_inv_num);;
+(* HOL4 data_to_word_memoryProofScript.sml:8032-8033: HOL4 computes this
+   statement *)
+let word_ml_inv_zero = prove
+ (`word_ml_inv ((heap:(('a word_loc,data_to_word_memoryProof_tag#('a
+  word_loc) list)heap_element)
+  list),(be':bool),(a:num),(sp:num),(sp1:num),(gens:gen_state)) (limit':num)
+  (ts:num) (c:data_to_word_config) (dataSem_state_refs
+  (s:('b,'c)dataSem_state)) (ws:(dataSem_v#'a word_loc) list)
+  /\ good_dimindex (:'a) /\ small_enough_int (&0) ==> word_ml_inv
+  (heap,be',a,sp,sp1,gens) limit' ts c (dataSem_state_refs s) (CONS
+  (dataSem_Number (&0),word_Word (n2w 0)) ws)`,
+  CHEAT_TAC);;
 
 let word_ml_inv_neg_num_lemma = prove
  (`good_dimindex (:'a) ==> (--(n2w 2) && --(n2w 4) * v) = --(n2w 4) * (v:'a
@@ -3779,9 +3828,24 @@ let memory_rel_Word64_alt = prove
             word) (LENGTH ws)) vars))`),
   CHEAT_TAC);;
 
-let memory_rel_WordOp64_alt =
-  CONV_RULE (LAND_CONV (SIMP_CONV [])) (CAKE_SPEC `[w1; w2]` (CAKE_GEN `vs`
-  memory_rel_Word64_alt));;
+(* HOL4 data_to_word_memoryProofScript.sml:9026-9028: HOL4 computes this
+   statement *)
+let memory_rel_WordOp64_alt = prove
+ (`memory_rel (c:data_to_word_config) (be':bool) (ts:num) (refs:(dataSem_v
+  bvlSem_ref) spt) (sp:num) (st:(store_name,'a word_loc)fmap) (m:'a word->'a
+  word_loc) (dm:'a word->bool) (CONS (w1:dataSem_v#'a word_loc) (CONS
+  (w2:dataSem_v#'a word_loc) (vars:(dataSem_v#'a word_loc) list)))
+  /\ good_dimindex (:'a) /\ Word64Rep (:'a) (w64:64 word) = DataElement []
+  (LENGTH (ws:('a word_loc) list)) (Word64Tag,ws) /\ LENGTH ws < sp
+  /\ encode_header c 3 (LENGTH ws) = SOME (hd:'a word) ==> (?(ne:'a word)
+  (curr:'a word) (m1:'a word->'a word_loc). FLOOKUP st NextFree = SOME
+  (word_Word ne) /\ FLOOKUP st CurrHeap = SOME (word_Word curr)
+  /\ data_to_word_memoryProof_store_list ne (CONS (word_Word hd) ws) m dm =
+  SOME m1 /\ memory_rel c be' ts refs (sp - (LENGTH ws + 1)) (st |+
+  (NextFree,word_Word (ne + bytes_in_word * n2w (LENGTH ws + 1)))) m1 dm
+  (CONS (dataSem_Word64 w64,make_ptr c (ne - curr) (n2w 0) (LENGTH ws))
+  vars))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 (* the names of record fields that this statement uses for
@@ -6923,8 +6987,20 @@ let memory_rel_write_bytearray_lemma = prove
          dm (CONS (dataSem_RefPtr b n,word_Word w) vs)`),
   CHEAT_TAC);;
 
-let memory_rel_write_bytearray =
-  SPEC_ALL (SIMP_RULE [] (CAKE_SPEC `[]` memory_rel_write_bytearray_lemma));;
+(* HOL4 data_to_word_memoryProofScript.sml:16298-16299: HOL4 computes this
+   statement *)
+let memory_rel_write_bytearray = prove
+ (`memory_rel (c:data_to_word_config) (be':bool) (stm:num) (refs:(dataSem_v
+  bvlSem_ref) spt) (sp:num) (st:(store_name,'a word_loc)fmap) (m:'a word->'a
+  word_loc) (dm:'a word->bool) (CONS (dataSem_RefPtr (b:bool)
+  (n:num),word_Word (w:'a word)) (vs:(dataSem_v#'a word_loc) list))
+  /\ sptree_lookup n refs = SOME (bvlSem_ByteArray F (bytes0:(8 word) list))
+  /\ LENGTH (bytes:(8 word) list) = LENGTH bytes0 /\ get_real_simple_addr c
+  st w = SOME (a:'a word) /\ good_dimindex (:'a) ==> memory_rel c be' stm
+  (sptree_insert n (bvlSem_ByteArray F bytes) refs) sp st (write_bytearray (a
+  + bytes_in_word) bytes m dm be') dm (CONS (dataSem_RefPtr b n,word_Word w)
+  vs)`,
+  CHEAT_TAC);;
 
 (* the names of record fields that this statement uses for
    variables of its own are read as variables *)

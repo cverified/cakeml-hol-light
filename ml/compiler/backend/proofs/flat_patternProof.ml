@@ -115,9 +115,14 @@ let COND_true = prove
  (`P ==> ((if P then x else y) = x)`,
   CHEAT_TAC);;
 
-let FILTER_EQ_MONO =
-  REWRITE_RULE [LIST_REL_eq] (ISPEC `(=)` (CAKE_GEN `R`
-  LIST_REL_FILTER_MONO));;
+(* HOL4 flat_patternProofScript.sml:165-166: HOL4 computes this statement *)
+let FILTER_EQ_MONO = prove
+ (`!(xs:'a list) (ys:'a list). FILTER (P1:'a->bool) xs = FILTER (P2:'a->bool)
+  ys /\ (!(x:'a). x IN set_of_list xs /\ (P3:'a->bool) x ==> P1 x)
+  /\ (!(y:'a). y IN set_of_list ys /\ (P4:'a->bool) y ==> P2 y) /\ (!(x:'a)
+  (y:'a). x IN set_of_list xs /\ y IN set_of_list ys /\ x = y ==> (P3 x <=>
+  P4 y)) ==> FILTER P3 xs = FILTER P4 ys`,
+  CHEAT_TAC);;
 
 (* HOL4 flat_patternProofScript.sml:168-171: HOL4 computes this statement *)
 let FILTER_EQ_MONO_TRANS = prove
@@ -132,7 +137,11 @@ let FILTER_EQ_ALOOKUP_EQ = prove
    ALOOKUP xs x = ALOOKUP ys x`,
   CHEAT_TAC);;
 
-let ALOOKUP_FILTER_EQ = GSYM (SIMP_RULE [] FILTER_EQ_ALOOKUP_EQ);;
+(* HOL4 flat_patternProofScript.sml:183-184: HOL4 computes this statement *)
+let ALOOKUP_FILTER_EQ = prove
+ (`!(xs:('a#'b) list). (!(z:'b). (P:'a#'b->bool) ((x:'a),z)) ==> ALOOKUP
+  (FILTER P xs) x = ALOOKUP xs x`,
+  CHEAT_TAC);;
 
 let MEM_enumerate_EL = prove
  (`!xs i x. MEM x (enumerate i xs) = (?j. j < LENGTH xs /\ x = (i + j,EL j
@@ -656,9 +665,14 @@ let naive_pattern_match_correct = prove
     pure_eval_to s env exp (flatSem_Boolv (~(res = No_match)))`,
   CHEAT_TAC);;
 
-let naive_pattern_match_correct_inst =
-  GEN_ALL (SIMP_RULE [] (REWRITE_RULE [pure_eval_to_def] (CAKE_SPECL [`t`;
-  `[(p,x)]`; `[v]`; `[]`] naive_pattern_match_correct)));;
+(* HOL4 flat_patternProofScript.sml:1308-1312: HOL4 computes this statement *)
+let naive_pattern_match_correct_inst = prove
+ (`!(x:flat_exp) (v:flatSem_v) (t:tra) (s:('a,'b)flatSem_state) (p:flat_pat)
+  (env:flatSem_v flatSem_environment). pure_eval_to s env x v
+  /\ ~(flatSem_pmatch_list s [p] [v] [] = Match_type_error) ==>
+  flatSem_evaluate env s [naive_pattern_match t [(p,x)]] = (s,Rval
+  [flatSem_Boolv (~(flatSem_pmatch_list s [p] [v] [] = No_match))])`,
+  CHEAT_TAC);;
 
 let naive_pattern_matches_correct = prove
  (`!t x mats dflt exp v res.

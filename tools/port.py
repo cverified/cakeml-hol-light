@@ -434,6 +434,8 @@ class Porter:
                          con_argty=db.con_argty_for(thy),
                          defnames=db.defnames_for(thy))
     CTX[0] = self.ctx
+    self.ctx.owndefs = {(x, nm) for nm, ds in self.db.defs.items()
+                        for x, k in ds if k == 'def'}
     self.ctx.asking = RESOLVE and self.kind != 'lib'
     # a name that the hand written library layer provides as well
     # as a theory of the scope is ambiguous too -- integer's Num

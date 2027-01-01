@@ -25,8 +25,8 @@ let set_byte_def = new_definition
   `set_byte (a:'a word) (b:word8) (w:'a word) is_bigendian =
      let i = byte_index a is_bigendian in
        (
-        word_slice_alt (dimindex (:'a)) (i + 8) w || w2w b << i ||
-          word_slice_alt i 0 w)`;;
+        word_slice_alt (dimindex (:'a)) (i + 8) w ||
+        w2w b << i || word_slice_alt i 0 w)`;;
 
 let bytes_in_word_def = new_definition
   `bytes_in_word = (n2w (dimindex (:'a) DIV 8):'a word)`;;

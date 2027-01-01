@@ -189,11 +189,12 @@ let env_rel_nsLift = prove
 (* HOL4 source_evalProofScript.sml:144-148: HOL4 computes this statement *)
 let env_rel_nsEmpty = prove
  (`(!(env':'a sem_env). source_evalProof_env_rel
-  (R:semanticPrimitives_v->'a->bool) (sem_env_v_fupd (K nsEmpty) (x1:'a
-  sem_env)) env' <=> sem_env_c x1 = sem_env_c env' /\ nsDom nsEmpty = nsDom
+  (R:semanticPrimitives_v->'a->bool) (sem_env_v_fupd (K nsEmpty)
+    (x1:semanticPrimitives_v sem_env)) env' <=> sem_env_c x1 = sem_env_c env'
+    /\ nsDom nsEmpty = nsDom
   (sem_env_v env') /\ nsDomMod nsEmpty = nsDomMod (sem_env_v env'))
   /\ (source_evalProof_env_rel R (x:semanticPrimitives_v sem_env)
-  (sem_env_v_fupd (K nsEmpty) (y:'b sem_env)) <=> sem_env_c x = sem_env_c y
+  (sem_env_v_fupd (K nsEmpty) (y:'a sem_env)) <=> sem_env_c x = sem_env_c y
   /\ nsDom (sem_env_v x) = nsDom nsEmpty /\ nsDomMod (sem_env_v x) = nsDomMod
   nsEmpty)`,
   CHEAT_TAC);;

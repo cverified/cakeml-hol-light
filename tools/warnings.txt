@@ -5293,9 +5293,9 @@ clos_knownProof	Overload fvs_compile
 clos_knownProof	ML code skipped: val fvs_inc = ``clos_fvs$compile_inc : clos_prog -> clos_pro
 clos_knownProof	ML code skipped: fun trivial x = x               |> concl               |> st
 clos_knownProof	derive val_approx_no_Labels_simp: rule filter/1
-clos_knownProof	line 54 is 80 characters
-clos_knownProof	line 164 is 82 characters
-clos_knownProof	line 1419 is 83 characters
+clos_knownProof	line 55 is 80 characters
+clos_knownProof	line 165 is 82 characters
+clos_knownProof	line 1429 is 83 characters
 clos_mtiProof	ML code skipped: val _ = bring_fwd_ctors "closLang" ``:closLang$exp``
 clos_mtiProof	derive no_mti_def: conv ETA_CONV
 clos_mtiProof	derive v_rel_simps: '\\\\ fs [Boolv'
@@ -5431,7 +5431,7 @@ data_to_word_memoryProof	ML code skipped: val list_copy_bwd_alias_def = list_cop
 data_to_word_memoryProof	ML code skipped: val memory_rel_copy_array_NONE_lemma =   memory_rel_RefByte_
 data_to_word_memoryProof	line 180 is 94 characters
 data_to_word_memoryProof	line 393 is 81 characters
-data_to_word_memoryProof	line 1957 is 81 characters
+data_to_word_memoryProof	line 1992 is 81 characters
 word_bignumProof	ML code skipped: val good_dimindex_def = miscTheory.good_dimindex_def; val en
 word_bignumProof	ML code skipped: val shift_def = backend_commonTheory.word_shift_def
 word_bignumProof	ML code skipped: val raw_eval_cases = eval_cases;
@@ -5505,7 +5505,7 @@ data_to_word_gcProof	ML code skipped: val alloc_fail_lemma = alloc_lemma   |> Q.
 data_to_word_gcProof	derive memory_rel_get_var_IMP: no PULL_EXISTS
 data_to_word_gcProof	derive word_ml_inv_get_var_IMP: rule Once/0
 data_to_word_gcProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
-data_to_word_gcProof	line 3353 is 81 characters
+data_to_word_gcProof	line 3355 is 81 characters
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Call]:   rpt gen_tac   \\ 
 word_depthProof	ML code skipped: \\ PairCases_on `x` \\ simp []   \\ TOP_CASE_TAC \\ simp [] 
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Loop]:   rpt gen_tac \\ si
@@ -5555,15 +5555,15 @@ data_to_word_assignProof	derive imp_assign: '"-"] “_ ==> '
 data_to_word_assignProof	FILE_PATCH matches nothing: (wordSem_state_code\s+\((?:wordSem_set_var r v s|wordSem_push_env x y s)\)\s*=\s*)dataSem_state_code
 data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
 data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_cut_env(\s+kept_names\s+s_locals)
-data_to_word_assignProof	line 973 is 80 characters
-data_to_word_assignProof	line 998 is 86 characters
-data_to_word_assignProof	line 2015 is 80 characters
-data_to_word_assignProof	line 2016 is 81 characters
-data_to_word_assignProof	line 2017 is 80 characters
-data_to_word_assignProof	line 2047 is 80 characters
-data_to_word_assignProof	line 2152 is 80 characters
-data_to_word_assignProof	line 2213 is 85 characters
-data_to_word_assignProof	line 2264 is 83 characters
+data_to_word_assignProof	line 2448 is 80 characters
+data_to_word_assignProof	line 2473 is 86 characters
+data_to_word_assignProof	line 3490 is 80 characters
+data_to_word_assignProof	line 3491 is 81 characters
+data_to_word_assignProof	line 3492 is 80 characters
+data_to_word_assignProof	line 3522 is 80 characters
+data_to_word_assignProof	line 3627 is 80 characters
+data_to_word_assignProof	line 3688 is 85 characters
+data_to_word_assignProof	line 3739 is 83 characters
 wordConvsProof	ML code skipped: fun FIRST_THEN tacs tac = FIRST (map (fn t => t \\ tac) tacs
 wordConvsProof	ML code skipped: val try_cancel_labels_rel_append =   FIRST_THEN [ALL_TAC, ir
 wordConvsProof	derive const_fp_loop_Seq: '=> total (fs'

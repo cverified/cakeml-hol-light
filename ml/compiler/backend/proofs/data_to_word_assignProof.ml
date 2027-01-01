@@ -90,15 +90,1490 @@ let _ = hide_overloads
 (* HOL4 data_to_word_assignProofScript.sml:55-60: a proof *)
 
 (* This list must list all auxiliary definitions used in assign_def *)
-let assign_def_extras =
-  end_itlist CONJ [LoadWord64_def; WriteWord64_def; BignumHalt_def;
-  LoadBignum_def; AnyArith_code_def; add_code_def; sub_code_def;
-  mul_code_def; div_code_def; mod_code_def; compare1_code_def;
-  compare_code_def; equal1_code_def; equal_code_def; LongDiv1_code_def;
-  LongDiv_code_def; ShiftVar_def; generated_bignum_stubs_eq; DivCode_def;
-  AddNumSize_def; AnyHeader_def; WriteWord64_on_32_def;
-  WriteWord32_on_32_def; AllocVar_def; SilentFFI_def; WordOp64_on_32_def;
-  WordShift64_on_32_def; make_ptr_bits_code_def];;
+(* HOL4 data_to_word_assignProofScript.sml:63-72: HOL4 computes this
+   statement *)
+let assign_def_extras = prove
+ (`(!(c:data_to_word_config) (i:num) (j:num). LoadWord64 c i j = word_Assign
+  i (word_Load (word_Op asm_Add [real_addr c j; word_Const bytes_in_word])))
+  /\ (!(c:data_to_word_config) (header:'a word) (dest:num) (i:num).
+  WriteWord64 c header dest i = data_to_word_list_Seq [word_Assign 1
+  (word_Lookup NextFree); word_Store (word_Op asm_Add [word_Var 1; word_Const
+  bytes_in_word]) i; word_Assign 3 (word_Const header); word_Store (word_Var
+  1) 3; word_Set NextFree (word_Op asm_Add [word_Var 1; word_Const (n2w 2 *
+  bytes_in_word)]); word_Assign (adjust_var dest) (word_Op asm_Or [word_Shift
+  Lsl (word_Op asm_Sub [word_Var 1; word_Lookup CurrHeap]) (word_Const (n2w
+  (shift_length c - backend_common_word_shift (:'a)))); word_Const (n2w
+  1)])]) /\ (!(r:num). BignumHalt r = word_If asm_Test r (asm_Imm (n2w 1))
+  word_Skip GiveUp) /\ (!(c:data_to_word_config) (header1:num) (word1':num)
+  (k:num). LoadBignum c header1 word1' k = data_to_word_list_Seq [word_Assign
+  word1' (real_addr c k); word_Assign header1 (word_Load (word_Var word1'));
+  word_Assign word1' (word_Load (word_Op asm_Add [word_Var word1'; word_Const
+  bytes_in_word]))]) /\ (!(c:data_to_word_config). AnyArith_code c =
+  data_to_word_list_Seq [word_Assign 1 (word_Const (n2w 4)); AddNumSize c 0;
+  AddNumSize c 1; word_Set (Temp (n2w 29)) (word_Var 1); AllocVar c (2 EXP
+  data_to_word_config_len_size c) (sptree_fromList [one; one; one]);
+  AnyHeader c 2 F (n2w 0) (n2w 31) (n2w 12); AnyHeader c 4 T (n2w 1) (n2w 30)
+  (n2w 11); word_Get 1 (Temp (n2w 11)); word_Store (word_Lookup OtherHeap) 1;
+  word_Get 1 (Temp (n2w 12)); word_Store (word_Lookup NextFree) 1; word_Get 1
+  (Temp (n2w 29)); word_Assign 2 (word_Lookup NextFree); word_Set (Temp (n2w
+  29)) (word_Var 2); word_Set (Temp (n2w 3)) (word_Shift Lsr (word_Var 6)
+  (word_Const (n2w 2))); word_Assign 3 (word_Const (n2w 0)); word_Call (SOME
+  ([0],(sptree_fromList [one],LN),word_Skip,AnyArith_location,2)) (SOME
+  Replicate_location) [2; 3; 1; 0] NONE; word_Set (Temp (n2w 29)) (word_Op
+  asm_Add [word_Lookup (Temp (n2w 29)); word_Const bytes_in_word]); word_Call
+  (SOME ([1],(sptree_fromList [one],LN),word_Skip,AnyArith_location,3)) (SOME
+  Bignum_location) [] NONE; word_Get 1 (Temp (n2w 10)); word_If asm_Test 1
+  (asm_Reg 1) (word_Return 0 [1]) word_Skip; word_Assign 3 (word_Load
+  (word_Op asm_Add [word_Lookup NextFree; word_Const bytes_in_word]));
+  word_If asm_Equal 1 (asm_Imm (n2w 2)) (word_Seq (word_Assign 5 (word_Shift
+  Lsr (word_Var 3) (word_Const (n2w (dimindex (:'a) - 3))))) (word_If
+  asm_Test 5 (asm_Reg 5) (word_Seq (word_Assign 1 (word_Shift Lsl (word_Var
+  3) (word_Const (n2w 2)))) (word_Return 0 [1])) word_Skip)) (word_If
+  asm_Equal 1 (asm_Imm (n2w 3)) (word_Seq (word_Assign 5 (word_Shift Lsr
+  (word_Op asm_Sub [word_Var 3; word_Const (n2w 1)]) (word_Const (n2w
+  (dimindex (:'a) - 3))))) (word_If asm_Test 5 (asm_Reg 5) (word_Seq
+  (word_Assign 1 (word_Op asm_Sub [word_Const (n2w 0); word_Shift Lsl
+  (word_Var 3) (word_Const (n2w 2))])) (word_Return 0 [1])) word_Skip))
+  (word_Assign 5 (word_Const (n2w 0)))); word_Assign 5 (word_Lookup
+  NextFree); word_Assign 6 (ShiftVar Lsr 1 1); word_Assign 8 (word_Op asm_And
+  [word_Var 1; word_Const (n2w 1)]); word_Assign 7 (word_Op asm_Or
+  [word_Const (n2w 15); ShiftVar Lsl 6 (dimindex (:'a) -
+  data_to_word_config_len_size c); ShiftVar Lsl 8 4]); word_Store (word_Var
+  5) 7; word_Assign 1 (word_Op asm_Sub [word_Var 5; word_Lookup CurrHeap]);
+  word_Assign 1 (word_Op asm_Or [ShiftVar Lsl 1 (shift_length c -
+  backend_common_word_shift (:'a)); word_Const (n2w 1)]); word_Set NextFree
+  (word_Op asm_Add [word_Var 5; word_Const bytes_in_word; ShiftVar Lsl 6
+  (backend_common_word_shift (:'a))]); word_Return 0 [1]]) /\ Add_code =
+  word_Seq (word_Assign 6 (word_Const (n2w (4 * 0)))) (word_Call NONE (SOME
+  AnyArith_location) [0; 2; 4; 6] NONE) /\ Sub_code = word_Seq (word_Assign 6
+  (word_Const (n2w (4 * 1)))) (word_Call NONE (SOME AnyArith_location) [0; 2;
+  4; 6] NONE) /\ Mul_code = word_Seq (word_Assign 6 (word_Const (n2w (4 *
+  4)))) (word_Call NONE (SOME AnyArith_location) [0; 2; 4; 6] NONE)
+  /\ Div_code = word_Seq (word_Assign 6 (word_Const (n2w (4 * 5))))
+  (word_Call NONE (SOME AnyArith_location) [0; 2; 4; 6] NONE) /\ Mod_code =
+  word_Seq (word_Assign 6 (word_Const (n2w (4 * 6)))) (word_Call NONE (SOME
+  AnyArith_location) [0; 2; 4; 6] NONE) /\ Compare1_code = word_If asm_Equal
+  2 (asm_Imm (n2w 0)) (word_Seq (word_Assign 2 (word_Const (n2w 1)))
+  (word_Return 0 [2])) (data_to_word_list_Seq [word_Assign 8 (word_Load
+  (word_Var 4)); word_Assign 9 (word_Load (word_Var 6)); word_If asm_Equal 8
+  (asm_Reg 9) (data_to_word_list_Seq [word_Assign 2 (word_Op asm_Sub
+  [word_Var 2; word_Const (n2w 1)]); word_Assign 4 (word_Op asm_Sub [word_Var
+  4; word_Const bytes_in_word]); word_Assign 6 (word_Op asm_Sub [word_Var 6;
+  word_Const bytes_in_word]); word_Call NONE (SOME Compare1_location) [0; 2;
+  4; 6] NONE]) (word_If asm_Lower 8 (asm_Reg 9) (word_Seq (word_Assign 2
+  (word_Const (n2w 0))) (word_Return 0 [2])) (word_Seq (word_Assign 2
+  (word_Const (n2w 2))) (word_Return 0 [2])))]) /\ (!(c:data_to_word_config).
+  Compare_code c = word_If asm_Test 2 (asm_Imm (n2w 1))
+  (data_to_word_list_Seq [word_Assign 1 (word_Load (real_addr c 4)); word_If
+  asm_Test 1 (asm_Imm (n2w 16)) (word_Seq (word_Assign 2 (word_Const (n2w
+  0))) (word_Return 0 [2])) (word_Seq (word_Assign 2 (word_Const (n2w 2)))
+  (word_Return 0 [2]))]) (word_If asm_Test 4 (asm_Imm (n2w 1))
+  (data_to_word_list_Seq [word_Assign 1 (word_Load (real_addr c 2)); word_If
+  asm_Test 1 (asm_Imm (n2w 16)) (word_Seq (word_Assign 2 (word_Const (n2w
+  2))) (word_Return 0 [2])) (word_Seq (word_Assign 2 (word_Const (n2w 0)))
+  (word_Return 0 [2]))]) (data_to_word_list_Seq [word_Assign 11 (real_addr c
+  2); word_Assign 1 (word_Load (word_Var 11)); word_Assign 13 (real_addr c
+  4); word_Assign 3 (word_Load (word_Var 13)); word_Assign 6 (word_Shift Lsr
+  (word_Var 1) (word_Const (n2w (dimindex (:'a) -
+  data_to_word_config_len_size c)))); word_Assign 8 (word_Shift Lsr (word_Var
+  3) (word_Const (n2w (dimindex (:'a) - data_to_word_config_len_size c))));
+  word_If asm_Equal 1 (asm_Reg 3) (data_to_word_list_Seq [word_Assign 2
+  (word_Op asm_Add [word_Var 11; word_Shift Lsl (word_Var 6) (word_Const (n2w
+  (backend_common_word_shift (:'a))))]); word_Assign 4 (word_Op asm_Add
+  [word_Var 13; word_Shift Lsl (word_Var 6) (word_Const (n2w
+  (backend_common_word_shift (:'a))))]); word_If asm_Test 1 (asm_Imm (n2w
+  16)) (word_Call NONE (SOME Compare1_location) [0; 6; 2; 4] NONE) (word_Call
+  NONE (SOME Compare1_location) [0; 6; 4; 2] NONE)]) (word_If asm_Test 1
+  (asm_Imm (n2w 16)) (word_If asm_Test 3 (asm_Imm (n2w 16)) (word_If
+  asm_Lower 6 (asm_Reg 8) (word_Seq (word_Assign 2 (word_Const (n2w 0)))
+  (word_Return 0 [2])) (word_Seq (word_Assign 2 (word_Const (n2w 2)))
+  (word_Return 0 [2]))) (word_Seq (word_Assign 2 (word_Const (n2w 2)))
+  (word_Return 0 [2]))) (word_If asm_Test 3 (asm_Imm (n2w 16)) (word_Seq
+  (word_Assign 2 (word_Const (n2w 0))) (word_Return 0 [2])) (word_If
+  asm_Lower 6 (asm_Reg 8) (word_Seq (word_Assign 2 (word_Const (n2w 2)))
+  (word_Return 0 [2])) (word_Seq (word_Assign 2 (word_Const (n2w 0)))
+  (word_Return 0 [2])))))]))) /\ Equal1_code = data_to_word_list_Seq [word_If
+  asm_Equal 2 (asm_Imm (n2w 0)) (word_Seq (word_Assign 2 (word_Const (n2w
+  1))) (word_Return 0 [2])) word_Skip; word_Assign 1 (word_Load (word_Var
+  4)); word_Assign 3 (word_Load (word_Var 6)); word_Call (SOME
+  ([5],(list_insert [0; 2; 4; 6] LN,LN),word_Skip,Equal1_location,2)) (SOME
+  Equal_location) [1; 3] NONE; word_If asm_Equal 5 (asm_Imm (n2w 1))
+  word_Skip (word_Return 0 [5]); word_Assign 2 (word_Op asm_Sub [word_Var 2;
+  word_Const (n2w 1)]); word_Assign 4 (word_Op asm_Add [word_Var 4;
+  word_Const bytes_in_word]); word_Assign 6 (word_Op asm_Add [word_Var 6;
+  word_Const bytes_in_word]); word_Call NONE (SOME Equal1_location) [0; 2; 4;
+  6] NONE] /\ (!(c:data_to_word_config). Equal_code c = data_to_word_list_Seq
+  [word_If asm_Equal 2 (asm_Reg 4) (word_Seq (word_Assign 2 (word_Const (n2w
+  1))) (word_Return 0 [2])) word_Skip; word_Assign 1 (word_Op asm_And
+  [word_Var 2; word_Var 4]); word_If asm_Test 1 (asm_Imm (n2w 1)) (word_Seq
+  (word_Assign 2 (word_Const (n2w 0))) (word_Return 0 [2])) word_Skip;
+  word_Assign 20 (real_addr c 2); word_Assign 40 (real_addr c 4); word_Assign
+  21 (word_Load (word_Var 20)); word_Assign 41 (word_Load (word_Var 40));
+  word_If asm_Test 21 (asm_Imm (n2w 12)) (data_to_word_list_Seq [word_Assign
+  1 (word_Op asm_And [word_Var 21; word_Const (tag_mask c || n2w 2)]);
+  word_If asm_Equal 1 (asm_Imm (n2w (16 * closure_tag + 2))) (word_Seq
+  (word_Assign 2 (word_Const (n2w 1))) (word_Return 0 [2])) word_Skip;
+  word_If asm_Equal 1 (asm_Imm (n2w (16 * partial_app_tag + 2))) (word_Seq
+  (word_Assign 2 (word_Const (n2w 1))) (word_Return 0 [2])) word_Skip;
+  word_If asm_Equal 21 (asm_Reg 41) word_Skip (word_Seq (word_Assign 2
+  (word_Const (n2w 0))) (word_Return 0 [2])); word_Assign 6 (ShiftVar Lsr 21
+  (dimindex (:'a) - data_to_word_config_len_size c)); word_Assign 20 (word_Op
+  asm_Add [word_Var 20; word_Const bytes_in_word]); word_Assign 40 (word_Op
+  asm_Add [word_Var 40; word_Const bytes_in_word]); word_Call NONE (SOME
+  Equal1_location) [0; 6; 20; 40] NONE]) word_Skip; word_If asm_Equal 21
+  (asm_Reg 41) word_Skip (word_Seq (word_Assign 2 (word_Const (n2w 0)))
+  (word_Return 0 [2])); word_If asm_Test 21 (asm_Imm (n2w 4)) (word_Seq
+  (word_Assign 2 (word_Const (n2w 0))) (word_Return 0 [2])) word_Skip;
+  word_Assign 1 (word_Op asm_And [word_Var 21; word_Const (n2w 24)]); word_If
+  asm_Equal 1 (asm_Imm (n2w 16)) (word_Seq (word_Assign 2 (word_Const (n2w
+  0))) (word_Return 0 [2])) word_Skip; word_Assign 6 (ShiftVar Lsr 21
+  (dimindex (:'a) - data_to_word_config_len_size c)); word_Assign 2 (word_Op
+  asm_Add [word_Var 20; ShiftVar Lsl 6 (backend_common_word_shift (:'a))]);
+  word_Assign 4 (word_Op asm_Add [word_Var 40; ShiftVar Lsl 6
+  (backend_common_word_shift (:'a))]); word_Call NONE (SOME
+  Compare1_location) [0; 6; 2; 4] NONE]) /\ (!(c:data_to_word_config).
+  LongDiv1_code c = (if data_to_word_config_has_longdiv c then word_Skip else
+  word_If asm_Test 2 (asm_Reg 2) (word_Seq (word_Set (Temp (n2w 28))
+  (word_Var 10)) (word_Return 0 [8])) (data_to_word_list_Seq [word_Assign 6
+  (word_Op asm_Or [ShiftVar Lsr 6 1; ShiftVar Lsl 4 (dimindex (:'a) - 1)]);
+  word_Assign 4 (ShiftVar Lsr 4 1); word_Assign 8 (ShiftVar Lsl 8 1);
+  word_Assign 2 (word_Op asm_Sub [word_Var 2; word_Const (n2w 1)]); word_If
+  asm_Lower 12 (asm_Reg 4) (word_Call NONE (SOME LongDiv1_location) [0; 2; 4;
+  6; 8; 10; 12] NONE) word_Skip; word_If asm_Equal 12 (asm_Reg 4) (word_If
+  asm_Lower 10 (asm_Reg 6) (word_Call NONE (SOME LongDiv1_location) [0; 2; 4;
+  6; 8; 10; 12] NONE) word_Skip) word_Skip; word_Assign 8 (word_Op asm_Add
+  [word_Var 8; word_Const (n2w 1)]); word_Assign 16 (word_Op asm_Xor
+  [word_Var 6; word_Const (--(n2w 1))]); word_Assign 14 (word_Op asm_Xor
+  [word_Var 4; word_Const (--(n2w 1))]); word_Assign 1 (word_Const (n2w 1));
+  word_Inst (asm_Arith (asm_AddCarry 10 10 16 1)); word_Inst (asm_Arith
+  (asm_AddCarry 12 12 14 1)); word_Call NONE (SOME LongDiv1_location) [0; 2;
+  4; 6; 8; 10; 12] NONE]))) /\ (!(c:data_to_word_config). LongDiv_code c =
+  (if data_to_word_config_has_longdiv c then data_to_word_list_Seq [word_Inst
+  (asm_Arith (asm_LongDiv 1 3 2 4 6)); word_Set (Temp (n2w 28)) (word_Var 3);
+  word_Return 0 [1]] else word_Seq (word_Assign 10 (word_Const (n2w 0)))
+  (word_Seq (word_Assign 11 (word_Const (n2w (dimindex (:'a))))) (word_Call
+  NONE (SOME LongDiv1_location) [0; 11; 6; 10; 10; 4; 2] NONE))))
+  /\ (!(sh:ast_shift) (v:num) (n:num). ShiftVar sh v n = (if sh = Ror then
+  (let m = (if n < dimindex (:'a) then n else n MOD dimindex (:'a)) in (if m
+  = 0 then word_Var v else word_Shift sh (word_Var v) (word_Const (n2w m))))
+  else (if n = 0 then word_Var v else (if dimindex (:'a) <= n then (if sh =
+  Asr then word_Shift sh (word_Var v) (word_Const (n2w (dimindex (:'a) - 1)))
+  else word_Const (n2w 0)) else word_Shift sh (word_Var v) (word_Const (n2w
+  n)))))) /\ generated_bignum_stubs n = [(n,1,word_Seq (word_Seq (word_Assign
+  242 (word_Lookup (Temp (n2w 3)))) (word_If asm_Lower 242 (asm_Imm (n2w 2))
+  (word_Seq (word_Seq (word_Assign 2 (word_Lookup (Temp (n2w 3)))) (word_If
+  asm_Equal 2 (asm_Imm (n2w 0)) word_Skip (word_Seq (word_Seq (word_Assign 1
+  (word_Op asm_Xor [word_Lookup (Temp (n2w 1)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 1)) (word_Var 1))) word_Skip))) (word_Seq (word_Seq
+  (word_Assign 3 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 2))
+  (word_Var 3))) (word_Seq (word_Seq (word_Assign 4 (word_Lookup (Temp (n2w
+  0)))) (word_Set (Temp (n2w 1)) (word_Var 4))) (word_Seq (word_Seq (word_Seq
+  (word_Assign 5 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 10))
+  (word_Var 5))) (word_Seq (word_Seq (word_Assign 6 (word_Op asm_And
+  [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w
+  10)) (word_Var 6))) (word_Seq (word_Seq (word_Assign 7 (word_Lookup (Temp
+  (n2w 2)))) (word_Set (Temp (n2w 11)) (word_Var 7))) (word_Seq (word_Seq
+  (word_Assign 8 (word_Op asm_And [word_Lookup (Temp (n2w 11)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 11)) (word_Var 8))) (word_Seq (word_Assign
+  79 (word_Lookup (Temp (n2w 10)))) (word_Seq (word_Assign 80 (word_Lookup
+  (Temp (n2w 11)))) (word_If asm_Equal 79 (asm_Reg 80) (word_Seq (word_Seq
+  (word_Assign 9 (word_Shift Lsr (word_Lookup (Temp (n2w 1))) (word_Const
+  (n2w 1)))) (word_Set (Temp (n2w 1)) (word_Var 9))) (word_Seq (word_Seq
+  (word_Assign 10 (word_Shift Lsr (word_Lookup (Temp (n2w 2))) (word_Const
+  (n2w 1)))) (word_Set (Temp (n2w 2)) (word_Var 10))) (word_Seq (word_Seq
+  (word_Seq (word_Assign 11 (word_Const (n2w 0))) (word_Set (Temp (n2w 0))
+  (word_Var 11))) (word_Seq (word_Assign 17 (word_Lookup (Temp (n2w 1))))
+  (word_Seq (word_Assign 18 (word_Lookup (Temp (n2w 2)))) (word_If asm_Lower
+  17 (asm_Reg 18) (word_Seq (word_Seq (word_Assign 12 (word_Lookup (Temp (n2w
+  31)))) (word_Seq (word_Set (Temp (n2w 31)) (word_Lookup (Temp (n2w 30))))
+  (word_Set (Temp (n2w 30)) (word_Var 12)))) (word_Seq (word_Seq (word_Assign
+  13 (word_Const (n2w 1))) (word_Set (Temp (n2w 0)) (word_Var 13))) (word_Seq
+  word_Skip word_Skip))) (word_Seq (word_Seq (word_Assign 14 (word_Lookup
+  (Temp (n2w 1)))) (word_Set (Temp (n2w 8)) (word_Var 14))) (word_Seq
+  (word_Seq (word_Assign 15 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp
+  (n2w 1)) (word_Var 15))) (word_Seq (word_Seq (word_Assign 16 (word_Lookup
+  (Temp (n2w 8)))) (word_Set (Temp (n2w 2)) (word_Var 16))) (word_Seq
+  word_Skip word_Skip)))))))) (word_Seq (word_Seq (word_Assign 19 (word_Const
+  (n2w 0))) (word_Set (Temp (n2w 8)) (word_Var 19))) (word_Seq (word_Seq
+  (word_Assign 20 (word_Lookup (Temp (n2w 8)))) (word_Set (Temp (n2w 9))
+  (word_Var 20))) (word_Seq (word_Seq (word_Assign 21 (word_Lookup (Temp (n2w
+  8)))) (word_Set (Temp (n2w 10)) (word_Var 21))) (word_Seq (word_Seq
+  (word_Seq (word_Assign 22 (word_Op asm_Sub [word_Lookup (Temp (n2w 2));
+  word_Lookup (Temp (n2w 1))])) (word_Set (Temp (n2w 2)) (word_Var 22)))
+  (word_Seq (word_Seq (word_Seq (word_Assign 23 (word_Op asm_Add [word_Lookup
+  (Temp (n2w 1)); word_Const (n2w 1)])) (word_Set (Temp (n2w 1)) (word_Var
+  23))) (word_Seq (word_Seq (word_Assign 24 (word_Op asm_Add [word_Lookup
+  (Temp (n2w 2)); word_Const (n2w 1)])) (word_Set (Temp (n2w 2)) (word_Var
+  24))) (word_Seq (word_Seq (word_Assign 25 (word_Const (n2w 0))) (word_Set
+  (Temp (n2w 3)) (word_Var 25))) (word_Seq (word_Call (SOME ([26],(LS
+  one,LN),word_Skip,n,2)) (SOME (n + 1)) [] NONE) (word_Seq (word_Seq
+  (word_Assign 27 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp (n2w 1))
+  (word_Var 27))) (word_Seq (word_Seq (word_Assign 28 (word_Const (n2w 0)))
+  (word_Set (Temp (n2w 9)) (word_Var 28))) (word_Seq (word_Call (SOME
+  ([29],(LS one,LN),word_Skip,n,3)) (SOME (n + 2)) [] NONE) (word_Seq
+  (word_Assign 34 (word_Lookup (Temp (n2w 3)))) (word_If asm_Equal 34
+  (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Seq
+  (word_Assign 30 (word_Const (n2w 1))) (word_Set (Temp (n2w 8)) (word_Var
+  30))) (word_Seq (word_Seq (word_Assign 31 (word_Lookup (Temp (n2w 8))))
+  (word_Seq (word_Assign 32 (word_Op asm_Add [word_Lookup (Temp (n2w 29));
+  word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex
+  (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 32) 31))) (word_Seq
+  (word_Seq (word_Assign 33 (word_Op asm_Add [word_Lookup (Temp (n2w 10));
+  word_Const (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 33))) (word_Seq
+  word_Skip word_Skip))))))))))))) (word_Seq word_Skip word_Skip))) (word_Seq
+  (word_Seq (word_Assign 36 (word_Lookup (Temp (n2w 0)))) (word_If asm_Equal
+  36 (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Seq
+  (word_Assign 35 (word_Lookup (Temp (n2w 31)))) (word_Seq (word_Set (Temp
+  (n2w 31)) (word_Lookup (Temp (n2w 30)))) (word_Set (Temp (n2w 30))
+  (word_Var 35)))) (word_Seq word_Skip word_Skip)))) (word_Seq (word_Seq
+  (word_Assign 37 (word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const
+  (n2w 1)))) (word_Set (Temp (n2w 10)) (word_Var 37))) (word_Seq (word_Seq
+  (word_Assign 38 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Lookup
+  (Temp (n2w 11))])) (word_Set (Temp (n2w 10)) (word_Var 38))) (word_Seq
+  word_Skip word_Skip))))))))))) (word_Seq (word_Seq (word_Assign 39
+  (word_Lookup (Temp (n2w 10)))) (word_Set (Temp (n2w 12)) (word_Var 39)))
+  (word_Seq (word_Seq (word_Assign 40 (word_Lookup (Temp (n2w 1)))) (word_Set
+  (Temp (n2w 10)) (word_Var 40))) (word_Seq (word_Seq (word_Assign 41
+  (word_Shift Lsr (word_Lookup (Temp (n2w 10))) (word_Const (n2w 1))))
+  (word_Set (Temp (n2w 10)) (word_Var 41))) (word_Seq (word_Seq (word_Assign
+  42 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp (n2w 11)) (word_Var 42)))
+  (word_Seq (word_Seq (word_Assign 43 (word_Shift Lsr (word_Lookup (Temp (n2w
+  11))) (word_Const (n2w 1)))) (word_Set (Temp (n2w 11)) (word_Var 43)))
+  (word_Seq (word_Seq (word_Assign 49 (word_Lookup (Temp (n2w 10))))
+  (word_Seq (word_Assign 50 (word_Lookup (Temp (n2w 11)))) (word_If asm_Lower
+  49 (asm_Reg 50) (word_Seq (word_Seq (word_Assign 44 (word_Const (n2w 1)))
+  (word_Set (Temp (n2w 10)) (word_Var 44))) (word_Seq word_Skip word_Skip))
+  (word_Seq (word_Assign 47 (word_Lookup (Temp (n2w 11)))) (word_Seq
+  (word_Assign 48 (word_Lookup (Temp (n2w 10)))) (word_If asm_Lower 47
+  (asm_Reg 48) (word_Seq (word_Seq (word_Assign 45 (word_Const (n2w 2)))
+  (word_Set (Temp (n2w 10)) (word_Var 45))) (word_Seq word_Skip word_Skip))
+  (word_Seq (word_Call (SOME ([46],(LS one,LN),word_Skip,n,4)) (SOME (n + 3))
+  [] NONE) (word_Seq word_Skip word_Skip)))))))) (word_Seq (word_Assign 78
+  (word_Lookup (Temp (n2w 10)))) (word_If asm_Equal 78 (asm_Imm (n2w 0))
+  (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Seq (word_Assign
+  51 (word_Const (n2w 0))) (word_Set (Temp (n2w 0)) (word_Var 51))) (word_Seq
+  (word_Assign 58 (word_Lookup (Temp (n2w 10)))) (word_If asm_Equal 58
+  (asm_Imm (n2w 1)) (word_Seq (word_Seq (word_Assign 52 (word_Lookup (Temp
+  (n2w 31)))) (word_Seq (word_Set (Temp (n2w 31)) (word_Lookup (Temp (n2w
+  30)))) (word_Set (Temp (n2w 30)) (word_Var 52)))) (word_Seq (word_Seq
+  (word_Assign 53 (word_Op asm_Xor [word_Lookup (Temp (n2w 12)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 12)) (word_Var 53))) (word_Seq (word_Seq
+  (word_Assign 54 (word_Const (n2w 1))) (word_Set (Temp (n2w 0)) (word_Var
+  54))) (word_Seq word_Skip word_Skip)))) (word_Seq (word_Seq (word_Assign 55
+  (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 8)) (word_Var 55)))
+  (word_Seq (word_Seq (word_Assign 56 (word_Lookup (Temp (n2w 2)))) (word_Set
+  (Temp (n2w 1)) (word_Var 56))) (word_Seq (word_Seq (word_Assign 57
+  (word_Lookup (Temp (n2w 8)))) (word_Set (Temp (n2w 2)) (word_Var 57)))
+  (word_Seq word_Skip word_Skip))))))) (word_Seq (word_Seq (word_Assign 59
+  (word_Const (n2w 0))) (word_Set (Temp (n2w 8)) (word_Var 59))) (word_Seq
+  (word_Seq (word_Assign 60 (word_Lookup (Temp (n2w 8)))) (word_Set (Temp
+  (n2w 9)) (word_Var 60))) (word_Seq (word_Seq (word_Assign 61 (word_Lookup
+  (Temp (n2w 8)))) (word_Set (Temp (n2w 10)) (word_Var 61))) (word_Seq
+  (word_Seq (word_Assign 62 (word_Shift Lsr (word_Lookup (Temp (n2w 1)))
+  (word_Const (n2w 1)))) (word_Set (Temp (n2w 1)) (word_Var 62))) (word_Seq
+  (word_Seq (word_Assign 63 (word_Shift Lsr (word_Lookup (Temp (n2w 2)))
+  (word_Const (n2w 1)))) (word_Set (Temp (n2w 2)) (word_Var 63))) (word_Seq
+  (word_Seq (word_Seq (word_Assign 64 (word_Op asm_Sub [word_Lookup (Temp
+  (n2w 2)); word_Lookup (Temp (n2w 1))])) (word_Set (Temp (n2w 2)) (word_Var
+  64))) (word_Seq (word_Seq (word_Seq (word_Assign 65 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 1)); word_Const (n2w 1)])) (word_Set (Temp (n2w 1))
+  (word_Var 65))) (word_Seq (word_Seq (word_Assign 66 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 2)); word_Const (n2w 1)])) (word_Set (Temp (n2w 2))
+  (word_Var 66))) (word_Seq (word_Seq (word_Assign 67 (word_Const (n2w 1)))
+  (word_Set (Temp (n2w 3)) (word_Var 67))) (word_Seq (word_Seq (word_Assign
+  68 (word_Op asm_Sub [word_Lookup (Temp (n2w 8)); word_Const (n2w 0)]))
+  (word_Set (Temp (n2w 8)) (word_Var 68))) (word_Seq (word_Call (SOME
+  ([69],(LS one,LN),word_Skip,n,5)) (SOME (n + 4)) [] NONE) (word_Seq
+  (word_Seq (word_Assign 70 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp
+  (n2w 1)) (word_Var 70))) (word_Seq (word_Seq (word_Assign 71 (word_Const
+  (n2w 0))) (word_Set (Temp (n2w 9)) (word_Var 71))) (word_Seq (word_Call
+  (SOME ([72],(LS one,LN),word_Skip,n,6)) (SOME (n + 5)) [] NONE) (word_Seq
+  word_Skip word_Skip))))))))) (word_Seq (word_Call (SOME ([73],(LS
+  one,LN),word_Skip,n,7)) (SOME (n + 6)) [] NONE) (word_Seq word_Skip
+  word_Skip)))) (word_Seq (word_Seq (word_Assign 75 (word_Lookup (Temp (n2w
+  0)))) (word_If asm_Equal 75 (asm_Imm (n2w 0)) (word_Seq word_Skip
+  word_Skip) (word_Seq (word_Seq (word_Assign 74 (word_Lookup (Temp (n2w
+  31)))) (word_Seq (word_Set (Temp (n2w 31)) (word_Lookup (Temp (n2w 30))))
+  (word_Set (Temp (n2w 30)) (word_Var 74)))) (word_Seq word_Skip
+  word_Skip)))) (word_Seq (word_Seq (word_Assign 76 (word_Shift Lsl
+  (word_Lookup (Temp (n2w 10))) (word_Const (n2w 1)))) (word_Set (Temp (n2w
+  10)) (word_Var 76))) (word_Seq (word_Seq (word_Assign 77 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 10)); word_Lookup (Temp (n2w 12))])) (word_Set
+  (Temp (n2w 10)) (word_Var 77))) (word_Seq word_Skip
+  word_Skip)))))))))))))))))))))))))) (word_Seq word_Skip word_Skip)))))
+  (word_Seq (word_Assign 241 (word_Lookup (Temp (n2w 3)))) (word_If asm_Equal
+  241 (asm_Imm (n2w 4)) (word_Seq (word_Seq (word_Assign 81 (word_Lookup
+  (Temp (n2w 1)))) (word_Set (Temp (n2w 2)) (word_Var 81))) (word_Seq
+  (word_Seq (word_Assign 82 (word_Lookup (Temp (n2w 0)))) (word_Set (Temp
+  (n2w 1)) (word_Var 82))) (word_Seq (word_Seq (word_Seq (word_Assign 83
+  (word_Const (n2w 0))) (word_Set (Temp (n2w 10)) (word_Var 83))) (word_Seq
+  (word_Assign 108 (word_Lookup (Temp (n2w 1)))) (word_If asm_Equal 108
+  (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Assign 107
+  (word_Lookup (Temp (n2w 2)))) (word_If asm_Equal 107 (asm_Imm (n2w 0))
+  (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 84
+  (word_Const (n2w 0))) (word_Set (Temp (n2w 0)) (word_Var 84))) (word_Seq
+  (word_Seq (word_Assign 85 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp
+  (n2w 10)) (word_Var 85))) (word_Seq (word_Seq (word_Assign 86 (word_Shift
+  Lsr (word_Lookup (Temp (n2w 10))) (word_Const (n2w 1)))) (word_Set (Temp
+  (n2w 10)) (word_Var 86))) (word_Seq (word_Call (SOME ([87],(LS
+  one,LN),word_Skip,n,8)) (SOME (n + 7)) [] NONE) (word_Seq (word_Seq
+  (word_Assign 88 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 10))
+  (word_Var 88))) (word_Seq (word_Seq (word_Assign 89 (word_Op asm_And
+  [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w
+  10)) (word_Var 89))) (word_Seq (word_Seq (word_Assign 90 (word_Lookup (Temp
+  (n2w 2)))) (word_Set (Temp (n2w 11)) (word_Var 90))) (word_Seq (word_Seq
+  (word_Assign 91 (word_Op asm_And [word_Lookup (Temp (n2w 11)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 11)) (word_Var 91))) (word_Seq (word_Seq
+  (word_Assign 94 (word_Lookup (Temp (n2w 10)))) (word_Seq (word_Assign 95
+  (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal 94 (asm_Reg 95) (word_Seq
+  (word_Seq (word_Assign 92 (word_Const (n2w 0))) (word_Set (Temp (n2w 13))
+  (word_Var 92))) word_Skip) (word_Seq (word_Seq (word_Assign 93 (word_Const
+  (n2w 1))) (word_Set (Temp (n2w 13)) (word_Var 93))) word_Skip)))) (word_Seq
+  (word_Seq (word_Assign 96 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp
+  (n2w 7)) (word_Var 96))) (word_Seq (word_Seq (word_Assign 97 (word_Shift
+  Lsr (word_Lookup (Temp (n2w 7))) (word_Const (n2w 1)))) (word_Set (Temp
+  (n2w 7)) (word_Var 97))) (word_Seq (word_Seq (word_Assign 98 (word_Lookup
+  (Temp (n2w 2)))) (word_Set (Temp (n2w 9)) (word_Var 98))) (word_Seq
+  (word_Seq (word_Assign 99 (word_Shift Lsr (word_Lookup (Temp (n2w 9)))
+  (word_Const (n2w 1)))) (word_Set (Temp (n2w 9)) (word_Var 99))) (word_Seq
+  (word_Seq (word_Assign 100 (word_Const (n2w 0))) (word_Set (Temp (n2w 10))
+  (word_Var 100))) (word_Seq (word_Seq (word_Assign 101 (word_Const (n2w 0)))
+  (word_Set (Temp (n2w 12)) (word_Var 101))) (word_Seq (word_Call (SOME
+  ([102],(LS one,LN),word_Skip,n,9)) (SOME (n + 8)) [] NONE) (word_Seq
+  (word_Seq (word_Assign 103 (word_Const (n2w 0))) (word_Set (Temp (n2w 8))
+  (word_Var 103))) (word_Seq (word_Call (SOME ([104],(LS
+  one,LN),word_Skip,n,10)) (SOME (n + 6)) [] NONE) (word_Seq (word_Seq
+  (word_Assign 105 (word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const
+  (n2w 1)))) (word_Set (Temp (n2w 10)) (word_Var 105))) (word_Seq (word_Seq
+  (word_Assign 106 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Lookup
+  (Temp (n2w 13))])) (word_Set (Temp (n2w 10)) (word_Var 106))) (word_Seq
+  word_Skip word_Skip)))))))))))))))))))))))))) (word_Seq word_Skip
+  word_Skip)))) (word_Seq (word_Seq (word_Assign 109 (word_Op asm_Sub
+  [word_Lookup (Temp (n2w 3)); word_Const (n2w 5)])) (word_Set (Temp (n2w 3))
+  (word_Var 109))) (word_Seq (word_Seq (word_Assign 110 (word_Lookup (Temp
+  (n2w 0)))) (word_Set (Temp (n2w 10)) (word_Var 110))) (word_Seq (word_Seq
+  (word_Assign 111 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 11))
+  (word_Var 111))) (word_Seq (word_Seq (word_Seq (word_Assign 112 (word_Shift
+  Lsr (word_Lookup (Temp (n2w 10))) (word_Const (n2w 1)))) (word_Set (Temp
+  (n2w 0)) (word_Var 112))) (word_Seq (word_Seq (word_Assign 113 (word_Shift
+  Lsr (word_Lookup (Temp (n2w 11))) (word_Const (n2w 1)))) (word_Set (Temp
+  (n2w 1)) (word_Var 113))) (word_Seq (word_Seq (word_Assign 114 (word_Op
+  asm_Xor [word_Lookup (Temp (n2w 10)); word_Lookup (Temp (n2w 11))]))
+  (word_Set (Temp (n2w 10)) (word_Var 114))) (word_Seq (word_Seq (word_Assign
+  115 (word_Op asm_And [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 10)) (word_Var 115))) (word_Seq (word_Seq (word_Assign
+  116 (word_Lookup (Temp (n2w 10)))) (word_Set (Temp (n2w 20)) (word_Var
+  116))) (word_Seq (word_Seq (word_Assign 117 (word_Lookup (Temp (n2w 11))))
+  (word_Set (Temp (n2w 21)) (word_Var 117))) (word_Seq (word_Seq (word_Assign
+  201 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 202 (word_Lookup
+  (Temp (n2w 1)))) (word_If asm_Lower 201 (asm_Reg 202) (word_Seq (word_Seq
+  (word_Seq (word_Assign 118 (word_Lookup (Temp (n2w 0)))) (word_Set (Temp
+  (n2w 6)) (word_Var 118))) (word_Seq (word_Assign 127 (word_Lookup (Temp
+  (n2w 3)))) (word_If asm_Equal 127 (asm_Imm (n2w 0)) (word_Seq (word_Seq
+  (word_Assign 119 (word_Const (n2w 0))) (word_Set (Temp (n2w 0)) (word_Var
+  119))) (word_Seq word_Skip word_Skip)) (word_Seq (word_Seq (word_Assign 120
+  (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 11)) (word_Var 120)))
+  (word_Seq (word_Seq (word_Assign 121 (word_Lookup (Temp (n2w 1))))
+  (word_Set (Temp (n2w 10)) (word_Var 121))) (word_Seq (word_Seq (word_Assign
+  122 (word_Const (n2w 0))) (word_Set (Temp (n2w 0)) (word_Var 122)))
+  (word_Seq (word_Call (SOME ([123],(LS one,LN),word_Skip,n,11)) (SOME (n +
+  7)) [] NONE) (word_Seq (word_Seq (word_Assign 124 (word_Lookup (Temp (n2w
+  11)))) (word_Set (Temp (n2w 10)) (word_Var 124))) (word_Seq (word_Call
+  (SOME ([125],(LS one,LN),word_Skip,n,12)) (SOME (n + 10)) [] NONE)
+  (word_Seq (word_Seq (word_Assign 126 (word_Lookup (Temp (n2w 1))))
+  (word_Set (Temp (n2w 0)) (word_Var 126))) (word_Seq word_Skip
+  word_Skip))))))))))) (word_Seq word_Skip word_Skip)) (word_Seq (word_Assign
+  200 (word_Lookup (Temp (n2w 1)))) (word_If asm_Equal 200 (asm_Imm (n2w 1))
+  (word_Seq (word_Seq (word_Seq (word_Assign 128 (word_Lookup (Temp (n2w
+  3)))) (word_Set (Temp (n2w 14)) (word_Var 128))) (word_Seq (word_Seq
+  (word_Assign 129 (word_Const (n2w 0))) (word_Set (Temp (n2w 2)) (word_Var
+  129))) (word_Seq (word_Seq (word_Assign 130 (word_Lookup (Temp (n2w 2))))
+  (word_Set (Temp (n2w 10)) (word_Var 130))) (word_Seq (word_Seq (word_Assign
+  131 (word_Op asm_Add [word_Lookup (Temp (n2w 30)); word_Shift Lsl
+  (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then
+  2 else 3)))])) (word_Seq (word_Assign 132 (word_Load (word_Var 131)))
+  (word_Set (Temp (n2w 9)) (word_Var 132)))) (word_Seq (word_Seq (word_Assign
+  133 (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 10)) (word_Var
+  133))) (word_Seq (word_Seq (word_Assign 134 (word_Lookup (Temp (n2w 0))))
+  (word_Set (Temp (n2w 8)) (word_Var 134))) (word_Seq (word_Call (SOME
+  ([135],(LS one,LN),word_Skip,n,13)) (SOME (n + 11)) [] NONE) (word_Seq
+  (word_Seq (word_Assign 136 (word_Const (n2w 0))) (word_Set (Temp (n2w 6))
+  (word_Var 136))) (word_Seq (word_Seq (word_Assign 137 (word_Lookup (Temp
+  (n2w 8)))) (word_Set (Temp (n2w 0)) (word_Var 137))) (word_Seq (word_Seq
+  (word_Assign 138 (word_Lookup (Temp (n2w 14)))) (word_Set (Temp (n2w 3))
+  (word_Var 138))) (word_Seq (word_Assign 147 (word_Lookup (Temp (n2w 3))))
+  (word_If asm_Equal 147 (asm_Imm (n2w 0)) (word_Seq (word_Assign 140
+  (word_Lookup (Temp (n2w 2)))) (word_If asm_Equal 140 (asm_Imm (n2w 0))
+  (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 139
+  (word_Const (n2w 1))) (word_Set (Temp (n2w 6)) (word_Var 139))) (word_Seq
+  word_Skip word_Skip)))) (word_Seq (word_Seq (word_Assign 141 (word_Const
+  (n2w 1))) (word_Set (Temp (n2w 0)) (word_Var 141))) (word_Seq (word_Seq
+  (word_Assign 142 (word_Const (n2w 0))) (word_Set (Temp (n2w 10)) (word_Var
+  142))) (word_Seq (word_Seq (word_Assign 143 (word_Lookup (Temp (n2w 2))))
+  (word_Seq (word_Assign 144 (word_Op asm_Add [word_Lookup (Temp (n2w 29));
+  word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex
+  (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 144) 143))) (word_Seq
+  (word_Assign 146 (word_Lookup (Temp (n2w 2)))) (word_If asm_Equal 146
+  (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Seq
+  (word_Assign 145 (word_Const (n2w 1))) (word_Set (Temp (n2w 6)) (word_Var
+  145))) (word_Seq word_Skip word_Skip))))))))))))))))))) (word_Seq word_Skip
+  word_Skip)) (word_Seq (word_Seq (word_Assign 148 (word_Lookup (Temp (n2w
+  3)))) (word_Set (Temp (n2w 18)) (word_Var 148))) (word_Seq (word_Seq
+  (word_Assign 149 (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 19))
+  (word_Var 149))) (word_Seq (word_Seq (word_Assign 150 (word_Lookup (Temp
+  (n2w 1)))) (word_Set (Temp (n2w 7)) (word_Var 150))) (word_Seq (word_Seq
+  (word_Assign 151 (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 9))
+  (word_Var 151))) (word_Seq (word_Seq (word_Assign 152 (word_Lookup (Temp
+  (n2w 1)))) (word_Set (Temp (n2w 10)) (word_Var 152))) (word_Seq (word_Seq
+  (word_Assign 153 (word_Op asm_Sub [word_Lookup (Temp (n2w 10)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 153))) (word_Seq (word_Seq
+  (word_Assign 154 (word_Op asm_Add [word_Lookup (Temp (n2w 30)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 155 (word_Load (word_Var 154)))
+  (word_Set (Temp (n2w 1)) (word_Var 155)))) (word_Seq (word_Seq (word_Assign
+  156 (word_Const (n2w 1))) (word_Set (Temp (n2w 2)) (word_Var 156)))
+  (word_Seq (word_Call (SOME ([157],(LS one,LN),word_Skip,n,14)) (SOME (n +
+  12)) [] NONE) (word_Seq (word_Seq (word_Seq (word_Assign 158 (word_Const
+  (n2w 0))) (word_Set (Temp (n2w 1)) (word_Var 158))) (word_Seq (word_Seq
+  (word_Assign 159 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp (n2w 8))
+  (word_Var 159))) (word_Seq (word_Seq (word_Assign 160 (word_Lookup (Temp
+  (n2w 1)))) (word_Set (Temp (n2w 10)) (word_Var 160))) (word_Seq (word_Seq
+  (word_Assign 161 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 11))
+  (word_Var 161))) (word_Seq (word_Call (SOME ([162],(LS
+  one,LN),word_Skip,n,15)) (SOME (n + 13)) [] NONE) (word_Seq (word_Seq
+  (word_Assign 163 (word_Const (n2w 0))) (word_Set (Temp (n2w 1)) (word_Var
+  163))) (word_Seq (word_Seq (word_Assign 164 (word_Lookup (Temp (n2w 1))))
+  (word_Seq (word_Assign 165 (word_Op asm_Add [word_Lookup (Temp (n2w 29));
+  word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex
+  (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 165) 164))) (word_Seq
+  (word_Seq (word_Assign 166 (word_Const (n2w 0))) (word_Set (Temp (n2w 0))
+  (word_Var 166))) (word_Seq (word_Seq (word_Assign 167 (word_Lookup (Temp
+  (n2w 0)))) (word_Set (Temp (n2w 1)) (word_Var 167))) (word_Seq (word_Seq
+  (word_Assign 168 (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 3))
+  (word_Var 168))) (word_Seq (word_Seq (word_Assign 169 (word_Lookup (Temp
+  (n2w 0)))) (word_Set (Temp (n2w 11)) (word_Var 169))) (word_Seq (word_Seq
+  (word_Assign 170 (word_Lookup (Temp (n2w 7)))) (word_Set (Temp (n2w 9))
+  (word_Var 170))) (word_Seq (word_Call (SOME ([171],(LS
+  one,LN),word_Skip,n,16)) (SOME (n + 14)) [] NONE) (word_Seq (word_Seq
+  (word_Assign 172 (word_Lookup (Temp (n2w 8)))) (word_Set (Temp (n2w 7))
+  (word_Var 172))) (word_Seq (word_Seq (word_Assign 173 (word_Lookup (Temp
+  (n2w 9)))) (word_Set (Temp (n2w 11)) (word_Var 173))) (word_Seq (word_Seq
+  (word_Assign 174 (word_Lookup (Temp (n2w 19)))) (word_Set (Temp (n2w 10))
+  (word_Var 174))) (word_Seq (word_Seq (word_Assign 175 (word_Op asm_Sub
+  [word_Lookup (Temp (n2w 10)); word_Lookup (Temp (n2w 9))])) (word_Set (Temp
+  (n2w 10)) (word_Var 175))) (word_Seq (word_Seq (word_Assign 176 (word_Op
+  asm_Add [word_Lookup (Temp (n2w 10)); word_Const (n2w 2)])) (word_Set (Temp
+  (n2w 10)) (word_Var 176))) (word_Seq (word_Seq (word_Assign 177
+  (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 14)) (word_Var 177)))
+  (word_Seq (word_Seq (word_Assign 178 (word_Lookup (Temp (n2w 1))))
+  (word_Set (Temp (n2w 15)) (word_Var 178))) (word_Seq (word_Seq (word_Assign
+  179 (word_Lookup (Temp (n2w 10)))) (word_Set (Temp (n2w 17)) (word_Var
+  179))) (word_Seq (word_Call (SOME ([180],(LS one,LN),word_Skip,n,17)) (SOME
+  (n + 15)) [] NONE) (word_Seq (word_Seq (word_Assign 181 (word_Lookup (Temp
+  (n2w 17)))) (word_Set (Temp (n2w 8)) (word_Var 181))) (word_Seq (word_Seq
+  (word_Assign 182 (word_Lookup (Temp (n2w 9)))) (word_Set (Temp (n2w 11))
+  (word_Var 182))) (word_Seq (word_Seq (word_Assign 183 (word_Lookup (Temp
+  (n2w 9)))) (word_Set (Temp (n2w 10)) (word_Var 183))) (word_Seq (word_Seq
+  (word_Seq (word_Assign 184 (word_Lookup (Temp (n2w 7)))) (word_Set (Temp
+  (n2w 9)) (word_Var 184))) (word_Seq (word_Seq (word_Assign 185 (word_Const
+  (n2w 0))) (word_Set (Temp (n2w 2)) (word_Var 185))) (word_Seq (word_Call
+  (SOME ([186],(LS one,LN),word_Skip,n,18)) (SOME (n + 19)) [] NONE)
+  (word_Seq (word_Seq (word_Assign 187 (word_Lookup (Temp (n2w 11))))
+  (word_Set (Temp (n2w 9)) (word_Var 187))) (word_Seq (word_Seq (word_Assign
+  188 (word_Lookup (Temp (n2w 9)))) (word_Set (Temp (n2w 10)) (word_Var
+  188))) (word_Seq (word_Seq (word_Assign 189 (word_Lookup (Temp (n2w 8))))
+  (word_Set (Temp (n2w 7)) (word_Var 189))) (word_Seq (word_Call (SOME
+  ([190],(LS one,LN),word_Skip,n,19)) (SOME (n + 6)) [] NONE) (word_Seq
+  (word_Seq (word_Assign 191 (word_Lookup (Temp (n2w 10)))) (word_Set (Temp
+  (n2w 6)) (word_Var 191))) (word_Seq (word_Seq (word_Assign 192 (word_Lookup
+  (Temp (n2w 9)))) (word_Set (Temp (n2w 10)) (word_Var 192))) (word_Seq
+  (word_Seq (word_Assign 193 (word_Lookup (Temp (n2w 18)))) (word_Set (Temp
+  (n2w 3)) (word_Var 193))) (word_Seq (word_Seq (word_Assign 194 (word_Lookup
+  (Temp (n2w 7)))) (word_Set (Temp (n2w 8)) (word_Var 194))) (word_Seq
+  (word_Assign 199 (word_Lookup (Temp (n2w 3)))) (word_If asm_Equal 199
+  (asm_Imm (n2w 0)) (word_Seq (word_Seq (word_Assign 195 (word_Const (n2w
+  0))) (word_Set (Temp (n2w 11)) (word_Var 195))) (word_Seq (word_Call (SOME
+  ([196],(LS one,LN),word_Skip,n,20)) (SOME (n + 20)) [] NONE) (word_Seq
+  (word_Seq (word_Assign 197 (word_Lookup (Temp (n2w 7)))) (word_Set (Temp
+  (n2w 0)) (word_Var 197))) (word_Seq word_Skip word_Skip)))) (word_Seq
+  (word_Seq (word_Assign 198 (word_Lookup (Temp (n2w 9)))) (word_Set (Temp
+  (n2w 0)) (word_Var 198))) (word_Seq word_Skip word_Skip)))))))))))))))
+  (word_Seq word_Skip word_Skip))))))))))))))))))))))))))) (word_Seq
+  word_Skip word_Skip)))))))))))))))) (word_Seq (word_Seq (word_Assign 203
+  (word_Lookup (Temp (n2w 21)))) (word_Set (Temp (n2w 11)) (word_Var 203)))
+  (word_Seq (word_Seq (word_Assign 239 (word_Lookup (Temp (n2w 3)))) (word_If
+  asm_Equal 239 (asm_Imm (n2w 0)) (word_Seq (word_Seq (word_Assign 204
+  (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 10)) (word_Var 204)))
+  (word_Seq (word_Seq (word_Assign 205 (word_Lookup (Temp (n2w 10))))
+  (word_Set (Temp (n2w 8)) (word_Var 205))) (word_Seq (word_Call (SOME
+  ([206],(LS one,LN),word_Skip,n,21)) (SOME (n + 6)) [] NONE) (word_Seq
+  (word_Seq (word_Assign 207 (word_Lookup (Temp (n2w 10)))) (word_Set (Temp
+  (n2w 11)) (word_Var 207))) (word_Seq (word_Seq (word_Assign 208
+  (word_Lookup (Temp (n2w 20)))) (word_Set (Temp (n2w 2)) (word_Var 208)))
+  (word_Seq (word_Seq (word_Assign 209 (word_Lookup (Temp (n2w 2))))
+  (word_Set (Temp (n2w 3)) (word_Var 209))) (word_Seq (word_Seq (word_Assign
+  215 (word_Lookup (Temp (n2w 2)))) (word_If asm_Equal 215 (asm_Imm (n2w 0))
+  (word_Seq word_Skip word_Skip) (word_Seq (word_Assign 214 (word_Lookup
+  (Temp (n2w 6)))) (word_If asm_Equal 214 (asm_Imm (n2w 0)) (word_Seq
+  word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 210 (word_Const (n2w
+  0))) (word_Set (Temp (n2w 2)) (word_Var 210))) (word_Seq (word_Seq
+  (word_Assign 211 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp (n2w 10))
+  (word_Var 211))) (word_Seq (word_Seq (word_Assign 212 (word_Op asm_Xor
+  [word_Lookup (Temp (n2w 2)); word_Op asm_Sub [word_Const (n2w 0);
+  word_Const (n2w 1)]])) (word_Set (Temp (n2w 2)) (word_Var 212))) (word_Seq
+  (word_Call (SOME ([213],(LS one,LN),word_Skip,n,22)) (SOME (n + 21)) []
+  NONE) (word_Seq word_Skip word_Skip))))))))) (word_Seq (word_Assign 218
+  (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal 218 (asm_Imm (n2w 0))
+  (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 216
+  (word_Shift Lsl (word_Lookup (Temp (n2w 11))) (word_Const (n2w 1))))
+  (word_Set (Temp (n2w 11)) (word_Var 216))) (word_Seq (word_Seq (word_Assign
+  217 (word_Op asm_Add [word_Lookup (Temp (n2w 11)); word_Lookup (Temp (n2w
+  3))])) (word_Set (Temp (n2w 11)) (word_Var 217))) (word_Seq word_Skip
+  word_Skip)))))))))))) (word_Seq (word_Seq (word_Assign 219 (word_Lookup
+  (Temp (n2w 20)))) (word_Set (Temp (n2w 2)) (word_Var 219))) (word_Seq
+  (word_Seq (word_Assign 220 (word_Lookup (Temp (n2w 11)))) (word_Set (Temp
+  (n2w 1)) (word_Var 220))) (word_Seq (word_Seq (word_Assign 221 (word_Shift
+  Lsr (word_Lookup (Temp (n2w 1))) (word_Const (n2w 1)))) (word_Set (Temp
+  (n2w 1)) (word_Var 221))) (word_Seq (word_Seq (word_Assign 233 (word_Lookup
+  (Temp (n2w 2)))) (word_If asm_Equal 233 (asm_Imm (n2w 0)) (word_Seq
+  word_Skip word_Skip) (word_Seq (word_Assign 232 (word_Lookup (Temp (n2w
+  6)))) (word_If asm_Equal 232 (asm_Imm (n2w 0)) (word_Seq word_Skip
+  word_Skip) (word_Seq (word_Seq (word_Assign 222 (word_Lookup (Temp (n2w
+  6)))) (word_Set (Temp (n2w 8)) (word_Var 222))) (word_Seq (word_Seq
+  (word_Assign 223 (word_Lookup (Temp (n2w 6)))) (word_Set (Temp (n2w 9))
+  (word_Var 223))) (word_Seq (word_Seq (word_Assign 224 (word_Lookup (Temp
+  (n2w 1)))) (word_Set (Temp (n2w 3)) (word_Var 224))) (word_Seq (word_Seq
+  (word_Seq (word_Seq (word_Assign 225 (word_Const (n2w 0))) (word_Set (Temp
+  (n2w 10)) (word_Var 225))) (word_Seq (word_Seq (word_Assign 226 (word_Op
+  asm_Add [word_Lookup (Temp (n2w 1)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 1)) (word_Var 226))) (word_Seq (word_Seq (word_Assign 227 (word_Const
+  (n2w 1))) (word_Set (Temp (n2w 4)) (word_Var 227))) (word_Seq (word_Call
+  (SOME ([228],(LS one,LN),word_Skip,n,23)) (SOME (n + 22)) [] NONE)
+  word_Skip)))) (word_Seq word_Skip word_Skip)) (word_Seq (word_Seq
+  (word_Assign 229 (word_Lookup (Temp (n2w 3)))) (word_Set (Temp (n2w 10))
+  (word_Var 229))) (word_Seq (word_Call (SOME ([230],(LS
+  one,LN),word_Skip,n,24)) (SOME (n + 6)) [] NONE) (word_Seq (word_Seq
+  (word_Assign 231 (word_Lookup (Temp (n2w 10)))) (word_Set (Temp (n2w 6))
+  (word_Var 231))) (word_Seq word_Skip word_Skip)))))))))))) (word_Seq
+  (word_Seq (word_Assign 237 (word_Lookup (Temp (n2w 6)))) (word_If asm_Equal
+  237 (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Seq
+  (word_Assign 234 (word_Shift Lsl (word_Lookup (Temp (n2w 6))) (word_Const
+  (n2w 1)))) (word_Set (Temp (n2w 6)) (word_Var 234))) (word_Seq (word_Assign
+  236 (word_Lookup (Temp (n2w 11)))) (word_If asm_Test 236 (asm_Imm (n2w 1))
+  (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 235
+  (word_Op asm_Add [word_Lookup (Temp (n2w 6)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 6)) (word_Var 235))) (word_Seq word_Skip
+  word_Skip))))))) (word_Seq (word_Seq (word_Assign 238 (word_Lookup (Temp
+  (n2w 6)))) (word_Set (Temp (n2w 11)) (word_Var 238))) (word_Seq word_Skip
+  word_Skip))))))))) (word_Seq word_Skip word_Skip)))))))))) (word_Seq
+  (word_Seq (word_Assign 240 (word_Lookup (Temp (n2w 11)))) (word_Set (Temp
+  (n2w 10)) (word_Var 240))) (word_Seq word_Skip word_Skip))))))))))
+  (word_Return 0 [0])); (n + 22,1,word_Seq (word_Seq (word_Assign 15
+  (word_Lookup (Temp (n2w 1)))) (word_If asm_Equal 15 (asm_Imm (n2w 1))
+  (word_Seq (word_Seq (word_Assign 1 (word_Const (n2w 0))) (word_Set (Temp
+  (n2w 1)) (word_Var 1))) word_Skip) (word_Seq (word_Seq (word_Assign 2
+  (word_Op asm_Sub [word_Lookup (Temp (n2w 1)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 1)) (word_Var 2))) (word_Seq (word_Seq (word_Assign 3
+  (word_Op asm_Add [word_Lookup (Temp (n2w 30)); word_Shift Lsl (word_Lookup
+  (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else
+  3)))])) (word_Seq (word_Assign 4 (word_Load (word_Var 3))) (word_Set (Temp
+  (n2w 8)) (word_Var 4)))) (word_Seq (word_Seq (word_Assign 5 (word_Op
+  asm_Add [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp
+  (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))]))
+  (word_Seq (word_Assign 6 (word_Load (word_Var 5))) (word_Set (Temp (n2w 9))
+  (word_Var 6)))) (word_Seq (word_Seq (word_Assign 11 (word_Lookup (Temp (n2w
+  4)))) (word_Seq (word_Assign 10 (word_Lookup (Temp (n2w 9)))) (word_Seq
+  (word_Assign 10 (word_Op asm_Xor [word_Var 10; word_Const (n2w (dimword
+  (:'a) - 1))])) (word_Seq (word_Assign 9 (word_Lookup (Temp (n2w 8))))
+  (word_Seq (word_Inst (asm_Arith (asm_AddCarry 8 9 10 11))) (word_Seq
+  (word_Set (Temp (n2w 8)) (word_Var 8)) (word_Set (Temp (n2w 4)) (word_Var
+  11)))))))) (word_Seq (word_Seq (word_Assign 12 (word_Lookup (Temp (n2w
+  8)))) (word_Seq (word_Assign 13 (word_Op asm_Add [word_Lookup (Temp (n2w
+  29)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if
+  dimindex (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 13) 12)))
+  (word_Seq (word_Seq (word_Assign 14 (word_Op asm_Add [word_Lookup (Temp
+  (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 14)))
+  (word_Call NONE (SOME (n + 22)) [0] NONE))))))))) (word_Return 0 [0])); (n
+  + 21,1,word_Seq (word_Seq (word_Assign 16 (word_Lookup (Temp (n2w 10))))
+  (word_Seq (word_Assign 17 (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal
+  16 (asm_Reg 17) (word_Seq (word_Seq (word_Assign 1 (word_Const (n2w 1)))
+  (word_Set (Temp (n2w 0)) (word_Var 1))) (word_Seq (word_Seq (word_Assign 2
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 3 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Store
+  (word_Var 3) 2))) (word_Seq (word_Seq (word_Assign 4 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 11)); word_Const (n2w 1)])) (word_Set (Temp (n2w
+  11)) (word_Var 4))) (word_Seq word_Skip word_Skip)))) (word_Seq (word_Seq
+  (word_Assign 5 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 6 (word_Load (word_Var 5)))
+  (word_Set (Temp (n2w 0)) (word_Var 6)))) (word_Seq (word_Assign 14
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 15 (word_Lookup (Temp
+  (n2w 2)))) (word_If asm_Equal 14 (asm_Reg 15) (word_Seq (word_Seq
+  (word_Assign 7 (word_Const (n2w 0))) (word_Set (Temp (n2w 0)) (word_Var
+  7))) (word_Seq (word_Seq (word_Assign 8 (word_Lookup (Temp (n2w 0))))
+  (word_Seq (word_Assign 9 (word_Op asm_Add [word_Lookup (Temp (n2w 29));
+  word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex
+  (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 9) 8))) (word_Seq
+  (word_Seq (word_Assign 10 (word_Op asm_Add [word_Lookup (Temp (n2w 10));
+  word_Const (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 10))) (word_Seq
+  word_Skip (word_Call NONE (SOME (n + 21)) [0] NONE))))) (word_Seq (word_Seq
+  (word_Assign 11 (word_Op asm_Add [word_Lookup (Temp (n2w 0)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 0)) (word_Var 11))) (word_Seq (word_Seq
+  (word_Assign 12 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 13
+  (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup
+  (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else
+  3)))])) (word_Store (word_Var 13) 12))) (word_Seq word_Skip
+  word_Skip)))))))))) (word_Return 0 [0])); (n + 20,1,word_Seq (word_Seq
+  (word_Assign 8 (word_Lookup (Temp (n2w 8)))) (word_If asm_Equal 8 (asm_Imm
+  (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 1
+  (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup
+  (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else
+  3)))])) (word_Seq (word_Assign 2 (word_Load (word_Var 1))) (word_Set (Temp
+  (n2w 0)) (word_Var 2)))) (word_Seq (word_Seq (word_Assign 3 (word_Op
+  asm_Sub [word_Lookup (Temp (n2w 8)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 8)) (word_Var 3))) (word_Seq (word_Seq (word_Assign 4 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w
+  10)) (word_Var 4))) (word_Seq (word_Seq (word_Assign 5 (word_Lookup (Temp
+  (n2w 0)))) (word_Seq (word_Assign 6 (word_Op asm_Add [word_Lookup (Temp
+  (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 11))) (word_Const (n2w
+  (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 6) 5)))
+  (word_Seq (word_Seq (word_Assign 7 (word_Op asm_Add [word_Lookup (Temp (n2w
+  11)); word_Const (n2w 1)])) (word_Set (Temp (n2w 11)) (word_Var 7)))
+  (word_Seq word_Skip (word_Call NONE (SOME (n + 20)) [0] NONE)))))))))
+  (word_Return 0 [0])); (n + 19,1,word_Seq (word_Seq (word_Assign 11
+  (word_Lookup (Temp (n2w 10)))) (word_If asm_Equal 11 (asm_Imm (n2w 0))
+  (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 1 (word_Op
+  asm_Sub [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 10)) (word_Var 1))) (word_Seq (word_Seq (word_Assign 2 (word_Op
+  asm_Add [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp
+  (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))]))
+  (word_Seq (word_Assign 3 (word_Load (word_Var 2))) (word_Set (Temp (n2w 0))
+  (word_Var 3)))) (word_Seq (word_Seq (word_Seq (word_Assign 8 (word_Lookup
+  (Temp (n2w 9)))) (word_Seq (word_Assign 7 (word_Lookup (Temp (n2w 0))))
+  (word_Seq (word_Assign 6 (word_Lookup (Temp (n2w 2)))) (word_Seq
+  (word_MustTerminate (word_Seq (word_Call (SOME ([4],(LS one,LN),word_Skip,n
+  + 19,2)) (SOME 23) [6; 7; 8] NONE) (word_Assign 5 (word_Lookup (Temp (n2w
+  28)))))) (word_Seq (word_Set (Temp (n2w 0)) (word_Var 4)) (word_Set (Temp
+  (n2w 2)) (word_Var 5))))))) word_Skip) (word_Seq (word_Seq (word_Assign 9
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 10 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Store
+  (word_Var 10) 9))) (word_Seq word_Skip (word_Call NONE (SOME (n + 19)) [0]
+  NONE)))))))) (word_Return 0 [0])); (n + 15,1,word_Seq (word_Seq
+  (word_Assign 64 (word_Lookup (Temp (n2w 10)))) (word_If asm_Equal 64
+  (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Seq
+  (word_Assign 1 (word_Lookup (Temp (n2w 14)))) (word_Set (Temp (n2w 6))
+  (word_Var 1))) (word_Seq (word_Seq (word_Assign 2 (word_Lookup (Temp (n2w
+  15)))) (word_Set (Temp (n2w 3)) (word_Var 2))) (word_Seq (word_Seq
+  (word_Assign 3 (word_Lookup (Temp (n2w 7)))) (word_Set (Temp (n2w 14))
+  (word_Var 3))) (word_Seq (word_Seq (word_Assign 4 (word_Lookup (Temp (n2w
+  9)))) (word_Set (Temp (n2w 15)) (word_Var 4))) (word_Seq (word_Seq
+  (word_Assign 5 (word_Lookup (Temp (n2w 10)))) (word_Set (Temp (n2w 16))
+  (word_Var 5))) (word_Seq (word_Seq (word_Assign 6 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 10)); word_Lookup (Temp (n2w 9))])) (word_Set (Temp
+  (n2w 10)) (word_Var 6))) (word_Seq (word_Seq (word_Assign 7 (word_Op
+  asm_Sub [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 10)) (word_Var 7))) (word_Seq (word_Seq (word_Assign 8 (word_Op
+  asm_Add [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp
+  (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))]))
+  (word_Seq (word_Assign 9 (word_Load (word_Var 8))) (word_Set (Temp (n2w 0))
+  (word_Var 9)))) (word_Seq (word_Seq (word_Assign 10 (word_Op asm_Sub
+  [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w
+  10)) (word_Var 10))) (word_Seq (word_Seq (word_Assign 11 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq
+  (word_Assign 12 (word_Load (word_Var 11))) (word_Set (Temp (n2w 1))
+  (word_Var 12)))) (word_Seq (word_Seq (word_Assign 13 (word_Op asm_Sub
+  [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w
+  10)) (word_Var 13))) (word_Seq (word_Seq (word_Assign 14 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq
+  (word_Assign 15 (word_Load (word_Var 14))) (word_Set (Temp (n2w 2))
+  (word_Var 15)))) (word_Seq (word_Seq (word_Assign 16 (word_Lookup (Temp
+  (n2w 0)))) (word_Set (Temp (n2w 11)) (word_Var 16))) (word_Seq (word_Seq
+  (word_Assign 17 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 10))
+  (word_Var 17))) (word_Seq (word_Seq (word_Assign 18 (word_Lookup (Temp (n2w
+  2)))) (word_Set (Temp (n2w 9)) (word_Var 18))) (word_Seq (word_Seq
+  (word_Assign 19 (word_Lookup (Temp (n2w 3)))) (word_Set (Temp (n2w 7))
+  (word_Var 19))) (word_Seq (word_Seq (word_Assign 20 (word_Lookup (Temp (n2w
+  6)))) (word_Set (Temp (n2w 8)) (word_Var 20))) (word_Seq (word_Seq
+  (word_Seq (word_Assign 21 (word_Lookup (Temp (n2w 10)))) (word_Set (Temp
+  (n2w 0)) (word_Var 21))) (word_Seq (word_Seq (word_Assign 22 (word_Lookup
+  (Temp (n2w 8)))) (word_Set (Temp (n2w 1)) (word_Var 22))) (word_Seq
+  (word_Seq (word_Assign 23 (word_Lookup (Temp (n2w 11)))) (word_Set (Temp
+  (n2w 2)) (word_Var 23))) (word_Seq (word_Seq (word_Assign 31 (word_Lookup
+  (Temp (n2w 2)))) (word_Seq (word_Assign 32 (word_Lookup (Temp (n2w 1))))
+  (word_If asm_Lower 31 (asm_Reg 32) (word_Seq (word_Seq (word_Assign 28
+  (word_Lookup (Temp (n2w 1)))) (word_Seq (word_Assign 27 (word_Lookup (Temp
+  (n2w 0)))) (word_Seq (word_Assign 26 (word_Lookup (Temp (n2w 2))))
+  (word_Seq (word_MustTerminate (word_Seq (word_Call (SOME ([24],(LS
+  one,LN),word_Skip,n + 15,2)) (SOME 23) [26; 27; 28] NONE) (word_Assign 25
+  (word_Lookup (Temp (n2w 28)))))) (word_Seq (word_Set (Temp (n2w 0))
+  (word_Var 24)) (word_Set (Temp (n2w 2)) (word_Var 25))))))) word_Skip)
+  (word_Seq (word_Seq (word_Assign 29 (word_Const (n2w 0))) (word_Set (Temp
+  (n2w 0)) (word_Var 29))) (word_Seq (word_Seq (word_Assign 30 (word_Op
+  asm_Xor [word_Lookup (Temp (n2w 0)); word_Op asm_Sub [word_Const (n2w 0);
+  word_Const (n2w 1)]])) (word_Set (Temp (n2w 0)) (word_Var 30)))
+  word_Skip))))) (word_Seq (word_Seq (word_Assign 33 (word_Lookup (Temp (n2w
+  0)))) (word_Set (Temp (n2w 6)) (word_Var 33))) (word_Seq (word_Call (SOME
+  ([34],(LS one,LN),word_Skip,n + 15,3)) (SOME (n + 16)) [] NONE) (word_Seq
+  word_Skip word_Skip))))))) (word_Seq (word_Seq (word_Assign 35 (word_Lookup
+  (Temp (n2w 6)))) (word_Set (Temp (n2w 0)) (word_Var 35))) (word_Seq
+  (word_Seq (word_Assign 36 (word_Lookup (Temp (n2w 14)))) (word_Set (Temp
+  (n2w 6)) (word_Var 36))) (word_Seq (word_Seq (word_Assign 37 (word_Lookup
+  (Temp (n2w 15)))) (word_Set (Temp (n2w 9)) (word_Var 37))) (word_Seq
+  (word_Seq (word_Assign 38 (word_Lookup (Temp (n2w 16)))) (word_Set (Temp
+  (n2w 10)) (word_Var 38))) (word_Seq (word_Seq (word_Assign 39 (word_Op
+  asm_Sub [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 10)) (word_Var 39))) (word_Seq (word_Seq (word_Assign 40 (word_Lookup
+  (Temp (n2w 7)))) (word_Set (Temp (n2w 15)) (word_Var 40))) (word_Seq
+  (word_Seq (word_Assign 41 (word_Lookup (Temp (n2w 8)))) (word_Set (Temp
+  (n2w 14)) (word_Var 41))) (word_Seq (word_Seq (word_Assign 42 (word_Lookup
+  (Temp (n2w 0)))) (word_Set (Temp (n2w 7)) (word_Var 42))) (word_Seq
+  (word_Seq (word_Seq (word_Assign 43 (word_Const (n2w 0))) (word_Set (Temp
+  (n2w 1)) (word_Var 43))) (word_Seq (word_Seq (word_Assign 44 (word_Lookup
+  (Temp (n2w 1)))) (word_Set (Temp (n2w 8)) (word_Var 44))) (word_Seq
+  (word_Seq (word_Assign 45 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp
+  (n2w 11)) (word_Var 45))) (word_Seq (word_Seq (word_Assign 46 (word_Lookup
+  (Temp (n2w 1)))) (word_Set (Temp (n2w 12)) (word_Var 46))) (word_Seq
+  (word_Call (SOME ([47],(LS one,LN),word_Skip,n + 15,4)) (SOME (n + 17)) []
+  NONE) (word_Seq (word_Assign 50 (word_Lookup (Temp (n2w 7)))) (word_If
+  asm_Equal 50 (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq
+  (word_Assign 49 (word_Lookup (Temp (n2w 8)))) (word_If asm_Equal 49
+  (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Seq
+  (word_Assign 48 (word_Op asm_Sub [word_Lookup (Temp (n2w 7)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 7)) (word_Var 48))) (word_Seq word_Skip
+  word_Skip))))))))))) (word_Seq (word_Seq (word_Assign 51 (word_Op asm_Sub
+  [word_Lookup (Temp (n2w 10)); word_Lookup (Temp (n2w 9))])) (word_Set (Temp
+  (n2w 10)) (word_Var 51))) (word_Seq (word_Seq (word_Assign 52 (word_Op
+  asm_Sub [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 10)) (word_Var 52))) (word_Seq (word_Seq (word_Assign 53 (word_Const
+  (n2w 0))) (word_Set (Temp (n2w 1)) (word_Var 53))) (word_Seq (word_Seq
+  (word_Assign 54 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 8))
+  (word_Var 54))) (word_Seq (word_Seq (word_Assign 55 (word_Const (n2w 1)))
+  (word_Set (Temp (n2w 8)) (word_Var 55))) (word_Seq (word_Seq (word_Assign
+  56 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 11)) (word_Var 56)))
+  (word_Seq (word_Seq (word_Assign 57 (word_Lookup (Temp (n2w 1)))) (word_Set
+  (Temp (n2w 12)) (word_Var 57))) (word_Seq (word_Call (SOME ([58],(LS
+  one,LN),word_Skip,n + 15,5)) (SOME (n + 18)) [] NONE) (word_Seq (word_Seq
+  (word_Assign 59 (word_Op asm_Sub [word_Lookup (Temp (n2w 10)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 59))) (word_Seq (word_Seq
+  (word_Assign 60 (word_Lookup (Temp (n2w 7)))) (word_Seq (word_Assign 61
+  (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup
+  (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else
+  3)))])) (word_Store (word_Var 61) 60))) (word_Seq (word_Seq (word_Assign 62
+  (word_Op asm_Sub [word_Lookup (Temp (n2w 10)); word_Lookup (Temp (n2w
+  9))])) (word_Set (Temp (n2w 10)) (word_Var 62))) (word_Seq (word_Seq
+  (word_Assign 63 (word_Lookup (Temp (n2w 6)))) (word_Set (Temp (n2w 7))
+  (word_Var 63))) (word_Seq word_Skip (word_Call NONE (SOME (n + 15)) [0]
+  NONE))))))))))))))))))))))))))))))))))))))))))) (word_Return 0 [0])); (n +
+  18,1,word_Seq (word_Seq (word_Assign 64 (word_Lookup (Temp (n2w 9))))
+  (word_Seq (word_Assign 65 (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal
+  64 (asm_Reg 65) (word_Seq (word_Seq (word_Assign 1 (word_Lookup (Temp (n2w
+  12)))) (word_Set (Temp (n2w 0)) (word_Var 1))) (word_Seq (word_Seq
+  (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 3 (word_Load (word_Var 2)))
+  (word_Set (Temp (n2w 3)) (word_Var 3)))) (word_Seq (word_Seq (word_Seq
+  (word_Assign 8 (word_Lookup (Temp (n2w 8)))) (word_Seq (word_Assign 7
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 7 (word_Op asm_Xor
+  [word_Var 7; word_Const (n2w (dimword (:'a) - 1))])) (word_Seq (word_Assign
+  6 (word_Lookup (Temp (n2w 3)))) (word_Seq (word_Inst (asm_Arith
+  (asm_AddCarry 5 6 7 8))) (word_Seq (word_Set (Temp (n2w 3)) (word_Var 5))
+  (word_Set (Temp (n2w 8)) (word_Var 8)))))))) word_Skip) (word_Seq (word_Seq
+  (word_Assign 9 (word_Lookup (Temp (n2w 3)))) (word_Set (Temp (n2w 1))
+  (word_Var 9))) (word_Seq (word_Seq (word_Assign 10 (word_Lookup (Temp (n2w
+  1)))) (word_Seq (word_Assign 11 (word_Op asm_Add [word_Lookup (Temp (n2w
+  29)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if
+  dimindex (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 11) 10)))
+  (word_Seq (word_Seq (word_Assign 12 (word_Op asm_Add [word_Lookup (Temp
+  (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 12)))
+  (word_Seq word_Skip word_Skip))))))) (word_Seq (word_Seq (word_Assign 13
+  (word_Lookup (Temp (n2w 6)))) (word_Set (Temp (n2w 0)) (word_Var 13)))
+  (word_Seq (word_Seq (word_Assign 14 (word_Op asm_Add [word_Lookup (Temp
+  (n2w 30)); word_Shift Lsl (word_Lookup (Temp (n2w 11))) (word_Const (n2w
+  (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq (word_Assign 15
+  (word_Load (word_Var 14))) (word_Set (Temp (n2w 2)) (word_Var 15))))
+  (word_Seq (word_Seq (word_Seq (word_Assign 19 (word_Lookup (Temp (n2w 2))))
+  (word_Seq (word_Assign 18 (word_Lookup (Temp (n2w 0)))) (word_Seq
+  (word_Inst (asm_Arith (asm_LongMul 16 17 18 19))) (word_Seq (word_Set (Temp
+  (n2w 2)) (word_Var 16)) (word_Set (Temp (n2w 0)) (word_Var 17))))))
+  (word_Seq (word_Seq (word_Assign 24 (word_Const (n2w 0))) (word_Seq
+  (word_Assign 23 (word_Lookup (Temp (n2w 1)))) (word_Seq (word_Assign 22
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  21 22 23 24))) (word_Seq (word_Set (Temp (n2w 0)) (word_Var 21)) (word_Set
+  (Temp (n2w 4)) (word_Var 24))))))) (word_Seq (word_Seq (word_Assign 29
+  (word_Lookup (Temp (n2w 4)))) (word_Seq (word_Assign 28 (word_Const (n2w
+  0))) (word_Seq (word_Assign 27 (word_Lookup (Temp (n2w 2)))) (word_Seq
+  (word_Inst (asm_Arith (asm_AddCarry 26 27 28 29))) (word_Seq (word_Set
+  (Temp (n2w 2)) (word_Var 26)) (word_Set (Temp (n2w 4)) (word_Var 29)))))))
+  (word_Seq word_Skip word_Skip)))) (word_Seq (word_Seq (word_Assign 30
+  (word_Lookup (Temp (n2w 12)))) (word_Set (Temp (n2w 1)) (word_Var 30)))
+  (word_Seq (word_Seq (word_Assign 31 (word_Lookup (Temp (n2w 2)))) (word_Set
+  (Temp (n2w 12)) (word_Var 31))) (word_Seq (word_Seq (word_Assign 32
+  (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 2)) (word_Var 32)))
+  (word_Seq (word_Seq (word_Assign 33 (word_Lookup (Temp (n2w 7)))) (word_Set
+  (Temp (n2w 0)) (word_Var 33))) (word_Seq (word_Seq (word_Seq (word_Assign
+  37 (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Assign 36 (word_Lookup
+  (Temp (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_LongMul 34 35 36
+  37))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 34)) (word_Set (Temp
+  (n2w 0)) (word_Var 35)))))) (word_Seq (word_Seq (word_Assign 42 (word_Const
+  (n2w 0))) (word_Seq (word_Assign 41 (word_Lookup (Temp (n2w 1)))) (word_Seq
+  (word_Assign 40 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 39 40 41 42))) (word_Seq (word_Set (Temp (n2w 0))
+  (word_Var 39)) (word_Set (Temp (n2w 4)) (word_Var 42))))))) (word_Seq
+  (word_Seq (word_Assign 47 (word_Lookup (Temp (n2w 4)))) (word_Seq
+  (word_Assign 46 (word_Const (n2w 0))) (word_Seq (word_Assign 45
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  44 45 46 47))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 44)) (word_Set
+  (Temp (n2w 4)) (word_Var 47))))))) (word_Seq word_Skip word_Skip))))
+  (word_Seq (word_Seq (word_Assign 48 (word_Lookup (Temp (n2w 12))))
+  (word_Set (Temp (n2w 1)) (word_Var 48))) (word_Seq (word_Seq (word_Assign
+  49 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp (n2w 12)) (word_Var 49)))
+  (word_Seq (word_Seq (word_Assign 50 (word_Op asm_Add [word_Lookup (Temp
+  (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w
+  (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq (word_Assign 51
+  (word_Load (word_Var 50))) (word_Set (Temp (n2w 3)) (word_Var 51))))
+  (word_Seq (word_Seq (word_Seq (word_Assign 56 (word_Lookup (Temp (n2w 8))))
+  (word_Seq (word_Assign 55 (word_Lookup (Temp (n2w 0)))) (word_Seq
+  (word_Assign 55 (word_Op asm_Xor [word_Var 55; word_Const (n2w (dimword
+  (:'a) - 1))])) (word_Seq (word_Assign 54 (word_Lookup (Temp (n2w 3))))
+  (word_Seq (word_Inst (asm_Arith (asm_AddCarry 53 54 55 56))) (word_Seq
+  (word_Set (Temp (n2w 3)) (word_Var 53)) (word_Set (Temp (n2w 8)) (word_Var
+  56)))))))) word_Skip) (word_Seq (word_Seq (word_Assign 57 (word_Lookup
+  (Temp (n2w 1)))) (word_Set (Temp (n2w 0)) (word_Var 57))) (word_Seq
+  (word_Seq (word_Assign 58 (word_Lookup (Temp (n2w 3)))) (word_Set (Temp
+  (n2w 1)) (word_Var 58))) (word_Seq (word_Seq (word_Assign 59 (word_Lookup
+  (Temp (n2w 1)))) (word_Seq (word_Assign 60 (word_Op asm_Add [word_Lookup
+  (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const
+  (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 60)
+  59))) (word_Seq (word_Seq (word_Assign 61 (word_Lookup (Temp (n2w 0))))
+  (word_Set (Temp (n2w 1)) (word_Var 61))) (word_Seq (word_Seq (word_Assign
+  62 (word_Op asm_Add [word_Lookup (Temp (n2w 11)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 11)) (word_Var 62))) (word_Seq (word_Seq (word_Assign
+  63 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 10)) (word_Var 63))) (word_Seq word_Skip (word_Call
+  NONE (SOME (n + 18)) [0] NONE))))))))))))))))))))))) (word_Return 0 [0]));
+  (n + 17,1,word_Seq (word_Seq (word_Assign 58 (word_Lookup (Temp (n2w 9))))
+  (word_Seq (word_Assign 59 (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal
+  58 (asm_Reg 59) (word_Seq (word_Seq (word_Assign 1 (word_Lookup (Temp (n2w
+  12)))) (word_Set (Temp (n2w 0)) (word_Var 1))) (word_Seq (word_Seq
+  (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 3 (word_Load (word_Var 2)))
+  (word_Set (Temp (n2w 3)) (word_Var 3)))) (word_Seq (word_Seq (word_Assign 4
+  (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 10)) (word_Var 4))) (word_Seq (word_Seq (word_Assign 9
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 10 (word_Lookup (Temp
+  (n2w 3)))) (word_If asm_Equal 9 (asm_Reg 10) word_Skip (word_Seq (word_Seq
+  (word_Assign 5 (word_Const (n2w 1))) (word_Set (Temp (n2w 8)) (word_Var
+  5))) (word_Seq (word_Assign 7 (word_Lookup (Temp (n2w 3)))) (word_Seq
+  (word_Assign 8 (word_Lookup (Temp (n2w 0)))) (word_If asm_Lower 7 (asm_Reg
+  8) word_Skip (word_Seq (word_Seq (word_Assign 6 (word_Const (n2w 0)))
+  (word_Set (Temp (n2w 8)) (word_Var 6))) word_Skip)))))))) (word_Seq
+  word_Skip word_Skip))))) (word_Seq (word_Seq (word_Assign 11 (word_Lookup
+  (Temp (n2w 6)))) (word_Set (Temp (n2w 0)) (word_Var 11))) (word_Seq
+  (word_Seq (word_Assign 12 (word_Op asm_Add [word_Lookup (Temp (n2w 30));
+  word_Shift Lsl (word_Lookup (Temp (n2w 11))) (word_Const (n2w (if dimindex
+  (:'a) = 32 then 2 else 3)))])) (word_Seq (word_Assign 13 (word_Load
+  (word_Var 12))) (word_Set (Temp (n2w 2)) (word_Var 13)))) (word_Seq
+  (word_Seq (word_Seq (word_Assign 17 (word_Lookup (Temp (n2w 2)))) (word_Seq
+  (word_Assign 16 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst
+  (asm_Arith (asm_LongMul 14 15 16 17))) (word_Seq (word_Set (Temp (n2w 2))
+  (word_Var 14)) (word_Set (Temp (n2w 0)) (word_Var 15)))))) (word_Seq
+  (word_Seq (word_Assign 22 (word_Const (n2w 0))) (word_Seq (word_Assign 21
+  (word_Lookup (Temp (n2w 1)))) (word_Seq (word_Assign 20 (word_Lookup (Temp
+  (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry 19 20 21 22)))
+  (word_Seq (word_Set (Temp (n2w 0)) (word_Var 19)) (word_Set (Temp (n2w 4))
+  (word_Var 22))))))) (word_Seq (word_Seq (word_Assign 27 (word_Lookup (Temp
+  (n2w 4)))) (word_Seq (word_Assign 26 (word_Const (n2w 0))) (word_Seq
+  (word_Assign 25 (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 24 25 26 27))) (word_Seq (word_Set (Temp (n2w 2))
+  (word_Var 24)) (word_Set (Temp (n2w 4)) (word_Var 27))))))) (word_Seq
+  word_Skip word_Skip)))) (word_Seq (word_Seq (word_Assign 28 (word_Lookup
+  (Temp (n2w 12)))) (word_Set (Temp (n2w 1)) (word_Var 28))) (word_Seq
+  (word_Seq (word_Assign 29 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp
+  (n2w 12)) (word_Var 29))) (word_Seq (word_Seq (word_Assign 30 (word_Lookup
+  (Temp (n2w 0)))) (word_Set (Temp (n2w 2)) (word_Var 30))) (word_Seq
+  (word_Seq (word_Assign 31 (word_Lookup (Temp (n2w 7)))) (word_Set (Temp
+  (n2w 0)) (word_Var 31))) (word_Seq (word_Seq (word_Seq (word_Assign 35
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Assign 34 (word_Lookup (Temp
+  (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_LongMul 32 33 34 35)))
+  (word_Seq (word_Set (Temp (n2w 2)) (word_Var 32)) (word_Set (Temp (n2w 0))
+  (word_Var 33)))))) (word_Seq (word_Seq (word_Assign 40 (word_Const (n2w
+  0))) (word_Seq (word_Assign 39 (word_Lookup (Temp (n2w 1)))) (word_Seq
+  (word_Assign 38 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 37 38 39 40))) (word_Seq (word_Set (Temp (n2w 0))
+  (word_Var 37)) (word_Set (Temp (n2w 4)) (word_Var 40))))))) (word_Seq
+  (word_Seq (word_Assign 45 (word_Lookup (Temp (n2w 4)))) (word_Seq
+  (word_Assign 44 (word_Const (n2w 0))) (word_Seq (word_Assign 43
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  42 43 44 45))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 42)) (word_Set
+  (Temp (n2w 4)) (word_Var 45))))))) (word_Seq word_Skip word_Skip))))
+  (word_Seq (word_Seq (word_Assign 46 (word_Lookup (Temp (n2w 12))))
+  (word_Set (Temp (n2w 1)) (word_Var 46))) (word_Seq (word_Seq (word_Assign
+  47 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp (n2w 12)) (word_Var 47)))
+  (word_Seq (word_Seq (word_Assign 48 (word_Op asm_Add [word_Lookup (Temp
+  (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w
+  (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq (word_Assign 49
+  (word_Load (word_Var 48))) (word_Set (Temp (n2w 3)) (word_Var 49))))
+  (word_Seq (word_Seq (word_Assign 54 (word_Lookup (Temp (n2w 0)))) (word_Seq
+  (word_Assign 55 (word_Lookup (Temp (n2w 3)))) (word_If asm_Equal 54
+  (asm_Reg 55) word_Skip (word_Seq (word_Seq (word_Assign 50 (word_Const (n2w
+  1))) (word_Set (Temp (n2w 8)) (word_Var 50))) (word_Seq (word_Assign 52
+  (word_Lookup (Temp (n2w 3)))) (word_Seq (word_Assign 53 (word_Lookup (Temp
+  (n2w 0)))) (word_If asm_Lower 52 (asm_Reg 53) word_Skip (word_Seq (word_Seq
+  (word_Assign 51 (word_Const (n2w 0))) (word_Set (Temp (n2w 8)) (word_Var
+  51))) word_Skip)))))))) (word_Seq (word_Seq (word_Assign 56 (word_Op
+  asm_Add [word_Lookup (Temp (n2w 11)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 11)) (word_Var 56))) (word_Seq (word_Seq (word_Assign 57 (word_Op
+  asm_Add [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 10)) (word_Var 57))) (word_Seq word_Skip (word_Call NONE (SOME (n +
+  17)) [0] NONE))))))))))))))))))) (word_Return 0 [0])); (n + 16,1,word_Seq
+  (word_Seq (word_Seq (word_Seq (word_Seq (word_Assign 1 (word_Lookup (Temp
+  (n2w 6)))) (word_Set (Temp (n2w 0)) (word_Var 1))) (word_Seq (word_Seq
+  (word_Assign 2 (word_Const (n2w 0))) (word_Set (Temp (n2w 1)) (word_Var
+  2))) (word_Seq (word_Seq (word_Assign 3 (word_Lookup (Temp (n2w 7))))
+  (word_Set (Temp (n2w 2)) (word_Var 3))) (word_Seq (word_Seq (word_Seq
+  (word_Assign 7 (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Assign 6
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_LongMul
+  4 5 6 7))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 4)) (word_Set (Temp
+  (n2w 0)) (word_Var 5)))))) (word_Seq (word_Seq (word_Assign 12 (word_Const
+  (n2w 0))) (word_Seq (word_Assign 11 (word_Lookup (Temp (n2w 1)))) (word_Seq
+  (word_Assign 10 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 9 10 11 12))) (word_Seq (word_Set (Temp (n2w 0))
+  (word_Var 9)) (word_Set (Temp (n2w 4)) (word_Var 12))))))) (word_Seq
+  (word_Seq (word_Assign 17 (word_Lookup (Temp (n2w 4)))) (word_Seq
+  (word_Assign 16 (word_Const (n2w 0))) (word_Seq (word_Assign 15
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  14 15 16 17))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 14)) (word_Set
+  (Temp (n2w 4)) (word_Var 17))))))) (word_Seq word_Skip word_Skip))))
+  (word_Seq (word_Seq (word_Assign 18 (word_Lookup (Temp (n2w 0)))) (word_Set
+  (Temp (n2w 12)) (word_Var 18))) (word_Seq (word_Seq (word_Assign 19
+  (word_Lookup (Temp (n2w 6)))) (word_Set (Temp (n2w 0)) (word_Var 19)))
+  (word_Seq (word_Seq (word_Assign 20 (word_Lookup (Temp (n2w 2)))) (word_Set
+  (Temp (n2w 1)) (word_Var 20))) (word_Seq (word_Seq (word_Assign 21
+  (word_Lookup (Temp (n2w 8)))) (word_Set (Temp (n2w 2)) (word_Var 21)))
+  (word_Seq (word_Seq (word_Seq (word_Assign 25 (word_Lookup (Temp (n2w 2))))
+  (word_Seq (word_Assign 24 (word_Lookup (Temp (n2w 0)))) (word_Seq
+  (word_Inst (asm_Arith (asm_LongMul 22 23 24 25))) (word_Seq (word_Set (Temp
+  (n2w 2)) (word_Var 22)) (word_Set (Temp (n2w 0)) (word_Var 23))))))
+  (word_Seq (word_Seq (word_Assign 30 (word_Const (n2w 0))) (word_Seq
+  (word_Assign 29 (word_Lookup (Temp (n2w 1)))) (word_Seq (word_Assign 28
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  27 28 29 30))) (word_Seq (word_Set (Temp (n2w 0)) (word_Var 27)) (word_Set
+  (Temp (n2w 4)) (word_Var 30))))))) (word_Seq (word_Seq (word_Assign 35
+  (word_Lookup (Temp (n2w 4)))) (word_Seq (word_Assign 34 (word_Const (n2w
+  0))) (word_Seq (word_Assign 33 (word_Lookup (Temp (n2w 2)))) (word_Seq
+  (word_Inst (asm_Arith (asm_AddCarry 32 33 34 35))) (word_Seq (word_Set
+  (Temp (n2w 2)) (word_Var 32)) (word_Set (Temp (n2w 4)) (word_Var 35)))))))
+  (word_Seq word_Skip word_Skip)))) (word_Seq (word_Seq (word_Assign 36
+  (word_Lookup (Temp (n2w 2)))) (word_Set (Temp (n2w 3)) (word_Var 36)))
+  (word_Seq (word_Seq (word_Assign 37 (word_Lookup (Temp (n2w 0)))) (word_Set
+  (Temp (n2w 2)) (word_Var 37))) (word_Seq (word_Seq (word_Assign 38
+  (word_Lookup (Temp (n2w 12)))) (word_Set (Temp (n2w 1)) (word_Var 38)))
+  (word_Seq word_Skip word_Skip))))))))))))) (word_Seq (word_Seq (word_Seq
+  (word_Assign 39 (word_Const (n2w 1))) (word_Set (Temp (n2w 0)) (word_Var
+  39))) (word_Seq (word_Assign 54 (word_Lookup (Temp (n2w 3)))) (word_Seq
+  (word_Assign 55 (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal 54
+  (asm_Reg 55) (word_Seq (word_Assign 49 (word_Lookup (Temp (n2w 2))))
+  (word_Seq (word_Assign 50 (word_Lookup (Temp (n2w 10)))) (word_If asm_Equal
+  49 (asm_Reg 50) (word_Seq (word_Assign 44 (word_Lookup (Temp (n2w 1))))
+  (word_Seq (word_Assign 45 (word_Lookup (Temp (n2w 9)))) (word_If asm_Equal
+  44 (asm_Reg 45) (word_Seq (word_Seq (word_Assign 40 (word_Const (n2w 0)))
+  (word_Set (Temp (n2w 0)) (word_Var 40))) word_Skip) (word_Seq (word_Assign
+  42 (word_Lookup (Temp (n2w 9)))) (word_Seq (word_Assign 43 (word_Lookup
+  (Temp (n2w 1)))) (word_If asm_Lower 42 (asm_Reg 43) word_Skip (word_Seq
+  (word_Seq (word_Assign 41 (word_Const (n2w 0))) (word_Set (Temp (n2w 0))
+  (word_Var 41))) word_Skip))))))) (word_Seq (word_Assign 47 (word_Lookup
+  (Temp (n2w 10)))) (word_Seq (word_Assign 48 (word_Lookup (Temp (n2w 2))))
+  (word_If asm_Lower 47 (asm_Reg 48) word_Skip (word_Seq (word_Seq
+  (word_Assign 46 (word_Const (n2w 0))) (word_Set (Temp (n2w 0)) (word_Var
+  46))) word_Skip))))))) (word_Seq (word_Assign 52 (word_Lookup (Temp (n2w
+  11)))) (word_Seq (word_Assign 53 (word_Lookup (Temp (n2w 3)))) (word_If
+  asm_Lower 52 (asm_Reg 53) word_Skip (word_Seq (word_Seq (word_Assign 51
+  (word_Const (n2w 0))) (word_Set (Temp (n2w 0)) (word_Var 51)))
+  word_Skip)))))))) (word_Seq word_Skip word_Skip))) (word_Seq (word_Assign
+  100 (word_Lookup (Temp (n2w 0)))) (word_If asm_Equal 100 (asm_Imm (n2w 0))
+  (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 57
+  (word_Lookup (Temp (n2w 6)))) (word_If asm_Equal 57 (asm_Imm (n2w 0))
+  word_Skip (word_Seq (word_Seq (word_Assign 56 (word_Op asm_Sub [word_Lookup
+  (Temp (n2w 6)); word_Const (n2w 1)])) (word_Set (Temp (n2w 6)) (word_Var
+  56))) word_Skip))) (word_Seq (word_Seq (word_Assign 58 (word_Lookup (Temp
+  (n2w 6)))) (word_Set (Temp (n2w 0)) (word_Var 58))) (word_Seq (word_Seq
+  (word_Assign 59 (word_Const (n2w 0))) (word_Set (Temp (n2w 1)) (word_Var
+  59))) (word_Seq (word_Seq (word_Assign 60 (word_Lookup (Temp (n2w 8))))
+  (word_Set (Temp (n2w 2)) (word_Var 60))) (word_Seq (word_Seq (word_Assign
+  61 (word_Lookup (Temp (n2w 1)))) (word_Set (Temp (n2w 3)) (word_Var 61)))
+  (word_Seq (word_Seq (word_Seq (word_Assign 65 (word_Lookup (Temp (n2w 2))))
+  (word_Seq (word_Assign 64 (word_Lookup (Temp (n2w 0)))) (word_Seq
+  (word_Inst (asm_Arith (asm_LongMul 62 63 64 65))) (word_Seq (word_Set (Temp
+  (n2w 2)) (word_Var 62)) (word_Set (Temp (n2w 0)) (word_Var 63))))))
+  (word_Seq (word_Seq (word_Assign 70 (word_Const (n2w 0))) (word_Seq
+  (word_Assign 69 (word_Lookup (Temp (n2w 1)))) (word_Seq (word_Assign 68
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  67 68 69 70))) (word_Seq (word_Set (Temp (n2w 0)) (word_Var 67)) (word_Set
+  (Temp (n2w 4)) (word_Var 70))))))) (word_Seq (word_Seq (word_Assign 75
+  (word_Lookup (Temp (n2w 4)))) (word_Seq (word_Assign 74 (word_Const (n2w
+  0))) (word_Seq (word_Assign 73 (word_Lookup (Temp (n2w 2)))) (word_Seq
+  (word_Inst (asm_Arith (asm_AddCarry 72 73 74 75))) (word_Seq (word_Set
+  (Temp (n2w 2)) (word_Var 72)) (word_Set (Temp (n2w 4)) (word_Var 75)))))))
+  (word_Seq (word_Seq (word_Assign 80 (word_Const (n2w 0))) (word_Seq
+  (word_Assign 79 (word_Lookup (Temp (n2w 3)))) (word_Seq (word_Assign 78
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  77 78 79 80))) (word_Seq (word_Set (Temp (n2w 0)) (word_Var 77)) (word_Set
+  (Temp (n2w 4)) (word_Var 80))))))) (word_Seq (word_Seq (word_Assign 85
+  (word_Lookup (Temp (n2w 4)))) (word_Seq (word_Assign 84 (word_Const (n2w
+  0))) (word_Seq (word_Assign 83 (word_Lookup (Temp (n2w 2)))) (word_Seq
+  (word_Inst (asm_Arith (asm_AddCarry 82 83 84 85))) (word_Seq (word_Set
+  (Temp (n2w 2)) (word_Var 82)) (word_Set (Temp (n2w 4)) (word_Var 85)))))))
+  (word_Seq word_Skip word_Skip)))))) (word_Seq (word_Seq (word_Assign 86
+  (word_Op asm_Add [word_Lookup (Temp (n2w 2)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 2)) (word_Var 86))) (word_Seq (word_Seq (word_Seq
+  (word_Assign 87 (word_Const (n2w 1))) (word_Set (Temp (n2w 1)) (word_Var
+  87))) (word_Seq (word_Assign 97 (word_Lookup (Temp (n2w 2)))) (word_Seq
+  (word_Assign 98 (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal 97
+  (asm_Reg 98) (word_Seq (word_Assign 92 (word_Lookup (Temp (n2w 0))))
+  (word_Seq (word_Assign 93 (word_Lookup (Temp (n2w 10)))) (word_If asm_Equal
+  92 (asm_Reg 93) (word_Seq (word_Seq (word_Assign 88 (word_Const (n2w 0)))
+  (word_Set (Temp (n2w 1)) (word_Var 88))) word_Skip) (word_Seq (word_Assign
+  90 (word_Lookup (Temp (n2w 10)))) (word_Seq (word_Assign 91 (word_Lookup
+  (Temp (n2w 0)))) (word_If asm_Lower 90 (asm_Reg 91) word_Skip (word_Seq
+  (word_Seq (word_Assign 89 (word_Const (n2w 0))) (word_Set (Temp (n2w 1))
+  (word_Var 89))) word_Skip))))))) (word_Seq (word_Assign 95 (word_Lookup
+  (Temp (n2w 11)))) (word_Seq (word_Assign 96 (word_Lookup (Temp (n2w 2))))
+  (word_If asm_Lower 95 (asm_Reg 96) word_Skip (word_Seq (word_Seq
+  (word_Assign 94 (word_Const (n2w 0))) (word_Set (Temp (n2w 1)) (word_Var
+  94))) word_Skip)))))))) (word_Seq (word_Assign 99 (word_Lookup (Temp (n2w
+  1)))) (word_If asm_Equal 99 (asm_Imm (n2w 0)) (word_Seq word_Skip
+  word_Skip) (word_Seq word_Skip (word_Call NONE (SOME (n + 16)) [0]
+  NONE))))))))))))))) (word_Return 0 [0])); (n + 14,1,word_Seq (word_Seq
+  (word_Assign 22 (word_Lookup (Temp (n2w 9)))) (word_Seq (word_Assign 23
+  (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal 22 (asm_Reg 23) (word_Seq
+  (word_Seq (word_Assign 1 (word_Lookup (Temp (n2w 3)))) (word_Set (Temp (n2w
+  1)) (word_Var 1))) (word_Seq word_Skip word_Skip)) (word_Seq (word_Seq
+  (word_Assign 2 (word_Lookup (Temp (n2w 0)))) (word_Set (Temp (n2w 3))
+  (word_Var 2))) (word_Seq (word_Seq (word_Assign 3 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 30)); word_Shift Lsl (word_Lookup (Temp (n2w 11)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq
+  (word_Assign 4 (word_Load (word_Var 3))) (word_Set (Temp (n2w 2)) (word_Var
+  4)))) (word_Seq (word_Seq (word_Assign 5 (word_Lookup (Temp (n2w 8))))
+  (word_Set (Temp (n2w 0)) (word_Var 5))) (word_Seq (word_Seq (word_Seq
+  (word_Assign 9 (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Assign 8
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_LongMul
+  6 7 8 9))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 6)) (word_Set (Temp
+  (n2w 0)) (word_Var 7)))))) (word_Seq (word_Seq (word_Assign 14 (word_Const
+  (n2w 0))) (word_Seq (word_Assign 13 (word_Lookup (Temp (n2w 1)))) (word_Seq
+  (word_Assign 12 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 11 12 13 14))) (word_Seq (word_Set (Temp (n2w 0))
+  (word_Var 11)) (word_Set (Temp (n2w 4)) (word_Var 14))))))) (word_Seq
+  (word_Seq (word_Assign 19 (word_Lookup (Temp (n2w 4)))) (word_Seq
+  (word_Assign 18 (word_Const (n2w 0))) (word_Seq (word_Assign 17
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  16 17 18 19))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 16)) (word_Set
+  (Temp (n2w 4)) (word_Var 19))))))) (word_Seq word_Skip word_Skip))))
+  (word_Seq (word_Seq (word_Assign 20 (word_Lookup (Temp (n2w 2)))) (word_Set
+  (Temp (n2w 1)) (word_Var 20))) (word_Seq (word_Seq (word_Assign 21 (word_Op
+  asm_Add [word_Lookup (Temp (n2w 11)); word_Const (n2w 1)])) (word_Set (Temp
+  (n2w 11)) (word_Var 21))) (word_Seq word_Skip (word_Call NONE (SOME (n +
+  14)) [0] NONE))))))))))) (word_Return 0 [0])); (n + 13,1,word_Seq (word_Seq
+  (word_Assign 37 (word_Lookup (Temp (n2w 9)))) (word_Seq (word_Assign 38
+  (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal 37 (asm_Reg 38) (word_Seq
+  (word_Seq (word_Assign 1 (word_Lookup (Temp (n2w 1)))) (word_Seq
+  (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Store (word_Var 2) 1))) (word_Seq (word_Seq
+  (word_Assign 3 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 3))) (word_Seq word_Skip
+  word_Skip))) (word_Seq (word_Seq (word_Assign 4 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 31)); word_Shift Lsl (word_Lookup (Temp (n2w 11)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq
+  (word_Assign 5 (word_Load (word_Var 4))) (word_Set (Temp (n2w 2)) (word_Var
+  5)))) (word_Seq (word_Seq (word_Assign 6 (word_Lookup (Temp (n2w 8))))
+  (word_Set (Temp (n2w 0)) (word_Var 6))) (word_Seq (word_Seq (word_Assign 7
+  (word_Const (n2w 0))) (word_Set (Temp (n2w 3)) (word_Var 7))) (word_Seq
+  (word_Seq (word_Seq (word_Assign 11 (word_Lookup (Temp (n2w 2)))) (word_Seq
+  (word_Assign 10 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst
+  (asm_Arith (asm_LongMul 8 9 10 11))) (word_Seq (word_Set (Temp (n2w 2))
+  (word_Var 8)) (word_Set (Temp (n2w 0)) (word_Var 9)))))) (word_Seq
+  (word_Seq (word_Assign 16 (word_Const (n2w 0))) (word_Seq (word_Assign 15
+  (word_Lookup (Temp (n2w 1)))) (word_Seq (word_Assign 14 (word_Lookup (Temp
+  (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry 13 14 15 16)))
+  (word_Seq (word_Set (Temp (n2w 0)) (word_Var 13)) (word_Set (Temp (n2w 4))
+  (word_Var 16))))))) (word_Seq (word_Seq (word_Assign 21 (word_Lookup (Temp
+  (n2w 4)))) (word_Seq (word_Assign 20 (word_Const (n2w 0))) (word_Seq
+  (word_Assign 19 (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 18 19 20 21))) (word_Seq (word_Set (Temp (n2w 2))
+  (word_Var 18)) (word_Set (Temp (n2w 4)) (word_Var 21))))))) (word_Seq
+  (word_Seq (word_Assign 26 (word_Const (n2w 0))) (word_Seq (word_Assign 25
+  (word_Lookup (Temp (n2w 3)))) (word_Seq (word_Assign 24 (word_Lookup (Temp
+  (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry 23 24 25 26)))
+  (word_Seq (word_Set (Temp (n2w 0)) (word_Var 23)) (word_Set (Temp (n2w 4))
+  (word_Var 26))))))) (word_Seq (word_Seq (word_Assign 31 (word_Lookup (Temp
+  (n2w 4)))) (word_Seq (word_Assign 30 (word_Const (n2w 0))) (word_Seq
+  (word_Assign 29 (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 28 29 30 31))) (word_Seq (word_Set (Temp (n2w 2))
+  (word_Var 28)) (word_Set (Temp (n2w 4)) (word_Var 31))))))) (word_Seq
+  word_Skip word_Skip)))))) (word_Seq (word_Seq (word_Assign 32 (word_Lookup
+  (Temp (n2w 0)))) (word_Seq (word_Assign 33 (word_Op asm_Add [word_Lookup
+  (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const
+  (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 33)
+  32))) (word_Seq (word_Seq (word_Assign 34 (word_Lookup (Temp (n2w 2))))
+  (word_Set (Temp (n2w 1)) (word_Var 34))) (word_Seq (word_Seq (word_Assign
+  35 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 10)) (word_Var 35))) (word_Seq (word_Seq (word_Assign
+  36 (word_Op asm_Add [word_Lookup (Temp (n2w 11)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 11)) (word_Var 36))) (word_Seq word_Skip (word_Call
+  NONE (SOME (n + 13)) [0] NONE))))))))))))) (word_Return 0 [0])); (n +
+  12,1,word_Seq (word_Seq (word_Assign 3 (word_Lookup (Temp (n2w 1))))
+  (word_If asm_Less 3 (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip)
+  (word_Seq (word_Seq (word_Assign 1 (word_Op asm_Add [word_Lookup (Temp (n2w
+  1)); word_Lookup (Temp (n2w 1))])) (word_Set (Temp (n2w 1)) (word_Var 1)))
+  (word_Seq (word_Seq (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp (n2w
+  2)); word_Lookup (Temp (n2w 2))])) (word_Set (Temp (n2w 2)) (word_Var 2)))
+  (word_Call NONE (SOME (n + 12)) [0] NONE))))) (word_Return 0 [0])); (n +
+  11,1,word_Seq (word_Seq (word_Assign 11 (word_Lookup (Temp (n2w 10))))
+  (word_If asm_Equal 11 (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip)
+  (word_Seq (word_Seq (word_Assign 1 (word_Op asm_Sub [word_Lookup (Temp (n2w
+  10)); word_Const (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 1)))
+  (word_Seq (word_Seq (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp (n2w
+  31)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if
+  dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq (word_Assign 3 (word_Load
+  (word_Var 2))) (word_Set (Temp (n2w 0)) (word_Var 3)))) (word_Seq (word_Seq
+  (word_Seq (word_Assign 8 (word_Lookup (Temp (n2w 9)))) (word_Seq
+  (word_Assign 7 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 6
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_MustTerminate (word_Seq
+  (word_Call (SOME ([4],(LS one,LN),word_Skip,n + 11,2)) (SOME 23) [6; 7; 8]
+  NONE) (word_Assign 5 (word_Lookup (Temp (n2w 28)))))) (word_Seq (word_Set
+  (Temp (n2w 0)) (word_Var 4)) (word_Set (Temp (n2w 2)) (word_Var 5)))))))
+  word_Skip) (word_Seq (word_Seq (word_Assign 9 (word_Lookup (Temp (n2w 0))))
+  (word_Seq (word_Assign 10 (word_Op asm_Add [word_Lookup (Temp (n2w 29));
+  word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex
+  (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 10) 9))) (word_Seq
+  word_Skip (word_Call NONE (SOME (n + 11)) [0] NONE)))))))) (word_Return 0
+  [0])); (n + 10,1,word_Seq (word_Seq (word_Assign 6 (word_Lookup (Temp (n2w
+  10)))) (word_If asm_Equal 6 (asm_Imm (n2w 0)) (word_Seq word_Skip
+  word_Skip) (word_Seq (word_Seq (word_Assign 1 (word_Op asm_Sub [word_Lookup
+  (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var
+  1))) (word_Seq (word_Seq (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp
+  (n2w 31)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w
+  (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq (word_Assign 3
+  (word_Load (word_Var 2))) (word_Set (Temp (n2w 0)) (word_Var 3))))
+  (word_Seq (word_Seq (word_Assign 4 (word_Lookup (Temp (n2w 0)))) (word_Seq
+  (word_Assign 5 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Store (word_Var 5) 4))) (word_Seq word_Skip
+  (word_Call NONE (SOME (n + 10)) [0] NONE))))))) (word_Return 0 [0])); (n +
+  8,1,word_Seq (word_Seq (word_Assign 10 (word_Lookup (Temp (n2w 7))))
+  (word_If asm_Equal 10 (asm_Imm (n2w 0)) (word_Seq (word_Seq (word_Assign 1
+  (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Lookup (Temp (n2w
+  9))])) (word_Set (Temp (n2w 10)) (word_Var 1))) (word_Seq word_Skip
+  word_Skip)) (word_Seq (word_Seq (word_Assign 2 (word_Op asm_Sub
+  [word_Lookup (Temp (n2w 7)); word_Const (n2w 1)])) (word_Set (Temp (n2w 7))
+  (word_Var 2))) (word_Seq (word_Seq (word_Assign 3 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 31)); word_Shift Lsl (word_Lookup (Temp (n2w 12)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq
+  (word_Assign 4 (word_Load (word_Var 3))) (word_Set (Temp (n2w 8)) (word_Var
+  4)))) (word_Seq (word_Seq (word_Assign 5 (word_Op asm_Add [word_Lookup
+  (Temp (n2w 12)); word_Const (n2w 1)])) (word_Set (Temp (n2w 12)) (word_Var
+  5))) (word_Seq (word_Seq (word_Assign 6 (word_Const (n2w 0))) (word_Set
+  (Temp (n2w 11)) (word_Var 6))) (word_Seq (word_Seq (word_Assign 7
+  (word_Lookup (Temp (n2w 11)))) (word_Set (Temp (n2w 1)) (word_Var 7)))
+  (word_Seq (word_Call (SOME ([8],(LS one,LN),word_Skip,n + 8,2)) (SOME (n +
+  9)) [] NONE) (word_Seq (word_Seq (word_Assign 9 (word_Op asm_Sub
+  [word_Lookup (Temp (n2w 10)); word_Lookup (Temp (n2w 9))])) (word_Set (Temp
+  (n2w 10)) (word_Var 9))) (word_Seq word_Skip (word_Call NONE (SOME (n + 8))
+  [0] NONE))))))))))) (word_Return 0 [0])); (n + 9,1,word_Seq (word_Seq
+  (word_Assign 38 (word_Lookup (Temp (n2w 9)))) (word_Seq (word_Assign 39
+  (word_Lookup (Temp (n2w 11)))) (word_If asm_Equal 38 (asm_Reg 39) (word_Seq
+  (word_Seq (word_Assign 1 (word_Lookup (Temp (n2w 1)))) (word_Seq
+  (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Store (word_Var 2) 1))) (word_Seq (word_Seq
+  (word_Assign 3 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 3))) (word_Seq word_Skip
+  word_Skip))) (word_Seq (word_Seq (word_Assign 4 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq
+  (word_Assign 5 (word_Load (word_Var 4))) (word_Set (Temp (n2w 3)) (word_Var
+  5)))) (word_Seq (word_Seq (word_Assign 6 (word_Op asm_Add [word_Lookup
+  (Temp (n2w 30)); word_Shift Lsl (word_Lookup (Temp (n2w 11))) (word_Const
+  (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq (word_Assign 7
+  (word_Load (word_Var 6))) (word_Set (Temp (n2w 2)) (word_Var 7))))
+  (word_Seq (word_Seq (word_Assign 8 (word_Lookup (Temp (n2w 8)))) (word_Set
+  (Temp (n2w 0)) (word_Var 8))) (word_Seq (word_Seq (word_Seq (word_Assign 12
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Assign 11 (word_Lookup (Temp
+  (n2w 0)))) (word_Seq (word_Inst (asm_Arith (asm_LongMul 9 10 11 12)))
+  (word_Seq (word_Set (Temp (n2w 2)) (word_Var 9)) (word_Set (Temp (n2w 0))
+  (word_Var 10)))))) (word_Seq (word_Seq (word_Assign 17 (word_Const (n2w
+  0))) (word_Seq (word_Assign 16 (word_Lookup (Temp (n2w 1)))) (word_Seq
+  (word_Assign 15 (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 14 15 16 17))) (word_Seq (word_Set (Temp (n2w 0))
+  (word_Var 14)) (word_Set (Temp (n2w 4)) (word_Var 17))))))) (word_Seq
+  (word_Seq (word_Assign 22 (word_Lookup (Temp (n2w 4)))) (word_Seq
+  (word_Assign 21 (word_Const (n2w 0))) (word_Seq (word_Assign 20
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  19 20 21 22))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 19)) (word_Set
+  (Temp (n2w 4)) (word_Var 22))))))) (word_Seq (word_Seq (word_Assign 27
+  (word_Const (n2w 0))) (word_Seq (word_Assign 26 (word_Lookup (Temp (n2w
+  3)))) (word_Seq (word_Assign 25 (word_Lookup (Temp (n2w 0)))) (word_Seq
+  (word_Inst (asm_Arith (asm_AddCarry 24 25 26 27))) (word_Seq (word_Set
+  (Temp (n2w 0)) (word_Var 24)) (word_Set (Temp (n2w 4)) (word_Var 27)))))))
+  (word_Seq (word_Seq (word_Assign 32 (word_Lookup (Temp (n2w 4)))) (word_Seq
+  (word_Assign 31 (word_Const (n2w 0))) (word_Seq (word_Assign 30
+  (word_Lookup (Temp (n2w 2)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry
+  29 30 31 32))) (word_Seq (word_Set (Temp (n2w 2)) (word_Var 29)) (word_Set
+  (Temp (n2w 4)) (word_Var 32))))))) (word_Seq word_Skip word_Skip))))))
+  (word_Seq (word_Seq (word_Assign 33 (word_Lookup (Temp (n2w 0)))) (word_Seq
+  (word_Assign 34 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Store (word_Var 34) 33))) (word_Seq (word_Seq
+  (word_Assign 35 (word_Lookup (Temp (n2w 2)))) (word_Set (Temp (n2w 1))
+  (word_Var 35))) (word_Seq (word_Seq (word_Assign 36 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w
+  10)) (word_Var 36))) (word_Seq (word_Seq (word_Assign 37 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 11)); word_Const (n2w 1)])) (word_Set (Temp (n2w
+  11)) (word_Var 37))) (word_Seq word_Skip (word_Call NONE (SOME (n + 9)) [0]
+  NONE))))))))))))) (word_Return 0 [0])); (n + 7,1,word_Seq (word_Seq
+  (word_Assign 4 (word_Lookup (Temp (n2w 10)))) (word_If asm_Equal 4 (asm_Imm
+  (n2w 0)) (word_Seq word_Skip word_Skip) (word_Seq (word_Seq (word_Assign 1
+  (word_Op asm_Sub [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 10)) (word_Var 1))) (word_Seq (word_Seq (word_Assign 2
+  (word_Lookup (Temp (n2w 0)))) (word_Seq (word_Assign 3 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 29)); word_Shift Lsl (word_Lookup (Temp (n2w 10)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Store
+  (word_Var 3) 2))) (word_Call NONE (SOME (n + 7)) [0] NONE))))) (word_Return
+  0 [0])); (n + 6,1,word_Seq (word_Seq (word_Assign 6 (word_Lookup (Temp (n2w
+  10)))) (word_If asm_Equal 6 (asm_Imm (n2w 0)) word_Skip (word_Seq (word_Seq
+  (word_Assign 1 (word_Op asm_Sub [word_Lookup (Temp (n2w 10)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 1))) (word_Seq (word_Seq
+  (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 3 (word_Load (word_Var 2)))
+  (word_Set (Temp (n2w 8)) (word_Var 3)))) (word_Seq (word_Assign 5
+  (word_Lookup (Temp (n2w 8)))) (word_If asm_Equal 5 (asm_Imm (n2w 0))
+  (word_Call NONE (SOME (n + 6)) [0] NONE) (word_Seq (word_Seq (word_Assign 4
+  (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const (n2w 1)]))
+  (word_Set (Temp (n2w 10)) (word_Var 4))) word_Skip))))))) (word_Return 0
+  [0])); (n + 5,1,word_Seq (word_Seq (word_Assign 13 (word_Lookup (Temp (n2w
+  1)))) (word_If asm_Equal 13 (asm_Imm (n2w 1)) (word_Seq (word_Seq
+  (word_Assign 1 (word_Const (n2w 0))) (word_Set (Temp (n2w 1)) (word_Var
+  1))) word_Skip) (word_Seq (word_Seq (word_Assign 2 (word_Op asm_Sub
+  [word_Lookup (Temp (n2w 1)); word_Const (n2w 1)])) (word_Set (Temp (n2w 1))
+  (word_Var 2))) (word_Seq (word_Seq (word_Assign 3 (word_Op asm_Add
+  [word_Lookup (Temp (n2w 31)); word_Shift Lsl (word_Lookup (Temp (n2w 10)))
+  (word_Const (n2w (if dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq
+  (word_Assign 4 (word_Load (word_Var 3))) (word_Set (Temp (n2w 8)) (word_Var
+  4)))) (word_Seq (word_Seq (word_Assign 9 (word_Lookup (Temp (n2w 3))))
+  (word_Seq (word_Assign 8 (word_Lookup (Temp (n2w 9)))) (word_Seq
+  (word_Assign 8 (word_Op asm_Xor [word_Var 8; word_Const (n2w (dimword (:'a)
+  - 1))])) (word_Seq (word_Assign 7 (word_Lookup (Temp (n2w 8)))) (word_Seq
+  (word_Inst (asm_Arith (asm_AddCarry 6 7 8 9))) (word_Seq (word_Set (Temp
+  (n2w 8)) (word_Var 6)) (word_Set (Temp (n2w 3)) (word_Var 9))))))))
+  (word_Seq (word_Seq (word_Assign 10 (word_Lookup (Temp (n2w 8)))) (word_Seq
+  (word_Assign 11 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Store (word_Var 11) 10))) (word_Seq (word_Seq
+  (word_Assign 12 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 12))) (word_Call NONE (SOME
+  (n + 5)) [0] NONE)))))))) (word_Return 0 [0])); (n + 4,1,word_Seq (word_Seq
+  (word_Assign 15 (word_Lookup (Temp (n2w 1)))) (word_If asm_Equal 15
+  (asm_Imm (n2w 1)) (word_Seq (word_Seq (word_Assign 1 (word_Const (n2w 0)))
+  (word_Set (Temp (n2w 1)) (word_Var 1))) word_Skip) (word_Seq (word_Seq
+  (word_Assign 2 (word_Op asm_Sub [word_Lookup (Temp (n2w 1)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 1)) (word_Var 2))) (word_Seq (word_Seq
+  (word_Assign 3 (word_Op asm_Add [word_Lookup (Temp (n2w 31)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 4 (word_Load (word_Var 3)))
+  (word_Set (Temp (n2w 8)) (word_Var 4)))) (word_Seq (word_Seq (word_Assign 5
+  (word_Op asm_Add [word_Lookup (Temp (n2w 30)); word_Shift Lsl (word_Lookup
+  (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else
+  3)))])) (word_Seq (word_Assign 6 (word_Load (word_Var 5))) (word_Set (Temp
+  (n2w 9)) (word_Var 6)))) (word_Seq (word_Seq (word_Assign 11 (word_Lookup
+  (Temp (n2w 3)))) (word_Seq (word_Assign 10 (word_Lookup (Temp (n2w 9))))
+  (word_Seq (word_Assign 10 (word_Op asm_Xor [word_Var 10; word_Const (n2w
+  (dimword (:'a) - 1))])) (word_Seq (word_Assign 9 (word_Lookup (Temp (n2w
+  8)))) (word_Seq (word_Inst (asm_Arith (asm_AddCarry 8 9 10 11))) (word_Seq
+  (word_Set (Temp (n2w 8)) (word_Var 8)) (word_Set (Temp (n2w 3)) (word_Var
+  11)))))))) (word_Seq (word_Seq (word_Assign 12 (word_Lookup (Temp (n2w
+  8)))) (word_Seq (word_Assign 13 (word_Op asm_Add [word_Lookup (Temp (n2w
+  29)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if
+  dimindex (:'a) = 32 then 2 else 3)))])) (word_Store (word_Var 13) 12)))
+  (word_Seq (word_Seq (word_Assign 14 (word_Op asm_Add [word_Lookup (Temp
+  (n2w 10)); word_Const (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 14)))
+  (word_Call NONE (SOME (n + 4)) [0] NONE))))))))) (word_Return 0 [0])); (n +
+  3,1,word_Seq (word_Seq (word_Assign 12 (word_Lookup (Temp (n2w 10))))
+  (word_If asm_Equal 12 (asm_Imm (n2w 0)) (word_Seq word_Skip word_Skip)
+  (word_Seq (word_Seq (word_Assign 1 (word_Op asm_Sub [word_Lookup (Temp (n2w
+  10)); word_Const (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 1)))
+  (word_Seq (word_Seq (word_Assign 2 (word_Op asm_Add [word_Lookup (Temp (n2w
+  31)); word_Shift Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if
+  dimindex (:'a) = 32 then 2 else 3)))])) (word_Seq (word_Assign 3 (word_Load
+  (word_Var 2))) (word_Set (Temp (n2w 8)) (word_Var 3)))) (word_Seq (word_Seq
+  (word_Assign 4 (word_Op asm_Add [word_Lookup (Temp (n2w 30)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 5 (word_Load (word_Var 4)))
+  (word_Set (Temp (n2w 9)) (word_Var 5)))) (word_Seq (word_Assign 10
+  (word_Lookup (Temp (n2w 8)))) (word_Seq (word_Assign 11 (word_Lookup (Temp
+  (n2w 9)))) (word_If asm_Equal 10 (asm_Reg 11) (word_Seq word_Skip
+  (word_Call NONE (SOME (n + 3)) [0] NONE)) (word_Seq (word_Assign 8
+  (word_Lookup (Temp (n2w 8)))) (word_Seq (word_Assign 9 (word_Lookup (Temp
+  (n2w 9)))) (word_If asm_Lower 8 (asm_Reg 9) (word_Seq (word_Seq
+  (word_Assign 6 (word_Const (n2w 1))) (word_Set (Temp (n2w 10)) (word_Var
+  6))) (word_Seq word_Skip word_Skip)) (word_Seq (word_Seq (word_Assign 7
+  (word_Const (n2w 2))) (word_Set (Temp (n2w 10)) (word_Var 7))) (word_Seq
+  word_Skip word_Skip))))))))))))) (word_Return 0 [0])); (n + 2,1,word_Seq
+  (word_Seq (word_Assign 13 (word_Lookup (Temp (n2w 1)))) (word_If asm_Equal
+  13 (asm_Imm (n2w 1)) (word_Seq (word_Seq (word_Assign 1 (word_Const (n2w
+  0))) (word_Set (Temp (n2w 1)) (word_Var 1))) word_Skip) (word_Seq (word_Seq
+  (word_Assign 2 (word_Op asm_Sub [word_Lookup (Temp (n2w 1)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 1)) (word_Var 2))) (word_Seq (word_Seq
+  (word_Assign 3 (word_Op asm_Add [word_Lookup (Temp (n2w 31)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 4 (word_Load (word_Var 3)))
+  (word_Set (Temp (n2w 8)) (word_Var 4)))) (word_Seq (word_Seq (word_Assign 9
+  (word_Lookup (Temp (n2w 3)))) (word_Seq (word_Assign 8 (word_Lookup (Temp
+  (n2w 9)))) (word_Seq (word_Assign 7 (word_Lookup (Temp (n2w 8)))) (word_Seq
+  (word_Inst (asm_Arith (asm_AddCarry 6 7 8 9))) (word_Seq (word_Set (Temp
+  (n2w 8)) (word_Var 6)) (word_Set (Temp (n2w 3)) (word_Var 9)))))))
+  (word_Seq (word_Seq (word_Assign 10 (word_Lookup (Temp (n2w 8)))) (word_Seq
+  (word_Assign 11 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Store (word_Var 11) 10))) (word_Seq (word_Seq
+  (word_Assign 12 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 12))) (word_Call NONE (SOME
+  (n + 2)) [0] NONE)))))))) (word_Return 0 [0])); (n + 1,1,word_Seq (word_Seq
+  (word_Assign 15 (word_Lookup (Temp (n2w 1)))) (word_If asm_Equal 15
+  (asm_Imm (n2w 1)) (word_Seq (word_Seq (word_Assign 1 (word_Const (n2w 0)))
+  (word_Set (Temp (n2w 1)) (word_Var 1))) word_Skip) (word_Seq (word_Seq
+  (word_Assign 2 (word_Op asm_Sub [word_Lookup (Temp (n2w 1)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 1)) (word_Var 2))) (word_Seq (word_Seq
+  (word_Assign 3 (word_Op asm_Add [word_Lookup (Temp (n2w 31)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Seq (word_Assign 4 (word_Load (word_Var 3)))
+  (word_Set (Temp (n2w 8)) (word_Var 4)))) (word_Seq (word_Seq (word_Assign 5
+  (word_Op asm_Add [word_Lookup (Temp (n2w 30)); word_Shift Lsl (word_Lookup
+  (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32 then 2 else
+  3)))])) (word_Seq (word_Assign 6 (word_Load (word_Var 5))) (word_Set (Temp
+  (n2w 9)) (word_Var 6)))) (word_Seq (word_Seq (word_Assign 11 (word_Lookup
+  (Temp (n2w 3)))) (word_Seq (word_Assign 10 (word_Lookup (Temp (n2w 9))))
+  (word_Seq (word_Assign 9 (word_Lookup (Temp (n2w 8)))) (word_Seq (word_Inst
+  (asm_Arith (asm_AddCarry 8 9 10 11))) (word_Seq (word_Set (Temp (n2w 8))
+  (word_Var 8)) (word_Set (Temp (n2w 3)) (word_Var 11))))))) (word_Seq
+  (word_Seq (word_Assign 12 (word_Lookup (Temp (n2w 8)))) (word_Seq
+  (word_Assign 13 (word_Op asm_Add [word_Lookup (Temp (n2w 29)); word_Shift
+  Lsl (word_Lookup (Temp (n2w 10))) (word_Const (n2w (if dimindex (:'a) = 32
+  then 2 else 3)))])) (word_Store (word_Var 13) 12))) (word_Seq (word_Seq
+  (word_Assign 14 (word_Op asm_Add [word_Lookup (Temp (n2w 10)); word_Const
+  (n2w 1)])) (word_Set (Temp (n2w 10)) (word_Var 14))) (word_Call NONE (SOME
+  (n + 1)) [0] NONE))))))))) (word_Return 0 [0]))] /\ (!(l1:num) (l2:num)
+  (n1:num) (n2:num) (n3:num) (n4:num) (n5:num). DivCode l1 l2 n1 n2 n3 n4 n5
+  = word_MustTerminate (word_Seq (word_Call (SOME ([n1],(LS
+  one,LN),word_Skip,l1,l2)) (SOME div_location) [n3; n4; n5] NONE)
+  (word_Assign n2 (word_Lookup (Temp (n2w 28))))))
+  /\ (!(c:data_to_word_config) (src:num). AddNumSize c src = word_If
+  asm_Equal (adjust_var src) (asm_Imm (n2w 0)) word_Skip (word_If asm_Test
+  (adjust_var src) (asm_Imm (n2w 1)) (word_Assign 1 (word_Op asm_Add
+  [word_Var 1; word_Const (n2w 4)])) (word_Assign 1 (word_Op asm_Add
+  [word_Var 1; word_Shift Lsl (word_Shift Lsr (word_Load (real_addr c
+  (adjust_var src))) (word_Const (n2w (dimindex (:'a) -
+  data_to_word_config_len_size c)))) (word_Const (n2w 2))]))))
+  /\ (!(c:data_to_word_config) (r:num) (a:bool) (t1:5 word) (t2:5 word) (t3:5
+  word). AnyHeader c r a t1 t2 t3 = word_If asm_Equal r (asm_Imm (n2w 0))
+  (data_to_word_list_Seq [word_Assign 7 (word_Const (n2w 0)); word_Set (Temp
+  t1) (word_Var r); word_Set (Temp t2) (word_Var r); word_Set (Temp t3)
+  (word_Var r)]) (word_If asm_NotTest r (asm_Imm (n2w 1))
+  (data_to_word_list_Seq [word_Assign 7 (real_addr c r); word_Set (Temp t2)
+  (word_Op asm_Add [word_Var 7; word_Const bytes_in_word]); word_Set (Temp
+  t1) (word_Op asm_Add [word_Shift Lsl (word_Shift Lsr (word_Load (word_Var
+  7)) (word_Const (n2w (dimindex (:'a) - data_to_word_config_len_size c))))
+  (word_Const (n2w 1)); word_Op asm_And [word_Const (n2w 1); word_Shift Lsr
+  (word_Load (word_Var 7)) (word_Const (n2w 4))]]); word_Set (Temp t3)
+  (word_Const (n2w 0))]) (word_If asm_NotLess r (asm_Imm (n2w 0))
+  (data_to_word_list_Seq [word_Set (Temp t1) (word_Const (n2w 2)); word_Set
+  (Temp t2) (word_Lookup (if a then OtherHeap else NextFree)); word_Set (Temp
+  t3) (word_Shift Lsr (word_Var r) (word_Const (n2w 2))); word_Assign 7
+  (word_Const (n2w 0))]) (data_to_word_list_Seq [word_Set (Temp t1)
+  (word_Const (n2w 3)); word_Set (Temp t2) (word_Lookup (if a then OtherHeap
+  else NextFree)); word_Set (Temp t3) (word_Op asm_Sub [word_Const (n2w 0);
+  word_Shift Asr (word_Var r) (word_Const (n2w 2))]); word_Assign 7
+  (word_Const (n2w 0))])))) /\ (!(c:data_to_word_config) (header:'a word)
+  (dest:num) (i1:num) (i2:num). WriteWord64_on_32 c header dest i1 i2 =
+  data_to_word_list_Seq [word_Assign 1 (word_Lookup NextFree); word_Store
+  (word_Op asm_Add [word_Var 1; word_Const bytes_in_word]) i2; word_Store
+  (word_Op asm_Add [word_Var 1; word_Const (n2w 2 * bytes_in_word)]) i1;
+  word_Assign 3 (word_Const header); word_Store (word_Var 1) 3; word_Set
+  NextFree (word_Op asm_Add [word_Var 1; word_Const (n2w 3 *
+  bytes_in_word)]); word_Assign (adjust_var dest) (word_Op asm_Or [word_Shift
+  Lsl (word_Op asm_Sub [word_Var 1; word_Lookup CurrHeap]) (word_Const (n2w
+  (shift_length c - backend_common_word_shift (:'a)))); word_Const (n2w
+  1)])]) /\ (!(c:data_to_word_config) (header:'a word) (dest:num) (i1:num).
+  WriteWord32_on_32 c header dest i1 = data_to_word_list_Seq [word_Assign 1
+  (word_Lookup NextFree); word_Store (word_Op asm_Add [word_Var 1; word_Const
+  bytes_in_word]) i1; word_Assign 3 (word_Const header); word_Store (word_Var
+  1) 3; word_Set NextFree (word_Op asm_Add [word_Var 1; word_Const (n2w 2 *
+  bytes_in_word)]); word_Assign (adjust_var dest) (word_Op asm_Or [word_Shift
+  Lsl (word_Op asm_Sub [word_Var 1; word_Lookup CurrHeap]) (word_Const (n2w
+  (shift_length c - backend_common_word_shift (:'a)))); word_Const (n2w
+  1)])]) /\ (!(c:data_to_word_config) (limit':num) (names1:1 spt). AllocVar c
+  limit' names1 = data_to_word_list_Seq [word_Assign 1 (word_Shift Lsr
+  (word_Var 1) (word_Const (n2w 2))); word_If asm_Lower 1 (asm_Imm (n2w
+  limit')) (word_Assign 1 (word_Shift Lsl (word_Op asm_Add [word_Var 1;
+  word_Const (n2w 1)]) (word_Const (n2w (backend_common_word_shift (:'a))))))
+  (word_Assign 1 (word_Const (--(n2w 1)))); word_Assign 3 (word_Op asm_Sub
+  [word_Lookup TriggerGC; word_Lookup NextFree]); word_If asm_Lower 3
+  (asm_Reg 1) (data_to_word_list_Seq [SilentFFI c 3 (FST (adjust_sets
+  names1),sptree_insert 1 one (SND (adjust_sets names1))); word_Alloc 1
+  (adjust_sets names1); SilentFFI c 3 (adjust_sets names1)]) word_Skip])
+  /\ (!(c:data_to_word_config) (n:num) (names:1 spt#1 spt). SilentFFI c n
+  names = (if data_to_word_config_call_empty_ffi c then data_to_word_list_Seq
+  [word_Assign n (word_Const (n2w 0)); word_Assign 7 (word_Op asm_Sub
+  [word_Lookup NextFree; word_Lookup CurrHeap]); word_Assign 9 (word_Lookup
+  HeapLength); word_FFI (implode []) 7 n 9 n names] else word_Skip))
+  /\ (!(opw:opw). WordOp64_on_32 opw = (match opw with backend_common_Andw ->
+  data_to_word_list_Seq [word_Assign 29 (word_Const (n2w 0)); word_Assign 27
+  (word_Const (n2w 0)); word_Assign 33 (word_Op asm_And [word_Var 13;
+  word_Var 23]); word_Assign 31 (word_Op asm_And [word_Var 11; word_Var 21])]
+  | backend_common_Orw -> data_to_word_list_Seq [word_Assign 29 (word_Const
+  (n2w 0)); word_Assign 27 (word_Const (n2w 0)); word_Assign 33 (word_Op
+  asm_Or [word_Var 13; word_Var 23]); word_Assign 31 (word_Op asm_Or
+  [word_Var 11; word_Var 21])] | backend_common_Xor -> data_to_word_list_Seq
+  [word_Assign 29 (word_Const (n2w 0)); word_Assign 27 (word_Const (n2w 0));
+  word_Assign 33 (word_Op asm_Xor [word_Var 13; word_Var 23]); word_Assign 31
+  (word_Op asm_Xor [word_Var 11; word_Var 21])] | backend_common_Add ->
+  data_to_word_list_Seq [word_Assign 29 (word_Const (n2w 0)); word_Assign 27
+  (word_Const (n2w 0)); word_Inst (asm_Arith (asm_AddCarry 33 13 23 29));
+  word_Inst (asm_Arith (asm_AddCarry 31 11 21 29))] | backend_common_Sub ->
+  data_to_word_list_Seq [word_Assign 29 (word_Const (n2w 1)); word_Assign 27
+  (word_Op asm_Xor [word_Const (--(n2w 1)); word_Var 23]); word_Inst
+  (asm_Arith (asm_AddCarry 33 13 27 29)); word_Assign 27 (word_Op asm_Xor
+  [word_Const (--(n2w 1)); word_Var 21]); word_Inst (asm_Arith (asm_AddCarry
+  31 11 27 29))])) /\ (!(sh:ast_shift) (n:num). WordShift64_on_32 sh n =
+  data_to_word_list_Seq (if sh = Ror then (let n = n MOD 64 in (if n < 32
+  then [word_Assign 33 (word_Op asm_Or [ShiftVar Lsl 11 (32 - n); ShiftVar
+  Lsr 13 n]); word_Assign 31 (word_Op asm_Or [ShiftVar Lsl 13 (32 - n);
+  ShiftVar Lsr 11 n])] else [word_Assign 33 (word_Op asm_Or [ShiftVar Lsl 13
+  (64 - n); ShiftVar Lsr 11 (n - 32)]); word_Assign 31 (word_Op asm_Or
+  [ShiftVar Lsl 11 (64 - n); ShiftVar Lsr 13 (n - 32)])])) else (if n < 32
+  then (match sh with Lsl -> [word_Assign 33 (ShiftVar sh 13 n); word_Assign
+  31 (word_Op asm_Or [ShiftVar Lsr 13 (32 - n); ShiftVar sh 11 n])] | Lsr ->
+  [word_Assign 33 (word_Op asm_Or [ShiftVar Lsl 11 (32 - n); ShiftVar sh 13
+  n]); word_Assign 31 (ShiftVar sh 11 n)] | Asr -> [word_Assign 33 (word_Op
+  asm_Or [ShiftVar Lsl 11 (32 - n); ShiftVar Lsr 13 n]); word_Assign 31
+  (ShiftVar sh 11 n)] | Ror -> []) else (match sh with Lsl -> [word_Assign 33
+  (word_Const (n2w 0)); word_Assign 31 (ShiftVar sh 13 (n - 32))] | Lsr ->
+  [word_Assign 33 (ShiftVar sh 11 (n - 32)); word_Assign 31 (word_Const (n2w
+  0))] | Asr -> [word_Assign 33 (ShiftVar sh 11 (n - 32)); word_Assign 31
+  (ShiftVar sh 11 32)] | Ror -> [])))) /\ (!(c:data_to_word_config) (tag:num)
+  (len:num) (dest:num). Make_ptr_bits_code c tag len dest =
+  data_to_word_list_Seq [word_Assign dest (word_Op asm_Or [word_Const (n2w
+  1); word_Shift Lsl (word_Op asm_Sub [word_Lookup NextFree; word_Lookup
+  CurrHeap]) (word_Const (n2w (shift_length c - backend_common_word_shift
+  (:'a))))]); Maxout_bits_code (data_to_word_config_tag_bits c) (1 +
+  data_to_word_config_len_bits c) dest tag; Maxout_bits_code
+  (data_to_word_config_len_bits c) 1 dest len])`,
+  CHEAT_TAC);;
 
 let get_vars_SING = prove
  (`dataSem_get_vars args s = SOME [w] ==> (?y. args = [y])`,
@@ -4149,9 +5624,37 @@ let MemCopy_thm = prove
                             (wordSem_state_stack_size s)))))`,
   CHEAT_TAC);;
 
-let assign_ConsExtend_expand =
-  SIMP_CONV [assign_def] `data_to_word_assign c n l dest (clos_BlockOp
-  (clos_ConsExtend tag)) args names_opt`;;
+(* HOL4 data_to_word_assignProofScript.sml:15317-15319: HOL4 computes this
+   statement *)
+let assign_ConsExtend_expand = prove
+ (`data_to_word_assign (c:data_to_word_config) (n:num) (l:num) (dest:num)
+  (clos_BlockOp (clos_ConsExtend (tag:num))) (args:num list) (names_opt:(1
+  spt) option) = (match args with [] -> (word_Skip,l) | (CONS old v3) ->
+  (match v3 with [] -> (word_Skip,l) | (CONS start' v7) -> (match v7 with []
+  -> (word_Skip,l) | (CONS len v11) -> (match v11 with [] -> (word_Skip,l) |
+  (CONS tot rest) -> (match encode_header c (4 * tag) 0 with NONE ->
+  (GiveUp,l) | SOME header -> (let limit' = MIN (2 EXP
+  data_to_word_config_len_size c) (dimword (:'a) DIV 16) in (let h =
+  word_Shift Lsl (word_Var (adjust_var tot)) (word_Const (n2w (dimindex (:'a)
+  - data_to_word_config_len_size c - 2))) in (data_to_word_list_Seq
+  [BignumHalt (adjust_var tot); word_Assign 1 (word_Var (adjust_var tot));
+  AllocVar c limit' (list_insert args (data_to_word_get_names names_opt));
+  word_Assign 1 (word_Lookup NextFree); word_Assign 5 (word_Op asm_Or [h;
+  word_Const header]); word_Assign 7 (word_Shift Lsr (word_Var (adjust_var
+  tot)) (word_Const (n2w 2))); word_Assign 9 (word_Const (n2w tag));
+  StoreEach 1 (CONS 5 (MAP adjust_var rest)) (n2w 0); Make_ptr_bits_code c 9
+  7 3; word_Set NextFree (word_Op asm_Add [word_Var 1; word_Const
+  bytes_in_word; word_Shift Lsl (word_Var 7) (word_Const (n2w
+  (backend_common_word_shift (:'a))))]); word_Assign 15 (word_Var (adjust_var
+  len)); word_Assign 13 (word_Op asm_Add [word_Var 1; word_Const
+  (bytes_in_word * n2w (LENGTH rest + 1))]); word_Assign 11 (word_Op asm_Add
+  [real_addr c (adjust_var old); word_Const bytes_in_word; ShiftVar Lsl
+  (adjust_var start') (backend_common_word_shift (:'a) - 2)]); word_If
+  asm_Test 15 (asm_Reg 15) (word_Assign (adjust_var dest) (word_Var 3))
+  (data_to_word_list_Seq [word_MustTerminate (word_Call (SOME ([adjust_var
+  dest],adjust_sets (data_to_word_get_names names_opt),word_Skip,n,l)) (SOME
+  MemCopy_location) [15; 11; 13; 3] NONE)])],l + 1))))))))`,
+  CHEAT_TAC);;
 
 (* get_vars_IMP_domain *)
 let data_to_word_assignProof_get_vars_IMP_domain = prove

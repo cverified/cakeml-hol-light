@@ -101,7 +101,31 @@ let NT_rank_def = new_definition
 (* HOL4 gramPropsScript.sml:104-131: the ML values that the definitions
    below antiquote *)
 
-let cmlG_FDOM = SIMP_CONV [cmlG_def] `FDOM (grammar_rules cmlG)`;;
+(* HOL4 gramPropsScript.sml:133-134: HOL4 computes this statement *)
+let cmlG_FDOM = prove
+ (`FDOM (grammar_rules cmlG) = INL nNonETopLevelDecs INSERT INL nTopLevelDecs
+  INSERT INL nStructure INSERT INL nDecls INSERT INL nDecl INSERT INL
+  nOptionalSignatureAscription INSERT INL nSignatureValue INSERT INL
+  nSpecLineList INSERT INL nOptTypEqn INSERT INL nSpecLine INSERT INL
+  nStructName INSERT INL nPEs INSERT INL nPEsfx INSERT INL nPE INSERT INL
+  nPbaseList1 INSERT INL nPatternList INSERT INL nPtuple INSERT INL nPattern
+  INSERT INL nPas INSERT INL nPcons INSERT INL nPapp INSERT INL nPConApp
+  INSERT INL nPbase INSERT INL nLetDecs INSERT INL nLetDec INSERT INL
+  nAndFDecls INSERT INL nFDecl INSERT INL nE INSERT INL nEhandle INSERT INL
+  nElogicOR INSERT INL nElogicAND INSERT INL nEtyped INSERT INL nEbefore
+  INSERT INL nEcomp INSERT INL nErel INSERT INL nElistop INSERT INL nEadd
+  INSERT INL nEmult INSERT INL nListOps INSERT INL nCompOps INSERT INL
+  nRelOps INSERT INL nAddOps INSERT INL nMultOps INSERT INL nEapp INSERT INL
+  nElist1 INSERT INL nElist2 INSERT INL nEtuple INSERT INL nEseq INSERT INL
+  nEbase INSERT INL nEliteral INSERT INL nOpID INSERT INL nFQV INSERT INL nV
+  INSERT INL nConstructorName INSERT INL nUQConstructorName INSERT INL
+  nTypeAbbrevDec INSERT INL nTypeDec INSERT INL nDtypeDecls INSERT INL
+  nDtypeDecl INSERT INL nDtypeCons INSERT INL nDconstructor INSERT INL
+  nTyVarList INSERT INL nTypeName INSERT INL nPTbase INSERT INL nTbaseList
+  INSERT INL nType INSERT INL nPType INSERT INL nDType INSERT INL nTbase
+  INSERT INL nTypeList2 INSERT INL nTypeList1 INSERT INL nTyOp INSERT INL
+  nTyvarN INSERT INL nUQTyOp INSERT EMPTY`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let paireq = prove

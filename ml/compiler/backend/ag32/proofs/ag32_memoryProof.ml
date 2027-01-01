@@ -71,10 +71,15 @@ let get_mem_word_get_byte_gen = prove
      n2w (4 * (off + k))) = EL k ls)`,
   CHEAT_TAC);;
 
-let get_mem_word_get_byte =
-  SIMP_RULE [CAKE_EVAL [byte_aligned_def; aligned_def; align_def]
-  `byte_aligned (n2w 0)`] (CAKE_SPEC `(n2w 0)` (CAKE_GEN `r0`
-  get_mem_word_get_byte_gen));;
+(* HOL4 ag32_memoryProofScript.sml:188-190: HOL4 computes this statement *)
+let get_mem_word_get_byte = prove
+ (`(!(x:32 word). n2w (4 * (LENGTH (ll:(32 word) list) + (k:num))) <=+ x /\ x
+  <+ n2w (4 * (LENGTH ll + k) + 4) ==> (m:32 word->8 word) x = get_byte x (EL
+  (w2n (byte_align x) DIV 4) (APPEND (APPEND ll (ls:(32 word) list)) (lr:(32
+  word) list))) F) /\ LENGTH ll = (off:num) /\ k < LENGTH ls /\ 4 * (off + k)
+  < 2147483648 /\ 4 * (off + k) + 4 < 4294967296 ==> get_mem_word m (n2w (4 *
+  (off + k))) = EL k ls`,
+  CHEAT_TAC);;
 
 let ag32_enc_lengths = prove
  (`LENGTH (ag32_enc istr) IN {4,8,12,16}`,

@@ -11,12 +11,10 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "candle/standard/monadic/holKernel.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/flatLang.ml";;
 needs "compiler/backend/semantics/flatSem.ml";;
 needs "lib/lprefix_lub.ml";;
-needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
@@ -159,9 +157,16 @@ let flatProps_pmatch_append = prove
       flatSem_pmatch_list s ps vs (APPEND env tail_env))`,
   CHEAT_TAC);;
 
-let pmatch_nil =
-  SIMP_RULE [] (end_itlist CONJ (map (GEN_ALL o GSYM o CAKE_INST
-  [`[]`,`env`]) (BODY_CONJUNCTS flatProps_pmatch_append)));;
+(* HOL4 flatPropsScript.sml:217-221: HOL4 computes this statement *)
+let pmatch_nil = prove
+ (`(!(v:flatSem_v) (tail_env:(mlstring#flatSem_v) list)
+  (s:('c,'ffi)flatSem_state) (p:flat_pat). flatSem_pmatch s p v tail_env =
+  map_match (hol4_C APPEND tail_env) (flatSem_pmatch s p v []))
+  /\ (!(vs:flatSem_v list) (tail_env:(mlstring#flatSem_v) list)
+  (s:('c,'ffi)flatSem_state) (ps:flat_pat list). flatSem_pmatch_list s ps vs
+  tail_env = map_match (hol4_C APPEND tail_env) (flatSem_pmatch_list s ps vs
+  []))`,
+  CHEAT_TAC);;
 
 let pmatch_ignore_clock = prove
  (`flatSem_pmatch (flatSem_state_clock_fupd (K s') s) p v env = flatSem_pmatch
@@ -635,9 +640,13 @@ let flatProps_simple_val_rel_def = new_definition
          simple_basic_val_rel v1 v2 /\ ALL2 vr (v_container_xs v1)
            (v_container_xs v2))))`;;
 
-let simple_val_rel_rew =
-  hd (tl (CONJUNCTS (REWRITE_RULE [flatProps_simple_val_rel_def] (ASSUME
-  `flatProps_simple_val_rel vr`))));;
+(* HOL4 flatPropsScript.sml:953-954: HOL4 computes this statement *)
+let simple_val_rel_rew = prove
+ (`flatProps_simple_val_rel (vr:flatSem_v->flatSem_v->bool) ==>
+  (!(v1:flatSem_v) (v2:flatSem_v). ~(isClosure v1) ==> (vr v1 v2 <=>
+  simple_basic_val_rel v1 v2 /\ ALL2 vr (v_container_xs v1) (v_container_xs
+  v2)))`,
+  CHEAT_TAC);;
 
 (* HOL4 flatPropsScript.sml:956-960: HOL4 computes this statement *)
 let simple_val_rel_simps = prove

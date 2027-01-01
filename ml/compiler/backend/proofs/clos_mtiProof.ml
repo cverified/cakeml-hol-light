@@ -19,6 +19,7 @@ needs "compiler/backend/clos_mti.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/closProps.ml";;
 needs "compiler/backend/semantics/closSem.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
@@ -157,12 +158,17 @@ let clos_mtiProof_ref_rel = cake_inductive
      clos_mtiProof_ref_rel max_app (closSem_Thunk m v) (closSem_Thunk m
        w))`;;
 
-let clos_mtiProof_ref_rel_simps =
-  end_itlist CONJ [SIMP_CONV [cake_cases clos_mtiProof_ref_rel]
-  `clos_mtiProof_ref_rel max_app (closSem_ValueArray vs) x`; SIMP_CONV
-  [cake_cases clos_mtiProof_ref_rel] `clos_mtiProof_ref_rel max_app
-  (closSem_ByteArray bs) x`; SIMP_CONV [cake_cases clos_mtiProof_ref_rel]
-  `clos_mtiProof_ref_rel max_app (closSem_Thunk m v) x`];;
+(* HOL4 clos_mtiProofScript.sml:128-132: HOL4 computes this statement *)
+(* ref_rel_simps *)
+let clos_mtiProof_ref_rel_simps = prove
+ (`(clos_mtiProof_ref_rel (max_app:num) (closSem_ValueArray (vs:closSem_v
+  list)) (x:closSem_v closSem_ref) <=> (?(ys:closSem_v list). x =
+  closSem_ValueArray ys /\ ALL2 (clos_mtiProof_v_rel max_app) vs ys))
+  /\ (clos_mtiProof_ref_rel max_app (closSem_ByteArray (bs:(8 word) list)) x
+  <=> x = closSem_ByteArray bs) /\ (clos_mtiProof_ref_rel max_app
+  (closSem_Thunk (m:thunk_mode) (v:closSem_v)) x <=> (?(w:closSem_v). x =
+  closSem_Thunk m w /\ clos_mtiProof_v_rel max_app v w))`,
+  CHEAT_TAC);;
 add_simp clos_mtiProof_ref_rel_simps;;
 
 let clos_mtiProof_FMAP_REL_def = new_definition

@@ -1771,10 +1771,10 @@ let get_lowerbits_def = new_definition
 
 let make_cons_ptr_def = new_definition
   `make_cons_ptr conf nf tag len =
-     word_Word (
-             nf << (shift_length conf - backend_common_word_shift (:'a))
-               || ((n2w 1):'a word) || get_lowerbits conf (word_Word
-               (ptr_bits conf tag len)))`;;
+     word_Word (nf << (shift_length conf - backend_common_word_shift (:'a))
+       ||
+             ((n2w 1):'a word) || get_lowerbits conf (word_Word (ptr_bits
+               conf tag len)))`;;
 
 let make_ptr_def = new_definition
   `make_ptr conf nf tag len =

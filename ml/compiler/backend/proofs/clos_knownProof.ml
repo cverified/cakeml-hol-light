@@ -27,6 +27,7 @@ needs "compiler/backend/semantics/closProps.ml";;
 needs "compiler/backend/semantics/closSem.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
@@ -969,8 +970,12 @@ let elist_globals_FLAT_APPEND_FOLDR = prove
   closProps_elist_globals (CONS xs ys)) EMPTY_BAG`,
   CHEAT_TAC);;
 
-let elist_globals_FLAT_FOLDR =
-  SIMP_RULE [] (CAKE_INST [`[]`,`xs`] elist_globals_FLAT_APPEND_FOLDR);;
+(* HOL4 clos_knownProofScript.sml:2503-2504: HOL4 computes this statement *)
+let elist_globals_FLAT_FOLDR = prove
+ (`closProps_elist_globals (FLAT (ys:(clos_exp list) list)) = (BAG_UNION)
+  (closProps_elist_globals []) (ITLIST (BAG_UNION) (MAP
+  closProps_elist_globals ys) EMPTY_BAG)`,
+  CHEAT_TAC);;
 
 let monotonic_unique_set_globals = prove
  (`oracle_monotonic (SET_OF_BAG o closProps_elist_globals o FST o SND) (<)
@@ -1225,12 +1230,17 @@ let clos_knownProof_ref_rel = cake_inductive
        clos_knownProof_ref_rel c g (closSem_Thunk m v) (closSem_Thunk m
          w))`;;
 
-let ref_rel_simps =
-  end_itlist CONJ [SIMP_CONV [cake_cases clos_knownProof_ref_rel]
-  `clos_knownProof_ref_rel c g (closSem_ValueArray vs) x`; SIMP_CONV
-  [cake_cases clos_knownProof_ref_rel] `clos_knownProof_ref_rel c g
-  (closSem_ByteArray bs) x`; SIMP_CONV [cake_cases clos_knownProof_ref_rel]
-  `clos_knownProof_ref_rel c g (closSem_Thunk m v) x`];;
+(* HOL4 clos_knownProofScript.sml:2762-2766: HOL4 computes this statement *)
+let ref_rel_simps = prove
+ (`(clos_knownProof_ref_rel (c:clos_known_config) (g:val_approx spt)
+  (closSem_ValueArray (vs:closSem_v list)) (x:closSem_v closSem_ref) <=>
+  (?(ys:closSem_v list). x = closSem_ValueArray ys /\ ALL2
+  (clos_knownProof_v_rel c g) vs ys)) /\ (clos_knownProof_ref_rel c g
+  (closSem_ByteArray (bs:(8 word) list)) x <=> x = closSem_ByteArray bs)
+  /\ (clos_knownProof_ref_rel c g (closSem_Thunk (m:thunk_mode)
+  (v:closSem_v)) x <=> (?(w:closSem_v). x = closSem_Thunk m w
+  /\ clos_knownProof_v_rel c g v w))`,
+  CHEAT_TAC);;
 add_simp ref_rel_simps;;
 
 let ref_rel_upd_inline_factor = prove

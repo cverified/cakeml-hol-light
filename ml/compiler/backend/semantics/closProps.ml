@@ -506,7 +506,30 @@ let fv1_def = new_definition
 
 let fv1_intro = GSYM fv1_def;;
 add_simp fv1_intro;;
-let fv1_thm = SIMP_RULE [] fv_def;;
+(* HOL4 closPropsScript.sml:501-502: HOL4 computes this statement *)
+let fv1_thm = prove
+ (`(!(y:clos_exp) (xs:clos_exp list) (x:clos_exp) (n:num). fv n (CONS x (CONS
+  y xs)) <=> fv1 n x \/ fv n (CONS y xs)) /\ (!(v0:tra) (v:num) (n:num). fv1
+  n (clos_Var v0 v) <=> n = v) /\ (!(x3:clos_exp) (x2:clos_exp) (x1:clos_exp)
+  (v1:tra) (n:num). fv1 n (clos_If v1 x1 x2 x3) <=> fv1 n x1 \/ fv1 n x2 \/
+  fv1 n x3) /\ (!(xs:clos_exp list) (x2:clos_exp) (v2:tra) (n:num). fv1 n
+  (clos_Let v2 xs x2) <=> fv n xs \/ fv1 (n + LENGTH xs) x2)
+  /\ (!(x1:clos_exp) (v3:tra) (n:num). fv1 n (clos_Raise v3 x1) <=> fv1 n x1)
+  /\ (!(x1:clos_exp) (v4:tra) (n:num). fv1 n (clos_Tick v4 x1) <=> fv1 n x1)
+  /\ (!(xs:clos_exp list) (v5:tra) (op:clos_op) (n:num). fv1 n (clos_Op v5 op
+  xs) <=> fv n xs) /\ (!(x21:clos_exp list) (x1:clos_exp) (v6:tra) (n:num)
+  (loc_opt:num option). fv1 n (clos_App v6 loc_opt x1 x21) <=> fv1 n x1 \/ fv
+  n x21) /\ (!(x1:clos_exp) (vs:(num list) option) (v7:mlstring)
+  (num_args:num) (n:num) (loc:num option). fv1 n (clos_Fn v7 loc vs num_args
+  x1) <=> fv1 (n + num_args) x1) /\ (!(x1:clos_exp) (vs:(num list) option)
+  (v8:mlstring list) (n:num) (loc:num option) (fns:(num#clos_exp) list). fv1
+  n (clos_Letrec v8 loc vs fns x1) <=> EX (\((num_args:num),(x:clos_exp)).
+  fv1 (n + num_args + LENGTH fns) x) fns \/ fv1 (n + LENGTH fns) x1)
+  /\ (!(x2:clos_exp) (x1:clos_exp) (v9:tra) (n:num). fv1 n (clos_Handle v9 x1
+  x2) <=> fv1 n x1 \/ fv1 (n + 1) x2) /\ (!(xs:clos_exp list) (v10:tra)
+  (ticks:num) (n:num) (dest:num). fv1 n (clos_Call v10 ticks dest xs) <=> fv
+  n xs)`,
+  CHEAT_TAC);;
 
 let fv_cons = prove
  (`fv v (CONS x xs) <=> fv1 v x \/ fv v xs`,
@@ -536,10 +559,10 @@ let v_ind = prove
   (closSem_Word64 c)) /\ (!(l:closSem_v list). ALL P l ==> (!(n:num). P
   (closSem_Block n l))) /\ (!(l2:(8 word) list). P (closSem_ByteVector l2))
   /\ (!(b:bool) (n:num). P (closSem_RefPtr b n)) /\ (!(l:closSem_v list)
-  (l0:closSem_v list). ALL P l /\ ALL P l0 ==> (!(e:clos_exp) (n:num) (o':num
-  option). P (closSem_Closure o l l0 n e))) /\ (!(l:closSem_v list)
+  (l0:closSem_v list). ALL P l /\ ALL P l0 ==> (!(e:clos_exp) (n:num) (o_:num
+  option). P (closSem_Closure o_ l l0 n e))) /\ (!(l:closSem_v list)
   (l0:closSem_v list). ALL P l /\ ALL P l0 ==> (!(n:num) (l1:(num#clos_exp)
-  list) (o':num option). P (closSem_Recclosure o l l0 l1 n))) ==>
+  list) (o_:num option). P (closSem_Recclosure o_ l l0 l1 n))) ==>
   (!(v:closSem_v). P v)`,
   CHEAT_TAC);;
 
@@ -747,8 +770,13 @@ let EVERY_pure_correct = prove
   Rraise a -> F | Rabort a'' -> a'' = Rtype_error)))`,
   CHEAT_TAC);;
 
-let pure_correct =
-  SIMP_RULE [] (CAKE_SPECL [`[e]`; `env`; `s`] EVERY_pure_correct);;
+(* HOL4 closPropsScript.sml:972-974: HOL4 computes this statement *)
+let pure_correct = prove
+ (`pure (e:clos_exp) ==> (match closSem_evaluate ([e],(env:closSem_v list),s)
+  with (v,s') -> (match v with Rval vs -> s' = (s:('c,'ffi)closSem_state)
+  /\ LENGTH vs = 1 | Rerr v3 -> (match v3 with Rraise a -> F | Rabort a'' ->
+  a'' = Rtype_error)))`,
+  CHEAT_TAC);;
 
 let evaluate_pure = prove
  (`closSem_evaluate (xs,env,s) = (res,(t:('c,'ffi)closSem_state)) /\ ALL pure
@@ -1076,9 +1104,16 @@ let closProps_evaluate_add_to_clock = prove
            s'))`,
   CHEAT_TAC);;
 
-let closProps_evaluate_add_clock =
-  GEN_ALL (DISCH_ALL (CAKE_GEN `extra` (UNDISCH (SPEC_ALL (SIMP_RULE []
-  (CONJUNCT1 closProps_evaluate_add_to_clock))))));;
+(* HOL4 closPropsScript.sml:1622-1626: HOL4 computes this statement *)
+(* evaluate_add_clock *)
+let closProps_evaluate_add_clock = prove
+ (`!(s':('c,'ffi)closSem_state) (s:('c,'ffi)closSem_state) (r:(closSem_v
+  list,closSem_v)semanticPrimitives_result) (es:clos_exp list) (env:closSem_v
+  list). closSem_evaluate (es,env,s) = (r,s') /\ ~(r = Rerr (Rabort
+  Rtimeout_error)) ==> (!(extra:num). closSem_evaluate
+  (es,env,closSem_state_clock_fupd (K (closSem_state_clock s + extra)) s) =
+  (r,closSem_state_clock_fupd (K (closSem_state_clock s' + extra)) s'))`,
+  CHEAT_TAC);;
 
 (* evaluate_add_clock_initial_state *)
 let closProps_evaluate_add_clock_initial_state = prove

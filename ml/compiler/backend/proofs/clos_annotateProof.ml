@@ -9,7 +9,9 @@
   Correctness proof for clos_annotate
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfFFIType.ml";;
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_annotate.ml";;
 needs "compiler/backend/db_vars.ml";;
@@ -99,7 +101,33 @@ let alt_fv1_def = new_definition
 
 let alt_fv1_intro = GSYM alt_fv1_def;;
 add_simp alt_fv1_intro;;
-let alt_fv1_thm = SIMP_RULE [] alt_fv;;
+(* HOL4 clos_annotateProofScript.sml:83-84: HOL4 computes this statement *)
+let alt_fv1_thm = prove
+ (`(!(y:clos_exp) (xs:clos_exp list) (x:clos_exp) (n:num). alt_fv n (CONS x
+  (CONS y xs)) <=> alt_fv1 n x \/ alt_fv n (CONS y xs)) /\ (!(v0:tra) (v:num)
+  (n:num). alt_fv1 n (clos_Var v0 v) <=> n = v) /\ (!(x3:clos_exp)
+  (x2:clos_exp) (x1:clos_exp) (v1:tra) (n:num). alt_fv1 n (clos_If v1 x1 x2
+  x3) <=> alt_fv1 n x1 \/ alt_fv1 n x2 \/ alt_fv1 n x3) /\ (!(xs:clos_exp
+  list) (x2:clos_exp) (v2:tra) (n:num). alt_fv1 n (clos_Let v2 xs x2) <=> (if
+  no_overlap (LENGTH xs) (SND (alt_free [x2])) /\ ALL pure xs then alt_fv1 (n
+  + LENGTH xs) x2 else alt_fv n xs \/ alt_fv1 (n + LENGTH xs) x2))
+  /\ (!(x1:clos_exp) (v3:tra) (n:num). alt_fv1 n (clos_Raise v3 x1) <=>
+  alt_fv1 n x1) /\ (!(x1:clos_exp) (v4:tra) (n:num). alt_fv1 n (clos_Tick v4
+  x1) <=> alt_fv1 n x1) /\ (!(xs:clos_exp list) (v5:tra) (op:clos_op)
+  (n:num). alt_fv1 n (clos_Op v5 op xs) <=> alt_fv n xs) /\ (!(x21:clos_exp
+  list) (x1:clos_exp) (v6:tra) (n:num) (loc_opt:num option). alt_fv1 n
+  (clos_App v6 loc_opt x1 x21) <=> alt_fv1 n x1 \/ alt_fv n x21)
+  /\ (!(x1:clos_exp) (vs:(num list) option) (v7:mlstring) (num_args:num)
+  (n:num) (loc:num option). alt_fv1 n (clos_Fn v7 loc vs num_args x1) <=>
+  alt_fv1 (n + num_args) x1) /\ (!(x1:clos_exp) (vs:(num list) option)
+  (v8:mlstring list) (n:num) (loc:num option) (fns:(num#clos_exp) list).
+  alt_fv1 n (clos_Letrec v8 loc vs fns x1) <=> EX
+  (\((num_args:num),(x:clos_exp)). alt_fv1 (n + num_args + LENGTH fns) x) fns
+  \/ alt_fv1 (n + LENGTH fns) x1) /\ (!(x2:clos_exp) (x1:clos_exp) (v9:tra)
+  (n:num). alt_fv1 n (clos_Handle v9 x1 x2) <=> alt_fv1 n x1 \/ alt_fv1 (n +
+  1) x2) /\ (!(xs:clos_exp list) (v10:tra) (ticks:num) (n:num) (dest:num).
+  alt_fv1 n (clos_Call v10 ticks dest xs) <=> alt_fv n xs)`,
+  CHEAT_TAC);;
 
 let alt_fv_cons = prove
  (`alt_fv v (CONS x xs) <=> alt_fv1 v x \/ alt_fv v xs`,

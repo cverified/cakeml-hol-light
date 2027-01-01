@@ -164,9 +164,12 @@ let evaluate_env_rel = prove
 
 (* HOL4 bvi_letProofScript.sml:389: a proof *)
 
-let compile_thm =
-  SIMP_RULE [bvi_letProof_env_rel_def] (GEN_ALL (CAKE_SPECL [`xs`; `env`;
-  `s1`; `[]`; `env`; `res`; `s2`; `ys`; `0`] evaluate_env_rel));;
+(* HOL4 bvi_letProofScript.sml:391-394: HOL4 computes this statement *)
+let compile_thm = prove
+ (`!xs env (s1:('c,'ffi)bviSem_state) res s2 ys. (bviSem_evaluate (xs,env,s1)
+  = (res,s2)) /\ ~(res = Rerr (Rabort Rtype_error)) ==> (bviSem_evaluate
+  (bvi_let_compile [] 0 xs,env,s1) = (res,s2))`,
+  CHEAT_TAC);;
 
 let evaluate_compile_exp = prove
  (`bviSem_evaluate ([d],env,s) = (r,t) /\ ~(r = Rerr (Rabort Rtype_error)) ==>

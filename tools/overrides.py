@@ -963,6 +963,8 @@ ALSO_NEEDED = set([
   # measure and the step function of its mc_use_fac calls (the
   # example of the deep embedding that produces a Rec)
   ('mc_multiword', 'mc_fac'), ('mc_multiword', 'mc_fac_pre'),
+  # (only in statements that HOL4 computes)
+  ('mc_multiword', 'int_op_rep'), ('mc_multiword', 'mc_div_max'),
   # the error of errorMonad is the result type of Pancake's static
   # check, which compiler's compile_pancake matches on; the port
   # declares the check itself, so the scan only sees the two
@@ -6382,6 +6384,9 @@ THM_PATCH = {
 # a patch does not apply, so a patch cannot go quietly stale.
 DEF_PATCH = {
   # the C of a fold over LIST_BIND, and ~ where it is the complement
+  # the REG of a state next to the one of its floating point registers
+  ('arm7_target', 'arm7_target_def'): [
+    ("?_REG s", "arm_state_REG s")] * 2,
   ('arm7_target', 'arm7_encode_def'): [
     ("hol4_C LIST_BIND (UNCURRY arm7_encode1)",
      "(\\l. LIST_BIND l (UNCURRY arm7_encode1))")],

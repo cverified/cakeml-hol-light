@@ -1375,9 +1375,21 @@ let data_to_word_orac_eq_std = prove
   backend_progs). backend_progs_word_prog ps)`,
   CHEAT_TAC);;
 
-let data_to_word_orac_eq_sym_std =
-  GEN_ALL (DISCH_ALL (GSYM (UNDISCH_ALL (SPEC_ALL (SIMP_RULE []
-  data_to_word_orac_eq_std)))));;
+(* HOL4 backendProofScript.sml:2673-2675: HOL4 computes this statement *)
+let data_to_word_orac_eq_sym_std = prove
+ (`!(src:num->(num#num)#dec list) (prog:dec list) (c':backend_config)
+  (c:backend_config) (bm:('a word) list) (b:(8 word) list) (asm_conf:'a
+  asm_config). backend_compile asm_conf c prog = SOME (b,bm,c') ==> cake_orac
+  asm_conf c' src (SND o SND o SND o SND o SND o config_tuple2) (\(ps:'a
+  backend_progs). backend_progs_word_prog ps) = pure_co (MAP (\(p:num#num#'a
+  word_prog). full_compile_single (asm_config_two_reg_arith asm_conf)
+  (asm_config_reg_count asm_conf - (LENGTH (asm_config_avoid_regs asm_conf) +
+  5)) (word_to_word_config_reg_alg (backend_config_word_to_word_conf c))
+  asm_conf (p,NONE))) o pure_co (MAP (data_to_word_compile_part
+  (ensure_fp_conf_ok asm_conf (backend_config_data_conf c)))) o cake_orac
+  asm_conf c' src (SND o SND o SND o SND o SND o config_tuple2) (\(ps:'a
+  backend_progs). backend_progs_data_prog ps)`,
+  CHEAT_TAC);;
 
 (*
 max_print_depth := 20

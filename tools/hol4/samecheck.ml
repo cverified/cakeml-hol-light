@@ -14,7 +14,9 @@
    and the report says so for each:
 
      HOL4SAME yes name
-     HOL4SAME DIFF name | port | HOL4          the first spot         *)
+     HOL4SAME DIFF name | port | HOL4          the first spot
+     HOL4SAME TYPES name | port | HOL4         the same but for a type
+                          variable on one side at a type of the other  *)
 
 exception Cake_differ of term * term;;
 exception Cake_fuel;;
@@ -26,6 +28,9 @@ type same_step = Same_yes of (term * term) list | Same_no | Same_done
 (* expand every let, and a lambda over a pair at what is no pair: the
    second try, as it may blow a term up *)
 let same_lets = ref false;;
+
+(* a type variable is like any type: the last try *)
+let same_loose = ref false;;
 
 let hol4_eqterm =
   (* ---- normal form ---- *)
@@ -364,7 +369,8 @@ let hol4_eqterm =
       | _ -> false in
     let rec ty a b =
       match a,b with
-        Tyvar _,Tyvar _ -> bij tv1 tv2 a b
+        (Tyvar _,_ | _,Tyvar _) when !same_loose -> true
+      | Tyvar _,Tyvar _ -> bij tv1 tv2 a b
       | Tyapp(c,l),Tyapp(d,m) -> c = d && length l = length m &&
                                  forall2 ty l m
       | _ -> false in
@@ -641,8 +647,20 @@ let hol4_check (nm,a,b) =
               (try string_of_term tm with _ -> "?") in
     (if String.length s > 300 then String.sub s 0 300 ^ "..." else s)
     ^ " : " ^ (try string_of_type (type_of tm) with _ -> "?") in
+  let loose () =
+    same_loose := true;
+    let r = (try hol4_eqterm a b; true with
+               (Cake_differ _ | Cake_fuel | Failure _ | Invalid_argument _)
+                 -> false
+             | e -> same_loose := false; raise e) in
+    same_loose := false; r in
   (try hol4_eqterm a b; say ("yes " ^ nm) with
-     Cake_differ(a,b) ->
+     (Cake_differ _ | Failure _) as e when loose () ->
+       (match e with
+          Cake_differ(a,b) ->
+            say ("TYPES " ^ nm ^ " | " ^ show a ^ " | " ^ show b)
+        | _ -> say ("TYPES " ^ nm ^ " | | "))
+   | Cake_differ(a,b) ->
        say ("DIFF " ^ nm ^ " | " ^ show a ^ " | " ^ show b)
    | Cake_fuel -> say ("DIFF " ^ nm ^ " | fuel | ")
    | Failure s -> say ("DIFF " ^ nm ^ " | failure " ^ s ^ " | ")

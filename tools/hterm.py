@@ -1464,6 +1464,7 @@ class Ctx:
     self.accessor_names = {}   # and what a record accessor means
     self.arity = None      # how many arguments a name has here
     self.defnames = defnames or set()  # the constants in scope
+    self.owndefs = set()    # (theory, name) of every definition
     self.defining = set()        # the names of the block being made
     self.fields = fields or {}   # field name -> record type name
     self.recs = recs or {}       # record type -> [field names]
@@ -1539,6 +1540,8 @@ class Ctx:
     if not n.endswith('_size'): return None
     base = n[:-len('_size')]
     if not base: return None
+    # (wordSem's stack_size is a function of its own)
+    if thy is not None and (thy, n) in self.owndefs: return None
     ty = self.tyname(base if thy is None else thy + '$' + base)
     if ty == base: return None
     return ty + '_size'

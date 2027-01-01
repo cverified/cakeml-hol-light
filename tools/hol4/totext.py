@@ -53,7 +53,7 @@ INFIX = {  # constant -> (symbol, precedence, associativity)
   ('pred_set', 'SUBSET'): ('SUBSET', 450, 'N'),
   ('realax', '/'): ('/', 600, 'L'), ('real', '/'): ('/', 600, 'L'),
   ('arithmetic', 'DIV'): ('DIV', 600, 'L'),
-  ('arithmetic', 'MOD'): ('MOD', 650, 'L'),
+  ('arithmetic', 'MOD'): ('MOD', 600, 'L'),
   ('arithmetic', 'EXP'): ('**', 700, 'R'),
 }
 for _t, _ns in (('integer', 'int_add + int_sub - int_mul * int_lt < '
@@ -72,11 +72,13 @@ for _t, _q, _ns in (
      'word_gt > word_ge >= word_lo <+ word_ls <=+ word_hi >+ word_hs >=+'),
     ('words', 680, 'word_lsl << word_asr >> word_lsr >>> word_ror #>> '
      'word_rol #<<'),
-    ('words', 650, 'word_and && word_or || word_xor ??'),
+    ('words', 490, 'word_and &&'), ('words', 482, 'word_or ||'),
+    ('words', 485, 'word_xor ??'),
     ('words', 700, 'word_concat @@'),
     ('words', 600, 'word_quot /'),
     ('set_sep', 600, 'STAR *'),
-    ('finite_map', 500, 'FUPDATE |+ FUPDATE_LIST |++'),
+    ('finite_map', 600, 'FUPDATE |+'),
+    ('finite_map', 500, 'FUPDATE_LIST |++'),
     ('finite_map', 600, 'fdomsub \\\\'),
     ('integer', 700, 'int_exp pow'), ('real', 700, 'pow pow'),
     ('pair', 490, '## ##')):
@@ -84,7 +86,8 @@ for _t, _q, _ns in (
   for _n, _s in zip(_v[::2], _v[1::2]):
     _p = _q or {'+': 500, '-': 500, '*': 600}.get(_s, 450)
     INFIX[_t, _n] = (_s, _p, 'N' if _p == 450 else
-                     'R' if _s in ('pow', '##') else 'L')
+                     'R' if _s in ('pow', '##', '&&', '||', '??', '@@')
+                     else 'L')
 PREFIX = {('words', 'word_2comp'): '-',
           ('integer', 'int_neg'): '-', ('realax', 'real_neg'): '-'}
 BINDER = {('bool', '!'): '!', ('bool', '?'): '?', ('bool', '?!'): '?!',
@@ -400,10 +403,12 @@ class Text:
       if k in (('integer', 'int_of_num'), ('real', 'real_of_num'),
                ('realax', 'real_of_num')) and len(a) == 1:
         return par(900, '&%s' % self.tm(a[0], 901))
-      if k == ('combin', 'C') and len(a) == 1:
+      if k == ('combin', 'C') and len(a) in (1, 2):
         # HOL Light has no constant for this one
         t1 = h[3][3]
         x, y = ('V', 'c_x', t1[4][3]), ('V', 'c_y', t1[3])
+        if len(a) == 2:
+          return self.tm(('L', y, ('A', ('A', a[0], y), a[1])), p)
         return self.tm(('L', x, ('L', y, ('A', ('A', a[0], y), x))), p)
       if k == ('bool', 'COND') and len(a) == 3:
         return '(if %s then %s else %s)' % tuple(self.tm(x) for x in a)

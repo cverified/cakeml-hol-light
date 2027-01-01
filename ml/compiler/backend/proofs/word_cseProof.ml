@@ -787,12 +787,12 @@ let add_to_data_aux_correct = prove
      (~(EVEN r) ==>
         data_inv (
                   knowledge_instrs_mem_fupd (K
-                    (sptree_insert listCmp i r (knowledge_instrs_mem
+                    (balanced_map_insert listCmp i r (knowledge_instrs_mem
                       (knowledge_to_canonical_fupd (K
                          (sptree_insert r r (knowledge_to_canonical data)))
                            data)))) (knowledge_to_canonical_fupd (K
-                           (balanced_map_insert r r (knowledge_to_canonical
-                           data))) data))
+                           (sptree_insert r r (knowledge_to_canonical data)))
+                           data))
                  (wordSem_set_var r w s)) ==>
      wordSem_evaluate (p',s) = (NONE,wordSem_set_var r w s) /\
      data_inv data' (wordSem_set_var r w s)`,
@@ -915,12 +915,12 @@ let add_to_load_aux_correct = prove
      (~(EVEN r) ==>
         data_inv (
                   knowledge_loads_mem_fupd (K
-                    (sptree_insert listCmp i r (knowledge_loads_mem
+                    (balanced_map_insert listCmp i r (knowledge_loads_mem
                       (knowledge_to_canonical_fupd (K
                          (sptree_insert r r (knowledge_to_canonical data)))
                            data)))) (knowledge_to_canonical_fupd (K
-                           (balanced_map_insert r r (knowledge_to_canonical
-                           data))) data))
+                           (sptree_insert r r (knowledge_to_canonical data)))
+                           data))
                  (wordSem_set_var r w s)) ==>
      wordSem_evaluate (p',s) = (NONE,wordSem_set_var r w s) /\
      data_inv data' (wordSem_set_var r w s)`,
@@ -1257,12 +1257,11 @@ let wf_add_to_data_aux = prove
         wf_data (:'a)
           (
            knowledge_instrs_mem_fupd (K
-             (sptree_insert listCmp i r (knowledge_instrs_mem
+             (balanced_map_insert listCmp i r (knowledge_instrs_mem
                (knowledge_to_canonical_fupd (K
                   (sptree_insert r r (knowledge_to_canonical data)))
-                    data)))) (knowledge_to_canonical_fupd (K
-                    (balanced_map_insert r r (knowledge_to_canonical data)))
-                    data))) ==>
+                    data)))) (knowledge_to_canonical_fupd (K (sptree_insert r r
+                    (knowledge_to_canonical data))) data))) ==>
      wf_data (:'a) data'`,
   CHEAT_TAC);;
 
@@ -1286,12 +1285,11 @@ let wf_add_to_load_aux = prove
         wf_data (:'a)
           (
            knowledge_loads_mem_fupd (K
-             (sptree_insert listCmp i r (knowledge_loads_mem
+             (balanced_map_insert listCmp i r (knowledge_loads_mem
                (knowledge_to_canonical_fupd (K
                   (sptree_insert r r (knowledge_to_canonical data)))
-                    data)))) (knowledge_to_canonical_fupd (K
-                    (balanced_map_insert r r (knowledge_to_canonical data)))
-                    data))) ==>
+                    data)))) (knowledge_to_canonical_fupd (K (sptree_insert r r
+                    (knowledge_to_canonical data))) data))) ==>
      wf_data (:'a) data'`,
   CHEAT_TAC);;
 

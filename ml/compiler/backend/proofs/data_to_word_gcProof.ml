@@ -34,6 +34,7 @@ needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/backend/word_bignum.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/alignment.ml";;
 needs "lib/byte.ml";;
 needs "lib/multiword.ml";;
@@ -41,6 +42,7 @@ needs "lib/set_sep.ml";;
 needs "lib/sorting.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/proofs/semanticsProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
@@ -3677,10 +3679,51 @@ let alloc_fail = prove
    q = SOME wordSem_NotEnoughSpace`,
   CHEAT_TAC);;
 
-let word_exp_rw =
-  end_itlist CONJ [word_exp_def; word_op_def; word_sh_def;
-  wordSem_get_var_def; get_var_imm_def; the_words_def; get_store_def;
-  lookup_insert];;
+(* HOL4 data_to_word_gcProofScript.sml:8061-8070: HOL4 computes this
+   statement *)
+let word_exp_rw = prove
+ (`((!(w3:'a word) (s:('a,'c,'ffi)wordSem_state). wordSem_word_exp s
+  (word_Const w3) = SOME (word_Word w3)) /\ (!(v8:num)
+  (s:('a,'c,'ffi)wordSem_state). wordSem_word_exp s (word_Var v8) =
+  wordSem_get_var v8 s) /\ (!(s:('a,'c,'ffi)wordSem_state) (name:store_name).
+  wordSem_word_exp s (word_Lookup name) = wordSem_get_store name s)
+  /\ (!(s:('a,'c,'ffi)wordSem_state) (addr':'a word_exp). wordSem_word_exp s
+  (word_Load addr') = (match wordSem_word_exp s addr' with NONE -> NONE |
+  SOME v1 -> (match v1 with word_Word w3 -> wordSem_mem_load w3 s | word_Loc
+  v6 v71 -> NONE))) /\ (!(wexps:('a word_exp) list)
+  (s:('a,'c,'ffi)wordSem_state) (op:asm_binop). wordSem_word_exp s (word_Op
+  op wexps) = (match the_words (MAP (\(a:'a word_exp). wordSem_word_exp s a)
+  wexps) with NONE -> NONE | SOME ws1 -> OPTION_MAP word_Word (word_word_op
+  op ws1))) /\ (!(wexp1:'a word_exp) (wexp:'a word_exp) (sh:ast_shift)
+  (s:('a,'c,'ffi)wordSem_state). wordSem_word_exp s (word_Shift sh wexp
+  wexp1) = (match (wordSem_word_exp s wexp,wordSem_word_exp s wexp1) with
+  (v2,v31) -> (match v2 with NONE -> NONE | SOME v5 -> (match v5 with
+  word_Word w3 -> (match v31 with NONE -> NONE | SOME v13 -> (match v13 with
+  word_Word w1 -> OPTION_MAP word_Word (word_sh sh w3 (w2n w1)) | word_Loc
+  v18 v19 -> NONE)) | word_Loc v10 v11 -> NONE))))) /\ (!(op:asm_binop)
+  (ws1:('a word) list). word_word_op op ws1 = (match (op,ws1) with (v21,ws1)
+  -> (match v21 with asm_Add -> SOME (ITLIST (+) ws1 (n2w 0)) | asm_Sub ->
+  (match ws1 with [] -> NONE | (CONS w1 v7) -> (match v7 with [] -> NONE |
+  (CONS w2 v111) -> (match v111 with [] -> SOME (w1 - w2) | (CONS v14 v15) ->
+  NONE))) | asm_And -> SOME (ITLIST (&&) ws1 (word_1comp (n2w 0))) | asm_Or
+  -> SOME (ITLIST (||) ws1 (n2w 0)) | asm_Xor -> SOME (ITLIST (??) ws1 (n2w
+  0))))) /\ (!(sh:ast_shift) (w3:'a word) (n:num). word_sh sh w3 n = (if ~(n
+  = 0) /\ n >= dimindex (:'a) then NONE else (match sh with Lsl -> SOME (w3
+  << n) | Lsr -> SOME (w3 >>> n) | Asr -> SOME (w3 >> n) | Ror -> SOME (w3
+  #>> n)))) /\ (!(v8:num) (s:('a,'c,'ffi)wordSem_state). wordSem_get_var v8 s
+  = sptree_lookup v8 (wordSem_state_locals s)) /\ ((!(n:num)
+  (s:('a,'c,'ffi)wordSem_state). wordSem_get_var_imm (asm_Reg n) s =
+  wordSem_get_var n s) /\ (!(w3:'a word) (s:('a,'c,'ffi)wordSem_state).
+  wordSem_get_var_imm (asm_Imm w3) s = SOME (word_Word w3))) /\ (the_words []
+  = SOME [] /\ (!(w:('a word_loc) option) (ws:(('a word_loc) option) list).
+  the_words (CONS w ws) = (match (w,the_words ws) with (v2,v3) -> (match v2
+  with NONE -> NONE | SOME v5 -> (match v5 with word_Word x -> (match v3 with
+  NONE -> NONE | SOME xs -> SOME (CONS x xs)) | word_Loc v10 v11 -> NONE)))))
+  /\ (!(v4:store_name) (s:('a,'c,'ffi)wordSem_state). wordSem_get_store v4 s
+  = FLOOKUP (wordSem_state_store s) v4) /\ (!(k2:num) (v:'a) (t:'a spt)
+  (k1:num). sptree_lookup k1 (sptree_insert k2 v t) = (if k1 = k2 then SOME v
+  else sptree_lookup k1 t))`,
+  CHEAT_TAC);;
 
 (* get_var_set_var_thm *)
 let data_to_word_gcProof_get_var_set_var_thm = prove

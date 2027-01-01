@@ -28,7 +28,7 @@ grep -a "^HOL4SAME NO" tmp/abs-raw0.out > tmp/same-noread.txt
 TIMEOUT=60 repl-step abs0 "loadt \"$C/tools/hol4/samecheck.ml\";;" \
   > /dev/null
 TIMEOUT=900 repl-step abs0 "hol4_check_all ();;" > tmp/same-check.out
-for k in yes DIFF; do
+for k in yes TYPES DIFF; do
   echo "$k: $(grep -a -c "^HOL4SAME $k" tmp/same-check.out)"
 done
 echo "not read: $(wc -l < tmp/same-noread.txt)"

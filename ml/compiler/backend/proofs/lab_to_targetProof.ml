@@ -1768,7 +1768,7 @@ let word_cmp_lemma = prove
  (`lab_to_targetProof_state_rel (mc_conf,code2,labs,p) s1 t1 ms1 /\
      (wordSem_word_cmp cmp (labSem_state_regs s1 rr) (labSem_reg_imm ri s1)
        = SOME x) ==>
-     (x = asm_word_cmp cmp (labSem_state_regs t1 rr) (asmSem_reg_imm ri
+     (x = asm_word_cmp cmp (asmSem_read_reg rr t1) (asmSem_reg_imm ri
        t1))`,
   CHEAT_TAC);;
 
