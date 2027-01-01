@@ -96,10 +96,13 @@ def apart(t):
     elif x[0] in 'AL': st += [x[1], x[2]]
   new = {}
   for n, l in tys.items():
-    for ty in l[1:]:
+    b = n.rstrip("'")
+    b = re.sub("'", '', b) if re.search(r"'\d", b) else b
+    # the first keeps its name, where that has not a row of primes
+    for ty in l if b != n.rstrip("'") or n.count("'") > 2 else l[1:]:
       k = 1
-      while n + str(k) in tys or n + str(k) in new.values(): k += 1
-      m = n + str(k)
+      while b + str(k) in tys or b + str(k) in new.values(): k += 1
+      m = b + str(k)
       new[n, ty] = m
   if not new: return t
 
@@ -108,6 +111,14 @@ def apart(t):
     if x[0] in 'AL': return (x[0], go(x[1]), go(x[2]))
     return x
   return go(t)
+
+
+def subst(t, old, new):
+  """the variable old by new in t, where nothing binds it"""
+  if old == new or t == old: return new if t == old else t
+  if t[0] == 'A': return ('A', subst(t[1], old, new), subst(t[2], old, new))
+  if t[0] == 'L' and t[1] != old: return ('L', t[1], subst(t[2], old, new))
+  return t
 
 
 class Text:
@@ -152,17 +163,54 @@ class Text:
     _, thy, n, ty = c
     if (thy, n) in INFIX: return '$' + INFIX[thy, n][0]
     if thy == 'bool' and n in ('T', 'F'): return n
-    if (thy, n) == ('one', '()'): return '()'
+    if (thy, n) == ('one', 'one'): return '()'
     # a field of a record, and its update: a name that Ctx.name of
     # tools/hterm.py knows
     m = re.match(r'recordtype\.(\w+)\.seldef\.(\w+)$', n)
     if m: return '%s$recfld__%s__%s' % ((thy,) + m.groups())
     return '%s$%s' % (thy, n)
 
+  def binder(self, t):
+    """the variable, or the tuple of them, that an abstraction binds
+       (HOL4's \\(x,y). b is the UNCURRY of \\x y. b), as the text of a
+       pattern with the types, and its body; None for what is no
+       abstraction"""
+    if t[0] == 'L': return self.var(t[1], True), t[2], [t[1]]
+    if t[0] == 'A' and t[1][:3] == ('C', 'pair', 'UNCURRY'):
+      a = self.binder(t[2])
+      if a is None: return None
+      b = self.binder(a[1])
+      if b is None: return None
+      x, y = a[0], b[0]
+      if y.startswith('((') or y.startswith('(('): y = y[1:-1]
+      return '(%s,%s)' % (x, y), b[1], a[2] + b[2]
+    return None
+
   def abs(self, t):
     vs = []
-    while t[0] == 'L': vs.append(t[1]); t = t[2]
-    return vs, t
+    while True:
+      b = self.binder(t)
+      if b is None: return vs, t
+      vs.append(b[0]); t = b[1]
+
+  def pmatch(self, a):
+    """the rows of HOL4's PMATCH as a case split, or None"""
+    l = self.listof(a[1])
+    if l is None: return None
+    arms = []
+    for row in l[0]:
+      h, x = strip(row)
+      if h[:3] != ('C', 'patternMatches', 'PMATCH_ROW') or len(x) != 3:
+        return None
+      bs = [self.binder(y) for y in x]
+      if None in bs: return None
+      g = bs[1][1]
+      if g[:3] != ('C', 'bool', 'T'): return None
+      # the three abstractions bind the same variables
+      pat, rhs = bs[0][1], bs[2][1]
+      for v, w in zip(bs[2][2], bs[0][2]): rhs = subst(rhs, v, w)
+      arms.append('%s => %s' % (self.tm(pat, 60), self.tm(rhs, 10)))
+    return '(case %s of %s)' % (self.tm(a[0], 10), ' | '.join(arms))
 
   def cased(self, h, a):
     """the case split that a case constant applied to a value and
@@ -202,10 +250,9 @@ class Text:
     n = self.numeral(t)
     if n is not None: return str(n)
     if t[0] == 'V': return self.var(t)
-    if t[0] == 'L':
+    if self.binder(t) is not None:
       vs, b = self.abs(t)
-      return par(5, '\\%s. %s' % (' '.join(self.var(v, True) for v in vs),
-                                  self.tm(b)))
+      return par(5, '\\%s. %s' % (' '.join(vs), self.tm(b)))
     c = self.char(t)
     if c is not None: return 'CHR %d' % c if p < 900 else '(CHR %d)' % c
     l = self.listof(t)
@@ -230,7 +277,7 @@ class Text:
           else: break
         return par(5, '%s%s. %s' % (BINDER[k], ' '.join(
           self.var(v, True) for v in vs), self.tm(b)))
-      if k in INFIX and len(a) == 2:
+      if k in INFIX and k[1] != ',' and len(a) == 2:
         s, q, assoc = INFIX[k]
         if s == '=' and h[3][3] == ('t', 'min', 'bool'): s, q = '<=>', 100
         return par(q, '%s %s %s' % (
@@ -240,9 +287,22 @@ class Text:
         return par(900, '~%s' % self.tm(a[0], 901))
       if k == ('bool', 'COND') and len(a) == 3:
         return '(if %s then %s else %s)' % tuple(self.tm(x) for x in a)
-      if k == ('bool', 'LET') and len(a) == 2 and a[0][0] == 'L':
-        return '(let %s = %s in %s)' % (a[0][1][1], self.tm(a[1]),
-                                        self.tm(a[0][2]))
+      if k == ('bool', 'LET') and len(a) == 2 and self.binder(a[0]):
+        b = self.binder(a[0])
+        return '(let %s = %s in %s)' % (
+          a[0][1][1] if a[0][0] == 'L' else b[0], self.tm(a[1]), self.tm(b[1]))
+      if k == ('patternMatches', 'PMATCH') and len(a) == 2:
+        s = self.pmatch(a)
+        if s: return s
+      if k == ('pair', ',') and len(a) == 2:
+        es = [a[0]]
+        x = a[1]
+        while True:
+          h2, a2 = strip(x)
+          if h2[:3] == ('C', 'pair', ',') and len(a2) == 2:
+            es.append(a2[0]); x = a2[1]
+          else: break
+        return '(%s)' % ', '.join(self.tm(e, 60) for e in es + [x])
       if k[1].endswith('_CASE') and a:
         s = self.cased(h, a)
         if s: return s
