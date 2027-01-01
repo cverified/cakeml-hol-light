@@ -2657,7 +2657,8 @@ class Porter:
                        ' have' % b.name)
       self.out.append(self.at(b, 'the definition'))
       return
-    self.ctx.intnums = key in overrides.INT_NUMERALS
+    self.ctx.intnums = (key in overrides.INT_NUMERALS or
+                        'numerals' in hterm.HOL4NAMES.get(key, {}))
     self.ctx.intneg = key in overrides.INT_NEG
     self.intargs = (set(overrides.INT_ARGS.get(key, []))
                     | self.int_annotated(body))
@@ -5425,7 +5426,8 @@ class Porter:
           if c in self.ctx.overloaded: conof.setdefault(c, t)
     self.conof_said = {k: v for k, v in conof.items()
                        if not isinstance(v, dict)}
-    self.ctx.intnums = key in overrides.INT_NUMERALS
+    self.ctx.intnums = (key in overrides.INT_NUMERALS or
+                        'numerals' in hterm.HOL4NAMES.get(key, {}))
     self.ctx.intvars = set(overrides.INT_ARGS.get(key, []))
     self.ctx.reclit = overrides.RECORD_OF.get(key)
     # the record type of a variable of this block, as a definition

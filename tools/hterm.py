@@ -2980,6 +2980,12 @@ class Printer:
         oldint = self.ctx.intnums
         self.ctx.intnums = False
         op = '&'
+        # HOL4 reads the & of what has to be a natural number as
+        # nothing (the toString of numbers, of &(LENGTH ts))
+        if (HOL4NAMES.get((self.ctx.thy, BLOCK[0]), {}).get('amp')
+            == '=id'):
+          self.ctx.intnums = oldint
+          return self.pr(e.e, prec)
         if '&' in self.ctx.overloads:
           c = self.ctx.ask('amp', getattr(e, 'occ', None),
                            ['int_of_num', 'real_of_num',
@@ -2997,8 +3003,11 @@ class Printer:
       # as one: minimal x. P x and not minimal (\x. P x)
       if n in BINDERS:
         return self.paren(n + ' ' + vs + '. ' + body, 1, prec)
-      return self.paren(n + ' (\\' + vs + '. ' + body + ')',
-                        PRE_APP, prec)
+      # a binder of HOL4 binds its variables one after another
+      for v in reversed(e.vs[1:]):
+        body = n + ' (\\' + self.pr(v, APP) + '. ' + body + ')'
+      return self.paren(n + ' (\\' + self.pr(e.vs[0], APP) + '. ' +
+                        body + ')', PRE_APP, prec)
     if k == 'quant':
       vs = ' '.join(self.pr(v, APP) for v in e.vs)
       return self.paren(e.q + vs + '. ' +

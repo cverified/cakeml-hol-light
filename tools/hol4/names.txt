@@ -239,6 +239,7 @@ ArrayProg	Array_all_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_all_aux_v_def	Var	ast
 ArrayProg	Array_all_aux_v_def	amp	=int_of_num
 ArrayProg	Array_all_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_all_aux_v_def	numerals	=int
 ArrayProg	Array_all_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_all_v	App	ast
 ArrayProg	Array_all_v	Fun	ast
@@ -257,6 +258,7 @@ ArrayProg	Array_all_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_all_v_def	Var	ast
 ArrayProg	Array_all_v_def	amp	=int_of_num
 ArrayProg	Array_all_v_def	empty_env	ml_prog
+ArrayProg	Array_all_v_def	numerals	=int
 ArrayProg	Array_all_v_def	strlit	mlstring$implode
 ArrayProg	Array_app_aux_v	App	ast
 ArrayProg	Array_app_aux_v	Con	ast
@@ -279,6 +281,7 @@ ArrayProg	Array_app_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_app_aux_v_def	Var	ast
 ArrayProg	Array_app_aux_v_def	amp	=int_of_num
 ArrayProg	Array_app_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_app_aux_v_def	numerals	=int
 ArrayProg	Array_app_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_app_v	App	ast
 ArrayProg	Array_app_v	Fun	ast
@@ -297,6 +300,7 @@ ArrayProg	Array_app_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_app_v_def	Var	ast
 ArrayProg	Array_app_v_def	amp	=int_of_num
 ArrayProg	Array_app_v_def	empty_env	ml_prog
+ArrayProg	Array_app_v_def	numerals	=int
 ArrayProg	Array_app_v_def	strlit	mlstring$implode
 ArrayProg	Array_appi_aux_v	App	ast
 ArrayProg	Array_appi_aux_v	Con	ast
@@ -319,6 +323,7 @@ ArrayProg	Array_appi_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_appi_aux_v_def	Var	ast
 ArrayProg	Array_appi_aux_v_def	amp	=int_of_num
 ArrayProg	Array_appi_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_appi_aux_v_def	numerals	=int
 ArrayProg	Array_appi_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_appi_v	App	ast
 ArrayProg	Array_appi_v	Fun	ast
@@ -337,6 +342,7 @@ ArrayProg	Array_appi_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_appi_v_def	Var	ast
 ArrayProg	Array_appi_v_def	amp	=int_of_num
 ArrayProg	Array_appi_v_def	empty_env	ml_prog
+ArrayProg	Array_appi_v_def	numerals	=int
 ArrayProg	Array_appi_v_def	strlit	mlstring$implode
 ArrayProg	Array_arrayEmpty_v	App	ast
 ArrayProg	Array_arrayEmpty_v	Closure	semanticPrimitives
@@ -379,6 +385,7 @@ ArrayProg	Array_collate_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_collate_aux_v_def	Var	ast
 ArrayProg	Array_collate_aux_v_def	amp	=int_of_num
 ArrayProg	Array_collate_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_collate_aux_v_def	numerals	=int
 ArrayProg	Array_collate_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_collate_v	App	ast
 ArrayProg	Array_collate_v	Con	ast
@@ -401,6 +408,7 @@ ArrayProg	Array_collate_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_collate_v_def	Var	ast
 ArrayProg	Array_collate_v_def	amp	=int_of_num
 ArrayProg	Array_collate_v_def	empty_env	ml_prog
+ArrayProg	Array_collate_v_def	numerals	=int
 ArrayProg	Array_collate_v_def	strlit	mlstring$implode
 ArrayProg	Array_copyVec_aux_v	App	ast
 ArrayProg	Array_copyVec_aux_v	Con	ast
@@ -423,6 +431,7 @@ ArrayProg	Array_copyVec_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_copyVec_aux_v_def	Var	ast
 ArrayProg	Array_copyVec_aux_v_def	amp	=int_of_num
 ArrayProg	Array_copyVec_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_copyVec_aux_v_def	numerals	=int
 ArrayProg	Array_copyVec_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_copyVec_v	App	ast
 ArrayProg	Array_copyVec_v	Fun	ast
@@ -441,6 +450,7 @@ ArrayProg	Array_copyVec_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_copyVec_v_def	Var	ast
 ArrayProg	Array_copyVec_v_def	amp	=int_of_num
 ArrayProg	Array_copyVec_v_def	empty_env	ml_prog
+ArrayProg	Array_copyVec_v_def	numerals	=int
 ArrayProg	Array_copyVec_v_def	strlit	mlstring$implode
 ArrayProg	Array_copy_aux_v	App	ast
 ArrayProg	Array_copy_aux_v	Con	ast
@@ -463,6 +473,7 @@ ArrayProg	Array_copy_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_copy_aux_v_def	Var	ast
 ArrayProg	Array_copy_aux_v_def	amp	=int_of_num
 ArrayProg	Array_copy_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_copy_aux_v_def	numerals	=int
 ArrayProg	Array_copy_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_copy_v	App	ast
 ArrayProg	Array_copy_v	Fun	ast
@@ -481,6 +492,7 @@ ArrayProg	Array_copy_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_copy_v_def	Var	ast
 ArrayProg	Array_copy_v_def	amp	=int_of_num
 ArrayProg	Array_copy_v_def	empty_env	ml_prog
+ArrayProg	Array_copy_v_def	numerals	=int
 ArrayProg	Array_copy_v_def	strlit	mlstring$implode
 ArrayProg	Array_exists_aux_v	App	ast
 ArrayProg	Array_exists_aux_v	Con	ast
@@ -503,6 +515,7 @@ ArrayProg	Array_exists_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_exists_aux_v_def	Var	ast
 ArrayProg	Array_exists_aux_v_def	amp	=int_of_num
 ArrayProg	Array_exists_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_exists_aux_v_def	numerals	=int
 ArrayProg	Array_exists_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_exists_v	App	ast
 ArrayProg	Array_exists_v	Fun	ast
@@ -521,6 +534,7 @@ ArrayProg	Array_exists_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_exists_v_def	Var	ast
 ArrayProg	Array_exists_v_def	amp	=int_of_num
 ArrayProg	Array_exists_v_def	empty_env	ml_prog
+ArrayProg	Array_exists_v_def	numerals	=int
 ArrayProg	Array_exists_v_def	strlit	mlstring$implode
 ArrayProg	Array_find_aux_v	App	ast
 ArrayProg	Array_find_aux_v	Con	ast
@@ -543,6 +557,7 @@ ArrayProg	Array_find_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_find_aux_v_def	Var	ast
 ArrayProg	Array_find_aux_v_def	amp	=int_of_num
 ArrayProg	Array_find_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_find_aux_v_def	numerals	=int
 ArrayProg	Array_find_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_find_v	App	ast
 ArrayProg	Array_find_v	Fun	ast
@@ -561,6 +576,7 @@ ArrayProg	Array_find_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_find_v_def	Var	ast
 ArrayProg	Array_find_v_def	amp	=int_of_num
 ArrayProg	Array_find_v_def	empty_env	ml_prog
+ArrayProg	Array_find_v_def	numerals	=int
 ArrayProg	Array_find_v_def	strlit	mlstring$implode
 ArrayProg	Array_findi_aux_v	App	ast
 ArrayProg	Array_findi_aux_v	Con	ast
@@ -583,6 +599,7 @@ ArrayProg	Array_findi_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_findi_aux_v_def	Var	ast
 ArrayProg	Array_findi_aux_v_def	amp	=int_of_num
 ArrayProg	Array_findi_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_findi_aux_v_def	numerals	=int
 ArrayProg	Array_findi_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_findi_v	App	ast
 ArrayProg	Array_findi_v	Fun	ast
@@ -601,6 +618,7 @@ ArrayProg	Array_findi_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_findi_v_def	Var	ast
 ArrayProg	Array_findi_v_def	amp	=int_of_num
 ArrayProg	Array_findi_v_def	empty_env	ml_prog
+ArrayProg	Array_findi_v_def	numerals	=int
 ArrayProg	Array_findi_v_def	strlit	mlstring$implode
 ArrayProg	Array_foldl_aux_v	App	ast
 ArrayProg	Array_foldl_aux_v	Fun	ast
@@ -621,6 +639,7 @@ ArrayProg	Array_foldl_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_foldl_aux_v_def	Var	ast
 ArrayProg	Array_foldl_aux_v_def	amp	=int_of_num
 ArrayProg	Array_foldl_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_foldl_aux_v_def	numerals	=int
 ArrayProg	Array_foldl_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_foldl_v	App	ast
 ArrayProg	Array_foldl_v	Fun	ast
@@ -639,6 +658,7 @@ ArrayProg	Array_foldl_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_foldl_v_def	Var	ast
 ArrayProg	Array_foldl_v_def	amp	=int_of_num
 ArrayProg	Array_foldl_v_def	empty_env	ml_prog
+ArrayProg	Array_foldl_v_def	numerals	=int
 ArrayProg	Array_foldl_v_def	strlit	mlstring$implode
 ArrayProg	Array_foldli_aux_v	App	ast
 ArrayProg	Array_foldli_aux_v	Fun	ast
@@ -659,6 +679,7 @@ ArrayProg	Array_foldli_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_foldli_aux_v_def	Var	ast
 ArrayProg	Array_foldli_aux_v_def	amp	=int_of_num
 ArrayProg	Array_foldli_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_foldli_aux_v_def	numerals	=int
 ArrayProg	Array_foldli_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_foldli_v	App	ast
 ArrayProg	Array_foldli_v	Fun	ast
@@ -677,6 +698,7 @@ ArrayProg	Array_foldli_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_foldli_v_def	Var	ast
 ArrayProg	Array_foldli_v_def	amp	=int_of_num
 ArrayProg	Array_foldli_v_def	empty_env	ml_prog
+ArrayProg	Array_foldli_v_def	numerals	=int
 ArrayProg	Array_foldli_v_def	strlit	mlstring$implode
 ArrayProg	Array_foldr_aux_v	App	ast
 ArrayProg	Array_foldr_aux_v	Fun	ast
@@ -697,6 +719,7 @@ ArrayProg	Array_foldr_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_foldr_aux_v_def	Var	ast
 ArrayProg	Array_foldr_aux_v_def	amp	=int_of_num
 ArrayProg	Array_foldr_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_foldr_aux_v_def	numerals	=int
 ArrayProg	Array_foldr_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_foldr_v	App	ast
 ArrayProg	Array_foldr_v	Fun	ast
@@ -731,6 +754,7 @@ ArrayProg	Array_foldri_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_foldri_aux_v_def	Var	ast
 ArrayProg	Array_foldri_aux_v_def	amp	=int_of_num
 ArrayProg	Array_foldri_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_foldri_aux_v_def	numerals	=int
 ArrayProg	Array_foldri_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_foldri_v	App	ast
 ArrayProg	Array_foldri_v	Fun	ast
@@ -771,6 +795,7 @@ ArrayProg	Array_fromList_v_def	Pvar	ast
 ArrayProg	Array_fromList_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_fromList_v_def	Var	ast
 ArrayProg	Array_fromList_v_def	amp	=int_of_num
+ArrayProg	Array_fromList_v_def	numerals	=int
 ArrayProg	Array_fromList_v_def	strlit	mlstring$implode
 ArrayProg	Array_length_v	App	ast
 ArrayProg	Array_length_v	Closure	semanticPrimitives
@@ -815,6 +840,7 @@ ArrayProg	Array_modify_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_modify_aux_v_def	Var	ast
 ArrayProg	Array_modify_aux_v_def	amp	=int_of_num
 ArrayProg	Array_modify_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_modify_aux_v_def	numerals	=int
 ArrayProg	Array_modify_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_modify_v	App	ast
 ArrayProg	Array_modify_v	Fun	ast
@@ -833,6 +859,7 @@ ArrayProg	Array_modify_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_modify_v_def	Var	ast
 ArrayProg	Array_modify_v_def	amp	=int_of_num
 ArrayProg	Array_modify_v_def	empty_env	ml_prog
+ArrayProg	Array_modify_v_def	numerals	=int
 ArrayProg	Array_modify_v_def	strlit	mlstring$implode
 ArrayProg	Array_modifyi_aux_v	App	ast
 ArrayProg	Array_modifyi_aux_v	Con	ast
@@ -855,6 +882,7 @@ ArrayProg	Array_modifyi_aux_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_modifyi_aux_v_def	Var	ast
 ArrayProg	Array_modifyi_aux_v_def	amp	=int_of_num
 ArrayProg	Array_modifyi_aux_v_def	empty_env	ml_prog
+ArrayProg	Array_modifyi_aux_v_def	numerals	=int
 ArrayProg	Array_modifyi_aux_v_def	strlit	mlstring$implode
 ArrayProg	Array_modifyi_v	App	ast
 ArrayProg	Array_modifyi_v	Fun	ast
@@ -873,6 +901,7 @@ ArrayProg	Array_modifyi_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_modifyi_v_def	Var	ast
 ArrayProg	Array_modifyi_v_def	amp	=int_of_num
 ArrayProg	Array_modifyi_v_def	empty_env	ml_prog
+ArrayProg	Array_modifyi_v_def	numerals	=int
 ArrayProg	Array_modifyi_v_def	strlit	mlstring$implode
 ArrayProg	Array_sub_v	App	ast
 ArrayProg	Array_sub_v	Closure	semanticPrimitives
@@ -905,6 +934,7 @@ ArrayProg	Array_tabulate_v_def	Lit	ast
 ArrayProg	Array_tabulate_v_def	Recclosure	semanticPrimitives
 ArrayProg	Array_tabulate_v_def	Var	ast
 ArrayProg	Array_tabulate_v_def	amp	=int_of_num
+ArrayProg	Array_tabulate_v_def	numerals	=int
 ArrayProg	Array_tabulate_v_def	strlit	mlstring$implode
 ArrayProg	Array_updateResize_v	App	ast
 ArrayProg	Array_updateResize_v	Closure	semanticPrimitives
@@ -925,6 +955,7 @@ ArrayProg	Array_updateResize_v_def	Lit	ast
 ArrayProg	Array_updateResize_v_def	Pany	ast
 ArrayProg	Array_updateResize_v_def	Var	ast
 ArrayProg	Array_updateResize_v_def	amp	=int_of_num
+ArrayProg	Array_updateResize_v_def	numerals	=int
 ArrayProg	Array_updateResize_v_def	strlit	mlstring$implode
 ArrayProg	Array_update_v	App	ast
 ArrayProg	Array_update_v	Closure	semanticPrimitives
@@ -1314,6 +1345,7 @@ CharProg	isdigit_v_def	Lit	ast
 CharProg	isdigit_v_def	Test	ast
 CharProg	isdigit_v_def	Var	ast
 CharProg	isdigit_v_def	amp	=int_of_num
+CharProg	isdigit_v_def	numerals	=int
 CharProg	isdigit_v_def	strlit	mlstring$implode
 CharProg	islower_v	App	ast
 CharProg	islower_v	CharT	ast
@@ -1332,6 +1364,7 @@ CharProg	islower_v_def	Lit	ast
 CharProg	islower_v_def	Test	ast
 CharProg	islower_v_def	Var	ast
 CharProg	islower_v_def	amp	=int_of_num
+CharProg	islower_v_def	numerals	=int
 CharProg	islower_v_def	strlit	mlstring$implode
 CharProg	isspace_v	App	ast
 CharProg	isspace_v	CharT	ast
@@ -1352,6 +1385,7 @@ CharProg	isspace_v_def	Lit	ast
 CharProg	isspace_v_def	Test	ast
 CharProg	isspace_v_def	Var	ast
 CharProg	isspace_v_def	amp	=int_of_num
+CharProg	isspace_v_def	numerals	=int
 CharProg	isspace_v_def	strlit	mlstring$implode
 CharProg	isupper_v	App	ast
 CharProg	isupper_v	CharT	ast
@@ -1370,6 +1404,7 @@ CharProg	isupper_v_def	Lit	ast
 CharProg	isupper_v_def	Test	ast
 CharProg	isupper_v_def	Var	ast
 CharProg	isupper_v_def	amp	=int_of_num
+CharProg	isupper_v_def	numerals	=int
 CharProg	isupper_v_def	strlit	mlstring$implode
 CharProg	nsLookup_CharProg_env_0_pfun_eqs	fld_c	semanticPrimitives$sem_env
 CharProg	nsLookup_CharProg_env_0_pfun_eqs	fld_v	semanticPrimitives$sem_env
@@ -1507,6 +1542,7 @@ CommandLineProg	CommandLine_cline_v_def	Recclosure	semanticPrimitives
 CommandLineProg	CommandLine_cline_v_def	Var	ast
 CommandLineProg	CommandLine_cline_v_def	amp	=int_of_num
 CommandLineProg	CommandLine_cline_v_def	empty_env	ml_prog
+CommandLineProg	CommandLine_cline_v_def	numerals	=int
 CommandLineProg	CommandLine_cline_v_def	strlit	mlstring$implode
 CommandLineProg	CommandLine_cloop_v	App	ast
 CommandLineProg	CommandLine_cloop_v	Con	ast
@@ -1531,6 +1567,7 @@ CommandLineProg	CommandLine_cloop_v_def	Recclosure	semanticPrimitives
 CommandLineProg	CommandLine_cloop_v_def	Var	ast
 CommandLineProg	CommandLine_cloop_v_def	amp	=int_of_num
 CommandLineProg	CommandLine_cloop_v_def	empty_env	ml_prog
+CommandLineProg	CommandLine_cloop_v_def	numerals	=int
 CommandLineProg	CommandLine_cloop_v_def	strlit	mlstring$implode
 CommandLineProg	CommandLine_name_v	App	ast
 CommandLineProg	CommandLine_name_v	Let	ast
@@ -1559,6 +1596,7 @@ CommandLineProg	CommandLine_read16bit_v_def	Recclosure	semanticPrimitives
 CommandLineProg	CommandLine_read16bit_v_def	Var	ast
 CommandLineProg	CommandLine_read16bit_v_def	amp	=int_of_num
 CommandLineProg	CommandLine_read16bit_v_def	empty_env	ml_prog
+CommandLineProg	CommandLine_read16bit_v_def	numerals	=int
 CommandLineProg	CommandLine_read16bit_v_def	strlit	mlstring$implode
 CommandLineProg	CommandLine_write16bit_v	App	ast
 CommandLineProg	CommandLine_write16bit_v	Fun	ast
@@ -1577,6 +1615,7 @@ CommandLineProg	CommandLine_write16bit_v_def	Recclosure	semanticPrimitives
 CommandLineProg	CommandLine_write16bit_v_def	Var	ast
 CommandLineProg	CommandLine_write16bit_v_def	amp	=int_of_num
 CommandLineProg	CommandLine_write16bit_v_def	empty_env	ml_prog
+CommandLineProg	CommandLine_write16bit_v_def	numerals	=int
 CommandLineProg	CommandLine_write16bit_v_def	strlit	mlstring$implode
 CommandLineProg	nsLookup_CommandLineProg_env_0_pfun_eqs	fld_c	semanticPrimitives$sem_env
 CommandLineProg	nsLookup_CommandLineProg_env_0_pfun_eqs	fld_v	semanticPrimitives$sem_env
@@ -1935,6 +1974,7 @@ DoubleProg	Double_exp_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_exp_v_def	Var	ast
 DoubleProg	Double_exp_v_def	amp	=int_of_num
 DoubleProg	Double_exp_v_def	empty_env	ml_prog
+DoubleProg	Double_exp_v_def	numerals	=int
 DoubleProg	Double_exp_v_def	strlit	mlstring$implode
 DoubleProg	Double_floor_v	App	ast
 DoubleProg	Double_floor_v	FFI	ast
@@ -1953,6 +1993,7 @@ DoubleProg	Double_floor_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_floor_v_def	Var	ast
 DoubleProg	Double_floor_v_def	amp	=int_of_num
 DoubleProg	Double_floor_v_def	empty_env	ml_prog
+DoubleProg	Double_floor_v_def	numerals	=int
 DoubleProg	Double_floor_v_def	strlit	mlstring$implode
 DoubleProg	Double_fma_v	App	ast
 DoubleProg	Double_fma_v	Arith	ast
@@ -1985,6 +2026,7 @@ DoubleProg	Double_fromInt_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_fromInt_v_def	Var	ast
 DoubleProg	Double_fromInt_v_def	amp	=int_of_num
 DoubleProg	Double_fromInt_v_def	empty_env	ml_prog
+DoubleProg	Double_fromInt_v_def	numerals	=int
 DoubleProg	Double_fromInt_v_def	strlit	mlstring$implode
 DoubleProg	Double_fromString_v	App	ast
 DoubleProg	Double_fromString_v	Con	ast
@@ -2007,6 +2049,7 @@ DoubleProg	Double_fromString_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_fromString_v_def	Var	ast
 DoubleProg	Double_fromString_v_def	amp	=int_of_num
 DoubleProg	Double_fromString_v_def	empty_env	ml_prog
+DoubleProg	Double_fromString_v_def	numerals	=int
 DoubleProg	Double_fromString_v_def	strlit	mlstring$implode
 DoubleProg	Double_fromWord_v	App	ast
 DoubleProg	Double_fromWord_v	Closure	semanticPrimitives
@@ -2039,6 +2082,7 @@ DoubleProg	Double_ln_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_ln_v_def	Var	ast
 DoubleProg	Double_ln_v_def	amp	=int_of_num
 DoubleProg	Double_ln_v_def	empty_env	ml_prog
+DoubleProg	Double_ln_v_def	numerals	=int
 DoubleProg	Double_ln_v_def	strlit	mlstring$implode
 DoubleProg	Double_pow_v	App	ast
 DoubleProg	Double_pow_v	FFI	ast
@@ -2059,6 +2103,7 @@ DoubleProg	Double_pow_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_pow_v_def	Var	ast
 DoubleProg	Double_pow_v_def	amp	=int_of_num
 DoubleProg	Double_pow_v_def	empty_env	ml_prog
+DoubleProg	Double_pow_v_def	numerals	=int
 DoubleProg	Double_pow_v_def	strlit	mlstring$implode
 DoubleProg	Double_pp_double_v	App	ast
 DoubleProg	Double_pp_double_v	Closure	semanticPrimitives
@@ -2085,6 +2130,7 @@ DoubleProg	Double_read_bytes_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_read_bytes_v_def	Var	ast
 DoubleProg	Double_read_bytes_v_def	amp	=int_of_num
 DoubleProg	Double_read_bytes_v_def	empty_env	ml_prog
+DoubleProg	Double_read_bytes_v_def	numerals	=int
 DoubleProg	Double_read_bytes_v_def	strlit	mlstring$implode
 DoubleProg	Double_toInt_v	App	ast
 DoubleProg	Double_toInt_v	FFI	ast
@@ -2103,6 +2149,7 @@ DoubleProg	Double_toInt_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_toInt_v_def	Var	ast
 DoubleProg	Double_toInt_v_def	amp	=int_of_num
 DoubleProg	Double_toInt_v_def	empty_env	ml_prog
+DoubleProg	Double_toInt_v_def	numerals	=int
 DoubleProg	Double_toInt_v_def	strlit	mlstring$implode
 DoubleProg	Double_toString_v	App	ast
 DoubleProg	Double_toString_v	FFI	ast
@@ -2121,6 +2168,7 @@ DoubleProg	Double_toString_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_toString_v_def	Var	ast
 DoubleProg	Double_toString_v_def	amp	=int_of_num
 DoubleProg	Double_toString_v_def	empty_env	ml_prog
+DoubleProg	Double_toString_v_def	numerals	=int
 DoubleProg	Double_toString_v_def	strlit	mlstring$implode
 DoubleProg	Double_toWord_v	App	ast
 DoubleProg	Double_toWord_v	Closure	semanticPrimitives
@@ -2155,6 +2203,7 @@ DoubleProg	Double_write_bytes_v_def	Recclosure	semanticPrimitives
 DoubleProg	Double_write_bytes_v_def	Var	ast
 DoubleProg	Double_write_bytes_v_def	amp	=int_of_num
 DoubleProg	Double_write_bytes_v_def	empty_env	ml_prog
+DoubleProg	Double_write_bytes_v_def	numerals	=int
 DoubleProg	Double_write_bytes_v_def	strlit	mlstring$implode
 DoubleProg	abs_sub_lemma	amp	=real_of_num
 DoubleProg	byte_0_v	App	ast
@@ -3066,6 +3115,7 @@ HashtableProg	Hashtable_clear_v_def	Recclosure	semanticPrimitives
 HashtableProg	Hashtable_clear_v_def	Var	ast
 HashtableProg	Hashtable_clear_v_def	amp	=int_of_num
 HashtableProg	Hashtable_clear_v_def	empty_env	ml_prog
+HashtableProg	Hashtable_clear_v_def	numerals	=int
 HashtableProg	Hashtable_clear_v_def	strlit	mlstring$implode
 HashtableProg	Hashtable_delete_v	App	ast
 HashtableProg	Hashtable_delete_v	Con	ast
@@ -3096,6 +3146,7 @@ HashtableProg	Hashtable_delete_v_def	Recclosure	semanticPrimitives
 HashtableProg	Hashtable_delete_v_def	Var	ast
 HashtableProg	Hashtable_delete_v_def	amp	=int_of_num
 HashtableProg	Hashtable_delete_v_def	empty_env	ml_prog
+HashtableProg	Hashtable_delete_v_def	numerals	=int
 HashtableProg	Hashtable_delete_v_def	strlit	mlstring$implode
 HashtableProg	Hashtable_doubleCapacity_v	App	ast
 HashtableProg	Hashtable_doubleCapacity_v	Let	ast
@@ -3120,6 +3171,7 @@ HashtableProg	Hashtable_doubleCapacity_v_def	Recclosure	semanticPrimitives
 HashtableProg	Hashtable_doubleCapacity_v_def	Var	ast
 HashtableProg	Hashtable_doubleCapacity_v_def	amp	=int_of_num
 HashtableProg	Hashtable_doubleCapacity_v_def	empty_env	ml_prog
+HashtableProg	Hashtable_doubleCapacity_v_def	numerals	=int
 HashtableProg	Hashtable_doubleCapacity_v_def	strlit	mlstring$implode
 HashtableProg	Hashtable_empty_v	App	ast
 HashtableProg	Hashtable_empty_v	Con	ast
@@ -3142,6 +3194,7 @@ HashtableProg	Hashtable_empty_v_def	Recclosure	semanticPrimitives
 HashtableProg	Hashtable_empty_v_def	Var	ast
 HashtableProg	Hashtable_empty_v_def	amp	=int_of_num
 HashtableProg	Hashtable_empty_v_def	empty_env	ml_prog
+HashtableProg	Hashtable_empty_v_def	numerals	=int
 HashtableProg	Hashtable_empty_v_def	strlit	mlstring$implode
 HashtableProg	Hashtable_initBuckets_v	App	ast
 HashtableProg	Hashtable_initBuckets_v	Fun	ast
@@ -3204,6 +3257,7 @@ HashtableProg	Hashtable_insert_v_def	Recclosure	semanticPrimitives
 HashtableProg	Hashtable_insert_v_def	Var	ast
 HashtableProg	Hashtable_insert_v_def	amp	=int_of_num
 HashtableProg	Hashtable_insert_v_def	empty_env	ml_prog
+HashtableProg	Hashtable_insert_v_def	numerals	=int
 HashtableProg	Hashtable_insert_v_def	strlit	mlstring$implode
 HashtableProg	Hashtable_lookup_v	App	ast
 HashtableProg	Hashtable_lookup_v	Fun	ast
@@ -3268,6 +3322,7 @@ HashtableProg	Hashtable_staticInsert_v_def	Recclosure	semanticPrimitives
 HashtableProg	Hashtable_staticInsert_v_def	Var	ast
 HashtableProg	Hashtable_staticInsert_v_def	amp	=int_of_num
 HashtableProg	Hashtable_staticInsert_v_def	empty_env	ml_prog
+HashtableProg	Hashtable_staticInsert_v_def	numerals	=int
 HashtableProg	Hashtable_staticInsert_v_def	strlit	mlstring$implode
 HashtableProg	Hashtable_toAscList_v	App	ast
 HashtableProg	Hashtable_toAscList_v	Let	ast
@@ -3537,6 +3592,7 @@ IntProg	fromchar_unsafe_v_def	Test	ast
 IntProg	fromchar_unsafe_v_def	Var	ast
 IntProg	fromchar_unsafe_v_def	amp	=int_of_num
 IntProg	fromchar_unsafe_v_def	empty_env	ml_prog
+IntProg	fromchar_unsafe_v_def	numerals	=int
 IntProg	fromchar_unsafe_v_def	strlit	mlstring$implode
 IntProg	fromchar_v	App	ast
 IntProg	fromchar_v	Arith	ast
@@ -3565,6 +3621,7 @@ IntProg	fromchar_v_def	Sub	ast
 IntProg	fromchar_v_def	Test	ast
 IntProg	fromchar_v_def	Var	ast
 IntProg	fromchar_v_def	amp	=int_of_num
+IntProg	fromchar_v_def	numerals	=int
 IntProg	fromchar_v_def	strlit	mlstring$implode
 IntProg	fromchars_range_unsafe_v	Add	ast
 IntProg	fromchars_range_unsafe_v	App	ast
@@ -3595,6 +3652,7 @@ IntProg	fromchars_range_unsafe_v_def	Sub	ast
 IntProg	fromchars_range_unsafe_v_def	Test	ast
 IntProg	fromchars_range_unsafe_v_def	Var	ast
 IntProg	fromchars_range_unsafe_v_def	amp	=int_of_num
+IntProg	fromchars_range_unsafe_v_def	numerals	=int
 IntProg	fromchars_range_unsafe_v_def	strlit	mlstring$implode
 IntProg	fromchars_range_unsafe_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 IntProg	fromchars_range_unsafe_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -3631,6 +3689,7 @@ IntProg	fromchars_range_v_def	Sub	ast
 IntProg	fromchars_range_v_def	Test	ast
 IntProg	fromchars_range_v_def	Var	ast
 IntProg	fromchars_range_v_def	amp	=int_of_num
+IntProg	fromchars_range_v_def	numerals	=int
 IntProg	fromchars_range_v_def	strlit	mlstring$implode
 IntProg	fromchars_range_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 IntProg	fromchars_range_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -3667,6 +3726,7 @@ IntProg	fromchars_unsafe_v_def	Sub	ast
 IntProg	fromchars_unsafe_v_def	Test	ast
 IntProg	fromchars_unsafe_v_def	Var	ast
 IntProg	fromchars_unsafe_v_def	amp	=int_of_num
+IntProg	fromchars_unsafe_v_def	numerals	=int
 IntProg	fromchars_unsafe_v_def	strlit	mlstring$implode
 IntProg	fromchars_unsafe_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 IntProg	fromchars_unsafe_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -3703,6 +3763,7 @@ IntProg	fromchars_v_def	Sub	ast
 IntProg	fromchars_v_def	Test	ast
 IntProg	fromchars_v_def	Var	ast
 IntProg	fromchars_v_def	amp	=int_of_num
+IntProg	fromchars_v_def	numerals	=int
 IntProg	fromchars_v_def	strlit	mlstring$implode
 IntProg	fromchars_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 IntProg	fromchars_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -3731,6 +3792,7 @@ IntProg	fromnatstring_v_def	Pvar	ast
 IntProg	fromnatstring_v_def	Test	ast
 IntProg	fromnatstring_v_def	Var	ast
 IntProg	fromnatstring_v_def	amp	=int_of_num
+IntProg	fromnatstring_v_def	numerals	=int
 IntProg	fromnatstring_v_def	strlit	mlstring$implode
 IntProg	fromnatstring_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 IntProg	fromnatstring_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -3759,6 +3821,7 @@ IntProg	fromstring_unsafe_v_def	Sub	ast
 IntProg	fromstring_unsafe_v_def	Test	ast
 IntProg	fromstring_unsafe_v_def	Var	ast
 IntProg	fromstring_unsafe_v_def	amp	=int_of_num
+IntProg	fromstring_unsafe_v_def	numerals	=int
 IntProg	fromstring_unsafe_v_def	strlit	mlstring$implode
 IntProg	fromstring_unsafe_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 IntProg	fromstring_unsafe_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -3795,6 +3858,7 @@ IntProg	fromstring_v_def	Var	ast
 IntProg	fromstring_v_def	amp	=int_of_num
 IntProg	fromstring_v_def	empty_env	ml_prog
 IntProg	fromstring_v_def	fromstring_v	IntProg
+IntProg	fromstring_v_def	numerals	=int
 IntProg	fromstring_v_def	strlit	mlstring$implode
 IntProg	fromstring_v_thm	fromString	mlint
 IntProg	fromstring_v_thm	fromstring_v	IntProg
@@ -3821,6 +3885,7 @@ IntProg	int_cmp_v_def	strlit	mlstring$implode
 IntProg	int_cmp_v_thm	int_cmp	mlint
 IntProg	int_div_side	amp	=int_of_num
 IntProg	int_div_side_def	amp	=int_of_num
+IntProg	int_div_side_def	numerals	=int
 IntProg	int_div_v	App	ast
 IntProg	int_div_v	Arith	ast
 IntProg	int_div_v	Closure	semanticPrimitives
@@ -3838,6 +3903,7 @@ IntProg	int_div_v_def	IntT	ast
 IntProg	int_div_v_def	Var	ast
 IntProg	int_div_v_def	strlit	mlstring$implode
 IntProg	int_div_v_thm	amp	=int_of_num
+IntProg	int_div_v_thm	numerals	=int
 IntProg	int_gcd_v	App	ast
 IntProg	int_gcd_v	Arith	ast
 IntProg	int_gcd_v	Closure	semanticPrimitives
@@ -3865,6 +3931,7 @@ IntProg	int_gcd_v_def	Test	ast
 IntProg	int_gcd_v_def	Var	ast
 IntProg	int_gcd_v_def	amp	=int_of_num
 IntProg	int_gcd_v_def	empty_env	ml_prog
+IntProg	int_gcd_v_def	numerals	=int
 IntProg	int_gcd_v_def	strlit	mlstring$implode
 IntProg	int_ge_v	App	ast
 IntProg	int_ge_v	Closure	semanticPrimitives
@@ -3940,6 +4007,7 @@ IntProg	int_minus_v_def	Var	ast
 IntProg	int_minus_v_def	strlit	mlstring$implode
 IntProg	int_mod_side	amp	=int_of_num
 IntProg	int_mod_side_def	amp	=int_of_num
+IntProg	int_mod_side_def	numerals	=int
 IntProg	int_mod_v	App	ast
 IntProg	int_mod_v	Arith	ast
 IntProg	int_mod_v	Closure	semanticPrimitives
@@ -3957,6 +4025,7 @@ IntProg	int_mod_v_def	Mod	ast
 IntProg	int_mod_v_def	Var	ast
 IntProg	int_mod_v_def	strlit	mlstring$implode
 IntProg	int_mod_v_thm	amp	=int_of_num
+IntProg	int_mod_v_thm	numerals	=int
 IntProg	int_plus_v	Add	ast
 IntProg	int_plus_v	App	ast
 IntProg	int_plus_v	Arith	ast
@@ -4020,6 +4089,7 @@ IntProg	int_to_string_v_def	Test	ast
 IntProg	int_to_string_v_def	Var	ast
 IntProg	int_to_string_v_def	amp	=int_of_num
 IntProg	int_to_string_v_def	empty_env	ml_prog
+IntProg	int_to_string_v_def	numerals	=int
 IntProg	int_to_string_v_def	strlit	mlstring$implode
 IntProg	int_to_string_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 IntProg	int_to_string_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -4040,6 +4110,7 @@ IntProg	int_uminus_v_def	Lit	ast
 IntProg	int_uminus_v_def	Sub	ast
 IntProg	int_uminus_v_def	Var	ast
 IntProg	int_uminus_v_def	amp	=int_of_num
+IntProg	int_uminus_v_def	numerals	=int
 IntProg	int_uminus_v_def	strlit	mlstring$implode
 IntProg	nsLookup_IntProg_env_0_pfun_eqs	fld_c	semanticPrimitives$sem_env
 IntProg	nsLookup_IntProg_env_0_pfun_eqs	fld_v	semanticPrimitives$sem_env
@@ -4166,6 +4237,7 @@ IntProg	num_gcd_v_def	Test	ast
 IntProg	num_gcd_v_def	Var	ast
 IntProg	num_gcd_v_def	amp	=int_of_num
 IntProg	num_gcd_v_def	empty_env	ml_prog
+IntProg	num_gcd_v_def	numerals	=int
 IntProg	num_gcd_v_def	strlit	mlstring$implode
 IntProg	num_to_chars_v	Add	ast
 IntProg	num_to_chars_v	App	ast
@@ -4200,6 +4272,7 @@ IntProg	num_to_chars_v_def	Sub	ast
 IntProg	num_to_chars_v_def	Test	ast
 IntProg	num_to_chars_v_def	Var	ast
 IntProg	num_to_chars_v_def	amp	=int_of_num
+IntProg	num_to_chars_v_def	numerals	=int
 IntProg	num_to_chars_v_def	strlit	mlstring$implode
 IntProg	tochar_v	Add	ast
 IntProg	tochar_v	App	ast
@@ -4226,6 +4299,7 @@ IntProg	tochar_v_def	Sub	ast
 IntProg	tochar_v_def	Test	ast
 IntProg	tochar_v_def	Var	ast
 IntProg	tochar_v_def	amp	=int_of_num
+IntProg	tochar_v_def	numerals	=int
 IntProg	tochar_v_def	strlit	mlstring$implode
 IntProg	tostring_v	App	ast
 IntProg	tostring_v	Closure	semanticPrimitives
@@ -4659,6 +4733,7 @@ ListProg	aevery_aux_v_def	Recclosure	semanticPrimitives
 ListProg	aevery_aux_v_def	Test	ast
 ListProg	aevery_aux_v_def	Var	ast
 ListProg	aevery_aux_v_def	amp	=int_of_num
+ListProg	aevery_aux_v_def	numerals	=int
 ListProg	aevery_aux_v_def	strlit	mlstring$implode
 ListProg	aevery_v	App	ast
 ListProg	aevery_v	Closure	semanticPrimitives
@@ -4695,6 +4770,7 @@ ListProg	all_distinct_v_def	Recclosure	semanticPrimitives
 ListProg	all_distinct_v_def	Test	ast
 ListProg	all_distinct_v_def	Var	ast
 ListProg	all_distinct_v_def	amp	=int_of_num
+ListProg	all_distinct_v_def	numerals	=int
 ListProg	all_distinct_v_def	strlit	mlstring$implode
 ListProg	alookup_v	App	ast
 ListProg	alookup_v	Con	ast
@@ -4790,6 +4866,7 @@ ListProg	div2_v_def	IntT	ast
 ListProg	div2_v_def	Lit	ast
 ListProg	div2_v_def	Var	ast
 ListProg	div2_v_def	amp	=int_of_num
+ListProg	div2_v_def	numerals	=int
 ListProg	div2_v_def	strlit	mlstring$implode
 ListProg	drop_1_v	App	ast
 ListProg	drop_1_v	Arith	ast
@@ -4824,6 +4901,7 @@ ListProg	drop_1_v_def	Sub	ast
 ListProg	drop_1_v_def	Test	ast
 ListProg	drop_1_v_def	Var	ast
 ListProg	drop_1_v_def	amp	=int_of_num
+ListProg	drop_1_v_def	numerals	=int
 ListProg	drop_1_v_def	strlit	mlstring$implode
 ListProg	drop_v	App	ast
 ListProg	drop_v	Arith	ast
@@ -4858,6 +4936,7 @@ ListProg	drop_v_def	Sub	ast
 ListProg	drop_v_def	Test	ast
 ListProg	drop_v_def	Var	ast
 ListProg	drop_v_def	amp	=int_of_num
+ListProg	drop_v_def	numerals	=int
 ListProg	drop_v_def	strlit	mlstring$implode
 ListProg	dropuntil_v	App	ast
 ListProg	dropuntil_v	Con	ast
@@ -4902,6 +4981,7 @@ ListProg	every_v_def	Recclosure	semanticPrimitives
 ListProg	every_v_def	Test	ast
 ListProg	every_v_def	Var	ast
 ListProg	every_v_def	amp	=int_of_num
+ListProg	every_v_def	numerals	=int
 ListProg	every_v_def	strlit	mlstring$implode
 ListProg	exists_v	App	ast
 ListProg	exists_v	Fun	ast
@@ -4926,6 +5006,7 @@ ListProg	exists_v_def	Recclosure	semanticPrimitives
 ListProg	exists_v_def	Test	ast
 ListProg	exists_v_def	Var	ast
 ListProg	exists_v_def	amp	=int_of_num
+ListProg	exists_v_def	numerals	=int
 ListProg	exists_v_def	strlit	mlstring$implode
 ListProg	filter_rev'_v	App	ast
 ListProg	filter_rev'_v	Con	ast
@@ -5092,6 +5173,7 @@ ListProg	foldli_aux_v_def	Var	ast
 ListProg	foldli_aux_v_def	amp	=int_of_num
 ListProg	foldli_aux_v_def	empty_env	ml_prog
 ListProg	foldli_aux_v_def	foldli_aux_v	ListProg
+ListProg	foldli_aux_v_def	numerals	=int
 ListProg	foldli_aux_v_def	strlit	mlstring$implode
 ListProg	foldli_aux_v_thm	foldli_aux	mllist
 ListProg	foldli_aux_v_thm	foldli_aux_v	ListProg
@@ -5110,6 +5192,7 @@ ListProg	foldli_v_def	Lit	ast
 ListProg	foldli_v_def	Var	ast
 ListProg	foldli_v_def	amp	=int_of_num
 ListProg	foldli_v_def	empty_env	ml_prog
+ListProg	foldli_v_def	numerals	=int
 ListProg	foldli_v_def	strlit	mlstring$implode
 ListProg	foldli_v_thm	foldli	mllist
 ListProg	foldr_v	App	ast
@@ -5153,6 +5236,7 @@ ListProg	foldri_v_def	Pvar	ast
 ListProg	foldri_v_def	Recclosure	semanticPrimitives
 ListProg	foldri_v_def	Var	ast
 ListProg	foldri_v_def	amp	=int_of_num
+ListProg	foldri_v_def	numerals	=int
 ListProg	foldri_v_def	strlit	mlstring$implode
 ListProg	front_v	App	ast
 ListProg	front_v	Con	ast
@@ -5201,6 +5285,7 @@ ListProg	genlist_aux_v_def	Test	ast
 ListProg	genlist_aux_v_def	Var	ast
 ListProg	genlist_aux_v_def	amp	=int_of_num
 ListProg	genlist_aux_v_def	empty_env	ml_prog
+ListProg	genlist_aux_v_def	numerals	=int
 ListProg	genlist_aux_v_def	strlit	mlstring$implode
 ListProg	genlist_v	App	ast
 ListProg	genlist_v	Closure	semanticPrimitives
@@ -5289,6 +5374,7 @@ ListProg	isprefix_v_def	Test	ast
 ListProg	isprefix_v_def	Var	ast
 ListProg	isprefix_v_def	amp	=int_of_num
 ListProg	isprefix_v_def	isprefix_v	ListProg
+ListProg	isprefix_v_def	numerals	=int
 ListProg	isprefix_v_def	strlit	mlstring$implode
 ListProg	isprefix_v_thm	isprefix_v	ListProg
 ListProg	last_v	App	ast
@@ -5338,6 +5424,7 @@ ListProg	length_aux_v_def	Recclosure	semanticPrimitives
 ListProg	length_aux_v_def	Var	ast
 ListProg	length_aux_v_def	amp	=int_of_num
 ListProg	length_aux_v_def	empty_env	ml_prog
+ListProg	length_aux_v_def	numerals	=int
 ListProg	length_aux_v_def	strlit	mlstring$implode
 ListProg	length_v	App	ast
 ListProg	length_v	Closure	semanticPrimitives
@@ -5352,6 +5439,7 @@ ListProg	length_v_def	Lit	ast
 ListProg	length_v_def	Var	ast
 ListProg	length_v_def	amp	=int_of_num
 ListProg	length_v_def	empty_env	ml_prog
+ListProg	length_v_def	numerals	=int
 ListProg	length_v_def	strlit	mlstring$implode
 ListProg	list_append_v	App	ast
 ListProg	list_append_v	Closure	semanticPrimitives
@@ -5434,6 +5522,7 @@ ListProg	lupdate_v_def	Sub	ast
 ListProg	lupdate_v_def	Test	ast
 ListProg	lupdate_v_def	Var	ast
 ListProg	lupdate_v_def	amp	=int_of_num
+ListProg	lupdate_v_def	numerals	=int
 ListProg	lupdate_v_def	strlit	mlstring$implode
 ListProg	map_1_v	App	ast
 ListProg	map_1_v	Con	ast
@@ -5505,6 +5594,7 @@ ListProg	mapi_1_v_def	Var	ast
 ListProg	mapi_1_v_def	amp	=int_of_num
 ListProg	mapi_1_v_def	empty_env	ml_prog
 ListProg	mapi_1_v_def	mapi_1_v	ListProg
+ListProg	mapi_1_v_def	numerals	=int
 ListProg	mapi_1_v_def	strlit	mlstring$implode
 ListProg	mapi_1_v_thm	mapi_1_v	ListProg
 ListProg	mapi_v	Add	ast
@@ -5538,6 +5628,7 @@ ListProg	mapi_v_def	Recclosure	semanticPrimitives
 ListProg	mapi_v_def	Var	ast
 ListProg	mapi_v_def	amp	=int_of_num
 ListProg	mapi_v_def	empty_env	ml_prog
+ListProg	mapi_v_def	numerals	=int
 ListProg	mapi_v_def	strlit	mlstring$implode
 ListProg	mapi_v_thm	mapi	mllist
 ListProg	mappartial_v	App	ast
@@ -5585,6 +5676,7 @@ ListProg	member_v_def	Recclosure	semanticPrimitives
 ListProg	member_v_def	Test	ast
 ListProg	member_v_def	Var	ast
 ListProg	member_v_def	amp	=int_of_num
+ListProg	member_v_def	numerals	=int
 ListProg	member_v_def	strlit	mlstring$implode
 ListProg	merge_tail_v	App	ast
 ListProg	merge_tail_v	Arith	ast
@@ -5631,6 +5723,7 @@ ListProg	mergesort_tail_v_def	Lit	ast
 ListProg	mergesort_tail_v_def	Test	ast
 ListProg	mergesort_tail_v_def	Var	ast
 ListProg	mergesort_tail_v_def	amp	=int_of_num
+ListProg	mergesort_tail_v_def	numerals	=int
 ListProg	mergesort_tail_v_def	strlit	mlstring$implode
 ListProg	mergesortn_tail_v	App	ast
 ListProg	mergesortn_tail_v	Arith	ast
@@ -5669,6 +5762,7 @@ ListProg	mergesortn_tail_v_def	Sub	ast
 ListProg	mergesortn_tail_v_def	Test	ast
 ListProg	mergesortn_tail_v_def	Var	ast
 ListProg	mergesortn_tail_v_def	amp	=int_of_num
+ListProg	mergesortn_tail_v_def	numerals	=int
 ListProg	mergesortn_tail_v_def	strlit	mlstring$implode
 ListProg	nsLookup_ListProg_env_0_pfun_eqs	fld_c	semanticPrimitives$sem_env
 ListProg	nsLookup_ListProg_env_0_pfun_eqs	fld_v	semanticPrimitives$sem_env
@@ -5944,6 +6038,7 @@ ListProg	nth_v_def	Sub	ast
 ListProg	nth_v_def	Test	ast
 ListProg	nth_v_def	Var	ast
 ListProg	nth_v_def	amp	=int_of_num
+ListProg	nth_v_def	numerals	=int
 ListProg	nth_v_def	strlit	mlstring$implode
 ListProg	null_v	App	ast
 ListProg	null_v	Closure	semanticPrimitives
@@ -5968,6 +6063,7 @@ ListProg	null_v_def	Test	ast
 ListProg	null_v_def	Var	ast
 ListProg	null_v_def	amp	=int_of_num
 ListProg	null_v_def	empty_env	ml_prog
+ListProg	null_v_def	numerals	=int
 ListProg	null_v_def	strlit	mlstring$implode
 ListProg	pad_left_v	App	ast
 ListProg	pad_left_v	Arith	ast
@@ -5996,6 +6092,7 @@ ListProg	pad_left_v_def	Sub	ast
 ListProg	pad_left_v_def	Test	ast
 ListProg	pad_left_v_def	Var	ast
 ListProg	pad_left_v_def	amp	=int_of_num
+ListProg	pad_left_v_def	numerals	=int
 ListProg	pad_left_v_def	strlit	mlstring$implode
 ListProg	pad_right_v	App	ast
 ListProg	pad_right_v	Arith	ast
@@ -6024,6 +6121,7 @@ ListProg	pad_right_v_def	Sub	ast
 ListProg	pad_right_v_def	Test	ast
 ListProg	pad_right_v_def	Var	ast
 ListProg	pad_right_v_def	amp	=int_of_num
+ListProg	pad_right_v_def	numerals	=int
 ListProg	pad_right_v_def	strlit	mlstring$implode
 ListProg	partition_aux_v	App	ast
 ListProg	partition_aux_v	Con	ast
@@ -6214,6 +6312,7 @@ ListProg	splitatpki_v_def	Pvar	ast
 ListProg	splitatpki_v_def	Recclosure	semanticPrimitives
 ListProg	splitatpki_v_def	Var	ast
 ListProg	splitatpki_v_def	amp	=int_of_num
+ListProg	splitatpki_v_def	numerals	=int
 ListProg	splitatpki_v_def	strlit	mlstring$implode
 ListProg	splitp_v	App	ast
 ListProg	splitp_v	Con	ast
@@ -6260,6 +6359,7 @@ ListProg	sum_v_def	Pvar	ast
 ListProg	sum_v_def	Recclosure	semanticPrimitives
 ListProg	sum_v_def	Var	ast
 ListProg	sum_v_def	amp	=int_of_num
+ListProg	sum_v_def	numerals	=int
 ListProg	sum_v_def	strlit	mlstring$implode
 ListProg	tabulate_1_v	App	ast
 ListProg	tabulate_1_v	Closure	semanticPrimitives
@@ -6279,6 +6379,7 @@ ListProg	tabulate_1_v_def	Let	ast
 ListProg	tabulate_1_v_def	Lit	ast
 ListProg	tabulate_1_v_def	Var	ast
 ListProg	tabulate_1_v_def	amp	=int_of_num
+ListProg	tabulate_1_v_def	numerals	=int
 ListProg	tabulate_1_v_def	strlit	mlstring$implode
 ListProg	tabulate_1_v_def	tabulate_1_v	ListProg
 ListProg	tabulate_1_v_thm	tabulate	mllist
@@ -6311,6 +6412,7 @@ ListProg	tabulate_aux_v_def	Recclosure	semanticPrimitives
 ListProg	tabulate_aux_v_def	Test	ast
 ListProg	tabulate_aux_v_def	Var	ast
 ListProg	tabulate_aux_v_def	amp	=int_of_num
+ListProg	tabulate_aux_v_def	numerals	=int
 ListProg	tabulate_aux_v_def	strlit	mlstring$implode
 ListProg	tabulate_inv_spec	amp	=cond
 ListProg	tabulate_inv_spec	tabulate_1_v	ListProg
@@ -6347,6 +6449,7 @@ ListProg	take_v_def	Sub	ast
 ListProg	take_v_def	Test	ast
 ListProg	take_v_def	Var	ast
 ListProg	take_v_def	amp	=int_of_num
+ListProg	take_v_def	numerals	=int
 ListProg	take_v_def	strlit	mlstring$implode
 ListProg	takeuntil_v	App	ast
 ListProg	takeuntil_v	Con	ast
@@ -6973,6 +7076,7 @@ MapProg	balancel_v_def	Test	ast
 MapProg	balancel_v_def	Var	ast
 MapProg	balancel_v_def	amp	=int_of_num
 MapProg	balancel_v_def	balancel_v	MapProg
+MapProg	balancel_v_def	numerals	=int
 MapProg	balancel_v_def	strlit	mlstring$implode
 MapProg	balancel_v_thm	balancel_v	MapProg
 MapProg	balancer_v	Add	ast
@@ -7010,6 +7114,7 @@ MapProg	balancer_v_def	Test	ast
 MapProg	balancer_v_def	Var	ast
 MapProg	balancer_v_def	amp	=int_of_num
 MapProg	balancer_v_def	balancer_v	MapProg
+MapProg	balancer_v_def	numerals	=int
 MapProg	balancer_v_def	strlit	mlstring$implode
 MapProg	balancer_v_thm	balancer_v	MapProg
 MapProg	bin_v	Add	ast
@@ -7035,6 +7140,7 @@ MapProg	bin_v_def	Lit	ast
 MapProg	bin_v_def	Var	ast
 MapProg	bin_v_def	amp	=int_of_num
 MapProg	bin_v_def	bin_v	MapProg
+MapProg	bin_v_def	numerals	=int
 MapProg	bin_v_def	strlit	mlstring$implode
 MapProg	bin_v_thm	bin_v	MapProg
 MapProg	compare_1_v	App	ast
@@ -7214,6 +7320,7 @@ MapProg	every_1_v_def	Test	ast
 MapProg	every_1_v_def	Var	ast
 MapProg	every_1_v_def	amp	=int_of_num
 MapProg	every_1_v_def	every_1_v	MapProg
+MapProg	every_1_v_def	numerals	=int
 MapProg	every_1_v_def	strlit	mlstring$implode
 MapProg	every_1_v_thm	every	balanced_map
 MapProg	every_1_v_thm	every_1_v	MapProg
@@ -7264,6 +7371,7 @@ MapProg	exists_1_v_def	Test	ast
 MapProg	exists_1_v_def	Var	ast
 MapProg	exists_1_v_def	amp	=int_of_num
 MapProg	exists_1_v_def	exists_1_v	MapProg
+MapProg	exists_1_v_def	numerals	=int
 MapProg	exists_1_v_def	strlit	mlstring$implode
 MapProg	exists_1_v_thm	exists	mlmap
 MapProg	exists_1_v_thm	exists_1_v_0	MapProg
@@ -7961,6 +8069,7 @@ MapProg	member_1_v_def	Test	ast
 MapProg	member_1_v_def	Var	ast
 MapProg	member_1_v_def	amp	=int_of_num
 MapProg	member_1_v_def	member_1_v	MapProg
+MapProg	member_1_v_def	numerals	=int
 MapProg	member_1_v_def	strlit	mlstring$implode
 MapProg	member_1_v_thm	member	mlmap
 MapProg	member_1_v_thm	member_1_v_0	MapProg
@@ -8289,6 +8398,7 @@ MapProg	null_1_v_def	Test	ast
 MapProg	null_1_v_def	Var	ast
 MapProg	null_1_v_def	amp	=int_of_num
 MapProg	null_1_v_def	null_1_v	MapProg
+MapProg	null_1_v_def	numerals	=int
 MapProg	null_1_v_def	strlit	mlstring$implode
 MapProg	null_1_v_thm	null	mlmap
 MapProg	null_1_v_thm	null_1_v_0	MapProg
@@ -8326,6 +8436,7 @@ MapProg	singleton_v_def	Fun	ast
 MapProg	singleton_v_def	Lit	ast
 MapProg	singleton_v_def	Var	ast
 MapProg	singleton_v_def	amp	=int_of_num
+MapProg	singleton_v_def	numerals	=int
 MapProg	singleton_v_def	strlit	mlstring$implode
 MapProg	singleton_v_thm	singleton	balanced_map
 MapProg	size_1_v	Closure	semanticPrimitives
@@ -8364,6 +8475,7 @@ MapProg	size_1_v_def	Pvar	ast
 MapProg	size_1_v_def	Var	ast
 MapProg	size_1_v_def	amp	=int_of_num
 MapProg	size_1_v_def	empty_env	ml_prog
+MapProg	size_1_v_def	numerals	=int
 MapProg	size_1_v_def	size_1_v	MapProg
 MapProg	size_1_v_def	strlit	mlstring$implode
 MapProg	size_1_v_thm	size	mlmap
@@ -8417,6 +8529,7 @@ MapProg	submap'_v_def	Recclosure	semanticPrimitives
 MapProg	submap'_v_def	Test	ast
 MapProg	submap'_v_def	Var	ast
 MapProg	submap'_v_def	amp	=int_of_num
+MapProg	submap'_v_def	numerals	=int
 MapProg	submap'_v_def	strlit	mlstring$implode
 MapProg	submap'_v_def	submap'_v	MapProg
 MapProg	submap'_v_thm	submap'_v	MapProg
@@ -8683,6 +8796,7 @@ MarshallingProg	Marshalling_n2w2_v_def	Recclosure	semanticPrimitives
 MarshallingProg	Marshalling_n2w2_v_def	Var	ast
 MarshallingProg	Marshalling_n2w2_v_def	amp	=int_of_num
 MarshallingProg	Marshalling_n2w2_v_def	empty_env	ml_prog
+MarshallingProg	Marshalling_n2w2_v_def	numerals	=int
 MarshallingProg	Marshalling_n2w2_v_def	strlit	mlstring$implode
 MarshallingProg	Marshalling_w22n_v	App	ast
 MarshallingProg	Marshalling_w22n_v	Fun	ast
@@ -8699,6 +8813,7 @@ MarshallingProg	Marshalling_w22n_v_def	Lit	ast
 MarshallingProg	Marshalling_w22n_v_def	Recclosure	semanticPrimitives
 MarshallingProg	Marshalling_w22n_v_def	Var	ast
 MarshallingProg	Marshalling_w22n_v_def	amp	=int_of_num
+MarshallingProg	Marshalling_w22n_v_def	numerals	=int
 MarshallingProg	Marshalling_w22n_v_def	strlit	mlstring$implode
 MarshallingProg	WORD_n2w2_UNICITY_L	WORD8	ml_translator$WORD
 MarshallingProg	WORD_n2w8_UNICITY_L	WORD8	ml_translator$WORD
@@ -8856,6 +8971,7 @@ OptionProg	is_none_v_def	Pvar	ast
 OptionProg	is_none_v_def	Test	ast
 OptionProg	is_none_v_def	Var	ast
 OptionProg	is_none_v_def	amp	=int_of_num
+OptionProg	is_none_v_def	numerals	=int
 OptionProg	is_none_v_def	strlit	mlstring$implode
 OptionProg	is_some_v	App	ast
 OptionProg	is_some_v	Closure	semanticPrimitives
@@ -8878,6 +8994,7 @@ OptionProg	is_some_v_def	Pvar	ast
 OptionProg	is_some_v_def	Test	ast
 OptionProg	is_some_v_def	Var	ast
 OptionProg	is_some_v_def	amp	=int_of_num
+OptionProg	is_some_v_def	numerals	=int
 OptionProg	is_some_v_def	strlit	mlstring$implode
 OptionProg	mappartial_v	App	ast
 OptionProg	mappartial_v	Closure	semanticPrimitives
@@ -9283,6 +9400,7 @@ PrettyPrinterProg	escape_str_app_list_v_def	Recclosure	semanticPrimitives
 PrettyPrinterProg	escape_str_app_list_v_def	Sub	ast
 PrettyPrinterProg	escape_str_app_list_v_def	Var	ast
 PrettyPrinterProg	escape_str_app_list_v_def	amp	=int_of_num
+PrettyPrinterProg	escape_str_app_list_v_def	numerals	=int
 PrettyPrinterProg	escape_str_app_list_v_def	strlit	mlstring$implode
 PrettyPrinterProg	escape_str_app_list_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 PrettyPrinterProg	escape_str_app_list_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -9505,6 +9623,7 @@ PrettyPrinterProg	pp_bool_v_def	Lit	ast
 PrettyPrinterProg	pp_bool_v_def	Test	ast
 PrettyPrinterProg	pp_bool_v_def	Var	ast
 PrettyPrinterProg	pp_bool_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_bool_v_def	numerals	=int
 PrettyPrinterProg	pp_bool_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_char_v	App	ast
 PrettyPrinterProg	pp_char_v	Closure	semanticPrimitives
@@ -9529,6 +9648,7 @@ PrettyPrinterProg	pp_char_v_def	Pvar	ast
 PrettyPrinterProg	pp_char_v_def	Test	ast
 PrettyPrinterProg	pp_char_v_def	Var	ast
 PrettyPrinterProg	pp_char_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_char_v_def	numerals	=int
 PrettyPrinterProg	pp_char_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_contents_v	Closure	semanticPrimitives
 PrettyPrinterProg	pp_contents_v	Mat	ast
@@ -9583,6 +9703,7 @@ PrettyPrinterProg	pp_failure_message_v_def	Lit	ast
 PrettyPrinterProg	pp_failure_message_v_def	Test	ast
 PrettyPrinterProg	pp_failure_message_v_def	Var	ast
 PrettyPrinterProg	pp_failure_message_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_failure_message_v_def	numerals	=int
 PrettyPrinterProg	pp_failure_message_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_failure_message_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 PrettyPrinterProg	pp_failure_message_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -9613,6 +9734,7 @@ PrettyPrinterProg	pp_list_v_def	Lit	ast
 PrettyPrinterProg	pp_list_v_def	Test	ast
 PrettyPrinterProg	pp_list_v_def	Var	ast
 PrettyPrinterProg	pp_list_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_list_v_def	numerals	=int
 PrettyPrinterProg	pp_list_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_no_parens_v	App	ast
 PrettyPrinterProg	pp_no_parens_v	Closure	semanticPrimitives
@@ -9631,6 +9753,7 @@ PrettyPrinterProg	pp_no_parens_v_def	Lit	ast
 PrettyPrinterProg	pp_no_parens_v_def	Test	ast
 PrettyPrinterProg	pp_no_parens_v_def	Var	ast
 PrettyPrinterProg	pp_no_parens_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_no_parens_v_def	numerals	=int
 PrettyPrinterProg	pp_no_parens_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_option_v	App	ast
 PrettyPrinterProg	pp_option_v	Con	ast
@@ -9705,6 +9828,7 @@ PrettyPrinterProg	pp_paren_tuple_v_def	Lit	ast
 PrettyPrinterProg	pp_paren_tuple_v_def	Test	ast
 PrettyPrinterProg	pp_paren_tuple_v_def	Var	ast
 PrettyPrinterProg	pp_paren_tuple_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_paren_tuple_v_def	numerals	=int
 PrettyPrinterProg	pp_paren_tuple_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_pp_data_v	App	ast
 PrettyPrinterProg	pp_pp_data_v	Closure	semanticPrimitives
@@ -9753,6 +9877,7 @@ PrettyPrinterProg	pp_spaced_block_v_def	Lit	ast
 PrettyPrinterProg	pp_spaced_block_v_def	Test	ast
 PrettyPrinterProg	pp_spaced_block_v_def	Var	ast
 PrettyPrinterProg	pp_spaced_block_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_spaced_block_v_def	numerals	=int
 PrettyPrinterProg	pp_spaced_block_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_string_v	App	ast
 PrettyPrinterProg	pp_string_v	Closure	semanticPrimitives
@@ -9771,6 +9896,7 @@ PrettyPrinterProg	pp_string_v_def	Lit	ast
 PrettyPrinterProg	pp_string_v_def	Test	ast
 PrettyPrinterProg	pp_string_v_def	Var	ast
 PrettyPrinterProg	pp_string_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_string_v_def	numerals	=int
 PrettyPrinterProg	pp_string_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_string_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 PrettyPrinterProg	pp_string_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -9811,6 +9937,7 @@ PrettyPrinterProg	pp_token_v_def	Lit	ast
 PrettyPrinterProg	pp_token_v_def	Test	ast
 PrettyPrinterProg	pp_token_v_def	Var	ast
 PrettyPrinterProg	pp_token_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_token_v_def	numerals	=int
 PrettyPrinterProg	pp_token_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_token_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 PrettyPrinterProg	pp_token_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -9841,6 +9968,7 @@ PrettyPrinterProg	pp_unprintable_v_def	Lit	ast
 PrettyPrinterProg	pp_unprintable_v_def	Test	ast
 PrettyPrinterProg	pp_unprintable_v_def	Var	ast
 PrettyPrinterProg	pp_unprintable_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_unprintable_v_def	numerals	=int
 PrettyPrinterProg	pp_unprintable_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_unprintable_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 PrettyPrinterProg	pp_unprintable_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -9873,6 +10001,7 @@ PrettyPrinterProg	pp_val_eq_v_0_def	Lit	ast
 PrettyPrinterProg	pp_val_eq_v_0_def	Test	ast
 PrettyPrinterProg	pp_val_eq_v_0_def	Var	ast
 PrettyPrinterProg	pp_val_eq_v_0_def	amp	=int_of_num
+PrettyPrinterProg	pp_val_eq_v_0_def	numerals	=int
 PrettyPrinterProg	pp_val_eq_v_0_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_val_eq_v_def	App	ast
 PrettyPrinterProg	pp_val_eq_v_def	Closure	semanticPrimitives
@@ -9883,6 +10012,7 @@ PrettyPrinterProg	pp_val_eq_v_def	Lit	ast
 PrettyPrinterProg	pp_val_eq_v_def	Test	ast
 PrettyPrinterProg	pp_val_eq_v_def	Var	ast
 PrettyPrinterProg	pp_val_eq_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_val_eq_v_def	numerals	=int
 PrettyPrinterProg	pp_val_eq_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_val_eq_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 PrettyPrinterProg	pp_val_eq_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -9905,6 +10035,7 @@ PrettyPrinterProg	pp_val_hidden_type_v_def	Lit	ast
 PrettyPrinterProg	pp_val_hidden_type_v_def	Test	ast
 PrettyPrinterProg	pp_val_hidden_type_v_def	Var	ast
 PrettyPrinterProg	pp_val_hidden_type_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_val_hidden_type_v_def	numerals	=int
 PrettyPrinterProg	pp_val_hidden_type_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_val_hidden_type_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 PrettyPrinterProg	pp_val_hidden_type_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -9951,6 +10082,7 @@ PrettyPrinterProg	pp_word64_v_def	Var	ast
 PrettyPrinterProg	pp_word64_v_def	W64	ast
 PrettyPrinterProg	pp_word64_v_def	WordT	ast
 PrettyPrinterProg	pp_word64_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_word64_v_def	numerals	=int
 PrettyPrinterProg	pp_word64_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_word64_v_thm	WORD8	ml_translator$WORD
 PrettyPrinterProg	pp_word8_v	App	ast
@@ -9980,6 +10112,7 @@ PrettyPrinterProg	pp_word8_v_def	Test	ast
 PrettyPrinterProg	pp_word8_v_def	Var	ast
 PrettyPrinterProg	pp_word8_v_def	WordT	ast
 PrettyPrinterProg	pp_word8_v_def	amp	=int_of_num
+PrettyPrinterProg	pp_word8_v_def	numerals	=int
 PrettyPrinterProg	pp_word8_v_def	strlit	mlstring$implode
 PrettyPrinterProg	pp_word8_v_thm	WORD8	ml_translator$WORD
 PrettyPrinterProg	pp_word8array_v	App	ast
@@ -10040,11 +10173,13 @@ RatProg	Int_Num_ABS	Num	*lib*
 RatProg	Int_Num_ABS	amp	=int_of_num
 RatProg	Num_le	Num	*lib*
 RatProg	Num_le	amp	=int_of_num
+RatProg	Num_le	numerals	=int
 RatProg	RATIONAL_TYPE	strlit	mlstring$implode
 RatProg	RATIONAL_TYPE_def	strlit	mlstring$implode
 RatProg	RATIONAL_v	strlit	mlstring$implode
 RatProg	RATIONAL_v_def	strlit	mlstring$implode
 RatProg	RAT_INT_CEILING_compute	amp	=int_of_num
+RatProg	RAT_INT_CEILING_compute	numerals	=int
 RatProg	RAT_INT_FLOOR_compute	amp	=int_of_num
 RatProg	RAT_TYPE	Num	*lib*
 RatProg	RAT_TYPE_def	Num	*lib*
@@ -10195,6 +10330,7 @@ RatProg	div_gcd_v_def	Sub	ast
 RatProg	div_gcd_v_def	Test	ast
 RatProg	div_gcd_v_def	Var	ast
 RatProg	div_gcd_v_def	amp	=int_of_num
+RatProg	div_gcd_v_def	numerals	=int
 RatProg	div_gcd_v_def	strlit	mlstring$implode
 RatProg	gcd_RATND	Num	*lib*
 RatProg	nsLookup_RatProg_env_0_pfun_eqs	fld_c	semanticPrimitives$sem_env
@@ -10387,6 +10523,7 @@ RatProg	pair_floor_v_def	empty_env	ml_prog
 RatProg	pair_floor_v_def	strlit	mlstring$implode
 RatProg	pair_inv	amp	=int_of_num
 RatProg	pair_inv_def	amp	=int_of_num
+RatProg	pair_inv_def	numerals	=int
 RatProg	pair_inv_v	App	ast
 RatProg	pair_inv_v	Arith	ast
 RatProg	pair_inv_v	Closure	semanticPrimitives
@@ -10420,6 +10557,7 @@ RatProg	pair_inv_v_def	Test	ast
 RatProg	pair_inv_v_def	Var	ast
 RatProg	pair_inv_v_def	amp	=int_of_num
 RatProg	pair_inv_v_def	empty_env	ml_prog
+RatProg	pair_inv_v_def	numerals	=int
 RatProg	pair_inv_v_def	strlit	mlstring$implode
 RatProg	pair_is_int_v	App	ast
 RatProg	pair_is_int_v	Closure	semanticPrimitives
@@ -10446,6 +10584,7 @@ RatProg	pair_is_int_v_def	Test	ast
 RatProg	pair_is_int_v_def	Var	ast
 RatProg	pair_is_int_v_def	amp	=int_of_num
 RatProg	pair_is_int_v_def	empty_env	ml_prog
+RatProg	pair_is_int_v_def	numerals	=int
 RatProg	pair_is_int_v_def	strlit	mlstring$implode
 RatProg	pair_le	amp	=int_of_num
 RatProg	pair_le_def	amp	=int_of_num
@@ -10596,6 +10735,7 @@ RatProg	rat_ainv_v_def	Lit	ast
 RatProg	rat_ainv_v_def	Var	ast
 RatProg	rat_ainv_v_def	amp	=int_of_num
 RatProg	rat_ainv_v_def	empty_env	ml_prog
+RatProg	rat_ainv_v_def	numerals	=int
 RatProg	rat_ainv_v_def	strlit	mlstring$implode
 RatProg	rat_compare	Equal	ternaryComparisons$EQUAL
 RatProg	rat_compare	Greater	ternaryComparisons$GREATER
@@ -10662,6 +10802,7 @@ RatProg	rat_int_ceiling_v_def	Lit	ast
 RatProg	rat_int_ceiling_v_def	Var	ast
 RatProg	rat_int_ceiling_v_def	amp	=int_of_num
 RatProg	rat_int_ceiling_v_def	empty_env	ml_prog
+RatProg	rat_int_ceiling_v_def	numerals	=int
 RatProg	rat_int_ceiling_v_def	strlit	mlstring$implode
 RatProg	rat_max_v	App	ast
 RatProg	rat_max_v	Closure	semanticPrimitives
@@ -10705,6 +10846,7 @@ RatProg	rational_of_int_v_def	Lit	ast
 RatProg	rational_of_int_v_def	Var	ast
 RatProg	rational_of_int_v_def	amp	=int_of_num
 RatProg	rational_of_int_v_def	empty_env	ml_prog
+RatProg	rational_of_int_v_def	numerals	=int
 RatProg	rational_of_int_v_def	strlit	mlstring$implode
 RatProg	real_of_rat_eq_0	amp	=real_of_num
 RatProg	real_to_str_lemma	hol_int_toString	mlrat$toString
@@ -10744,6 +10886,7 @@ RatProg	tostring_v_def	Test	ast
 RatProg	tostring_v_def	Var	ast
 RatProg	tostring_v_def	amp	=int_of_num
 RatProg	tostring_v_def	empty_env	ml_prog
+RatProg	tostring_v_def	numerals	=int
 RatProg	tostring_v_def	strlit	mlstring$implode
 RatProg	tostring_v_def	tostring_v	RatProg
 RatProg	tostring_v_thm	hol_int_toString	mlrat$toString
@@ -10798,6 +10941,7 @@ RuntimeProg	Runtime_abort_v_def	Pcon	ast
 RuntimeProg	Runtime_abort_v_def	Recclosure	semanticPrimitives
 RuntimeProg	Runtime_abort_v_def	Var	ast
 RuntimeProg	Runtime_abort_v_def	amp	=int_of_num
+RuntimeProg	Runtime_abort_v_def	numerals	=int
 RuntimeProg	Runtime_abort_v_def	strlit	mlstring$implode
 RuntimeProg	Runtime_assert_v	App	ast
 RuntimeProg	Runtime_assert_v	Con	ast
@@ -10846,6 +10990,7 @@ RuntimeProg	Runtime_exit_v_def	Recclosure	semanticPrimitives
 RuntimeProg	Runtime_exit_v_def	Var	ast
 RuntimeProg	Runtime_exit_v_def	WordT	ast
 RuntimeProg	Runtime_exit_v_def	amp	=int_of_num
+RuntimeProg	Runtime_exit_v_def	numerals	=int
 RuntimeProg	Runtime_exit_v_def	strlit	mlstring$implode
 RuntimeProg	debugmsg_v	App	ast
 RuntimeProg	debugmsg_v	Closure	semanticPrimitives
@@ -10880,9 +11025,11 @@ RuntimeProg	fail_v_def	Mat	ast
 RuntimeProg	fail_v_def	Pcon	ast
 RuntimeProg	fail_v_def	Var	ast
 RuntimeProg	fail_v_def	amp	=int_of_num
+RuntimeProg	fail_v_def	numerals	=int
 RuntimeProg	fail_v_def	strlit	mlstring$implode
 RuntimeProg	fullGC	amp	=int_of_num
 RuntimeProg	fullGC_def	amp	=int_of_num
+RuntimeProg	fullGC_def	numerals	=int
 RuntimeProg	fullgc_v	App	ast
 RuntimeProg	fullgc_v	Closure	semanticPrimitives
 RuntimeProg	fullgc_v	ConfigGC	ast
@@ -10902,6 +11049,7 @@ RuntimeProg	fullgc_v_def	Pcon	ast
 RuntimeProg	fullgc_v_def	Var	ast
 RuntimeProg	fullgc_v_def	amp	=int_of_num
 RuntimeProg	fullgc_v_def	empty_env	ml_prog
+RuntimeProg	fullgc_v_def	numerals	=int
 RuntimeProg	fullgc_v_def	strlit	mlstring$implode
 RuntimeProg	nsLookup_RuntimeProg_env_0_pfun_eqs	fld_c	semanticPrimitives$sem_env
 RuntimeProg	nsLookup_RuntimeProg_env_0_pfun_eqs	fld_v	semanticPrimitives$sem_env
@@ -11414,6 +11562,7 @@ SetProg	balancel_v_def	Test	ast
 SetProg	balancel_v_def	Var	ast
 SetProg	balancel_v_def	amp	=int_of_num
 SetProg	balancel_v_def	balancel_v	SetProg
+SetProg	balancel_v_def	numerals	=int
 SetProg	balancel_v_def	strlit	mlstring$implode
 SetProg	balancel_v_thm	balancel_v	SetProg
 SetProg	balancer_v	Add	ast
@@ -11451,6 +11600,7 @@ SetProg	balancer_v_def	Test	ast
 SetProg	balancer_v_def	Var	ast
 SetProg	balancer_v_def	amp	=int_of_num
 SetProg	balancer_v_def	balancer_v	SetProg
+SetProg	balancer_v_def	numerals	=int
 SetProg	balancer_v_def	strlit	mlstring$implode
 SetProg	balancer_v_thm	balancer_v	SetProg
 SetProg	bin_v	Add	ast
@@ -11476,6 +11626,7 @@ SetProg	bin_v_def	Lit	ast
 SetProg	bin_v_def	Var	ast
 SetProg	bin_v_def	amp	=int_of_num
 SetProg	bin_v_def	bin_v	SetProg
+SetProg	bin_v_def	numerals	=int
 SetProg	bin_v_def	strlit	mlstring$implode
 SetProg	bin_v_thm	bin_v	SetProg
 SetProg	compare_1_v	App	ast
@@ -11653,6 +11804,7 @@ SetProg	every_1_v_def	Test	ast
 SetProg	every_1_v_def	Var	ast
 SetProg	every_1_v_def	amp	=int_of_num
 SetProg	every_1_v_def	every_1_v	SetProg
+SetProg	every_1_v_def	numerals	=int
 SetProg	every_1_v_def	strlit	mlstring$implode
 SetProg	every_1_v_thm	every	balanced_map
 SetProg	every_1_v_thm	every_1_v	SetProg
@@ -11703,6 +11855,7 @@ SetProg	exists_1_v_def	Test	ast
 SetProg	exists_1_v_def	Var	ast
 SetProg	exists_1_v_def	amp	=int_of_num
 SetProg	exists_1_v_def	exists_1_v	SetProg
+SetProg	exists_1_v_def	numerals	=int
 SetProg	exists_1_v_def	strlit	mlstring$implode
 SetProg	exists_1_v_thm	exists	mlset
 SetProg	exists_1_v_thm	exists_1_v_0	SetProg
@@ -12313,6 +12466,7 @@ SetProg	member_1_v_def	Test	ast
 SetProg	member_1_v_def	Var	ast
 SetProg	member_1_v_def	amp	=int_of_num
 SetProg	member_1_v_def	member_1_v	SetProg
+SetProg	member_1_v_def	numerals	=int
 SetProg	member_1_v_def	strlit	mlstring$implode
 SetProg	member_1_v_thm	member	mlset
 SetProg	member_1_v_thm	member_1_v_0	SetProg
@@ -12606,6 +12760,7 @@ SetProg	null_1_v_def	Test	ast
 SetProg	null_1_v_def	Var	ast
 SetProg	null_1_v_def	amp	=int_of_num
 SetProg	null_1_v_def	null_1_v	SetProg
+SetProg	null_1_v_def	numerals	=int
 SetProg	null_1_v_def	strlit	mlstring$implode
 SetProg	null_1_v_thm	null	mlset
 SetProg	null_1_v_thm	null_1_v_0	SetProg
@@ -12640,6 +12795,7 @@ SetProg	singleton_1_v_def	Fun	ast
 SetProg	singleton_1_v_def	Lit	ast
 SetProg	singleton_1_v_def	Var	ast
 SetProg	singleton_1_v_def	amp	=int_of_num
+SetProg	singleton_1_v_def	numerals	=int
 SetProg	singleton_1_v_def	singleton_1_v	SetProg
 SetProg	singleton_1_v_def	strlit	mlstring$implode
 SetProg	singleton_1_v_thm	singleton	mlset
@@ -12677,6 +12833,7 @@ SetProg	size_1_v_def	Pcon	ast
 SetProg	size_1_v_def	Pvar	ast
 SetProg	size_1_v_def	Var	ast
 SetProg	size_1_v_def	amp	=int_of_num
+SetProg	size_1_v_def	numerals	=int
 SetProg	size_1_v_def	size_1_v	SetProg
 SetProg	size_1_v_def	strlit	mlstring$implode
 SetProg	size_1_v_thm	size	mlset
@@ -12730,6 +12887,7 @@ SetProg	submap'_v_def	Recclosure	semanticPrimitives
 SetProg	submap'_v_def	Test	ast
 SetProg	submap'_v_def	Var	ast
 SetProg	submap'_v_def	amp	=int_of_num
+SetProg	submap'_v_def	numerals	=int
 SetProg	submap'_v_def	strlit	mlstring$implode
 SetProg	submap'_v_def	submap'_v	SetProg
 SetProg	submap'_v_thm	submap'_v	SetProg
@@ -13217,6 +13375,7 @@ SexpProg	Sexp_lex_aux_imp_v_def	Raise	ast
 SexpProg	Sexp_lex_aux_imp_v_def	Recclosure	semanticPrimitives
 SexpProg	Sexp_lex_aux_imp_v_def	Var	ast
 SexpProg	Sexp_lex_aux_imp_v_def	amp	=int_of_num
+SexpProg	Sexp_lex_aux_imp_v_def	numerals	=int
 SexpProg	Sexp_lex_aux_imp_v_def	strlit	mlstring$implode
 SexpProg	Sexp_lex_imp_v	App	ast
 SexpProg	Sexp_lex_imp_v	Con	ast
@@ -13233,6 +13392,7 @@ SexpProg	Sexp_lex_imp_v_def	Lit	ast
 SexpProg	Sexp_lex_imp_v_def	Recclosure	semanticPrimitives
 SexpProg	Sexp_lex_imp_v_def	Var	ast
 SexpProg	Sexp_lex_imp_v_def	amp	=int_of_num
+SexpProg	Sexp_lex_imp_v_def	numerals	=int
 SexpProg	Sexp_lex_imp_v_def	strlit	mlstring$implode
 SexpProg	Sexp_pp_sexp_v	App	ast
 SexpProg	Sexp_pp_sexp_v	Con	ast
@@ -13363,6 +13523,7 @@ SexpProg	annotate_v_def	Pvar	ast
 SexpProg	annotate_v_def	Recclosure	semanticPrimitives
 SexpProg	annotate_v_def	Var	ast
 SexpProg	annotate_v_def	amp	=int_of_num
+SexpProg	annotate_v_def	numerals	=int
 SexpProg	annotate_v_def	strlit	mlstring$implode
 SexpProg	annotate_v_thm	annotate	mlsexp
 SexpProg	flatten_v	App	ast
@@ -13437,6 +13598,7 @@ SexpProg	get_next_size_v_def	Pvar	ast
 SexpProg	get_next_size_v_def	Recclosure	semanticPrimitives
 SexpProg	get_next_size_v_def	Var	ast
 SexpProg	get_next_size_v_def	amp	=int_of_num
+SexpProg	get_next_size_v_def	numerals	=int
 SexpProg	get_next_size_v_def	strlit	mlstring$implode
 SexpProg	get_size_v	Add	ast
 SexpProg	get_size_v	App	ast
@@ -13461,6 +13623,7 @@ SexpProg	get_size_v_def	Pvar	ast
 SexpProg	get_size_v_def	Recclosure	semanticPrimitives
 SexpProg	get_size_v_def	Var	ast
 SexpProg	get_size_v_def	amp	=int_of_num
+SexpProg	get_size_v_def	numerals	=int
 SexpProg	get_size_v_def	strlit	mlstring$implode
 SexpProg	get_size_v_thm	get_size	mlsexp
 SexpProg	inputSexp_spec	amp	=cond
@@ -13531,6 +13694,7 @@ SexpProg	lex_aux_v_def	Sub	ast
 SexpProg	lex_aux_v_def	Test	ast
 SexpProg	lex_aux_v_def	Var	ast
 SexpProg	lex_aux_v_def	amp	=int_of_num
+SexpProg	lex_aux_v_def	numerals	=int
 SexpProg	lex_aux_v_def	strlit	mlstring$implode
 SexpProg	lex_aux_v_thm	lex_aux	mlsexp
 SexpProg	lex_aux_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
@@ -13550,6 +13714,7 @@ SexpProg	lex_v_def	Con	ast
 SexpProg	lex_v_def	Lit	ast
 SexpProg	lex_v_def	Var	ast
 SexpProg	lex_v_def	amp	=int_of_num
+SexpProg	lex_v_def	numerals	=int
 SexpProg	lex_v_def	strlit	mlstring$implode
 SexpProg	lex_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 SexpProg	lex_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -13596,6 +13761,7 @@ SexpProg	newlines_v_def	Recclosure	semanticPrimitives
 SexpProg	newlines_v_def	Test	ast
 SexpProg	newlines_v_def	Var	ast
 SexpProg	newlines_v_def	amp	=int_of_num
+SexpProg	newlines_v_def	numerals	=int
 SexpProg	newlines_v_def	strlit	mlstring$implode
 SexpProg	nsLookup_SexpProg_env_0_pfun_eqs	fld_c	semanticPrimitives$sem_env
 SexpProg	nsLookup_SexpProg_env_0_pfun_eqs	fld_v	semanticPrimitives$sem_env
@@ -13842,6 +14008,7 @@ SexpProg	read_symbol_v_def	Recclosure	semanticPrimitives
 SexpProg	read_symbol_v_def	Test	ast
 SexpProg	read_symbol_v_def	Var	ast
 SexpProg	read_symbol_v_def	amp	=int_of_num
+SexpProg	read_symbol_v_def	numerals	=int
 SexpProg	read_symbol_v_def	strlit	mlstring$implode
 SexpProg	read_symbol_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 SexpProg	read_symbol_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -13868,6 +14035,7 @@ SexpProg	remove_all_v_def	Recclosure	semanticPrimitives
 SexpProg	remove_all_v_def	Test	ast
 SexpProg	remove_all_v_def	Var	ast
 SexpProg	remove_all_v_def	amp	=int_of_num
+SexpProg	remove_all_v_def	numerals	=int
 SexpProg	remove_all_v_def	strlit	mlstring$implode
 SexpProg	sexp2tree_v	App	ast
 SexpProg	sexp2tree_v	Con	ast
@@ -14000,6 +14168,7 @@ SexpProg	smart_remove_v_def	Recclosure	semanticPrimitives
 SexpProg	smart_remove_v_def	Test	ast
 SexpProg	smart_remove_v_def	Var	ast
 SexpProg	smart_remove_v_def	amp	=int_of_num
+SexpProg	smart_remove_v_def	numerals	=int
 SexpProg	smart_remove_v_def	strlit	mlstring$implode
 SexpProg	str_every_v	App	ast
 SexpProg	str_every_v	Arith	ast
@@ -14026,6 +14195,7 @@ SexpProg	str_every_v_def	Sub	ast
 SexpProg	str_every_v_def	Test	ast
 SexpProg	str_every_v_def	Var	ast
 SexpProg	str_every_v_def	amp	=int_of_num
+SexpProg	str_every_v_def	numerals	=int
 SexpProg	str_every_v_def	strlit	mlstring$implode
 SexpProg	str_every_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 SexpProg	str_every_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14046,6 +14216,7 @@ SexpProg	str_tree_to_strs_v_def	Lit	ast
 SexpProg	str_tree_to_strs_v_def	Var	ast
 SexpProg	str_tree_to_strs_v_def	amp	=int_of_num
 SexpProg	str_tree_to_strs_v_def	empty_env	ml_prog
+SexpProg	str_tree_to_strs_v_def	numerals	=int
 SexpProg	str_tree_to_strs_v_def	strlit	mlstring$implode
 SexpProg	str_tree_to_strs_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 SexpProg	str_tree_to_strs_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14068,6 +14239,7 @@ SexpProg	v2pretty_v_def	Pvar	ast
 SexpProg	v2pretty_v_def	Recclosure	semanticPrimitives
 SexpProg	v2pretty_v_def	Var	ast
 SexpProg	v2pretty_v_def	amp	=int_of_num
+SexpProg	v2pretty_v_def	numerals	=int
 SexpProg	v2pretty_v_def	strlit	mlstring$implode
 SexpProg	vs2pretty_v	App	ast
 SexpProg	vs2pretty_v	Con	ast
@@ -14088,6 +14260,7 @@ SexpProg	vs2pretty_v_def	Pvar	ast
 SexpProg	vs2pretty_v_def	Recclosure	semanticPrimitives
 SexpProg	vs2pretty_v_def	Var	ast
 SexpProg	vs2pretty_v_def	amp	=int_of_num
+SexpProg	vs2pretty_v_def	numerals	=int
 SexpProg	vs2pretty_v_def	strlit	mlstring$implode
 StringProg	StringProg_env	empty_env	ml_prog
 StringProg	StringProg_env	strlit	mlstring$implode
@@ -14391,6 +14564,7 @@ StringProg	collate_1_v_def	Var	ast
 StringProg	collate_1_v_def	amp	=int_of_num
 StringProg	collate_1_v_def	collate_1_v	StringProg
 StringProg	collate_1_v_def	empty_env	ml_prog
+StringProg	collate_1_v_def	numerals	=int
 StringProg	collate_1_v_def	strlit	mlstring$implode
 StringProg	collate_1_v_thm	collate	mlstring
 StringProg	collate_1_v_thm	collate_1_v	StringProg
@@ -14434,6 +14608,7 @@ StringProg	collate_aux_v_def	Var	ast
 StringProg	collate_aux_v_def	amp	=int_of_num
 StringProg	collate_aux_v_def	collate_aux_v	StringProg
 StringProg	collate_aux_v_def	empty_env	ml_prog
+StringProg	collate_aux_v_def	numerals	=int
 StringProg	collate_aux_v_def	strlit	mlstring$implode
 StringProg	collate_aux_v_thm	collate_aux	mlstring
 StringProg	collate_aux_v_thm	collate_aux_side	StringProg
@@ -14568,6 +14743,7 @@ StringProg	fields_alt_aux_v_def	Test	ast
 StringProg	fields_alt_aux_v_def	Var	ast
 StringProg	fields_alt_aux_v_def	amp	=int_of_num
 StringProg	fields_alt_aux_v_def	empty_env	ml_prog
+StringProg	fields_alt_aux_v_def	numerals	=int
 StringProg	fields_alt_aux_v_def	strlit	mlstring$implode
 StringProg	fields_alt_aux_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	fields_alt_aux_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14586,6 +14762,7 @@ StringProg	fields_v_def	Lit	ast
 StringProg	fields_v_def	Var	ast
 StringProg	fields_v_def	amp	=int_of_num
 StringProg	fields_v_def	empty_env	ml_prog
+StringProg	fields_v_def	numerals	=int
 StringProg	fields_v_def	strlit	mlstring$implode
 StringProg	fields_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	fields_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14610,6 +14787,7 @@ StringProg	isprefix_v_def	Test	ast
 StringProg	isprefix_v_def	Var	ast
 StringProg	isprefix_v_def	amp	=int_of_num
 StringProg	isprefix_v_def	isprefix_v	StringProg
+StringProg	isprefix_v_def	numerals	=int
 StringProg	isprefix_v_def	strlit	mlstring$implode
 StringProg	isprefix_v_thm	isprefix_v	StringProg
 StringProg	isprefix_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
@@ -14645,6 +14823,7 @@ StringProg	isstringthere_aux_v_def	Test	ast
 StringProg	isstringthere_aux_v_def	Var	ast
 StringProg	isstringthere_aux_v_def	amp	=int_of_num
 StringProg	isstringthere_aux_v_def	empty_env	ml_prog
+StringProg	isstringthere_aux_v_def	numerals	=int
 StringProg	isstringthere_aux_v_def	strlit	mlstring$implode
 StringProg	isstringthere_aux_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	isstringthere_aux_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14677,6 +14856,7 @@ StringProg	issubstring_aux_v_def	Test	ast
 StringProg	issubstring_aux_v_def	Var	ast
 StringProg	issubstring_aux_v_def	amp	=int_of_num
 StringProg	issubstring_aux_v_def	empty_env	ml_prog
+StringProg	issubstring_aux_v_def	numerals	=int
 StringProg	issubstring_aux_v_def	strlit	mlstring$implode
 StringProg	issubstring_aux_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	issubstring_aux_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14705,6 +14885,7 @@ StringProg	issubstring_v_def	Sub	ast
 StringProg	issubstring_v_def	Test	ast
 StringProg	issubstring_v_def	Var	ast
 StringProg	issubstring_v_def	amp	=int_of_num
+StringProg	issubstring_v_def	numerals	=int
 StringProg	issubstring_v_def	strlit	mlstring$implode
 StringProg	issubstring_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	issubstring_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14731,6 +14912,7 @@ StringProg	issuffix_v_def	Sub	ast
 StringProg	issuffix_v_def	Test	ast
 StringProg	issuffix_v_def	Var	ast
 StringProg	issuffix_v_def	amp	=int_of_num
+StringProg	issuffix_v_def	numerals	=int
 StringProg	issuffix_v_def	strlit	mlstring$implode
 StringProg	issuffix_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	issuffix_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14908,6 +15090,7 @@ StringProg	splitl_aux_v_def	Test	ast
 StringProg	splitl_aux_v_def	Var	ast
 StringProg	splitl_aux_v_def	amp	=int_of_num
 StringProg	splitl_aux_v_def	empty_env	ml_prog
+StringProg	splitl_aux_v_def	numerals	=int
 StringProg	splitl_aux_v_def	strlit	mlstring$implode
 StringProg	splitl_aux_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	splitl_aux_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14926,6 +15109,7 @@ StringProg	splitl_v_def	Lit	ast
 StringProg	splitl_v_def	Var	ast
 StringProg	splitl_v_def	amp	=int_of_num
 StringProg	splitl_v_def	empty_env	ml_prog
+StringProg	splitl_v_def	numerals	=int
 StringProg	splitl_v_def	strlit	mlstring$implode
 StringProg	splitl_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	splitl_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -14954,6 +15138,7 @@ StringProg	str_findi_v_def	Recclosure	semanticPrimitives
 StringProg	str_findi_v_def	Test	ast
 StringProg	str_findi_v_def	Var	ast
 StringProg	str_findi_v_def	amp	=int_of_num
+StringProg	str_findi_v_def	numerals	=int
 StringProg	str_findi_v_def	strlit	mlstring$implode
 StringProg	str_findi_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	str_findi_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -15214,6 +15399,7 @@ StringProg	tokens_alt_aux_v_def	Test	ast
 StringProg	tokens_alt_aux_v_def	Var	ast
 StringProg	tokens_alt_aux_v_def	amp	=int_of_num
 StringProg	tokens_alt_aux_v_def	empty_env	ml_prog
+StringProg	tokens_alt_aux_v_def	numerals	=int
 StringProg	tokens_alt_aux_v_def	strlit	mlstring$implode
 StringProg	tokens_alt_aux_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	tokens_alt_aux_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -15232,6 +15418,7 @@ StringProg	tokens_v_def	Lit	ast
 StringProg	tokens_v_def	Var	ast
 StringProg	tokens_v_def	amp	=int_of_num
 StringProg	tokens_v_def	empty_env	ml_prog
+StringProg	tokens_v_def	numerals	=int
 StringProg	tokens_v_def	strlit	mlstring$implode
 StringProg	tokens_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	tokens_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -15266,6 +15453,7 @@ StringProg	translate_aux_v_def	Test	ast
 StringProg	translate_aux_v_def	Var	ast
 StringProg	translate_aux_v_def	amp	=int_of_num
 StringProg	translate_aux_v_def	empty_env	ml_prog
+StringProg	translate_aux_v_def	numerals	=int
 StringProg	translate_aux_v_def	strlit	mlstring$implode
 StringProg	translate_aux_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	translate_aux_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -15284,6 +15472,7 @@ StringProg	translate_v_def	Lit	ast
 StringProg	translate_v_def	Var	ast
 StringProg	translate_v_def	amp	=int_of_num
 StringProg	translate_v_def	empty_env	ml_prog
+StringProg	translate_v_def	numerals	=int
 StringProg	translate_v_def	strlit	mlstring$implode
 StringProg	translate_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 StringProg	translate_v_thm	translate	mlstring
@@ -15769,6 +15958,7 @@ TextIOProg	TextIO_closeOut_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_closeOut_v_def	Var	ast
 TextIOProg	TextIO_closeOut_v_def	amp	=int_of_num
 TextIOProg	TextIO_closeOut_v_def	empty_env	ml_prog
+TextIOProg	TextIO_closeOut_v_def	numerals	=int
 TextIOProg	TextIO_closeOut_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_consume_rest_v	App	ast
 TextIOProg	TextIO_consume_rest_v	Con	ast
@@ -15805,6 +15995,7 @@ TextIOProg	TextIO_extend_array_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_extend_array_v_def	Var	ast
 TextIOProg	TextIO_extend_array_v_def	amp	=int_of_num
 TextIOProg	TextIO_extend_array_v_def	empty_env	ml_prog
+TextIOProg	TextIO_extend_array_v_def	numerals	=int
 TextIOProg	TextIO_extend_array_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_find_surplus_v	App	ast
 TextIOProg	TextIO_find_surplus_v	Con	ast
@@ -15827,6 +16018,7 @@ TextIOProg	TextIO_find_surplus_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_find_surplus_v_def	Var	ast
 TextIOProg	TextIO_find_surplus_v_def	amp	=int_of_num
 TextIOProg	TextIO_find_surplus_v_def	empty_env	ml_prog
+TextIOProg	TextIO_find_surplus_v_def	numerals	=int
 TextIOProg	TextIO_find_surplus_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_foldChars_v	App	ast
 TextIOProg	TextIO_foldChars_v	Con	ast
@@ -15991,6 +16183,7 @@ TextIOProg	TextIO_input1_aux_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_input1_aux_v_def	Var	ast
 TextIOProg	TextIO_input1_aux_v_def	amp	=int_of_num
 TextIOProg	TextIO_input1_aux_v_def	empty_env	ml_prog
+TextIOProg	TextIO_input1_aux_v_def	numerals	=int
 TextIOProg	TextIO_input1_aux_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_input1_v	App	ast
 TextIOProg	TextIO_input1_v	If	ast
@@ -16317,6 +16510,7 @@ TextIOProg	TextIO_inputUntil_1_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_inputUntil_1_v_def	Var	ast
 TextIOProg	TextIO_inputUntil_1_v_def	amp	=int_of_num
 TextIOProg	TextIO_inputUntil_1_v_def	empty_env	ml_prog
+TextIOProg	TextIO_inputUntil_1_v_def	numerals	=int
 TextIOProg	TextIO_inputUntil_1_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_inputUntil_2_v	App	ast
 TextIOProg	TextIO_inputUntil_2_v	Con	ast
@@ -16347,6 +16541,7 @@ TextIOProg	TextIO_inputUntil_2_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_inputUntil_2_v_def	Var	ast
 TextIOProg	TextIO_inputUntil_2_v_def	amp	=int_of_num
 TextIOProg	TextIO_inputUntil_2_v_def	empty_env	ml_prog
+TextIOProg	TextIO_inputUntil_2_v_def	numerals	=int
 TextIOProg	TextIO_inputUntil_2_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_input_aux_v	App	ast
 TextIOProg	TextIO_input_aux_v	Fun	ast
@@ -16397,6 +16592,7 @@ TextIOProg	TextIO_input_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_input_v_def	Var	ast
 TextIOProg	TextIO_input_v_def	amp	=int_of_num
 TextIOProg	TextIO_input_v_def	empty_env	ml_prog
+TextIOProg	TextIO_input_v_def	numerals	=int
 TextIOProg	TextIO_input_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_openInSetBufferSize_v	App	ast
 TextIOProg	TextIO_openInSetBufferSize_v	Con	ast
@@ -16417,6 +16613,7 @@ TextIOProg	TextIO_openInSetBufferSize_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_openInSetBufferSize_v_def	Var	ast
 TextIOProg	TextIO_openInSetBufferSize_v_def	amp	=int_of_num
 TextIOProg	TextIO_openInSetBufferSize_v_def	empty_env	ml_prog
+TextIOProg	TextIO_openInSetBufferSize_v_def	numerals	=int
 TextIOProg	TextIO_openInSetBufferSize_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_openIn_v	App	ast
 TextIOProg	TextIO_openIn_v	Lit	ast
@@ -16431,6 +16628,7 @@ TextIOProg	TextIO_openIn_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_openIn_v_def	Var	ast
 TextIOProg	TextIO_openIn_v_def	amp	=int_of_num
 TextIOProg	TextIO_openIn_v_def	empty_env	ml_prog
+TextIOProg	TextIO_openIn_v_def	numerals	=int
 TextIOProg	TextIO_openIn_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_openOut_v	App	ast
 TextIOProg	TextIO_openOut_v	Con	ast
@@ -16455,6 +16653,7 @@ TextIOProg	TextIO_openOut_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_openOut_v_def	Var	ast
 TextIOProg	TextIO_openOut_v_def	amp	=int_of_num
 TextIOProg	TextIO_openOut_v_def	empty_env	ml_prog
+TextIOProg	TextIO_openOut_v_def	numerals	=int
 TextIOProg	TextIO_openOut_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_openStdInSetBufferSize_v	App	ast
 TextIOProg	TextIO_openStdInSetBufferSize_v	Con	ast
@@ -16473,6 +16672,7 @@ TextIOProg	TextIO_openStdInSetBufferSize_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_openStdInSetBufferSize_v_def	Var	ast
 TextIOProg	TextIO_openStdInSetBufferSize_v_def	amp	=int_of_num
 TextIOProg	TextIO_openStdInSetBufferSize_v_def	empty_env	ml_prog
+TextIOProg	TextIO_openStdInSetBufferSize_v_def	numerals	=int
 TextIOProg	TextIO_openStdInSetBufferSize_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_openStdIn_v	App	ast
 TextIOProg	TextIO_openStdIn_v	Lit	ast
@@ -16491,6 +16691,7 @@ TextIOProg	TextIO_openStdIn_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_openStdIn_v_def	Var	ast
 TextIOProg	TextIO_openStdIn_v_def	amp	=int_of_num
 TextIOProg	TextIO_openStdIn_v_def	empty_env	ml_prog
+TextIOProg	TextIO_openStdIn_v_def	numerals	=int
 TextIOProg	TextIO_openStdIn_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_open_option_v	App	ast
 TextIOProg	TextIO_open_option_v	Con	ast
@@ -16535,6 +16736,7 @@ TextIOProg	TextIO_output1_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_output1_v_def	Var	ast
 TextIOProg	TextIO_output1_v_def	amp	=int_of_num
 TextIOProg	TextIO_output1_v_def	empty_env	ml_prog
+TextIOProg	TextIO_output1_v_def	numerals	=int
 TextIOProg	TextIO_output1_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_output_aux_v	App	ast
 TextIOProg	TextIO_output_aux_v	Con	ast
@@ -16557,6 +16759,7 @@ TextIOProg	TextIO_output_aux_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_output_aux_v_def	Var	ast
 TextIOProg	TextIO_output_aux_v_def	amp	=int_of_num
 TextIOProg	TextIO_output_aux_v_def	empty_env	ml_prog
+TextIOProg	TextIO_output_aux_v_def	numerals	=int
 TextIOProg	TextIO_output_aux_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_output_v	App	ast
 TextIOProg	TextIO_output_v	Fun	ast
@@ -16575,6 +16778,7 @@ TextIOProg	TextIO_output_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_output_v_def	Var	ast
 TextIOProg	TextIO_output_v_def	amp	=int_of_num
 TextIOProg	TextIO_output_v_def	empty_env	ml_prog
+TextIOProg	TextIO_output_v_def	numerals	=int
 TextIOProg	TextIO_output_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_peekChar_aux_v	App	ast
 TextIOProg	TextIO_peekChar_aux_v	Con	ast
@@ -16681,6 +16885,7 @@ TextIOProg	TextIO_raw_closeIn_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_raw_closeIn_v_def	Var	ast
 TextIOProg	TextIO_raw_closeIn_v_def	amp	=int_of_num
 TextIOProg	TextIO_raw_closeIn_v_def	empty_env	ml_prog
+TextIOProg	TextIO_raw_closeIn_v_def	numerals	=int
 TextIOProg	TextIO_raw_closeIn_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_raw_input_v	App	ast
 TextIOProg	TextIO_raw_input_v	Fun	ast
@@ -16703,6 +16908,7 @@ TextIOProg	TextIO_raw_input_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_raw_input_v_def	Var	ast
 TextIOProg	TextIO_raw_input_v_def	amp	=int_of_num
 TextIOProg	TextIO_raw_input_v_def	empty_env	ml_prog
+TextIOProg	TextIO_raw_input_v_def	numerals	=int
 TextIOProg	TextIO_raw_input_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_raw_openIn_v	App	ast
 TextIOProg	TextIO_raw_openIn_v	Con	ast
@@ -16727,6 +16933,7 @@ TextIOProg	TextIO_raw_openIn_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_raw_openIn_v_def	Var	ast
 TextIOProg	TextIO_raw_openIn_v_def	amp	=int_of_num
 TextIOProg	TextIO_raw_openIn_v_def	empty_env	ml_prog
+TextIOProg	TextIO_raw_openIn_v_def	numerals	=int
 TextIOProg	TextIO_raw_openIn_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_read_into_v	App	ast
 TextIOProg	TextIO_read_into_v	Con	ast
@@ -16753,6 +16960,7 @@ TextIOProg	TextIO_read_into_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_read_into_v_def	Var	ast
 TextIOProg	TextIO_read_into_v_def	amp	=int_of_num
 TextIOProg	TextIO_read_into_v_def	empty_env	ml_prog
+TextIOProg	TextIO_read_into_v_def	numerals	=int
 TextIOProg	TextIO_read_into_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_read_v	App	ast
 TextIOProg	TextIO_read_v	Con	ast
@@ -16779,6 +16987,7 @@ TextIOProg	TextIO_read_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_read_v_def	Var	ast
 TextIOProg	TextIO_read_v_def	amp	=int_of_num
 TextIOProg	TextIO_read_v_def	empty_env	ml_prog
+TextIOProg	TextIO_read_v_def	numerals	=int
 TextIOProg	TextIO_read_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_refillBuffer_with_read_guard_v	App	ast
 TextIOProg	TextIO_refillBuffer_with_read_guard_v	Let	ast
@@ -16819,6 +17028,7 @@ TextIOProg	TextIO_refillBuffer_with_read_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_refillBuffer_with_read_v_def	Var	ast
 TextIOProg	TextIO_refillBuffer_with_read_v_def	amp	=int_of_num
 TextIOProg	TextIO_refillBuffer_with_read_v_def	empty_env	ml_prog
+TextIOProg	TextIO_refillBuffer_with_read_v_def	numerals	=int
 TextIOProg	TextIO_refillBuffer_with_read_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_write_v	App	ast
 TextIOProg	TextIO_write_v	Con	ast
@@ -16841,6 +17051,7 @@ TextIOProg	TextIO_write_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_write_v_def	Var	ast
 TextIOProg	TextIO_write_v_def	amp	=int_of_num
 TextIOProg	TextIO_write_v_def	empty_env	ml_prog
+TextIOProg	TextIO_write_v_def	numerals	=int
 TextIOProg	TextIO_write_v_def	strlit	mlstring$implode
 TextIOProg	TextIO_writei_v	App	ast
 TextIOProg	TextIO_writei_v	Con	ast
@@ -16867,6 +17078,7 @@ TextIOProg	TextIO_writei_v_def	Recclosure	semanticPrimitives
 TextIOProg	TextIO_writei_v_def	Var	ast
 TextIOProg	TextIO_writei_v_def	amp	=int_of_num
 TextIOProg	TextIO_writei_v_def	empty_env	ml_prog
+TextIOProg	TextIO_writei_v_def	numerals	=int
 TextIOProg	TextIO_writei_v_def	strlit	mlstring$implode
 TextIOProg	get_in_v	Closure	semanticPrimitives
 TextIOProg	get_in_v	Mat	ast
@@ -17798,6 +18010,7 @@ VectorProg	all_1_v_def	Var	ast
 VectorProg	all_1_v_def	all_1_v	VectorProg
 VectorProg	all_1_v_def	amp	=int_of_num
 VectorProg	all_1_v_def	empty_env	ml_prog
+VectorProg	all_1_v_def	numerals	=int
 VectorProg	all_1_v_def	strlit	mlstring$implode
 VectorProg	all_1_v_thm	all	mlvector
 VectorProg	all_1_v_thm	all_1_v	VectorProg
@@ -17832,6 +18045,7 @@ VectorProg	all_aux_v_def	Test	ast
 VectorProg	all_aux_v_def	Var	ast
 VectorProg	all_aux_v_def	amp	=int_of_num
 VectorProg	all_aux_v_def	empty_env	ml_prog
+VectorProg	all_aux_v_def	numerals	=int
 VectorProg	all_aux_v_def	strlit	mlstring$implode
 VectorProg	collate_1_side	Equal	ternaryComparisons$EQUAL
 VectorProg	collate_1_side	Greater	ternaryComparisons$GREATER
@@ -17868,6 +18082,7 @@ VectorProg	collate_1_v_def	Var	ast
 VectorProg	collate_1_v_def	amp	=int_of_num
 VectorProg	collate_1_v_def	collate_1_v	VectorProg
 VectorProg	collate_1_v_def	empty_env	ml_prog
+VectorProg	collate_1_v_def	numerals	=int
 VectorProg	collate_1_v_def	strlit	mlstring$implode
 VectorProg	collate_1_v_thm	collate	mlvector
 VectorProg	collate_1_v_thm	collate_1_v	VectorProg
@@ -17911,6 +18126,7 @@ VectorProg	collate_aux_v_def	Var	ast
 VectorProg	collate_aux_v_def	amp	=int_of_num
 VectorProg	collate_aux_v_def	collate_aux_v	VectorProg
 VectorProg	collate_aux_v_def	empty_env	ml_prog
+VectorProg	collate_aux_v_def	numerals	=int
 VectorProg	collate_aux_v_def	strlit	mlstring$implode
 VectorProg	collate_aux_v_thm	collate_aux	mlvector
 VectorProg	collate_aux_v_thm	collate_aux_side	VectorProg
@@ -17941,6 +18157,7 @@ VectorProg	exists_1_v_def	Var	ast
 VectorProg	exists_1_v_def	amp	=int_of_num
 VectorProg	exists_1_v_def	empty_env	ml_prog
 VectorProg	exists_1_v_def	exists_1_v	VectorProg
+VectorProg	exists_1_v_def	numerals	=int
 VectorProg	exists_1_v_def	strlit	mlstring$implode
 VectorProg	exists_1_v_thm	exists	mlvector
 VectorProg	exists_1_v_thm	exists_1_v	VectorProg
@@ -17975,6 +18192,7 @@ VectorProg	exists_aux_v_def	Test	ast
 VectorProg	exists_aux_v_def	Var	ast
 VectorProg	exists_aux_v_def	amp	=int_of_num
 VectorProg	exists_aux_v_def	empty_env	ml_prog
+VectorProg	exists_aux_v_def	numerals	=int
 VectorProg	exists_aux_v_def	strlit	mlstring$implode
 VectorProg	find_1_v	App	ast
 VectorProg	find_1_v	Closure	semanticPrimitives
@@ -17991,6 +18209,7 @@ VectorProg	find_1_v_def	Lit	ast
 VectorProg	find_1_v_def	Var	ast
 VectorProg	find_1_v_def	amp	=int_of_num
 VectorProg	find_1_v_def	empty_env	ml_prog
+VectorProg	find_1_v_def	numerals	=int
 VectorProg	find_1_v_def	strlit	mlstring$implode
 VectorProg	find_aux_side	sub	regexp_compiler
 VectorProg	find_aux_side_def	sub	regexp_compiler
@@ -18025,6 +18244,7 @@ VectorProg	find_aux_v_def	Test	ast
 VectorProg	find_aux_v_def	Var	ast
 VectorProg	find_aux_v_def	amp	=int_of_num
 VectorProg	find_aux_v_def	empty_env	ml_prog
+VectorProg	find_aux_v_def	numerals	=int
 VectorProg	find_aux_v_def	strlit	mlstring$implode
 VectorProg	findi_aux_side	sub	regexp_compiler
 VectorProg	findi_aux_side_def	sub	regexp_compiler
@@ -18059,6 +18279,7 @@ VectorProg	findi_aux_v_def	Test	ast
 VectorProg	findi_aux_v_def	Var	ast
 VectorProg	findi_aux_v_def	amp	=int_of_num
 VectorProg	findi_aux_v_def	empty_env	ml_prog
+VectorProg	findi_aux_v_def	numerals	=int
 VectorProg	findi_aux_v_def	strlit	mlstring$implode
 VectorProg	findi_v	App	ast
 VectorProg	findi_v	Closure	semanticPrimitives
@@ -18075,6 +18296,7 @@ VectorProg	findi_v_def	Lit	ast
 VectorProg	findi_v_def	Var	ast
 VectorProg	findi_v_def	amp	=int_of_num
 VectorProg	findi_v_def	empty_env	ml_prog
+VectorProg	findi_v_def	numerals	=int
 VectorProg	findi_v_def	strlit	mlstring$implode
 VectorProg	findi_v_thm	findi	mlvector
 VectorProg	foldl_1_v	App	ast
@@ -18094,6 +18316,7 @@ VectorProg	foldl_1_v_def	Var	ast
 VectorProg	foldl_1_v_def	amp	=int_of_num
 VectorProg	foldl_1_v_def	empty_env	ml_prog
 VectorProg	foldl_1_v_def	foldl_1_v	VectorProg
+VectorProg	foldl_1_v_def	numerals	=int
 VectorProg	foldl_1_v_def	strlit	mlstring$implode
 VectorProg	foldl_1_v_thm	foldl	mlvector
 VectorProg	foldl_1_v_thm	foldl_1_v	VectorProg
@@ -18128,6 +18351,7 @@ VectorProg	foldl_aux_v_def	Test	ast
 VectorProg	foldl_aux_v_def	Var	ast
 VectorProg	foldl_aux_v_def	amp	=int_of_num
 VectorProg	foldl_aux_v_def	empty_env	ml_prog
+VectorProg	foldl_aux_v_def	numerals	=int
 VectorProg	foldl_aux_v_def	strlit	mlstring$implode
 VectorProg	foldli_1_v	App	ast
 VectorProg	foldli_1_v	Closure	semanticPrimitives
@@ -18144,6 +18368,7 @@ VectorProg	foldli_1_v_def	Lit	ast
 VectorProg	foldli_1_v_def	Var	ast
 VectorProg	foldli_1_v_def	amp	=int_of_num
 VectorProg	foldli_1_v_def	empty_env	ml_prog
+VectorProg	foldli_1_v_def	numerals	=int
 VectorProg	foldli_1_v_def	strlit	mlstring$implode
 VectorProg	foldli_1_v_thm	foldli	mlvector
 VectorProg	foldli_aux_side	sub	regexp_compiler
@@ -18179,6 +18404,7 @@ VectorProg	foldli_aux_v_def	Var	ast
 VectorProg	foldli_aux_v_def	amp	=int_of_num
 VectorProg	foldli_aux_v_def	empty_env	ml_prog
 VectorProg	foldli_aux_v_def	foldli_aux_v	VectorProg
+VectorProg	foldli_aux_v_def	numerals	=int
 VectorProg	foldli_aux_v_def	strlit	mlstring$implode
 VectorProg	foldli_aux_v_thm	foldli_aux	mlvector
 VectorProg	foldli_aux_v_thm	foldli_aux_v	VectorProg
@@ -18223,6 +18449,7 @@ VectorProg	foldr_aux_v_def	Test	ast
 VectorProg	foldr_aux_v_def	Var	ast
 VectorProg	foldr_aux_v_def	amp	=int_of_num
 VectorProg	foldr_aux_v_def	empty_env	ml_prog
+VectorProg	foldr_aux_v_def	numerals	=int
 VectorProg	foldr_aux_v_def	strlit	mlstring$implode
 VectorProg	foldri_1_v	App	ast
 VectorProg	foldri_1_v	Closure	semanticPrimitives
@@ -18265,6 +18492,7 @@ VectorProg	foldri_aux_v_def	Test	ast
 VectorProg	foldri_aux_v_def	Var	ast
 VectorProg	foldri_aux_v_def	amp	=int_of_num
 VectorProg	foldri_aux_v_def	empty_env	ml_prog
+VectorProg	foldri_aux_v_def	numerals	=int
 VectorProg	foldri_aux_v_def	strlit	mlstring$implode
 VectorProg	map_1_v	App	ast
 VectorProg	map_1_v	Closure	semanticPrimitives
@@ -18453,6 +18681,7 @@ VectorProg	tolist_aux_v_def	Test	ast
 VectorProg	tolist_aux_v_def	Var	ast
 VectorProg	tolist_aux_v_def	amp	=int_of_num
 VectorProg	tolist_aux_v_def	empty_env	ml_prog
+VectorProg	tolist_aux_v_def	numerals	=int
 VectorProg	tolist_aux_v_def	strlit	mlstring$implode
 VectorProg	tolist_v	App	ast
 VectorProg	tolist_v	Closure	semanticPrimitives
@@ -18468,6 +18697,7 @@ VectorProg	tolist_v_def	Lit	ast
 VectorProg	tolist_v_def	Var	ast
 VectorProg	tolist_v_def	amp	=int_of_num
 VectorProg	tolist_v_def	empty_env	ml_prog
+VectorProg	tolist_v_def	numerals	=int
 VectorProg	tolist_v_def	strlit	mlstring$implode
 VectorProg	tolist_v_def	tolist_v	VectorProg
 VectorProg	tolist_v_thm	toList	mlvector
@@ -18838,6 +19068,7 @@ Word64Prog	var_word_ror_v_def	Var	ast
 Word64Prog	var_word_ror_v_def	W64	ast
 Word64Prog	var_word_ror_v_def	WordT	ast
 Word64Prog	var_word_ror_v_def	amp	=int_of_num
+Word64Prog	var_word_ror_v_def	numerals	=int
 Word64Prog	var_word_ror_v_def	strlit	mlstring$implode
 Word64Prog	var_word_ror_v_def	var_word_ror_v	Word64Prog
 Word64Prog	var_word_ror_v_thm	WORD8	ml_translator$WORD
@@ -19073,6 +19304,7 @@ Word64Prog	word64_tointsigned_v_def	Var	ast
 Word64Prog	word64_tointsigned_v_def	W64	ast
 Word64Prog	word64_tointsigned_v_def	WordT	ast
 Word64Prog	word64_tointsigned_v_def	amp	=int_of_num
+Word64Prog	word64_tointsigned_v_def	numerals	=int
 Word64Prog	word64_tointsigned_v_def	strlit	mlstring$implode
 Word64Prog	word64_tointsigned_v_thm	WORD8	ml_translator$WORD
 Word64Prog	word64_xorb_v	App	ast
@@ -19215,6 +19447,7 @@ Word8ArrayProg	Word8Array_findi_aux_v_def	Recclosure	semanticPrimitives
 Word8ArrayProg	Word8Array_findi_aux_v_def	Var	ast
 Word8ArrayProg	Word8Array_findi_aux_v_def	amp	=int_of_num
 Word8ArrayProg	Word8Array_findi_aux_v_def	empty_env	ml_prog
+Word8ArrayProg	Word8Array_findi_aux_v_def	numerals	=int
 Word8ArrayProg	Word8Array_findi_aux_v_def	strlit	mlstring$implode
 Word8ArrayProg	Word8Array_findi_v	App	ast
 Word8ArrayProg	Word8Array_findi_v	Fun	ast
@@ -19233,6 +19466,7 @@ Word8ArrayProg	Word8Array_findi_v_def	Recclosure	semanticPrimitives
 Word8ArrayProg	Word8Array_findi_v_def	Var	ast
 Word8ArrayProg	Word8Array_findi_v_def	amp	=int_of_num
 Word8ArrayProg	Word8Array_findi_v_def	empty_env	ml_prog
+Word8ArrayProg	Word8Array_findi_v_def	numerals	=int
 Word8ArrayProg	Word8Array_findi_v_def	strlit	mlstring$implode
 Word8ArrayProg	Word8Array_length_v	App	ast
 Word8ArrayProg	Word8Array_length_v	Closure	semanticPrimitives
@@ -19616,6 +19850,7 @@ Word8Prog	var_word_ror_v_def	Sub	ast
 Word8Prog	var_word_ror_v_def	Var	ast
 Word8Prog	var_word_ror_v_def	WordT	ast
 Word8Prog	var_word_ror_v_def	amp	=int_of_num
+Word8Prog	var_word_ror_v_def	numerals	=int
 Word8Prog	var_word_ror_v_def	strlit	mlstring$implode
 Word8Prog	var_word_ror_v_def	var_word_ror_v	Word8Prog
 Word8Prog	var_word_ror_v_thm	WORD8	ml_translator$WORD
@@ -19832,6 +20067,7 @@ Word8Prog	word8_tointsigned_v_def	Test	ast
 Word8Prog	word8_tointsigned_v_def	Var	ast
 Word8Prog	word8_tointsigned_v_def	WordT	ast
 Word8Prog	word8_tointsigned_v_def	amp	=int_of_num
+Word8Prog	word8_tointsigned_v_def	numerals	=int
 Word8Prog	word8_tointsigned_v_def	strlit	mlstring$implode
 Word8Prog	word8_tointsigned_v_thm	WORD8	ml_translator$WORD
 Word8Prog	word8_xorb_v	App	ast
@@ -23494,6 +23730,7 @@ backend_common	opw_nchotomy	Sub	backend_common
 backend_common	opw_nchotomy	Xor	backend_common
 backend_common	small_enough_int	amp	=int_of_num
 backend_common	small_enough_int_def	amp	=int_of_num
+backend_common	small_enough_int_def	numerals	=int
 backend_common	stack_num_stubs	num_stubs	backend_common$stack_num_stubs
 backend_common	stack_num_stubs_def	num_stubs	backend_common$stack_num_stubs
 backend_common	tra_11	Cons	backend_common
@@ -24334,7 +24571,6 @@ bviSem	do_install_def	fld_compile_oracle_fupd	bviSem$state
 bviSem	do_install_def	union	sptree
 bviSem	do_install_def	v_to_bytes	bvlSem
 bviSem	do_install_def	v_to_words	bvlSem
-bviSem	evaluate	BadRef	bviSem
 bviSem	evaluate	Boolv	bvlSem
 bviSem	evaluate	Call	bvi
 bviSem	evaluate	Exn	bviSem
@@ -24342,7 +24578,6 @@ bviSem	evaluate	Force	bvi
 bviSem	evaluate	If	bvi
 bviSem	evaluate	IsThunk	bviSem
 bviSem	evaluate	Let	bvi
-bviSem	evaluate	NotThunk	bviSem
 bviSem	evaluate	Op	bvi
 bviSem	evaluate	Raise	bvi
 bviSem	evaluate	Ret	bviSem
@@ -24351,43 +24586,13 @@ bviSem	evaluate	Tick	bvi
 bviSem	evaluate	Var	bvi
 bviSem	evaluate	dec_clock	bviSem
 bviSem	evaluate	dest_thunk	bviSem
-bviSem	evaluate	dest_thunk_ret_CASE	bviSem
-bviSem	evaluate	do_app	bviSem
 bviSem	evaluate	evaluate	bviSem
 bviSem	evaluate	find_code	bvlSem
 bviSem	evaluate	fld_clock	bviSem$state
-bviSem	evaluate	fld_clock_fupd	bviSem$state
 bviSem	evaluate	fld_code	bviSem$state
 bviSem	evaluate	fld_refs	bviSem$state
-bviSem	evaluate	result_CASE	semanticPrimitives
 bviSem	evaluate_clock	evaluate	bviSem
 bviSem	evaluate_clock	fld_clock	bviSem$state
-bviSem	evaluate_def	BadRef	bviSem
-bviSem	evaluate_def	Boolv	bvlSem
-bviSem	evaluate_def	Call	bvi
-bviSem	evaluate_def	Exn	bviSem
-bviSem	evaluate_def	Force	bvi
-bviSem	evaluate_def	If	bvi
-bviSem	evaluate_def	IsThunk	bviSem
-bviSem	evaluate_def	Let	bvi
-bviSem	evaluate_def	NotThunk	bviSem
-bviSem	evaluate_def	Op	bvi
-bviSem	evaluate_def	Raise	bvi
-bviSem	evaluate_def	Ret	bviSem
-bviSem	evaluate_def	Return	bvi
-bviSem	evaluate_def	Tick	bvi
-bviSem	evaluate_def	Var	bvi
-bviSem	evaluate_def	dec_clock	bviSem
-bviSem	evaluate_def	dest_thunk	bviSem
-bviSem	evaluate_def	dest_thunk_ret_CASE	bviSem
-bviSem	evaluate_def	do_app	bviSem
-bviSem	evaluate_def	evaluate	bviSem
-bviSem	evaluate_def	find_code	bvlSem
-bviSem	evaluate_def	fld_clock	bviSem$state
-bviSem	evaluate_def	fld_clock_fupd	bviSem$state
-bviSem	evaluate_def	fld_code	bviSem$state
-bviSem	evaluate_def	fld_refs	bviSem$state
-bviSem	evaluate_def	result_CASE	semanticPrimitives
 bviSem	evaluate_ind	Boolv	bvlSem
 bviSem	evaluate_ind	Call	bvi
 bviSem	evaluate_ind	Exn	bviSem
@@ -24991,6 +25196,7 @@ bvi_let	delete_var_def	Tick	bvi
 bvi_let	delete_var_def	Var	bvi
 bvi_let	delete_var_def	amp	=int_of_num
 bvi_let	delete_var_def	delete_var	bvi_let
+bvi_let	delete_var_def	numerals	=int
 bvi_let	delete_var_def_primitive	Call	bvi
 bvi_let	delete_var_def_primitive	Const	closLang
 bvi_let	delete_var_def_primitive	Force	bvi
@@ -25003,6 +25209,7 @@ bvi_let	delete_var_def_primitive	Tick	bvi
 bvi_let	delete_var_def_primitive	Var	bvi
 bvi_let	delete_var_def_primitive	amp	=int_of_num
 bvi_let	delete_var_def_primitive	exp_CASE	bvi
+bvi_let	delete_var_def_primitive	numerals	=int
 bvi_let	delete_var_ind	Call	bvi
 bvi_let	delete_var_ind	Force	bvi
 bvi_let	delete_var_ind	If	bvi
@@ -25363,6 +25570,7 @@ bvi_tailrec	id_from_op_def	Cons	closLang
 bvi_tailrec	id_from_op_def	Const	closLang
 bvi_tailrec	id_from_op_def	Op	bvi
 bvi_tailrec	id_from_op_def	amp	=int_of_num
+bvi_tailrec	id_from_op_def	numerals	=int
 bvi_tailrec	index_of	Call	bvi
 bvi_tailrec	index_of	Force	bvi
 bvi_tailrec	index_of	If	bvi
@@ -26133,6 +26341,7 @@ bvi_tmc	mut_cons_def	Const	closLang
 bvi_tmc	mut_cons_def	Op	bvi
 bvi_tmc	mut_cons_def	Var	bvi
 bvi_tmc	mut_cons_def	amp	=int_of_num
+bvi_tmc	mut_cons_def	numerals	=int
 bvi_tmc	optimise_call	Call	bvi
 bvi_tmc	optimise_call	Var	bvi
 bvi_tmc	optimise_call_def	Call	bvi
@@ -27037,13 +27246,13 @@ bvlSem	do_word_app_def	Word64	bvlSem
 bvlSem	do_word_app_def	amp	=int_of_num
 bvlSem	do_word_app_def	do_word_app	bvlSem
 bvlSem	do_word_app_def	int_cmp	semanticPrimitives
+bvlSem	do_word_app_def	numerals	=int
 bvlSem	do_word_app_def	v_CASE	bvlSem
 bvlSem	do_word_app_ind	Block	bvlSem
 bvlSem	do_word_app_ind	Number	bvlSem
 bvlSem	do_word_app_ind	RefPtr	bvlSem
 bvlSem	do_word_app_ind	W64	ast
 bvlSem	do_word_app_ind	Word64	bvlSem
-bvlSem	evaluate	BadRef	bvlSem
 bvlSem	evaluate	Boolv	bvlSem
 bvlSem	evaluate	Call	bvl
 bvlSem	evaluate	Force	bvl
@@ -27051,48 +27260,19 @@ bvlSem	evaluate	Handle	bvl
 bvlSem	evaluate	If	bvl
 bvlSem	evaluate	IsThunk	bvlSem
 bvlSem	evaluate	Let	bvl
-bvlSem	evaluate	NotThunk	bvlSem
 bvlSem	evaluate	Op	bvl
 bvlSem	evaluate	Raise	bvl
 bvlSem	evaluate	Tick	bvl
 bvlSem	evaluate	Var	bvl
 bvlSem	evaluate	dec_clock	bvlSem
 bvlSem	evaluate	dest_thunk	bvlSem
-bvlSem	evaluate	dest_thunk_ret_CASE	bvlSem
-bvlSem	evaluate	do_app	bvlSem
 bvlSem	evaluate	evaluate	bvlSem
 bvlSem	evaluate	find_code	bvlSem
 bvlSem	evaluate	fld_clock	bvlSem$state
-bvlSem	evaluate	fld_clock_fupd	bvlSem$state
 bvlSem	evaluate	fld_code	bvlSem$state
 bvlSem	evaluate	fld_refs	bvlSem$state
-bvlSem	evaluate	result_CASE	semanticPrimitives
 bvlSem	evaluate_clock	evaluate	bvlSem
 bvlSem	evaluate_clock	fld_clock	bvlSem$state
-bvlSem	evaluate_def	BadRef	bvlSem
-bvlSem	evaluate_def	Boolv	bvlSem
-bvlSem	evaluate_def	Call	bvl
-bvlSem	evaluate_def	Force	bvl
-bvlSem	evaluate_def	Handle	bvl
-bvlSem	evaluate_def	If	bvl
-bvlSem	evaluate_def	IsThunk	bvlSem
-bvlSem	evaluate_def	Let	bvl
-bvlSem	evaluate_def	NotThunk	bvlSem
-bvlSem	evaluate_def	Op	bvl
-bvlSem	evaluate_def	Raise	bvl
-bvlSem	evaluate_def	Tick	bvl
-bvlSem	evaluate_def	Var	bvl
-bvlSem	evaluate_def	dec_clock	bvlSem
-bvlSem	evaluate_def	dest_thunk	bvlSem
-bvlSem	evaluate_def	dest_thunk_ret_CASE	bvlSem
-bvlSem	evaluate_def	do_app	bvlSem
-bvlSem	evaluate_def	evaluate	bvlSem
-bvlSem	evaluate_def	find_code	bvlSem
-bvlSem	evaluate_def	fld_clock	bvlSem$state
-bvlSem	evaluate_def	fld_clock_fupd	bvlSem$state
-bvlSem	evaluate_def	fld_code	bvlSem$state
-bvlSem	evaluate_def	fld_refs	bvlSem$state
-bvlSem	evaluate_def	result_CASE	semanticPrimitives
 bvlSem	evaluate_ind	Boolv	bvlSem
 bvlSem	evaluate_ind	Call	bvl
 bvlSem	evaluate_ind	Force	bvl
@@ -27464,6 +27644,7 @@ bvl_const	SmartOp2_def	Op	bvl
 bvl_const	SmartOp2_def	Sub	closLang
 bvl_const	SmartOp2_def	ThunkOp	closLang
 bvl_const	SmartOp2_def	amp	=int_of_num
+bvl_const	SmartOp2_def	numerals	=int
 bvl_const	SmartOp2_def	op_CASE	closLang
 bvl_const	SmartOp2_pmatch	Add	closLang
 bvl_const	SmartOp2_pmatch	Bool	bvl
@@ -27478,6 +27659,7 @@ bvl_const	SmartOp2_pmatch	Num	*lib*
 bvl_const	SmartOp2_pmatch	Op	bvl
 bvl_const	SmartOp2_pmatch	Sub	closLang
 bvl_const	SmartOp2_pmatch	amp	=int_of_num
+bvl_const	SmartOp2_pmatch	numerals	=int
 bvl_const	SmartOp_def	Op	bvl
 bvl_const	SmartOp_def	SmartOp	bvl_const
 bvl_const	SmartOp_flip	Add	closLang
@@ -27744,6 +27926,7 @@ bvl_const	delete_var_def	Tick	bvl
 bvl_const	delete_var_def	Var	bvl
 bvl_const	delete_var_def	amp	=int_of_num
 bvl_const	delete_var_def	delete_var	bvl_const
+bvl_const	delete_var_def	numerals	=int
 bvl_const	delete_var_def_primitive	Call	bvl
 bvl_const	delete_var_def_primitive	Const	closLang
 bvl_const	delete_var_def_primitive	Force	bvl
@@ -27756,6 +27939,7 @@ bvl_const	delete_var_def_primitive	Tick	bvl
 bvl_const	delete_var_def_primitive	Var	bvl
 bvl_const	delete_var_def_primitive	amp	=int_of_num
 bvl_const	delete_var_def_primitive	exp_CASE	bvl
+bvl_const	delete_var_def_primitive	numerals	=int
 bvl_const	delete_var_ind	Call	bvl
 bvl_const	delete_var_ind	Force	bvl
 bvl_const	delete_var_ind	Handle	bvl
@@ -27770,6 +27954,7 @@ bvl_const	delete_var_pmatch	Op	bvl
 bvl_const	delete_var_pmatch	Var	bvl
 bvl_const	delete_var_pmatch	amp	=int_of_num
 bvl_const	delete_var_pmatch	delete_var	bvl_const
+bvl_const	delete_var_pmatch	numerals	=int
 bvl_const	dest_EqualInt	Con	closLang
 bvl_const	dest_EqualInt	Cons	closLang
 bvl_const	dest_EqualInt	Equal	closLang
@@ -27999,6 +28184,7 @@ bvl_handle	LetLet_def	Op	bvl
 bvl_handle	LetLet_def	Var	bvl
 bvl_handle	LetLet_def	amp	=int_of_num
 bvl_handle	LetLet_def	lookup	sptree
+bvl_handle	LetLet_def	numerals	=int
 bvl_handle	OptionalLetLet	Let	bvl
 bvl_handle	OptionalLetLet_def	Let	bvl
 bvl_handle	OptionalLetLet_sing	Let	bvl
@@ -28654,6 +28840,7 @@ bvl_inline	let_op_sing_def	Op	bvl
 bvl_inline	let_op_sing_def	amp	=int_of_num
 bvl_inline	let_op_sing_def	let_op	bvl_inline
 bvl_inline	let_op_sing_def	let_op_sing	bvl_inline
+bvl_inline	let_op_sing_def	numerals	=int
 bvl_inline	let_op_sing_eq	let_op_sing	bvl_inline
 bvl_inline	must_inline	is_rec	bvl_inline
 bvl_inline	must_inline_def	is_rec	bvl_inline
@@ -29190,6 +29377,7 @@ bvl_to_bvi	compile_int_def	Const	closLang
 bvl_to_bvi	compile_int_def	Int	closLang
 bvl_to_bvi	compile_int_def	Op	bvi
 bvl_to_bvi	compile_int_def	amp	=int_of_num
+bvl_to_bvi	compile_int_def	numerals	=int
 bvl_to_bvi	compile_list	List	misc
 bvl_to_bvi	compile_list	compile_list	bvl_to_bvi
 bvl_to_bvi	compile_list	compile_single	bvl_to_bvi
@@ -29685,6 +29873,7 @@ cf	app_aalloc	amp	=int_of_num
 cf	app_aalloc_def	Num	*lib*
 cf	app_aalloc_def	Val	cfHeapsBase
 cf	app_aalloc_def	amp	=int_of_num
+cf	app_aalloc_def	numerals	=int
 cf	app_alength	Litv	semanticPrimitives
 cf	app_alength	Val	cfHeapsBase
 cf	app_alength	amp	=int_of_num
@@ -29719,6 +29908,7 @@ cf	app_arith_def	Val	cfHeapsBase
 cf	app_arith_def	Xor	ast
 cf	app_arith_def	amp	=int_of_num
 cf	app_arith_def	arith_CASE	ast
+cf	app_arith_def	numerals	=int
 cf	app_assign	Val	cfHeapsBase
 cf	app_assign_def	Val	cfHeapsBase
 cf	app_asub	Num	*lib*
@@ -29727,18 +29917,21 @@ cf	app_asub	amp	=int_of_num
 cf	app_asub_def	Num	*lib*
 cf	app_asub_def	Val	cfHeapsBase
 cf	app_asub_def	amp	=int_of_num
+cf	app_asub_def	numerals	=int
 cf	app_aupdate	Num	*lib*
 cf	app_aupdate	Val	cfHeapsBase
 cf	app_aupdate	amp	=int_of_num
 cf	app_aupdate_def	Num	*lib*
 cf	app_aupdate_def	Val	cfHeapsBase
 cf	app_aupdate_def	amp	=int_of_num
+cf	app_aupdate_def	numerals	=int
 cf	app_aw8alloc	Num	*lib*
 cf	app_aw8alloc	Val	cfHeapsBase
 cf	app_aw8alloc	amp	=int_of_num
 cf	app_aw8alloc_def	Num	*lib*
 cf	app_aw8alloc_def	Val	cfHeapsBase
 cf	app_aw8alloc_def	amp	=int_of_num
+cf	app_aw8alloc_def	numerals	=int
 cf	app_aw8length	Litv	semanticPrimitives
 cf	app_aw8length	Val	cfHeapsBase
 cf	app_aw8length	amp	=int_of_num
@@ -29753,18 +29946,21 @@ cf	app_aw8sub_def	Litv	semanticPrimitives
 cf	app_aw8sub_def	Num	*lib*
 cf	app_aw8sub_def	Val	cfHeapsBase
 cf	app_aw8sub_def	amp	=int_of_num
+cf	app_aw8sub_def	numerals	=int
 cf	app_aw8update	Num	*lib*
 cf	app_aw8update	Val	cfHeapsBase
 cf	app_aw8update	amp	=int_of_num
 cf	app_aw8update_def	Num	*lib*
 cf	app_aw8update_def	Val	cfHeapsBase
 cf	app_aw8update_def	amp	=int_of_num
+cf	app_aw8update_def	numerals	=int
 cf	app_copyaw8aw8	Num	*lib*
 cf	app_copyaw8aw8	Val	cfHeapsBase
 cf	app_copyaw8aw8	amp	=int_of_num
 cf	app_copyaw8aw8_def	Num	*lib*
 cf	app_copyaw8aw8_def	Val	cfHeapsBase
 cf	app_copyaw8aw8_def	amp	=int_of_num
+cf	app_copyaw8aw8_def	numerals	=int
 cf	app_copyaw8str	Litv	semanticPrimitives
 cf	app_copyaw8str	Num	*lib*
 cf	app_copyaw8str	Val	cfHeapsBase
@@ -29774,6 +29970,7 @@ cf	app_copyaw8str_def	Litv	semanticPrimitives
 cf	app_copyaw8str_def	Num	*lib*
 cf	app_copyaw8str_def	Val	cfHeapsBase
 cf	app_copyaw8str_def	amp	=int_of_num
+cf	app_copyaw8str_def	numerals	=int
 cf	app_copyaw8str_def	strlit	mlstring$implode
 cf	app_copystraw8	Num	*lib*
 cf	app_copystraw8	Val	cfHeapsBase
@@ -29781,6 +29978,7 @@ cf	app_copystraw8	amp	=int_of_num
 cf	app_copystraw8_def	Num	*lib*
 cf	app_copystraw8_def	Val	cfHeapsBase
 cf	app_copystraw8_def	amp	=int_of_num
+cf	app_copystraw8_def	numerals	=int
 cf	app_deref	Val	cfHeapsBase
 cf	app_deref_def	Val	cfHeapsBase
 cf	app_equality	Boolv	semanticPrimitives
@@ -29877,6 +30075,7 @@ cf	cf_aalloc_empty	Litv	semanticPrimitives
 cf	cf_aalloc_empty	amp	=int_of_num
 cf	cf_aalloc_empty_def	Litv	semanticPrimitives
 cf	cf_aalloc_empty_def	amp	=int_of_num
+cf	cf_aalloc_empty_def	numerals	=int
 cf	cf_arith	Litv	semanticPrimitives
 cf	cf_arith_def	Litv	semanticPrimitives
 cf	cf_asub	Litv	semanticPrimitives
@@ -30286,6 +30485,7 @@ cfDiv	cause_type_error_def	CharT	ast
 cfDiv	cause_type_error_def	IntT	ast
 cfDiv	cause_type_error_def	Lit	ast
 cfDiv	cause_type_error_def	amp	=int_of_num
+cfDiv	cause_type_error_def	numerals	=int
 cfDiv	cfDiv_env	strlit	mlstring$implode
 cfDiv	cfDiv_env	write	ml_prog
 cfDiv	cfDiv_env_def	strlit	mlstring$implode
@@ -31038,6 +31238,7 @@ cfHeapsBase	encode_int	Cons	cfFFIType
 cfHeapsBase	encode_int	amp	=int_of_num
 cfHeapsBase	encode_int_def	Cons	cfFFIType
 cfHeapsBase	encode_int_def	amp	=int_of_num
+cfHeapsBase	encode_int_def	numerals	=int
 cfHeapsBase	encode_list	List	cfFFIType
 cfHeapsBase	encode_list_def	List	cfFFIType
 cfHeapsBase	encode_option	List	cfFFIType
@@ -32305,6 +32506,7 @@ closSem	do_word_app_def	Word64	closSem
 closSem	do_word_app_def	amp	=int_of_num
 closSem	do_word_app_def	do_word_app	closSem
 closSem	do_word_app_def	int_cmp	semanticPrimitives
+closSem	do_word_app_def	numerals	=int
 closSem	do_word_app_def	v_CASE	closSem
 closSem	do_word_app_ind	Block	closSem
 closSem	do_word_app_ind	Closure	closSem
@@ -32314,10 +32516,8 @@ closSem	do_word_app_ind	RefPtr	closSem
 closSem	do_word_app_ind	W64	ast
 closSem	do_word_app_ind	Word64	closSem
 closSem	evaluate	App	closLang
-closSem	evaluate	BadRef	closSem
 closSem	evaluate	Boolv	closSem
 closSem	evaluate	Call	closLang
-closSem	evaluate	Closure	closSem
 closSem	evaluate	Handle	closLang
 closSem	evaluate	If	closLang
 closSem	evaluate	Install	closLang
@@ -32325,7 +32525,6 @@ closSem	evaluate	IsThunk	closSem
 closSem	evaluate	Let	closLang
 closSem	evaluate	Letrec	closLang
 closSem	evaluate	None	backend_common
-closSem	evaluate	NotThunk	closSem
 closSem	evaluate	Op	closLang
 closSem	evaluate	Raise	closLang
 closSem	evaluate	Recclosure	closSem
@@ -32334,57 +32533,17 @@ closSem	evaluate	Tick	closLang
 closSem	evaluate	Var	closLang
 closSem	evaluate	dec_clock	closSem
 closSem	evaluate	dest_thunk	closSem
-closSem	evaluate	dest_thunk_ret_CASE	closSem
-closSem	evaluate	do_app	closSem
 closSem	evaluate	do_install	closSem
 closSem	evaluate	evaluate	closSem
 closSem	evaluate	find_code	closSem
 closSem	evaluate	fld_clock	closSem$state
-closSem	evaluate	fld_clock_fupd	closSem$state
 closSem	evaluate	fld_code	closSem$state
 closSem	evaluate	fld_max_app	closSem$state
 closSem	evaluate	fld_refs	closSem$state
-closSem	evaluate	fld_refs_fupd	closSem$state
-closSem	evaluate	result_CASE	semanticPrimitives
-closSem	evaluate	update_thunk	closSem
 closSem	evaluate_clock	evaluate	closSem
 closSem	evaluate_clock	fld_clock	closSem$state
 closSem	evaluate_clock_help	evaluate	closSem
 closSem	evaluate_clock_help	fld_clock	closSem$state
-closSem	evaluate_def	App	closLang
-closSem	evaluate_def	BadRef	closSem
-closSem	evaluate_def	Boolv	closSem
-closSem	evaluate_def	Call	closLang
-closSem	evaluate_def	Closure	closSem
-closSem	evaluate_def	Handle	closLang
-closSem	evaluate_def	If	closLang
-closSem	evaluate_def	Install	closLang
-closSem	evaluate_def	IsThunk	closSem
-closSem	evaluate_def	Let	closLang
-closSem	evaluate_def	Letrec	closLang
-closSem	evaluate_def	None	backend_common
-closSem	evaluate_def	NotThunk	closSem
-closSem	evaluate_def	Op	closLang
-closSem	evaluate_def	Raise	closLang
-closSem	evaluate_def	Recclosure	closSem
-closSem	evaluate_def	ThunkOp	closLang
-closSem	evaluate_def	Tick	closLang
-closSem	evaluate_def	Var	closLang
-closSem	evaluate_def	dec_clock	closSem
-closSem	evaluate_def	dest_thunk	closSem
-closSem	evaluate_def	dest_thunk_ret_CASE	closSem
-closSem	evaluate_def	do_app	closSem
-closSem	evaluate_def	do_install	closSem
-closSem	evaluate_def	evaluate	closSem
-closSem	evaluate_def	find_code	closSem
-closSem	evaluate_def	fld_clock	closSem$state
-closSem	evaluate_def	fld_clock_fupd	closSem$state
-closSem	evaluate_def	fld_code	closSem$state
-closSem	evaluate_def	fld_max_app	closSem$state
-closSem	evaluate_def	fld_refs	closSem$state
-closSem	evaluate_def	fld_refs_fupd	closSem$state
-closSem	evaluate_def	result_CASE	semanticPrimitives
-closSem	evaluate_def	update_thunk	closSem
 closSem	evaluate_ind	App	closLang
 closSem	evaluate_ind	Boolv	closSem
 closSem	evaluate_ind	Call	closLang
@@ -33005,6 +33164,7 @@ clos_annotate	const_0	amp	=int_of_num
 clos_annotate	const_0_def	Const	closLang
 clos_annotate	const_0_def	Op	closLang
 clos_annotate	const_0_def	amp	=int_of_num
+clos_annotate	const_0_def	numerals	=int
 clos_annotate	shift	App	closLang
 clos_annotate	shift	Call	closLang
 clos_annotate	shift	Handle	closLang
@@ -34208,6 +34368,7 @@ clos_known	known_op_def	amp	=int_of_num
 clos_known	known_op_def	insert	sptree
 clos_known	known_op_def	lookup	sptree
 clos_known	known_op_def	merge	clos_known
+clos_known	known_op_def	numerals	=int
 clos_known	known_op_ind	Add	closLang
 clos_known	known_op_ind	ConfigGC	closLang
 clos_known	known_op_ind	Cons	closLang
@@ -34241,19 +34402,14 @@ clos_known	known_op_pmatch	amp	=int_of_num
 clos_known	known_op_pmatch	insert	sptree
 clos_known	known_op_pmatch	lookup	sptree
 clos_known	known_op_pmatch	merge	clos_known
+clos_known	known_op_pmatch	numerals	=int
 clos_known	known_static_conf	fld_val_approx_spt_fupd	clos_known$config
 clos_known	known_static_conf_def	fld_val_approx_spt_fupd	clos_known$config
 clos_known	merge	Clos	clos_known
 clos_known	merge	Int	clos_known
 clos_known	merge	Other	clos_known
 clos_known	merge	Tuple	clos_known
-clos_known	merge	merge	clos_known
 clos_known	merge_alt	merge	clos_known
-clos_known	merge_def	Clos	clos_known
-clos_known	merge_def	Int	clos_known
-clos_known	merge_def	Other	clos_known
-clos_known	merge_def	Tuple	clos_known
-clos_known	merge_def	merge	clos_known
 clos_known	merge_ind	Clos	clos_known
 clos_known	merge_ind	Int	clos_known
 clos_known	merge_ind	Other	clos_known
@@ -35134,6 +35290,7 @@ clos_op	int_op_def	Less	closLang
 clos_op	int_op_def	Mod	closLang
 clos_op	int_op_def	Sub	closLang
 clos_op	int_op_def	amp	=int_of_num
+clos_op	int_op_def	numerals	=int
 clos_op	is_Var	App	closLang
 clos_op	is_Var	Call	closLang
 clos_op	is_Var	Handle	closLang
@@ -40025,6 +40182,7 @@ data_to_word	Smallnum	Num	*lib*
 data_to_word	Smallnum	amp	=int_of_num
 data_to_word	Smallnum_def	Num	*lib*
 data_to_word	Smallnum_def	amp	=int_of_num
+data_to_word	Smallnum_def	numerals	=int
 data_to_word	StoreAnyConsts	Add	asm
 data_to_word	StoreAnyConsts	Assign	wordLang
 data_to_word	StoreAnyConsts	Const	wordLang
@@ -40569,6 +40727,7 @@ data_to_word	assign_Const_def	Assign	wordLang
 data_to_word	assign_Const_def	Const	wordLang
 data_to_word	assign_Const_def	Num	*lib*
 data_to_word	assign_Const_def	amp	=int_of_num
+data_to_word	assign_Const_def	numerals	=int
 data_to_word	assign_CopyByte	Call	wordLang
 data_to_word	assign_CopyByte	Skip	wordLang
 data_to_word	assign_CopyByte	get_names	data_to_word
@@ -42119,8 +42278,6 @@ evaluate	do_eval_res	fld_eval_state_fupd	semanticPrimitives$state
 evaluate	do_eval_res_def	fld_eval_state	semanticPrimitives$state
 evaluate	do_eval_res_def	fld_eval_state_fupd	semanticPrimitives$state
 evaluate	evaluate	App	ast
-evaluate	evaluate	BadRef	semanticPrimitives
-evaluate	evaluate	Closure	semanticPrimitives
 evaluate	evaluate	Con	ast
 evaluate	evaluate	Force	ast
 evaluate	evaluate	Fun	ast
@@ -42130,32 +42287,19 @@ evaluate	evaluate	IsThunk	semanticPrimitives
 evaluate	evaluate	Let	ast
 evaluate	evaluate	Letrec	ast
 evaluate	evaluate	Lit	ast
-evaluate	evaluate	Litv	semanticPrimitives
 evaluate	evaluate	Mat	ast
-evaluate	evaluate	NotThunk	semanticPrimitives
 evaluate	evaluate	Raise	ast
-evaluate	evaluate	Simple	ast
-evaluate	evaluate	Val	semanticPrimitives
 evaluate	evaluate	Var	ast
 evaluate	evaluate	dec_clock	evaluate
 evaluate	evaluate	dest_thunk	semanticPrimitives
-evaluate	evaluate	dest_thunk_ret_CASE	semanticPrimitives
-evaluate	evaluate	do_app	semanticPrimitives
 evaluate	evaluate	evaluate	evaluate
 evaluate	evaluate	fld_c	semanticPrimitives$sem_env
 evaluate	evaluate	fld_clock	semanticPrimitives$state
-evaluate	evaluate	fld_eval_state	semanticPrimitives$state
-evaluate	evaluate	fld_eval_state_fupd	semanticPrimitives$state
-evaluate	evaluate	fld_ffi	semanticPrimitives$state
-evaluate	evaluate	fld_ffi_fupd	semanticPrimitives$state
 evaluate	evaluate	fld_refs	semanticPrimitives$state
-evaluate	evaluate	fld_refs_fupd	semanticPrimitives$state
 evaluate	evaluate	fld_v	semanticPrimitives$sem_env
 evaluate	evaluate	fld_v_fupd	semanticPrimitives$sem_env
 evaluate	evaluate	pat_bindings	ast
 evaluate	evaluate	pmatch	semanticPrimitives
-evaluate	evaluate	result_CASE	semanticPrimitives
-evaluate	evaluate	update_thunk	semanticPrimitives
 evaluate	evaluate_clock	evaluate	evaluate
 evaluate	evaluate_clock	fld_clock	semanticPrimitives$state
 evaluate	evaluate_decs	evaluate	evaluate
@@ -42188,44 +42332,6 @@ evaluate	evaluate_decs_def	fld_v_fupd	semanticPrimitives$sem_env
 evaluate	evaluate_decs_def	pat_bindings	ast
 evaluate	evaluate_decs_def	pmatch	semanticPrimitives
 evaluate	evaluate_decs_def	result_CASE	semanticPrimitives
-evaluate	evaluate_def	App	ast
-evaluate	evaluate_def	BadRef	semanticPrimitives
-evaluate	evaluate_def	Closure	semanticPrimitives
-evaluate	evaluate_def	Con	ast
-evaluate	evaluate_def	Force	ast
-evaluate	evaluate_def	Fun	ast
-evaluate	evaluate_def	Handle	ast
-evaluate	evaluate_def	If	ast
-evaluate	evaluate_def	IsThunk	semanticPrimitives
-evaluate	evaluate_def	Let	ast
-evaluate	evaluate_def	Letrec	ast
-evaluate	evaluate_def	Lit	ast
-evaluate	evaluate_def	Litv	semanticPrimitives
-evaluate	evaluate_def	Mat	ast
-evaluate	evaluate_def	NotThunk	semanticPrimitives
-evaluate	evaluate_def	Raise	ast
-evaluate	evaluate_def	Simple	ast
-evaluate	evaluate_def	Val	semanticPrimitives
-evaluate	evaluate_def	Var	ast
-evaluate	evaluate_def	dec_clock	evaluate
-evaluate	evaluate_def	dest_thunk	semanticPrimitives
-evaluate	evaluate_def	dest_thunk_ret_CASE	semanticPrimitives
-evaluate	evaluate_def	do_app	semanticPrimitives
-evaluate	evaluate_def	evaluate	evaluate
-evaluate	evaluate_def	fld_c	semanticPrimitives$sem_env
-evaluate	evaluate_def	fld_clock	semanticPrimitives$state
-evaluate	evaluate_def	fld_eval_state	semanticPrimitives$state
-evaluate	evaluate_def	fld_eval_state_fupd	semanticPrimitives$state
-evaluate	evaluate_def	fld_ffi	semanticPrimitives$state
-evaluate	evaluate_def	fld_ffi_fupd	semanticPrimitives$state
-evaluate	evaluate_def	fld_refs	semanticPrimitives$state
-evaluate	evaluate_def	fld_refs_fupd	semanticPrimitives$state
-evaluate	evaluate_def	fld_v	semanticPrimitives$sem_env
-evaluate	evaluate_def	fld_v_fupd	semanticPrimitives$sem_env
-evaluate	evaluate_def	pat_bindings	ast
-evaluate	evaluate_def	pmatch	semanticPrimitives
-evaluate	evaluate_def	result_CASE	semanticPrimitives
-evaluate	evaluate_def	update_thunk	semanticPrimitives
 evaluate	evaluate_ind	App	ast
 evaluate	evaluate_ind	Con	ast
 evaluate	evaluate_ind	Force	ast
@@ -42654,11 +42760,13 @@ export	get_sym_label	toString	mlint
 export	get_sym_label_def	amp	=int_of_num
 export	get_sym_label_def	concat	mlstring
 export	get_sym_label_def	hol_int_toString	mlint$toString
+export	get_sym_label_def	numerals	=int
 export	get_sym_label_def	strcat	mlstring
 export	get_sym_label_def	strlit	mlstring$implode
 export	get_sym_label_def	toString	mlint
 export	get_sym_labels	amp	=int_of_num
 export	get_sym_labels_def	amp	=int_of_num
+export	get_sym_labels_def	numerals	=int
 export	newl_strlit	strlit	mlstring$implode
 export	newl_strlit_def	strlit	mlstring$implode
 export	preamble	strlit	mlstring$implode
@@ -44335,6 +44443,7 @@ fromSexp	decode_test_def_primitive	sexp_CASE	simpleSexp
 fromSexp	decode_test_testsexp	decode_test	fromSexp
 fromSexp	dstrip_sexp_listsexp	sexp_CASE	simpleSexp
 fromSexp	dstrip_sexp_size	sexp_size	simpleSexp
+fromSexp	dstrip_sexp_thm	amp	=id
 fromSexp	expsexp	App	ast
 fromSexp	expsexp	Con	ast
 fromSexp	expsexp	Fun	ast
@@ -44386,12 +44495,15 @@ fromSexp	litsexp	amp	=int_of_num
 fromSexp	litsexp_def	Num	*lib*
 fromSexp	litsexp_def	Word64	ast
 fromSexp	litsexp_def	amp	=int_of_num
+fromSexp	litsexp_def	numerals	=int
 fromSexp	monad_unitbind_CONG	one	*lib*
 fromSexp	odestSEXSTR	strlit	mlstring$implode
 fromSexp	odestSEXSTR_SEXSTR	strlit	mlstring$implode
 fromSexp	odestSEXSTR_def	strlit	mlstring$implode
 fromSexp	odestSEXSTR_def_primitive	sexp_CASE	simpleSexp
 fromSexp	odestSEXSTR_def_primitive	strlit	mlstring$implode
+fromSexp	odestSXNUM_EQ_SOME	amp	=id
+fromSexp	odestSXNUM_SOME	amp	=id
 fromSexp	odestSXNUM_def_primitive	sexp_CASE	simpleSexp
 fromSexp	odestSXSTR	strlit	mlstring$implode
 fromSexp	odestSXSTR_SX_STR	strlit	mlstring$implode
@@ -44581,6 +44693,7 @@ fromSexp	sexpid	one	*lib*
 fromSexp	sexpid_ind	one	*lib*
 fromSexp	sexplist	sexp_CASE	simpleSexp
 fromSexp	sexplist_def	sexp_CASE	simpleSexp
+fromSexp	sexplist_thm	amp	=id
 fromSexp	sexplit	Word64	ast
 fromSexp	sexplit	amp	=int_of_num
 fromSexp	sexplit_def	Word64	ast
@@ -44666,6 +44779,7 @@ fromSexp	sexptype_alt	sexp_CASE	simpleSexp
 fromSexp	sexptype_alt_def	sexp_CASE	simpleSexp
 fromSexp	sexptype_def_primitive	one	*lib*
 fromSexp	sexptype_ind	one	*lib*
+fromSexp	strip_sxcons_thm	amp	=id
 fromSexp	testsexp	Equal	ast
 fromSexp	testsexp_def	Equal	ast
 fromSexp	testsexp_def_primitive	Equal	ast
@@ -44942,7 +45056,6 @@ fsFFIProps	eof	fld_inode_tbl	fsFFI$IO_fs
 fsFFIProps	eof_def	fld_infds	fsFFI$IO_fs
 fsFFIProps	eof_def	fld_inode_tbl	fsFFI$IO_fs
 fsFFIProps	eof_numchars	fld_numchars_fupd	fsFFI$IO_fs
-fsFFIProps	eof_read	read	fsFFI
 fsFFIProps	fastForwardFD	fld_infds	fsFFI$IO_fs
 fsFFIProps	fastForwardFD	fld_infds_fupd	fsFFI$IO_fs
 fsFFIProps	fastForwardFD	fld_inode_tbl	fsFFI$IO_fs
@@ -45072,6 +45185,7 @@ gram	cmlG_def	fld_rules_fupd	grammar$grammar
 gram	cmlG_def	fld_start_fupd	grammar$grammar
 gram	cmlG_def	mkNT	sum$INL
 gram	cmlG_def	strlit	mlstring$implode
+gram	validMultSym_def	amp	=id
 grammar	EXISTS_grammar	fld_rules_fupd	grammar$grammar
 grammar	EXISTS_grammar	fld_start_fupd	grammar$grammar
 grammar	FORALL_grammar	fld_rules_fupd	grammar$grammar
@@ -46333,6 +46447,7 @@ infer	infer_e_def	Mat	ast
 infer	infer_e_def	Raise	ast
 infer	infer_e_def	Var	ast
 infer	infer_e_def	Word64	ast
+infer	infer_e_def	amp	=id
 infer	infer_e_def	concat	mlstring
 infer	infer_e_def	fld_inf_c	infer$inf_env
 infer	infer_e_def	fld_inf_t	infer$inf_env
@@ -46404,6 +46519,7 @@ infer	infer_p_def	Plit	ast
 infer	infer_p_def	Pref	ast
 infer	infer_p_def	Pvar	ast
 infer	infer_p_def	Word64	ast
+infer	infer_p_def	amp	=id
 infer	infer_p_def	concat	mlstring
 infer	infer_p_def	fld_inf_c	infer$inf_env
 infer	infer_p_def	fld_inf_t	infer$inf_env
@@ -46558,6 +46674,7 @@ infer	op_n_args_msg	concat	mlstring
 infer	op_n_args_msg	ml_num_toString	mlint$num_to_str
 infer	op_n_args_msg	strlit	mlstring$implode
 infer	op_n_args_msg	toString	mlint$num_to_str
+infer	op_n_args_msg_def	amp	=id
 infer	op_n_args_msg_def	concat	mlstring
 infer	op_n_args_msg_def	ml_num_toString	mlint$num_to_str
 infer	op_n_args_msg_def	strlit	mlstring$implode
@@ -46684,6 +46801,7 @@ infer	type_name_check_subst	ml_num_toString	mlint$num_to_str
 infer	type_name_check_subst	return	ml_monadBase$st_ex_return
 infer	type_name_check_subst	strlit	mlstring$implode
 infer	type_name_check_subst	toString	mlint$num_to_str
+infer	type_name_check_subst_def	amp	=id
 infer	type_name_check_subst_def	concat	mlstring
 infer	type_name_check_subst_def	ml_num_toString	mlint$num_to_str
 infer	type_name_check_subst_def	return	ml_monadBase$st_ex_return
@@ -46975,24 +47093,6 @@ lab_to_target	compile_def	stack_remove_compile	lab_to_target$compile
 lab_to_target	compile_def	stack_to_lab_compile	lab_to_target$compile
 lab_to_target	compile_def	word_to_stack_compile	lab_to_target$compile
 lab_to_target	compile_def	word_to_word_compile	lab_to_target$compile
-lab_to_target	compile_lab	fld_ffi_names	lab_to_target$config
-lab_to_target	compile_lab	fld_ffi_names_fupd	lab_to_target$config
-lab_to_target	compile_lab	fld_init_clock	lab_to_target$config
-lab_to_target	compile_lab	fld_labels	lab_to_target$config
-lab_to_target	compile_lab	fld_labels_fupd	lab_to_target$config
-lab_to_target	compile_lab	fld_pos	lab_to_target$config
-lab_to_target	compile_lab	fld_pos_fupd	lab_to_target$config
-lab_to_target	compile_lab	fld_sec_pos_len_fupd	lab_to_target$config
-lab_to_target	compile_lab	fld_shmem_extra_fupd	lab_to_target$config
-lab_to_target	compile_lab_def	fld_ffi_names	lab_to_target$config
-lab_to_target	compile_lab_def	fld_ffi_names_fupd	lab_to_target$config
-lab_to_target	compile_lab_def	fld_init_clock	lab_to_target$config
-lab_to_target	compile_lab_def	fld_labels	lab_to_target$config
-lab_to_target	compile_lab_def	fld_labels_fupd	lab_to_target$config
-lab_to_target	compile_lab_def	fld_pos	lab_to_target$config
-lab_to_target	compile_lab_def	fld_pos_fupd	lab_to_target$config
-lab_to_target	compile_lab_def	fld_sec_pos_len_fupd	lab_to_target$config
-lab_to_target	compile_lab_def	fld_shmem_extra_fupd	lab_to_target$config
 lab_to_target	compute_labels_alt	insert	sptree
 lab_to_target	compute_labels_alt_def	insert	sptree
 lab_to_target	compute_labels_alt_ind	insert	sptree
@@ -47424,6 +47524,7 @@ lexer_fun	get_token_def	get_token	lexer_fun
 lexer_fun	get_token_def	strlit	mlstring$implode
 lexer_fun	init_loc	init_loc	lexer_fun
 lexer_fun	init_loc_def	init_loc	lexer_fun
+lexer_fun	isSymbol_def	amp	=id
 lexer_fun	lexer_fun	init_loc	lexer_fun
 lexer_fun	lexer_fun_aux	next_loc	lexer_fun
 lexer_fun	lexer_fun_aux	next_token	lexer_fun
@@ -47703,6 +47804,7 @@ linear_scan	check_number_property	numset_list_insert	linear_scan
 linear_scan	check_number_property_def	Branch	linear_scan
 linear_scan	check_number_property_def	Seq	linear_scan
 linear_scan	check_number_property_def	amp	=int_of_num
+linear_scan	check_number_property_def	numerals	=int
 linear_scan	check_number_property_def	numset_list_insert	linear_scan
 linear_scan	check_number_property_strong	Branch	linear_scan
 linear_scan	check_number_property_strong	Seq	linear_scan
@@ -47711,6 +47813,7 @@ linear_scan	check_number_property_strong	numset_list_insert	linear_scan
 linear_scan	check_number_property_strong_def	Branch	linear_scan
 linear_scan	check_number_property_strong_def	Seq	linear_scan
 linear_scan	check_number_property_strong_def	amp	=int_of_num
+linear_scan	check_number_property_strong_def	numerals	=int
 linear_scan	check_number_property_strong_def	numset_list_insert	linear_scan
 linear_scan	check_startlive_prop	Branch	linear_scan
 linear_scan	check_startlive_prop	Seq	linear_scan
@@ -47839,9 +47942,11 @@ linear_scan	get_intervals_ct_aux_def	Branch	reg_alloc
 linear_scan	get_intervals_ct_aux_def	Seq	reg_alloc
 linear_scan	get_intervals_ct_aux_def	Set	reg_alloc
 linear_scan	get_intervals_ct_aux_def	amp	=int_of_num
+linear_scan	get_intervals_ct_aux_def	numerals	=int
 linear_scan	get_intervals_ct_aux_def	numset_list_insert	linear_scan
 linear_scan	get_intervals_ct_aux_def	union	sptree
 linear_scan	get_intervals_ct_def	amp	=int_of_num
+linear_scan	get_intervals_ct_def	numerals	=int
 linear_scan	get_intervals_ct_monad	amp	=int_of_num
 linear_scan	get_intervals_ct_monad	return	ml_monadBase$st_ex_return
 linear_scan	get_intervals_ct_monad_aux	Branch	reg_alloc
@@ -47855,14 +47960,17 @@ linear_scan	get_intervals_ct_monad_aux_def	Branch	reg_alloc
 linear_scan	get_intervals_ct_monad_aux_def	Seq	reg_alloc
 linear_scan	get_intervals_ct_monad_aux_def	Set	reg_alloc
 linear_scan	get_intervals_ct_monad_aux_def	amp	=int_of_num
+linear_scan	get_intervals_ct_monad_aux_def	numerals	=int
 linear_scan	get_intervals_ct_monad_aux_def	numset_list_insert	linear_scan
 linear_scan	get_intervals_ct_monad_aux_def	return	ml_monadBase$st_ex_return
 linear_scan	get_intervals_ct_monad_aux_def	union	sptree
 linear_scan	get_intervals_ct_monad_def	amp	=int_of_num
+linear_scan	get_intervals_ct_monad_def	numerals	=int
 linear_scan	get_intervals_ct_monad_def	return	ml_monadBase$st_ex_return
 linear_scan	get_intervals_def	Branch	linear_scan
 linear_scan	get_intervals_def	Seq	linear_scan
 linear_scan	get_intervals_def	amp	=int_of_num
+linear_scan	get_intervals_def	numerals	=int
 linear_scan	get_intervals_withlive	Branch	linear_scan
 linear_scan	get_intervals_withlive	Seq	linear_scan
 linear_scan	get_intervals_withlive	amp	=int_of_num
@@ -47870,6 +47978,7 @@ linear_scan	get_intervals_withlive	union	sptree
 linear_scan	get_intervals_withlive_def	Branch	linear_scan
 linear_scan	get_intervals_withlive_def	Seq	linear_scan
 linear_scan	get_intervals_withlive_def	amp	=int_of_num
+linear_scan	get_intervals_withlive_def	numerals	=int
 linear_scan	get_intervals_withlive_def	union	sptree
 linear_scan	get_live_backward	Branch	linear_scan
 linear_scan	get_live_backward	Seq	linear_scan
@@ -48207,12 +48316,14 @@ linear_scan	numset_list_add_if_gt_monad	amp	=int_of_num
 linear_scan	numset_list_add_if_gt_monad	one	*lib*
 linear_scan	numset_list_add_if_gt_monad	return	ml_monadBase$st_ex_return
 linear_scan	numset_list_add_if_gt_monad_def	amp	=int_of_num
+linear_scan	numset_list_add_if_gt_monad_def	numerals	=int
 linear_scan	numset_list_add_if_gt_monad_def	one	*lib*
 linear_scan	numset_list_add_if_gt_monad_def	return	ml_monadBase$st_ex_return
 linear_scan	numset_list_add_if_lt_monad	amp	=int_of_num
 linear_scan	numset_list_add_if_lt_monad	one	*lib*
 linear_scan	numset_list_add_if_lt_monad	return	ml_monadBase$st_ex_return
 linear_scan	numset_list_add_if_lt_monad_def	amp	=int_of_num
+linear_scan	numset_list_add_if_lt_monad_def	numerals	=int
 linear_scan	numset_list_add_if_lt_monad_def	one	*lib*
 linear_scan	numset_list_add_if_lt_monad_def	return	ml_monadBase$st_ex_return
 linear_scan	numset_list_insert	insert	sptree
@@ -48382,12 +48493,14 @@ linear_scan	size_of_clash_tree_def	Branch	reg_alloc
 linear_scan	size_of_clash_tree_def	Seq	reg_alloc
 linear_scan	size_of_clash_tree_def	Set	reg_alloc
 linear_scan	size_of_clash_tree_def	amp	=int_of_num
+linear_scan	size_of_clash_tree_def	numerals	=int
 linear_scan	size_of_live_tree	Branch	linear_scan
 linear_scan	size_of_live_tree	Seq	linear_scan
 linear_scan	size_of_live_tree	amp	=int_of_num
 linear_scan	size_of_live_tree_def	Branch	linear_scan
 linear_scan	size_of_live_tree_def	Seq	linear_scan
 linear_scan	size_of_live_tree_def	amp	=int_of_num
+linear_scan	size_of_live_tree_def	numerals	=int
 linear_scan	sort_moves	one	*lib*
 linear_scan	sort_moves	return	ml_monadBase$st_ex_return
 linear_scan	sort_moves	sort_moves	linear_scan
@@ -50648,6 +50761,7 @@ ml_translator	Eval_HOL_STRING_HD	App	ast
 ml_translator	Eval_HOL_STRING_HD	Eval	ml_translator
 ml_translator	Eval_HOL_STRING_HD	Lit	ast
 ml_translator	Eval_HOL_STRING_HD	amp	=int_of_num
+ml_translator	Eval_HOL_STRING_HD	numerals	=int
 ml_translator	Eval_HOL_STRING_IMPLODE	App	ast
 ml_translator	Eval_HOL_STRING_IMPLODE	Eval	ml_translator
 ml_translator	Eval_HOL_STRING_INTRO	App	ast
@@ -50676,6 +50790,7 @@ ml_translator	Eval_INT_DIV	Div	ast
 ml_translator	Eval_INT_DIV	Eval	ml_translator
 ml_translator	Eval_INT_DIV	IntT	ast
 ml_translator	Eval_INT_DIV	amp	=int_of_num
+ml_translator	Eval_INT_DIV	numerals	=int
 ml_translator	Eval_INT_EQ	App	ast
 ml_translator	Eval_INT_EQ	Equal	ast
 ml_translator	Eval_INT_EQ	Eval	ml_translator
@@ -50703,6 +50818,7 @@ ml_translator	Eval_INT_MOD	Eval	ml_translator
 ml_translator	Eval_INT_MOD	IntT	ast
 ml_translator	Eval_INT_MOD	Mod	ast
 ml_translator	Eval_INT_MOD	amp	=int_of_num
+ml_translator	Eval_INT_MOD	numerals	=int
 ml_translator	Eval_INT_MULT	App	ast
 ml_translator	Eval_INT_MULT	Arith	ast
 ml_translator	Eval_INT_MULT	Eval	ml_translator
@@ -50722,6 +50838,7 @@ ml_translator	Eval_Implies	IntT	ast
 ml_translator	Eval_Implies	Lit	ast
 ml_translator	Eval_Implies	Test	ast
 ml_translator	Eval_Implies	amp	=int_of_num
+ml_translator	Eval_Implies	numerals	=int
 ml_translator	Eval_Let	Eval	ml_translator
 ml_translator	Eval_Let	Let	ast
 ml_translator	Eval_Let	write	ml_prog
@@ -50733,11 +50850,13 @@ ml_translator	Eval_NUM_ADD	App	ast
 ml_translator	Eval_NUM_ADD	Arith	ast
 ml_translator	Eval_NUM_ADD	Eval	ml_translator
 ml_translator	Eval_NUM_ADD	IntT	ast
+ml_translator	Eval_NUM_ADD	amp	=id
 ml_translator	Eval_NUM_DIV	App	ast
 ml_translator	Eval_NUM_DIV	Arith	ast
 ml_translator	Eval_NUM_DIV	Div	ast
 ml_translator	Eval_NUM_DIV	Eval	ml_translator
 ml_translator	Eval_NUM_DIV	IntT	ast
+ml_translator	Eval_NUM_DIV	amp	=id
 ml_translator	Eval_NUM_EQ	App	ast
 ml_translator	Eval_NUM_EQ	Equal	ast
 ml_translator	Eval_NUM_EQ	Eval	ml_translator
@@ -50754,33 +50873,40 @@ ml_translator	Eval_NUM_GREATER	App	ast
 ml_translator	Eval_NUM_GREATER	Eval	ml_translator
 ml_translator	Eval_NUM_GREATER	IntT	ast
 ml_translator	Eval_NUM_GREATER	Test	ast
+ml_translator	Eval_NUM_GREATER	amp	=id
 ml_translator	Eval_NUM_GREATER_EQ	App	ast
 ml_translator	Eval_NUM_GREATER_EQ	Eval	ml_translator
 ml_translator	Eval_NUM_GREATER_EQ	IntT	ast
 ml_translator	Eval_NUM_GREATER_EQ	Test	ast
+ml_translator	Eval_NUM_GREATER_EQ	amp	=id
 ml_translator	Eval_NUM_LESS	App	ast
 ml_translator	Eval_NUM_LESS	Eval	ml_translator
 ml_translator	Eval_NUM_LESS	IntT	ast
 ml_translator	Eval_NUM_LESS	Test	ast
+ml_translator	Eval_NUM_LESS	amp	=id
 ml_translator	Eval_NUM_LESS_EQ	App	ast
 ml_translator	Eval_NUM_LESS_EQ	Eval	ml_translator
 ml_translator	Eval_NUM_LESS_EQ	IntT	ast
 ml_translator	Eval_NUM_LESS_EQ	Test	ast
+ml_translator	Eval_NUM_LESS_EQ	amp	=id
 ml_translator	Eval_NUM_MOD	App	ast
 ml_translator	Eval_NUM_MOD	Arith	ast
 ml_translator	Eval_NUM_MOD	Eval	ml_translator
 ml_translator	Eval_NUM_MOD	IntT	ast
 ml_translator	Eval_NUM_MOD	Mod	ast
+ml_translator	Eval_NUM_MOD	amp	=id
 ml_translator	Eval_NUM_MULT	App	ast
 ml_translator	Eval_NUM_MULT	Arith	ast
 ml_translator	Eval_NUM_MULT	Eval	ml_translator
 ml_translator	Eval_NUM_MULT	IntT	ast
 ml_translator	Eval_NUM_MULT	Mul	ast
+ml_translator	Eval_NUM_MULT	amp	=id
 ml_translator	Eval_NUM_SUB	App	ast
 ml_translator	Eval_NUM_SUB	Arith	ast
 ml_translator	Eval_NUM_SUB	Eval	ml_translator
 ml_translator	Eval_NUM_SUB	IntT	ast
 ml_translator	Eval_NUM_SUB	Sub	ast
+ml_translator	Eval_NUM_SUB	amp	=id
 ml_translator	Eval_NUM_SUB_check	App	ast
 ml_translator	Eval_NUM_SUB_check	Arith	ast
 ml_translator	Eval_NUM_SUB_check	Eval	ml_translator
@@ -50792,6 +50918,7 @@ ml_translator	Eval_NUM_SUB_check	Sub	ast
 ml_translator	Eval_NUM_SUB_check	Test	ast
 ml_translator	Eval_NUM_SUB_check	Var	ast
 ml_translator	Eval_NUM_SUB_check	amp	=int_of_num
+ml_translator	Eval_NUM_SUB_check	numerals	=int
 ml_translator	Eval_NUM_SUB_check	strlit	mlstring$implode
 ml_translator	Eval_NUM_SUB_check'	App	ast
 ml_translator	Eval_NUM_SUB_check'	Arith	ast
@@ -50804,10 +50931,12 @@ ml_translator	Eval_NUM_SUB_check'	Sub	ast
 ml_translator	Eval_NUM_SUB_check'	Test	ast
 ml_translator	Eval_NUM_SUB_check'	Var	ast
 ml_translator	Eval_NUM_SUB_check'	amp	=int_of_num
+ml_translator	Eval_NUM_SUB_check'	numerals	=int
 ml_translator	Eval_NUM_SUB_check'	strlit	mlstring$implode
 ml_translator	Eval_Num	Eval	ml_translator
 ml_translator	Eval_Num	Num	*lib*
 ml_translator	Eval_Num	amp	=int_of_num
+ml_translator	Eval_Num	numerals	=int
 ml_translator	Eval_Num_ABS	App	ast
 ml_translator	Eval_Num_ABS	Arith	ast
 ml_translator	Eval_Num_ABS	Eval	ml_translator
@@ -50820,6 +50949,7 @@ ml_translator	Eval_Num_ABS	Sub	ast
 ml_translator	Eval_Num_ABS	Test	ast
 ml_translator	Eval_Num_ABS	Var	ast
 ml_translator	Eval_Num_ABS	amp	=int_of_num
+ml_translator	Eval_Num_ABS	numerals	=int
 ml_translator	Eval_Num_ABS	strlit	mlstring$implode
 ml_translator	Eval_Or	Eval	ml_translator
 ml_translator	Eval_Ord	App	ast
@@ -50840,24 +50970,28 @@ ml_translator	Eval_Val_BOOL_F	IntT	ast
 ml_translator	Eval_Val_BOOL_F	Lit	ast
 ml_translator	Eval_Val_BOOL_F	Test	ast
 ml_translator	Eval_Val_BOOL_F	amp	=int_of_num
+ml_translator	Eval_Val_BOOL_F	numerals	=int
 ml_translator	Eval_Val_BOOL_FALSE	App	ast
 ml_translator	Eval_Val_BOOL_FALSE	Eval	ml_translator
 ml_translator	Eval_Val_BOOL_FALSE	IntT	ast
 ml_translator	Eval_Val_BOOL_FALSE	Lit	ast
 ml_translator	Eval_Val_BOOL_FALSE	Test	ast
 ml_translator	Eval_Val_BOOL_FALSE	amp	=int_of_num
+ml_translator	Eval_Val_BOOL_FALSE	numerals	=int
 ml_translator	Eval_Val_BOOL_T	App	ast
 ml_translator	Eval_Val_BOOL_T	Eval	ml_translator
 ml_translator	Eval_Val_BOOL_T	IntT	ast
 ml_translator	Eval_Val_BOOL_T	Lit	ast
 ml_translator	Eval_Val_BOOL_T	Test	ast
 ml_translator	Eval_Val_BOOL_T	amp	=int_of_num
+ml_translator	Eval_Val_BOOL_T	numerals	=int
 ml_translator	Eval_Val_BOOL_TRUE	App	ast
 ml_translator	Eval_Val_BOOL_TRUE	Eval	ml_translator
 ml_translator	Eval_Val_BOOL_TRUE	IntT	ast
 ml_translator	Eval_Val_BOOL_TRUE	Lit	ast
 ml_translator	Eval_Val_BOOL_TRUE	Test	ast
 ml_translator	Eval_Val_BOOL_TRUE	amp	=int_of_num
+ml_translator	Eval_Val_BOOL_TRUE	numerals	=int
 ml_translator	Eval_Val_CHAR	Eval	ml_translator
 ml_translator	Eval_Val_CHAR	Lit	ast
 ml_translator	Eval_Val_FLOAT64	Eval	ml_translator
@@ -50979,6 +51113,7 @@ ml_translator	Eval_force_out_of_memory_error	Let	ast
 ml_translator	Eval_force_out_of_memory_error	Lit	ast
 ml_translator	Eval_force_out_of_memory_error	Var	ast
 ml_translator	Eval_force_out_of_memory_error	amp	=int_of_num
+ml_translator	Eval_force_out_of_memory_error	numerals	=int
 ml_translator	Eval_force_out_of_memory_error	strlit	mlstring$implode
 ml_translator	Eval_force_unit_type	Eval	ml_translator
 ml_translator	Eval_force_unit_type	Mat	ast
@@ -51006,6 +51141,7 @@ ml_translator	Eval_int_negate	IntT	ast
 ml_translator	Eval_int_negate	Lit	ast
 ml_translator	Eval_int_negate	Sub	ast
 ml_translator	Eval_int_negate	amp	=int_of_num
+ml_translator	Eval_int_negate	numerals	=int
 ml_translator	Eval_int_of_num	Eval	ml_translator
 ml_translator	Eval_int_of_num	amp	=int_of_num
 ml_translator	Eval_int_of_num_o	Eval	ml_translator
@@ -51050,6 +51186,7 @@ ml_translator	Eval_num_of_int	Sub	ast
 ml_translator	Eval_num_of_int	Test	ast
 ml_translator	Eval_num_of_int	Var	ast
 ml_translator	Eval_num_of_int	amp	=int_of_num
+ml_translator	Eval_num_of_int	numerals	=int
 ml_translator	Eval_num_of_int	strlit	mlstring$implode
 ml_translator	Eval_o_int_of_num	Eval	ml_translator
 ml_translator	Eval_o_int_of_num	amp	=int_of_num
@@ -51526,6 +51663,7 @@ mlbasicsProg	bool_fromstring_v_def	Lit	ast
 mlbasicsProg	bool_fromstring_v_def	Test	ast
 mlbasicsProg	bool_fromstring_v_def	Var	ast
 mlbasicsProg	bool_fromstring_v_def	amp	=int_of_num
+mlbasicsProg	bool_fromstring_v_def	numerals	=int
 mlbasicsProg	bool_fromstring_v_def	strlit	mlstring$implode
 mlbasicsProg	bool_fromstring_v_thm	strxor_TYPE	ml_translator$STRING_TYPE
 mlbasicsProg	bool_fromstring_v_thm	vomap_TYPE	ml_translator$STRING_TYPE
@@ -51568,6 +51706,7 @@ mlbasicsProg	deref_v_def	Var	ast
 mlbasicsProg	deref_v_def	strlit	mlstring$implode
 mlbasicsProg	div_1_side	amp	=int_of_num
 mlbasicsProg	div_1_side_def	amp	=int_of_num
+mlbasicsProg	div_1_side_def	numerals	=int
 mlbasicsProg	div_1_v	App	ast
 mlbasicsProg	div_1_v	Arith	ast
 mlbasicsProg	div_1_v	Closure	semanticPrimitives
@@ -51585,6 +51724,7 @@ mlbasicsProg	div_1_v_def	IntT	ast
 mlbasicsProg	div_1_v_def	Var	ast
 mlbasicsProg	div_1_v_def	strlit	mlstring$implode
 mlbasicsProg	div_1_v_thm	amp	=int_of_num
+mlbasicsProg	div_1_v_thm	numerals	=int
 mlbasicsProg	eq_v	App	ast
 mlbasicsProg	eq_v	Closure	semanticPrimitives
 mlbasicsProg	eq_v	Fun	ast
@@ -51835,6 +51975,7 @@ mlbasicsProg	mlbasicsProg_st_def	fld_next_type_stamp_fupd	semanticPrimitives$sta
 mlbasicsProg	mlbasicsProg_st_def	fld_refs_fupd	semanticPrimitives$state
 mlbasicsProg	mod_1_side	amp	=int_of_num
 mlbasicsProg	mod_1_side_def	amp	=int_of_num
+mlbasicsProg	mod_1_side_def	numerals	=int
 mlbasicsProg	mod_1_v	App	ast
 mlbasicsProg	mod_1_v	Arith	ast
 mlbasicsProg	mod_1_v	Closure	semanticPrimitives
@@ -51852,6 +51993,7 @@ mlbasicsProg	mod_1_v_def	Mod	ast
 mlbasicsProg	mod_1_v_def	Var	ast
 mlbasicsProg	mod_1_v_def	strlit	mlstring$implode
 mlbasicsProg	mod_1_v_thm	amp	=int_of_num
+mlbasicsProg	mod_1_v_thm	numerals	=int
 mlbasicsProg	neq_v	App	ast
 mlbasicsProg	neq_v	Arith	ast
 mlbasicsProg	neq_v	Closure	semanticPrimitives
@@ -52073,6 +52215,7 @@ mlbasicsProg	uminus_v_def	Lit	ast
 mlbasicsProg	uminus_v_def	Sub	ast
 mlbasicsProg	uminus_v_def	Var	ast
 mlbasicsProg	uminus_v_def	amp	=int_of_num
+mlbasicsProg	uminus_v_def	numerals	=int
 mlbasicsProg	uminus_v_def	strlit	mlstring$implode
 mlint	fromChars_range_eq_unsafe	strlit	mlstring$implode
 mlint	fromChars_range_lemma	strlit	mlstring$implode
@@ -52083,6 +52226,7 @@ mlint	fromNatString	fromString	mlint
 mlint	fromNatString_def	Num	*lib*
 mlint	fromNatString_def	amp	=int_of_num
 mlint	fromNatString_def	fromString	mlint
+mlint	fromNatString_def	numerals	=int
 mlint	fromNatString_toString	ml_num_toString	mlint$num_to_str
 mlint	fromNatString_toString	toString	mlint$num_to_str
 mlint	fromString	amp	=int_of_num
@@ -52107,6 +52251,7 @@ mlint	fromString_toString_Num	Num	*lib*
 mlint	fromString_toString_Num	amp	=int_of_num
 mlint	fromString_toString_Num	fromString	mlint
 mlint	fromString_toString_Num	num_toString	ASCIInumbers$num_to_dec_string
+mlint	fromString_toString_Num	numerals	=int
 mlint	fromString_toString_Num	strlit	mlstring$implode
 mlint	fromString_unsafe	amp	=int_of_num
 mlint	fromString_unsafe_def	amp	=int_of_num
@@ -52133,6 +52278,7 @@ mlint	int_to_string_def	strlit	mlstring$implode
 mlint	int_to_string_thm	Num	*lib*
 mlint	int_to_string_thm	amp	=int_of_num
 mlint	int_to_string_thm	num_toString	ASCIInumbers$num_to_dec_string
+mlint	int_to_string_thm	numerals	=int
 mlint	int_to_string_thm	strlit	mlstring$implode
 mlint	num_to_chars_thm	num_toString	ASCIInumbers$num_to_dec_string
 mlint	num_to_str	amp	=int_of_num
@@ -52179,6 +52325,7 @@ mlint	toString_thm	Num	*lib*
 mlint	toString_thm	amp	=int_of_num
 mlint	toString_thm	hol_int_toString	mlint$toString
 mlint	toString_thm	num_toString	ASCIInumbers$num_to_dec_string
+mlint	toString_thm	numerals	=int
 mlint	toString_thm	strlit	mlstring$implode
 mlint	toString_thm	toString	mlint
 mllist	MAPI_thm	mapi	mllist
@@ -52722,7 +52869,6 @@ mlsexp	v2pretty	String	mlsexp
 mlsexp	v2pretty_def	Str	mlsexp
 mlsexp	v2pretty_def	String	mlsexp
 mlstring	ALL_DISTINCT_MAP_implode	strlit	mlstring$implode
-mlstring	TOKENS_eq_tokens_sym	strlit	mlstring$implode
 mlstring	TotOrd_compare	compare	mlstring
 mlstring	char_escape_seq	strlit	mlstring$implode
 mlstring	char_escape_seq_def	strlit	mlstring$implode
@@ -54027,11 +54173,14 @@ panLexer	get_token_def	ColonT	panLexer
 panLexer	get_token_def	CommaT	panLexer
 panLexer	get_token_def	LexErrorT	panLexer
 panLexer	get_token_def	StarT	panLexer
+panLexer	get_token_def	amp	=id
 panLexer	get_token_def	concat	mlstring
 panLexer	get_token_def	get_token	panLexer
 panLexer	get_token_def	strlit	mlstring$implode
 panLexer	init_loc	init_loc	panLexer
 panLexer	init_loc_def	init_loc	panLexer
+panLexer	isAtom_begin_group_def	amp	=id
+panLexer	isAtom_in_group_def	amp	=id
 panLexer	isLexErrorT	AndT	panLexer
 panLexer	isLexErrorT	ArrowT	panLexer
 panLexer	isLexErrorT	ColonT	panLexer
@@ -54296,6 +54445,7 @@ panPEG	keep_nat_def	IntT	panLexer
 panPEG	keep_nat_def	LexErrorT	panLexer
 panPEG	keep_nat_def	StarT	panLexer
 panPEG	keep_nat_def	amp	=int_of_num
+panPEG	keep_nat_def	numerals	=int
 panPEG	keep_nat_def	token_CASE	panLexer
 panPEG	mkleaf	TK	grammar$TOK
 panPEG	mkleaf_def	TK	grammar$TOK
@@ -54718,9 +54868,11 @@ panPtreeConversion	conv_Shape	amp	=int_of_num
 panPtreeConversion	conv_Shape_def	Comb	panLang
 panPtreeConversion	conv_Shape_def	Num	*lib*
 panPtreeConversion	conv_Shape_def	amp	=int_of_num
+panPtreeConversion	conv_Shape_def	numerals	=int
 panPtreeConversion	conv_Shape_def_primitive	Comb	panLang
 panPtreeConversion	conv_Shape_def_primitive	Num	*lib*
 panPtreeConversion	conv_Shape_def_primitive	amp	=int_of_num
+panPtreeConversion	conv_Shape_def_primitive	numerals	=int
 panPtreeConversion	conv_TopDec	fld_body_fupd	panLang$fun_decl
 panPtreeConversion	conv_TopDec	fld_export_fupd	panLang$fun_decl
 panPtreeConversion	conv_TopDec	fld_inline_fupd	panLang$fun_decl
@@ -54893,6 +55045,7 @@ panPtreeConversion	conv_nat	Num	*lib*
 panPtreeConversion	conv_nat	amp	=int_of_num
 panPtreeConversion	conv_nat_def	Num	*lib*
 panPtreeConversion	conv_nat_def	amp	=int_of_num
+panPtreeConversion	conv_nat_def	numerals	=int
 panPtreeConversion	conv_panop	Mul	panLang
 panPtreeConversion	conv_panop	StarT	panLexer
 panPtreeConversion	conv_panop	tokcheck	panPtreeConversion
@@ -61555,6 +61708,7 @@ semanticPrimitives	copy_array	Num	*lib*
 semanticPrimitives	copy_array	amp	=int_of_num
 semanticPrimitives	copy_array_def	Num	*lib*
 semanticPrimitives	copy_array_def	amp	=int_of_num
+semanticPrimitives	copy_array_def	numerals	=int
 semanticPrimitives	datatype_dest_thunk_ret	BadRef	semanticPrimitives
 semanticPrimitives	datatype_dest_thunk_ret	IsThunk	semanticPrimitives
 semanticPrimitives	datatype_dest_thunk_ret	NotThunk	semanticPrimitives
@@ -61704,6 +61858,7 @@ semanticPrimitives	do_app_def	do_eq	semanticPrimitives
 semanticPrimitives	do_app_def	ffi_result_CASE	ffi
 semanticPrimitives	do_app_def	list_to_v	semanticPrimitives
 semanticPrimitives	do_app_def	mkNT	sum$INL
+semanticPrimitives	do_app_def	numerals	=int
 semanticPrimitives	do_app_def	op_CASE	ast
 semanticPrimitives	do_app_def	strlit	mlstring$implode
 semanticPrimitives	do_app_def	v_CASE	semanticPrimitives
@@ -61748,6 +61903,7 @@ semanticPrimitives	do_arith_def	Xor	ast
 semanticPrimitives	do_arith_def	amp	=int_of_num
 semanticPrimitives	do_arith_def	arith_CASE	ast
 semanticPrimitives	do_arith_def	mkNT	sum$INL
+semanticPrimitives	do_arith_def	numerals	=int
 semanticPrimitives	do_arith_ind	CharT	ast
 semanticPrimitives	do_arith_ind	IntT	ast
 semanticPrimitives	do_arith_ind	W64	ast
@@ -61770,6 +61926,7 @@ semanticPrimitives	do_conversion_def	Word64	ast
 semanticPrimitives	do_conversion_def	WordT	ast
 semanticPrimitives	do_conversion_def	amp	=int_of_num
 semanticPrimitives	do_conversion_def	mkNT	sum$INL
+semanticPrimitives	do_conversion_def	numerals	=int
 semanticPrimitives	do_conversion_ind	CharT	ast
 semanticPrimitives	do_conversion_ind	IntT	ast
 semanticPrimitives	do_conversion_ind	W64	ast
@@ -62658,6 +62815,7 @@ semanticPrimitivesProps	do_app_cases	do_eq	semanticPrimitives
 semanticPrimitivesProps	do_app_cases	ffi_result_CASE	ffi
 semanticPrimitivesProps	do_app_cases	list_to_v	semanticPrimitives
 semanticPrimitivesProps	do_app_cases	mkNT	sum$INL
+semanticPrimitivesProps	do_app_cases	numerals	=int
 semanticPrimitivesProps	do_app_cases	strlit	mlstring$implode
 semanticPrimitivesProps	do_app_cases	v_to_list	semanticPrimitives
 semanticPrimitivesProps	do_app_ffi_changed	ExtCall	ffi
@@ -63928,7 +64086,6 @@ sptree	lookup_map_K	map	sptree
 sptree	lookup_mapi	lookup	sptree
 sptree	lookup_mapi	mapi	sptree
 sptree	lookup_mapi0	lookup	sptree
-sptree	lookup_mk_BN	lookup	sptree
 sptree	lookup_mk_wf	lookup	sptree
 sptree	lookup_rwts	lookup	sptree
 sptree	lookup_spt_left	lookup	sptree
@@ -64033,8 +64190,6 @@ sptree	wf_map	map	sptree
 sptree	wf_map	wf	sptree
 sptree	wf_mapi	mapi	sptree
 sptree	wf_mapi	wf	sptree
-sptree	wf_mk_BN	wf	sptree
-sptree	wf_mk_BS	wf	sptree
 sptree	wf_mk_id	wf	sptree
 sptree	wf_mk_wf	wf	sptree
 sptree	wf_union	union	sptree
@@ -66226,6 +66381,7 @@ std_prelude	even_v_def	Mod	ast
 std_prelude	even_v_def	Test	ast
 std_prelude	even_v_def	Var	ast
 std_prelude	even_v_def	amp	=int_of_num
+std_prelude	even_v_def	numerals	=int
 std_prelude	even_v_def	strlit	mlstring$implode
 std_prelude	exp_1_v	App	ast
 std_prelude	exp_1_v	Closure	semanticPrimitives
@@ -66240,6 +66396,7 @@ std_prelude	exp_1_v_def	Fun	ast
 std_prelude	exp_1_v_def	Lit	ast
 std_prelude	exp_1_v_def	Var	ast
 std_prelude	exp_1_v_def	amp	=int_of_num
+std_prelude	exp_1_v_def	numerals	=int
 std_prelude	exp_1_v_def	strlit	mlstring$implode
 std_prelude	exp_aux_v	App	ast
 std_prelude	exp_aux_v	Arith	ast
@@ -66268,6 +66425,7 @@ std_prelude	exp_aux_v_def	Sub	ast
 std_prelude	exp_aux_v_def	Test	ast
 std_prelude	exp_aux_v_def	Var	ast
 std_prelude	exp_aux_v_def	amp	=int_of_num
+std_prelude	exp_aux_v_def	numerals	=int
 std_prelude	exp_aux_v_def	strlit	mlstring$implode
 std_prelude	fst_v	Closure	semanticPrimitives
 std_prelude	fst_v	Mat	ast
@@ -66306,6 +66464,7 @@ std_prelude	funpow_v_def	Sub	ast
 std_prelude	funpow_v_def	Test	ast
 std_prelude	funpow_v_def	Var	ast
 std_prelude	funpow_v_def	amp	=int_of_num
+std_prelude	funpow_v_def	numerals	=int
 std_prelude	funpow_v_def	strlit	mlstring$implode
 std_prelude	i_v	Closure	semanticPrimitives
 std_prelude	i_v	Var	ast
@@ -66342,6 +66501,7 @@ std_prelude	least_v_def	Lit	ast
 std_prelude	least_v_def	Not	ast
 std_prelude	least_v_def	Var	ast
 std_prelude	least_v_def	amp	=int_of_num
+std_prelude	least_v_def	numerals	=int
 std_prelude	least_v_def	strlit	mlstring$implode
 std_prelude	max_v	App	ast
 std_prelude	max_v	Closure	semanticPrimitives
@@ -66487,6 +66647,7 @@ std_prelude	odd_v_def	Mod	ast
 std_prelude	odd_v_def	Test	ast
 std_prelude	odd_v_def	Var	ast
 std_prelude	odd_v_def	amp	=int_of_num
+std_prelude	odd_v_def	numerals	=int
 std_prelude	odd_v_def	strlit	mlstring$implode
 std_prelude	owhile_v	App	ast
 std_prelude	owhile_v	Con	ast
@@ -66525,6 +66686,7 @@ std_prelude	pre_v_def	Sub	ast
 std_prelude	pre_v_def	Test	ast
 std_prelude	pre_v_def	Var	ast
 std_prelude	pre_v_def	amp	=int_of_num
+std_prelude	pre_v_def	numerals	=int
 std_prelude	pre_v_def	strlit	mlstring$implode
 std_prelude	snd_v	Closure	semanticPrimitives
 std_prelude	snd_v	Mat	ast

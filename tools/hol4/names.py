@@ -24,6 +24,37 @@ LOC = re.compile(r'^zzlocal_\d+_')
 SUF = re.compile(r'_(rules|cases|strongind|ind|def)$')
 
 
+NUMERAL = r'(?:\(A \(C arithmetic "NUMERAL"|\(C num "0")'
+FUN = r' \(t min "fun" \(t num "num"\) (?:[^()]|\([^()]*(?:\([^()]*\)[^()]*)*\))*\)\) '
+COERCED = re.compile(r'\(A \(C (?:integer "int_of_num"|real "real_of_num")'
+                     + FUN + NUMERAL)
+NOTNUM = re.compile(r'\(A \(C (?:string "CHR"|words "n2w")' + FUN + NUMERAL)
+BLOCK = re.compile(r"^(?:Theorem|Triviality|Definition|Inductive|"
+                   r"CoInductive)\s+([^\s:\[=(]+)", re.M)
+
+
+def numerals(t):
+  """are all numerals of a term integers or reals?"""
+  n = len(re.findall(NUMERAL, t)) - len(NOTNUM.findall(t))
+  return n > 0 and len(COERCED.findall(t)) == n
+
+
+def twice(path):
+  """the names that more than one block of a source has"""
+  c = collections.Counter(BLOCK.findall(open(path).read()))
+  return {n for n, k in c.items() if k > 1}
+
+
+def with_amp(path):
+  """the blocks of a source that write the & of a number"""
+  s = open(path).read()
+  ms = list(BLOCK.finditer(s))
+  return {m.group(1) for m, n in zip(ms, ms[1:] + [None])
+          if re.search(r'(?<![&\w])&(?!&)',
+                       re.split(r'\n(?:Proof|Termination|End)\b',
+                         s[m.end():n.start() if n else len(s)])[0])}
+
+
 ALIAS = re.compile(
   r"""^Overload\s+"?([A-Za-z_][\w']*)"?\s*(?:\[[^]]*\])?\s*="""
   r"""\s*(?:\u201c|``)\s*\(?\$?(?:\w+\$)?([A-Za-z_][\w']*)"""
@@ -50,6 +81,9 @@ def main():
   varsof = collections.defaultdict(set)
   owners = collections.defaultdict(set)
   rows = []
+  ints = set()
+  amps = {t: with_amp(p) for t, p, _ in dbmod.load_order()}
+  dup = {t: twice(p) for t, p, _ in dbmod.load_order()}
   cons = {}          # (theory, type) -> its constructors
   for f in glob.glob(C + 'tmp/hol4/*.txt'):
     lines = [l.rstrip('\n').split('\t', 3)
@@ -67,7 +101,9 @@ def main():
         continue
       if thy not in port: continue
       cs = set(CON.findall(t))
+      if n in dup[thy]: continue
       rows.append((thy, n, cs))
+      if numerals(t): ints.add((thy, n))
       varsof[thy, n] = set(VAR.findall(t))
       for a, c in cs: owners[c].add(a)
   unknown = collections.Counter()
@@ -90,11 +126,15 @@ def main():
       varsof[thy, key] |= varsof[thy, n]
   out = []
   al = aliases()
+  out += [(thy, n, 'numerals', '=int') for thy, n in ints]
   for (thy, n), e in blocks.items():
     # the & of HOL4, which is a number of one of two types or the
     # assertion of a proposition; = says that what follows is the name
     # of the port
     amp = [c for c in ('int_of_num', 'real_of_num', 'cond') if c in e]
+    if (not amp and n in amps[thy] and
+        not any(c in e for c in ('SXNUM', 'rat_of_num', 'rat_of_int'))):
+      out.append((thy, n, 'amp', '=id'))
     if len(amp) == 1: out.append((thy, n, 'amp', '=' + amp[0]))
     # a name that is no constant here and is overloaded with one that
     # is: the constant is said with its theory
