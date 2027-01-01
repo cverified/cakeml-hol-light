@@ -224,6 +224,9 @@ class Text:
     # tools/hterm.py knows
     m = re.match(r'recordtype\.(\w+)\.seldef\.(\w+)$', n)
     if m: return '%s$recfld__%s__%s' % ((thy,) + m.groups())
+    # and what makes a record of its fields
+    m = re.match(r'recordtype\.(\w+)$', n)
+    if m: return '%s$recmk__%s' % (thy, m.group(1))
     return '%s$%s' % (thy, n)
 
   def binder(self, t):

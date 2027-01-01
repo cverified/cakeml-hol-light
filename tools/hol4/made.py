@@ -66,6 +66,21 @@ def equation(t, key):
   return True
 
 
+def close(t):
+  """the statement with its free variables quantified"""
+  free, st = [], [(t, ())]
+  while st:
+    x, bound = st.pop()
+    if x[0] == 'V' and x not in bound and x not in free: free.append(x)
+    if x[0] == 'A': st += [(x[2], bound), (x[1], bound)]
+    if x[0] == 'L': st.append((x[2], bound + (x[1],)))
+  bool_ = ('t', 'min', 'bool')
+  for v in reversed(free):
+    ty = ('t', 'min', 'fun', ('t', 'min', 'fun', v[2], bool_), bool_)
+    t = ('A', ('C', 'bool', '!', ty), ('L', v, t))
+  return t
+
+
 def typeof(t, key):
   st = [t]
   while st:
@@ -97,10 +112,11 @@ def main():
   if os.path.exists(T + 'made.txt'):
     for l in open(T + 'made.txt'):
       v = l.rstrip('\n').split('\t')
-      out[v[0], v[2]] = v; order.append((v[0], v[2]))
+      order.append((v[0], v[2].split()[0]))
+      for c in v[2].split(): out[v[0], c] = v
   totext.read_types()
   db = dbmod.Db()
-  lost, lib = [], collections.Counter()
+  lost, lib, gone = [], collections.Counter(), set()
   kinds = {thy: (path, kind) for thy, path, kind in db.order}
   rows, blocks, done = {}, {}, set()
 
@@ -162,13 +178,26 @@ def main():
       k, t = 'decl', exists(('C', 'bool', 'T', ('t', 'min', 'bool')),
                             (thy, c), ty)
     elif n is None:
-      lost.append('%s.%s' % (thy, c)); return
+      gone.add((thy, c)); return
     else:
       for a, d in uses(row[n], thy):
         need(a, d, block if a == thy else '*end*')
       t = totext.read(row[n])
       if equation(t, (thy, c)): k, t = 'def', strip(t)
-      else: k, t = 'spec', exists(t, (thy, c), typeof(t, (thy, c)))
+      else:
+        # the other constants that only this theorem knows: HOL4's ML
+        # code made them together (the preconditions of a family)
+        cs = [c] + [d for a, d in uses(row[n], thy)
+                    if a == thy and d != c and (thy, d) in gone]
+        t = close(t)
+        for d in reversed(cs): t = exists(t, (thy, d), typeof(t, (thy, d)))
+        k, c0 = 'spec', c
+        c = ' '.join(cs)
+        r = [thy, block, c, k, totext.Text().theorem(t)]
+        for d in cs: out[thy, d] = r
+        gone.difference_update((thy, d) for d in cs)
+        order.append((thy, c0))
+        return
     out[thy, c] = [thy, block, c, k, totext.Text().theorem(t)]
     order.append((thy, c))
 
@@ -182,7 +211,7 @@ def main():
   with open(T + 'made.txt', 'w') as g:
     for k in order: g.write('\t'.join(out[k]) + '\n')
   print('%d constants' % len(order))
-  for x in lost: print('  nothing of ' + x)
+  for x in lost + sorted('.'.join(x) for x in gone): print('  nothing of ' + x)
   print('of the library and not in the port:', ' '.join(sorted(lib)))
 
 

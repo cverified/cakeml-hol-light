@@ -1565,6 +1565,8 @@ class Ctx:
       if n2.startswith('recfld__'):
         _, r, f = n2.split('__', 2)
         return self.tyname(thy + '$' + r) + '_' + f
+      if n2.startswith('recmk__'):
+        return 'mk_' + self.tyname(thy + '$' + n2[7:])
       if (thy != 'cv' and (thy, n2) not in self.names
           and n2 in NAME_MAP):
         return NAME_MAP[n2]
@@ -2416,7 +2418,10 @@ class Printer:
   def cname(self, n):
     """the HOL Light name of a HOL4 constant, expanding an
        overload"""
-    if self.ctx.overloads.get(n) and n not in self.ctx.conforced:
+    # (what is said of a name of this block is not said of the body of
+    # an overload, which is another text)
+    if self.ctx.overloads.get(n) and (n not in self.ctx.conforced
+                                      or self.ctx.ovlthy):
       return eta_contract(self.ctx.overloads[n])
     return self.ctx.name(n)
 
@@ -3442,7 +3447,7 @@ class Printer:
        of the numbers, which is no function: a Num that is applied
        is the constructor.  Where both can be applied the override
        says it (overrides.CON_OF)"""
-    if e.name in self.ctx.conforced: return True
+    if e.name in self.ctx.conforced and not self.ctx.ovlthy: return True
     hf = self.ctx.head_for
     if not hf or hf[0] is not e or e.name not in self.ctx.cons:
       return False

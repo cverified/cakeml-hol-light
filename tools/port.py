@@ -557,6 +557,13 @@ class Porter:
                       for t, k in db.defs.get(nm, []))
            and not self.is_overloaded(nm, txt)}
     self.raw_overloads = raw
+    # the overloads that a constant of this theory takes the place of:
+    # the body of another overload of where they come from means them
+    # still (compute_exec has a constructor Num, and the _NUMERAL of
+    # compute_syntax is about the type Num)
+    self.shadowed = {nm: txt for nm, txt in db.overloads_for(thy).items()
+                     if nm not in raw and ovlthy.get(nm) != thy and
+                     not self.is_overloaded(nm, txt)}
     # which theory declares every overload: its body is read with
     # the record fields of that theory, where the field it
     # mentions is the one that HOL4 means (labSem's read_reg is
@@ -617,6 +624,9 @@ class Porter:
        block that uses it, with what HOL4 knows of it
        (tools/hol4/made.py)"""
     out, self.out = self.out, []
+    # (HOL4's ML code can make several of them at once)
+    cs = c.split()
+    c = cs[0]
     b2 = hol4.Block('Theorem', c + '_def', [], text)
     b2.src = getattr(b, 'src', 0)
     self.state(b2, b2.name, [], text)
@@ -628,13 +638,14 @@ class Porter:
       self.warn.append('%s: HOL4 makes it, and its statement is no'
                        ' statement here' % c)
       return
-    nm = self.db.rename.get((self.thy, c), c)
+    nm = '"; "'.join(self.db.rename.get((self.thy, x), x) for x in cs)
+    c = ' and '.join(cs)
     what = {'def': 'this is its definition',
             'spec': 'this is what HOL4 knows of it',
             'decl': 'its value is a program that the port leaves out'}
     who = 'the next block uses' if b else 'another file uses'
-    note = ('%s, which %s, is made by ML code of the source; %s'
-            % (c, who, what[kind]))
+    note = ('%s, which %s, %s made by ML code of the source; %s'
+            % (c, who, 'is' if len(cs) == 1 else 'are', what[kind]))
     self.out.append('\n'.join(fill('(*', note.split(), 76)) + ' *)')
     if kind == 'def':
       self.out.append('%s new_definition\n  `%s`;;\n' % m.groups())
@@ -1550,7 +1561,7 @@ class Porter:
     if self.ctx.printed:
       names = names | {n for n in hterm.id_names(e)
                        if '$' not in n and re.match(r'[A-Za-z_]', n)
-                       and n not in ('T', 'F', '_')}
+                       and n not in ('T', 'F', '_', 'CHR')}
     # a bound variable is not a reference to a constant, so it does
     # not make the file need the theory of a constant of that name
     self.bound |= names
@@ -2679,8 +2690,17 @@ class Porter:
     self.ctx.ovlthy = thy
     self.ctx.ovldefs = {n for n, v in self.db.defs.items()
                         if (thy, 'def') in v or (thy, 'con') in v}
+    mine = {}
+    for n, t in self.shadowed.items():
+      if (n != nm and nm not in self.shadowed and
+          self.ovl_thy.get(n) == thy and n not in self.ctx.overloads and
+          re.search(r"(?<![\w'])%s(?![\w'])" % re.escape(n), txt)):
+        try: mine[n] = self.in_thy(thy, lambda: self.term(t))
+        except Exception: pass
+    self.ctx.overloads.update(mine)
     try: return self.in_thy(thy, lambda: self.term(txt))
     finally:
+      for n in mine: del self.ctx.overloads[n]
       self.ctx.qualfields = ''
       self.ctx.ovlthy, self.ctx.ovldefs = None, ()
 
@@ -4698,7 +4718,10 @@ class Porter:
         h, args = hterm.strip_app(p)
         nm = h.name if h.kind == 'id' else '?'
         for j, a in enumerate(args):
-          walk(a, argty(nm, j, len(args)))
+          # (the two sides of a sum are two types: MAP_OUTR has an x
+          # in its clause for INL and another in the one for INR)
+          walk(a, {'(_)' + nm} if nm in ('INL', 'INR')
+                  else argty(nm, j, len(args)))
         return
       if p.kind == 'list':
         for a in p.items: walk(a, None)
@@ -4870,6 +4893,11 @@ class Porter:
           for j2 in range(i2 + 1, len(conc)):
             if not hterm.ty_compatible(conc[i2], conc[j2]):
               return True
+            # lists of tuples of another width, and the two sides of
+            # a sum
+            w = [conc[i2], conc[j2]]
+            if (all(re.match(r'\(_(#_)+\)list$|\(_\)IN[LR]$', x)
+                    for x in w) and w[0] != w[1]): return True
         # two arguments of one function that a variable makes one
         # type: the source means two types and gets away with it
         # because HOL4 typechecks every clause on its own

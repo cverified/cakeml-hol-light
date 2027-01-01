@@ -1366,7 +1366,7 @@ THM_NAMES = {
   ('to_word32Prog', 'Smallnum_alt'): {'Num': 'num_of_int'},
   ('to_word64Prog', 'assign_rw'): {'Num': 'num_of_int'},
   ('to_word64Prog', 'Smallnum_alt'): {'Num': 'num_of_int'},
-  ('arm8Prog', 'num_rw'): {'Num': 'num_of_int'},
+  ('arm8Prog', 'Num_rw'): {'Num': 'num_of_int'},
   # the list that LPREFIX takes is a lazy one, so the fromList of
   # this is llist's and not sptree's
   ('dataProps', 'semantics_Div_IMP_LPREFIX'): {'fromList': 'fromList'},
@@ -2357,6 +2357,8 @@ BVL_EXP = dict((c, 'bvl') for c in
                 'Call', 'Force', 'Op'])
 
 CON_OF = {
+  ('repl_init', 'repl_rs_def'): {'Bool': 'repl_types', 'Str': 'repl_types',
+                                 'Exn': 'repl_types'},
   # holSyntax and holKernel overload these two with a function
   ('candle_basis_evaluate', 'simple_dec_def'): {'Fun': 'ast'},
   ('candle_basis_evaluate', 'simple_dec_Dlet'): {'Fun': 'ast'},
@@ -5183,6 +5185,26 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  # the semantics of the program that the pass gives is flatSem's
+  ('source_to_flatProof', 'compile_prog_semantics'): [
+    ('semantics_semantics', 'flatSem_semantics'),],
+  ('source_to_flatProof', 'compile_semantics'): [
+    ('semantics_semantics', 'flatSem_semantics'),],
+  ('source_to_flatProof', 'compile_flat_correct'): [
+    ('semantics_semantics', 'flatSem_semantics'),
+    ('semantics_semantics', 'flatSem_semantics'),
+    ('semantics_semantics', 'flatSem_semantics'),],
+  ('computeProof', 'check_consts_thm'): [
+    ('((\\ctxt. FLAT (MAP consts_of_upd ctxt)) r)', '(compute_const_list r)')],
+  ('computeProof', 'map_check_consts_thm'): [
+    ('((\\ctxt. FLAT (MAP consts_of_upd ctxt)) cv)', '(compute_const_list cv)')],
+  ('to_word32Prog', 'assign_rw'): [
+    ('(i < 0 ==>', '(i < (&0) ==>'), ('(~(i < 0) ==>', '(~(i < (&0)) ==>')],
+  ('to_word64Prog', 'assign_rw'): [
+    ('(i < 0 ==>', '(i < (&0) ==>'), ('(~(i < 0) ==>', '(~(i < (&0)) ==>')],
+  ('arm8Prog', 'Num_rw'): [
+    ('len < 1', 'len < (&1)'), ('compute_syntax_Num', 'num_of_int'),
+    ('len < 1', 'len < (&1)'), ('compute_syntax_Num', 'num_of_int')],
   ('reg_allocProg', 'reg_alloc_aux_trans_def'): [
     ("mk_ra_state", "mk_ira_state")],
   ('inferProg', 'ty_var_name_eq'): [
@@ -5206,6 +5228,8 @@ THM_PATCH = {
      "ag32_Jump (fAdd,(n2w 0),ag32_Imm (n2w 0))")],
   ('word_to_stackProof', 'evaluate_const_inst_clock'): [
     ("wordSem_evaluate", "stackSem_evaluate"),
+    ("wordSem_evaluate", "stackSem_evaluate"),
+    ("wordSem_state_clock_fupd", "stackSem_state_clock_fupd"),
     ("wordSem_state_clock_fupd", "stackSem_state_clock_fupd")],
   ('word_to_stackProof', 'word_to_stack_compile_lab_pres'): [
     ("ALL (\\(n,p). let labs = wordConvs_extract_labels p",
@@ -6277,6 +6301,15 @@ THM_PATCH = {
 # what the port does with the rest of it.  The port raises where
 # a patch does not apply, so a patch cannot go quietly stale.
 DEF_PATCH = {
+  # the first expression is one of compute_syntax, and the second the
+  # one that compute_exec makes of it
+  ('compute_execProof', 'code_rel'): [
+    ('((compute_exec_Var n):compute_exp)', '((compute_syntax_Var n):compute_exp)'),
+    ('vars (compute_exec_Pair ', 'vars (compute_syntax_Pair '),
+    ('vars (compute_exec_If ', 'vars (compute_syntax_If '),
+    ('vars (compute_exec_App ', 'vars (compute_syntax_App '),
+    ('vars (compute_exec_Binop ', 'vars (compute_syntax_Binop '),
+  ],
   # a variable F in a pattern, which HOL Light reads as false
   ('cf', 'cf_fun_rec_def'): [("(\\(_,F). F)", "(\\(_,F'). F')")],
   # the variable that the choice binds has the name of the constant

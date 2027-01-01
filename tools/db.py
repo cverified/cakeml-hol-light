@@ -426,7 +426,7 @@ class Db:
         self.defs[nm].append((thy, 'def'))
     # and the ones that the ML code of a source makes
     for (thy, _), cs in hol4values.MADE.items():
-      for nm, _, _ in cs:
+      for nm in [n for c, _, _ in cs for n in c.split()]:
         if not any(t == thy for t, _ in self.defs.get(nm, [])):
           self.defs[nm].append((thy, 'def'))
     # and the datatypes that it takes over from a theory that is
