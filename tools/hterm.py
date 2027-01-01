@@ -1565,6 +1565,8 @@ class Ctx:
       if n2.startswith('recfld__'):
         _, r, f = n2.split('__', 2)
         return self.tyname(thy + '$' + r) + '_' + f
+      if thy == 'set_relation' and n2 in ('domain', 'range'):
+        return thy + '_' + n2
       if n2.startswith('recmk__'):
         return 'mk_' + self.tyname(thy + '$' + n2[7:])
       if (thy != 'cv' and (thy, n2) not in self.names
@@ -3056,7 +3058,9 @@ class Printer:
       # 2 pow (bias (:'w)) of a real)
       if op in ('EXP', '**') and self.ctx.intnums:
         self.ctx.intnums = False
-        s = ('&(' + self.pr(e.l, hprec) + ' ' + hop + ' ' +
+        # (2i is the integer as well, and it is under the & already)
+        s = ('&(' + re.sub(r'^\(&(\d+):int\)$', r'\1',
+                           self.pr(e.l, hprec)) + ' ' + hop + ' ' +
              self.pr(e.r, hprec + 1) + ')')
         self.numctx = old
         self.ctx.intnums = oldint

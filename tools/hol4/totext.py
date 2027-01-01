@@ -351,6 +351,12 @@ class Text:
           else: break
         return par(5, '%s%s. %s' % (BINDER[k], ' '.join(
           self.var(v, True) for v in vs), self.tm(b)))
+      if k in INFIX and k[1] != ',' and len(a) > 2:
+        # (A * B * GC) s
+        f = t
+        for _ in a[2:]: f = f[1]
+        return par(950, ' '.join([self.tm(f, 951)] +
+                                 [self.tm(x, 951) for x in a[2:]]))
       if k in INFIX and k[1] != ',' and len(a) == 2 and \
          not (self.sizes and k in SIZED and not self.said):
         self.said = False

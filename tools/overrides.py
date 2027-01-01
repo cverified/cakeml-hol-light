@@ -1447,6 +1447,7 @@ THM_NAMES = {
     {'fromList': 'sptree_fromList'},
   ('misc', 'domain_rrestrict_subset'): {'domain': 'set_relation_domain'},
   ('misc', 'range_rrestrict_subset'): {'range': 'set_relation_range'},
+  ('misc', 'TotOrd_num_cmp'): {'num_cmp': 'num_compare'},
   # HOL4's GSPEC takes a function to a pair of an element and a
   # condition, where HOL Light writes the set abstraction itself:
   # the statement is written with the abstraction (THM_PATCH) and
@@ -5185,6 +5186,9 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  ('RatProg', 'int_divides_ABS'): [
+    ('x int_divides y', 'x divides (y:int)'),
+    ('x int_divides (abs y)', 'x divides (abs y)')],
   # the semantics of the program that the pass gives is flatSem's
   ('source_to_flatProof', 'compile_prog_semantics'): [
     ('semantics_semantics', 'flatSem_semantics'),],
