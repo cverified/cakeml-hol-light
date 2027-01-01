@@ -542,8 +542,12 @@ class Porter:
     # read as that theory's (parmove's RTC of its own step read as
     # the Cons of backend_common)
     db.base_grammar(thy)
+    # (but where the theory overloads the name of a constructor of its
+    # own, it means both: Printer.is_con)
+    ovlthy = db.overload_thy_for(thy)
     raw = {nm: txt for nm, txt in db.overloads_for(thy).items()
-           if not any(t == thy and k in ('def', 'con', 'rel')
+           if not any(t == thy and (k in ('def', 'rel') or
+                                    k == 'con' and ovlthy.get(nm) != thy)
                       for t, k in db.defs.get(nm, []))
            and not self.is_overloaded(nm, txt)}
     self.raw_overloads = raw
@@ -789,6 +793,7 @@ class Porter:
     # the Seq of data_simpProof's evaluate_Seq_Skip is dataLang's,
     # which the evaluate of the statement does not say
     conof = dict(overrides.CON_OF.get((self.thy, nm), {}))
+    self.ctx.conforced = set(conof)
     # a wildcard says the theory of every constructor name of it
     # that the port overloads, as it does for a definition: a
     # statement about one intermediate language has the If, the
@@ -2821,6 +2826,7 @@ class Porter:
     self.contys = set()
     # the theory whose constructor a name means here
     conof = {} if said else dict(overrides.CON_OF.get(key, {}))
+    self.ctx.conforced = set(conof)
     # a name that the override gives a theory itself, rather than
     # through the wildcard, means that theory everywhere in the
     # definition, also where another pass of the port would
@@ -5361,9 +5367,12 @@ class Porter:
     # says which occurrences of such a file are the list append
     # after all
     c = m.get('choice')
-    if c and IDENT.match(c): self.ctx.choice = self.ctx.name(c)
+    # (the constant of the theory itself, where it has one: the sum
+    # monad of camlPtreeConversion and the choice of peg)
+    def own(c): return self.ctx.names.get((self.thy, c)) or self.ctx.name(c)
+    if c and IDENT.match(c): self.ctx.choice = own(c)
     if c and IDENT.match(c) and self.thy in overrides.MONAD_CHOICE:
-      self.ctx.overloads['++'] = self.ctx.name(c)
+      self.ctx.overloads['++'] = own(c)
     # HOL4's monadsyntax overloads return with the unit of the
     # monad, which may be a term and not a constant
     u = m.get('unit')

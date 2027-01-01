@@ -118,6 +118,7 @@ EXPECT = [
   ('the overload', r'^\s*Overload\b'),
   ('the type abbreviation', r'^\s*Type\b'),
   ('the definition', r'^\s*Definition\b'),
+  ('this definition as HOL4 prints it', r'^\s*Definition\b'),
   # the value may be a Theorem block of the source or the ML of
   # one (val foo = Q.prove(...) |> SIMP_RULE ..., save_thm)
   ('a theorem that HOL4 states as the value of an ML expression',

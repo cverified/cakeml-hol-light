@@ -2307,6 +2307,14 @@ BVL_EXP = dict((c, 'bvl') for c in
                 'Call', 'Force', 'Op'])
 
 CON_OF = {
+  # holSyntax and holKernel overload these two with a function
+  ('candle_basis_evaluate', 'simple_dec_def'): {'Fun': 'ast'},
+  ('candle_basis_evaluate', 'simple_dec_Dlet'): {'Fun': 'ast'},
+  ('candle_kernel_vals', 'do_partial_app_clos'): {'Fun': 'ast'},
+  ('ml_hol_kernel_funsProg', 'type_compare_def'):
+    {'Equal': 'ternaryComparisons'},
+  ('ml_hol_kernel_funsProg', 'term_compare_def'):
+    {'Equal': 'ternaryComparisons'},
   # the word code that an assignment compiles to is a wordLang
   # program, and dataLang has an If as well
   ('data_to_word', 'assign_BoundsCheckByte_def'): {'If': 'wordLang'},

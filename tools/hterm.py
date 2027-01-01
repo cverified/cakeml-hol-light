@@ -1472,6 +1472,7 @@ class Ctx:
     self.overloads = overloads or {}   # name -> hol light term text
     self.accessors = accessors or {}   # field name -> accessor name
     self.updaters = updaters or {}     # field name -> update name
+    self.conforced = set()       # the names CON_OF has a say about
     self.cons = cons or set()          # the constructor names
     self.tyops = set()                 # the type names in scope
     self.abbrevs = abbrevs or {}       # type abbreviation -> type
@@ -2289,6 +2290,18 @@ def eta_contract(txt):
   return parts[0]
 
 
+def is_monadic(e):
+  """is one side of this ++ a computation?  Then it is the choice of
+     the monad of the file and not the append of two lists"""
+  while e.kind in ('paren', 'typed'): e = e.e
+  if e.kind == 'do': return True
+  if e.kind == 'app':
+    h = strip_app(e)[0]
+    return h.kind == 'id' and h.name in ('fail', 'failwith', 'fmap')
+  return (e.kind == 'infix' and e.op == '++' and
+          (is_monadic(e.l) or is_monadic(e.r)))
+
+
 def as_function(nm):
   """a name that stands where a function stands, with the
      brackets round it only where HOL Light would otherwise read
@@ -2398,7 +2411,7 @@ class Printer:
   def cname(self, n):
     """the HOL Light name of a HOL4 constant, expanding an
        overload"""
-    if self.ctx.overloads.get(n):
+    if self.ctx.overloads.get(n) and n not in self.ctx.conforced:
       return eta_contract(self.ctx.overloads[n])
     return self.ctx.name(n)
 
@@ -2677,7 +2690,7 @@ class Printer:
       # the binder of a lambda or a quantifier is not a name to
       # resolve (parse_binders)
       if getattr(e, 'binder', False): return n
-      if n in self.ctx.overloads:
+      if n in self.ctx.overloads and not self.is_con(e):
         c = eta_contract(self.ctx.overloads[n])
         # a variable that this statement renames is renamed in the
         # text of an overload as well.  setSpec hides the constant
@@ -2966,6 +2979,8 @@ class Printer:
         fn = self.ctx.ask('cat', getattr(e.tok, 'occ', None),
                           ['APPEND', self.ctx.choice,
                            self.ctx.overloads.get('++')])
+        if not fn and self.ctx.choice and is_monadic(e):
+          fn = self.ctx.choice
         if fn:
           return self.paren(fn + ' ' + sameline(self.pr(e.l, APP)) +
                             ' ' + self.pr(e.r, APP), PRE_APP, prec)
@@ -3415,6 +3430,19 @@ class Printer:
         return self.pr(e.stmts[0][1], prec)
       return self.paren(self.pr_do(e.stmts), PRE_APP, prec)
     raise SyntaxError(f'print: {k}')
+
+  def is_con(self, e):
+    """is this name, which the source overloads with a term, a
+       constructor here?  compute_syntax overloads Num with the type
+       of the numbers, which is no function: a Num that is applied
+       is the constructor.  Where both can be applied the override
+       says it (overrides.CON_OF)"""
+    if e.name in self.ctx.conforced: return True
+    hf = self.ctx.head_for
+    if not hf or hf[0] is not e or e.name not in self.ctx.cons:
+      return False
+    t = self.ctx.overloads[e.name].strip()
+    return ' ' in t and not t.startswith(('\\', '(\\'))
 
   def mname(self, n):
     """the bind of the monad that the source has enabled, or the
