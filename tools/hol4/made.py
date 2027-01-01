@@ -218,7 +218,10 @@ def main():
              typeof(totext.read(x), (thy, c))))]
     order.append((thy, c))
   with open(T + 'made.txt', 'w') as g:
-    for k in order: g.write('\t'.join(out[k]) + '\n')
+    # (what only has a type first: a definition before the same block
+    # can use it)
+    for k in sorted(order, key=lambda k: out[k][3] != 'name'):
+      g.write('\t'.join(out[k]) + '\n')
   print('%d constants' % len(order))
   for x in lost: print('  nothing of ' + x)
   print('of the library and not in the port:', ' '.join(sorted(lib)))

@@ -42,7 +42,7 @@ Why they are assumed:
 - 132: equation of a tail recursion assumed
 - 83: the termination of the definition is assumed
 - 28: induction: MATCH_MP_TAC: No match
-- 16: declared (no value)
+- 11: declared (no value)
 - 8: induction: type_match
 - 8: the port cannot make this definition
 - 3: induction: ACCEPT_TAC
@@ -527,18 +527,13 @@ Why they are assumed:
 | `lex_aux_alt_ind` | `` | the termination of the definition is assumed |
 | `lex_impl_all_ind` | `` | the termination of the definition is assumed |
 | `lex_impl_all_tokens_ind` | `` | the termination of the definition is assumed |
-| `parse_topdecs_to_ast` | `compiler/compiler.ml` | declared (no value) |
-| `static_check` | `compiler/compiler.ml` | declared (no value) |
-| `pan_compile_tap` | `compiler/compiler.ml` | declared (no value) |
 | `x64_enc` | `compiler/compiler.ml` | declared (no value) |
 | `arm8_enc` | `compiler/compiler.ml` | declared (no value) |
 | `mips_enc` | `compiler/compiler.ml` | declared (no value) |
 | `riscv_enc` | `compiler/compiler.ml` | declared (no value) |
 | `arm7_enc` | `compiler/compiler.ml` | declared (no value) |
-| `ag32_enc` | `compiler/compiler.ml` | declared (no value) |
 | `arm8_valid_immediate` | `compiler/compiler.ml` | declared (no value) |
 | `arm7_valid_immediate` | `compiler/compiler.ml` | declared (no value) |
-| `basis` | `compiler/compiler.ml` | declared (no value) |
 | `copying_gc_gc_move_list_ind` | `` | the termination of the definition is assumed |
 | `copying_gc_gc_move_loop_ind` | `` | the termination of the definition is assumed |
 | `bignum_digits_ind` | `` | induction: NO_TAC |

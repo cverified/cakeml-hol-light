@@ -684,7 +684,8 @@ class Db:
       ts = [t for t, _ in self.defs.get(nm, [])
             if t in self.thy_of_file and
                rank.get(t, 0) < rank.get(thy, 0) and
-               (nm in over or self.rename.get((t, nm), nm) == nm)]
+               (nm in over and t in anc or
+                self.rename.get((t, nm), nm) == nm)]
       ts += [t for t in ren.get(nm, ()) if t in self.thy_of_file and
              t not in ts and rank.get(t, 0) < rank.get(thy, 0)]
       if not ts: continue

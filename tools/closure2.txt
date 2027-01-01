@@ -57,12 +57,14 @@ candle/prover/compute/compute_evalProofScript.sml
 candle/prover/compute/compute_evalScript.sml
 candle/prover/compute/compute_execProofScript.sml
 candle/prover/compute/compute_execScript.sml
+candle/prover/compute/compute_pmatchScript.sml
 candle/prover/compute/compute_syntaxProofScript.sml
 candle/prover/compute/compute_syntaxScript.sml
 candle/prover/permsScript.sml
 candle/set-theory/setModelScript.sml
 candle/set-theory/setSpecScript.sml
 candle/standard/ml_kernel/ml_hol_kernel_funsProgScript.sml
+candle/standard/ml_kernel/print_thmScript.sml
 candle/standard/ml_kernel/runtime_checkScript.sml
 candle/standard/monadic/holKernelPmatchScript.sml
 candle/standard/monadic/holKernelProofScript.sml

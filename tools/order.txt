@@ -108,6 +108,7 @@ mips_config	compiler/backend/mips/mips_configScript.sml
 export_mips	compiler/backend/mips/export_mipsScript.sml
 riscv_config	compiler/backend/riscv/riscv_configScript.sml
 export_riscv	compiler/backend/riscv/export_riscvScript.sml
+ag32_target	compiler/encoders/ag32/ag32_targetScript.sml
 ag32_config	compiler/backend/ag32/ag32_configScript.sml
 export_ag32	compiler/backend/ag32/export_ag32Script.sml
 fromSexp	compiler/parsing/fromSexpScript.sml
@@ -213,6 +214,12 @@ holKernelPmatch	candle/standard/monadic/holKernelPmatchScript.sml
 ml_monadStore	translator/monadic/ml_monadStoreScript.sml
 runtime_check	candle/standard/ml_kernel/runtime_checkScript.sml
 ml_hol_kernel_funsProg	candle/standard/ml_kernel/ml_hol_kernel_funsProgScript.sml
+compute_syntax	candle/prover/compute/compute_syntaxScript.sml
+compute_eval	candle/prover/compute/compute_evalScript.sml
+compute_exec	candle/prover/compute/compute_execScript.sml
+compute	candle/prover/compute/computeScript.sml
+compute_pmatch	candle/prover/compute/compute_pmatchScript.sml
+print_thm	candle/standard/ml_kernel/print_thmScript.sml
 candle_kernelProg	candle/prover/candle_kernelProgScript.sml
 repl_moduleProg	compiler/repl/repl_moduleProgScript.sml
 repl_init_envProg	compiler/repl/repl_init_envProgScript.sml
@@ -287,10 +294,6 @@ candle_prover_semantics	candle/prover/candle_prover_semanticsScript.sml
 cfLetAuto	characteristic/cfLetAutoScript.sml
 cfMain	characteristic/cfMainScript.sml
 cfMonad	translator/monadic/cfMonadScript.sml
-compute_syntax	candle/prover/compute/compute_syntaxScript.sml
-compute_eval	candle/prover/compute/compute_evalScript.sml
-compute_exec	candle/prover/compute/compute_execScript.sml
-compute	candle/prover/compute/computeScript.sml
 evaluate_skip	compiler/repl/evaluate_skipScript.sml
 evaluate_init	compiler/repl/evaluate_initScript.sml
 fmap_cv	cv_translator/fmap_cvScript.sml

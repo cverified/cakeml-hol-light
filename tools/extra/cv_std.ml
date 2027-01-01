@@ -92,3 +92,10 @@ let cv_insert_def = new_specification ["cv_insert"] (prove
    2) (cv_Pair (cv_Num 0) (cv_insert' (cv_div (cv_sub cv_k (cv_Num 1)) (cv_Num
    2)) cv_a (cv_Num 0))))) (cv_Pair (cv_Num 1) cv_a))`,
   CHEAT_TAC));;
+
+(* what the translator proves of every function (cv_repScript.sml) *)
+
+let cv_rep_def = new_definition
+  `cv_rep pre_cond (cv_tm:cv) (from_fun:'a->cv) hol_tm <=>
+     pre_cond ==>
+     from_fun hol_tm = cv_tm`;;

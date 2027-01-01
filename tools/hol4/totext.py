@@ -9,7 +9,7 @@
 
    The types are written at the variables that are bound (or free)
    and nowhere else."""
-import glob, os, re, sys
+import glob, itertools, os, re, sys
 
 C = os.path.dirname(os.path.abspath(__file__)) + '/../../'
 # a local theorem, as the preamble of the reference build saves it
@@ -158,6 +158,17 @@ def apart(t):
   return go(t)
 
 
+def variables(t):
+  """the variables of a term, bound ones as well"""
+  out, st = set(), [t]
+  while st:
+    x = st.pop()
+    if x[0] == 'V': out.add(x)
+    elif x[0] == 'A': st += x[1:3]
+    elif x[0] == 'L': out.add(x[1]); st.append(x[2])
+  return out
+
+
 def subst(t, old, new):
   """the variable old by new in t, where nothing binds it"""
   if old == new or t == old: return new if t == old else t
@@ -286,9 +297,18 @@ class Text:
       for _ in range(k): ty = ty[4]
       dom, res = ty[3], self.result(h[3], len(cs) + 1)
       while dom != res: n += 1; dom = dom[4]
+      # (a branch that is a variable or a constant is applied to new ones)
+      taken = {v[1] for v in self.free} | {v[1] for v in variables(a[0])}
       for _ in range(n):
-        if b[0] != 'L': return None
-        vs.append(b[1]); b = b[2]
+        if b[0] == 'L': vs.append(b[1]); b = b[2]; continue
+        taken |= {v[1] for v in variables(b)}
+        d = h[3]
+        for _ in range(k): d = d[4]
+        d = d[3]
+        for _ in vs: d = d[4]
+        v = ('V', next('y%d' % i for i in itertools.count(1)
+                       if 'y%d' % i not in taken), d[3])
+        taken.add(v[1]); vs.append(v); b = ('A', b, v)
       ns = [v[1] for v in vs]
       if (thy, c) == ('list', 'NIL'): pat = '[]'
       elif (thy, c) == ('list', 'CONS'): pat = '(%s::%s)' % tuple(ns)
@@ -450,7 +470,7 @@ class Text:
 CONS = {
   ('list', 'list'): [('list', 'NIL'), ('list', 'CONS')],
   ('option', 'option'): [('option', 'NONE'), ('option', 'SOME')],
-  ('pair', 'pair'): [('pair', ',')],
+  ('pair', 'pair'): [('pair', ',')], ('one', 'one'): [('one', 'one')],
   ('sum', 'sum'): [('sum', 'INL'), ('sum', 'INR')],
 }
 

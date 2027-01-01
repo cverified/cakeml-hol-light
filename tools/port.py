@@ -1845,7 +1845,8 @@ class Porter:
     # kernel as well)
     deps = sorted(set(self.deps) |
                   self.db.providers(self.thy, re.sub(
-                    r'new_specification \[|^let (rec )?[\w\',]+ =', '[',
+                    r'new_specification \[|^new_type |'
+                    r'^let (rec )?[\w\',]+ =', '[',
                       strip_ml(text), flags=re.M),
                                     self.bound))
     needs = sorted(set('needs "%s";;' % self.db.mlpath_of(d)
@@ -2169,9 +2170,12 @@ class Porter:
       # a theorem that HOL4 binds to the value of an ML
       # expression: the statement is what that expression
       # computes, which the port cannot
-      self.out.append(self.at(b, 'a theorem that HOL4 states as'
-                                 ' the value of an ML expression:'
-                                 ' %s' % b.name))
+      # (EXTRA_BEFORE can have what the expression does besides)
+      x = overrides.EXTRA_BEFORE.get((self.thy, b.name))
+      if x and self.extra_wanted(x): self.out.append(x.strip() + '\n')
+      else: self.out.append(self.at(b, 'a theorem that HOL4 states as'
+                                       ' the value of an ML expression:'
+                                       ' %s' % b.name))
     elif k == 'ML':
       # Parse.hide of a source hides a name from there on, which
       # the port says where the source says it: the statements

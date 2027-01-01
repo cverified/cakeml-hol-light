@@ -48,7 +48,7 @@ for path in files:
   for mm in re.finditer(r'^\s*(?:val _ = )?open\s+([^;]*);', src, re.M):
     for w in mm.group(1).split():
       if w.endswith('Theory'): anc.append(w[:-6])
-  deps[thy] = sorted(set(anc))
+  deps[path] = sorted(set(anc))
   # an Ancestors[ignore_grammar] block is an ancestor whose names
   # the parser of the theory does not have: a statement that means
   # one of them writes the theory in front of it, and a bare name
@@ -63,7 +63,7 @@ for path in files:
     body = re.sub(r'\[[^\]]*\]', '', m.group(2))
     body = re.sub(r'\(\*.*?\*\)', '', body, flags=re.S)
     ng += body.split()
-  nogram[thy] = sorted(set(ng))
+  nogram[path] = sorted(set(ng))
 # a theory name that more than one source declares: HOL4 resolves
 # it the way Holmake does, which is the source in the directory of
 # the theory that needs it.  Where that says nothing,
@@ -90,8 +90,7 @@ for thy, cs in sorted(cands.items()):
   cs = left or cs
   # the directories that hold a theory needing this name: a
   # source of one of them is the one Holmake would resolve to
-  users = {os.path.dirname(thy2file[t]) for t, a in deps.items()
-           if thy in a}
+  users = {os.path.dirname(p) for p, a in deps.items() if thy in a}
   own = {c for c in cs if os.path.dirname(c) in users}
   if len(own) == 1:
     thy2file[thy] = own.pop()
@@ -100,6 +99,10 @@ for thy, cs in sorted(cands.items()):
           % (thy, len(cs),
              ' '.join(os.path.relpath(c, root) for c in cs)))
 
+# what was read of a file is the theory's when the theory is that file:
+# three directories have a candle_kernelProg
+deps = {t: deps[p] for t, p in thy2file.items()}
+nogram = {t: nogram[p] for t, p in thy2file.items()}
 json.dump({'thy2file': thy2file, 'deps': deps, 'nogram': nogram},
           open('/home/freek/claude/hol-light/cakeml/tools/deps.json',
                'w'), indent=1)

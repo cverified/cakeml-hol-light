@@ -556,6 +556,9 @@ STACKLANG_PROG = dict((c, 'stackLang') for c in
 # and gives the ones of its own result type; '*' stands for every
 # constructor name of the theory.
 CON_BODY = {
+  # ag32_enc reads an instruction of asm and builds ones of ag32
+  ('ag32_target', 'ag32_enc_def'):
+    {'Jump': 'ag32', 'Reg': 'ag32', 'Imm': 'ag32'},
   # trace_to_json builds a json object, so its String is
   # jsonLang's and not the one of a display expression
   ('displayLang', 'trace_to_json_def'): {'String': 'jsonLang'},
@@ -1263,6 +1266,15 @@ EXTRA_RECORDS = {
 }
 
 EXTRA_DEFS = [
+  ('x64_target', 'x64_target'), ('arm8_target', 'arm8_target'),
+  ('cv_std', 'cv_rep'), ('backend_arm8_cv', 'e_sf'),
+  ('decProg', 'AST_DEC_TYPE'), ('decProg', 'AST_DEC_v'),
+  ('decodeProg', 'BACKEND_CONFIG_TYPE'),
+  ('decodeProg', 'BACKEND_CONFIG_v'),
+  ('compiler32Prog', 'compiler32_prog'),
+  ('compiler64Prog', 'compiler64_prog'),
+] + [(t + 'Bootstrap', c) for t in ('ag32', 'arm8', 'x64', 'x64_32')
+     for c in ('code', 'data', 'conf', 'oracle', 'info')] + [
   ('rat', 'RATN'), ('rat', 'RATD'),
   # constants that the source makes with ML code (EXTRA_BEFORE)
   ('fsFFI', 'decode'), ('clFFI', 'decode'),
@@ -1347,6 +1359,9 @@ INT_NUMERALS = set([
 # The library layer has them under a name of their own and the
 # statements that mean them say so here.
 THM_NAMES = {
+  # the return of these is the overload of compute_eval
+  ('compute_pmatch', 'do_arith_PMATCH'): {'return': 'st_ex_return'},
+  ('compute_pmatch', 'do_reln_PMATCH'): {'return': 'st_ex_return'},
   ('inferProg', 'ty_var_name_eq'): {'concat': 'mlstring_concat'},
   ('candle_kernel_perms', 'perms_ok_filter_v'):
     {'filter_v': 'ListProg_filter_v'},
@@ -3257,6 +3272,44 @@ ML_PORTED = {
 # definitions that are ported by hand (the text replaces the whole
 # translation of the Definition block)
 REPLACE = {
+  # programs that HOL4 computes with the ML code of its translator (the
+  # basis is 0.9 MB in print and the program of the REPL 1.7 MB): a
+  # constant of the port without a value
+  ('basisProg', 'basis_def'): '''
+(* basis: the declarations that the ML code of the source has collected;
+   the value is a program that the port leaves out *)
+cake_declare "basis" `:dec list`;;
+''',
+  ('repl_moduleProg', 'repl_prog_def'): '''
+(* repl_prog: the declarations that the ML code of the source has collected;
+   the value is a program that the port leaves out *)
+cake_declare "repl_prog" `:dec list`;;
+''',
+  # and the two that the source writes as a quotation of CakeML
+  ('compiler64Prog', 'report_exn_dec_def'): '''
+(* HOL4 compiler64ProgScript.sml:498-506: the declaration that prints the
+   exception of the REPL, which the source parses as CakeML *)
+cake_declare "report_exn_dec" `:dec list`;;
+''',
+  ('compiler64Prog', 'report_error_dec_def'): '''
+(* HOL4 compiler64ProgScript.sml:518-524: the declaration that prints the
+   error message of the REPL, which the source parses as CakeML *)
+cake_declare "report_error_dec" `:dec list`;;
+''',
+  # the value that cv_eval computes is the one that this says
+  ('repl_init_types', 'repl_prog_types_def'): '''
+(* repl_prog_types: the value that the evaluation of this term gives *)
+let repl_prog_types_thm = new_specification ["repl_prog_types"] (prove
+ (`?types. infertype_prog_inc (init_config,start_type_id) repl_prog =
+           M_success types`,
+  CHEAT_TAC));;
+''',
+  ('repl_init_types', 'repl_prog_env_def'): '''
+(* repl_prog_env: the environment after the program of the REPL, which HOL4
+   reads off a theorem that ML code of the source makes *)
+cake_declare "repl_init_types_repl_prog_env"
+  `:semanticPrimitives_v sem_env`;;
+''',
   # the state and the environment after the program of the REPL, which
   # HOL4 reads off the theorem that ML code of it makes
   ('repl_init', 'repl_prog_st_def'): r"""
@@ -3794,18 +3847,6 @@ ANTIQUOTE = {
 }
 
 NOT_YET = {
-  # the two command line drivers of the compiler binary: they read
-  # the input and write the output of the binary, so their type is
-  # the file system of the basis library (fsFFI's IO_fs), which
-  # needs the characteristic formulae of HOL4's cfHeapsBase, and
-  # the port has neither.  `compiler$compile`, which the
-  # correctness theorem is about, does not use them
-  ('compiler', 'full_compile_64_def'):
-    'the file system of the basis library, which the port does'
-    '\nnot have (add_stdout, add_stderr, fastForwardFD)',
-  ('compiler', 'full_compile_32_def'):
-    'the file system of the basis library, which the port does'
-    '\nnot have (add_stdout, add_stderr, fastForwardFD)',
   # the step functions of the tail recursive versions of the
   # unification algorithm, which HOL4 makes with ML code
   # (tcallify_th of tcallUnifLib turns the equation of a function
@@ -3832,6 +3873,128 @@ TYPE_TEXT = {
 # are put just after the needs of the file
 # EXTRA_BEFORE: text that the port writes before a definition
 EXTRA_BEFORE = {
+  ('backend_arm8_cv', 'e_sf_word32_F'): '''
+(* e_sf is a function of the machine model of ARMv8, which is outside the
+   port *)
+cake_declare "e_sf" `:(N)word->(1)word`;;
+''',
+  # the targets of the two machine models that are outside the port: the
+  # state of the machine is a type that nothing is known of
+  ('x64_targetProof', 'x64_encoder_correct'): '''
+(* HOL4 x64_targetScript.sml:256-267: the target, a record with the
+   functions of the machine model of x64, which is outside the port *)
+new_type ("x64_state",0);;
+new_type ("x64_proj",0);;
+cake_declare "x64_target" `:(64,x64_state,x64_proj)target`;;
+''',
+  ('arm8_targetProof', 'arm8_encoder_correct'): '''
+(* HOL4 arm8_targetScript.sml:349-360: the target, a record with the
+   functions of the machine model of ARMv8, which is outside the port *)
+new_type ("arm8_state",0);;
+new_type ("arm8_proj",0);;
+cake_declare "arm8_target" `:(64,arm8_state,arm8_proj)target`;;
+''',
+  # the values of the types of the compiler, as the translator makes them
+  ('decProg', 'IsTypeRep_AST_DEC_v'): '''
+cake_declare "AST_DEC_TYPE" `:ast_dec->semanticPrimitives_v->bool`;;
+cake_declare "AST_DEC_v" `:ast_dec->semanticPrimitives_v`;;
+''',
+  ('decodeProg', 'IsTypeRep_BACKEND_CONFIG_v'): '''
+cake_declare "BACKEND_CONFIG_TYPE"
+  `:backend_config->semanticPrimitives_v->bool`;;
+cake_declare "BACKEND_CONFIG_v" `:backend_config->semanticPrimitives_v`;;
+''',
+  ('compiler64Prog', 'semantics_compiler64_prog'): '''
+(* the program that the ML code of the source has collected *)
+cake_declare "compiler64_prog" `:dec list`;;
+''',
+  ('compiler32Prog', 'semantics_compiler32_prog'): '''
+(* the program that the ML code of the source has collected *)
+cake_declare "compiler32_prog" `:dec list`;;
+''',
+  ('cv_std', 'from_fmap_def'): '''
+let from_sptree_sptree_spt_def,from_sptree_sptree_spt_ind = define_guess
+  `(from_sptree_sptree_spt (f0:'a->cv) LN = cv_Num 0) /\\
+   (from_sptree_sptree_spt f0 (LS v01) = cv_Pair (cv_Num 1) (f0 v01)) /\\
+   (from_sptree_sptree_spt f0 (BN v0 v11) =
+      cv_Pair (cv_Num 2) (cv_Pair (from_sptree_sptree_spt f0 v0)
+        (from_sptree_sptree_spt f0 v11))) /\\
+   (from_sptree_sptree_spt f0 (BS v0 v1 v2) =
+      cv_Pair (cv_Num 3) (cv_Pair (from_sptree_sptree_spt f0 v0)
+        (cv_Pair (f0 v1) (from_sptree_sptree_spt f0 v2))))`;;
+''',
+  ('x64Bootstrap', 'compiler64_compiled'): '''
+(* what HOL4 knows of the results of running the compiler in the logic:
+   the source abbreviates the code, the data and the text of the
+   configuration, and makes the register allocations (oracle) and the
+   final configuration (info) from this theorem *)
+cake_declare "x64Bootstrap_code" `:word8 list`;;
+cake_declare "x64Bootstrap_data" `:64 word list`;;
+cake_declare "x64Bootstrap_conf" `:char list`;;
+
+let compiler64_compiled = new_specification
+  ["x64Bootstrap_oracle"; "x64Bootstrap_info"] (prove
+ (`?oracle info.
+     backend_compile x64_config (set_oracle init_conf oracle)
+       compiler64_prog = SOME (x64Bootstrap_code,x64Bootstrap_data,info) /\\
+     prog_syntax_ok compiler64_prog /\\
+     x64Bootstrap_conf = encode_backend_config info`,
+  CHEAT_TAC));;
+''',
+  ('arm8Bootstrap', 'compiler64_compiled'): '''
+(* what HOL4 knows of the results of running the compiler in the logic:
+   the source abbreviates the code, the data and the text of the
+   configuration, and makes the register allocations (oracle) and the
+   final configuration (info) from this theorem *)
+cake_declare "arm8Bootstrap_code" `:word8 list`;;
+cake_declare "arm8Bootstrap_data" `:64 word list`;;
+cake_declare "arm8Bootstrap_conf" `:char list`;;
+
+let compiler64_compiled = new_specification
+  ["arm8Bootstrap_oracle"; "arm8Bootstrap_info"] (prove
+ (`?oracle info.
+     backend_compile arm8_config (set_oracle arm8_backend_config oracle)
+       compiler64_prog = SOME (arm8Bootstrap_code,arm8Bootstrap_data,info) /\\
+     prog_syntax_ok compiler64_prog /\\
+     arm8Bootstrap_conf = encode_backend_config info`,
+  CHEAT_TAC));;
+''',
+  ('x64_32Bootstrap', 'compiler32_compiled'): '''
+(* what HOL4 knows of the results of running the compiler in the logic:
+   the source abbreviates the code, the data and the text of the
+   configuration, and makes the register allocations (oracle) and the
+   final configuration (info) from this theorem *)
+cake_declare "x64_32Bootstrap_code" `:word8 list`;;
+cake_declare "x64_32Bootstrap_data" `:64 word list`;;
+cake_declare "x64_32Bootstrap_conf" `:char list`;;
+
+let compiler32_compiled = new_specification
+  ["x64_32Bootstrap_oracle"; "x64_32Bootstrap_info"] (prove
+ (`?oracle info.
+     backend_compile x64_config (set_oracle x64_backend_config oracle)
+       compiler32_prog = SOME (x64_32Bootstrap_code,x64_32Bootstrap_data,info) /\\
+     prog_syntax_ok compiler32_prog /\\
+     x64_32Bootstrap_conf = encode_backend_config info`,
+  CHEAT_TAC));;
+''',
+  ('ag32Bootstrap', 'compiler32_compiled'): '''
+(* what HOL4 knows of the results of running the compiler in the logic:
+   the source abbreviates the code, the data and the text of the
+   configuration, and makes the register allocations (oracle) and the
+   final configuration (info) from this theorem *)
+cake_declare "ag32Bootstrap_code" `:word8 list`;;
+cake_declare "ag32Bootstrap_data" `:32 word list`;;
+cake_declare "ag32Bootstrap_conf" `:char list`;;
+
+let compiler32_compiled = new_specification
+  ["ag32Bootstrap_oracle"; "ag32Bootstrap_info"] (prove
+ (`?oracle info.
+     backend_compile ag32_config (set_oracle ag32_backend_config oracle)
+       compiler32_prog = SOME (ag32Bootstrap_code,ag32Bootstrap_data,info) /\\
+     prog_syntax_ok compiler32_prog /\\
+     ag32Bootstrap_conf = encode_backend_config info`,
+  CHEAT_TAC));;
+''',
   ('repl_init', 'repl_rs_thm'):
     'cake_declare "repl_init_env" `:(semanticPrimitives_v)sem_env`;;',
   # the side conditions that the translator leaves to the user
@@ -4090,19 +4253,19 @@ cake_declare "cunify_code"
   # the asm configuration of a target: the one field of it that
   # is not data is the encoder, which needs a machine model of
   # HOL4 (x64_step and the five others), and those are not part
-  # of the CakeML sources, so the six encoder theories are
-  # outside the port (tools/excluded.txt).  The port declares the
-  # six constants with the type that the command line of the
+  # of the CakeML sources, so these encoder theories are outside
+  # the port (tools/excluded.txt).  The port declares the five
+  # constants with the type that the command line of the
   # compiler uses them at and says nothing about their value.
   # (The configuration of the backend, `<target>_backend_config`,
   # is data, and is a definition of the port, in the file of the
   # target that HOL4 has it in.)
   ('compiler', 'parse_target_64_def'): r'''
 (* HOL4 x64_targetScript.sml:226-248, arm8_targetScript.sml:298-341,
-   mips_targetScript.sml:118-337, riscv_targetScript.sml:88-303,
-   arm7_targetScript.sml:263-293 and ag32_targetScript.sml:243-265:
-   the asm configuration of the six targets.  Every field of one of
-   them is data, except the encoder -- and the valid_imm of arm8 and
+   mips_targetScript.sml:118-337, riscv_targetScript.sml:88-303 and
+   arm7_targetScript.sml:263-293: the asm configuration of the
+   targets but for ag32, which has a file of its own.  Every field
+   of one of them is data, except the encoder -- and the valid_imm of arm8 and
    of arm7, which needs the model as well (arm8's is data but for
    the EncodeBitMask of it, arm7's is IS_SOME o EncodeARMImmediate).
    Those get an implicit definition, which says nothing about their
@@ -4121,7 +4284,6 @@ cake_declare "arm8_enc" `:(64)asm->word8 list`;;
 cake_declare "mips_enc" `:(64)asm->word8 list`;;
 cake_declare "riscv_enc" `:(64)asm->word8 list`;;
 cake_declare "arm7_enc" `:(32)asm->word8 list`;;
-cake_declare "ag32_enc" `:(32)asm->word8 list`;;
 cake_declare "arm8_valid_immediate" `:binop+cmp->(64)word->bool`;;
 cake_declare "arm7_valid_immediate" `:(32)word->bool`;;
 
@@ -4249,26 +4411,6 @@ let arm7_config_def = new_definition
        (sw2sw (INT_MINw:(26)word) + n2w 12,
         sw2sw (INT_MAXw:(26)word) + n2w 12)
        (INT_MINw,INT_MAXw)`;;
-
-let ag32_config_def = new_definition
-  `ag32_config =
-     mk_asm_config
-       // ISA encode big_endian code_alignment link_reg avoid_regs
-       Ag32 ag32_enc F 2 (SOME 0) [63]
-       // reg_count fp_reg_count two_reg_arith
-       64 0 F
-       // valid_imm
-       (\i n. if ISL i
-              then --(n2w 8388607) <= n /\ n < n2w 8388607
-              else --(n2w 32) <= n /\ n < n2w 32)
-       // addr_offset hw_offset byte_offset
-       (--(n2w 8388607),n2w 8388607)
-       (--(n2w 8388607),n2w 8388607)
-       (--(n2w 32),n2w 31)
-       // jump_offset cjump_offset loc_offset
-       (--(n2w 2147483647) + n2w 4,n2w 2147483647)
-       (--(n2w 2147483647) + n2w 4,n2w 2147483647)
-       (--(n2w 2147483647) + n2w 4,n2w 2147483647)`;;
 ''',
   # the termination of every evaluate: HOL4 proves it with
   ('wordSem', 'evaluate_def'): r'''
@@ -5205,6 +5347,14 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  # a size of a word that only a constant has in its type
+  ('DoubleProg', "w2w'_11"): [("w2w (w2w w)", "w2w (w2w w:11 word)")],
+  ('DoubleProg', "w2w'_52"): [("w2w (w2w w)", "w2w (w2w w:52 word)")],
+  ('DoubleProg', "w2w'_01"): [("w2w (w2w w)", "w2w (w2w w:1 word)")],
+  ('backend_32_cv', 'bytes_in_word_def'): [
+    ("bytes_in_word =", "(bytes_in_word:32 word) =")],
+  ('backend_64_cv', 'bytes_in_word_def'): [
+    ("bytes_in_word =", "(bytes_in_word:64 word) =")],
   # (an empty string is a list of no particular type for HOL Light, and a
   # < of two names can be that of strings)
   ('caml_lex', 'take_while_lemma'): [
@@ -6338,6 +6488,23 @@ THM_PATCH = {
 # what the port does with the rest of it.  The port raises where
 # a patch does not apply, so a patch cannot go quietly stale.
 DEF_PATCH = {
+  ('ag32_target', 'ag32_encode_def'): [
+    ("hol4_C LIST_BIND ag32_encode1", "(\\l. LIST_BIND l ag32_encode1)")],
+  # the numerals compare as numbers: nothing but the type of the list
+  # says so, and < is the one of strings here as well
+  ('backend_cv', 'sort_canonize_def'): [
+    ("sort_canonize ls =", "sort_canonize (ls:(num#num#num)list) =")],
+  ('backend_cv', 'merge_tail_canonize_def'): [
+    ("merge_tail_canonize b ls accl accr =",
+     "merge_tail_canonize b (ls:(num#num#num)list) accl accr =")],
+  ('backend_cv', 'mergesortN_tail_canonize_def'): [
+    ("mergesortN_tail_canonize b n ls =",
+     "mergesortN_tail_canonize b n (ls:(num#num#num)list) =")],
+  # the two floats that HOL4 computes at 64 bits
+  ('DoubleProg', 'posmin64_def'): [
+    ("posmin64 =", "(posmin64:(52,11)float) =")],
+  ('DoubleProg', 'poszero64_def'): [
+    ("poszero64 =", "(poszero64:(52,11)float) =")],
   # (a t of its own, next to the list t)
   ('to_data_cv', 'compile_decs_alt_def'): [
     ('SOME (source_to_flat_Glob t i)', "SOME (source_to_flat_Glob t' i)"),
@@ -6360,11 +6527,9 @@ DEF_PATCH = {
   ('setSpec', 'union_def'): [("union' (mem'", "setSpec_union (mem'")],
   ('setSpec', 'power_def'): [("power' (mem'", "power (mem'")],
   ('setSpec', 'upair_def'): [("upair' (mem'", "upair (mem'")],
-  # HOL4 computes the declarations of the basis with the ML code of
-  # its translator, so all that the port says of them is the type
-  ('basisProg', 'basis_def'): [
-    ("basis = basis_prog", "basis = (basis_prog:dec list)"),
-  ],
+  # the source writes the update function of the field by its name
+  ('basis_ffi', 'extract_fs_def'): [
+    ("(numchars_fupd", "(IO_fs_numchars_fupd")],
   # the C of combinTheory, which HOL Light has no constant for
   # (THM_PATCH above)
   ('misc', 'UPDATE_LIST_def'): [

@@ -26,13 +26,13 @@ def main():
   left = len(want)
   for thy, _, _ in dbmod.load_order():
     if not left: break
-    if thy not in want:
+    if thy not in want and thy in was:
       portpar.add(db, was[thy]['added']); continue
-    left -= 1
+    left -= thy in want
     p, warn, _ = portmod.port(thy, db)
     for w in warn: print('%s: %s' % (thy, w))
     rel = os.path.relpath(p, out)
-    a = open(old + rel).read().split('\n')
+    a = open(old + rel).read().split('\n') if os.path.exists(old + rel) else []
     b = open(p).read().split('\n')
     ls = list(difflib.unified_diff(a, b, 'was/' + rel, 'now/' + rel,
                                    n=2, lineterm=''))
