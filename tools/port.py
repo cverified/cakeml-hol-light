@@ -2547,8 +2547,13 @@ class Porter:
       try:
         t = totext.Text(sizes=True).theorem(totext.read(t))
         s = fmt(self.term(t, defn=False), indent=3, width=79, last=2)
+        th = m.group(1)
+        # (the rules, the induction and the cases of an inductive)
+        if re.search(r'let %s =\s+cake_inductive' % re.escape(th),
+                     '\n'.join(new)):
+          th = '(let th,_,_ = %s in th)' % th
         out.append('hol4_same "%s.%s" %s (fun () ->\n  `%s`);;'
-                   % (self.thy, n, m.group(1), s))
+                   % (self.thy, n, th, s))
       except Exception as ex:
         out.append('print_string "HOL4SAME NOPORT %s.%s: %s\\n";;'
                    % (self.thy, n, re.sub(r'[^ -!#-\[\]-~]', ' ',
@@ -2734,6 +2739,10 @@ class Porter:
     return True
 
   def definition(self, b):
+    try: self.definition_it(b)
+    finally: self.ctx.printed = False
+
+  def definition_it(self, b):
     self.schematic(b)
     name = ocaml_name(b.name)
     key = (self.thy, name)
@@ -2758,6 +2767,12 @@ class Porter:
       self.out.append(overrides.REPLACE[key].strip())
       return
     body = b.body
+    # the clauses as HOL4 prints them, where what a name means hangs on
+    # the types in a way that the port does not see (tools/hol4/printed.txt)
+    said = key in hol4values.PRINTED and key in hol4values.VALUES
+    if said:
+      body = hol4values.VALUES[key]
+      self.out.append(self.at(b, 'this definition as HOL4 prints it'))
     # the binding of the definition in the file: the name of the
     # source, or that name with the theory in front of it where
     # another file of the port has the name already
@@ -2782,7 +2797,7 @@ class Porter:
                        ' have' % b.name)
       self.out.append(self.at(b, 'the definition'))
       return
-    self.ctx.printed = False
+    self.ctx.printed = said
     self.ctx.intnums = self.ints(key)
     self.ctx.intneg = key in overrides.INT_NEG
     self.intargs = (set(overrides.INT_ARGS.get(key, []))
@@ -2805,7 +2820,7 @@ class Porter:
     # is resolved with the theories of the one before it
     self.contys = set()
     # the theory whose constructor a name means here
-    conof = dict(overrides.CON_OF.get(key, {}))
+    conof = {} if said else dict(overrides.CON_OF.get(key, {}))
     # a name that the override gives a theory itself, rather than
     # through the wildcard, means that theory everywhere in the
     # definition, also where another pass of the port would
@@ -2816,7 +2831,7 @@ class Porter:
     # prog_comp over what stack_alloc's prog_comp gives)
     # the constructors that the body of a clause means, where
     # its pattern means another one of that name
-    conbody = dict(overrides.CON_BODY.get(key, {}))
+    conbody = {} if said else dict(overrides.CON_BODY.get(key, {}))
     if '*' in conbody:
       t = conbody.pop('*')
       for (t2, ty), (cons, _) in self.db.datatypes.items():
@@ -4848,13 +4863,13 @@ class Porter:
         groups[byf[f]].append(i)
       self.clause_split = groups
       return True
+    # (the clauses stay in the order of the source, because the first
+    # one that matches counts: a clause for everything else that went
+    # in a quotation before the last one would take the rest)
     groups = []
     for i in range(len(cls)):
-      for g in groups:
-        if not fails(g + [i]):
-          g.append(i); break
-      else:
-        groups.append([i])
+      if groups and not fails(groups[-1] + [i]): groups[-1].append(i)
+      else: groups.append([i])
     self.clause_split = groups
     # why the clauses are in several quotations, as a comment: the
     # variables whose type is not the same in all of them

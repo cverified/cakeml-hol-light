@@ -122,6 +122,10 @@ let hol4_eqterm =
            Tyapp("fun",[a;Tyapp("fun",[b;_])]) ->
              red (red (red (mk_const("ITLIST",[a,aty;b,bty])) g) x) e
          | _ -> failwith "FOLDR")
+    | Const("int_of_num",_),Comb(Comb(Const("EXP",_),m),n) ->
+        mk_comb(mk_comb(`int_pow`,mk_comb(f,m)),n)
+    | Const("real_of_num",_),Comb(Comb(Const("EXP",_),m),n) ->
+        mk_comb(mk_comb(`real_pow`,mk_comb(f,m)),n)
     | Const("INFINITE",_),_ ->
         mk_neg(mk_comb(mk_const("FINITE",
                  [hd(snd(dest_type(type_of x))),aty]),x))
@@ -307,6 +311,14 @@ let hol4_eqterm =
          | _ when f' == f -> tm,Same_done
          | _ -> mk_comb(f',x),Same_done)
     | _ -> tm,Same_done
+  and boolean (st,pr) a b =
+    (* two truth values *)
+    if aconv a b then Same_yes [] else
+    match whnfb (st,pr) a with
+      Same_yes _ -> whnfb (st,pr) b
+    | Same_no -> (match whnfb (st,pr) b with
+                    Same_yes _ -> Same_no | Same_no -> Same_yes [] | s -> s)
+    | s -> s
   and whnfb (st,pr) c =
     if c = `T` then Same_yes [] else if c = `F` then Same_no else
     match c with
@@ -315,6 +327,18 @@ let hol4_eqterm =
         if literal a && literal b then Same_no else
         (match head a,head b with
            Some(p,_,_),Some(q,_,_) when p <> q -> Same_no
+         | Some(_,(_::_ as l),_),Some(_,m,_)
+             when not (literal a && literal b) ->
+             (* argument by argument *)
+             let rec go l m =
+               match l,m with
+                 a::l,b::m ->
+                   (match (if type_of a = bool_ty
+                           then boolean (st,pr) a b
+                           else whnfb (st,pr) (mk_eq(a,b))) with
+                      Same_yes _ -> go l m | s -> s)
+               | _ -> Same_yes [] in
+             go l m
          | _,Some(_,[],_) when not (literal b) || is_numeral b ->
              (match matchp (st,pr) [] a b with
                 Same_prop _ -> decide pr c | r -> r)

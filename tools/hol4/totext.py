@@ -409,6 +409,23 @@ class Text:
     if not a: return hd
     return par(950, ' '.join([hd] + [self.tm(x, 951) for x in a]))
 
+  def definition(self, t):
+    """the clauses, without the quantifiers in front of each"""
+    def clauses(x):
+      while x[0] == 'A' and x[1][:3] == ('C', 'bool', '!') \
+            and x[2][0] == 'L': x = x[2][2]
+      h, a = strip(x)
+      if h[:3] == ('C', 'bool', '/\\') and len(a) == 2:
+        return clauses(a[0]) + clauses(a[1])
+      return [x]
+    l = clauses(apart(t))
+    r = l[-1]
+    b = ('t', 'min', 'bool')
+    f = lambda x, y: ('t', 'min', 'fun', x, y)
+    for x in reversed(l[:-1]):
+      r = ('A', ('A', ('C', 'bool', '/\\', f(b, f(b, b))), x), r)
+    return self.theorem(r)
+
   def theorem(self, t):
     """the statement, its free variables as free as they are"""
     t = apart(t)

@@ -19,6 +19,23 @@ PTR = re.compile(r'\(\* HOL4 (?:(?!\*\)).)*?a theorem that HOL4 states as'
                  r' the value of an ML expression: (\S+)\s*\*\)')
 
 
+SRC = {}
+
+
+def defs(thy):
+  """the definitions of a source"""
+  if not SRC:
+    import glob
+    for p in glob.glob(totext.C + 'cakeml-src/**/*Script.sml',
+                       recursive=True):
+      SRC[os.path.basename(p)[:-10]] = p
+  if thy not in SRC: return ()
+  if not isinstance(SRC[thy], set):
+    SRC[thy] = set(re.findall(r'^Definition\s+([^\s:\[]+)',
+                              open(SRC[thy]).read(), re.M))
+  return SRC[thy]
+
+
 def main():
   sys.setrecursionlimit(100000)
   out = {}
@@ -46,7 +63,9 @@ def main():
       d = totext.dump(thy)
       for n in ns:
         if n not in d: none.append(thy + '.' + n); continue
-        out[thy, n] = totext.Text().theorem(totext.read(d[n]))
+        t = totext.Text()
+        out[thy, n] = (t.definition if n in defs(f[:-3]) else t.theorem)(
+          totext.read(d[n]))
         new += 1
   with open(T + 'values.txt', 'w') as g:
     for (thy, n), t in sorted(out.items()):
