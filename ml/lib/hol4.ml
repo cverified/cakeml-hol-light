@@ -1031,3 +1031,30 @@ let EX_MAPIFY = prove
   GEN_TAC THEN LIST_INDUCT_TAC THEN
   ASM_REWRITE_TAC[EX; MAP; ITLIST]);;
 
+
+(* MAP3 and dropWhile of listTheory *)
+
+let MAP3 = define
+  `(MAP3 (f:A->B->C->D) (CONS h1 t1) (CONS h2 t2) (CONS h3 t3) =
+      CONS (f h1 h2 h3) (MAP3 f t1 t2 t3)) /\
+   (MAP3 f [] ys zs = []) /\
+   (MAP3 f (CONS x xs) [] zs = []) /\
+   (MAP3 f (CONS x xs) (CONS y ys) [] = [])`;;
+
+let dropWhile = new_recursive_definition list_RECURSION
+  `(dropWhile P ([]:A list) = []) /\
+   (dropWhile P (CONS h t) = if P h then dropWhile P t else CONS h t)`;;
+
+(* ADELKEY of alistTheory: an association list without a key *)
+
+let ADELKEY = new_definition
+  `ADELKEY (k:A) (alist:(A#B)list) = FILTER (\p. ~(FST p = k)) alist`;;
+
+(* Case of markerTheory marks a case of a proof, and contify of
+   cpsTheory hands a value to a continuation *)
+
+let marker_Case = new_definition
+  `Case (X:A) <=> T`;;
+
+let contify = new_definition
+  `contify (k:A->B) v = k v`;;

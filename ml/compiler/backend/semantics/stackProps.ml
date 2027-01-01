@@ -932,6 +932,7 @@ let alloc_arg_def,alloc_arg_ind = define_wf
 
 (* stack_remove requires that all register arguments are bounded by k *)
 
+make_size "word_exp";;
 (* the termination relation that HOL4 gives is
      MEASURE ((word_exp_size ARB) o FST)
    which is not one that HOL Light takes here; the one

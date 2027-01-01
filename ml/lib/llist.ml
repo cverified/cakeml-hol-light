@@ -225,3 +225,40 @@ let MINIMAL_SUC = prove
   X_GEN_TAC `m:num` THEN
   STRUCT_CASES_TAC (SPEC `m:num` num_CASES) THEN
   ASM_REWRITE_TAC[LT_SUC] THEN ASM_MESON_TAC[]);;
+
+(* HOL4 defines always coinductively, by the one rule that always P
+   holds of a list that starts with an element, where P holds of the
+   list and always P of its tail *)
+
+let always = new_definition
+  `always P (l:A llist) <=>
+   ?Q. Q l /\ !l. Q l ==> P l /\ ?h t. l = LCONS h t /\ Q t`;;
+
+let LGENLIST = new_recursive_definition option_RECURSION
+  `(LGENLIST (f:num->A) NONE = LUNFOLD (\n. SOME (n + 1,f n)) 0) /\
+   (LGENLIST f (SOME lim) =
+      LUNFOLD (\n. if n < lim then SOME (n + 1,f n) else NONE) 0)`;;
+
+let LREPEAT = new_definition
+  `LREPEAT (l:A list) =
+   if l = [] then LNIL
+   else LGENLIST (\n. EL (n MOD LENGTH l) l) NONE`;;
+
+(* HOL4 specifies LFLATTEN by an equation, which has one solution; this
+   is the solution: the next element is the head of the first list that
+   has one *)
+
+let LFLATTEN = new_definition
+  `LFLATTEN (ll:((A)llist)llist) =
+   LUNFOLD
+    (\ls. if ?n h t. LNTH n ls = SOME (LCONS h t) then
+            (let r = THE (LDROP (minimal n. ?h t. LNTH n ls =
+                                                  SOME (LCONS h t)) ls) in
+             SOME (LCONS (THE (LTL (THE (LHD r)))) (THE (LTL r)),
+                   THE (LHD (THE (LHD r)))))
+          else NONE) ll`;;
+
+(* the set of the elements of a lazy list *)
+
+let LSET = new_definition
+  `LSET (l:A llist) = \x. ?n. LNTH n l = SOME x`;;

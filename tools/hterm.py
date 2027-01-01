@@ -572,8 +572,13 @@ def number(toks, thy):
   h = '%08x' % zlib.crc32('\0'.join(
     t.text for t in toks if t.kind != 'eof').encode())
   seen = {}
-  total = collections.Counter(t.text for t in toks if t.kind == 'id')
+  # (an occurrence that the source itself qualifies, as in
+  # reg_alloc$Branch, is one of HOL4's as well)
+  bare = lambda t: str(t.text).split('$')[-1]
+  total = collections.Counter(bare(t) for t in toks if t.kind == 'id')
+  nth = collections.Counter()
   for t in toks:
+    if t.kind == 'id': nth[bare(t)] += 1
     if t.kind == 'sym' and t.text in SYM_OCC and t.occ is None:
       nm = SYM_OCC[t.text]
       k = seen[nm] = seen.get(nm, 0) + 1
@@ -587,7 +592,7 @@ def number(toks, thy):
       k = seen[t.text] = seen.get(t.text, 0) + 1
       o = Occ(t.text); o.key = '%s_%d' % (h, k)
       if not ASKING[0]:
-        o.thy = hol4_says(thy, t.text, k, total[t.text],
+        o.thy = hol4_says(thy, t.text, nth[t.text], total[t.text],
                           OCCURS.get((thy, t.text, o.key)))
     t.text = o
 
@@ -1482,6 +1487,9 @@ class Ctx:
                                        # not place in one
     self.recpick = {}                  # field -> the record of it
                                        # that the block settles on
+    # (block, variable) -> the record that HOL4 says it is, from a
+    # field that the block reads of it
+    self.saidvar = {}
     self.recvar = {}                   # variable -> the record
                                        # that a field read of it
                                        # settled on
@@ -1629,6 +1637,14 @@ class Ctx:
     return self.ask('fld_' + fld + upd, fld,
                     [r + '_' + fld + upd for r, fs in
                      reversed(list(self.recs.items())) if fld in fs])
+
+  def hol4_rec(self, fld, upd='_fupd'):
+    """the record that HOL4 says an updated field of this block is
+       of, or None"""
+    if self.asking: return None
+    r = HOL4NAMES.get((self.thy, BLOCK[0]), {}).get('fld_' + fld
+                                                    + upd)
+    return self.tyname(r) if r and '$' in r else None
 
   def occ_name(self, n):
     """the name of the constant of the theory that an occurrence
@@ -2952,7 +2968,8 @@ class Printer:
       # a definition is does not count: its left hand side is the
       # constant itself, and what tells the two apart is that the
       # body of a definition is a term that a comparison is not
-      elif ((op in NUMCTX or op in ('=', '<>')) and self.ctx.intnums
+      elif ((op in NUMCTX or op in ('=', '<>'))
+            and self.ctx.intnums and self.ctx.intnums != 2
             and (self.notint(e.l) or self.notint(e.r))
             and not self.is_body(e.l) and not self.is_body(e.r)):
         self.ctx.intnums = False
@@ -3144,6 +3161,17 @@ class Printer:
       # (s1:('a,'c,'ffi)stackSem$state), and its s is a state of
       # labSem in two statements and one of stackSem in the rest)
       c = self.ctx.ask_field(e.fld)
+      # (and the other fields that HOL4 says this variable is read
+      # of say which record it is)
+      w = e.e
+      while w.kind in ('paren', 'typed', 'rawtyped'): w = w.e
+      if w.kind == 'id' and not self.ctx.asking:
+        r2 = self.ctx.hol4_rec(e.fld, '')
+        if r2: self.ctx.saidvar[BLOCK[0], str(w.name)] = r2
+        else:
+          r2 = self.ctx.saidvar.get((BLOCK[0], str(w.name)))
+          if r2 and e.fld in self.ctx.recs.get(r2, []):
+            c = r2 + '_' + e.fld
       if c:
         if not self.ctx.asking:
           self.ctx.recseen.add(c[:-len(e.fld) - 1])
@@ -3198,9 +3226,22 @@ class Printer:
       rec = (self.ctx.fieldvar.get(w.name)
              if w.kind == 'id' else None)
       if rec is None: rec = self.annot_rec(e.e) or self.inner_rec(e.e)
+      # a field that the block has of two records is of the one that
+      # HOL4 says the other fields of this update are of
+      if len(e.upds) > 1:
+        said = {self.ctx.hol4_rec(f) for f, _, _ in e.upds} - {None}
+        if len(said) == 1:
+          r2 = said.pop()
+          if all(f in self.ctx.recs.get(r2, []) for f, _, _ in e.upds):
+            rec = r2
+            s0 = rec
+          else: s0 = None
+        else: s0 = None
+      else: s0 = None
       if rec: self.ctx.recseen.add(rec)
       for i, (fld, v, fn) in enumerate(e.upds):
-        s = ((self.ctx.ask_field(fld, '_fupd') or
+        s = (((s0 and s0 + '_' + fld + '_fupd') or
+              self.ctx.ask_field(fld, '_fupd') or
               (rec + '_' + fld + '_fupd' if rec
                else self.ctx.fupd(fld))) + ' ' +
              (self.updfn(v, rec, fld) if fn

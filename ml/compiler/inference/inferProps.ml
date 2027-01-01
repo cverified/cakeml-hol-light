@@ -978,6 +978,7 @@ let inferProps_fst_lem = prove
    value of an ML expression: t_ind *)
 
 (* Rename (type_system) type identifiers with a function *)
+make_size "t";;
 (* the termination relation that HOL4 gives is
      MEASURE (\(_,y). t_size y)
    which is not one that HOL Light takes here; the one
@@ -1041,6 +1042,7 @@ let unconvert_t_def,unconvert_t_ind = define_shaped_rec
 (* HOL4 inferPropsScript.sml:2555: ML code, not ported *)
 
 (* Properties about inferencer type identifiers *)
+make_size "infer_t";;
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 (* HOL4 inferPropsScript.sml:2561-2568: the tactic that proves the

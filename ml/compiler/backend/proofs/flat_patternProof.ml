@@ -491,6 +491,7 @@ let max_dec_name_LESS_EVERY = prove
  (`(max_dec_name ns < N) = (0 < N /\ ALL (\n. dec_name_to_num n < N) ns)`,
   CHEAT_TAC);;
 
+make_size "flatSem_v";;
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 (* HOL4 flat_patternProofScript.sml:974-978: the tactic that proves the

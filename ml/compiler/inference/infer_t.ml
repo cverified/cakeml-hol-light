@@ -116,6 +116,7 @@ let add_parens_def = new_definition
      if threshold' < (n:num) then mlstring_concat [(implode "("); x;
        (implode ")")] else x`;;
 
+make_size "infer_t";;
 (* the termination relation that HOL4 gives is
      MEASURE (\x. match x with INL (_,t) -> infer_t_size t
                                    | INR (_,ts) -> list_size infer_t_size ts)

@@ -1097,7 +1097,7 @@ let static_check_prog_def,static_check_prog_ind = define_guess
             ctxt) (panStatic_context_scope ctxt)))
         else errorLogMonad_return one) (K (let
         // check prog with declared var
-        ctxt' = prog_return_last_fupd (K OtherLast)
+        ctxt' = panStatic_context_last_fupd (K OtherLast)
             (panStatic_context_locals_fupd (K (mlmap_insert
             (panStatic_context_locals ctxt) vname (mk_local_info
             (exp_return_sh_bd eret)))) ctxt) in errorLogMonad_bind
@@ -1144,7 +1144,7 @@ let static_check_prog_def,static_check_prog_ind = define_guess
             ctxt) (panStatic_context_scope ctxt)))) (\
         // check prog with declared var
         sb. let
-        ctxt' = prog_return_last_fupd (K OtherLast)
+        ctxt' = panStatic_context_last_fupd (K OtherLast)
             (panStatic_context_locals_fupd (K (mlmap_insert
             (panStatic_context_locals ctxt) vname (mk_local_info sb))) ctxt) in
             errorLogMonad_bind (static_check_prog ctxt' prog) (\pret.
@@ -1464,10 +1464,10 @@ let static_check_prog_def,static_check_prog_ind = define_guess
         next_r = next_is_reachable (panStatic_context_is_reachable ctxt1)
             (prog_return_last pret1) in let
         ctxt2 = panStatic_context_loc_fupd (K (prog_return_curr_loc pret1))
-            (prog_return_last_fupd (K
+            (panStatic_context_last_fupd (K
             (if next_now_unreachable (panStatic_context_is_reachable ctxt1)
                 next_r then prog_return_last pret1
-            else prog_return_last ctxt1))
+            else panStatic_context_last ctxt1))
                 (panStatic_context_is_reachable_fupd (K next_r)
                 (panStatic_context_locals_fupd (K (seq_loc_inf
                 (panStatic_context_locals ctxt1) (prog_return_var_delta

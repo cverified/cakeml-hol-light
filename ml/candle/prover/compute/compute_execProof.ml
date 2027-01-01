@@ -39,7 +39,7 @@ let _ = hide_overloads
 (* verification *)
 
 let from_cv_def,from_cv_ind = define_guess
-  `(from_cv (((holSyntax_Tyapp (implode "num") []) n):cv) =
+  `(from_cv (((holSyntax_Tyapp (implode "num") []) n):compute_exec_cv) =
     ((holSyntax_Tyapp (implode "num") []) n:compute_exp)) /\
    (from_cv (compute_exec_Pair x y) = ((compute_exec_Pair (from_cv x)
     (from_cv y)):compute_exp))`;;

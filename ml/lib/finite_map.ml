@@ -172,3 +172,11 @@ let fmap_size = new_definition
   `fmap_size (f:A->num) (g:B->num) (fm:(A,B)fmap) =
    CARD (FDOM fm) +
    ITLIST (\kv n. f (FST kv) + g (SND kv) + n) (fmap_to_alist fm) 0`;;
+
+let FMERGE_WITH_KEY = new_definition
+  `FMERGE_WITH_KEY (m:A->B->B->B) (f:(A,B)fmap) g =
+   mk_fmap (\x. if x IN FDOM f then
+                  (if x IN FDOM g then
+                     SOME (m x (fmap_apply f x) (fmap_apply g x))
+                   else fmap_fn f x)
+                else fmap_fn g x)`;;

@@ -2,8 +2,8 @@
 (*  compute_exec: ported from HOL4's
     candle/prover/compute/compute_execScript.sml
     A definition theory, with 22 definitions, 2 datatypes and no
-    theorems.  Needed by compute.ml, computeProof.ml,
-    compute_execProof.ml and fmap_cv.ml.  *)
+    theorems.  Needed by compute.ml, computeProof.ml and
+    compute_execProof.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -50,17 +50,18 @@ let _ = cake_theory "compute_exec"
  * execute engine
  * ------------------------------------------------------------------------- *)
 
-let cv_INDUCT,cv_RECURSION = define_datatype
-  "cv =
+let compute_exec_cv_INDUCT,compute_exec_cv_RECURSION = define_datatype
+  "compute_exec_cv =
      compute_exec_Num num
-   | compute_exec_Pair cv cv";;
+   | compute_exec_Pair compute_exec_cv compute_exec_cv";;
 
 let ce_INDUCT,ce_RECURSION = define_datatype
   "ce =
      compute_exec_Const num
    | compute_exec_Var num
-   | compute_exec_Monop (cv->cv) ce
-   | compute_exec_Binop (cv->cv->cv) ce ce
+   | compute_exec_Monop (compute_exec_cv->compute_exec_cv) ce
+   | compute_exec_Binop (compute_exec_cv->compute_exec_cv->compute_exec_cv) ce
+       ce
    | compute_exec_App num (ce list)
    | compute_exec_If ce ce ce
    | compute_exec_Let ce ce";;
@@ -137,14 +138,14 @@ let monop_def = new_definition
 
 let to_num_def = define_cases
   `(to_num (compute_exec_Pair _ _) = 0) /\
-   (to_num ((compute_exec_Num n):cv) = n)`;;
+   (to_num ((compute_exec_Num n):compute_exec_cv) = n)`;;
 add_simp to_num_def;;
 
 let cv_T_def = new_definition
-  `cv_T = (compute_exec_Num 1:cv)`;;
+  `cv_T = (compute_exec_Num 1:compute_exec_cv)`;;
 
 let cv_F_def = new_definition
-  `cv_F = (compute_exec_Num 0:cv)`;;
+  `cv_F = (compute_exec_Num 0:compute_exec_cv)`;;
 
 let binop_add_def = new_definition
   `binop_add = (\x y. compute_exec_Num (to_num x + to_num y))`;;
@@ -225,7 +226,7 @@ let build_funs_def = new_definition
   `build_funs eqs = Vector ((MAP (compile_to_ce eqs) eqs):ce list)`;;
 
 let cv2term_def,cv2term_ind = define_guess
-  `(cv2term ((compute_exec_Num n):cv) = (\tm. holSyntax_Comb
+  `(cv2term ((compute_exec_Num n):compute_exec_cv) = (\tm. holSyntax_Comb
     (holSyntax_Const (implode "Cexp_num") ((\s t. holSyntax_Tyapp (implode
     "fun") [s; t]) compute_exec_Num (holSyntax_Tyapp (implode "cval") [])))
     tm) ((\tm. holSyntax_Comb (holSyntax_Const (implode "NUMERAL") ((\s t.

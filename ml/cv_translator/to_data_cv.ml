@@ -11,7 +11,6 @@
 
 needs "basis/pure/basis_cv.ml";;
 needs "basis/pure/mlstring.ml";;
-needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi_tailrec.ml";;
@@ -30,7 +29,6 @@ needs "compiler/backend/source_to_flat.ml";;
 needs "lib/cv_std.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/sptree.ml";;
-needs "lib/term.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/namespace.ml";;
@@ -39,8 +37,6 @@ needs "semantics/proofs/source_cv.ml";;
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "to_data_cv"
   ["backend"; "backend_asm"; "basis_cv"; "source_cv"];;
-
-let _ = do_list hide_constant ["Num"; "Pair"];;
 
 (* HOL4 to_data_cvScript.sml:10: ML code, not ported *)
 
@@ -1510,34 +1506,34 @@ let cons_measure_alt_thm = prove
 (* HOL4 to_data_cvScript.sml:1765: ML code, not ported *)
 
 let cv_mul_zero = prove
- (`cv_mul (Num 0) x = Num 0`,
+ (`cv_mul (cv_Num 0) x = cv_Num 0`,
   CHEAT_TAC);;
 
 let cv_lt_zero = prove
- (`cv_lt x (Num 0) = Num 0`,
+ (`cv_lt x (cv_Num 0) = cv_Num 0`,
   CHEAT_TAC);;
 
 (* [local] *)
 let cv_lt_eq_SUC = prove
- (`cv_lt x y = Num (SUC k) <=>
-   k = 0 /\ (?n m. x = Num n /\ y = Num m /\ n < m)`,
+ (`cv_lt x y = cv_Num (SUC k) <=>
+   k = 0 /\ (?n m. x = cv_Num n /\ y = cv_Num m /\ n < m)`,
   CHEAT_TAC);;
 
 (* why doesn't online cvTheory.cv_mul_def achieve this?*)
 let cv_mul_oneline = prove
  (`cv_mul x y =
    match (x,y) with
-     (Num m,Num n) -> Num (m * n)
-   | _ -> Num 0`,
+     (cv_Num m,cv_Num n) -> cv_Num (m * n)
+   | _ -> cv_Num 0`,
   CHEAT_TAC);;
 
 let cv_add_oneline = prove
  (`cv_add x y =
    match (x,y) with
-     (Num m,Num n) -> Num (m + n)
-   | (Num m,_) -> Num m
-   | (_,Num n) -> Num n
-   | _ -> Num 0`,
+     (cv_Num m,cv_Num n) -> cv_Num (m + n)
+   | (cv_Num m,_) -> cv_Num m
+   | (_,cv_Num n) -> cv_Num n
+   | _ -> cv_Num 0`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:1809-1829: a proof *)
@@ -1662,19 +1658,19 @@ let clos_annotate_alt_free_sing_pre = prove
 (* bvl_jump *)
 
 let cv_LENGTH_right_depth = prove
- (`cv_LENGTH cv_xs = Num (cv_right_depth cv_xs)`,
+ (`cv_LENGTH cv_xs = cv_Num (cv_right_depth cv_xs)`,
   CHEAT_TAC);;
 
 let cv_right_depth_cv_TAKE = prove
  (`!cv_xs n.
      n <= cv_right_depth cv_xs ==>
-     cv_right_depth (cv_TAKE (Num n) cv_xs) = n`,
+     cv_right_depth (cv_TAKE (cv_Num n) cv_xs) = n`,
   CHEAT_TAC);;
 
 let cv_right_depth_cv_DROP = prove
  (`!cv_xs n.
      n <= cv_right_depth cv_xs ==>
-     cv_right_depth (cv_DROP (Num n) cv_xs) = cv_right_depth cv_xs - n`,
+     cv_right_depth (cv_DROP (cv_Num n) cv_xs) = cv_right_depth cv_xs - n`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2043-2050: a proof *)
@@ -1734,7 +1730,7 @@ let clos_to_bvl_compile_exp_sing_pre = prove
 
 let cv_clos_to_bvl_code_split_imp = prove
  (`!x y z r1 r2.
-     cv_clos_to_bvl_code_split x y z = Pair r1 r2 /\ ~(cv_size y = 0)
+     cv_clos_to_bvl_code_split x y z = cv_Pair r1 r2 /\ ~(cv_size y = 0)
        /\ ~(cv_size z = 0) ==>
      cv_size r1 < cv_size x + cv_size y + cv_size z /\
      cv_size r2 < cv_size x + cv_size y + cv_size z`,
@@ -2021,7 +2017,7 @@ let bvi_tailrec_term_ok_int_pre = prove
 
 (* [local] *)
 let cv_bvi_tailrec_get_bin_args_lemma = prove
- (`cv_bvi_tailrec_get_bin_args (Pair t v) = Pair x (Pair y z) ==>
+ (`cv_bvi_tailrec_get_bin_args (cv_Pair t v) = cv_Pair x (cv_Pair y z) ==>
    cv_size y <= cv_size v /\
    cv_size z <= cv_size v`,
   CHEAT_TAC);;
@@ -2139,14 +2135,14 @@ let bvi_tmc_compile_each_pre = prove
 
 (* [local] *)
 let destLet_lemma = prove
- (`cv_bvl_to_bvi_destLet (cv_fst z) = Pair x1 x2 ==>
+ (`cv_bvl_to_bvi_destLet (cv_fst z) = cv_Pair x1 x2 ==>
    cv_size x1 <= cv_size z /\
    cv_size x2 <= cv_size z`,
   CHEAT_TAC);;
 
 (* [local] *)
 let destLet_lemma2 = prove
- (`cv_bvl_to_bvi_destLet (cv_snd z) = Pair x1 x2 ==>
+ (`cv_bvl_to_bvi_destLet (cv_snd z) = cv_Pair x1 x2 ==>
    cv_size x1 <= cv_size z /\
    cv_size x2 <= cv_size z`,
   CHEAT_TAC);;
@@ -2314,11 +2310,6 @@ let presLang_bvi_to_display_pre = prove
 (* HOL4 to_data_cvScript.sml:2906: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2908: ML code, not ported *)
-
-(* and the names it reads as variables are constants again *)
-let _ = do_list unhide_constant
-  ["Num";
-   "Pair"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

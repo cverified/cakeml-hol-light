@@ -236,6 +236,7 @@ let eq_direct_def = new_definition
      | NONE -> (match eq_direct_constant x y with SOME res -> SOME res
                | NONE -> eq_direct_nil x y)`;;
 
+make_size "clos_exp";;
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 (* HOL4 clos_opScript.sml:261-268: the tactic that proves the termination *)

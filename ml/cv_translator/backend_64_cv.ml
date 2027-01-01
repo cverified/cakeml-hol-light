@@ -12,7 +12,6 @@
 (* The following line is (and shall remain) the only difference between
    the 32-bit and 64-bit versions of this file. *)
 
-needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "cv_translator/backend_cv.ml";;
@@ -23,7 +22,7 @@ needs "lib/cv_std.ml";;
 let _ = cake_theory "backend_64_cv"
   ["backend"; "backend_cv"; "to_data_cv"];;
 
-let _ = do_list hide_constant ["ABS"; "Num"];;
+let _ = do_list hide_constant ["ABS"];;
 
 (* HOL4 backend_64_cvScript.sml:13: ML code, not ported *)
 
@@ -98,7 +97,7 @@ let backend_64_cv_stack_alloc_comp_pre = prove
 
 (* cv_DROP_lemma[local] *)
 let backend_64_cv_cv_DROP_lemma = prove
- (`!n cv_xs. cv_size (cv_DROP (Num n) cv_xs) <= cv_size cv_xs`,
+ (`!n cv_xs. cv_size (cv_DROP (cv_Num n) cv_xs) <= cv_size cv_xs`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:193-199: a proof *)
@@ -107,8 +106,8 @@ let backend_64_cv_cv_DROP_lemma = prove
 
 (* cv_rep_if_lt[cv_rep] *)
 let backend_64_cv_cv_rep_if_lt = prove
- (`cv_rep p1a c1a Num m /\
-   cv_rep p1b c1b Num n /\
+ (`cv_rep p1a c1a cv_Num m /\
+   cv_rep p1b c1b cv_Num n /\
    cv_rep p2 c2 f t /\
    cv_rep p3 c3 f e ==>
    cv_rep (p1a /\ p1b /\ (m < n ==> p2) /\ (~(m < n) ==> p3))
@@ -250,7 +249,7 @@ let backend_64_cv_multiword_2mw_pre = prove
 
 (* lemma[local] *)
 let backend_64_cv_lemma = prove
- (`!i. Num (abs i) = Num i`,
+ (`!i. num_of_int (abs i) = num_of_int i`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:479: ML code, not ported *)
@@ -308,8 +307,7 @@ let backend_64_cv_word_alloc_get_heu_pre = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["ABS";
-   "Num"];;
+  ["ABS"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

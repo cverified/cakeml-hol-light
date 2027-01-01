@@ -13,7 +13,6 @@
 
 needs "basis/pure/mlstring.ml";;
 needs "candle/set-theory/setSpec.ml";;
-needs "candle/standard/monadic/holKernel.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "candle/syntax-lib/holSyntaxLib.ml";;

@@ -183,6 +183,7 @@ let nil_unique_set_globals = prove
 
 (* Value approximation is sgc free *)
 
+make_size "val_approx";;
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 let val_approx_sgc_free_def,val_approx_sgc_free_ind = define_wf

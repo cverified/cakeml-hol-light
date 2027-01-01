@@ -70,7 +70,7 @@ def hl_idents():
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*$")
 
 HANDWRITTEN = ['hol4.ml', 'words4.ml', 'finite_map.ml', 'llist.ml',
-               'path.ml']
+               'path.ml', 'cv.ml']
 
 
 # the HOL4 theory that every hand written file of ml/lib stands
@@ -81,7 +81,8 @@ HANDWRITTEN = ['hol4.ml', 'words4.ml', 'finite_map.ml', 'llist.ml',
 # sptree's everywhere else)
 HANDWRITTEN_THY = {'hol4.ml': None, 'words4.ml': 'words',
                    'finite_map.ml': 'finite_map',
-                   'llist.ml': 'llist', 'path.ml': 'path'}
+                   'llist.ml': 'llist', 'path.ml': 'path',
+                   'cv.ml': 'cv'}
 
 
 def provided_thys():
@@ -101,7 +102,7 @@ def file_names(path):
   """the constants that a hand written file of ml/lib defines"""
   s = open(path).read()
   names = set()
-  for m in re.finditer(r'new_(?:recursive_)?definition\b[^`]*`([^`]*)`',
+  for m in re.finditer(r'(?:new_(?:recursive_)?definition|= define)\b[^`]*`([^`]*)`',
                        s):
     for cl in re.split(r'/\\\\', m.group(1)):
       mm = re.match(r"\s*\(?\s*([A-Za-z_][A-Za-z0-9_']*)", cl)

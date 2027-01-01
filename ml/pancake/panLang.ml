@@ -175,6 +175,7 @@ let is_wf_ctxt_def,is_wf_ctxt_ind = define_rec
       (is_wf_ctxt ctxt')))`;;
 
 (* For passes with Nameds *)
+make_size "struct_info";;
 let size_of_sh_with_ctxt_def,size_of_sh_with_ctxt_ind = define_shaped_rec
   "nested"
   `(size_of_sh_with_ctxt ctxt pan_One = 1) /\

@@ -74,9 +74,9 @@ let cfHeapsBase_ffi_result_INDUCT,cfHeapsBase_ffi_result_RECURSION =
 
 (* make an ffi_next function from base functions and encode/decode *)
 let mk_ffi_next_def = new_definition
-  `mk_ffi_next (encode,decode',ls) name conf bytes s =
+  `mk_ffi_next (encode,decode,ls) name conf bytes s =
      OPTION_BIND (ALOOKUP ls name) (\f.
-     OPTION_BIND (decode' s) (\s.
+     OPTION_BIND (decode s) (\s.
      OPTION_BIND (f conf bytes s) (\r.
       match r with
         FFIreturn bytes s -> SOME (FFIreturn bytes (encode s))
@@ -245,16 +245,16 @@ let IO_def = new_definition
   events) * cond (~(MEM (implode "") ns)))`;;
 
 let IOx_def = new_definition
-  `IOx (encode,decode',ls) s =
-     IO (encode s) (mk_ffi_next (encode,decode',ls)) (MAP FST ls)`;;
+  `IOx (encode,decode,ls) s =
+     IO (encode s) (mk_ffi_next (encode,decode,ls)) (MAP FST ls)`;;
 
 let mk_proj1_def = new_definition
-  `mk_proj1 (encode,decode',ls) s =
+  `mk_proj1 (encode,decode,ls) s =
      MAP (\x. (x,encode s)) (MAP FST ls)`;;
 
 let mk_proj2_def = new_definition
-  `mk_proj2 (encode,decode',ls) =
-     (MAP FST ls,mk_ffi_next (encode,decode',ls))`;;
+  `mk_proj2 (encode,decode,ls) =
+     (MAP FST ls,mk_ffi_next (encode,decode,ls))`;;
 
 (*------------------------------------------------------------------*)
 (** Notations for heap predicates *)

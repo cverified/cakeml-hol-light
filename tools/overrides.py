@@ -72,6 +72,7 @@ NAME_MAP = {
   'EVERY2': 'ALL2',
   'LIST_REL': 'ALL2',
   'FRONT': 'BUTLAST',
+  'SGN': 'int_sgn',
   'GENLIST': 'list_of_seq',
   'LIST_TO_SET': 'set_of_list',
   'BIGUNION': 'UNIONS',
@@ -902,6 +903,8 @@ ALSO_NEEDED = set([
   # a do block reads the bind of the monad without naming it
   ('errorLogMonad', 'bind'), ('toto', 'TO_of_LinearOrder'),
   ('binary_ieee', 'float_ulp'), ('simpleSexp', 'valid_sexp'),
+  ('simpleSexp', 'valid_symbol'), ('simpleSexp', 'valid_symchar'),
+  ('simpleSexp', 'valid_first_symchar'),
   # the ~> and <~ of peg are the infixes that its ML code maps to
   # ignoreL and ignoreR, which the dependency scan does not see
   ('peg', 'ignoreL'), ('peg', 'ignoreR'), ('peg', 'wfpeg'),
@@ -983,6 +986,10 @@ RENAME = {
   # asmSem and labSem have an assert of their own and HOL Light
   # resolves a name over the whole namespace
   ('cmlPEG', 'assert'): 'OPTION_GUARD',
+  ('fsFFI', 'assert'): 'OPTION_GUARD',
+  ('fsFFIProps', 'assert'): 'OPTION_GUARD',
+  ('camlPEG', 'assert'): 'OPTION_GUARD',
+  ('camlPtreeConversion', 'assert'): 'OPTION_GUARD',
   ('cmlPtreeConversion', 'assert'): 'OPTION_GUARD',
   ('fromSexp', 'assert'): 'OPTION_GUARD',
 
@@ -1160,6 +1167,9 @@ PROVIDED_THY = {
 }
 
 EXTRA_DATATYPES = {
+  # cv, the binary trees of numbers that HOL4 computes with: cvScript
+  # is a theory of HOL4's own, which ml/lib/cv.ml has by hand
+  ('cv', 'cv'): [('Num', ['num']), ('Pair', ['cv', 'cv'])],
   # ag32, the Silver instruction set: HOL4's ag32Script.sml is a
   # file that L3 generated and builds its types by calling the ML
   # of HOL4's Import library, so the theory is outside the port
@@ -1213,6 +1223,11 @@ EXTRA_RECORDS = {
 
 EXTRA_DEFS = [
   ('rat', 'RATN'), ('rat', 'RATD'),
+  # constants that the source makes with ML code (EXTRA_BEFORE)
+  ('fsFFI', 'decode'), ('clFFI', 'decode'),
+  ('setModel', 'is_V'), ('setModel', 'V_mem_rep'),
+  ('setModel', 'mk_V'), ('setModel', 'dest_V'),
+  ('setModel', 'V_choice'), ('setModel', 'V_indset'),
   ('walk', 'vwalk'), ('walkstar', 'walkstar'),
   ('walkstar', 'oc'), ('unifDef', 'unify'),
   # the four names of the Silver model that the sources write and
@@ -3719,6 +3734,33 @@ TYPE_TEXT = {
 # are put just after the needs of the file
 # EXTRA_BEFORE: text that the port writes before a definition
 EXTRA_BEFORE = {
+  ('fsFFI', 'fs_ffi_part_def'): """
+let fsFFI_decode_encode = new_specification ["fsFFI_decode"]
+  fsFFI_encode_decode_exists;;
+""",
+  ('clFFI', 'cl_ffi_part_def'): """
+let clFFI_decode_encode = new_specification ["clFFI_decode"]
+  encode_decode_exists;;
+""",
+  ('setModel', 'V_mem_def'): """
+let is_V_def = new_specification ["is_V"] l_model_exists;;
+
+let V_tyax = prove
+ (`?x:'a+num. is_V x`,
+  MP_TAC is_V_def THEN REWRITE_TAC[is_set_theory_pred_def] THEN
+  DISCH_THEN(CHOOSE_THEN(ACCEPT_TAC o CONJUNCT1)));;
+
+let V_bij = new_type_definition "V" ("mk_V","dest_V") V_tyax;;
+
+let V_mem_rep_def = new_specification ["V_mem_rep"] is_V_def;;
+""",
+  ('setModel', 'is_model_V'): """
+let V_choice_def = new_specification ["V_choice"] v_choice_exists;;
+
+let V_indset_def = new_specification ["V_indset"] (prove
+ (`?i:'a V. (?x:'a V. is_infinite V_mem x) ==> is_infinite V_mem i`,
+  MESON_TAC[]));;
+""",
   ('rat', 'div_gcd_def'): """
 (* the numerator and the denominator of a rational, which HOL4 makes
    with a new_specification of this theorem *)
@@ -4975,6 +5017,17 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  # the Num of an integer, next to the one of cv
+  ('basis_cv', 'Num_ABS'): [
+    ('cv_Num (abs i) = cv_Num i', 'num_of_int (abs i) = num_of_int i')],
+  ('backend_32_cv', 'lemma'): [
+    ('cv_Num (abs i) = cv_Num i', 'num_of_int (abs i) = num_of_int i')],
+  ('backend_64_cv', 'lemma'): [
+    ('cv_Num (abs i) = cv_Num i', 'num_of_int (abs i) = num_of_int i')],
+  ('setModel', 'is_model_V'): [
+    ("(?(I':'a) V. is_infinite V_mem I')",
+     "(?(I':'a V). is_infinite V_mem I')"),
+  ],
   # HOL Light reads \\_. as a name
   ('ml_hol_kernel_funsProg', 'add_constants_alt'): [
     ("(\\_.", "(\\u."),

@@ -108,6 +108,7 @@ let optimize_consts_def = new_definition
 
 (* If this expression contains a constant it should
     be head of the output operation list *)
+make_size "word_exp";;
 (* the termination relation that HOL4 gives is
      MEASURE (word_exp_size ARB)
    which is not one that HOL Light takes here; the one

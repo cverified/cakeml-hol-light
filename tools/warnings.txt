@@ -236,7 +236,7 @@ word_alloc	line 1546 is 81 characters
 word_alloc	line 1689 is 91 characters
 word_cse	ML code skipped: val _ = Theory.delete_const "Seqs";
 word_cse	line 583 is 81 characters
-word_inst	line 354 is 83 characters
+word_inst	line 355 is 83 characters
 word_simp	Overload delete_all
 word_simp	derive dest_Raise_num_def: conv patternMatchesLib.PMATCH_ELIM_CONV
 word_simp	derive is_simple_def: conv patternMatchesLib.PMATCH_ELIM_CONV
@@ -2131,8 +2131,8 @@ camlPEG	derive PEG_exprs: no peg_range
 camlPEG	derive parse_Start_total: no pegexecTheory.peg_exec_total
 camlPEG	derive coreloop_Start_total: no pegexecTheory.coreloop_total
 camlPEG	derive owhile_Start_total: no coreloop_Start_total
-camlPEG	line 1109 is 80 characters
-camlPEG	line 1110 is 81 characters
+camlPEG	line 1108 is 80 characters
+camlPEG	line 1109 is 81 characters
 camlPtreeConversion	the overload p1size is dropped: the auxiliary size function parsetree1_size
 camlPtreeConversion	ML code skipped: val sum_monadinfo : monadinfo = {   bind = “bind”,   ignoreb
 camlPtreeConversion	Overload psize
@@ -2958,8 +2958,8 @@ clFFI	ML code skipped: val decode_encode_name = "decode_encode"; val decode_enco
 fsFFI	Overload isFile
 fsFFI	ML code skipped: val IO_fs_component_equality = theorem"IO_fs_component_equal
 fsFFI	ML code skipped: val decode_encode_name = "decode_encode"; val decode_encode 
-fsFFI	line 134 is 80 characters
-fsFFI	line 135 is 80 characters
+fsFFI	line 131 is 80 characters
+fsFFI	line 132 is 80 characters
 basis_ffi	ML code skipped: val iobuff_loc_num =   TextIOProgTheory.iobuff_loc_def   |> 
 basis_ffi	derive IOFS_precond: '\\\\ rw[set_se'
 basis_ffi	derive STDIO_precond: '>>\n  qexists'
@@ -4103,8 +4103,8 @@ to_data_cv	ML code skipped: val _ = cv_auto_trans (presLangTheory.data_prog_to_d
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_exp_to_display_def
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_prog_to_display_de
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.stack_prog_to_display_d
-to_data_cv	line 1269 is 87 characters
-to_data_cv	line 1270 is 80 characters
+to_data_cv	line 1265 is 87 characters
+to_data_cv	line 1266 is 80 characters
 backend_cv	ML code skipped: val _ = cv_memLib.use_long_names := true;
 backend_cv	ML code skipped: val pre = cv_trans_pre "" $ measure_args [1,1,1,1] collect_c
 backend_cv	ML code skipped: val pre = cv_trans_pre "" do_con_checks_def;
@@ -5185,7 +5185,7 @@ bvi_tmcProof	ML code skipped: >> first_assum $ qspecl_then [‘[exp]’, ‘dec_
 bvi_tmcProof	ML code skipped: >> qmatch_asmsub_rename_tac                ‘evaluate ([body'
 bvi_tmcProof	ML code skipped: Resume evaluate_rewrite_tmc[return]:   gvs [evaluate_def]   
 bvi_tmcProof	ML code skipped: Finalise evaluate_rewrite_tmc;
-bvi_tmcProof	line 1885 is 82 characters
+bvi_tmcProof	line 1886 is 82 characters
 bvl_handleProof	derive evaluate_GENLIST: '++ETA_ss)[TA'
 bvl_handleProof	derive ALOOKUP_MAPi_SWAP: '\\\\ fs [o_DEF'
 bvl_handleProof	derive ALOOKUP_MAPi_APPEND2: '\\\\ fs [o_DEF'
@@ -5321,7 +5321,7 @@ clos_knownProof	ML code skipped: fun trivial x = x               |> concl       
 clos_knownProof	derive val_approx_no_Labels_simp: rule filter/1
 clos_knownProof	line 42 is 80 characters
 clos_knownProof	line 152 is 82 characters
-clos_knownProof	line 1338 is 83 characters
+clos_knownProof	line 1339 is 83 characters
 clos_mtiProof	ML code skipped: val _ = bring_fwd_ctors "closLang" ``:closLang$exp``
 clos_mtiProof	derive no_mti_def: conv ETA_CONV
 clos_mtiProof	derive v_rel_simps: '\\\\ fs [Boolv'
@@ -5875,7 +5875,7 @@ word_instProof	ML code skipped: Resume inst_select_thm[Loop]:   gvs [every_var_d
 word_instProof	ML code skipped: Finalise inst_select_thm;
 word_instProof	line 53 is 154 characters
 word_instProof	line 216 is 155 characters
-word_instProof	line 249 is 145 characters
+word_instProof	line 250 is 145 characters
 word_removeProof	ML code skipped: Resume word_remove_correct[Loop]:   Cases_on `cut_state (nam
 word_removeProof	ML code skipped: Finalise word_remove_correct;
 word_unreachProof	ML code skipped: val s = ``s:('a,'c,'ffi) wordSem$state``
@@ -6025,7 +6025,7 @@ lab_filterProof	ML code skipped: val share_mem_load_filter_correct_tac =   qexis
 lab_filterProof	ML code skipped: val share_mem_store_filter_correct_tac =   qexists `t1 with 
 stackProps	derive case_eq_thms: not a name
 stackProps	line 904 is 80 characters
-stackProps	line 1037 is 81 characters
+stackProps	line 1038 is 81 characters
 stack_removeProof	ML code skipped: val word_shift_def = backend_commonTheory.word_shift_def
 stack_removeProof	Overload num_stubs
 stack_removeProof	ML code skipped: val write_fun2set2 = write_fun2set |> SIMP_RULE std_ss [GSYM

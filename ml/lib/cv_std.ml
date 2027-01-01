@@ -10,7 +10,6 @@ needs "lib/cv_type.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/sptree.ml";;
 needs "lib/sum.ml";;
-needs "lib/term.ml";;
 
 (* of no theory of the port: what it registers is in the scope of every file *)
 let _ = cake_library ();;
@@ -28,12 +27,12 @@ let _ = cake_library ();;
 let cv_map_snd_def,cv_map_snd_ind = define_guess
   `cv_map_snd cv =
      cv_if (cv_ispair cv)
-       (Pair (cv_snd (cv_fst cv)) (cv_map_snd (cv_snd cv)))
-       (Num (&0))`;;
+       (cv_Pair (cv_snd (cv_fst cv)) (cv_map_snd (cv_snd cv)))
+       (cv_Num 0)`;;
 
 let cv_right_depth_def,cv_right_depth_ind = define_guess
-  `(cv_right_depth (Num _) = (0:num)) /\
-   (cv_right_depth (Pair x y) = ((cv_right_depth y + 1):num))`;;
+  `(cv_right_depth (cv_Num _) = (0:num)) /\
+   (cv_right_depth (cv_Pair x y) = ((cv_right_depth y + 1):num))`;;
 
 let from_fmap_def = new_definition
   `from_fmap (f:'a->cv) (m:(num,'a)fmap) =

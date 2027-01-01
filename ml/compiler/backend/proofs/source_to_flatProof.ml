@@ -2362,6 +2362,7 @@ let source_to_flatProof_mem_size_lemma = prove
  (`list_size sz xs < N ==> (MEM x xs ==> sz x < N)`,
   CHEAT_TAC);;
 
+make_size "dec";;
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 let num_bindings_def,num_bindings_ind = define_wf

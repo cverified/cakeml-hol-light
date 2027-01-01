@@ -74,6 +74,7 @@ let bvi_tmcProof_env_rel_def = new_definition
 let no_mutcons_op_def = new_definition
   `no_mutcons_op op <=> (!tag i. ~(op = clos_MemOp (clos_MutCons tag i)))`;;
 
+make_size "bvi_exp";;
 (* the clauses in two quotations: dest is (num option) and num, which one
    quotation cannot typecheck *)
 (* the termination relation that HOL4 gives, with

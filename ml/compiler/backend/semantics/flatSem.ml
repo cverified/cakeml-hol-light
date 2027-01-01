@@ -779,6 +779,10 @@ let flatSem_AppUnit_def = new_definition
   `flatSem_AppUnit x = flat_App backend_common_None (flat_Src ast_Opapp) [x;
   flat_Con backend_common_None NONE []]`;;
 
+make_size "flat_op";;
+make_size "lit";;
+make_size "mlstring";;
+make_size "tra";;
 let flatSem_exp_alt_size_def,flatSem_exp_alt_size_ind = define_rec_clauses
   [`flatSem_exp_alt_size (flat_Raise a0 a1) = 1 + (tra_size a0 +
     flatSem_exp_alt_size a1)`;

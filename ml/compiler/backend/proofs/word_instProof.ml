@@ -216,6 +216,7 @@ let flatten_exp_ok = prove
   CHEAT_TAC);;
 
 (*All ops are 2 args. Technically, we should probably check that Sub has 2 args. However, the semantics already checks that and it will get removed later*)
+make_size "word_exp";;
 (* the termination relation that HOL4 gives is
      MEASURE (word_exp_size ARB)
    which is not one that HOL Light takes here; the one

@@ -13,7 +13,6 @@ needs "basis/Marshalling.ml";;
 needs "basis/fsFFI.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfHeapsBase.ml";;
-needs "compiler/encoders/asm/asmSem.ml";;
 needs "misc/misc.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -628,7 +627,7 @@ let forwardFD_ADELKEY_same = prove
 
 let lineFD_def = new_definition
   `lineFD fs fd = OPTION_BIND (get_file_content fs fd) (\(content,pos).
-     OPTION_IGNORE_BIND (assert (pos < LENGTH content)) (
+     OPTION_IGNORE_BIND (OPTION_GUARD (pos < LENGTH content)) (
      let (l,r) = SPLITP ((=) (CHR 10)) (DROP pos content) in
        SOME (APPEND l "\n")))`;;
 

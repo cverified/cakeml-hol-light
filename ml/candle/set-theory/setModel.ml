@@ -60,8 +60,14 @@ let v_choice_exists = prove
 
 (* HOL4 setModelScript.sml:242-244: ML code, not ported *)
 
+let V_choice_def = new_specification ["V_choice"] v_choice_exists;;
+
+let V_indset_def = new_specification ["V_indset"] (prove
+ (`?i:'a V. (?x:'a V. is_infinite V_mem x) ==> is_infinite V_mem i`,
+  MESON_TAC[]));;
+
 let is_model_V = prove
- (`(?(I':'a) V. is_infinite V_mem I') ==>
+ (`(?(I':'a V). is_infinite V_mem I') ==>
     is_model (V_mem,(V_indset:'a V),V_choice)`,
   CHEAT_TAC);;
 

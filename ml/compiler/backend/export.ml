@@ -190,7 +190,7 @@ let get_sym_label_def = new_definition
 
 let get_sym_labels_def = new_definition
   `get_sym_labels syms =
-     SND (FOLDL get_sym_label (0,[]) syms)`;;
+     SND (FOLDL get_sym_label ((&0),[]) syms)`;;
 
 let emit_symbol_def = new_definition
   `emit_symbol appl (name,label,start',len) =

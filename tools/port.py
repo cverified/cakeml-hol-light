@@ -528,7 +528,7 @@ class Porter:
     self.bound = set()
     self.contys = set()
     # the size functions this file has made (size_prelude)
-    self.sizes_made = set()
+    self.sizes_made = {}
     self._con_ovl = None
     self.conof = {}
     self.iffeq = False
@@ -624,9 +624,10 @@ class Porter:
     what = {'def': 'this is its definition',
             'spec': 'this is what HOL4 knows of it',
             'decl': 'its value is a program that the port leaves out'}
-    self.out.append('\n'.join(fill('(*', (
-      '%s, which %s, is made by ML code of the source; '
-      % (c, 'the next block uses' if b else 'another file uses') + what[kind]).split(), 76)) + ' *)')
+    who = 'the next block uses' if b else 'another file uses'
+    note = ('%s, which %s, is made by ML code of the source; %s'
+            % (c, who, what[kind]))
+    self.out.append('\n'.join(fill('(*', note.split(), 76)) + ' *)')
     if kind == 'def':
       self.out.append('%s new_definition\n  `%s`;;\n' % m.groups())
     else:
@@ -722,8 +723,7 @@ class Porter:
     at = [a for a in at if a != 'simp']
     attrs = ('[' + ','.join(at) + ']') if at else ''
     self.ctx.defining = set()
-    self.ctx.intnums = ('numerals' in
-                        hterm.HOL4NAMES.get((self.thy, nm), {}))
+    self.ctx.intnums = self.ints((self.thy, nm))
     self.ctx.intneg = False
     self.intargs = set()
     self.intresult = False
@@ -1790,8 +1790,11 @@ class Porter:
     if os.path.exists(lp):
       text += '\n' + open(lp).read().rstrip() + '\n'
     # the files that the translation needs
+    # (new_specification is the name of a function of Candle's
+    # kernel as well)
     deps = sorted(set(self.deps) |
-                  self.db.providers(self.thy, strip_ml(text),
+                  self.db.providers(self.thy, re.sub(
+                    r'new_specification \[', '[', strip_ml(text)),
                                     self.bound))
     needs = sorted(set('needs "%s";;' % self.db.mlpath_of(d)
                        for d in deps if d in self.db.thy_of_file))
@@ -2504,6 +2507,13 @@ class Porter:
         # is in the same map: what it means is the accessor
         self.ctx.accessor_names[n] = '%s_%s' % (self.tnm(ty), c)
 
+  def ints(self, key):
+    """are the numerals of a block integers?  2 is that HOL4 says
+       that all of them are, and then no rule about a numeral next to
+       something else has a say"""
+    if 'numerals' in hterm.HOL4NAMES.get(key, {}): return 2
+    return key in overrides.INT_NUMERALS
+
   def size_prelude(self, text):
     """a measure or a theorem that uses the size function of a
        datatype needs it to be there; the port makes the size
@@ -2533,10 +2543,13 @@ class Porter:
       # the size of a type is not that size function
       # (balanced_map's size is balanced_map_size in the port)
       if ty + '_size' in self.constnames: continue
+      if ty + '_size' in self.db.provided: continue
       # and a file says it once: a theorem that uses a size
       # function stands after the one that made it
-      if ty in self.sizes_made: continue
-      self.sizes_made.add(ty)
+      # (a block that is written a second time, because the first
+      # settled something about it, says it again)
+      if self.sizes_made.setdefault(ty, hterm.BLOCK[0]) != hterm.BLOCK[0]:
+        continue
       out += 'make_size "%s";;\n' % ty
     return out
 
@@ -2706,8 +2719,7 @@ class Porter:
                        ' have' % b.name)
       self.out.append(self.at(b, 'the definition'))
       return
-    self.ctx.intnums = (key in overrides.INT_NUMERALS or
-                        'numerals' in hterm.HOL4NAMES.get(key, {}))
+    self.ctx.intnums = self.ints(key)
     self.ctx.intneg = key in overrides.INT_NEG
     self.intargs = (set(overrides.INT_ARGS.get(key, []))
                     | self.int_annotated(body))
@@ -5475,8 +5487,7 @@ class Porter:
           if c in self.ctx.overloaded: conof.setdefault(c, t)
     self.conof_said = {k: v for k, v in conof.items()
                        if not isinstance(v, dict)}
-    self.ctx.intnums = (key in overrides.INT_NUMERALS or
-                        'numerals' in hterm.HOL4NAMES.get(key, {}))
+    self.ctx.intnums = self.ints(key)
     self.ctx.intvars = set(overrides.INT_ARGS.get(key, []))
     self.ctx.reclit = overrides.RECORD_OF.get(key)
     # the record type of a variable of this block, as a definition

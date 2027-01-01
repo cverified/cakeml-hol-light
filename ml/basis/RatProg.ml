@@ -335,7 +335,7 @@ let rat_of_int_MUL_num = prove
   CHEAT_TAC);;
 
 let SGN_ABS = prove
- (`SGN n * abs n = n`,
+ (`int_sgn n * abs n = n`,
   CHEAT_TAC);;
 
 let Int_Num_ABS = prove

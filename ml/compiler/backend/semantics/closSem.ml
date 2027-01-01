@@ -961,6 +961,9 @@ let AppUnit_def = new_definition
   `closSem_AppUnit x = clos_App backend_common_None NONE x [clos_Op
   backend_common_None (clos_BlockOp (clos_Cons 0)) []]`;;
 
+make_size "clos_op";;
+make_size "mlstring";;
+make_size "tra";;
 let exp_alt_size_def,exp_alt_size_ind = define_rec_clauses
   [`closSem_exp_alt_size (clos_Var a0 a1) = 1 + (tra_size a0 + a1)`;
    `closSem_exp_alt_size (clos_If a0 a1 a2 a3) =

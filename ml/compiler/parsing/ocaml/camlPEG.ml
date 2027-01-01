@@ -11,7 +11,6 @@
  *)
 
 needs "basis/pure/mlstring.ml";;
-needs "compiler/encoders/asm/asmSem.ml";;
 needs "compiler/parsing/ocaml/caml_lex.ml";;
 needs "lib/grammar.ml";;
 needs "lib/peg.ml";;
@@ -75,13 +74,13 @@ let camlPEG_tokeq_def = new_definition
 
 let camlPEG_tokSymP_def = new_definition
   `camlPEG_tokSymP P =
-     peg_tok (\t. (OPTION_BIND (destSymbol t) (\s. assert (P s))) = SOME
-       one) camlPEG_mktokLf`;;
+     peg_tok (\t. (OPTION_BIND (destSymbol t) (\s. OPTION_GUARD (P s))) =
+       SOME one) camlPEG_mktokLf`;;
 
 let tokIdP_def = new_definition
   `tokIdP P =
-     peg_tok (\t. (OPTION_BIND (destIdent t) (\s. assert (P s))) = SOME
-       one) camlPEG_mktokLf`;;
+     peg_tok (\t. (OPTION_BIND (destIdent t) (\s. OPTION_GUARD (P s))) =
+       SOME one) camlPEG_mktokLf`;;
 
 let tokPragma_def = new_definition
   `tokPragma =

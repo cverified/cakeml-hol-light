@@ -42,7 +42,7 @@ let comp_exp_def,comp_exp_ind = define_guess
    (comp_exp ctxt (loop_Lookup m) = word_Lookup (Temp m)) /\
    (comp_exp ctxt loop_BaseAddr = word_Lookup CurrHeap) /\
    (comp_exp ctxt loop_TopAddr = word_Op asm_Add [word_Lookup CurrHeap;
-    word_Shift Lsl (word_Lookup HeapLength) (loop_Const (n2w 1))]) /\
+    word_Shift Lsl (word_Lookup HeapLength) (word_Const (n2w 1))]) /\
    (comp_exp ctxt (loop_Load exp) = word_Load (comp_exp ctxt exp)) /\
    (comp_exp ctxt (loop_Shift s exp1 exp2) = word_Shift s (comp_exp ctxt
     exp1) (comp_exp ctxt exp2)) /\

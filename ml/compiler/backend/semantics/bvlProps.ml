@@ -471,6 +471,7 @@ let evaluate_Var_list = prove
             (LENGTH vs = LENGTH l))`,
   CHEAT_TAC);;
 
+make_size "bvl_exp";;
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 (* HOL4 bvlPropsScript.sml:836-840: the tactic that proves the termination *)

@@ -2,7 +2,7 @@
 (*  runtimeFFI: ported from HOL4's
     basis/runtimeFFIScript.sml
     A definition theory, with 4 definitions and 3 theorems.  Needed
-    by CommandLineProof.ml, RuntimeProof.ml and basis_ffi.ml.  *)
+    by RuntimeProof.ml and basis_ffi.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -32,7 +32,7 @@ let runtimeFFI_encode_def = new_definition
   `runtimeFFI_encode = (K (cfFFIType_List []):1->ffi)`;;
 
 let decode_def = new_definition
-  `decode = ((K (SOME one)):ffi->1 option)`;;
+  `runtimeFFI_decode = ((K (SOME one)):ffi->1 option)`;;
 
 (* encode_11[local] *)
 let runtimeFFI_encode_11 = prove
@@ -40,11 +40,11 @@ let runtimeFFI_encode_11 = prove
   CHEAT_TAC);;
 
 let decode_encode = prove
- (`decode (runtimeFFI_encode cls) = SOME cls`,
+ (`runtimeFFI_decode (runtimeFFI_encode cls) = SOME cls`,
   CHEAT_TAC);;
 
 let runtime_ffi_part_def = new_definition
-  `runtime_ffi_part = (runtimeFFI_encode,decode,
+  `runtime_ffi_part = (runtimeFFI_encode,runtimeFFI_decode,
      [((implode "exit"),ffi_exit)])`;;
 
 (* and the interface *)

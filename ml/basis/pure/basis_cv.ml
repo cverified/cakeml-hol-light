@@ -18,7 +18,7 @@ needs "lib/cv_std.ml";;
 let _ = cake_theory "basis_cv"
   ["mlsexp"];;
 
-let _ = do_list hide_constant ["ABS"; "Num"];;
+let _ = do_list hide_constant ["ABS"];;
 
 (* HOL4 basis_cvScript.sml:10: ML code, not ported *)
 
@@ -60,8 +60,7 @@ let Num_ABS = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["ABS";
-   "Num"];;
+  ["ABS"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -22,6 +22,22 @@ let simpleSexp_sexp_INDUCT,simpleSexp_sexp_RECURSION = define_datatype
 hol4_numeral_form "SX_NUM";;
 (* HOL4 simpleSexpScript.sml:23-34: the overload nil, which the port expands *)
 
+let valid_first_symchar_def = new_definition
+  `valid_first_symchar c <=>
+     isGraph c /\ ~(c IN {(CHR 39),(CHR 40),(CHR 41),(CHR 46),(CHR 34)})
+       /\ ~(isDigit c)`;;
+add_simp valid_first_symchar_def;;
+
+let valid_symchar_def = new_definition
+  `valid_symchar c <=> isGraph c /\ ~(c IN {(CHR 39),(CHR 40),(CHR 41)})`;;
+add_simp valid_symchar_def;;
+
+let valid_symbol_def = define_cases
+  `(valid_symbol "" <=> F) /\
+   (valid_symbol (CONS c cs) <=> valid_first_symchar c /\ ALL
+    valid_symchar cs)`;;
+add_simp valid_symbol_def;;
+
 let valid_sexp_def,valid_sexp_ind = define_shaped_rec
   "match"
   `valid_sexp s =

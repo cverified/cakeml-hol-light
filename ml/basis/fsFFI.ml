@@ -14,13 +14,10 @@ needs "basis/Marshalling.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
-needs "compiler/encoders/asm/asmSem.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "fsFFI"
   ["Marshalling"; "cfHeapsBase"; "mlstring"];;
-
-let _ = do_list hide_constant ["decode"];;
 
 
 (* Logical model of filesystem and I/O streams *)
@@ -77,8 +74,8 @@ let nextFD_def = new_definition
 let openFile_def = new_definition
   `openFile fnm fsys md pos =
       let fd = nextFD fsys in
-           OPTION_IGNORE_BIND (assert (fd <= IO_fs_maxFD fsys)) (OPTION_BIND
-             (ALOOKUP (IO_fs_files fsys) fnm) (\iname.
+           OPTION_IGNORE_BIND (OPTION_GUARD (fd <= IO_fs_maxFD fsys))
+             (OPTION_BIND (ALOOKUP (IO_fs_files fsys) fnm) (\iname.
            OPTION_IGNORE_BIND (ALOOKUP (IO_fs_inode_tbl fsys) (File iname))
              (
            SOME (fd,IO_fs_infds_fupd (K (CONS (nextFD fsys,(File
@@ -94,8 +91,8 @@ let openFileFS_def = new_definition
 let openFile_truncate_def = new_definition
   `openFile_truncate fnm fsys md =
      let fd = nextFD fsys in
-         OPTION_IGNORE_BIND (assert (fd <= IO_fs_maxFD fsys)) (OPTION_BIND
-           (ALOOKUP (IO_fs_files fsys) fnm) (\iname.
+         OPTION_IGNORE_BIND (OPTION_GUARD (fd <= IO_fs_maxFD fsys))
+           (OPTION_BIND (ALOOKUP (IO_fs_files fsys) fnm) (\iname.
          OPTION_IGNORE_BIND (ALOOKUP (IO_fs_inode_tbl fsys) (File iname)) (
          SOME (fd,
                            IO_fs_inode_tbl_fupd (AFUPDKEY (File iname)
@@ -118,9 +115,9 @@ let bumpFD_def = new_definition
 let fsFFI_read_def = new_definition
   `fsFFI_read fd fs n =
      OPTION_BIND (ALOOKUP (IO_fs_infds fs) fd) (\(ino,md,off).
-       OPTION_IGNORE_BIND (assert (md = ReadMode)) (OPTION_BIND (ALOOKUP
-         (IO_fs_inode_tbl fs) ino) (\content. OPTION_BIND (LHD (IO_fs_numchars
-         fs)) (\strm.
+       OPTION_IGNORE_BIND (OPTION_GUARD (md = ReadMode)) (OPTION_BIND
+         (ALOOKUP (IO_fs_inode_tbl fs) ino) (\content. OPTION_BIND (LHD
+         (IO_fs_numchars fs)) (\strm.
        let k = MIN n (MIN (LENGTH content - off) (SUC strm)) in
        SOME (TAKE k (DROP off content),bumpFD fd fs k)))))`;;
 
@@ -142,10 +139,10 @@ let fsupdate_def = new_definition
 let fsFFI_write_def = new_definition
   `fsFFI_write fd n chars fs =
      OPTION_BIND (ALOOKUP (IO_fs_infds fs) fd) (\(ino,md,off).
-       OPTION_IGNORE_BIND (assert (md = WriteMode)) (OPTION_BIND (ALOOKUP
-         (IO_fs_inode_tbl fs) ino) (\content.
-       OPTION_IGNORE_BIND (assert (n <= LENGTH chars)) (
-       OPTION_IGNORE_BIND (assert (~(IO_fs_numchars fs = LNIL)))
+       OPTION_IGNORE_BIND (OPTION_GUARD (md = WriteMode)) (OPTION_BIND
+         (ALOOKUP (IO_fs_inode_tbl fs) ino) (\content.
+       OPTION_IGNORE_BIND (OPTION_GUARD (n <= LENGTH chars)) (
+       OPTION_IGNORE_BIND (OPTION_GUARD (~(IO_fs_numchars fs = LNIL)))
          (OPTION_BIND (LHD (IO_fs_numchars fs)) (\strm.
        let k = MIN n strm in
          // an unspecified error occurred
@@ -159,7 +156,8 @@ let fsFFI_write_def = new_definition
 let closeFD_def = new_definition
   `closeFD fd fsys =
      OPTION_BIND (ALOOKUP (IO_fs_infds fsys) fd) (\(fnm,md,off).
-        OPTION_IGNORE_BIND (assert ((\inode. ?fnm. inode = File fnm) fnm)) (
+        OPTION_IGNORE_BIND (OPTION_GUARD ((\inode. ?fnm. inode = File fnm)
+          fnm)) (
         SOME (one,IO_fs_infds_fupd (K (ADELKEY fd (IO_fs_infds fsys)))
           fsys)))`;;
 
@@ -185,13 +183,13 @@ let getNullTermStr_def = new_definition
 *  write its file descriptor index in the second byte *)
 let ffi_open_in_def = new_definition
   `ffi_open_in (conf:word8 list) bytes fs = OPTION_CHOICE (
-       OPTION_IGNORE_BIND (assert (9 <= LENGTH bytes)) (OPTION_BIND
+       OPTION_IGNORE_BIND (OPTION_GUARD (9 <= LENGTH bytes)) (OPTION_BIND
          (getNullTermStr conf) (\fname. OPTION_BIND (openFile (implode fname)
          fs ReadMode 0) (\(fd,fs').
        SOME (FFIreturn (APPEND (CONS (n2w 0) (n2w8 fd)) (DROP 9 bytes))
          fs')))))
      (
-       OPTION_IGNORE_BIND (assert (0 < LENGTH bytes)) (
+       OPTION_IGNORE_BIND (OPTION_GUARD (0 < LENGTH bytes)) (
        SOME (FFIreturn (LUPDATE (n2w 1) 0 bytes) fs)))`;;
 
 (* HOL4 fsFFIScript.sml:205-208: code that the source has in a comment *)
@@ -202,14 +200,14 @@ let ffi_open_in_def = new_definition
 * TODO: It is created if it does not already exists.*)
 let ffi_open_out_def = new_definition
   `ffi_open_out (conf:word8 list) bytes fs = OPTION_CHOICE (
-       OPTION_IGNORE_BIND (assert (9 <= LENGTH bytes)) (OPTION_BIND
+       OPTION_IGNORE_BIND (OPTION_GUARD (9 <= LENGTH bytes)) (OPTION_BIND
          (getNullTermStr conf) (\fname. OPTION_BIND (openFile_truncate (implode
          fname) fs WriteMode) (\(fd,fs').
-       OPTION_IGNORE_BIND (assert (fd <= 255)) (
+       OPTION_IGNORE_BIND (OPTION_GUARD (fd <= 255)) (
        SOME (FFIreturn (APPEND (CONS (n2w 0) (n2w8 fd)) (DROP 9 bytes))
          fs'))))))
      (
-       OPTION_IGNORE_BIND (assert (0 < LENGTH bytes)) (
+       OPTION_IGNORE_BIND (OPTION_GUARD (0 < LENGTH bytes)) (
        SOME (FFIreturn (LUPDATE (n2w 1) 0 bytes) fs)))`;;
 
 (*
@@ -222,9 +220,9 @@ let ffi_read_def = new_definition
      // the buffer contains at least the number of requested bytes
      match bytes with (CONS n1 (CONS n0 (CONS pad1 (CONS pad2 tll)))) ->
        OPTION_CHOICE (
-              OPTION_IGNORE_BIND (assert (LENGTH conf = 8)) (
-              OPTION_IGNORE_BIND (assert (LENGTH tll >= w22n [n1; n0]))
-                (OPTION_BIND (fsFFI_read (w82n conf) fs (w22n [n1; n0]))
+              OPTION_IGNORE_BIND (OPTION_GUARD (LENGTH conf = 8)) (
+              OPTION_IGNORE_BIND (OPTION_GUARD (LENGTH tll >= w22n [n1;
+                n0])) (OPTION_BIND (fsFFI_read (w82n conf) fs (w22n [n1; n0]))
                 (\(l,fs').
               // return ok code and list of chars
               // *  the end of the array may remain unchanged
@@ -249,9 +247,9 @@ let ffi_write_def = new_definition
      match bytes with (CONS n1 (CONS n0 (CONS off1 (CONS off0 tll)))) ->
        OPTION_CHOICE (OPTION_IGNORE_BIND
              // the buffer contains at least the number of requested bytes
-             (assert (LENGTH conf = 8)) (
-             OPTION_IGNORE_BIND (assert (LENGTH tll >= w22n [off1; off0]))
-               (OPTION_BIND (fsFFI_write (w82n conf) (w22n [n1; n0])
+             (OPTION_GUARD (LENGTH conf = 8)) (
+             OPTION_IGNORE_BIND (OPTION_GUARD (LENGTH tll >= w22n [off1;
+               off0])) (OPTION_BIND (fsFFI_write (w82n conf) (w22n [n1; n0])
                               (MAP (CHR o w2n) (DROP (w22n [off1; off0])
                                 tll)) fs) (\(nw,fs').
              // return ok code and number of bytes written
@@ -263,8 +261,8 @@ let ffi_write_def = new_definition
 (* closes a file given its descriptor index *)
 let ffi_close_def = new_definition
   `ffi_close (conf:word8 list) (bytes:word8 list) fs =
-       OPTION_IGNORE_BIND (assert (LENGTH bytes >= 1)) (
-       OPTION_IGNORE_BIND (assert (LENGTH conf = 8)) (OPTION_CHOICE
+       OPTION_IGNORE_BIND (OPTION_GUARD (LENGTH bytes >= 1)) (
+       OPTION_IGNORE_BIND (OPTION_GUARD (LENGTH conf = 8)) (OPTION_CHOICE
          (OPTION_BIND (closeFD (w82n conf) fs) (\(_,fs').
          SOME (FFIreturn (LUPDATE (n2w 0) 0 bytes) fs')))
        (SOME (FFIreturn (LUPDATE (n2w 1) 0 bytes) fs))))`;;
@@ -346,18 +344,17 @@ let fsFFI_encode_decode_exists = prove
 
 (* HOL4 fsFFIScript.sml:395-400: ML code, not ported *)
 
+let fsFFI_decode_encode = new_specification ["fsFFI_decode"]
+  fsFFI_encode_decode_exists;;
+
 let fs_ffi_part_def = new_definition
   `fs_ffi_part =
-     (fsFFI_encode,decode,
+     (fsFFI_encode,fsFFI_decode,
        [((implode "open_in"),ffi_open_in);
         ((implode "open_out"),ffi_open_out);
         ((implode "read"),ffi_read);
         ((implode "write"),ffi_write);
         ((implode "close"),ffi_close)])`;;
-
-(* and the names it reads as variables are constants again *)
-let _ = do_list unhide_constant
-  ["decode"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

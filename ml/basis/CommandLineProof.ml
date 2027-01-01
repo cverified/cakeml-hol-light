@@ -14,7 +14,6 @@ needs "basis/CommandLineProg.ml";;
 needs "basis/Word8ArrayProof.ml";;
 needs "basis/clFFI.ml";;
 needs "basis/pure/mlstring.ml";;
-needs "basis/runtimeFFI.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
@@ -47,7 +46,7 @@ let COMMANDLINE_def = new_definition
 (* HOL4 CommandLineProofScript.sml:31-33: HOL4 computes this statement *)
 let COMMANDLINE_precond = prove
  (`wfcl (cl:mlstring list) ==> COMMANDLINE cl (cfHeapsBase_FFI_part
-  (clFFI_encode cl) (mk_ffi_next (clFFI_encode,decode,[(implode
+  (clFFI_encode cl) (mk_ffi_next (clFFI_encode,clFFI_decode,[(implode
   "get_arg_count",ffi_get_arg_count); (implode
   "get_arg_length",ffi_get_arg_length); (implode "get_arg",ffi_get_arg)]))
   [implode "get_arg_count"; implode "get_arg_length"; implode "get_arg"]

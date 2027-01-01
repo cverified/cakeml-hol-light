@@ -258,3 +258,9 @@ let DIV_LT_dimword = prove
   ARITH_TAC);;
 
 cake_term_lemmas := DIV_LT_dimword :: (!cake_term_lemmas);;
+
+let concat_word_list = new_recursive_definition list_RECURSION
+  `(concat_word_list ([]:((A)word)list) = (word 0:(B)word)) /\
+   (concat_word_list (CONS h t) =
+      word_or (word_zx h)
+              (word_shl (concat_word_list t) (dimindex(:A))))`;;

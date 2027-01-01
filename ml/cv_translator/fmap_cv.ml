@@ -10,7 +10,6 @@
 *)
 
 needs "basis/pure/mllist.ml";;
-needs "candle/prover/compute/compute_exec.ml";;
 needs "lib/cv_std.ml";;
 needs "lib/cv_type.ml";;
 needs "lib/sorting.ml";;
