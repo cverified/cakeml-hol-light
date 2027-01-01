@@ -5214,6 +5214,8 @@ THM_PATCH = {
   ('ml_hol_kernel_funsProg', 'constants_eq'): [
     ("1_CASE u get_the_term_constants",
      "(\\(u:1). get_the_term_constants) u")],
+  ('compute_evalProof', 'compute_eval_thm'): [
+    ("!ck eqs cvs s res s' tm.", "!ck eqs cvs s res (s':hol_refs) tm.")],
   ('compute_evalProof', 'compute_eval_value'): [
     ("!ck ceqs cvs s xs s'.", "!ck ceqs cvs s xs (s':hol_refs).")],
   ('compute_execProof', 'exec_thm'): [

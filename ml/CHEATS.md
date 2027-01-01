@@ -634,10 +634,7 @@ Why they are assumed:
 | `eq_explode_ind` | `` | induction: NO_TAC |
 | `word_mem_eq_ind` | `` | induction: NO_TAC |
 | `eval_exp_ind` | `` | induction: MATCH_MP_TAC: No match |
-| `word_heap_parts` | `compiler/backend/proofs/data_to_word_gcProof.ml` | free: word_heap:(?1655030)word->((?1655018,?1655019)heap_ele |
-| `muttag_header` | `compiler/backend/proofs/data_to_word_gcProof.ml` | free: thunk_tag_to_bits:thunk_mode->(?1655824)word |
 | `data_to_word_gcProof_stack_rel_ind` | `` | induction: NO_TAC |
-| `data_to_word_gcProof_state_rel` | `compiler/backend/proofs/data_to_word_gcProof.ml` | free: memory_rel:data_to_word_config->bool->num->((dataSem_v |
 | `IS_SPARSE_SUBLIST_ind` | `` | induction: NO_TAC |
 | `colouring_ok_ind` | `` | induction: NO_TAC |
 | `flatProps_set_globals` | `compiler/backend/semantics/flatProps.ml` | termination (CHEAT_TAC) |
@@ -677,7 +674,6 @@ Why they are assumed:
 | `convert_t_ind` | `` | induction: ACCEPT_TAC |
 | `leftmost_ind` | `` | induction: NO_TAC |
 | `left_insert_ind` | `` | induction: NO_TAC |
-| `clos_to_bvlProof_syntax_oracle_ok` | `compiler/backend/proofs/clos_to_bvlProof.ml` | free: known_co:(clos_known_config)option->(num->((val_approx |
 | `complex_get_code_labels_ind` | `compiler/backend/proofs/stack_to_labProof.ml` | induction: NO_TAC |
 
 637 definitions.
