@@ -109,8 +109,20 @@ let update_hash_tab_32_def = new_definition
 
 (* HOL4 monadic_enc32Script.sml:46: ML code, not ported *)
 
-(* HOL4 monadic_enc32Script.sml:48-49: a theorem that HOL4 states as the
-   value of an ML expression: hash_tab_32_accessor *)
+(* HOL4 monadic_enc32Script.sml:48-49: HOL4 computes this statement *)
+let hash_tab_32_accessor = prove
+ (`get_hash_tab_32 = (\(state:enc_state_32). (M_success
+  (enc_state_32_hash_tab_32 state),state)) /\ (!(x:((32 asm#(8 word) list)
+  list) list). set_hash_tab_32 x = (\(state:enc_state_32). (M_success
+  one,enc_state_32_hash_tab_32_fupd (K x) state))) /\ hash_tab_32_length =
+  Marray_length (\(state:enc_state_32). enc_state_32_hash_tab_32 state)
+  /\ hash_tab_32_sub = Marray_sub (\(state:enc_state_32).
+  enc_state_32_hash_tab_32 state) monadic_enc32_Subscript
+  /\ update_hash_tab_32 = Marray_update (\(state:enc_state_32).
+  enc_state_32_hash_tab_32 state) (\(x:((32 asm#(8 word) list) list) list)
+  (state:enc_state_32). enc_state_32_hash_tab_32_fupd (K x) state)
+  monadic_enc32_Subscript`,
+  CHEAT_TAC);;
 
 let lookup_ins_table_32_def = new_definition
   `lookup_ins_table_32 enc n a =
@@ -162,8 +174,9 @@ let ienc_state_32_FIELDS = define_record "ienc_state_32"
   ["hash_tab_32","num#(32 asm#word8 list) list"];;
 let run_ienc_state_32_def = new_definition
   `run_ienc_state_32 x state =
-     run x (mk_enc_state_32 (REPLICATE (FST (ienc_state_32_hash_tab_32
-       state)) (SND (ienc_state_32_hash_tab_32 state))))`;;
+     ml_monadBase_run x (mk_enc_state_32 (REPLICATE (FST
+       (ienc_state_32_hash_tab_32 state)) (SND (ienc_state_32_hash_tab_32
+       state))))`;;
 
 
 let enc_secs_32_aux_def = new_definition

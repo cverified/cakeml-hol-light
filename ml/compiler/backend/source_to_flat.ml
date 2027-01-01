@@ -2,8 +2,7 @@
 (*  source_to_flat: ported from HOL4's
     compiler/backend/source_to_flatScript.sml
     A definition theory, with 31 definitions, 6 datatypes and 8
-    theorems.  Needed by backend.ml, backendProof.ml, presLang.ml,
-    source_to_flatProof.ml, to_data_cv.ml and to_flatProg.ml.  *)
+    theorems.  Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*

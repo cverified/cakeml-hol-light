@@ -2,7 +2,7 @@
 (*  presLang: ported from HOL4's
     compiler/backend/presLangScript.sml
     A definition theory, with 91 definitions, 1 datatype and 15
-    theorems.  Needed by 10 files of the port.  *)
+    theorems.  Needed by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*

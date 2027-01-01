@@ -12,6 +12,13 @@
   connection between the generated code and the input HOL functions.
 *)
 
+needs "basis/CharProg.ml";;
+needs "basis/DoubleProg.ml";;
+needs "basis/IntProg.ml";;
+needs "basis/MapProg.ml";;
+needs "basis/PrettyPrinterProg.ml";;
+needs "basis/SetProg.ml";;
+needs "basis/TextIOProg.ml";;
 needs "basis/basisProg.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/ml_kernel/runtime_check.ml";;
@@ -23,19 +30,25 @@ needs "candle/standard/syntax/holAxiomsSyntax.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "characteristic/cf.ml";;
+needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfStore.ml";;
+needs "compiler/backend/clos_call.ml";;
 needs "lib/patternMatches.ml";;
+needs "lib/peg.ml";;
 needs "lib/set_sep.ml";;
 needs "lib/ternaryComparisons.ml";;
+needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
+needs "semantics/namespace.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "semantics/typeSystem.ml";;
 needs "translator/ml_pmatch.ml";;
 needs "translator/ml_prog.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/monadic/ml_monad_translator.ml";;
+needs "translator/monadic/ml_monad_translatorBase.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -232,8 +245,23 @@ let type_compare_def,type_compare_ind = define_guess
    as the value of an ML expression: type_cmp_thm *)
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:295: ML code, not ported *)
-(* HOL4 ml_hol_kernel_funsProgScript.sml:296-298: a theorem that HOL4 states
-   as the value of an ML expression: type_cmp_ind *)
+(* HOL4 ml_hol_kernel_funsProgScript.sml:296-298: HOL4 computes this
+   statement *)
+(* type_cmp_ind *)
+let ml_hol_kernel_funsProg_type_cmp_ind = prove
+ (`!(P0:type->type->bool) (P1:type list->type list->bool). (!(t1:type)
+  (t2:type). (!(v2:type) (v11:type) (x1':mlstring) (a1:type list)
+  (x2':mlstring) (a2:type list). (t1,t2) = (v2,v11) /\ v2 = holSyntax_Tyapp
+  x1' a1 /\ v11 = holSyntax_Tyapp x2' a2 /\ mlstring_compare x1' x2' = EQUAL
+  ==> P1 a1 a2) ==> P0 t1 t2) /\ (!(ts1:type list) (ts2:type list). (!(v:type
+  list) (v1:type list) (t1:type) (ts1':type list) (t2':type) (ts2':type
+  list). (ts1,ts2) = (v,v1) /\ v = CONS t1 ts1' /\ v1 = CONS t2' ts2'
+  /\ type_cmp t1 t2' = EQUAL ==> P1 ts1' ts2') /\ (!(v:type list) (v1:type
+  list) (t1:type) (ts1':type list) (t2':type) (ts2':type list). (ts1,ts2) =
+  (v,v1) /\ v = CONS t1 ts1' /\ v1 = CONS t2' ts2' ==> P0 t1 t2') ==> P1 ts1
+  ts2) ==> (!(v01:type) (v11:type). P0 v01 v11) /\ (!(v0:type list) (v1:type
+  list). P1 v0 v1)`,
+  CHEAT_TAC);;
 
 let term_compare_def,term_compare_ind = define_guess
   `term_compare t1 t2 =
@@ -289,8 +317,27 @@ let ml_hol_kernel_funsProg_term_cmp_thm = prove
   CHEAT_TAC);;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:349: ML code, not ported *)
-(* HOL4 ml_hol_kernel_funsProgScript.sml:350-352: a theorem that HOL4 states
-   as the value of an ML expression: term_cmp_ind *)
+(* HOL4 ml_hol_kernel_funsProgScript.sml:350-352: HOL4 computes this
+   statement *)
+(* term_cmp_ind *)
+let ml_hol_kernel_funsProg_term_cmp_ind = prove
+ (`!(P:holSyntax_term->holSyntax_term->bool). (!(t1:holSyntax_term)
+  (t2:holSyntax_term). (!(v:holSyntax_term) (v1:holSyntax_term)
+  (s1':holSyntax_term) (t1':holSyntax_term) (s2':holSyntax_term)
+  (t2':holSyntax_term). (t1,t2) = (v,v1) /\ v = holSyntax_Abs s1' t1' /\ v1 =
+  holSyntax_Abs s2' t2' /\ term_cmp s1' s2' = EQUAL ==> P t1' t2')
+  /\ (!(v:holSyntax_term) (v1:holSyntax_term) (s1':holSyntax_term)
+  (t1':holSyntax_term) (s2':holSyntax_term) (t2':holSyntax_term). (t1,t2) =
+  (v,v1) /\ v = holSyntax_Abs s1' t1' /\ v1 = holSyntax_Abs s2' t2' ==> P s1'
+  s2') /\ (!(v:holSyntax_term) (v1:holSyntax_term) (s1:holSyntax_term)
+  (t1':holSyntax_term) (s2:holSyntax_term) (t2':holSyntax_term). (t1,t2) =
+  (v,v1) /\ v = holSyntax_Comb s1 t1' /\ v1 = holSyntax_Comb s2 t2'
+  /\ term_cmp s1 s2 = EQUAL ==> P t1' t2') /\ (!(v:holSyntax_term)
+  (v1:holSyntax_term) (s1:holSyntax_term) (t1':holSyntax_term)
+  (s2:holSyntax_term) (t2':holSyntax_term). (t1,t2) = (v,v1) /\ v =
+  holSyntax_Comb s1 t1' /\ v1 = holSyntax_Comb s2 t2' ==> P s1 s2) ==> P t1
+  t2) ==> (!(v:holSyntax_term) (v1:holSyntax_term). P v v1)`,
+  CHEAT_TAC);;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:354-359: ML code, not ported *)
 
@@ -350,7 +397,7 @@ let add_constants_alt = prove
 
 let call_new_type_def = new_definition
   `call_new_type ((n:mlstring),(arity:int)) =
-     if (&0) <= arity then new_type (n,cfFFIType_Num (abs arity))
+     if (&0) <= arity then new_type (n,num_of_int (abs arity))
      else raise_Failure (implode "negative arity")`;;
 add_simp call_new_type_def;;
 
@@ -387,10 +434,411 @@ add_simp call_new_type_def;;
 (* workaround contamination of translator's guts by DoubleProg.abs *)
 (* HOL4 ml_hol_kernel_funsProgScript.sml:501: the overload abs_v, which the
    port expands *)
-(* HOL4 ml_hol_kernel_funsProgScript.sml:502: a theorem that HOL4 states as
-   the value of an ML expression: abs_v_def *)
-(* HOL4 ml_hol_kernel_funsProgScript.sml:503: a theorem that HOL4 states as
-   the value of an ML expression: abs_v_thm *)
+(* abs_1_v, which the next block uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let abs_1_v_def = new_specification ["abs_1_v"] (prove
+ (`?(abs_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_111, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_111_def = new_specification
+  ["ml_hol_kernel_funsProg_env_111"] (prove
+ (`?(ml_hol_kernel_funsProg_env_111':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_108, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_108_def = new_specification
+  ["ml_hol_kernel_funsProg_env_108"] (prove
+ (`?(ml_hol_kernel_funsProg_env_108':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_105, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_105_def = new_specification
+  ["ml_hol_kernel_funsProg_env_105"] (prove
+ (`?(ml_hol_kernel_funsProg_env_105':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_104, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_104_def = new_specification
+  ["ml_hol_kernel_funsProg_env_104"] (prove
+ (`?(ml_hol_kernel_funsProg_env_104':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_103, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_103_def = new_specification
+  ["ml_hol_kernel_funsProg_env_103"] (prove
+ (`?(ml_hol_kernel_funsProg_env_103':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_98, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_98_def = new_specification
+  ["ml_hol_kernel_funsProg_env_98"] (prove
+ (`?(ml_hol_kernel_funsProg_env_98':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_96, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_96_def = new_specification
+  ["ml_hol_kernel_funsProg_env_96"] (prove
+ (`?(ml_hol_kernel_funsProg_env_96':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_95, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_95_def = new_specification
+  ["ml_hol_kernel_funsProg_env_95"] (prove
+ (`?(ml_hol_kernel_funsProg_env_95':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_92, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_92_def = new_specification
+  ["ml_hol_kernel_funsProg_env_92"] (prove
+ (`?(ml_hol_kernel_funsProg_env_92':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_88, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_88_def = new_specification
+  ["ml_hol_kernel_funsProg_env_88"] (prove
+ (`?(ml_hol_kernel_funsProg_env_88':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_81, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_81_def = new_specification
+  ["ml_hol_kernel_funsProg_env_81"] (prove
+ (`?(ml_hol_kernel_funsProg_env_81':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_69, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_69_def = new_specification
+  ["ml_hol_kernel_funsProg_env_69"] (prove
+ (`?(ml_hol_kernel_funsProg_env_69':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_57, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_57_def = new_specification
+  ["ml_hol_kernel_funsProg_env_57"] (prove
+ (`?(ml_hol_kernel_funsProg_env_57':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_54, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_54_def = new_specification
+  ["ml_hol_kernel_funsProg_env_54"] (prove
+ (`?(ml_hol_kernel_funsProg_env_54':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_53, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_53_def = new_specification
+  ["ml_hol_kernel_funsProg_env_53"] (prove
+ (`?(ml_hol_kernel_funsProg_env_53':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_46, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_46_def = new_specification
+  ["ml_hol_kernel_funsProg_env_46"] (prove
+ (`?(ml_hol_kernel_funsProg_env_46':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_39, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_39_def = new_specification
+  ["ml_hol_kernel_funsProg_env_39"] (prove
+ (`?(ml_hol_kernel_funsProg_env_39':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_34, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_34_def = new_specification
+  ["ml_hol_kernel_funsProg_env_34"] (prove
+ (`?(ml_hol_kernel_funsProg_env_34':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_31, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_31_def = new_specification
+  ["ml_hol_kernel_funsProg_env_31"] (prove
+ (`?(ml_hol_kernel_funsProg_env_31':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_30, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_30_def = new_specification
+  ["ml_hol_kernel_funsProg_env_30"] (prove
+ (`?(ml_hol_kernel_funsProg_env_30':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_28, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_28_def = new_specification
+  ["ml_hol_kernel_funsProg_env_28"] (prove
+ (`?(ml_hol_kernel_funsProg_env_28':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_25, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_25_def = new_specification
+  ["ml_hol_kernel_funsProg_env_25"] (prove
+ (`?(ml_hol_kernel_funsProg_env_25':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ml_hol_kernel_funsProg_env_4, which the next block uses, is made by ML
+   code of the source; its value is a program that the port leaves out *)
+let ml_hol_kernel_funsProg_env_4_def = new_specification
+  ["ml_hol_kernel_funsProg_env_4"] (prove
+ (`?(ml_hol_kernel_funsProg_env_4':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* HOL4 ml_hol_kernel_funsProgScript.sml:502: HOL4 computes this statement *)
+let abs_v_def = prove
+ (`abs_1_v = semanticPrimitives_Closure (merge_env
+  ml_hol_kernel_funsProg_env_111 (merge_env ml_hol_kernel_funsProg_env_108
+  (merge_env ml_hol_kernel_funsProg_env_105 (merge_env
+  ml_hol_kernel_funsProg_env_104 (merge_env ml_hol_kernel_funsProg_env_103
+  (merge_env ml_hol_kernel_funsProg_env_98 (merge_env
+  ml_hol_kernel_funsProg_env_96 (merge_env ml_hol_kernel_funsProg_env_95
+  (merge_env ml_hol_kernel_funsProg_env_92 (merge_env
+  ml_hol_kernel_funsProg_env_88 (merge_env ml_hol_kernel_funsProg_env_81
+  (merge_env ml_hol_kernel_funsProg_env_69 (merge_env
+  ml_hol_kernel_funsProg_env_57 (merge_env ml_hol_kernel_funsProg_env_54
+  (merge_env ml_hol_kernel_funsProg_env_53 (merge_env
+  ml_hol_kernel_funsProg_env_46 (merge_env ml_hol_kernel_funsProg_env_39
+  (merge_env ml_hol_kernel_funsProg_env_34 (merge_env
+  ml_hol_kernel_funsProg_env_31 (merge_env ml_hol_kernel_funsProg_env_30
+  (merge_env ml_hol_kernel_funsProg_env_28 (merge_env
+  ml_hol_kernel_funsProg_env_25 (merge_env ml_prog_empty_env (merge_env
+  ml_hol_kernel_funsProg_env_4 init_env)))))))))))))))))))))))) (implode
+  "v48") (ast_Fun (implode "v49") (ast_Mat (ast_Var (Short (implode "v49")))
+  [(ast_Pcon (SOME (Short (implode "Sequent"))) (MAP ast_Pvar [implode "v47";
+  implode "v46"]),ast_Let NONE (ast_Mat (ast_Var (Short (implode "v48")))
+  [(ast_Pcon (SOME (Short (implode "Var"))) (MAP ast_Pvar [implode "v2";
+  implode "v1"]),ast_Con NONE []); (ast_Pcon (SOME (Short (implode "Const")))
+  (MAP ast_Pvar [implode "v4"; implode "v3"]),ast_Con NONE []); (ast_Pcon
+  (SOME (Short (implode "Comb"))) (MAP ast_Pvar [implode "v6"; implode
+  "v5"]),ast_Con NONE []); (ast_Pcon (SOME (Short (implode "Abs"))) (MAP
+  ast_Pvar [implode "v8"; implode "v7"]),ast_Con NONE [])]) (ast_Mat (ast_Con
+  NONE [ast_Var (Short (implode "v48")); ast_Var (Short (implode "v46"))])
+  [(ast_Pcon NONE [ast_Pcon (SOME (Short (implode "Var"))) [ast_Pvar (implode
+  "v35"); ast_Pvar (implode "v33")]; ast_Pcon (SOME (Short (implode "Comb")))
+  [ast_Pcon (SOME (Short (implode "Comb"))) [ast_Pcon (SOME (Short (implode
+  "Const"))) [ast_Plit (ast_StrLit (implode "=")); ast_Pvar (implode "v31")];
+  ast_Pvar (implode "v29")]; ast_Pvar (implode "v28")]],ast_If (ast_App
+  ast_Opapp [ast_App ast_Opapp [ast_Var (Long (implode "List") (Short
+  (implode "exists"))); ast_App ast_Opapp [ast_Var (Short (implode
+  "vfree_in_aux")); ast_Var (Short (implode "v48"))]]; ast_Var (Short
+  (implode "v47"))]) (ast_Raise (ast_Con (SOME (Short (implode "Failure")))
+  [ast_Lit (ast_StrLit (implode "ABS: variable is free in assumptions"))]))
+  (ast_Let (SOME (implode "v27")) (ast_App ast_Opapp [ast_App ast_Opapp
+  [ast_Var (Short (implode "safe_mk_eq")); ast_Con (SOME (Short (implode
+  "Abs"))) [ast_Var (Short (implode "v48")); ast_Var (Short (implode
+  "v29"))]]; ast_Con (SOME (Short (implode "Abs"))) [ast_Var (Short (implode
+  "v48")); ast_Var (Short (implode "v28"))]]) (ast_Con (SOME (Short (implode
+  "Sequent"))) [ast_Var (Short (implode "v47")); ast_Var (Short (implode
+  "v27"))]))); (ast_Pcon NONE [ast_Pvar (implode "v44"); ast_Pvar (implode
+  "v43")],ast_Raise (ast_Con (SOME (Short (implode "Failure"))) [ast_Lit
+  (ast_StrLit (implode "ABS: not an equation"))]))]))]))`,
+  CHEAT_TAC);;
+(* init_type_constants_refs, which the next block uses, is made by ML code
+   of the source; this is its definition *)
+let init_type_constants_refs_def = new_definition
+  `init_type_constants_refs = []`;;
+
+(* the_type_constants, which the next block uses, is made by ML code of the
+   source; this is its definition *)
+let the_type_constants_def = new_definition
+  `the_type_constants = semanticPrimitives_Loc T (LENGTH exp_for_dec_enc_refs
+  + LENGTH padlen_dec_refs + LENGTH maxsmall_dec_refs + LENGTH pp_fun_refs +
+  LENGTH some_chars_vector_refs + LENGTH MapProg_ratio_refs + LENGTH
+  MapProg_delta_refs + LENGTH empty_refs + LENGTH SetProg_ratio_refs + LENGTH
+  SetProg_delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
+  maxulp_refs + LENGTH twicemaxulp_refs + LENGTH posinf64_refs + LENGTH
+  neginf64_refs + LENGTH posmin64_refs + LENGTH poszero64_refs + 1 + LENGTH
+  stdout_refs + LENGTH stderr_refs + LENGTH raw_stdin_refs + LENGTH
+  init_type_constants_refs)`;;
+
+(* TYPE_TYPE, which the next block uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let TYPE_TYPE_def = new_specification ["TYPE_TYPE"] (prove
+ (`?(TYPE_TYPE':type->semanticPrimitives_v->bool). (!(x_3_x2_1_:mlstring)
+  (x_2_x2_2_:type list) (v:semanticPrimitives_v). TYPE_TYPE' (holSyntax_Tyapp
+  x_3_x2_1_ x_2_x2_2_) v <=> (?(v2_1:semanticPrimitives_v)
+  (v2_2:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME (TypeStamp
+  (implode "Tyapp") 21)) [v2_1; v2_2] /\ STRING_TYPE x_3_x2_1_ v2_1
+  /\ LIST_TYPE TYPE_TYPE' x_2_x2_2_ v2_2)) /\ (!(x_1_x1_1_:mlstring)
+  (v:semanticPrimitives_v). TYPE_TYPE' (holSyntax_Tyvar x_1_x1_1_) v <=>
+  (?(v1_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME (TypeStamp
+  (implode "Tyvar") 21)) [v1_1] /\ STRING_TYPE x_1_x1_1_ v1_1))`,
+  CHEAT_TAC));;
+
+(* init_term_constants_refs, which the next block uses, is made by ML code
+   of the source; this is its definition *)
+let init_term_constants_refs_def = new_definition
+  `init_term_constants_refs = []`;;
+
+(* the_term_constants, which the next block uses, is made by ML code of the
+   source; this is its definition *)
+let the_term_constants_def = new_definition
+  `the_term_constants = semanticPrimitives_Loc T (LENGTH exp_for_dec_enc_refs
+  + LENGTH padlen_dec_refs + LENGTH maxsmall_dec_refs + LENGTH pp_fun_refs +
+  LENGTH some_chars_vector_refs + LENGTH MapProg_ratio_refs + LENGTH
+  MapProg_delta_refs + LENGTH empty_refs + LENGTH SetProg_ratio_refs + LENGTH
+  SetProg_delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
+  maxulp_refs + LENGTH twicemaxulp_refs + LENGTH posinf64_refs + LENGTH
+  neginf64_refs + LENGTH posmin64_refs + LENGTH poszero64_refs + 1 + LENGTH
+  stdout_refs + LENGTH stderr_refs + LENGTH raw_stdin_refs + LENGTH
+  init_type_constants_refs + 1 + LENGTH init_term_constants_refs)`;;
+
+(* TERM_TYPE, which the next block uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let TERM_TYPE_def = new_specification ["TERM_TYPE"] (prove
+ (`?(TERM_TYPE':holSyntax_term->semanticPrimitives_v->bool).
+  (!(x_8_x4_1_:holSyntax_term) (x_7_x4_2_:holSyntax_term)
+  (v:semanticPrimitives_v). TERM_TYPE' (holSyntax_Abs x_8_x4_1_ x_7_x4_2_) v
+  <=> (?(v4_1:semanticPrimitives_v) (v4_2:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Abs") 22)) [v4_1; v4_2]
+  /\ TERM_TYPE' x_8_x4_1_ v4_1 /\ TERM_TYPE' x_7_x4_2_ v4_2))
+  /\ (!(x_6_x3_1_:holSyntax_term) (x_5_x3_2_:holSyntax_term)
+  (v:semanticPrimitives_v). TERM_TYPE' (holSyntax_Comb x_6_x3_1_ x_5_x3_2_) v
+  <=> (?(v3_1:semanticPrimitives_v) (v3_2:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Comb") 22)) [v3_1; v3_2]
+  /\ TERM_TYPE' x_6_x3_1_ v3_1 /\ TERM_TYPE' x_5_x3_2_ v3_2))
+  /\ (!(x_4_x2_1_:mlstring) (x_3_x2_2_:type) (v:semanticPrimitives_v).
+  TERM_TYPE' (holSyntax_Const x_4_x2_1_ x_3_x2_2_) v <=>
+  (?(v2_1:semanticPrimitives_v) (v2_2:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Const") 22)) [v2_1;
+  v2_2] /\ STRING_TYPE x_4_x2_1_ v2_1 /\ TYPE_TYPE x_3_x2_2_ v2_2))
+  /\ (!(x_2_x1_1_:mlstring) (x_1_x1_2_:type) (v:semanticPrimitives_v).
+  TERM_TYPE' (holSyntax_Var x_2_x1_1_ x_1_x1_2_) v <=>
+  (?(v1_1:semanticPrimitives_v) (v1_2:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Var") 22)) [v1_1; v1_2]
+  /\ STRING_TYPE x_2_x1_1_ v1_1 /\ TYPE_TYPE x_1_x1_2_ v1_2))`,
+  CHEAT_TAC));;
+
+(* THM_TYPE, which the next block uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let THM_TYPE_def = new_specification ["THM_TYPE"] (prove
+ (`?(THM_TYPE':thm->semanticPrimitives_v->bool). !(x_2_x1_1_:holSyntax_term
+  list) (x_1_x1_2_:holSyntax_term) (v:semanticPrimitives_v). THM_TYPE'
+  (holKernel_Sequent x_2_x1_1_ x_1_x1_2_) v <=> (?(v1_1:semanticPrimitives_v)
+  (v1_2:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME (TypeStamp
+  (implode "Sequent") 23)) [v1_1; v1_2] /\ LIST_TYPE TERM_TYPE x_2_x1_1_ v1_1
+  /\ TERM_TYPE x_1_x1_2_ v1_2)`,
+  CHEAT_TAC));;
+
+(* init_axioms_refs, which the next block uses, is made by ML code of the
+   source; this is its definition *)
+let init_axioms_refs_def = new_definition
+  `init_axioms_refs = []`;;
+
+(* the_axioms, which the next block uses, is made by ML code of the source;
+   this is its definition *)
+let the_axioms_def = new_definition
+  `the_axioms = semanticPrimitives_Loc T (LENGTH exp_for_dec_enc_refs +
+  LENGTH padlen_dec_refs + LENGTH maxsmall_dec_refs + LENGTH pp_fun_refs +
+  LENGTH some_chars_vector_refs + LENGTH MapProg_ratio_refs + LENGTH
+  MapProg_delta_refs + LENGTH empty_refs + LENGTH SetProg_ratio_refs + LENGTH
+  SetProg_delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
+  maxulp_refs + LENGTH twicemaxulp_refs + LENGTH posinf64_refs + LENGTH
+  neginf64_refs + LENGTH posmin64_refs + LENGTH poszero64_refs + 1 + LENGTH
+  stdout_refs + LENGTH stderr_refs + LENGTH raw_stdin_refs + LENGTH
+  init_type_constants_refs + 1 + LENGTH init_term_constants_refs + 1 + LENGTH
+  init_axioms_refs)`;;
+
+(* UPDATE_TYPE, which the next block uses, is made by ML code of the source;
+   this is what HOL4 knows of it *)
+let UPDATE_TYPE_def = new_specification ["UPDATE_TYPE"] (prove
+ (`?(UPDATE_TYPE':holSyntax_update->semanticPrimitives_v->bool).
+  (!(x_11_x5_1_:holSyntax_term) (v:semanticPrimitives_v). UPDATE_TYPE'
+  (NewAxiom x_11_x5_1_) v <=> (?(v5_1:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Newaxiom") 24)) [v5_1]
+  /\ TERM_TYPE x_11_x5_1_ v5_1)) /\ (!(x_10_x4_1_:mlstring) (x_9_x4_2_:type)
+  (v:semanticPrimitives_v). UPDATE_TYPE' (NewConst x_10_x4_1_ x_9_x4_2_) v
+  <=> (?(v4_1:semanticPrimitives_v) (v4_2:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Newconst") 24)) [v4_1;
+  v4_2] /\ STRING_TYPE x_10_x4_1_ v4_1 /\ TYPE_TYPE x_9_x4_2_ v4_2))
+  /\ (!(x_8_x3_1_:mlstring) (x_7_x3_2_:num) (v:semanticPrimitives_v).
+  UPDATE_TYPE' (NewType x_8_x3_1_ x_7_x3_2_) v <=>
+  (?(v3_1:semanticPrimitives_v) (v3_2:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Newtype") 24)) [v3_1;
+  v3_2] /\ STRING_TYPE x_8_x3_1_ v3_1 /\ NUM x_7_x3_2_ v3_2))
+  /\ (!(x_6_x2_1_:mlstring) (x_5_x2_2_:holSyntax_term) (x_4_x2_3_:mlstring)
+  (x_3_x2_4_:mlstring) (v:semanticPrimitives_v). UPDATE_TYPE' (TypeDefn
+  x_6_x2_1_ x_5_x2_2_ x_4_x2_3_ x_3_x2_4_) v <=>
+  (?(v2_1:semanticPrimitives_v) (v2_2:semanticPrimitives_v)
+  (v2_3:semanticPrimitives_v) (v2_4:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Typedefn") 24)) [v2_1;
+  v2_2; v2_3; v2_4] /\ STRING_TYPE x_6_x2_1_ v2_1 /\ TERM_TYPE x_5_x2_2_ v2_2
+  /\ STRING_TYPE x_4_x2_3_ v2_3 /\ STRING_TYPE x_3_x2_4_ v2_4))
+  /\ (!(x_2_x1_1_:(mlstring#holSyntax_term) list) (x_1_x1_2_:holSyntax_term)
+  (v:semanticPrimitives_v). UPDATE_TYPE' (ConstSpec x_2_x1_1_ x_1_x1_2_) v
+  <=> (?(v1_1:semanticPrimitives_v) (v1_2:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (TypeStamp (implode "Constspec") 24)) [v1_1;
+  v1_2] /\ LIST_TYPE (PAIR_TYPE STRING_TYPE TERM_TYPE) x_2_x1_1_ v1_1
+  /\ TERM_TYPE x_1_x1_2_ v1_2))`,
+  CHEAT_TAC));;
+
+(* init_context_refs, which the next block uses, is made by ML code of the
+   source; this is its definition *)
+let init_context_refs_def = new_definition
+  `init_context_refs = []`;;
+
+(* the_context, which the next block uses, is made by ML code of the source;
+   this is its definition *)
+let the_context_def = new_definition
+  `the_context = semanticPrimitives_Loc T (LENGTH exp_for_dec_enc_refs +
+  LENGTH padlen_dec_refs + LENGTH maxsmall_dec_refs + LENGTH pp_fun_refs +
+  LENGTH some_chars_vector_refs + LENGTH MapProg_ratio_refs + LENGTH
+  MapProg_delta_refs + LENGTH empty_refs + LENGTH SetProg_ratio_refs + LENGTH
+  SetProg_delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
+  maxulp_refs + LENGTH twicemaxulp_refs + LENGTH posinf64_refs + LENGTH
+  neginf64_refs + LENGTH posmin64_refs + LENGTH poszero64_refs + 1 + LENGTH
+  stdout_refs + LENGTH stderr_refs + LENGTH raw_stdin_refs + LENGTH
+  init_type_constants_refs + 1 + LENGTH init_term_constants_refs + 1 + LENGTH
+  init_axioms_refs + 1 + LENGTH init_context_refs)`;;
+
+(* HOL_STORE, which the next block uses, is made by ML code of the source;
+   this is its definition *)
+let HOL_STORE_def = new_definition
+  `HOL_STORE = (\(state:hol_refs). STAR (STAR (STAR (REF_REL (LIST_TYPE
+  (PAIR_TYPE STRING_TYPE NUM)) the_type_constants
+  (hol_refs_the_type_constants state)) (REF_REL (LIST_TYPE (PAIR_TYPE
+  STRING_TYPE TYPE_TYPE)) the_term_constants (hol_refs_the_term_constants
+  state))) (REF_REL (LIST_TYPE THM_TYPE) the_axioms (hol_refs_the_axioms
+  state))) (REF_REL (LIST_TYPE UPDATE_TYPE) the_context (hol_refs_the_context
+  state)))`;;
+
+(* HOL_EXN_TYPE, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let HOL_EXN_TYPE_def = new_specification ["HOL_EXN_TYPE"] (prove
+ (`?(HOL_EXN_TYPE':hol_exn->semanticPrimitives_v->bool).
+  (!(x_2_x2_1_:holSyntax_term) (v:semanticPrimitives_v). HOL_EXN_TYPE'
+  (holKernel_Clash x_2_x2_1_) v <=> (?(v2_1:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (ExnStamp 9)) [v2_1] /\ TERM_TYPE x_2_x2_1_
+  v2_1)) /\ (!(x_1_x1_1_:mlstring) (v:semanticPrimitives_v). HOL_EXN_TYPE'
+  (holKernel_Failure x_1_x1_1_) v <=> (?(v1_1:semanticPrimitives_v). v =
+  semanticPrimitives_Conv (SOME (ExnStamp 10)) [v1_1] /\ STRING_TYPE
+  x_1_x1_1_ v1_1))`,
+  CHEAT_TAC));;
+
+(* HOL4 ml_hol_kernel_funsProgScript.sml:503: HOL4 computes this statement *)
+let abs_v_thm = prove
+ (`ArrowP F (HOL_STORE,(p:('ffi->(mlstring,ffi)fmap)#(mlstring
+  list#(mlstring->(8 word) list->(8 word) list->ffi->(ffi
+  cfHeapsBase_ffi_result) option)) list)) (PURE TERM_TYPE) (ArrowM F
+  (HOL_STORE,p) (PURE THM_TYPE) (MONAD THM_TYPE HOL_EXN_TYPE)) abs abs_1_v`,
+  CHEAT_TAC);;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:505: ML code, not ported *)
 
@@ -423,6 +871,47 @@ let constants_eq = prove
 
 (* The kernel module is closed in subsequent script files:
    ml_hol_kernelProgScript.sml and candle_kernelProgScript.sml *)
+
+(* init_type_constants_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let init_type_constants_v_def = new_specification
+  ["init_type_constants_v"] (prove
+ (`?(init_type_constants_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* init_term_constants_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let init_term_constants_v_def = new_specification
+  ["init_term_constants_v"] (prove
+ (`?(init_term_constants_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* init_axioms_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let init_axioms_v_def = new_specification ["init_axioms_v"] (prove
+ (`?(init_axioms_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* init_context_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let init_context_v_def = new_specification ["init_context_v"] (prove
+ (`?(init_context_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* bool_ty_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let bool_ty_refs_def = new_definition
+  `bool_ty_refs = []`;;
+
+(* aty_refs, which another file uses, is made by ML code of the source; this
+   is its definition *)
+let aty_refs_def = new_definition
+  `aty_refs = []`;;
+
+(* bty_refs, which another file uses, is made by ML code of the source; this
+   is its definition *)
+let bty_refs_def = new_definition
+  `bty_refs = []`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

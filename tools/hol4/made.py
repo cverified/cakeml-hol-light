@@ -143,9 +143,12 @@ def main():
     if has(thy, c) or not os.path.exists(C + 'tmp/hol4/%s.txt' % thy):
       return
     row = dump(thy)
+    # (a definition that is a whole program of CakeML is one that no
+    # session wants to read: candle_code is 1.7 MB)
+    big = len(row.get(c + '_def', '')) > 3000000
     n = next((n for n in (c + '_def', c) if n in row and
               (thy, c) in uses(row[n], thy)), None)
-    if PROG.search(c):
+    if big or PROG.search(c):
       x = next((x for x in row.values() if (thy, c) in uses(x, thy)), None)
       if x is None: lost.append('%s.%s' % (thy, c)); return
       ty = typeof(totext.read(x), (thy, c))

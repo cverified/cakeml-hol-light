@@ -16,6 +16,7 @@ needs "basis/basis_ffi.ml";;
 needs "basis/fsFFIProps.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/prover/ast_extras.ml";;
+needs "candle/prover/candle_kernelProg.ml";;
 needs "candle/prover/candle_kernel_vals.ml";;
 needs "candle/prover/candle_prover_inv.ml";;
 needs "candle/prover/candle_prover_semantics.ml";;

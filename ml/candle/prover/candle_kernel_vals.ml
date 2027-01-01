@@ -113,8 +113,8 @@ let kernel_funs_def = new_definition
 (* HOL4 candle_kernel_valsScript.sml:92-101: a theorem that HOL4 states as
    the value of an ML expression: kernel_funs_v_def *)
 
-(* HOL4 candle_kernel_valsScript.sml:103: a theorem that HOL4 states as the
-   value of an ML expression: abs_v_def *)
+(* [compute] *)
+let candle_kernel_vals_abs_v_def = abs_v_def;;
 
 let kernel_locs_def = new_definition
   `kernel_locs =

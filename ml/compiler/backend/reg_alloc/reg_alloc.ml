@@ -1474,16 +1474,17 @@ let ira_state_FIELDS = define_record "ira_state"
    "stack","num list"];;
 let run_ira_state_def = new_definition
   `run_ira_state x state =
-     run x (mk_ra_state (REPLICATE (FST (ira_state_adj_ls state)) (SND
-       (ira_state_adj_ls state))) (REPLICATE (FST (ira_state_node_tag
-       state)) (SND (ira_state_node_tag state))) (REPLICATE (FST
-       (ira_state_degrees state)) (SND (ira_state_degrees state)))
-       (ira_state_dim state) (ira_state_simp_wl state) (ira_state_spill_wl
-       state) (ira_state_freeze_wl state) (ira_state_avail_moves_wl state)
-       (ira_state_unavail_moves_wl state) (REPLICATE (FST
-       (ira_state_coalesced state)) (SND (ira_state_coalesced state)))
-       (REPLICATE (FST (ira_state_move_related state)) (SND
-       (ira_state_move_related state))) (ira_state_stack state))`;;
+     ml_monadBase_run x (mk_ra_state (REPLICATE (FST (ira_state_adj_ls
+       state)) (SND (ira_state_adj_ls state))) (REPLICATE (FST
+       (ira_state_node_tag state)) (SND (ira_state_node_tag state)))
+       (REPLICATE (FST (ira_state_degrees state)) (SND (ira_state_degrees
+       state))) (ira_state_dim state) (ira_state_simp_wl state)
+       (ira_state_spill_wl state) (ira_state_freeze_wl state)
+       (ira_state_avail_moves_wl state) (ira_state_unavail_moves_wl state)
+       (REPLICATE (FST (ira_state_coalesced state)) (SND
+       (ira_state_coalesced state))) (REPLICATE (FST (ira_state_move_related
+       state)) (SND (ira_state_move_related state))) (ira_state_stack
+       state))`;;
 
 
 (* The top-level (non-monadic) reg_alloc call which should be modified to fit

@@ -2,7 +2,7 @@
 (*  ml_translator: ported from HOL4's
     translator/ml_translatorScript.sml
     A definition theory, with 76 definitions and 271 theorems.
-    Needed by 84 files of the port.  *)
+    Needed by 85 files of the port.  *)
 (* ======================================================== *)
 
 (*

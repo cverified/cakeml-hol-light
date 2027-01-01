@@ -2,8 +2,7 @@
 (*  MapProg: ported from HOL4's
     basis/MapProgScript.sml
     A definition theory, with 1 definition and 10 theorems.  Needed
-    by SetProg.ml, TextIOProg.ml, basis_ffi.ml and
-    candle_kernel_perms.ml.  *)
+    by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*

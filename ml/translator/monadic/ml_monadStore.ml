@@ -30,14 +30,24 @@ let _ = cake_theory "ml_monadStore"
 
 let _ = do_list hide_constant ["C"; "TYPE"];;
 
-(* HOL4 ml_monadStoreScript.sml:11-12: a theorem that HOL4 states as the
-   value of an ML expression: HCOND_EXTRACT *)
+(* HOL4 ml_monadStoreScript.sml:11-12: HOL4 computes this statement *)
+let HCOND_EXTRACT = prove
+ (`(STAR (cond (A:bool)) (H:('a->bool)->bool) (s:'a->bool) <=> A /\ H s)
+  /\ (STAR H (cond A) s <=> H s /\ A) /\ (STAR (STAR H (cond A))
+  (H':('a->bool)->bool) s <=> STAR H H' s /\ A)`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_monadStoreScript.sml:14-15: a theorem that HOL4 states as the
-   value of an ML expression: SEP_EXISTS_SEPARATE *)
+(* HOL4 ml_monadStoreScript.sml:14-15: HOL4 computes this statement *)
+let SEP_EXISTS_SEPARATE = prove
+ (`!(q:('b->bool)->bool) (p:'a->('b->bool)->bool). SEP_EXISTS (\(v:'a). STAR
+  (p v) q) = STAR (SEP_EXISTS (\(v:'a). p v)) q`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_monadStoreScript.sml:17-18: a theorem that HOL4 states as the
-   value of an ML expression: SEP_EXISTS_INWARD *)
+(* HOL4 ml_monadStoreScript.sml:17-18: HOL4 computes this statement *)
+let SEP_EXISTS_INWARD = prove
+ (`!(q:('b->bool)->bool) (p:'a->('b->bool)->bool). SEP_EXISTS (\(v:'a). STAR
+  q (p v)) = STAR q (SEP_EXISTS (\(v:'a). p v))`,
+  CHEAT_TAC);;
 
 let ALLOCATE_ARRAY_evaluate = prove
  (`!env s n xname xv.

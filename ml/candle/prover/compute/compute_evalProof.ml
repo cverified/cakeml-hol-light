@@ -26,6 +26,12 @@ let _ = cake_theory "compute_evalProof"
    "holKernelProof"; "holSyntax"; "holSyntaxExtra"; "holSyntaxLib";
    "ml_monadBase"];;
 
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["the_context","the_context"];;
+
 (* HOL4 compute_evalProofScript.sml:14-15: ML code, not ported *)
 
 let do_fst_thm = prove

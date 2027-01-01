@@ -1193,7 +1193,7 @@ let static_check_prog_def,static_check_prog_ind = define_guess
         // return prog info with updated var
         errorLogMonad_return (mk_prog_return F F OtherLast (mlmap_empty
             mlstring_compare) (panStatic_context_loc ctxt))))))) /\
-   (static_check_prog ctxt ((\s h. asm_Call (SOME (SOME s,h)))
+   (static_check_prog ctxt ((\s h. pan_Call (SOME (SOME s,h)))
     (pan_Local,vname) hdl fname args) =
     errorLogMonad_bind (check_local_var ctxt vname) (\
     // check for out of scope assignment
@@ -1261,7 +1261,7 @@ let static_check_prog_def,static_check_prog_ind = define_guess
         (mlmap_singleton mlstring_compare vname (local_info_vsh_bd_fupd
             (K (sh_bd_from_bd Trusted (local_info_vsh_bd vinf))) vinf))
             (panStatic_context_loc ctxt)))))))))))) /\
-   (static_check_prog ctxt ((\s h. asm_Call (SOME (SOME s,h)))
+   (static_check_prog ctxt ((\s h. pan_Call (SOME (SOME s,h)))
     (pan_Global,vname) hdl fname args) =
       errorLogMonad_bind (check_global_var ctxt vname) (\
         // check for out of scope assignment
@@ -1347,7 +1347,7 @@ let static_check_prog_def,static_check_prog_ind = define_guess
         // return prog info
         errorLogMonad_return (mk_prog_return T F RetLast (mlmap_empty
             mlstring_compare) (panStatic_context_loc ctxt))))))) /\
-   (static_check_prog ctxt ((asm_Call NONE) fname args) =
+   (static_check_prog ctxt ((pan_Call NONE) fname args) =
       errorLogMonad_bind (match panStatic_context_scope ctxt with FunScope
           caller _ -> check_fun_name ctxt caller
           |
@@ -1377,7 +1377,7 @@ let static_check_prog_def,static_check_prog_ind = define_guess
         // return prog info
         errorLogMonad_return (mk_prog_return T F TailLast (mlmap_empty
             mlstring_compare) (panStatic_context_loc ctxt)))))))))) /\
-   (static_check_prog ctxt ((\h. asm_Call (SOME (NONE,h))) hdl fname args) =
+   (static_check_prog ctxt ((\h. pan_Call (SOME (NONE,h))) hdl fname args) =
       errorLogMonad_bind (check_fun_name ctxt fname) (\
         // check func ptr exp and arg exps
         finf. errorLogMonad_bind (static_check_exps ctxt args) (\esret.

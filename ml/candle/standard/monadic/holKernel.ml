@@ -18,7 +18,6 @@ needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_call.ml";;
-needs "compiler/backend/reg_alloc/linear_scan.ml";;
 needs "lib/peg.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
@@ -117,8 +116,8 @@ let set_the_context_def = new_definition
    ml_monadBaseLib); these are the definitions that it
    makes *)
 let raise_Failure_def = new_definition
-  `raise_Failure e1 e2 =
-     (\state. (M_failure (holKernel_Failure e1 e2),state))`;;
+  `raise_Failure e1 =
+     (\state. (M_failure (holKernel_Failure e1),state))`;;
 
 let raise_Clash_def = new_definition
   `raise_Clash e1 =
@@ -130,7 +129,7 @@ let handle_Failure_def = new_definition
        match x state with (res,state) ->
          match res with M_success y -> (M_success y,state)
          | M_failure e ->
-           (match e with holKernel_Failure e1 e2 -> f e1 e2 state |
+           (match e with holKernel_Failure e1 -> f e1 state |
              holKernel_Clash e1 -> (M_failure (holKernel_Clash e1),state)))`;;
 
 let handle_Clash_def = new_definition
@@ -139,8 +138,8 @@ let handle_Clash_def = new_definition
        match x state with (res,state) ->
          match res with M_success y -> (M_success y,state)
          | M_failure e ->
-           (match e with holKernel_Failure e1 e2 -> (M_failure
-             (holKernel_Failure e1 e2),state) | holKernel_Clash e1 -> f e1
+           (match e with holKernel_Failure e1 -> (M_failure
+             (holKernel_Failure e1),state) | holKernel_Clash e1 -> f e1
              state))`;;
 
 (* HOL4 holKernelScript.sml:68: the overload failwith, which the port
@@ -153,14 +152,14 @@ let handle_Clash_def = new_definition
 (* others *)
 
 let holKernel_try_def = new_definition
-  `holKernel_try f x msg = (otherwise (f x) (failwith msg))`;;
+  `holKernel_try f x msg = (otherwise (f x) (raise_Failure msg))`;;
 
 (* define failing lookup function *)
 
 let assoc_def,assoc_ind = define_guess
   `assoc s l =
      match l with
-       [] -> failwith (implode "not in list")
+       [] -> raise_Failure (implode "not in list")
      | (CONS ((x:'a),(y:'b)) xs) -> if s = x then st_ex_return y else
        assoc s xs`;;
 
@@ -213,8 +212,8 @@ let add_def_def = new_definition
 let add_type_def = new_definition
   `add_type (name,arity) =
      st_ex_bind (can get_type_arity name) (\ok.
-        if ok then failwith (strcat (strcat (implode "new_type: ") name)
-          (implode " has already been declared"))
+        if ok then raise_Failure (strcat (strcat (implode "new_type: ")
+          name) (implode " has already been declared"))
               else st_ex_bind get_the_type_constants (\ts.
                       set_the_type_constants (CONS (name,arity) ts)))`;;
 
@@ -239,7 +238,7 @@ let mk_type_def,mk_type_ind = define_guess
             " has not been defined"))) (\arity.
         if arity = LENGTH args then
           st_ex_return (holSyntax_Tyapp tyop args)
-        else failwith (strcat (implode
+        else raise_Failure (strcat (implode
           "mk_type: wrong number of arguments to ") tyop))`;;
 
 (*
@@ -260,7 +259,7 @@ let dest_type_def,dest_type_ind = define_guess
   `dest_type t =
      match t with
        holSyntax_Tyapp s ty -> st_ex_return (s,ty)
-     | holSyntax_Tyvar _ -> failwith (implode
+     | holSyntax_Tyvar _ -> raise_Failure (implode
        "dest_type: type variable not a constructor")`;;
 
 (*
@@ -273,7 +272,7 @@ let dest_type_def,dest_type_ind = define_guess
 let dest_vartype_def,dest_vartype_ind = define_guess
   `dest_vartype t =
      match t with
-       holSyntax_Tyapp _ _ -> failwith (implode
+       holSyntax_Tyapp _ _ -> raise_Failure (implode
          "dest_vartype: type constructor not a variable")
      | holSyntax_Tyvar s -> st_ex_return s`;;
 
@@ -392,10 +391,10 @@ let type_of_def,type_of_ind = define_guess
        (dest_type ty) (\x.
                       match x with (_,CONS _ (CONS ty1 _)) -> st_ex_return
                         ty1
-                              | _ -> failwith (implode "match")))
+                              | _ -> raise_Failure (implode "match")))
      | holSyntax_Abs (holSyntax_Var _ ty) t -> st_ex_bind (type_of t) (\x.
        st_ex_return (mk_fun_ty ty x))
-     | _ -> failwith (implode "match")`;;
+     | _ -> raise_Failure (implode "match")`;;
 
 (*
   let aconv =
@@ -491,7 +490,7 @@ let mk_abs_def,mk_abs_ind = define_guess
   `mk_abs (bvar,bod) =
      match bvar with
        holSyntax_Var n ty -> st_ex_return (holSyntax_Abs bvar bod)
-     | _ -> failwith (implode "mk_abs: not a variable")`;;
+     | _ -> raise_Failure (implode "mk_abs: not a variable")`;;
 
 (*
   let mk_comb(f,a) =
@@ -505,9 +504,9 @@ let mk_comb_def,mk_comb_ind = define_guess
      st_ex_bind (type_of f) (\tyf. st_ex_bind (type_of a) (\tya.
         match tyf with
           holSyntax_Tyapp (implode "fun") [ty; _] -> if tya = ty then
-            st_ex_return (holSyntax_Comb f a) else failwith (implode
+            st_ex_return (holSyntax_Comb f a) else raise_Failure (implode
             "mk_comb: types do not agree")
-        | _ -> failwith (implode "mk_comb: types do not agree")))`;;
+        | _ -> raise_Failure (implode "mk_comb: types do not agree")))`;;
 
 (*
   let dest_var =
@@ -526,23 +525,23 @@ let mk_comb_def,mk_comb_ind = define_guess
 let holKernel_dest_var_def = new_definition
   `holKernel_dest_var tm = match tm with holSyntax_Var s ty -> st_ex_return
   (s,ty)
-                          | _ -> failwith (implode
+                          | _ -> raise_Failure (implode
                             "dest_var: not a variable")`;;
 
 let holKernel_dest_const_def = new_definition
   `holKernel_dest_const tm = match tm with holSyntax_Const s ty -> st_ex_return
   (s,ty)
-                            | _ -> failwith (implode
+                            | _ -> raise_Failure (implode
                               "dest_const: not a constant")`;;
 
 let dest_comb_def,dest_comb_ind = define_guess
   `dest_comb tm = match tm with holSyntax_Comb f x -> st_ex_return (f,x)
-                           | _ -> failwith (implode
+                           | _ -> raise_Failure (implode
                              "dest_comb: not a combination")`;;
 
 let dest_abs_def,dest_abs_ind = define_guess
   `dest_abs tm = match tm with holSyntax_Abs v b -> st_ex_return (v,b)
-                          | _ -> failwith (implode
+                          | _ -> raise_Failure (implode
                             "dest_abs: not an abstraction")`;;
 
 (*
@@ -683,7 +682,7 @@ let vsubst_def,vsubst_ind = define_guess
        (\vty.
                               st_ex_return (ty = SND vty)))) theta) (\ok.
         if ok then st_ex_return (vsubst_aux theta tm)
-        else failwith (implode "vsubst: Bad substitution list"))`;;
+        else raise_Failure (implode "vsubst: Bad substitution list"))`;;
 
 (*
   let inst =
@@ -795,13 +794,13 @@ let rator_def,rator_ind = define_guess
   `rator tm =
      match tm with
        holSyntax_Comb l r -> st_ex_return l
-     | _ -> failwith (implode "rator: Not a combination")`;;
+     | _ -> raise_Failure (implode "rator: Not a combination")`;;
 
 let rand_def,rand_ind = define_guess
   `rand tm =
      match tm with
        holSyntax_Comb l r -> st_ex_return r
-     | _ -> failwith (implode "rand: Not a combination")`;;
+     | _ -> raise_Failure (implode "rand: Not a combination")`;;
 
 (*
   let safe_mk_eq l r =
@@ -851,7 +850,7 @@ let dest_eq_def,dest_eq_ind = define_guess
      match tm with
        holSyntax_Comb (holSyntax_Comb (holSyntax_Const (implode "=") _) l) r
          -> st_ex_return (l,r)
-     | _ -> failwith (implode "dest_eq")`;;
+     | _ -> raise_Failure (implode "dest_eq")`;;
 
 let is_eq_def = new_definition
   `is_eq tm =
@@ -901,9 +900,9 @@ let TRANS_def,TRANS_ind = define_guess
             (holSyntax_Comb (holSyntax_Const (implode "=") _) l) ->
              if aconv m1 m2 then st_ex_return (holKernel_Sequent (term_union
                asl1 asl2) (holSyntax_Comb eql r))
-             else failwith (implode "TRANS")
-          | _ -> failwith (implode "TRANS"))
-     | _ -> failwith (implode "TRANS")`;;
+             else raise_Failure (implode "TRANS")
+          | _ -> raise_Failure (implode "TRANS"))
+     | _ -> raise_Failure (implode "TRANS")`;;
 
 (* some in-kernel but derivable rules (TRANS is also in this category) *)
 
@@ -914,7 +913,7 @@ let SYM_def,SYM_ind = define_guess
          ->
          st_ex_return (holKernel_Sequent asl (holSyntax_Comb (holSyntax_Comb
            (holSyntax_Const (implode "=") t) r) l))
-     | _ -> failwith (implode "SYM")`;;
+     | _ -> raise_Failure (implode "SYM")`;;
 
 let PROVE_HYP_def = new_definition
   `PROVE_HYP (holKernel_Sequent asl1 c1) (holKernel_Sequent asl2 c2) =
@@ -934,9 +933,9 @@ let ALPHA_THM_def,ALPHA_THM_ind = define_guess
        st_ex_bind (holKernel_map type_of h') (\tys.
          if ALL (\ty. ty = bool_ty) tys then
            st_ex_return (holKernel_Sequent h' c')
-         else failwith (implode "ALPHA_THM"))
-     else failwith (implode "ALPHA_THM")
-   else failwith (implode "ALPHA_THM")`;;
+         else raise_Failure (implode "ALPHA_THM"))
+     else raise_Failure (implode "ALPHA_THM")
+   else raise_Failure (implode "ALPHA_THM")`;;
 
 (* -- *)
 
@@ -967,9 +966,10 @@ let MK_COMB_def,MK_COMB_ind = define_guess
                       (holSyntax_Comb r1 r2)) (\eq.
                       st_ex_return (holKernel_Sequent (term_union asl1 asl2)
                         eq))
-                  else failwith (implode "MK_COMB: types do not agree"))
-            | _ -> failwith (implode "MK_COMB: types do not agree")))
-    | _ -> failwith (implode "MK_COMB: not both equations")`;;
+                  else raise_Failure (implode
+                    "MK_COMB: types do not agree"))
+            | _ -> raise_Failure (implode "MK_COMB: types do not agree")))
+    | _ -> raise_Failure (implode "MK_COMB: not both equations")`;;
 
 (*
   let ABS v (Sequent(asl,c)) =
@@ -980,16 +980,16 @@ let MK_COMB_def,MK_COMB_ind = define_guess
 *)
 
 let ABS_def,ABS_ind = define_guess
-  `abs v (holKernel_Sequent asl c) =
+  `ABS v (holKernel_Sequent asl c) =
      match (v,c) with
        (holSyntax_Var _ _,holSyntax_Comb (holSyntax_Comb (holSyntax_Const
          (implode "=") _) l) r) ->
-         (if EX (vfree_in v) asl then failwith (implode
+         (if EX (vfree_in v) asl then raise_Failure (implode
            "ABS: variable is free in assumptions")
          else st_ex_bind (safe_mk_eq (holSyntax_Abs v l) (holSyntax_Abs v
            r)) (\eq.
                  st_ex_return (holKernel_Sequent asl eq)))
-     | _ -> failwith (implode "ABS: not an equation")`;;
+     | _ -> raise_Failure (implode "ABS: not an equation")`;;
 
 (*
   let BETA tm =
@@ -1005,8 +1005,8 @@ let BETA_def,BETA_ind = define_guess
        holSyntax_Comb (holSyntax_Abs v bod) arg ->
          if arg = v then st_ex_bind (safe_mk_eq tm bod) (\eq. st_ex_return
            (holKernel_Sequent [] eq))
-         else failwith (implode "BETA: not a trivial beta-redex")
-     | _ -> failwith (implode "BETA: not a trivial beta-redex")`;;
+         else raise_Failure (implode "BETA: not a trivial beta-redex")
+     | _ -> raise_Failure (implode "BETA: not a trivial beta-redex")`;;
 
 (*
   let ASSUME tm =
@@ -1018,7 +1018,7 @@ let ASSUME_def,ASSUME_ind = define_guess
   `ASSUME tm =
      st_ex_bind (type_of tm) (\ty.
         if ty = bool_ty then st_ex_return (holKernel_Sequent [tm] tm)
-        else failwith (implode "ASSUME: not a proposition"))`;;
+        else raise_Failure (implode "ASSUME: not a proposition"))`;;
 
 (*
   let EQ_MP (Sequent(asl1,eq)) (Sequent(asl2,c)) =
@@ -1035,8 +1035,8 @@ let EQ_MP_def,EQ_MP_ind = define_guess
          ->
          if aconv l c then st_ex_return (holKernel_Sequent (term_union asl1
            asl2) r)
-                      else failwith (implode "EQ_MP")
-     | _ -> failwith (implode "EQ_MP")`;;
+                      else raise_Failure (implode "EQ_MP")
+     | _ -> raise_Failure (implode "EQ_MP")`;;
 
 (*
   let DEDUCT_ANTISYM_RULE (Sequent(asl1,c1)) (Sequent(asl2,c2)) =
@@ -1108,7 +1108,7 @@ let new_axiom_def,new_axiom_ind = define_guess
              st_ex_ignore_bind (set_the_axioms (CONS th ax)) (
              st_ex_ignore_bind (add_def (NewAxiom tm)) (
              st_ex_return th))))
-        else failwith (implode "new_axiom: Not a proposition"))`;;
+        else raise_Failure (implode "new_axiom: Not a proposition"))`;;
 
 let first_dup_def,first_dup_ind = define_guess
   `first_dup ls acc =
@@ -1119,9 +1119,9 @@ let first_dup_def,first_dup_ind = define_guess
 let add_constants_def,add_constants_ind = define_guess
   `add_constants ls =
      st_ex_bind get_the_term_constants (\cs.
-        match first_dup (MAP FST ls) (MAP FST cs) with SOME name -> failwith
-          (strcat (strcat (implode "add_constants: ") name) (implode
-          " appears twice or has already been declared"))
+        match first_dup (MAP FST ls) (MAP FST cs) with SOME name ->
+          raise_Failure (strcat (strcat (implode "add_constants: ") name)
+          (implode " appears twice or has already been declared"))
         | NONE -> set_the_term_constants (APPEND ls cs))`;;
 
 let new_specification_def,new_specification_ind = define_guess
@@ -1129,18 +1129,18 @@ let new_specification_def,new_specification_ind = define_guess
           st_ex_bind (holKernel_map (\e. st_ex_bind (dest_eq e) (\(l,r).
             st_ex_bind (holKernel_dest_var l) (\(s,ty).
                       if ~(freesin [] r) then
-                        failwith (strcat (strcat (implode
+                        raise_Failure (strcat (strcat (implode
                           "new_specification: witness for ") s) (implode
                           " not closed"))
                       else if ~(subset (type_vars_in_term r)
                         (holKernel_tyvars ty)) then
-                        failwith (strcat (strcat (implode
+                        raise_Failure (strcat (strcat (implode
                           "new_specification: type variables for ") s) (implode
                           " not contained in the type"))
                       else st_ex_return ((s,ty),r)))) eqs) (\eqs.
         let vars = MAP FST eqs in
         if ~(freesin (MAP (UNCURRY holSyntax_Var) vars) p) then
-          failwith (implode (APPEND
+          raise_Failure (implode (APPEND
             "new_specification: specification not closed by the"
             " definitions"))
         else st_ex_ignore_bind (add_constants vars) (
@@ -1211,19 +1211,19 @@ let new_basic_type_definition_def,new_basic_type_definition_ind = define_guess
      st_ex_bind (can get_type_arity tyname) (\ok0. st_ex_bind (can
        get_const_type absname) (\ok1. st_ex_bind (can get_const_type repname)
        (\ok2.
-     if ok0 then failwith (implode
+     if ok0 then raise_Failure (implode
        "new_basic_type_definition: Type already defined") else if ok1 \/ ok2
-       then failwith (implode (APPEND
+       then raise_Failure (implode (APPEND
        "new_basic_type_definition: Constant(s) already in " "use")) else if
-       absname = repname then failwith (implode (APPEND
+       absname = repname then raise_Failure (implode (APPEND
        "new_basic_type_definition: Constants must be disti" "nct")) else if
        ~(asl = []) then
-       failwith (implode
+       raise_Failure (implode
          "new_basic_type_definition: Assumptions in theorem") else st_ex_bind
          (holKernel_try dest_comb c (implode
          "new_basic_type_definition: Not a combination")) (\(P,x).
      if ~(freesin [] P) then
-       failwith (implode
+       raise_Failure (implode
          "new_basic_type_definition: Predicate is not closed") else let tyvars'
          = MAP holSyntax_Tyvar (MAP implode (sort string_le (MAP explode
          (type_vars_in_term P)))) in

@@ -2,8 +2,8 @@
 (*  TextIOProg: ported from HOL4's
     basis/TextIOProgScript.sml
     A definition theory, with 10 definitions, 2 datatypes and no
-    theorems.  Needed by SexpProg.ml, TextIOProof.ml and
-    basis_ffi.ml.  *)
+    theorems.  Needed by SexpProg.ml, TextIOProof.ml, basis_ffi.ml,
+    candle_kernelProg.ml and ml_hol_kernel_funsProg.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -275,6 +275,21 @@ let raw_stdIn_def = new_definition
 
 (* HOL4 TextIOProgScript.sml:670-671: ML code, not ported *)
 
+(* stdout_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let stdout_refs_def = new_definition
+  `stdout_refs = []`;;
+
+(* stderr_refs, which another file uses, is made by ML code of the source;
+   this is its definition *)
+let stderr_refs_def = new_definition
+  `stderr_refs = []`;;
+
+(* raw_stdin_refs, which another file uses, is made by ML code of the
+   source; this is its definition *)
+let raw_stdin_refs_def = new_definition
+  `raw_stdin_refs = []`;;
+
 (* TextIOProg_st_9, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
 let TextIOProg_st_9_def = new_specification ["TextIOProg_st_9"] (prove
@@ -291,21 +306,6 @@ let iobuff_loc_def = new_definition
   SetProg_delta_refs + LENGTH empty_1_refs + 1 + LENGTH flt_max_refs + LENGTH
   maxulp_refs + LENGTH twicemaxulp_refs + LENGTH posinf64_refs + LENGTH
   neginf64_refs + LENGTH posmin64_refs + LENGTH poszero64_refs)`;;
-
-(* raw_stdin_refs, which another file uses, is made by ML code of the
-   source; this is its definition *)
-let raw_stdin_refs_def = new_definition
-  `raw_stdin_refs = []`;;
-
-(* stderr_refs, which another file uses, is made by ML code of the source;
-   this is its definition *)
-let stderr_refs_def = new_definition
-  `stderr_refs = []`;;
-
-(* stdout_refs, which another file uses, is made by ML code of the source;
-   this is its definition *)
-let stdout_refs_def = new_definition
-  `stdout_refs = []`;;
 
 (* INSTREAM_TYPE, which another file uses, is made by ML code of the source;
    this is what HOL4 knows of it *)

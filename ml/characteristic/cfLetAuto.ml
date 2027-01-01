@@ -75,7 +75,8 @@ let VALID_HEAP_SUBSET = prove
   CHEAT_TAC);;
 
 (* A theorem to remove the pure facts from the heap predicates *)
-let HCOND_EXTRACT = prove
+(* HCOND_EXTRACT *)
+let cfLetAuto_HCOND_EXTRACT = prove
  (`((cond A * H) s <=> A /\ H s) /\ ((H * cond A) s <=> H s /\ A) /\ ((H *
   cond A * H') s <=> (H * H') s /\ A)`,
   CHEAT_TAC);;

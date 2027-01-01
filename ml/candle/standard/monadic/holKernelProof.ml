@@ -31,6 +31,9 @@ let _ = do_list hide_constant ["Bool"; "const_list"];;
    pairs come out of the interface *)
 let _ = hide_overloads
   ["name","CommandLineProof_name";
+   "the_axioms","the_axioms";
+   "the_term_constants","the_term_constants";
+   "the_type_constants","the_type_constants";
    "vars","term_vars"];;
 
 (* HOL4 holKernelProofScript.sml:20: the overload failwith, which the port
@@ -803,7 +806,7 @@ let ALL_DISTINCT_union = prove
 
 (* [local] *)
 let ALL_DISTINCT_tyvars_ALT = prove
- (`!h. ALL_DISTINCT (holSyntax_tyvars (h:type))`,
+ (`!h. ALL_DISTINCT (holKernel_tyvars (h:type))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -919,7 +922,7 @@ let term_type_Comb_Equal = prove
   CHEAT_TAC);;
 
 let ABS_thm = prove
- (`(abs tm th1 s = (res,s')) /\
+ (`(ABS tm th1 s = (res,s')) /\
    TERM defs tm /\
    THM defs th1 /\
    STATE defs s ==>
@@ -1168,7 +1171,7 @@ let safe_mk_eq_not_clash = prove
 add_simp safe_mk_eq_not_clash;;
 
 let ABS_not_clash = prove
- (`~(abs x y z = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(ABS x y z = (M_failure (holKernel_Clash tm),refs))`,
   CHEAT_TAC);;
 add_simp ABS_not_clash;;
 

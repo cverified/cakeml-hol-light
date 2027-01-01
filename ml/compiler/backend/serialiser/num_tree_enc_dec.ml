@@ -69,8 +69,15 @@ let num_tree_enc_dec_num_tree_dec'_def =
   SIMP_RULE [MATCH_MP dec_ok_fix_res (SPEC_ALL dec_ok_num_tree_dec')]
   num_tree_dec'_def;;
 
-(* HOL4 num_tree_enc_decScript.sml:68-69: a theorem that HOL4 states as the
-   value of an ML expression: num_tree_dec'_ind *)
+(* HOL4 num_tree_enc_decScript.sml:68-69: HOL4 computes this statement *)
+(* [allow_rebind] *)
+let num_tree_dec'_ind = prove
+ (`!(P:num->num list->bool). (!(c:num) (ns:num list). (!(t:num) (v2:num)
+  (v3:num list) (ts1:num_tree list) (ns1:num list). ~(c = 0) /\ ns = CONS t
+  (CONS v2 v3) /\ (ts1,ns1) = num_tree_dec' v2 v3 ==> P (c - 1) ns1)
+  /\ (!(t:num) (v2:num) (v3:num list). ~(c = 0) /\ ns = CONS t (CONS v2 v3)
+  ==> P v2 v3) ==> P c ns) ==> (!(v:num) (v1:num list). P v v1)`,
+  CHEAT_TAC);;
 
 let num_tree_enc_def,num_tree_enc_ind = define_guess
   `num_tree_enc t = num_tree_enc' [t]`;;

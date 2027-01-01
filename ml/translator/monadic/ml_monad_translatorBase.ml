@@ -2,8 +2,8 @@
 (*  ml_monad_translatorBase: ported from HOL4's
     translator/monadic/ml_monad_translatorBaseScript.sml
     A definition theory, with 7 definitions and 58 theorems.  Needed
-    by candle_kernel_funs.ml, cfMonad.ml, ml_monadStore.ml and
-    ml_monad_translator.ml.  *)
+    by candle_kernel_funs.ml, cfMonad.ml, ml_hol_kernel_funsProg.ml,
+    ml_monadStore.ml and ml_monad_translator.ml.  *)
 (* ======================================================== *)
 
 (*

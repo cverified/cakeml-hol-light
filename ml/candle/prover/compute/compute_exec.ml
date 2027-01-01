@@ -178,11 +178,11 @@ let binop_less_def = new_definition
 
 let binop_def = new_definition
   `compute_exec_binop op =
-     match op with ast_Add -> binop_add
-     | ast_Sub -> binop_sub
-     | ast_Mul -> binop_mul
-     | ast_Div -> binop_div
-     | ast_Mod -> binop_mod
+     match op with compute_syntax_Add -> binop_add
+     | compute_syntax_Sub -> binop_sub
+     | compute_syntax_Mul -> binop_mul
+     | compute_syntax_Div -> binop_div
+     | compute_syntax_Mod -> binop_mod
      | compute_syntax_Eq -> binop_eq
      | compute_syntax_Less -> binop_less`;;
 
@@ -192,18 +192,18 @@ let binop_def = new_definition
    port lets its own machinery find one *)
 let to_ce_def,to_ce_ind = define_guess
   `(to_ce (eqs:(mlstring#mlstring list#compute_exp) list)
-      args ((compute_syntax_Var v):compute_exp) = compute_syntax_Var
-          (mlvector_findi v args)) /\
+      args ((compute_syntax_Var v):compute_exp) = compute_exec_Var
+          (indexedLists_findi v args)) /\
    (to_ce (eqs:(mlstring#mlstring list#compute_exp) list) args
     (compute_syntax_Num n) = compute_exec_Const n) /\
    (to_ce (eqs:(mlstring#mlstring list#compute_exp) list) args
     (compute_syntax_Pair x y) =
-      compute_syntax_Binop compute_syntax_Pair (to_ce eqs args x)
-          (to_ce eqs args y)) /\
+      compute_exec_Binop compute_exec_Pair (to_ce eqs args x) (to_ce
+          eqs args y)) /\
    (to_ce (eqs:(mlstring#mlstring list#compute_exp) list) args
     (compute_syntax_If x y z) =
-      compute_syntax_If (to_ce eqs args x) (to_ce eqs args y) (to_ce
-          eqs args z)) /\
+      compute_exec_If (to_ce eqs args x) (to_ce eqs args y) (to_ce eqs
+          args z)) /\
    (to_ce (eqs:(mlstring#mlstring list#compute_exp) list) args
     (compute_syntax_Let s x y) =
       compute_exec_Let (to_ce eqs args x) (to_ce eqs (CONS s args) y)) /\
@@ -212,12 +212,12 @@ let to_ce_def,to_ce_ind = define_guess
       compute_exec_Monop (monop m) (to_ce eqs args x)) /\
    (to_ce (eqs:(mlstring#mlstring list#compute_exp) list) args
     (compute_syntax_Binop b x y) =
-      compute_syntax_Binop (compute_exec_binop b) (to_ce eqs args x)
+      compute_exec_Binop (compute_exec_binop b) (to_ce eqs args x)
           (to_ce eqs args y)) /\
    (to_ce (eqs:(mlstring#mlstring list#compute_exp) list) args
     (compute_syntax_App f xs) =
-      compute_syntax_App (mlvector_findi f (MAP FST eqs)) (MAP (to_ce
-          eqs args) xs))`;;
+      compute_exec_App (indexedLists_findi f (MAP FST eqs)) (MAP
+          (to_ce eqs args) xs))`;;
 
 let compile_to_ce_def = new_definition
   `compile_to_ce eqs (n,args,body) = to_ce eqs (REVERSE args) body`;;
@@ -228,10 +228,10 @@ let build_funs_def = new_definition
 let cv2term_def,cv2term_ind = define_guess
   `(cv2term ((compute_exec_Num n):compute_exec_cv) = (\tm. holSyntax_Comb
     (holSyntax_Const (implode "Cexp_num") ((\s t. holSyntax_Tyapp (implode
-    "fun") [s; t]) compute_exec_Num (holSyntax_Tyapp (implode "cval") [])))
-    tm) ((\tm. holSyntax_Comb (holSyntax_Const (implode "NUMERAL") ((\s t.
-    holSyntax_Tyapp (implode "fun") [s; t]) compute_exec_Num
-    compute_exec_Num)) tm) (num2bit n))) /\
+    "fun") [s; t]) compute_syntax_Num (holSyntax_Tyapp (implode "cval")
+    []))) tm) ((\tm. holSyntax_Comb (holSyntax_Const (implode "NUMERAL")
+    ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) compute_syntax_Num
+    compute_syntax_Num)) tm) (num2bit n))) /\
    (cv2term (compute_exec_Pair p q) = (\t1 t2. holSyntax_Comb
     (holSyntax_Comb (holSyntax_Const (implode "Cexp_pair") ((\s t.
     holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp (implode

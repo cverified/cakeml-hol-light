@@ -2,7 +2,8 @@
 (*  DoubleProg: ported from HOL4's
     basis/DoubleProgScript.sml
     A definition theory, with 24 definitions and 25 theorems.
-    Needed by MarshallingProg.ml, TextIOProg.ml and basis_ffi.ml.  *)
+    Needed by MarshallingProg.ml, TextIOProg.ml, basis_ffi.ml,
+    candle_kernelProg.ml and ml_hol_kernel_funsProg.ml.  *)
 (* ======================================================== *)
 
 (*

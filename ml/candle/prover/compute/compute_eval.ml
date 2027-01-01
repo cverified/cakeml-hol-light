@@ -17,7 +17,6 @@ needs "candle/standard/monadic/holKernelProof.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "candle/syntax-lib/holSyntaxLib.ml";;
-needs "compiler/backend/reg_alloc/linear_scan.ml";;
 needs "lib/errorMonad.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
 
@@ -73,11 +72,11 @@ let dest_numeral_def,dest_numeral_ind = define_guess
          if holSyntax_Const n t = (holSyntax_Const (implode "NUMERAL") ((\s
            t. holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp (implode
            "num") []) (holSyntax_Tyapp (implode "num") []))) then
-           match compute_eval_dest_num r with NONE -> failwith (implode
+           match compute_eval_dest_num r with NONE -> raise_Failure (implode
              "dest_numeral")
            | SOME n -> st_ex_return n
-         else failwith (implode "dest_numeral")
-     | _ -> failwith (implode "dest_numeral")`;;
+         else raise_Failure (implode "dest_numeral")
+     | _ -> raise_Failure (implode "dest_numeral")`;;
 
 let dest_numeral_opt_def = new_definition
   `dest_numeral_opt tm =
@@ -96,8 +95,8 @@ let dest_binary_def,dest_binary_ind = define_guess
      match tm with
        holSyntax_Comb (holSyntax_Comb (holSyntax_Const n t) l) r ->
          if tm' = holSyntax_Const n t then st_ex_return (l,r)
-         else failwith (implode "dest_binary")
-     | _ -> failwith (implode "dest_binary")`;;
+         else raise_Failure (implode "dest_binary")
+     | _ -> raise_Failure (implode "dest_binary")`;;
 
 let list_dest_comb_def,list_dest_comb_ind = define_guess
   `list_dest_comb sofar tm =

@@ -1519,7 +1519,7 @@ monadic_enc32	ML code skipped: val hash_tab_32_accessors = el 1 accessors; val (
 monadic_enc32	ML code skipped: val hash_tab_32_manip = el 1 arr_manip;
 monadic_enc32	derive hash_tab_32_accessor: no hash_tab_32_manip
 monadic_enc32	ML code skipped: val msimps = [st_ex_bind_def,st_ex_ignore_bind_def,st_ex_ret
-monadic_enc32	line 154 is 104 characters
+monadic_enc32	line 166 is 104 characters
 num_list_enc_dec	Overload CUT
 num_list_enc_dec	Overload SHIFT
 num_tree_enc_dec	derive num_tree_dec'_ind: no num_tree_dec'_ind
@@ -1670,8 +1670,8 @@ holKernel	ML code skipped: val type_size_def = holSyntaxTheory.type_size_def
 holKernel	Overload failwith
 holKernel	Overload raise_clash
 holKernel	Overload handle_clash
-holKernel	line 267 is 80 characters
-holKernel	line 669 is 81 characters
+holKernel	line 266 is 80 characters
+holKernel	line 668 is 81 characters
 holKernelPmatch	Overload failwith
 holKernelPmatch	Overload raise_clash
 holKernelPmatch	Overload handle_clash
@@ -1803,8 +1803,8 @@ ml_hol_kernel_funsProg	ML code skipped: val _ = ml_prog_update open_local_block;
 ml_hol_kernel_funsProg	ML code skipped: val def = list_to_hypset_def |> translate
 ml_hol_kernel_funsProg	ML code skipped: val _ = ml_prog_update open_local_in_block;
 ml_hol_kernel_funsProg	ML code skipped: val def = m_translate axioms_eq; val def = m_translate types
-ml_hol_kernel_funsProg	line 114 is 100 characters
-ml_hol_kernel_funsProg	line 115 is 100 characters
+ml_hol_kernel_funsProg	line 127 is 100 characters
+ml_hol_kernel_funsProg	line 128 is 100 characters
 candle_kernelProg	ML code skipped: val _ = m_translation_extends "ml_hol_kernel_funsProg"
 candle_kernelProg	ML code skipped: val _ = (use_long_names := false);
 candle_kernelProg	ML code skipped: val _ = ml_prog_update open_local_block;
@@ -4466,10 +4466,9 @@ candle_kernel_vals	the overload term_stamp_n is dropped: unparsed input at 33: '
 candle_kernel_vals	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 candle_kernel_vals	ML code skipped: val _ = (max_print_depth := 10);
 candle_kernel_vals	derive kernel_funs_v_def: '=> not (mem '
-candle_kernel_vals	derive abs_v_def: no abs_v_def
 candle_kernel_vals	ML code skipped: val context_refs_defs = the_context_def |> concl |> find_ter
 candle_kernel_vals	derive refs_defs: a list of theorems
-candle_kernel_vals	derive kernel_locs: no the_type_constants_def
+candle_kernel_vals	derive kernel_locs: no refs_defs
 candle_kernel_vals	ML code skipped: fun get_constructors th =   th |> concl |> find_terms (can $
 candle_kernel_vals	Overload type_ctors_set
 candle_kernel_vals	Overload term_ctors_set
@@ -4580,9 +4579,9 @@ cfLetAuto	ML code skipped: val solve_unique_refs = (rw[] >> qspec_then `s:heap` 
 cfLetAuto	derive REPLICATE_APPEND_DECOMPOSE_SYM: '"lr" SYM_CON'
 cfLetAuto	ML code skipped: fun eqtype_unicity_thm_tac x =   let       val assum = MP (S
 cfLetAuto	ML code skipped: val types_match_tac = rpt (CHANGED_TAC (rw[LIST_TYPE_def, ty
-cfLetAuto	line 90 is 115 characters
-cfLetAuto	line 343 is 145 characters
-cfLetAuto	line 359 is 104 characters
+cfLetAuto	line 91 is 115 characters
+cfLetAuto	line 344 is 145 characters
+cfLetAuto	line 360 is 104 characters
 cfMain	ML code skipped: fun mk_main_call s =
 cfMain	ML code skipped: ``Dlet unknown_loc (Pcon NONE []) (App Opapp [Var (Short ^s)
 cfMain	line 54 is 93 characters

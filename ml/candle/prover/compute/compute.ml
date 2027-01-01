@@ -18,7 +18,6 @@ needs "candle/standard/monadic/holKernelProof.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "compiler/backend/clos_call.ml";;
-needs "compiler/backend/reg_alloc/linear_scan.ml";;
 needs "lib/balanced_map.ml";;
 needs "lib/peg.ml";;
 needs "lib/term.ml";;
@@ -1404,7 +1403,7 @@ let compute_init_def = new_definition
 let compute_add_def,compute_add_ind = define_guess
   `compute_add ths tm =
      if ~(compute_init ths) then
-       failwith (implode (APPEND
+       raise_Failure (implode (APPEND
          "compute_add: wrong theorems provided for initializ" "ation"))
      else otherwise (st_ex_bind (dest_binary (holSyntax_Const (implode "+")
        ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp
@@ -1416,8 +1415,8 @@ let compute_add_def,compute_add_ind = define_guess
           (holSyntax_Const (implode "NUMERAL") ((\s t. holSyntax_Tyapp (implode
           "fun") [s; t]) (holSyntax_Tyapp (implode "num") []) (holSyntax_Tyapp
           (implode "num") []))) tm) res)) (\c.
-        st_ex_return (holKernel_Sequent [] c)))))) (failwith (implode
-          "compute_add"))`;;
+        st_ex_return (holKernel_Sequent [] c)))))) (raise_Failure
+          (implode "compute_add"))`;;
 
 (* -------------------------------------------------------------------------
  * compute
@@ -1477,31 +1476,33 @@ let check_var_def = new_definition
    match x1 with
      holSyntax_Var s ty ->
      (if ty = (holSyntax_Tyapp (implode "cval") []) then st_ex_return s else
-       failwith (strcat (implode "Kernel.compute: ill-typed variable: ") s))
+       raise_Failure (strcat (implode "Kernel.compute: ill-typed variable: ")
+       s))
    | _ ->
-     failwith (implode (APPEND
+     raise_Failure (implode (APPEND
        "Kernel.compute: non-variable argument on lhs of eq" "uation"))`;;
 
 let check_eqn_def = new_definition
   `check_eqn (holKernel_Sequent h c) =
-         st_ex_ignore_bind (if h = [] then st_ex_return one else failwith
-           (implode "Kernel.compute: non-empty hypotheses in equation"))
-           (st_ex_bind (dest_eq c) (\(ls,r). st_ex_bind (match list_dest_comb
-           [] ls with CONS f vs ->
+         st_ex_ignore_bind (if h = [] then st_ex_return one else
+           raise_Failure (implode
+           "Kernel.compute: non-empty hypotheses in equation")) (st_ex_bind
+           (dest_eq c) (\(ls,r). st_ex_bind (match list_dest_comb [] ls with
+           CONS f vs ->
                        if ALL_DISTINCT vs then st_ex_return (f,vs)
-                       else failwith (implode
+                       else raise_Failure (implode
                          "Kernel.compute: variables not distinct")
-                   | _ -> failwith (implode "")) (\(f,vs). st_ex_bind
+                   | _ -> raise_Failure (implode "")) (\(f,vs). st_ex_bind
                      (APPEND (holKernel_dest_const f)
-                 (failwith (implode (APPEND
+                 (raise_Failure (implode (APPEND
                    "Kernel.compute: not a constant being applied on lh" "s"))))
                    (\(nm,ty). st_ex_bind (compute_eval_map check_var vs)
                    (\args.
-         match dest_cexp r with NONE -> failwith (implode
+         match dest_cexp r with NONE -> raise_Failure (implode
            "Kernel.compute: rhs is not a cexp")
          | SOME cv ->
                st_ex_ignore_bind (if ALL (\v. MEM v args) (compute_var_list
-                 cv) then st_ex_return one else failwith (implode
+                 cv) then st_ex_return one else raise_Failure (implode
                  "Kernel.compute: rhs contains free variable")) (
                st_ex_return (nm,args,cv)))))))`;;
 
@@ -1511,7 +1512,7 @@ let compute_default_clock = new_definition
 let check_consts_def = new_definition
   `check_consts ars fn rhs =
      if ALL (\(c,n). MEM (c,n) ars) (compute_const_list rhs) then
-       st_ex_return one else failwith (strcat (strcat (strcat (implode
+       st_ex_return one else raise_Failure (strcat (strcat (strcat (implode
        "Kernel.compute: rhs of ") fn) (implode " has a constant "))
                (implode "with no equation associated to it."))`;;
 
@@ -1540,19 +1541,19 @@ let check_cexp_closed_def,check_cexp_closed_ind = define_guess_clauses
 
 let compute_def,compute_ind = define_guess
   `compute (ths,ceqs) tm =
-     C handle_Clash (\e. failwith (implode "impossible"))
+     C handle_Clash (\e. raise_Failure (implode "impossible"))
      (if ~(compute_init ths) then
-       failwith (implode (APPEND
+       raise_Failure (implode (APPEND
          "Kernel.compute: wrong theorems provided for initia" "lization"))
-     else match dest_cexp tm with NONE -> failwith (implode
+     else match dest_cexp tm with NONE -> raise_Failure (implode
        "Kernel.compute: term is not a compute_exp")
      | SOME cexp ->
            st_ex_ignore_bind (if check_cexp_closed [] cexp then st_ex_return
-             one else failwith (implode (APPEND
+             one else raise_Failure (implode (APPEND
              "Kernel.compute: free variables in starting express" "ion")))
              (st_ex_bind (compute_eval_map check_eqn ceqs) (\ceqs.
            st_ex_ignore_bind (if ALL_DISTINCT (MAP FST ceqs) then
-             st_ex_return one else failwith (implode (APPEND
+             st_ex_return one else raise_Failure (implode (APPEND
              "Kernel.compute: non-distinct function names in equ" "ations")))
              (let
            ars = MAP (\(f,(n,r)). (f,LENGTH n)) ceqs in

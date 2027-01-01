@@ -2,7 +2,7 @@
 (*  clos_to_bvl: ported from HOL4's
     compiler/backend/clos_to_bvlScript.sml
     A definition theory, with 45 definitions, 1 datatype and 24
-    theorems.  Needed by 8 files of the port.  *)
+    theorems.  Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*

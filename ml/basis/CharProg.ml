@@ -2,7 +2,8 @@
 (*  CharProg: ported from HOL4's
     basis/CharProgScript.sml
     A definition theory, with 2 definitions and 2 theorems.  Needed
-    by TextIOProg.ml, Word64Prog.ml and basis_ffi.ml.  *)
+    by TextIOProg.ml, Word64Prog.ml, basis_ffi.ml,
+    candle_kernelProg.ml and ml_hol_kernel_funsProg.ml.  *)
 (* ======================================================== *)
 
 (*

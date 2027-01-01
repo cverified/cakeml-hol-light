@@ -380,6 +380,7 @@ class Porter:
     self.db = db
     self.thy = thy
     self.path = db.thy_of_file[thy]
+    self.h4 = None
     self.kind = db.kind_of_thy[thy]
     names = db.names_for(thy)
     # a name that means another constant in this theory than it
@@ -566,13 +567,9 @@ class Porter:
         # regs).  Where the body of one overload reads a field of
         # two records in one statement, that is one record too few
         # (PENDING.md: lab_to_targetProof's word_cmp_lemma)
-        self.ctx.qualfields = self.ovl_thy.get(nm) or ''
-        try: self.ctx.overloads[nm] = self.in_thy(
-                 self.ovl_thy.get(nm), lambda: self.term(txt))
+        try: self.ctx.overloads[nm] = self.overload_text(nm, txt)
         except Exception:
           if old is not None: self.ctx.overloads[nm] = old
-        finally:
-          self.ctx.qualfields = ''
     # an overload whose body the port cannot read is dropped above
     # and the name then falls through to a constant of the same
     # name, which is how five files of the Candle kernel came to
@@ -1706,6 +1703,7 @@ class Porter:
           + self.at(b, 'the ML code' if b.kind == 'ML'
                        else 'the %s' % b.kind.lower()))
       new = self.out[before:]
+      if new and SAME: new = new + self.hol4_says(new)
       if new:
         # the resolution round says where each term stands, so
         # that the constants the session resolves them to can be
@@ -1799,7 +1797,8 @@ class Porter:
     # kernel as well)
     deps = sorted(set(self.deps) |
                   self.db.providers(self.thy, re.sub(
-                    r'new_specification \[', '[', strip_ml(text)),
+                    r'new_specification \[|^let (rec )?[\w\',]+ =', '[',
+                      strip_ml(text), flags=re.M),
                                     self.bound))
     needs = sorted(set('needs "%s";;' % self.db.mlpath_of(d)
                        for d in deps if d in self.db.thy_of_file))
@@ -2512,6 +2511,38 @@ class Porter:
         # is in the same map: what it means is the accessor
         self.ctx.accessor_names[n] = '%s_%s' % (self.tnm(ty), c)
 
+  def hol4_says(self, new):
+    """what HOL4 prints for the theorems of a block, for a load that
+       compares the two terms (CAKE_SAME, ml/lib/../tools/hol4/same.ml)"""
+    if self.h4 is None:
+      self.h4 = {}
+      try: d = totext.dump(self.thy)
+      except OSError: d = {}
+      for n, t in d.items():
+        if n.endswith('_ind'): continue
+        for m in (n, dbmod.short_thy(self.thy) + '_' + n):
+          self.h4.setdefault(ocaml_name(m), (n, t))
+    out = []
+    for m in BINDING.finditer('\n'.join(new)):
+      if m.group(1) not in self.h4: continue
+      n, t = self.h4[m.group(1)]
+      self.ctx.printed = True
+      self.ctx.intnums = self.ints((self.thy, n))
+      self.ctx.intneg = False
+      self.ctx.reclits, self.ctx.reclit = [], None
+      self.conof_said, self.contys, self.defkey = {}, set(), None
+      try:
+        t = totext.Text().theorem(totext.read(t))
+        s = fmt(self.term(t, defn=False), indent=3, width=79, last=2)
+        out.append('hol4_same "%s.%s" %s (fun () ->\n  `%s`);;'
+                   % (self.thy, n, m.group(1), s))
+      except Exception as ex:
+        out.append('print_string "HOL4SAME NOPORT %s.%s: %s\\n";;'
+                   % (self.thy, n, re.sub(r'[^ -!#-\[\]-~]', ' ',
+                                          str(ex))[:150]))
+      finally: self.ctx.printed = False
+    return out
+
   def ints(self, key):
     """are the numerals of a block integers?  2 is that HOL4 says
        that all of them are, and then no rule about a numeral next to
@@ -2594,6 +2625,19 @@ class Porter:
       # name stands, so HOL Light needs no overload of it
       _ = new
     return out
+
+  def overload_text(self, nm, txt):
+    """the body of an overload, read as the theory that declares it
+       reads it"""
+    thy = self.ovl_thy.get(nm)
+    self.ctx.qualfields = thy or ''
+    self.ctx.ovlthy = thy
+    self.ctx.ovldefs = {n for n, v in self.db.defs.items()
+                        if (thy, 'def') in v or (thy, 'con') in v}
+    try: return self.in_thy(thy, lambda: self.term(txt))
+    finally:
+      self.ctx.qualfields = ''
+      self.ctx.ovlthy, self.ctx.ovldefs = None, ()
 
   def in_thy(self, thy, f):
     """run f with the record fields of another theory, which is
@@ -2823,7 +2867,7 @@ class Porter:
       # the body of an overload may read a field of the variable
       self.ovl_was = dict(self.ctx.overloads)
       for nm, txt in self.raw_overloads.items():
-        try: self.ctx.overloads[nm] = self.term(txt)
+        try: self.ctx.overloads[nm] = self.overload_text(nm, txt)
         except Exception: pass
     rawterm = None
     if key in overrides.MATCH_CLAUSES:
@@ -5389,8 +5433,9 @@ class Porter:
       return
     args = {}
     for c in cons:
-      n = len([1 for i in range(9)
-               if self.db.con_argty.get((c, i)) is not None])
+      n = (self.db.con_arity(self.thy, c) or
+           len([1 for i in range(9)
+                if self.db.con_argty.get((c, i)) is not None]))
       args[c] = ' '.join('e%d' % (i + 1) for i in range(n))
     self.out.append(shorten(
       '(* HOL4 makes the functions of the exception type %s with ML\n'
@@ -5470,8 +5515,9 @@ class Porter:
       else:
         args.append('(%s)' % acc)
     self.mdef('run_' + new,
-              'run_%s x state =\n  run x (mk_%s %s)'
-              % (new, rty, ' '.join(args)))
+              'run_%s x state =\n  %s x (mk_%s %s)'
+              % (new, self.db.rename.get(('ml_monadBase', 'run'), 'run'),
+                 rty, ' '.join(args)))
 
   def hol_reln(self, b):
     r = hol4.hol_reln(b.text)
@@ -5964,6 +6010,14 @@ def check_no_run():
 
 
 # a theorem that the port writes by hand, as the file writes it
+BINDING = re.compile(r"^let ([A-Za-z_][A-Za-z_0-9']*)\b", re.M)
+SAME = os.environ.get('CAKE_SAME')
+if SAME:
+  sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/hol4')
+  sys.setrecursionlimit(100000)
+  import totext
+  totext.read_types()
+
 HANDTHM = re.compile(r"^let ([A-Za-z_][A-Za-z_0-9']*) =[ ]*"
                      r"(?:\n[ ]*)?(?:try[ ]+)?"
                      r"(?:prove|new_axiom|new_definition"

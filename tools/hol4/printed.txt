@@ -1,4 +1,5 @@
 DoubleProg fp64_word_concat_assoc
+IntProg num_cmp_v_thm
 RatProg Eval_REAL_DIV_lemma
 RatProg INT_NEG_DIV_FACTOR
 RatProg rat_neg_lem
@@ -15,7 +16,11 @@ TextIOProof map_w82c_takeUntilIncl_eq_takeUntilIncl_map_c2w8
 TextIOProof map_w82c_takeUntilIncl_eq_takeUntilIncl_map_c2w8_2
 TextIOProof open_option_SOME
 asmProps asserts_eval
+backend_enc_dec MEM_exp_size
+backend_enc_dec bvl_MEM_exp_size
 basis_ffi parts_ok_basis_st
+bvl_to_bvi compile_op_pmatch
+candle_kernelProg check_cexp_closed_ind
 cfDiv IMP_app_POSTd
 cfDiv IMP_app_POSTd_old
 cfDiv IMP_app_POSTd_one_FFI_part
@@ -35,6 +40,9 @@ holBool termsem_exists
 holBool termsem_forall
 holBool termsem_implies
 holBool termsem_not
+holKernelProof ABS_not_clash
+holKernelProof ABS_thm
+holKernelProof type_subst_fun
 holSemanticsExtra termsem_Equal
 holSemanticsExtra termsem_INST
 holSemanticsExtra termsem_sig

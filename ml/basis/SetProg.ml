@@ -2,7 +2,8 @@
 (*  SetProg: ported from HOL4's
     basis/SetProgScript.sml
     A definition theory, with no definitions and 3 theorems.  Needed
-    by HashtableProg.ml, TextIOProg.ml and basis_ffi.ml.  *)
+    by HashtableProg.ml, TextIOProg.ml, basis_ffi.ml,
+    candle_kernelProg.ml and ml_hol_kernel_funsProg.ml.  *)
 (* ======================================================== *)
 
 (*

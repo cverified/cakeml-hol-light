@@ -2,8 +2,7 @@
 (*  IntProg: ported from HOL4's
     basis/IntProgScript.sml
     A definition theory, with no definitions and 9 theorems.  Needed
-    by PrettyPrinterProg.ml, RatProg.ml, TextIOProg.ml and
-    basis_ffi.ml.  *)
+    by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*

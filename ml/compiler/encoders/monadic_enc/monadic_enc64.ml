@@ -162,8 +162,9 @@ let ienc_state_64_FIELDS = define_record "ienc_state_64"
   ["hash_tab_64","num#(64 asm#word8 list) list"];;
 let run_ienc_state_64_def = new_definition
   `run_ienc_state_64 x state =
-     run x (mk_enc_state_64 (REPLICATE (FST (ienc_state_64_hash_tab_64
-       state)) (SND (ienc_state_64_hash_tab_64 state))))`;;
+     ml_monadBase_run x (mk_enc_state_64 (REPLICATE (FST
+       (ienc_state_64_hash_tab_64 state)) (SND (ienc_state_64_hash_tab_64
+       state))))`;;
 
 
 let enc_secs_64_aux_def = new_definition

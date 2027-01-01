@@ -2,7 +2,8 @@
 (*  linear_scan: ported from HOL4's
     compiler/backend/reg_alloc/linear_scanScript.sml
     A definition theory, with 67 definitions, 4 datatypes and 5
-    theorems.  Needed by 8 files of the port.  *)
+    theorems.  Needed by linear_scanProof.ml, reg_allocProg.ml,
+    word_alloc.ml and word_allocProof.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -1076,7 +1077,7 @@ let i_linear_scan_hidden_state_FIELDS =
    "sorted_moves","num#num#num#num"];;
 let run_i_linear_scan_hidden_state_def = new_definition
   `run_i_linear_scan_hidden_state x state =
-     run x (mk_linear_scan_hidden_state (REPLICATE (FST
+     ml_monadBase_run x (mk_linear_scan_hidden_state (REPLICATE (FST
        (i_linear_scan_hidden_state_colors state)) (SND
        (i_linear_scan_hidden_state_colors state))) (REPLICATE (FST
        (i_linear_scan_hidden_state_int_beg state)) (SND

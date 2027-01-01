@@ -3747,19 +3747,19 @@ let clFFI_decode_encode = new_specification ["clFFI_decode"]
   ('setModel', 'V_mem_def'): """
 let is_V_def = new_specification ["is_V"] l_model_exists;;
 
-let V_tyax = prove
+let v_tyax = prove
  (`?x:'a+num. is_V x`,
   MP_TAC is_V_def THEN REWRITE_TAC[is_set_theory_pred_def] THEN
   DISCH_THEN(CHOOSE_THEN(ACCEPT_TAC o CONJUNCT1)));;
 
-let V_bij = new_type_definition "V" ("mk_V","dest_V") V_tyax;;
+let v_bij = new_type_definition "V" ("mk_V","dest_V") v_tyax;;
 
-let V_mem_rep_def = new_specification ["V_mem_rep"] is_V_def;;
+let v_mem_rep_def = new_specification ["V_mem_rep"] is_V_def;;
 """,
   ('setModel', 'is_model_V'): """
-let V_choice_def = new_specification ["V_choice"] v_choice_exists;;
+let v_choice_def = new_specification ["V_choice"] v_choice_exists;;
 
-let V_indset_def = new_specification ["V_indset"] (prove
+let v_indset_def = new_specification ["V_indset"] (prove
  (`?i:'a V. (?x:'a V. is_infinite V_mem x) ==> is_infinite V_mem i`,
   MESON_TAC[]));;
 """,

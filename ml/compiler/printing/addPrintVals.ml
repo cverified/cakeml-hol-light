@@ -70,12 +70,12 @@ let t_info_id_def = new_definition
 
 let update_type_names_def = new_definition
   `update_type_names ienv tn =
-     (let new = MAP (\(x,y). (x,t_info_id y)) (nsContents (inf_env_inf_t
+     let new = MAP (\(x,y). (x,t_info_id y)) (nsContents (inf_env_inf_t
        ienv)) in addPrintVals_type_names_id_map_fupd (K (ITLIST (\(nm,opt_id)
        id_map'. match opt_id with NONE -> id_map'
          | SOME id -> add_type_name nm id id_map') new
            (addPrintVals_type_names_id_map tn)))
-     tn)`;;
+     tn`;;
 
 let strip_tapp_fun_def,strip_tapp_fun_ind = define_guess
   `strip_tapp_fun t =
@@ -87,7 +87,7 @@ let strip_tapp_fun_def,strip_tapp_fun_ind = define_guess
    | t -> ([],t)`;;
 
 let tn_current_def = new_definition
-  `tn_current ienv id nm = (match nsLookup (inf_env_inf_v ienv) (pp_prefix nm)
+  `tn_current ienv id nm = match nsLookup (inf_env_inf_v ienv) (pp_prefix nm)
   with
      NONE -> F
    | SOME (_,t) ->
@@ -95,7 +95,7 @@ let tn_current_def = new_definition
      (if NULL params' then F else match LAST params' with
          Infer_Tapp _ id2 -> id2 = id
        | Infer_Tvar_db _ -> T
-       | _ -> F)))`;;
+       | _ -> F))`;;
 
 let add_to_namespace_def,add_to_namespace_ind = define_guess
   `(add_to_namespace (Short nm) x ns = nsBind nm x ns) /\
@@ -118,7 +118,7 @@ let FIND_SND_def = new_definition
 
 let tn_setup_fixes_def = new_definition
   `tn_setup_fixes ienv tn =
-     (let info = MAP (\(i,ns). MAP (\n. (n,tn_current ienv i n)) ns)
+     let info = MAP (\(i,ns). MAP (\n. (n,tn_current ienv i n)) ns)
          (toSortedAList (addPrintVals_type_names_id_map tn)) in
      let fixes = FLAT (MAP (\ns.
          let not_ok = MAP FST (FILTER ((~) o SND) ns) in
@@ -127,7 +127,7 @@ let tn_setup_fixes_def = new_definition
          MAP (\nm. (nm,fst_ok)) not_ok)
       info) in addPrintVals_type_names_pp_fixes_fupd (K (mk_namespace
         fixes))
-     tn)`;;
+     tn`;;
 
 let init_type_names_def = new_definition
   `init_type_names ienv = tn_setup_fixes ienv
@@ -225,7 +225,7 @@ let inf_t_to_s_def = new_definition
 
 let print_of_val_opts_def = new_definition
   `print_of_val_opts ienv tn (nm,inf_t) =
-     (let nm_str = id_to_str nm in
+     let nm_str = id_to_str nm in
      let idl = ast_Lit (ast_StrLit nm_str) in
      let tstr = ast_Lit (ast_StrLit (inf_t_to_s tn inf_t)) in
      let pp_hidden = Dlet unknown_loc ast_Pany (ast_App ast_Opapp [ast_Var
@@ -240,7 +240,7 @@ let print_of_val_opts_def = new_definition
                "val_eq"))))
                  [idl; pp_of_ast_t (addPrintVals_type_names_pp_fixes tn)
                    ast_t; ast_Var nm; tstr]])]) in
-     (nm_str,APPEND pp_val [pp_hidden]))`;;
+     (nm_str,APPEND pp_val [pp_hidden])`;;
 
 let val_prints_def = new_definition
   `val_prints tn prev_ienv decs_ienv =

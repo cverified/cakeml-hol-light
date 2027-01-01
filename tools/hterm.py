@@ -1477,6 +1477,7 @@ class Ctx:
     self.armvars = {}                  # arm body -> its integer
                                        # variables (a match arm
                                        # binds its own)
+    self.ovldefs, self.ovlthy = (), None
     self.printed = False               # is this a text of HOL4's?
     self.vars = {}                     # bound variables to rename
     self.wordnot = False               # is ~ the word complement?
@@ -1551,6 +1552,11 @@ class Ctx:
       if (thy, n2) in self.names or n2 in self.names:
         return self.names.get((thy, n2), self.names.get(n2, n2))
       return self.size_name(n2, thy) or self.case_name(n2, thy) or n2
+    # the body of an overload means the constants of the theory that
+    # declares it where that one has a constant of the name (the Call
+    # of panLang's TailCall)
+    if n in self.ovldefs:
+      return self.names.get((self.ovlthy, n), n)
     # NAME_MAP is HOL4's vocabulary against HOL Light's, for the
     # names the port has no constant of its own under.  Where this
     # theory has one, the resolution below says which it is and
