@@ -67,14 +67,14 @@ let ffi2heap_def = new_definition
   `ffi2heap ((proj,parts'):('ffi->(mlstring,ffi)fmap)#(mlstring
   list#(mlstring->word8 list->word8 list->ffi->(ffi cfHeapsBase_ffi_result)
   option)) list) st =
-     (if parts_ok st (proj,parts') then
+     if parts_ok st (proj,parts') then
        cfHeapsBase_FFI_split INSERT
        {cfHeapsBase_FFI_part s u ns ts |
          MEM (ns,u) parts' /\ ~(ns = []) /\
          ts = FILTER (ffi_has_index_in ns) (ffi_state_io_events st) /\
          (!n. MEM n ns ==> FLOOKUP (proj (ffi_state_ffi_state st)) n = SOME
            s)}
-     else {cfHeapsBase_FFI_full (ffi_state_io_events st)})`;;
+     else {cfHeapsBase_FFI_full (ffi_state_io_events st)}`;;
 
 (* st2heap: 'ffi state -> heap *)
 let st2heap_def = new_definition

@@ -326,8 +326,7 @@ let next_atom_def,next_atom_ind = define_guess
       else
         // input not recognised
         SOME (ErrA (mlstring_concat [(implode
-            "Unrecognised symbol: "); integer_word_toString c]),Locs loc
-            loc,cs))`;;
+            "Unrecognised symbol: "); chr_to_str c]),Locs loc loc,cs))`;;
 
 let next_atom_LESS = prove
  (`!input l s l' rest.

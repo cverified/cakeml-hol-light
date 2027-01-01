@@ -26,8 +26,12 @@ let _ = do_list hide_constant ["Bool"; "Equal"; "Fun"; "concl"; "const_list";
 
 (* HOL4 holSyntaxExtraScript.sml:16-17: ML code, not ported *)
 
-(* HOL4 holSyntaxExtraScript.sml:19-26: a theorem that HOL4 states as the
-   value of an ML expression: type_ind *)
+(* HOL4 holSyntaxExtraScript.sml:19-26: HOL4 computes this statement *)
+let type_ind = prove
+ (`!(P:type->bool). (!(m:mlstring). P (holSyntax_Tyvar m)) /\ (!(l:type
+  list). ALL P l ==> (!(m:mlstring). P (holSyntax_Tyapp m l))) ==>
+  (!(t:type). P t)`,
+  CHEAT_TAC);;
 
 let type1_size_append = prove
  (`!l1 l2. list_size holSyntax_type_size (APPEND l1 l2) = list_size
@@ -192,11 +196,19 @@ let subtype1 = cake_inductive
 (* HOL4 holSyntaxExtraScript.sml:265: the overload subtype, which the port
    expands *)
 
-(* HOL4 holSyntaxExtraScript.sml:267-270: a theorem that HOL4 states as the
-   value of an ML expression: subtype_Tyvar *)
+(* HOL4 holSyntaxExtraScript.sml:267-270: HOL4 computes this statement *)
+let subtype_Tyvar = prove
+ (`RTC subtype1 (ty:type) (holSyntax_Tyvar (x:mlstring)) <=> ty =
+  holSyntax_Tyvar x`,
+  CHEAT_TAC);;
+add_simp subtype_Tyvar;;
 
-(* HOL4 holSyntaxExtraScript.sml:272-275: a theorem that HOL4 states as the
-   value of an ML expression: subtype_Tyapp *)
+(* HOL4 holSyntaxExtraScript.sml:272-275: HOL4 computes this statement *)
+let subtype_Tyapp = prove
+ (`RTC subtype1 (ty:type) (holSyntax_Tyapp (name:mlstring) (args:type list))
+  <=> ty = holSyntax_Tyapp name args \/ (?(u:type). RTC subtype1 ty u /\ u IN
+  set_of_list args)`,
+  CHEAT_TAC);;
 
 let subtype_type_ok = prove
  (`!tysig ty1 ty2. type_ok tysig ty2 /\ RTC subtype1 ty1 ty2 ==> type_ok
@@ -212,15 +224,31 @@ let subterm1 = cake_inductive
    subterm1 v (holSyntax_Abs v tm)`;;
 (* HOL4 holSyntaxExtraScript.sml:303: the overload subterm, which the port
    expands *)
-(* HOL4 holSyntaxExtraScript.sml:304-307: a theorem that HOL4 states as the
-   value of an ML expression: subterm_Var *)
-(* HOL4 holSyntaxExtraScript.sml:308-311: a theorem that HOL4 states as the
-   value of an ML expression: subterm_Const *)
+(* HOL4 holSyntaxExtraScript.sml:304-307: HOL4 computes this statement *)
+let subterm_Var = prove
+ (`RTC subterm1 (tm:holSyntax_term) (holSyntax_Var (x:mlstring) (ty:type))
+  <=> tm = holSyntax_Var x ty`,
+  CHEAT_TAC);;
+add_simp subterm_Var;;
+(* HOL4 holSyntaxExtraScript.sml:308-311: HOL4 computes this statement *)
+let subterm_Const = prove
+ (`RTC subterm1 (tm:holSyntax_term) (holSyntax_Const (x:mlstring) (ty:type))
+  <=> tm = holSyntax_Const x ty`,
+  CHEAT_TAC);;
+add_simp subterm_Const;;
 
-(* HOL4 holSyntaxExtraScript.sml:313-316: a theorem that HOL4 states as the
-   value of an ML expression: subterm_Comb *)
-(* HOL4 holSyntaxExtraScript.sml:317-320: a theorem that HOL4 states as the
-   value of an ML expression: subterm_Abs *)
+(* HOL4 holSyntaxExtraScript.sml:313-316: HOL4 computes this statement *)
+let subterm_Comb = prove
+ (`RTC subterm1 (tm:holSyntax_term) (holSyntax_Comb (t1:holSyntax_term)
+  (t2:holSyntax_term)) <=> tm = holSyntax_Comb t1 t2 \/ RTC subterm1 tm t1 \/
+  RTC subterm1 tm t2`,
+  CHEAT_TAC);;
+(* HOL4 holSyntaxExtraScript.sml:317-320: HOL4 computes this statement *)
+let subterm_Abs = prove
+ (`RTC subterm1 (tm:holSyntax_term) (holSyntax_Abs (v:holSyntax_term)
+  (t:holSyntax_term)) <=> tm = holSyntax_Abs v t \/ RTC subterm1 tm t \/ RTC
+  subterm1 tm v`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let subterm_welltyped_helper = prove
@@ -233,11 +261,55 @@ let subterm_welltyped = prove
 
 (* term ordering *)
 
-(* HOL4 holSyntaxExtraScript.sml:336-344: a theorem that HOL4 states as the
-   value of an ML expression: type_lt_thm *)
+(* HOL4 holSyntaxExtraScript.sml:336-344: HOL4 computes this statement *)
+let type_lt_thm = prove
+ (`(!(x2:mlstring) (x1:mlstring). type_lt (holSyntax_Tyvar x1)
+  (holSyntax_Tyvar x2) <=> mlstring_lt x1 x2) /\ (!(_2:type list)
+  (_1:mlstring) (_0':mlstring). type_lt (holSyntax_Tyvar _0')
+  (holSyntax_Tyapp _1 _2) <=> T) /\ (!(_5:mlstring) (_4:type list)
+  (_3:mlstring). type_lt (holSyntax_Tyapp _3 _4) (holSyntax_Tyvar _5) <=> F)
+  /\ (!(x2:mlstring) (x1:mlstring) (args2:type list) (args1:type list).
+  type_lt (holSyntax_Tyapp x1 args1) (holSyntax_Tyapp x2 args2) <=> (LEX)
+  mlstring_lt (LLEX type_lt) (x1,args1) (x2,args2))`,
+  CHEAT_TAC);;
 
-(* HOL4 holSyntaxExtraScript.sml:346-368: a theorem that HOL4 states as the
-   value of an ML expression: term_lt_thm *)
+(* HOL4 holSyntaxExtraScript.sml:346-368: HOL4 computes this statement *)
+let term_lt_thm = prove
+ (`(!(x2:mlstring) (x1:mlstring) (ty2:type) (ty1:type). term_lt
+  (holSyntax_Var x1 ty1) (holSyntax_Var x2 ty2) <=> (LEX) mlstring_lt type_lt
+  (x1,ty1) (x2,ty2)) /\ (!(_3:type) (_2:mlstring) (_1:type) (_0':mlstring).
+  term_lt (holSyntax_Var _0' _1) (holSyntax_Const _2 _3) <=> T)
+  /\ (!(_7:holSyntax_term) (_6:holSyntax_term) (_5:type) (_4:mlstring).
+  term_lt (holSyntax_Var _4 _5) (holSyntax_Comb _6 _7) <=> T) /\ (!(_9:type)
+  (_8:mlstring) (_11:holSyntax_term) (_10:holSyntax_term). term_lt
+  (holSyntax_Var _8 _9) (holSyntax_Abs _10 _11) <=> T) /\ (!(_15:type)
+  (_14:mlstring) (_13:type) (_12:mlstring). term_lt (holSyntax_Const _12 _13)
+  (holSyntax_Var _14 _15) <=> F) /\ (!(x2:mlstring) (x1:mlstring) (ty2:type)
+  (ty1:type). term_lt (holSyntax_Const x1 ty1) (holSyntax_Const x2 ty2) <=>
+  (LEX) mlstring_lt type_lt (x1,ty1) (x2,ty2)) /\ (!(_19:holSyntax_term)
+  (_18:holSyntax_term) (_17:type) (_16:mlstring). term_lt (holSyntax_Const
+  _16 _17) (holSyntax_Comb _18 _19) <=> T) /\ (!(_23:holSyntax_term)
+  (_22:holSyntax_term) (_21:type) (_20:mlstring). term_lt (holSyntax_Const
+  _20 _21) (holSyntax_Abs _22 _23) <=> T) /\ (!(_27:type) (_26:mlstring)
+  (_25:holSyntax_term) (_24:holSyntax_term). term_lt (holSyntax_Comb _24 _25)
+  (holSyntax_Var _26 _27) <=> F) /\ (!(_31:type) (_30:mlstring)
+  (_29:holSyntax_term) (_28:holSyntax_term). term_lt (holSyntax_Comb _28 _29)
+  (holSyntax_Const _30 _31) <=> F) /\ (!(t2:holSyntax_term)
+  (t1:holSyntax_term) (s2:holSyntax_term) (s1:holSyntax_term). term_lt
+  (holSyntax_Comb s1 s2) (holSyntax_Comb t1 t2) <=> (LEX) term_lt term_lt
+  (s1,s2) (t1,t2)) /\ (!(_35:holSyntax_term) (_34:holSyntax_term)
+  (_33:holSyntax_term) (_32:holSyntax_term). term_lt (holSyntax_Comb _32 _33)
+  (holSyntax_Abs _34 _35) <=> T) /\ (!(_39:type) (_38:mlstring)
+  (_37:holSyntax_term) (_36:holSyntax_term). term_lt (holSyntax_Abs _36 _37)
+  (holSyntax_Var _38 _39) <=> F) /\ (!(_43:type) (_42:mlstring)
+  (_41:holSyntax_term) (_40:holSyntax_term). term_lt (holSyntax_Abs _40 _41)
+  (holSyntax_Const _42 _43) <=> F) /\ (!(_47:holSyntax_term)
+  (_46:holSyntax_term) (_45:holSyntax_term) (_44:holSyntax_term). term_lt
+  (holSyntax_Abs _44 _45) (holSyntax_Comb _46 _47) <=> F)
+  /\ (!(t2:holSyntax_term) (t1:holSyntax_term) (s2:holSyntax_term)
+  (s1:holSyntax_term). term_lt (holSyntax_Abs s1 s2) (holSyntax_Abs t1 t2)
+  <=> (LEX) term_lt term_lt (s1,s2) (t1,t2))`,
+  CHEAT_TAC);;
 
 let type_cmp_refl = prove
  (`type_cmp t t = EQUAL`,
@@ -534,11 +606,18 @@ let hypset_ok_eq = prove
             ((h1 = h2) <=> (set_of_list h1 = set_of_list h2))`,
   CHEAT_TAC);;
 
-(* HOL4 holSyntaxExtraScript.sml:1035-1037: a theorem that HOL4 states as
-   the value of an ML expression: hypset_ok_append *)
+(* HOL4 holSyntaxExtraScript.sml:1035-1037: HOL4 computes this statement *)
+let hypset_ok_append = prove
+ (`!(L1:holSyntax_term list) (L2:holSyntax_term list). hypset_ok (APPEND L1
+  L2) <=> hypset_ok L1 /\ hypset_ok L2 /\ (L1 = [] \/ L2 = [] \/ alpha_lt
+  (LAST L1) (HD L2))`,
+  CHEAT_TAC);;
 
-(* HOL4 holSyntaxExtraScript.sml:1039-1041: a theorem that HOL4 states as
-   the value of an ML expression: hypset_ok_el_less *)
+(* HOL4 holSyntaxExtraScript.sml:1039-1041: HOL4 computes this statement *)
+let hypset_ok_el_less = prove
+ (`!(ls:holSyntax_term list). hypset_ok ls <=> (!(m:num) (n:num). m < n /\ n
+  < LENGTH ls ==> alpha_lt (EL m ls) (EL n ls))`,
+  CHEAT_TAC);;
 
 (* term_union lemmas *)
 
@@ -1362,11 +1441,13 @@ let variant_def,variant_ind = define_guess
           (implode "'")) ty)
      | _ -> v else v`;;
 
-(* HOL4 holSyntaxExtraScript.sml:2859-2894: a theorem that HOL4 states as
-   the value of an ML expression: variant_vsubst_thm *)
+(* HOL4 holSyntaxExtraScript.sml:2859-2894: HOL4 computes this statement *)
+let variant_vsubst_thm = prove
+ (`variant [x:holSyntax_term] (holSyntax_Var (name:mlstring) (ty:type)) =
+  holSyntax_Var (VARIANT x (explode name) ty) ty`,
+  CHEAT_TAC);;
 
-(* HOL4 holSyntaxExtraScript.sml:2896-2897: a theorem that HOL4 states as
-   the value of an ML expression: VSUBST_thm *)
+let VSUBST_thm = REWRITE_RULE [SYM variant_vsubst_thm] VSUBST_def;;
 
 let subtract_def = new_definition
   `subtract l1 l2 = FILTER (\t. ~(MEM t l2)) l1`;;
@@ -1404,8 +1485,12 @@ let MEM_frees_EQ = prove
   (holSyntax_Var n ty) (frees a))`,
   CHEAT_TAC);;
 
-(* HOL4 holSyntaxExtraScript.sml:2953-3001: a theorem that HOL4 states as
-   the value of an ML expression: variant_inst_thm *)
+(* HOL4 holSyntaxExtraScript.sml:2953-3001: HOL4 computes this statement *)
+let variant_inst_thm = prove
+ (`welltyped (a:holSyntax_term) ==> variant (frees a) (holSyntax_Var
+  (name:mlstring) (ty1:type)) = holSyntax_Var (VARIANT a (explode name) ty1)
+  ty1`,
+  CHEAT_TAC);;
 
 let INST_CORE_Abs_thm = prove
  (`!v t env tyin. welltyped (holSyntax_Abs v t) ==>

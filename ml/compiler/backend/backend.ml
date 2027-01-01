@@ -21,7 +21,9 @@ needs "compiler/backend/flat_to_clos.ml";;
 needs "compiler/backend/jsonLang.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/lab_to_target.ml";;
+needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "compiler/backend/presLang.ml";;
+needs "compiler/backend/reg_alloc/reg_alloc.ml";;
 needs "compiler/backend/source_to_flat.ml";;
 needs "compiler/backend/source_to_source.ml";;
 needs "compiler/backend/stack_to_lab.ml";;
@@ -35,8 +37,10 @@ needs "compiler/backend/word_to_stack.ml";;
 needs "compiler/backend/word_to_word.ml";;
 needs "compiler/backend/word_unreach.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "lib/multiword.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/namespace.ml";;
 needs "semantics/primTypes.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
 
@@ -247,8 +251,22 @@ let prim_config_def = new_definition
      FST (to_flat (mk_backend_config empty_config ARB ARB ARB ARB ARB ARB
        ARB ARB ARB ARB) (prim_types_program))`;;
 
-(* HOL4 backendScript.sml:210-211: a theorem that HOL4 states as the value
-   of an ML expression: prim_config_eq *)
+(* HOL4 backendScript.sml:210-211: HOL4 computes this statement *)
+let prim_config_eq = prove
+ (`prim_config = backend_config_source_conf_fupd (K
+  (source_to_flat_config_next_fupd (K (next_indices_vidx_fupd (K 1)
+  (next_indices_tidx_fupd (K 2) (next_indices_eidx_fupd (K 4) ARB))))
+  (source_to_flat_config_mod_env_fupd (K (source_to_flat_environment_c_fupd
+  (K (Bind [(implode "::",0,SOME (1,[(0,0); (0,2)])); (implode "[]",0,SOME
+  (1,[(0,0); (0,2)])); (implode "True",1,SOME (0,[(0,0); (1,0)])); (implode
+  "False",0,SOME (0,[(0,0); (1,0)])); (implode "Subscript",3,NONE); (implode
+  "Div",2,NONE); (implode "Chr",1,NONE); (implode "Bind",0,NONE)] []))
+  (source_to_flat_environment_v_fupd (K (Bind [] [])) ARB)))
+  (source_to_flat_config_pattern_cfg_fupd (K
+  (flat_pattern_config_pat_heuristic_fupd (K 0) ARB))
+  (source_to_flat_config_envs_fupd (K (environment_store_next_fupd (K 1)
+  (environment_store_env_gens_fupd (K (LS LN)) ARB))) ARB))))) ARB`,
+  CHEAT_TAC);;
 
 let from_lab_def = new_definition
   `backend_from_lab asm_conf c names p bm =

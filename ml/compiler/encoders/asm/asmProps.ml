@@ -180,8 +180,39 @@ let sym_target_state_rel = prove
    an ML expression: all_pcs *)
 
 (* HOL4 asmPropsScript.sml:197-205: ML code, not ported *)
-(* HOL4 asmPropsScript.sml:206-207: a theorem that HOL4 states as the value
-   of an ML expression: asserts_eval *)
+(* HOL4 asmPropsScript.sml:206-207: HOL4 computes this statement *)
+let asserts_eval = prove
+ (`(asserts 0 (target_next:num->'a->'a) (s:'a) (P:'a->bool) (Q:'a->bool) <=>
+  Q (target_next 0 s)) /\ (asserts 1 target_next s P Q <=> (let ms' =
+  target_next 1 s in P ms' /\ asserts 0 target_next ms' P Q)) /\ (asserts 2
+  target_next s P Q <=> (let ms' = target_next 2 s in P ms' /\ asserts 1
+  target_next ms' P Q)) /\ (asserts 3 target_next s P Q <=> (let ms' =
+  target_next 3 s in P ms' /\ asserts 2 target_next ms' P Q)) /\ (asserts 4
+  target_next s P Q <=> (let ms' = target_next 4 s in P ms' /\ asserts 3
+  target_next ms' P Q)) /\ (asserts 5 target_next s P Q <=> (let ms' =
+  target_next 5 s in P ms' /\ asserts 4 target_next ms' P Q)) /\ (asserts 6
+  target_next s P Q <=> (let ms' = target_next 6 s in P ms' /\ asserts 5
+  target_next ms' P Q)) /\ (asserts 7 target_next s P Q <=> (let ms' =
+  target_next 7 s in P ms' /\ asserts 6 target_next ms' P Q)) /\ (asserts 8
+  target_next s P Q <=> (let ms' = target_next 8 s in P ms' /\ asserts 7
+  target_next ms' P Q)) /\ (asserts 9 target_next s P Q <=> (let ms' =
+  target_next 9 s in P ms' /\ asserts 8 target_next ms' P Q)) /\ (asserts 10
+  target_next s P Q <=> (let ms' = target_next 10 s in P ms' /\ asserts 9
+  target_next ms' P Q)) /\ (asserts 11 target_next s P Q <=> (let ms' =
+  target_next 11 s in P ms' /\ asserts 10 target_next ms' P Q)) /\ (asserts
+  12 target_next s P Q <=> (let ms' = target_next 12 s in P ms' /\ asserts 11
+  target_next ms' P Q)) /\ (asserts 13 target_next s P Q <=> (let ms' =
+  target_next 13 s in P ms' /\ asserts 12 target_next ms' P Q)) /\ (asserts
+  14 target_next s P Q <=> (let ms' = target_next 14 s in P ms' /\ asserts 13
+  target_next ms' P Q)) /\ (asserts 15 target_next s P Q <=> (let ms' =
+  target_next 15 s in P ms' /\ asserts 14 target_next ms' P Q)) /\ (asserts
+  16 target_next s P Q <=> (let ms' = target_next 16 s in P ms' /\ asserts 15
+  target_next ms' P Q)) /\ (asserts 17 target_next s P Q <=> (let ms' =
+  target_next 17 s in P ms' /\ asserts 16 target_next ms' P Q)) /\ (asserts
+  18 target_next s P Q <=> (let ms' = target_next 18 s in P ms' /\ asserts 17
+  target_next ms' P Q)) /\ (asserts 19 target_next s P Q <=> (let ms' =
+  target_next 19 s in P ms' /\ asserts 18 target_next ms' P Q))`,
+  CHEAT_TAC);;
 
 let asserts_IMP_FOLDR_COUNT_LIST = prove
  (`!n next' ms P Q. asserts n next' ms P Q ==>
@@ -204,8 +235,32 @@ let asserts_WEAKEN = prove
   CHEAT_TAC);;
 
 (* HOL4 asmPropsScript.sml:269-273: ML code, not ported *)
-(* HOL4 asmPropsScript.sml:274-275: a theorem that HOL4 states as the value
-   of an ML expression: asserts2_eval *)
+(* HOL4 asmPropsScript.sml:274-275: HOL4 computes this statement *)
+let asserts2_eval = prove
+ (`asserts2 0 (fi:num->'b->'a) (fc:'a->'b) (s:'a) (P:'a->'b->bool)
+  /\ (asserts2 1 fi fc s P <=> P s (fc s) /\ asserts2 0 fi fc (fi 1 (fc s))
+  P) /\ (asserts2 2 fi fc s P <=> P s (fc s) /\ asserts2 1 fi fc (fi 2 (fc
+  s)) P) /\ (asserts2 3 fi fc s P <=> P s (fc s) /\ asserts2 2 fi fc (fi 3
+  (fc s)) P) /\ (asserts2 4 fi fc s P <=> P s (fc s) /\ asserts2 3 fi fc (fi
+  4 (fc s)) P) /\ (asserts2 5 fi fc s P <=> P s (fc s) /\ asserts2 4 fi fc
+  (fi 5 (fc s)) P) /\ (asserts2 6 fi fc s P <=> P s (fc s) /\ asserts2 5 fi
+  fc (fi 6 (fc s)) P) /\ (asserts2 7 fi fc s P <=> P s (fc s) /\ asserts2 6
+  fi fc (fi 7 (fc s)) P) /\ (asserts2 8 fi fc s P <=> P s (fc s) /\ asserts2
+  7 fi fc (fi 8 (fc s)) P) /\ (asserts2 9 fi fc s P <=> P s (fc s)
+  /\ asserts2 8 fi fc (fi 9 (fc s)) P) /\ (asserts2 10 fi fc s P <=> P s (fc
+  s) /\ asserts2 9 fi fc (fi 10 (fc s)) P) /\ (asserts2 11 fi fc s P <=> P s
+  (fc s) /\ asserts2 10 fi fc (fi 11 (fc s)) P) /\ (asserts2 12 fi fc s P <=>
+  P s (fc s) /\ asserts2 11 fi fc (fi 12 (fc s)) P) /\ (asserts2 13 fi fc s P
+  <=> P s (fc s) /\ asserts2 12 fi fc (fi 13 (fc s)) P) /\ (asserts2 14 fi fc
+  s P <=> P s (fc s) /\ asserts2 13 fi fc (fi 14 (fc s)) P) /\ (asserts2 15
+  fi fc s P <=> P s (fc s) /\ asserts2 14 fi fc (fi 15 (fc s)) P)
+  /\ (asserts2 16 fi fc s P <=> P s (fc s) /\ asserts2 15 fi fc (fi 16 (fc
+  s)) P) /\ (asserts2 17 fi fc s P <=> P s (fc s) /\ asserts2 16 fi fc (fi 17
+  (fc s)) P) /\ (asserts2 18 fi fc s P <=> P s (fc s) /\ asserts2 17 fi fc
+  (fi 18 (fc s)) P) /\ (asserts2 19 fi fc s P <=> P s (fc s) /\ asserts2 18
+  fi fc (fi 19 (fc s)) P) /\ (asserts2 20 fi fc s P <=> P s (fc s)
+  /\ asserts2 19 fi fc (fi 20 (fc s)) P)`,
+  CHEAT_TAC);;
 
 let asserts2_change_interfer = prove
  (`asserts2 n fi fc ms P /\

@@ -1258,15 +1258,15 @@ let RARRAY2D_def = new_definition
 
 let IMP_EvalM_Mat_cases = prove
  (`!st a (r1:'b) env exp r2 y.
-      ast_Eval env exp (a r1) /\
+      ml_translator_Eval env exp (a r1) /\
       (match y with INL (vars,exp) ->
                    (ALL_DISTINCT (ast_pats_bindings (MAP ast_Pvar vars)) /\
                     (!v. a r1 v ==>
                          (?name vals t.
                            v = semanticPrimitives_Conv NONE vals /\
                            LENGTH vals = LENGTH vars /\
-                           EvalM ro (ml_monad_translator_write_list (ZIP
-                             vars vals) env) st exp r2
+                           EvalM ro (ml_translator_write_list (ZIP vars
+                             vals) env) st exp r2
                              ((H:('a->(heap_part->bool)->bool)#('ffi->(mlstring
                              ,ffi)fmap)#(mlstring list#(mlstring->word8
                              list->word8 list->ffi->(ffi
@@ -1278,8 +1278,8 @@ let IMP_EvalM_Mat_cases = prove
                           v = semanticPrimitives_Conv (SOME t) vals /\
                           MEM (name,vars,exp,t) ps /\
                           LENGTH vals = LENGTH vars /\
-                          EvalM ro (ml_monad_translator_write_list (ZIP vars
-                            vals) env) st exp r2 H))) ==>
+                          EvalM ro (ml_translator_write_list (ZIP vars vals)
+                            env) st exp r2 H))) ==>
       EvalM ro env st (ast_Mat exp (Mat_cases y)) r2 H`,
   CHEAT_TAC);;
 

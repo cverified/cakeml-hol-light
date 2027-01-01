@@ -11,6 +11,8 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
+needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
+needs "compiler/backend/reg_alloc/reg_alloc.ml";;
 needs "lib/alist_tree.ml";;
 needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;
@@ -501,8 +503,17 @@ let init_state_env_thm = prove
  (`THE (prim_sem_env ffi) = (ml_prog_init_state ffi,init_env)`,
   CHEAT_TAC);;
 
-(* HOL4 ml_progScript.sml:651-657: a theorem that HOL4 states as the value
-   of an ML expression: nsLookup_init_env_pfun_eqs *)
+(* HOL4 ml_progScript.sml:651-657: HOL4 computes this statement *)
+let nsLookup_init_env_pfun_eqs = prove
+ (`nsLookup_Short (sem_env_c init_env) = ALOOKUP [(implode "::",2,TypeStamp
+  (implode "::") 1); (implode "[]",0,TypeStamp (implode "[]") 1); (implode
+  "True",0,TypeStamp (implode "True") 0); (implode "False",0,TypeStamp
+  (implode "False") 0); (implode "Subscript",0,ExnStamp 3); (implode
+  "Div",0,ExnStamp 2); (implode "Chr",0,ExnStamp 1); (implode
+  "Bind",0,ExnStamp 0)] /\ nsLookup_Short (sem_env_v init_env) = ALOOKUP []
+  /\ nsLookup_Mod1 (sem_env_c init_env) = ALOOKUP [] /\ nsLookup_Mod1
+  (sem_env_v init_env) = ALOOKUP []`,
+  CHEAT_TAC);;
 
 (* HOL4 ml_progScript.sml:659: ML code, not ported *)
 

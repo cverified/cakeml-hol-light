@@ -1582,6 +1582,8 @@ class Ctx:
     if r and '$' in r and not self.asking:
       r = self.tyname(r) + nm[3:]
       if r in cands: return r
+    if r and r[0] == '=' and not self.asking and r[1:] in cands:
+      return r[1:]
     key = getattr(occ, 'key', None)
     cands = [c for i, c in enumerate(cands)
              if c and re.match(r"[A-Za-z_][\w']*$", c)

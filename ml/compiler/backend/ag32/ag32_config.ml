@@ -22,8 +22,11 @@ let _ = cake_theory "ag32_config"
 let ag32_names_def = new_definition
   `ag32_names = (LN:num spt)`;;
 
-(* HOL4 ag32_configScript.sml:14-15: a theorem that HOL4 states as the value
-   of an ML expression: ag32_names_def *)
+(* HOL4 ag32_configScript.sml:14-15: HOL4 computes this statement *)
+(* ag32_names_def[compute,allow_rebind] *)
+let ag32_config_ag32_names_def = prove
+ (`ag32_names = LN`,
+  CHEAT_TAC);;
 
 (* HOL4 ag32_configScript.sml:17-23: the ML values that the definitions
    below antiquote *)

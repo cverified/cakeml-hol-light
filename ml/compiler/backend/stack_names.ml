@@ -11,10 +11,8 @@
   architecture.
 *)
 
-needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
-needs "lib/patternMatches.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 
@@ -117,72 +115,26 @@ let stack_names_comp_def,stack_names_comp_ind = define_wf
 (* HOL4 stack_namesScript.sml:89-99: HOL4 computes this statement *)
 (* comp_pmatch *)
 let stack_names_comp_pmatch = prove
- (`!(f:num spt) (p:'a stack_prog). stack_names_comp f p = PMATCH p
-  [PMATCH_ROW (\(r:num). stack_Halt r) (\(r:num). T) (\(r:num). stack_Halt
-  (tlookup f r)); PMATCH_ROW (\(r:num). stack_Raise r) (\(r:num). T)
-  (\(r:num). stack_Raise (tlookup f r)); PMATCH_ROW (\(n:num). stack_Break n)
-  (\(n:num). T) (\(n:num). stack_Break n); PMATCH_ROW (\(n:num).
-  stack_Continue n) (\(n:num). T) (\(n:num). stack_Continue n); PMATCH_ROW
-  (\(r:num). stack_Return r) (\(r:num). T) (\(r:num). stack_Return (tlookup f
-  r)); PMATCH_ROW (\(i2:'a asm_inst). stack_Inst i2) (\(i2:'a asm_inst). T)
-  (\(i2:'a asm_inst). stack_Inst (inst_find_name f i2)); PMATCH_ROW (UNCURRY
-  (\(i1:num). UNCURRY (\(l1:num) (l2:num). stack_LocValue i1 l1 l2)))
-  (UNCURRY (\(i1:num). UNCURRY (\(l1:num) (l2:num). T))) (UNCURRY (\(i1:num).
-  UNCURRY (\(l1:num) (l2:num). stack_LocValue (tlookup f i1) l1 l2)));
-  PMATCH_ROW (UNCURRY (\(p1:'a stack_prog) (p2:'a stack_prog). stack_Seq p1
-  p2)) (UNCURRY (\(p1:'a stack_prog) (p2:'a stack_prog). T)) (UNCURRY
-  (\(p1:'a stack_prog) (p2:'a stack_prog). stack_Seq (stack_names_comp f p1)
-  (stack_names_comp f p2))); PMATCH_ROW (UNCURRY (\(c:cmp). UNCURRY
-  (\(r:num). UNCURRY (\(ri:'a asm_reg_imm). UNCURRY (\(p1:'a stack_prog)
-  (p2:'a stack_prog). stack_If c r ri p1 p2))))) (UNCURRY (\(c:cmp). UNCURRY
-  (\(r:num). UNCURRY (\(ri:'a asm_reg_imm). UNCURRY (\(p1:'a stack_prog)
-  (p2:'a stack_prog). T))))) (UNCURRY (\(c:cmp). UNCURRY (\(r:num). UNCURRY
-  (\(ri:'a asm_reg_imm). UNCURRY (\(p1:'a stack_prog) (p2:'a stack_prog).
+ (`!(f:num spt) (p:'a stack_prog). stack_names_comp f p = (match p with
+  stack_Halt r -> stack_Halt (tlookup f r) | stack_Raise r -> stack_Raise
+  (tlookup f r) | stack_Break n -> stack_Break n | stack_Continue n ->
+  stack_Continue n | stack_Return r -> stack_Return (tlookup f r) |
+  stack_Inst i2 -> stack_Inst (inst_find_name f i2) | stack_LocValue i1 l1 l2
+  -> stack_LocValue (tlookup f i1) l1 l2 | stack_Seq p1 p2 -> stack_Seq
+  (stack_names_comp f p1) (stack_names_comp f p2) | stack_If c r ri p1 p2 ->
   stack_If c (tlookup f r) (ri_find_name f ri) (stack_names_comp f p1)
-  (stack_names_comp f p2)))))); PMATCH_ROW (\(p1:'a stack_prog). stack_Loop
-  p1) (\(p1:'a stack_prog). T) (\(p1:'a stack_prog). stack_Loop
-  (stack_names_comp f p1)); PMATCH_ROW (UNCURRY (\(ret:('a
-  stack_prog#num#num#num) option). UNCURRY (\(dest1:num+num) (exc:('a
-  stack_prog#num#num) option). stack_Call ret dest1 exc))) (UNCURRY
-  (\(ret:('a stack_prog#num#num#num) option). UNCURRY (\(dest1:num+num)
-  (exc:('a stack_prog#num#num) option). T))) (UNCURRY (\(ret:('a
-  stack_prog#num#num#num) option). UNCURRY (\(dest1:num+num) (exc:('a
-  stack_prog#num#num) option). stack_Call (PMATCH ret [PMATCH_ROW (\(_:1).
-  NONE) (\(_:1). T) (\(_:1). NONE); PMATCH_ROW (UNCURRY (\(p1:'a stack_prog).
-  UNCURRY (\(lr:num). UNCURRY (\(l1:num) (l2:num). SOME (p1,lr,l1,l2)))))
-  (UNCURRY (\(p1:'a stack_prog). UNCURRY (\(lr:num). UNCURRY (\(l1:num)
-  (l2:num). T)))) (UNCURRY (\(p1:'a stack_prog). UNCURRY (\(lr:num). UNCURRY
-  (\(l1:num) (l2:num). SOME (stack_names_comp f p1,tlookup f lr,l1,l2)))))])
-  (dest_find_name f dest1) (PMATCH exc [PMATCH_ROW (\(_:1). NONE) (\(_:1). T)
-  (\(_:1). NONE); PMATCH_ROW (UNCURRY (\(p2:'a stack_prog). UNCURRY
-  (\(l1:num) (l2:num). SOME (p2,l1,l2)))) (UNCURRY (\(p2:'a stack_prog).
-  UNCURRY (\(l1:num) (l2:num). T))) (UNCURRY (\(p2:'a stack_prog). UNCURRY
-  (\(l1:num) (l2:num). SOME (stack_names_comp f p2,l1,l2))))])))); PMATCH_ROW
-  (UNCURRY (\(r1:num). UNCURRY (\(r2:num). UNCURRY (\(r3:num). UNCURRY
-  (\(r4:num) (r5:num). stack_Install r1 r2 r3 r4 r5))))) (UNCURRY (\(r1:num).
-  UNCURRY (\(r2:num). UNCURRY (\(r3:num). UNCURRY (\(r4:num) (r5:num). T)))))
-  (UNCURRY (\(r1:num). UNCURRY (\(r2:num). UNCURRY (\(r3:num). UNCURRY
-  (\(r4:num) (r5:num). stack_Install (tlookup f r1) (tlookup f r2) (tlookup f
-  r3) (tlookup f r4) (tlookup f r5)))))); PMATCH_ROW (UNCURRY (\(op:memop).
-  UNCURRY (\(r:num). UNCURRY (\(a:num) (w:'a word). stack_ShMemOp op r (Addr
-  a w))))) (UNCURRY (\(op:memop). UNCURRY (\(r:num). UNCURRY (\(a:num) (w:'a
-  word). T)))) (UNCURRY (\(op:memop). UNCURRY (\(r:num). UNCURRY (\(a:num)
-  (w:'a word). stack_ShMemOp op (tlookup f r) (Addr (tlookup f a) w)))));
-  PMATCH_ROW (UNCURRY (\(r1:num) (r2:num). stack_CodeBufferWrite r1 r2))
-  (UNCURRY (\(r1:num) (r2:num). T)) (UNCURRY (\(r1:num) (r2:num).
-  stack_CodeBufferWrite (tlookup f r1) (tlookup f r2))); PMATCH_ROW (UNCURRY
-  (\(i:mlstring). UNCURRY (\(r1:num). UNCURRY (\(r2:num). UNCURRY (\(r3:num).
-  UNCURRY (\(r4:num) (r5:num). stack_FFI i r1 r2 r3 r4 r5)))))) (UNCURRY
-  (\(i:mlstring). UNCURRY (\(r1:num). UNCURRY (\(r2:num). UNCURRY (\(r3:num).
-  UNCURRY (\(r4:num) (r5:num). T)))))) (UNCURRY (\(i:mlstring). UNCURRY
-  (\(r1:num). UNCURRY (\(r2:num). UNCURRY (\(r3:num). UNCURRY (\(r4:num)
-  (r5:num). stack_FFI i (tlookup f r1) (tlookup f r2) (tlookup f r3) (tlookup
-  f r4) (tlookup f r5))))))); PMATCH_ROW (UNCURRY (\(r1:num). UNCURRY
-  (\(r2:num) (dest:num). stack_JumpLower r1 r2 dest))) (UNCURRY (\(r1:num).
-  UNCURRY (\(r2:num) (dest:num). T))) (UNCURRY (\(r1:num). UNCURRY (\(r2:num)
-  (dest:num). stack_JumpLower (tlookup f r1) (tlookup f r2) dest)));
-  PMATCH_ROW (\(p:'a stack_prog). p) (\(p:'a stack_prog). T) (\(p:'a
-  stack_prog). p)]`,
+  (stack_names_comp f p2) | stack_Loop p1 -> stack_Loop (stack_names_comp f
+  p1) | stack_Call ret dest1 exc -> stack_Call (match ret with NONE -> NONE |
+  SOME (p1,lr,l1,l2) -> SOME (stack_names_comp f p1,tlookup f lr,l1,l2))
+  (dest_find_name f dest1) (match exc with NONE -> NONE | SOME (p2,l1,l2) ->
+  SOME (stack_names_comp f p2,l1,l2)) | stack_Install r1 r2 r3 r4 r5 ->
+  stack_Install (tlookup f r1) (tlookup f r2) (tlookup f r3) (tlookup f r4)
+  (tlookup f r5) | stack_ShMemOp op r (Addr a w) -> stack_ShMemOp op (tlookup
+  f r) (Addr (tlookup f a) w) | stack_CodeBufferWrite r1 r2 ->
+  stack_CodeBufferWrite (tlookup f r1) (tlookup f r2) | stack_FFI i r1 r2 r3
+  r4 r5 -> stack_FFI i (tlookup f r1) (tlookup f r2) (tlookup f r3) (tlookup
+  f r4) (tlookup f r5) | stack_JumpLower r1 r2 dest -> stack_JumpLower
+  (tlookup f r1) (tlookup f r2) dest | p -> p)`,
   CHEAT_TAC);;
 
 let stack_names_prog_comp_def = new_definition

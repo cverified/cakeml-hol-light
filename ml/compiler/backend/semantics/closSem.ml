@@ -837,8 +837,115 @@ let build_recc_def = new_definition
        (closSem_Recclosure loc [] env1 fns) (LENGTH fns))
      | NONE -> NONE`;;
 
-(* HOL4 closSemScript.sml:639-649: a theorem that HOL4 states as the value
-   of an ML expression: case_eq_thms *)
+(* HOL4 closSemScript.sml:639-649: HOL4 computes this statement *)
+let case_eq_thms = prove
+ (`(const_part_CASE (x16:const_part) (f29:num->num list->'a) (f110:int->'a)
+  (f215:mlstring->'a) (f34:64 word->'a) = (v:'a) <=> (?(n:num) (l5:num list).
+  x16 = clos_Con n l5 /\ f29 n l5 = v) \/ (?(i:int). x16 = clos_Int i /\ f110
+  i = v) \/ (?(m1:mlstring). x16 = clos_Str m1 /\ f215 m1 = v) \/ (?(c:64
+  word). x16 = clos_W64 c /\ f34 c = v)) /\ (clos_op_CASE (x15:clos_op)
+  (f27:num->'a) (f19:mlstring->'a) (f214:clos_int_op->'a)
+  (f33:clos_word_op->'a) (f44:block_op->'a) (f53:glob_op->'a)
+  (f63:clos_mem_op->'a) v (f72:ast_thunk_op->'a) = (v20:'a) <=> (?(n:num).
+  x15 = clos_Label n /\ f27 n = v20) \/ (?(m1:mlstring). x15 = clos_FFI m1
+  /\ f19 m1 = v20) \/ (?(i1:clos_int_op). x15 = clos_IntOp i1 /\ f214 i1 =
+  v20) \/ (?(w1:clos_word_op). x15 = clos_WordOp w1 /\ f33 w1 = v20) \/
+  (?(b1:block_op). x15 = clos_BlockOp b1 /\ f44 b1 = v20) \/ (?(g:glob_op).
+  x15 = clos_GlobOp g /\ f53 g = v20) \/ (?(m:clos_mem_op). x15 = clos_MemOp
+  m /\ f63 m = v20) \/ x15 = clos_Install /\ v = v20 \/ (?(t2:ast_thunk_op).
+  x15 = clos_ThunkOp t2 /\ f72 t2 = v20)) /\ (clos_int_op_CASE
+  (x14:clos_int_op) (f24:int->'a) v (v1:'a) (v2:'a) (v3:'a) (v4:'a) (v5:'a)
+  (v6:'a) (v7:'a) (v8:'a) (f17:num->'a) = v20 <=> (?(i:int). x14 = clos_Const
+  i /\ f24 i = v20) \/ x14 = clos_Add /\ v = v20 \/ x14 = clos_Sub /\ v1 =
+  v20 \/ x14 = clos_Mult /\ v2 = v20 \/ x14 = clos_Div /\ v3 = v20 \/ x14 =
+  clos_Mod /\ v4 = v20 \/ x14 = clos_Less /\ v5 = v20 \/ x14 = clos_LessEq
+  /\ v6 = v20 \/ x14 = clos_Greater /\ v7 = v20 \/ x14 = clos_GreaterEq /\ v8
+  = v20 \/ (?(n:num). x14 = clos_LessConstSmall n /\ f17 n = v20))
+  /\ (clos_word_op_CASE (x13:clos_word_op) (f28:word_size->opw->'a)
+  (f18:word_size->ast_shift->num->'a) (f213:word_size->ast_test->'a) v v1
+  (f31:bool->'a) (f43:fp_cmp->'a) (f52:fp_uop->'a) (f62:fp_bop->'a)
+  (f71:fp_top->'a) = v20 <=> (?(w:word_size) (o2:opw). x13 = WordOpw w o2
+  /\ f28 w o2 = v20) \/ (?(w:word_size) (s:ast_shift) (n:num). x13 =
+  WordShift w s n /\ f18 w s n = v20) \/ (?(w:word_size) (t1:ast_test). x13 =
+  WordTest w t1 /\ f213 w t1 = v20) \/ x13 = WordFromInt /\ v = v20 \/ x13 =
+  WordToInt /\ v1 = v20 \/ (?(b:bool). x13 = WordFromWord b /\ f31 b = v20)
+  \/ (?(f36:fp_cmp). x13 = FP_cmp f36 /\ f43 f36 = v20) \/ (?(f35:fp_uop).
+  x13 = FP_uop f35 /\ f52 f35 = v20) \/ (?(f30:fp_bop). x13 = FP_bop f30
+  /\ f62 f30 = v20) \/ (?(f':fp_top). x13 = FP_top f' /\ f71 f' = v20))
+  /\ (block_op_CASE (x12:block_op) f27 f17 (f212:num->num->'a) (f32:num->'a)
+  (f42:num->'a) v (f51:ast_test->'a) v1 v2 (f61:num->'a) (f7:num->'a) v3
+  (f8:const->'a) v4 (f9:const_part->'a) (f10:const_part list->'a) = v20 <=>
+  (?(n:num). x12 = clos_Cons n /\ f27 n = v20) \/ (?(n:num). x12 =
+  clos_ElemAt n /\ f17 n = v20) \/ (?(n:num) (n0:num). x12 = clos_TagLenEq n
+  n0 /\ f212 n n0 = v20) \/ (?(n:num). x12 = clos_LenEq n /\ f32 n = v20) \/
+  (?(n:num). x12 = clos_TagEq n /\ f42 n = v20) \/ x12 = clos_LengthBlock
+  /\ v = v20 \/ (?(t1:ast_test). x12 = clos_BoolTest t1 /\ f51 t1 = v20) \/
+  x12 = clos_BoolNot /\ v1 = v20 \/ x12 = clos_BoundsCheckBlock /\ v2 = v20
+  \/ (?(n:num). x12 = clos_ConsExtend n /\ f61 n = v20) \/ (?(n:num). x12 =
+  clos_FromList n /\ f7 n = v20) \/ x12 = clos_ListAppend /\ v3 = v20 \/
+  (?(c2:const). x12 = clos_Constant c2 /\ f8 c2 = v20) \/ x12 = clos_Equal
+  /\ v4 = v20 \/ (?(c1:const_part). x12 = clos_EqualConst c1 /\ f9 c1 = v20)
+  \/ (?(l4:const_part list). x12 = clos_Build l4 /\ f10 l4 = v20))
+  /\ (glob_op_CASE (x11:glob_op) f27 f17 v v1 v2 = v20 <=> (?(n:num). x11 =
+  clos_Global n /\ f27 n = v20) \/ (?(n:num). x11 = clos_SetGlobal n /\ f17 n
+  = v20) \/ x11 = clos_AllocGlobal /\ v = v20 \/ x11 = clos_GlobalsPtr /\ v1
+  = v20 \/ x11 = clos_SetGlobalsPtr /\ v2 = v20) /\ (clos_mem_op_CASE
+  (x10:clos_mem_op) v v1 v2 v3 v4 (f20:bool->'a) v5 v6 v7 v8 (f16:bool->'a)
+  (v9:'a) (v10:'a) (v11:'a) (v12:'a) (f211:bool->opb->'a) (v13:'a) (v14:'a)
+  f31 (f41:num->num->'a) (v15:'a) (v16:'a) (v17:'a) = v20 <=> x10 = clos_Ref
+  /\ v = v20 \/ x10 = clos_Update /\ v1 = v20 \/ x10 = clos_El /\ v2 = v20 \/
+  x10 = clos_Length /\ v3 = v20 \/ x10 = clos_LengthByte /\ v4 = v20 \/
+  (?(b:bool). x10 = clos_RefByte b /\ f20 b = v20) \/ x10 = clos_RefArray
+  /\ v5 = v20 \/ x10 = clos_DerefByte /\ v6 = v20 \/ x10 = clos_UpdateByte
+  /\ v7 = v20 \/ x10 = clos_ConcatByteVec /\ v8 = v20 \/ (?(b:bool). x10 =
+  clos_CopyByte b /\ f16 b = v20) \/ x10 = clos_FromListByte /\ v9 = v20 \/
+  x10 = clos_ToListByte /\ v10 = v20 \/ x10 = clos_LengthByteVec /\ v11 = v20
+  \/ x10 = clos_DerefByteVec /\ v12 = v20 \/ (?(b:bool) (o1:opb). x10 =
+  clos_StringCmp b o1 /\ f211 b o1 = v20) \/ x10 = clos_XorByte /\ v13 = v20
+  \/ x10 = clos_BoundsCheckArray /\ v14 = v20 \/ (?(b:bool). x10 =
+  clos_BoundsCheckByte b /\ f31 b = v20) \/ (?(n:num) (n0:num). x10 =
+  clos_MutCons n n0 /\ f41 n n0 = v20) \/ x10 = clos_UpdateCons /\ v15 = v20
+  \/ x10 = clos_FinaliseCons /\ v16 = v20 \/ x10 = clos_ConfigGC /\ v17 =
+  v20) /\ (ast_thunk_op_CASE (x9:ast_thunk_op) (f26:thunk_mode->'a)
+  (f15:thunk_mode->'a) v = v20 <=> (?(t:thunk_mode). x9 = AllocThunk t /\ f26
+  t = v20) \/ (?(t:thunk_mode). x9 = UpdateThunk t /\ f15 t = v20) \/ x9 =
+  ForceThunk /\ v = v20) /\ (list_CASE (x8:'a list) v18 (f25:'a->'a list->'b)
+  = (v21:'b) <=> x8 = [] /\ v18 = v21 \/ (?(a1:'a) (l3:'a list). x8 = CONS a1
+  l3 /\ f25 a1 l3 = v21)) /\ (option_CASE (x7:'a option) v18 (f21:'a->'b) =
+  v21 <=> x7 = NONE /\ v18 = v21 \/ (?(a1:'a). x7 = SOME a1 /\ f21 a1 = v21))
+  /\ (closSem_v_CASE (x6:closSem_v) f24 (f14:64 word->'a)
+  (f210:num->closSem_v list->'a) (f3:(8 word) list->'a) (f4:bool->num->'a)
+  (f5:num option->closSem_v list->closSem_v list->num->clos_exp->'a) (f6:num
+  option->closSem_v list->closSem_v list->(num#clos_exp) list->num->'a) = v
+  <=> (?(i:int). x6 = closSem_Number i /\ f24 i = v) \/ (?(c:64 word). x6 =
+  closSem_Word64 c /\ f14 c = v) \/ (?(n:num) (l:closSem_v list). x6 =
+  closSem_Block n l /\ f210 n l = v) \/ (?(l2:(8 word) list). x6 =
+  closSem_ByteVector l2 /\ f3 l2 = v) \/ (?(b:bool) (n:num). x6 =
+  closSem_RefPtr b n /\ f4 b n = v) \/ (?(o':num option) (l:closSem_v list)
+  (l0:closSem_v list) (n:num) (e:clos_exp). x6 = closSem_Closure o' l l0 n e
+  /\ f5 o' l l0 n e = v) \/ (?(o':num option) (l:closSem_v list)
+  (l0:closSem_v list) (l1:(num#clos_exp) list) (n:num). x6 =
+  closSem_Recclosure o' l l0 l1 n /\ f6 o' l l0 l1 n = v))
+  /\ (closSem_ref_CASE (x5:'a closSem_ref) (f23:'a list->'b) (f13:(8 word)
+  list->'b) (f2:thunk_mode->'a->'b) = v18 <=> (?(l3:'a list). x5 =
+  closSem_ValueArray l3 /\ f23 l3 = v18) \/ (?(l2:(8 word) list). x5 =
+  closSem_ByteArray l2 /\ f13 l2 = v18) \/ (?(t:thunk_mode) (a1:'a). x5 =
+  closSem_Thunk t a1 /\ f2 t a1 = v18)) /\ (semanticPrimitives_result_CASE
+  (x4:('a,'b)semanticPrimitives_result) (f22:'a->'c) (f12:'b
+  error_result->'c) = (v19:'c) <=> (?(a1:'a). x4 = Rval a1 /\ f22 a1 = v19)
+  \/ (?(e1:'b error_result). x4 = Rerr e1 /\ f12 e1 = v19))
+  /\ (error_result_CASE (x3:'a error_result) f21
+  (f11:semanticPrimitives_abort->'b) = v18 <=> (?(a1:'a). x3 = Rraise a1
+  /\ f21 a1 = v18) \/ (?(a:semanticPrimitives_abort). x3 = Rabort a /\ f11 a
+  = v18)) /\ (eq_result_CASE (x2:eq_result) f20 v = v20 <=> (?(b:bool). x2 =
+  Eq_val b /\ f20 b = v20) \/ x2 = Eq_type_error /\ v = v20)
+  /\ (app_kind_CASE (x1:app_kind) (f:closSem_v->'a) (f1:clos_exp->closSem_v
+  list->closSem_v list->'a) = v <=> (?(v':closSem_v). x1 = Partial_app v'
+  /\ f v' = v) \/ (?(e:clos_exp) (l:closSem_v list) (l0:closSem_v list). x1 =
+  Full_app e l l0 /\ f1 e l l0 = v)) /\ ((match (x:word_size) with ast_W8 ->
+  (v0:'a) | ast_W64 -> v1) = v <=> x = ast_W8 /\ v0 = v \/ x = ast_W64 /\ v1
+  = v)`,
+  CHEAT_TAC);;
 
 let do_install_clock = prove
  (`closSem_do_install vs s = (Rval e,s') ==> 0 < closSem_state_clock s

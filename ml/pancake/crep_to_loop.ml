@@ -32,13 +32,13 @@ let crep_to_loop_context_FIELDS = define_record "crep_to_loop_context"
 
 let find_var_def = new_definition
   `crep_to_loop_find_var ct v =
-    (match FLOOKUP (crep_to_loop_context_vars ct) v with SOME n -> n
-     | NONE -> 0)`;;
+    match FLOOKUP (crep_to_loop_context_vars ct) v with SOME n -> n
+     | NONE -> 0`;;
 
 let crep_to_loop_find_lab_def = new_definition
   `crep_to_loop_find_lab ct f =
-    (match FLOOKUP (crep_to_loop_context_funcs ct) f with SOME (n,_) -> n
-     | NONE -> 0)`;;
+    match FLOOKUP (crep_to_loop_context_funcs ct) f with SOME (n,_) -> n
+     | NONE -> 0`;;
 
 let prog_if_def = new_definition
   `prog_if cmp p q e e' n m l = APPEND (APPEND p q) [

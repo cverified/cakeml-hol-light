@@ -182,39 +182,37 @@ let do_app_cases = prove
   ((st':(semanticPrimitives_v store_v) list#'a
   ffi_state),(v:(semanticPrimitives_v
   ,semanticPrimitives_v)semanticPrimitives_result)) <=> (?(a:ast_arith)
-  (ty:prim_type) (v'1:semanticPrimitives_v+semanticPrimitives_v). op =
+  (ty:prim_type) (v8:semanticPrimitives_v+semanticPrimitives_v). op =
   ast_Arith a ty /\ ALL (semanticPrimitives_check_type ty) vs
-  /\ semanticPrimitives_do_arith a ty vs = SOME v'1 /\ (match v'1 with
-  sum_INL exn -> SOME ((s,t),Rerr (Rraise exn)) | sum_INR res -> SOME
-  ((s,t),Rval res)) = SOME (st',v)) \/ (?(ty1:prim_type) (ty2:prim_type)
-  (v'''''''':semanticPrimitives_v) (l:semanticPrimitives_v list). op =
-  ast_FromTo ty1 ty2 /\ vs = CONS v'''''''' l
-  /\ (~(semanticPrimitives_check_type ty1 v'''''''') \/
-  (?(v'1:semanticPrimitives_v+semanticPrimitives_v). l = [] /\ do_conversion
-  v'''''''' ty1 ty2 = SOME v'1 /\ (match v'1 with sum_INL exn -> SOME
-  ((s,t),Rerr (Rraise exn)) | sum_INR res -> SOME ((s,t),Rval res)) = SOME
-  (st',v))) /\ semanticPrimitives_check_type ty1 v'''''''') \/
-  (?(v50:word_size) (op':ast_shift) (n:num) (v83:lit). op = ast_Shift v50 op'
-  n /\ vs = [semanticPrimitives_Litv v83] /\ ((?(w:8 word). v50 = ast_W8
-  /\ v83 = ast_Word8 w /\ (s,t) = st' /\ Rval (semanticPrimitives_Litv
-  (ast_Word8 (shift8_lookup op' w n))) = v) \/ (?(w':64 word). v50 = ast_W64
-  /\ v83 = ast_Word64 w' /\ (s,t) = st' /\ Rval (semanticPrimitives_Litv
-  (ast_Word64 (shift64_lookup op' w' n))) = v))) \/
-  (?(v1:semanticPrimitives_v) (v2:semanticPrimitives_v) (b:bool). op =
-  ast_Equality /\ vs = [v1; v2] /\ semanticPrimitives_do_eq v1 v2 = Eq_val b
-  /\ (s,t) = st' /\ Rval (semanticPrimitives_Boolv b) = v) \/
-  (?(test:ast_test) (test_ty:prim_type) (v1':semanticPrimitives_v)
-  (v2':semanticPrimitives_v) (b:bool). op = ast_Test test test_ty /\ vs =
-  [v1'; v2'] /\ semanticPrimitives_do_test test test_ty v1' v2' = Eq_val b
-  /\ (s,t) = st' /\ Rval (semanticPrimitives_Boolv b) = v) \/ (?(b:bool)
-  (lnum:num) (v':semanticPrimitives_v) (s':(semanticPrimitives_v store_v)
-  list). op = ast_Opassign /\ vs = [semanticPrimitives_Loc b lnum; v']
-  /\ store_assign lnum (semanticPrimitives_Refv v') s = SOME s' /\ (s',t) =
-  st' /\ v = Rval (semanticPrimitives_Conv NONE [])) \/
-  (?(v':semanticPrimitives_v) (s':(semanticPrimitives_v store_v) list)
-  (n:num). op = ast_Opref /\ vs = [v'] /\ store_alloc
-  (semanticPrimitives_Refv v') s = (s',n) /\ (s',t) = st' /\ Rval
-  (semanticPrimitives_Loc T n) = v) \/ (?(b':bool) (n':num)
+  /\ semanticPrimitives_do_arith a ty vs = SOME v8 /\ (match v8 with sum_INL
+  exn -> SOME ((s,t),Rerr (Rraise exn)) | sum_INR res -> SOME ((s,t),Rval
+  res)) = SOME (st',v)) \/ (?(ty1:prim_type) (ty2:prim_type)
+  (v9:semanticPrimitives_v) (l:semanticPrimitives_v list). op = ast_FromTo
+  ty1 ty2 /\ vs = CONS v9 l /\ (~(semanticPrimitives_check_type ty1 v9) \/
+  (?(v8:semanticPrimitives_v+semanticPrimitives_v). l = [] /\ do_conversion
+  v9 ty1 ty2 = SOME v8 /\ (match v8 with sum_INL exn -> SOME ((s,t),Rerr
+  (Rraise exn)) | sum_INR res -> SOME ((s,t),Rval res)) = SOME (st',v)))
+  /\ semanticPrimitives_check_type ty1 v9) \/ (?(v50:word_size)
+  (op':ast_shift) (n:num) (v83:lit). op = ast_Shift v50 op' n /\ vs =
+  [semanticPrimitives_Litv v83] /\ ((?(w:8 word). v50 = ast_W8 /\ v83 =
+  ast_Word8 w /\ (s,t) = st' /\ Rval (semanticPrimitives_Litv (ast_Word8
+  (shift8_lookup op' w n))) = v) \/ (?(w':64 word). v50 = ast_W64 /\ v83 =
+  ast_Word64 w' /\ (s,t) = st' /\ Rval (semanticPrimitives_Litv (ast_Word64
+  (shift64_lookup op' w' n))) = v))) \/ (?(v1:semanticPrimitives_v)
+  (v2:semanticPrimitives_v) (b:bool). op = ast_Equality /\ vs = [v1; v2]
+  /\ semanticPrimitives_do_eq v1 v2 = Eq_val b /\ (s,t) = st' /\ Rval
+  (semanticPrimitives_Boolv b) = v) \/ (?(test:ast_test) (test_ty:prim_type)
+  (v1':semanticPrimitives_v) (v2':semanticPrimitives_v) (b:bool). op =
+  ast_Test test test_ty /\ vs = [v1'; v2'] /\ semanticPrimitives_do_test test
+  test_ty v1' v2' = Eq_val b /\ (s,t) = st' /\ Rval (semanticPrimitives_Boolv
+  b) = v) \/ (?(b:bool) (lnum:num) (v':semanticPrimitives_v)
+  (s':(semanticPrimitives_v store_v) list). op = ast_Opassign /\ vs =
+  [semanticPrimitives_Loc b lnum; v'] /\ store_assign lnum
+  (semanticPrimitives_Refv v') s = SOME s' /\ (s',t) = st' /\ v = Rval
+  (semanticPrimitives_Conv NONE [])) \/ (?(v':semanticPrimitives_v)
+  (s':(semanticPrimitives_v store_v) list) (n:num). op = ast_Opref /\ vs =
+  [v'] /\ store_alloc (semanticPrimitives_Refv v') s = (s',n) /\ (s',t) = st'
+  /\ Rval (semanticPrimitives_Loc T n) = v) \/ (?(b':bool) (n':num)
   (v':semanticPrimitives_v). op = ast_Opderef /\ vs = [semanticPrimitives_Loc
   b' n'] /\ store_lookup n' s = SOME (semanticPrimitives_Refv v') /\ (s,t) =
   st' /\ Rval v' = v) \/ (?(v240:semanticPrimitives_v list) (w'':8 word)
@@ -235,25 +233,25 @@ let do_app_cases = prove
   /\ (~(num_of_int (abs i) >= LENGTH ws) \/ (s,t) = st' /\ v = Rerr (Rraise
   sub_exn_v)) /\ (num_of_int (abs i) >= LENGTH ws \/ (s,t) = st' /\ Rval
   (semanticPrimitives_Litv (ast_Word8 (EL (num_of_int (abs i)) ws))) = v))))
-  \/ (?(v432:bool) (n''':num) (ws:(8 word) list). op = ast_Aw8length /\ vs =
-  [semanticPrimitives_Loc v432 n'''] /\ store_lookup n''' s = SOME
+  \/ (?(v432:bool) (n4:num) (ws:(8 word) list). op = ast_Aw8length /\ vs =
+  [semanticPrimitives_Loc v432 n4] /\ store_lookup n4 s = SOME
   (semanticPrimitives_W8array ws) /\ (s,t) = st' /\ Rval
   (semanticPrimitives_Litv (ast_IntLit (int_of_num (LENGTH ws)))) = v) \/
-  (?(v468:bool) (lnum''':num) (v480:semanticPrimitives_v list) (w''':8 word)
+  (?(v468:bool) (lnum7:num) (v480:semanticPrimitives_v list) (w2:8 word)
   (i'':int). op = ast_Aw8update /\ vs = CONS (semanticPrimitives_Loc v468
-  lnum''') (CONS (semanticPrimitives_Litv (ast_IntLit i'')) (CONS
-  (semanticPrimitives_Litv (ast_Word8 w''')) v480)) /\ (~(int_lt i''
-  (int_of_num (&0))) \/ (?(ws:(8 word) list). v480 = [] /\ store_lookup
-  lnum''' s = SOME (semanticPrimitives_W8array ws) /\ (s,t) = st' /\ v = Rerr
-  (Rraise sub_exn_v))) /\ (int_lt i'' (int_of_num (&0)) \/ (?(ws:(8 word)
-  list). v480 = [] /\ store_lookup lnum''' s = SOME
-  (semanticPrimitives_W8array ws) /\ (~(num_of_int (abs i'') >= LENGTH ws) \/
-  (s,t) = st' /\ v = Rerr (Rraise sub_exn_v)) /\ (num_of_int (abs i'') >=
-  LENGTH ws \/ (?(s':(semanticPrimitives_v store_v) list). store_assign
-  lnum''' (semanticPrimitives_W8array (LUPDATE w''' (num_of_int (abs i''))
-  ws)) s = SOME s' /\ (s',t) = st' /\ v = Rval (semanticPrimitives_Conv NONE
-  [])))))) \/ (?(len:int) (off:int) (str:mlstring). op = ast_CopyStrStr /\ vs
-  = [semanticPrimitives_Litv (ast_StrLit str); semanticPrimitives_Litv
+  lnum7) (CONS (semanticPrimitives_Litv (ast_IntLit i'')) (CONS
+  (semanticPrimitives_Litv (ast_Word8 w2)) v480)) /\ (~(int_lt i''
+  (int_of_num (&0))) \/ (?(ws:(8 word) list). v480 = [] /\ store_lookup lnum7
+  s = SOME (semanticPrimitives_W8array ws) /\ (s,t) = st' /\ v = Rerr (Rraise
+  sub_exn_v))) /\ (int_lt i'' (int_of_num (&0)) \/ (?(ws:(8 word) list). v480
+  = [] /\ store_lookup lnum7 s = SOME (semanticPrimitives_W8array ws)
+  /\ (~(num_of_int (abs i'') >= LENGTH ws) \/ (s,t) = st' /\ v = Rerr (Rraise
+  sub_exn_v)) /\ (num_of_int (abs i'') >= LENGTH ws \/
+  (?(s':(semanticPrimitives_v store_v) list). store_assign lnum7
+  (semanticPrimitives_W8array (LUPDATE w2 (num_of_int (abs i'')) ws)) s =
+  SOME s' /\ (s',t) = st' /\ v = Rval (semanticPrimitives_Conv NONE []))))))
+  \/ (?(len:int) (off:int) (str:mlstring). op = ast_CopyStrStr /\ vs =
+  [semanticPrimitives_Litv (ast_StrLit str); semanticPrimitives_Litv
   (ast_IntLit off); semanticPrimitives_Litv (ast_IntLit len)] /\ (s,t) = st'
   /\ (copy_array (explode str,off) len NONE = NONE /\ v = Rerr (Rraise
   sub_exn_v) \/ (?(cs:char list). copy_array (explode str,off) len NONE =
@@ -278,16 +276,16 @@ let do_app_cases = prove
   word) list). copy_array (ws,off'') len'' NONE = SOME ws' /\ Rval
   (semanticPrimitives_Litv (ast_StrLit (implode (ws_to_chars ws')))) = v)))
   \/ (?(v1064:bool) (src':num) (v1104:bool) (dst':num) (dstoff':int)
-  (len''':int) (off''':int) (ws:(8 word) list) (ds:(8 word) list). op =
+  (len1:int) (off1:int) (ws:(8 word) list) (ds:(8 word) list). op =
   ast_CopyAw8Aw8 /\ vs = [semanticPrimitives_Loc v1064 src';
-  semanticPrimitives_Litv (ast_IntLit off'''); semanticPrimitives_Litv
-  (ast_IntLit len'''); semanticPrimitives_Loc v1104 dst';
+  semanticPrimitives_Litv (ast_IntLit off1); semanticPrimitives_Litv
+  (ast_IntLit len1); semanticPrimitives_Loc v1104 dst';
   semanticPrimitives_Litv (ast_IntLit dstoff')] /\ store_lookup src' s = SOME
   (semanticPrimitives_W8array ws) /\ store_lookup dst' s = SOME
-  (semanticPrimitives_W8array ds) /\ (copy_array (ws,off''') len''' (SOME
+  (semanticPrimitives_W8array ds) /\ (copy_array (ws,off1) len1 (SOME
   (ds,dstoff')) = NONE /\ (s,t) = st' /\ v = Rerr (Rraise sub_exn_v) \/
   (?(ws':(8 word) list) (s':(semanticPrimitives_v store_v) list). copy_array
-  (ws,off''') len''' (SOME (ds,dstoff')) = SOME ws' /\ store_assign dst'
+  (ws,off1) len1 (SOME (ds,dstoff')) = SOME ws' /\ store_assign dst'
   (semanticPrimitives_W8array ws') s = SOME s' /\ (s',t) = st' /\ v = Rval
   (semanticPrimitives_Conv NONE [])))) \/ (?(v1264:bool) (dst'':num)
   (str_arg:mlstring) (bs:(8 word) list) (new_bs:(8 word) list)
@@ -303,145 +301,135 @@ let do_app_cases = prove
   (?(str:mlstring). op = ast_Explode /\ vs = [semanticPrimitives_Litv
   (ast_StrLit str)] /\ (s,t) = st' /\ Rval (semanticPrimitives_list_to_v (MAP
   (\(c:char). semanticPrimitives_Litv (ast_Char c)) (explode str))) = v) \/
-  (?(v1335:semanticPrimitives_v) (v1340:semanticPrimitives_v list)
-  (i'''':int). op = ast_Strsub /\ vs = CONS v1335 (CONS
-  (semanticPrimitives_Litv (ast_IntLit i'''')) v1340) /\ (~(int_lt i''''
-  (int_of_num (&0))) \/ (?(str'':mlstring). v1335 = semanticPrimitives_Litv
-  (ast_StrLit str'') /\ v1340 = [] /\ (s,t) = st' /\ v = Rerr (Rraise
-  sub_exn_v))) /\ (int_lt i'''' (int_of_num (&0)) \/ (?(str'':mlstring).
-  v1335 = semanticPrimitives_Litv (ast_StrLit str'') /\ v1340 = []
-  /\ (~(num_of_int (abs i'''') >= strlen str'') \/ (s,t) = st' /\ v = Rerr
-  (Rraise sub_exn_v)) /\ (num_of_int (abs i'''') >= strlen str'' \/ (s,t) =
-  st' /\ Rval (semanticPrimitives_Litv (ast_Char (EL (num_of_int (abs i''''))
-  (explode str'')))) = v)))) \/ (?(str''':mlstring). op = ast_Strlen /\ vs =
-  [semanticPrimitives_Litv (ast_StrLit str''')] /\ (s,t) = st' /\ Rval
-  (semanticPrimitives_Litv (ast_IntLit (int_of_num (strlen str''')))) = v) \/
-  (?(v''':semanticPrimitives_v) (vs':semanticPrimitives_v list)
-  (str:mlstring). op = ast_Strcat /\ vs = [v''']
-  /\ semanticPrimitives_v_to_list v''' = SOME vs'
+  (?(v1335:semanticPrimitives_v) (v1340:semanticPrimitives_v list) (i9:int).
+  op = ast_Strsub /\ vs = CONS v1335 (CONS (semanticPrimitives_Litv
+  (ast_IntLit i9)) v1340) /\ (~(int_lt i9 (int_of_num (&0))) \/
+  (?(str'':mlstring). v1335 = semanticPrimitives_Litv (ast_StrLit str'')
+  /\ v1340 = [] /\ (s,t) = st' /\ v = Rerr (Rraise sub_exn_v))) /\ (int_lt i9
+  (int_of_num (&0)) \/ (?(str'':mlstring). v1335 = semanticPrimitives_Litv
+  (ast_StrLit str'') /\ v1340 = [] /\ (~(num_of_int (abs i9) >= strlen str'')
+  \/ (s,t) = st' /\ v = Rerr (Rraise sub_exn_v)) /\ (num_of_int (abs i9) >=
+  strlen str'' \/ (s,t) = st' /\ Rval (semanticPrimitives_Litv (ast_Char (EL
+  (num_of_int (abs i9)) (explode str'')))) = v)))) \/ (?(str1:mlstring). op =
+  ast_Strlen /\ vs = [semanticPrimitives_Litv (ast_StrLit str1)] /\ (s,t) =
+  st' /\ Rval (semanticPrimitives_Litv (ast_IntLit (int_of_num (strlen
+  str1)))) = v) \/ (?(v7:semanticPrimitives_v) (vs':semanticPrimitives_v
+  list) (str:mlstring). op = ast_Strcat /\ vs = [v7]
+  /\ semanticPrimitives_v_to_list v7 = SOME vs'
   /\ semanticPrimitives_vs_to_string vs' = SOME str /\ (s,t) = st' /\ Rval
   (semanticPrimitives_Litv (ast_StrLit str)) = v) \/
-  (?(v'''':semanticPrimitives_v) (vs':semanticPrimitives_v list). op =
-  ast_VfromList /\ vs = [v''''] /\ semanticPrimitives_v_to_list v'''' = SOME
-  vs' /\ (s,t) = st' /\ Rval (semanticPrimitives_Vectorv vs') = v) \/
-  (?(v1491:semanticPrimitives_v) (v1496:semanticPrimitives_v list)
-  (i'''''':int). op = ast_Vsub /\ vs = CONS v1491 (CONS
-  (semanticPrimitives_Litv (ast_IntLit i'''''')) v1496) /\ (~(int_lt i''''''
-  (int_of_num (&0))) \/ (?(vs':semanticPrimitives_v list). v1491 =
-  semanticPrimitives_Vectorv vs' /\ v1496 = [] /\ (s,t) = st' /\ v = Rerr
-  (Rraise sub_exn_v))) /\ (int_lt i'''''' (int_of_num (&0)) \/
+  (?(v6:semanticPrimitives_v) (vs':semanticPrimitives_v list). op =
+  ast_VfromList /\ vs = [v6] /\ semanticPrimitives_v_to_list v6 = SOME vs'
+  /\ (s,t) = st' /\ Rval (semanticPrimitives_Vectorv vs') = v) \/
+  (?(v1491:semanticPrimitives_v) (v1496:semanticPrimitives_v list) (i8:int).
+  op = ast_Vsub /\ vs = CONS v1491 (CONS (semanticPrimitives_Litv (ast_IntLit
+  i8)) v1496) /\ (~(int_lt i8 (int_of_num (&0))) \/
   (?(vs':semanticPrimitives_v list). v1491 = semanticPrimitives_Vectorv vs'
-  /\ v1496 = [] /\ (~(num_of_int (abs i'''''') >= LENGTH vs') \/ (s,t) = st'
-  /\ v = Rerr (Rraise sub_exn_v)) /\ (num_of_int (abs i'''''') >= LENGTH vs'
-  \/ (s,t) = st' /\ Rval (EL (num_of_int (abs i'''''')) vs') = v)))) \/
-  (?(vs'':semanticPrimitives_v list). op = ast_Vlength /\ vs =
-  [semanticPrimitives_Vectorv vs''] /\ (s,t) = st' /\ Rval
+  /\ v1496 = [] /\ (s,t) = st' /\ v = Rerr (Rraise sub_exn_v))) /\ (int_lt i8
+  (int_of_num (&0)) \/ (?(vs':semanticPrimitives_v list). v1491 =
+  semanticPrimitives_Vectorv vs' /\ v1496 = [] /\ (~(num_of_int (abs i8) >=
+  LENGTH vs') \/ (s,t) = st' /\ v = Rerr (Rraise sub_exn_v)) /\ (num_of_int
+  (abs i8) >= LENGTH vs' \/ (s,t) = st' /\ Rval (EL (num_of_int (abs i8))
+  vs') = v)))) \/ (?(vs'':semanticPrimitives_v list). op = ast_Vlength /\ vs
+  = [semanticPrimitives_Vectorv vs''] /\ (s,t) = st' /\ Rval
   (semanticPrimitives_Litv (ast_IntLit (int_of_num (LENGTH vs'')))) = v) \/
-  (?(v''''':semanticPrimitives_v) (v1612:semanticPrimitives_v list)
-  (n'''':int). op = ast_Aalloc /\ vs = CONS (semanticPrimitives_Litv
-  (ast_IntLit n'''')) (CONS v''''' v1612) /\ (~(int_lt n'''' (int_of_num
-  (&0))) \/ v1612 = [] /\ (s,t) = st' /\ v = Rerr (Rraise sub_exn_v))
-  /\ (int_lt n'''' (int_of_num (&0)) \/ (?(s':(semanticPrimitives_v store_v)
-  list) (lnum:num). v1612 = [] /\ store_alloc (semanticPrimitives_Varray
-  (REPLICATE (num_of_int (abs n'''')) v''''')) s = (s',lnum) /\ (s',t) = st'
-  /\ Rval (semanticPrimitives_Loc T lnum) = v))) \/
-  (?(s':(semanticPrimitives_v store_v) list) (lnum:num). op = ast_AallocEmpty
-  /\ vs = [semanticPrimitives_Conv NONE []] /\ store_alloc
+  (?(v5:semanticPrimitives_v) (v1612:semanticPrimitives_v list) (n3:int). op
+  = ast_Aalloc /\ vs = CONS (semanticPrimitives_Litv (ast_IntLit n3)) (CONS
+  v5 v1612) /\ (~(int_lt n3 (int_of_num (&0))) \/ v1612 = [] /\ (s,t) = st'
+  /\ v = Rerr (Rraise sub_exn_v)) /\ (int_lt n3 (int_of_num (&0)) \/
+  (?(s':(semanticPrimitives_v store_v) list) (lnum:num). v1612 = []
+  /\ store_alloc (semanticPrimitives_Varray (REPLICATE (num_of_int (abs n3))
+  v5)) s = (s',lnum) /\ (s',t) = st' /\ Rval (semanticPrimitives_Loc T lnum)
+  = v))) \/ (?(s':(semanticPrimitives_v store_v) list) (lnum:num). op =
+  ast_AallocEmpty /\ vs = [semanticPrimitives_Conv NONE []] /\ store_alloc
   (semanticPrimitives_Varray []) s = (s',lnum) /\ (s',t) = st' /\ Rval
   (semanticPrimitives_Loc T lnum) = v) \/ (?(s':(semanticPrimitives_v
   store_v) list) (lnum:num). op = ast_AallocFixed /\ store_alloc
   (semanticPrimitives_Varray vs) s = (s',lnum) /\ (s',t) = st' /\ Rval
-  (semanticPrimitives_Loc T lnum) = v) \/ (?(v1726:bool) (lnum''''':num)
-  (v1734:semanticPrimitives_v list) (i''''''':int). op = ast_Asub /\ vs =
-  CONS (semanticPrimitives_Loc v1726 lnum''''') (CONS
-  (semanticPrimitives_Litv (ast_IntLit i''''''')) v1734) /\ (~(int_lt
-  i''''''' (int_of_num (&0))) \/ (?(vs:semanticPrimitives_v list). v1734 = []
-  /\ store_lookup lnum''''' s = SOME (semanticPrimitives_Varray vs) /\ (s,t)
-  = st' /\ v = Rerr (Rraise sub_exn_v))) /\ (int_lt i''''''' (int_of_num
-  (&0)) \/ (?(vs:semanticPrimitives_v list). v1734 = [] /\ store_lookup
-  lnum''''' s = SOME (semanticPrimitives_Varray vs) /\ (~(num_of_int (abs
-  i''''''') >= LENGTH vs) \/ (s,t) = st' /\ v = Rerr (Rraise sub_exn_v))
-  /\ (num_of_int (abs i''''''') >= LENGTH vs \/ (s,t) = st' /\ Rval (EL
-  (num_of_int (abs i''''''')) vs) = v)))) \/ (?(v1806:bool) (n''''':num)
+  (semanticPrimitives_Loc T lnum) = v) \/ (?(v1726:bool) (lnum6:num)
+  (v1734:semanticPrimitives_v list) (i7:int). op = ast_Asub /\ vs = CONS
+  (semanticPrimitives_Loc v1726 lnum6) (CONS (semanticPrimitives_Litv
+  (ast_IntLit i7)) v1734) /\ (~(int_lt i7 (int_of_num (&0))) \/
+  (?(vs:semanticPrimitives_v list). v1734 = [] /\ store_lookup lnum6 s = SOME
+  (semanticPrimitives_Varray vs) /\ (s,t) = st' /\ v = Rerr (Rraise
+  sub_exn_v))) /\ (int_lt i7 (int_of_num (&0)) \/ (?(vs:semanticPrimitives_v
+  list). v1734 = [] /\ store_lookup lnum6 s = SOME (semanticPrimitives_Varray
+  vs) /\ (~(num_of_int (abs i7) >= LENGTH vs) \/ (s,t) = st' /\ v = Rerr
+  (Rraise sub_exn_v)) /\ (num_of_int (abs i7) >= LENGTH vs \/ (s,t) = st'
+  /\ Rval (EL (num_of_int (abs i7)) vs) = v)))) \/ (?(v1806:bool) (n2:num)
   (ws1:semanticPrimitives_v list). op = ast_Alength /\ vs =
-  [semanticPrimitives_Loc v1806 n'''''] /\ store_lookup n''''' s = SOME
+  [semanticPrimitives_Loc v1806 n2] /\ store_lookup n2 s = SOME
   (semanticPrimitives_Varray ws1) /\ (s,t) = st' /\ Rval
   (semanticPrimitives_Litv (ast_IntLit (int_of_num (LENGTH ws1)))) = v) \/
-  (?(v1842:bool) (lnum''''''':num) (v'''''':semanticPrimitives_v)
-  (v1854:semanticPrimitives_v list) (i''''''''':int). op = ast_Aupdate /\ vs
-  = CONS (semanticPrimitives_Loc v1842 lnum''''''') (CONS
-  (semanticPrimitives_Litv (ast_IntLit i''''''''')) (CONS v'''''' v1854))
-  /\ (~(int_lt i''''''''' (int_of_num (&0))) \/ (?(vs:semanticPrimitives_v
-  list). v1854 = [] /\ store_lookup lnum''''''' s = SOME
+  (?(v1842:bool) (lnum5:num) (v4:semanticPrimitives_v)
+  (v1854:semanticPrimitives_v list) (i6:int). op = ast_Aupdate /\ vs = CONS
+  (semanticPrimitives_Loc v1842 lnum5) (CONS (semanticPrimitives_Litv
+  (ast_IntLit i6)) (CONS v4 v1854)) /\ (~(int_lt i6 (int_of_num (&0))) \/
+  (?(vs:semanticPrimitives_v list). v1854 = [] /\ store_lookup lnum5 s = SOME
   (semanticPrimitives_Varray vs) /\ (s,t) = st' /\ v = Rerr (Rraise
-  sub_exn_v))) /\ (int_lt i''''''''' (int_of_num (&0)) \/
-  (?(vs:semanticPrimitives_v list). v1854 = [] /\ store_lookup lnum''''''' s
-  = SOME (semanticPrimitives_Varray vs) /\ (~(num_of_int (abs i''''''''') >=
-  LENGTH vs) \/ (s,t) = st' /\ v = Rerr (Rraise sub_exn_v)) /\ (num_of_int
-  (abs i''''''''') >= LENGTH vs \/ (?(s':(semanticPrimitives_v store_v)
-  list). store_assign lnum''''''' (semanticPrimitives_Varray (LUPDATE v''''''
-  (num_of_int (abs i''''''''')) vs)) s = SOME s' /\ (s',t) = st' /\ v = Rval
-  (semanticPrimitives_Conv NONE [])))))) \/ (?(v1906:semanticPrimitives_v
-  list) (i''''':int) (vs':semanticPrimitives_v list). op = ast_Vsub_unsafe
-  /\ vs = CONS (semanticPrimitives_Vectorv vs') (CONS
-  (semanticPrimitives_Litv (ast_IntLit i''''')) v1906) /\ ((~(int_le
-  (int_of_num (&0)) i''''') \/ ~(num_of_int i''''' < LENGTH vs')) \/ v1906 =
-  [] /\ (s,t) = st' /\ Rval (EL (num_of_int i''''') vs') = v) /\ int_le
-  (int_of_num (&0)) i''''' /\ num_of_int i''''' < LENGTH vs') \/
-  (?(v2006:bool) (lnum'''''':num) (v2014:semanticPrimitives_v list)
-  (i'''''''':int). op = ast_Asub_unsafe /\ vs = CONS (semanticPrimitives_Loc
-  v2006 lnum'''''') (CONS (semanticPrimitives_Litv (ast_IntLit i''''''''))
-  v2014) /\ ~(int_lt i'''''''' (int_of_num (&0))) /\ (int_lt i''''''''
+  sub_exn_v))) /\ (int_lt i6 (int_of_num (&0)) \/ (?(vs:semanticPrimitives_v
+  list). v1854 = [] /\ store_lookup lnum5 s = SOME (semanticPrimitives_Varray
+  vs) /\ (~(num_of_int (abs i6) >= LENGTH vs) \/ (s,t) = st' /\ v = Rerr
+  (Rraise sub_exn_v)) /\ (num_of_int (abs i6) >= LENGTH vs \/
+  (?(s':(semanticPrimitives_v store_v) list). store_assign lnum5
+  (semanticPrimitives_Varray (LUPDATE v4 (num_of_int (abs i6)) vs)) s = SOME
+  s' /\ (s',t) = st' /\ v = Rval (semanticPrimitives_Conv NONE [])))))) \/
+  (?(v1906:semanticPrimitives_v list) (i5:int) (vs':semanticPrimitives_v
+  list). op = ast_Vsub_unsafe /\ vs = CONS (semanticPrimitives_Vectorv vs')
+  (CONS (semanticPrimitives_Litv (ast_IntLit i5)) v1906) /\ ((~(int_le
+  (int_of_num (&0)) i5) \/ ~(num_of_int i5 < LENGTH vs')) \/ v1906 = []
+  /\ (s,t) = st' /\ Rval (EL (num_of_int i5) vs') = v) /\ int_le (int_of_num
+  (&0)) i5 /\ num_of_int i5 < LENGTH vs') \/ (?(v2006:bool) (lnum4:num)
+  (v2014:semanticPrimitives_v list) (i4:int). op = ast_Asub_unsafe /\ vs =
+  CONS (semanticPrimitives_Loc v2006 lnum4) (CONS (semanticPrimitives_Litv
+  (ast_IntLit i4)) v2014) /\ ~(int_lt i4 (int_of_num (&0))) /\ (int_lt i4
   (int_of_num (&0)) \/ (?(vs:semanticPrimitives_v list). v2014 = []
-  /\ store_lookup lnum'''''' s = SOME (semanticPrimitives_Varray vs)
-  /\ ~(num_of_int (abs i'''''''') >= LENGTH vs) /\ (num_of_int (abs
-  i'''''''') >= LENGTH vs \/ (s,t) = st' /\ Rval (EL (num_of_int (abs
-  i'''''''')) vs) = v)))) \/ (?(v2086:bool) (lnum'''''''':num)
-  (v''''''':semanticPrimitives_v) (v2098:semanticPrimitives_v list)
-  (i'''''''''':int). op = ast_Aupdate_unsafe /\ vs = CONS
-  (semanticPrimitives_Loc v2086 lnum'''''''') (CONS (semanticPrimitives_Litv
-  (ast_IntLit i'''''''''')) (CONS v''''''' v2098)) /\ ~(int_lt i''''''''''
-  (int_of_num (&0))) /\ (int_lt i'''''''''' (int_of_num (&0)) \/
-  (?(vs:semanticPrimitives_v list). v2098 = [] /\ store_lookup lnum'''''''' s
-  = SOME (semanticPrimitives_Varray vs) /\ ~(num_of_int (abs i'''''''''') >=
-  LENGTH vs) /\ (num_of_int (abs i'''''''''') >= LENGTH vs \/
-  (?(s':(semanticPrimitives_v store_v) list). store_assign lnum''''''''
-  (semanticPrimitives_Varray (LUPDATE v''''''' (num_of_int (abs i''''''''''))
-  vs)) s = SOME s' /\ (s',t) = st' /\ v = Rval (semanticPrimitives_Conv NONE
-  [])))))) \/ (?(v2170:bool) (lnum'':num) (v2178:semanticPrimitives_v list)
-  (i':int). op = ast_Aw8sub_unsafe /\ vs = CONS (semanticPrimitives_Loc v2170
-  lnum'') (CONS (semanticPrimitives_Litv (ast_IntLit i')) v2178) /\ ~(int_lt
-  i' (int_of_num (&0))) /\ (int_lt i' (int_of_num (&0)) \/ (?(ws:(8 word)
-  list). v2178 = [] /\ store_lookup lnum'' s = SOME
-  (semanticPrimitives_W8array ws) /\ ~(num_of_int (abs i') >= LENGTH ws)
-  /\ (num_of_int (abs i') >= LENGTH ws \/ (s,t) = st' /\ Rval
-  (semanticPrimitives_Litv (ast_Word8 (EL (num_of_int (abs i')) ws))) = v))))
-  \/ (?(v2250:bool) (lnum'''':num) (v2262:semanticPrimitives_v list) (w'''':8
-  word) (i''':int). op = ast_Aw8update_unsafe /\ vs = CONS
-  (semanticPrimitives_Loc v2250 lnum'''') (CONS (semanticPrimitives_Litv
-  (ast_IntLit i''')) (CONS (semanticPrimitives_Litv (ast_Word8 w''''))
-  v2262)) /\ ~(int_lt i''' (int_of_num (&0))) /\ (int_lt i''' (int_of_num
-  (&0)) \/ (?(ws:(8 word) list). v2262 = [] /\ store_lookup lnum'''' s = SOME
-  (semanticPrimitives_W8array ws) /\ ~(num_of_int (abs i''') >= LENGTH ws)
-  /\ (num_of_int (abs i''') >= LENGTH ws \/ (?(s':(semanticPrimitives_v
-  store_v) list). store_assign lnum'''' (semanticPrimitives_W8array (LUPDATE
-  w'''' (num_of_int (abs i''')) ws)) s = SOME s' /\ (s',t) = st' /\ v = Rval
-  (semanticPrimitives_Conv NONE [])))))) \/ (?(th_op:ast_thunk_op). op =
-  ast_ThunkOp th_op /\ semanticPrimitives_thunk_op (s,t) th_op vs = SOME
-  (st',v)) \/ (?(x1:semanticPrimitives_v) (x2:semanticPrimitives_v)
+  /\ store_lookup lnum4 s = SOME (semanticPrimitives_Varray vs)
+  /\ ~(num_of_int (abs i4) >= LENGTH vs) /\ (num_of_int (abs i4) >= LENGTH vs
+  \/ (s,t) = st' /\ Rval (EL (num_of_int (abs i4)) vs) = v)))) \/
+  (?(v2086:bool) (lnum3:num) (v3:semanticPrimitives_v)
+  (v2098:semanticPrimitives_v list) (i3:int). op = ast_Aupdate_unsafe /\ vs =
+  CONS (semanticPrimitives_Loc v2086 lnum3) (CONS (semanticPrimitives_Litv
+  (ast_IntLit i3)) (CONS v3 v2098)) /\ ~(int_lt i3 (int_of_num (&0)))
+  /\ (int_lt i3 (int_of_num (&0)) \/ (?(vs:semanticPrimitives_v list). v2098
+  = [] /\ store_lookup lnum3 s = SOME (semanticPrimitives_Varray vs)
+  /\ ~(num_of_int (abs i3) >= LENGTH vs) /\ (num_of_int (abs i3) >= LENGTH vs
+  \/ (?(s':(semanticPrimitives_v store_v) list). store_assign lnum3
+  (semanticPrimitives_Varray (LUPDATE v3 (num_of_int (abs i3)) vs)) s = SOME
+  s' /\ (s',t) = st' /\ v = Rval (semanticPrimitives_Conv NONE [])))))) \/
+  (?(v2170:bool) (lnum'':num) (v2178:semanticPrimitives_v list) (i':int). op
+  = ast_Aw8sub_unsafe /\ vs = CONS (semanticPrimitives_Loc v2170 lnum'')
+  (CONS (semanticPrimitives_Litv (ast_IntLit i')) v2178) /\ ~(int_lt i'
+  (int_of_num (&0))) /\ (int_lt i' (int_of_num (&0)) \/ (?(ws:(8 word) list).
+  v2178 = [] /\ store_lookup lnum'' s = SOME (semanticPrimitives_W8array ws)
+  /\ ~(num_of_int (abs i') >= LENGTH ws) /\ (num_of_int (abs i') >= LENGTH ws
+  \/ (s,t) = st' /\ Rval (semanticPrimitives_Litv (ast_Word8 (EL (num_of_int
+  (abs i')) ws))) = v)))) \/ (?(v2250:bool) (lnum2:num)
+  (v2262:semanticPrimitives_v list) (w1:8 word) (i2:int). op =
+  ast_Aw8update_unsafe /\ vs = CONS (semanticPrimitives_Loc v2250 lnum2)
+  (CONS (semanticPrimitives_Litv (ast_IntLit i2)) (CONS
+  (semanticPrimitives_Litv (ast_Word8 w1)) v2262)) /\ ~(int_lt i2 (int_of_num
+  (&0))) /\ (int_lt i2 (int_of_num (&0)) \/ (?(ws:(8 word) list). v2262 = []
+  /\ store_lookup lnum2 s = SOME (semanticPrimitives_W8array ws)
+  /\ ~(num_of_int (abs i2) >= LENGTH ws) /\ (num_of_int (abs i2) >= LENGTH ws
+  \/ (?(s':(semanticPrimitives_v store_v) list). store_assign lnum2
+  (semanticPrimitives_W8array (LUPDATE w1 (num_of_int (abs i2)) ws)) s = SOME
+  s' /\ (s',t) = st' /\ v = Rval (semanticPrimitives_Conv NONE [])))))) \/
+  (?(th_op:ast_thunk_op). op = ast_ThunkOp th_op
+  /\ semanticPrimitives_thunk_op (s,t) th_op vs = SOME (st',v)) \/
+  (?(x1:semanticPrimitives_v) (x2:semanticPrimitives_v)
   (xs:semanticPrimitives_v list) (ys:semanticPrimitives_v list). op =
   ast_ListAppend /\ vs = [x1; x2] /\ semanticPrimitives_v_to_list x1 = SOME
   xs /\ semanticPrimitives_v_to_list x2 = SOME ys /\ (s,t) = st' /\ Rval
-  (semanticPrimitives_list_to_v (APPEND xs ys)) = v) \/ (?(j:int)
-  (i''''''''''':int). op = ast_ConfigGC /\ vs = [semanticPrimitives_Litv
-  (ast_IntLit i'''''''''''); semanticPrimitives_Litv (ast_IntLit j)] /\ (s,t)
-  = st' /\ v = Rval (semanticPrimitives_Conv NONE [])) \/
-  (?(n'''''':mlstring) (v2482:bool) (lnum''''''''':num) (conf:mlstring)
-  (ws:(8 word) list). op = ast_FFI n'''''' /\ vs = [semanticPrimitives_Litv
-  (ast_StrLit conf); semanticPrimitives_Loc v2482 lnum''''''''']
-  /\ store_lookup lnum''''''''' s = SOME (semanticPrimitives_W8array ws)
-  /\ (match call_FFI t (ffi_ExtCall n'''''') (MAP (n2w o ORD) (explode conf))
-  ws with FFI_return t' ws' -> (match store_assign lnum'''''''''
+  (semanticPrimitives_list_to_v (APPEND xs ys)) = v) \/ (?(j:int) (i1:int).
+  op = ast_ConfigGC /\ vs = [semanticPrimitives_Litv (ast_IntLit i1);
+  semanticPrimitives_Litv (ast_IntLit j)] /\ (s,t) = st' /\ v = Rval
+  (semanticPrimitives_Conv NONE [])) \/ (?(n1:mlstring) (v2482:bool)
+  (lnum1:num) (conf:mlstring) (ws:(8 word) list). op = ast_FFI n1 /\ vs =
+  [semanticPrimitives_Litv (ast_StrLit conf); semanticPrimitives_Loc v2482
+  lnum1] /\ store_lookup lnum1 s = SOME (semanticPrimitives_W8array ws)
+  /\ (match call_FFI t (ffi_ExtCall n1) (MAP (n2w o ORD) (explode conf)) ws
+  with FFI_return t' ws' -> (match store_assign lnum1
   (semanticPrimitives_W8array ws') s with NONE -> NONE | SOME s' -> SOME
   ((s',t'),Rval (semanticPrimitives_Conv NONE []))) | FFI_final outcome ->
   SOME ((s,t),Rerr (Rabort (Rffi_error outcome)))) = SOME (st',v)) \/

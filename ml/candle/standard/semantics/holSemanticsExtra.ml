@@ -430,8 +430,11 @@ let identity_instance = prove
 
 (* HOL4 holSemanticsExtraScript.sml:780: the ML values that the definitions
    below antiquote *)
-(* HOL4 holSemanticsExtraScript.sml:781-783: a theorem that HOL4 states as
-   the value of an ML expression: interprets_nil *)
+(* HOL4 holSemanticsExtraScript.sml:781-783: HOL4 computes this statement *)
+let interprets_nil = prove
+ (`is_set_theory (mem:'U->'U->bool) ==> (!(gamma:'a->'U list->'b) (name:'a)
+  (f:'U list->'b). interprets0 mem gamma name [] f <=> gamma name [] = f [])`,
+  CHEAT_TAC);;
 
 let interprets_one = prove
  (`(interprets0 mem)

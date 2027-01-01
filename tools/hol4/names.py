@@ -91,6 +91,11 @@ def main():
   out = []
   al = aliases()
   for (thy, n), e in blocks.items():
+    # the & of HOL4, which is a number of one of two types or the
+    # assertion of a proposition; = says that what follows is the name
+    # of the port
+    amp = [c for c in ('int_of_num', 'real_of_num', 'cond') if c in e]
+    if len(amp) == 1: out.append((thy, n, 'amp', '=' + amp[0]))
     # a name that is no constant here and is overloaded with one that
     # is: the constant is said with its theory
     for x, cs in al.items():

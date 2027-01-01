@@ -61,7 +61,8 @@ let PRECONDITION_INTRO = prove
  (`(b ==> (x = y)) ==> (x = (if PRECONDITION b then y else x))`,
   CHEAT_TAC);;
 
-let t_vwalk_ind = prove
+(* t_vwalk_ind *)
+let inferProg_t_vwalk_ind = prove
  (`!P.
       (!s v.
         (!v1 u. FLOOKUP s v = SOME v1 /\ v1 = Infer_Tuvar u ==> P s u) ==>

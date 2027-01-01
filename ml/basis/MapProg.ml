@@ -142,8 +142,15 @@ let IMP_FMAP_TYPE_ops = prove
       a) (MapProg_FMAP_TYPE cmp key a))) FUNION v1)`,
   CHEAT_TAC);;
 
-(* HOL4 MapProgScript.sml:285-289: a theorem that HOL4 states as the value
-   of an ML expression: mlmap_op_v_thms *)
+(* HOL4 MapProgScript.sml:285-289: HOL4 computes this statement *)
+let mlmap_op_v_thms = prove
+ (`Arrow (MAP_TYPE (b:'b->semanticPrimitives_v->bool)
+  (a:'a->semanticPrimitives_v->bool)) (Arrow b (OPTION_TYPE a)) mlmap_lookup
+  lookup_1_v_0 /\ Arrow (MAP_TYPE a b) (Arrow (MAP_TYPE a b) (MAP_TYPE a b))
+  mlmap_union union_1_v /\ Arrow (MAP_TYPE a b) (Arrow a (MAP_TYPE a b))
+  mlmap_delete delete_1_v_0 /\ Arrow (MAP_TYPE a b) (Arrow a (Arrow b
+  (MAP_TYPE a b))) mlmap_insert insert_1_v`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

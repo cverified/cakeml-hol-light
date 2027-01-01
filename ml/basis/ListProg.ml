@@ -46,8 +46,12 @@ let _ = do_list hide_constant ["fv"];;
 
 (* New list-append translation *)
 (* HOL4 ListProgScript.sml:45: ML code, not ported *)
-(* HOL4 ListProgScript.sml:46-47: a theorem that HOL4 states as the value of
-   an ML expression: append_v_thm *)
+(* HOL4 ListProgScript.sml:46-47: HOL4 computes this statement *)
+(* [allow_rebind] *)
+let append_v_thm = prove
+ (`Arrow (LIST_TYPE (a:'a->semanticPrimitives_v->bool)) (Arrow (LIST_TYPE a)
+  (LIST_TYPE a)) APPEND list_append_v`,
+  CHEAT_TAC);;
 
 (* Old list-append translation *)
 (* HOL4 ListProgScript.sml:50: code that the source has in a comment *)

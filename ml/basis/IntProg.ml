@@ -66,8 +66,12 @@ let num_to_chars_side = prove
 (* HOL4 IntProgScript.sml:77-78: ML code, not ported *)
 
 (* HOL4 IntProgScript.sml:80: ML code, not ported *)
-(* HOL4 IntProgScript.sml:81-84: a theorem that HOL4 states as the value of
-   an ML expression: fromChars_unsafe_ind *)
+(* HOL4 IntProgScript.sml:81-84: HOL4 computes this statement *)
+let fromChars_unsafe_ind = prove
+ (`!(P:num->mlstring->bool). (!(str:mlstring). P 0 str) /\ (!(v2:num)
+  (str:mlstring). (!(n':num). ~(SUC v2 <= 8) /\ n' = SUC v2 - 8 ==> P n' str)
+  ==> P (SUC v2) str) ==> (!(v:num) (v1:mlstring). P v v1)`,
+  CHEAT_TAC);;
 
 (* HOL4 IntProgScript.sml:86: ML code, not ported *)
 
@@ -89,8 +93,12 @@ let fromChar_thm = prove
 
 (* HOL4 IntProgScript.sml:117-118: ML code, not ported *)
 
-(* HOL4 IntProgScript.sml:120-123: a theorem that HOL4 states as the value
-   of an ML expression: fromChars_ind *)
+(* HOL4 IntProgScript.sml:120-123: HOL4 computes this statement *)
+let fromChars_ind = prove
+ (`!(P:num->mlstring->bool). (!(str:mlstring). P 0 str) /\ (!(v2:num)
+  (str:mlstring). (!(n':num). ~(SUC v2 <= 8) /\ n' = SUC v2 - 8 ==> P n' str)
+  ==> P (SUC v2) str) ==> (!(v:num) (v1:mlstring). P v v1)`,
+  CHEAT_TAC);;
 
 (* HOL4 IntProgScript.sml:125: ML code, not ported *)
 

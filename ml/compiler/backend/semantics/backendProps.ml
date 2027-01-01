@@ -94,10 +94,18 @@ let oracle_monotonic_def = new_definition
 
 (* HOL4 backendPropsScript.sml:108-109: ML code, not ported *)
 
-(* HOL4 backendPropsScript.sml:111: a theorem that HOL4 states as the value
-   of an ML expression: oracle_monotonic_step *)
-(* HOL4 backendPropsScript.sml:112: a theorem that HOL4 states as the value
-   of an ML expression: oracle_monotonic_init *)
+(* HOL4 backendPropsScript.sml:111: HOL4 computes this statement *)
+let oracle_monotonic_step = prove
+ (`oracle_monotonic (f:'a->'b->bool) (R:'b->'b->bool) (S:'b->bool)
+  (orac:num->'a) ==> (!(i:num) (j:num) (x:'b) (y:'b). i < j /\ x IN f (orac
+  i) /\ y IN f (orac j) ==> R x y)`,
+  CHEAT_TAC);;
+(* HOL4 backendPropsScript.sml:112: HOL4 computes this statement *)
+let oracle_monotonic_init = prove
+ (`oracle_monotonic (f:'a->'b->bool) (R:'b->'b->bool) (S:'b->bool)
+  (orac:num->'a) ==> (!(i:num) (x:'b) (y:'b). x IN S /\ y IN f (orac i) ==> R
+  x y)`,
+  CHEAT_TAC);;
 
 let oracle_monotonic_step2 = prove
  (`oracle_monotonic f R St orac ==>

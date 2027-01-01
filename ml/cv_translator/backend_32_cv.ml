@@ -12,6 +12,7 @@
 (* The following line is (and shall remain) the only difference between
    the 32-bit and 64-bit versions of this file. *)
 
+needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "cv_translator/backend_cv.ml";;
@@ -97,7 +98,7 @@ let stack_alloc_comp_pre = prove
 
 (* [local] *)
 let cv_DROP_lemma = prove
- (`!n cv_xs. cv_size (cv_DROP (num_of_int n) cv_xs) <= cv_size cv_xs`,
+ (`!n cv_xs. cv_size (cv_DROP (Num n) cv_xs) <= cv_size cv_xs`,
   CHEAT_TAC);;
 
 (* HOL4 backend_32_cvScript.sml:193-199: a proof *)
@@ -106,8 +107,8 @@ let cv_DROP_lemma = prove
 
 (* [cv_rep] *)
 let cv_rep_if_lt = prove
- (`cv_rep p1a c1a num_of_int m /\
-   cv_rep p1b c1b num_of_int n /\
+ (`cv_rep p1a c1a Num m /\
+   cv_rep p1b c1b Num n /\
    cv_rep p2 c2 f t /\
    cv_rep p3 c3 f e ==>
    cv_rep (p1a /\ p1b /\ (m < n ==> p2) /\ (~(m < n) ==> p3))
@@ -248,7 +249,7 @@ let multiword_2mw_pre = prove
 
 (* lemma[local] *)
 let backend_32_cv_lemma = prove
- (`!i. num_of_int (abs i) = num_of_int i`,
+ (`!i. Num (abs i) = Num i`,
   CHEAT_TAC);;
 
 (* HOL4 backend_32_cvScript.sml:479: ML code, not ported *)

@@ -51,7 +51,7 @@ let RatProg_div_gcd_def = new_definition
 let RAT_TYPE_def = new_definition
   `RAT_TYPE (r:rat) =
      (\v. ?(n:int) (d:num). (r = (rat_of_int n) / &d) /\
-                           gcd(cfFFIType_Num (abs n),d) = 1 /\ ~(d = 0) /\
+                           gcd(num_of_int (abs n),d) = 1 /\ ~(d = 0) /\
                            RATIONAL_TYPE (RatPair n d) v)`;;
 
 (* HOL4 RatProgScript.sml:44: the ML values that the definitions below
@@ -293,8 +293,10 @@ let real_to_str_lemma = prove
    (Arrow REAL_TYPE STRING_TYPE) real_to_str v`,
   CHEAT_TAC);;
 
-(* HOL4 RatProgScript.sml:705-707: a theorem that HOL4 states as the value
-   of an ML expression: real_to_str_v_thm *)
+(* HOL4 RatProgScript.sml:705-707: HOL4 computes this statement *)
+let real_to_str_v_thm = prove
+ (`Arrow REAL_TYPE STRING_TYPE real_to_str tostring_v`,
+  CHEAT_TAC);;
 
 let pp_rat_def = new_definition
   `pp_rat r = pp_token (mlrat_toString r)`;;
@@ -311,13 +313,13 @@ let SGN_ABS = prove
   CHEAT_TAC);;
 
 let Int_Num_ABS = prove
- (`&(cfFFIType_Num (abs n)) = abs n`,
+ (`&(num_of_int (abs n)) = abs n`,
   CHEAT_TAC);;
 
 (* Num_le *)
 let num_le = prove
- (`x <= y /\ x >= 0 ==>
-   cfFFIType_Num x <= cfFFIType_Num y`,
+ (`x <= y /\ x >= (&0) ==>
+   num_of_int x <= num_of_int y`,
   CHEAT_TAC);;
 
 let int_divides_ABS = prove
@@ -326,7 +328,7 @@ let int_divides_ABS = prove
   CHEAT_TAC);;
 
 let gcd_RATND = prove
- (`gcd(cfFFIType_Num (abs n),d) = 1 /\ 0 < d ==>
+ (`gcd(num_of_int (abs n),d) = 1 /\ 0 < d ==>
    RATN (rat_of_int n / &d) = n /\
    RATD (rat_of_int n / &d) = d`,
   CHEAT_TAC);;
@@ -401,11 +403,15 @@ let RAT_is_int_compute = prove
 
 (* HOL4 RatProgScript.sml:995: ML code, not ported *)
 
-(* HOL4 RatProgScript.sml:997-1008: a theorem that HOL4 states as the value
-   of an ML expression: EqualityType_RAT_TYPE *)
+(* HOL4 RatProgScript.sml:997-1008: HOL4 computes this statement *)
+let EqualityType_RAT_TYPE = prove
+ (`EqualityType RAT_TYPE`,
+  CHEAT_TAC);;
 
-(* HOL4 RatProgScript.sml:1010-1016: a theorem that HOL4 states as the value
-   of an ML expression: EqualityType_REAL_TYPE *)
+(* HOL4 RatProgScript.sml:1010-1016: HOL4 computes this statement *)
+let EqualityType_REAL_TYPE = prove
+ (`EqualityType REAL_TYPE`,
+  CHEAT_TAC);;
 
 (* HOL4 RatProgScript.sml:1018: ML code, not ported *)
 

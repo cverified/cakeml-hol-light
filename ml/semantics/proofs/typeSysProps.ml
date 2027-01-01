@@ -9,6 +9,7 @@
   Theorems about the type system.
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/proofs/namespaceProps.ml";;
@@ -544,8 +545,58 @@ let tveLookup_db_merge_some = prove
 
 (* HOL4 typeSysPropsScript.sml:909-917: ML code, not ported *)
 
-(* HOL4 typeSysPropsScript.sml:919-923: a theorem that HOL4 states as the
-   value of an ML expression: type_op_cases *)
+(* HOL4 typeSysPropsScript.sml:919-923: HOL4 computes this statement *)
+let type_op_cases = prove
+ (`type_op (op:ast_op) (ts:t list) (t3:t) <=> (?(a:ast_arith) (ty:prim_type).
+  op = ast_Arith a ty /\ ALL (\(arg:t). arg = t_of ty) ts /\ t3 = t_of ty
+  /\ supported_arith a ty = SOME (LENGTH ts)) \/ (?(ty1:prim_type)
+  (ty2:prim_type). op = ast_FromTo ty1 ty2 /\ ts = [t_of ty1] /\ t3 = t_of
+  ty2 /\ supported_conversion ty1 ty2) \/ ((?(v20:ast_shift) (v21:num). op =
+  ast_Shift ast_W8 v20 v21 /\ ts = [Tapp [] Tword8_num] /\ t3 = Tapp []
+  Tword8_num) \/ (?(v20:ast_shift) (v21:num). op = ast_Shift ast_W64 v20 v21
+  /\ ts = [Tapp [] Tword64_num] /\ t3 = Tapp [] Tword64_num)) \/ (?(t1'':t).
+  op = ast_Equality /\ ts = [t1''; t1''] /\ t3 = Tapp [] Tbool_num) \/
+  (?(test:ast_test) (ty':prim_type). op = ast_Test test ty' /\ ts = [t_of
+  ty'; t_of ty'] /\ t3 = Tapp [] Tbool_num /\ supported_test test ty') \/
+  (?(t2:t). op = ast_Opapp /\ ts = [Tapp [t2; t3] Tfn_num; t2]) \/ (?(t22:t).
+  op = ast_Opassign /\ ts = [Tapp [t22] Tref_num; t22] /\ t3 = Tapp []
+  Ttup_num) \/ (?(t15:t). op = ast_Opref /\ ts = [t15] /\ t3 = Tapp [t15]
+  Tref_num) \/ op = ast_Opderef /\ ts = [Tapp [t3] Tref_num] \/ op =
+  ast_Aw8alloc /\ ts = [Tapp [] Tint_num; Tapp [] Tword8_num] /\ t3 = Tapp []
+  Tword8array_num \/ op = ast_Aw8sub /\ ts = [Tapp [] Tword8array_num; Tapp
+  [] Tint_num] /\ t3 = Tapp [] Tword8_num \/ op = ast_Aw8length /\ ts = [Tapp
+  [] Tword8array_num] /\ t3 = Tapp [] Tint_num \/ op = ast_Aw8update /\ ts =
+  [Tapp [] Tword8array_num; Tapp [] Tint_num; Tapp [] Tword8_num] /\ t3 =
+  Tapp [] Ttup_num \/ op = ast_CopyStrStr /\ ts = [Tapp [] Tstring_num; Tapp
+  [] Tint_num; Tapp [] Tint_num] /\ t3 = Tapp [] Tstring_num \/ op =
+  ast_CopyStrAw8 /\ ts = [Tapp [] Tstring_num; Tapp [] Tint_num; Tapp []
+  Tint_num; Tapp [] Tword8array_num; Tapp [] Tint_num] /\ t3 = Tapp []
+  Ttup_num \/ op = ast_CopyAw8Str /\ ts = [Tapp [] Tword8array_num; Tapp []
+  Tint_num; Tapp [] Tint_num] /\ t3 = Tapp [] Tstring_num \/ op =
+  ast_CopyAw8Aw8 /\ ts = [Tapp [] Tword8array_num; Tapp [] Tint_num; Tapp []
+  Tint_num; Tapp [] Tword8array_num; Tapp [] Tint_num] /\ t3 = Tapp []
+  Ttup_num \/ op = ast_Implode /\ ts = [Tapp [Tapp [] Tchar_num] Tlist_num]
+  /\ t3 = Tapp [] Tstring_num \/ op = ast_Explode /\ ts = [Tapp []
+  Tstring_num] /\ t3 = Tapp [Tapp [] Tchar_num] Tlist_num \/ op = ast_Strsub
+  /\ ts = [Tapp [] Tstring_num; Tapp [] Tint_num] /\ t3 = Tapp [] Tchar_num
+  \/ op = ast_Strlen /\ ts = [Tapp [] Tstring_num] /\ t3 = Tapp [] Tint_num
+  \/ op = ast_Strcat /\ ts = [Tapp [Tapp [] Tstring_num] Tlist_num] /\ t3 =
+  Tapp [] Tstring_num \/ (?(t14:t). op = ast_VfromList /\ ts = [Tapp [t14]
+  Tlist_num] /\ t3 = Tapp [t14] Tvector_num) \/ op = ast_Vsub /\ ts = [Tapp
+  [t3] Tvector_num; Tapp [] Tint_num] \/ (?(t13:t). op = ast_Vlength /\ ts =
+  [Tapp [t13] Tvector_num] /\ t3 = Tapp [] Tint_num) \/ (?(t21:t). op =
+  ast_Aalloc /\ ts = [Tapp [] Tint_num; t21] /\ t3 = Tapp [t21] Tarray_num)
+  \/ (?(t2:t). op = ast_AallocEmpty /\ ts = [Tapp [] Ttup_num] /\ t3 = Tapp
+  [t2] Tarray_num) \/ op = ast_Asub /\ ts = [Tapp [t3] Tarray_num; Tapp []
+  Tint_num] \/ (?(t12:t). op = ast_Alength /\ ts = [Tapp [t12] Tarray_num]
+  /\ t3 = Tapp [] Tint_num) \/ (?(t31:t). op = ast_Aupdate /\ ts = [Tapp
+  [t31] Tarray_num; Tapp [] Tint_num; t31] /\ t3 = Tapp [] Ttup_num) \/
+  (?(t11:t). op = ast_ListAppend /\ ts = [Tapp [t11] Tlist_num; Tapp [t11]
+  Tlist_num] /\ t3 = Tapp [t11] Tlist_num) \/ op = ast_ConfigGC /\ ts = [Tapp
+  [] Tint_num; Tapp [] Tint_num] /\ t3 = Tapp [] Ttup_num \/ (?(n:mlstring).
+  op = ast_FFI n /\ ts = [Tapp [] Tstring_num; Tapp [] Tword8array_num] /\ t3
+  = Tapp [] Ttup_num)`,
+  CHEAT_TAC);;
 
 (* ---------- type_p ---------- *)
 

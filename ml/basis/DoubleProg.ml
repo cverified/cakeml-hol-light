@@ -198,19 +198,31 @@ let construct_def = new_definition
        ((exp && (n2w 0x7FF)) << 52) ||
        (sgf && (n2w 0xFFFFFFFFFFFFF)))`;;
 
-(* HOL4 DoubleProgScript.sml:389: a theorem that HOL4 states as the value of
-   an ML expression: w2w'_11 *)
-(* HOL4 DoubleProgScript.sml:390: a theorem that HOL4 states as the value of
-   an ML expression: w2w'_52 *)
-(* HOL4 DoubleProgScript.sml:391: a theorem that HOL4 states as the value of
-   an ML expression: w2w'_01 *)
+(* HOL4 DoubleProgScript.sml:389: HOL4 computes this statement *)
+let w2w'_11 = prove
+ (`!(w:'a word). w2w (word_bits 10 0 w) = w2w (w2w w)`,
+  CHEAT_TAC);;
+(* HOL4 DoubleProgScript.sml:390: HOL4 computes this statement *)
+let w2w'_52 = prove
+ (`!(w:'a word). w2w (word_bits 51 0 w) = w2w (w2w w)`,
+  CHEAT_TAC);;
+(* HOL4 DoubleProgScript.sml:391: HOL4 computes this statement *)
+let w2w'_01 = prove
+ (`!(w:'a word). w2w (word_bits 0 0 w) = w2w (w2w w)`,
+  CHEAT_TAC);;
 
-(* HOL4 DoubleProgScript.sml:393-396: a theorem that HOL4 states as the
-   value of an ML expression: w2w_range_11 *)
-(* HOL4 DoubleProgScript.sml:397-401: a theorem that HOL4 states as the
-   value of an ML expression: w2w_range_52 *)
-(* HOL4 DoubleProgScript.sml:402-406: a theorem that HOL4 states as the
-   value of an ML expression: w2w_range_01 *)
+(* HOL4 DoubleProgScript.sml:393-396: HOL4 computes this statement *)
+let w2w_range_11 = prove
+ (`w2w (word_bits 10 0 (w:64 word)) = w2w w`,
+  CHEAT_TAC);;
+(* HOL4 DoubleProgScript.sml:397-401: HOL4 computes this statement *)
+let w2w_range_52 = prove
+ (`w2w (word_bits 51 0 (w:64 word)) = w2w w`,
+  CHEAT_TAC);;
+(* HOL4 DoubleProgScript.sml:402-406: HOL4 computes this statement *)
+let w2w_range_01 = prove
+ (`w2w (word_bits 0 0 (w:64 word)) = w2w w`,
+  CHEAT_TAC);;
 
 
 let construct_correct = prove
@@ -322,13 +334,19 @@ let maxulp_correct = prove
 
 (* HOL4 DoubleProgScript.sml:697: the overload abs, which the port expands *)
 
-(* HOL4 DoubleProgScript.sml:699: a theorem that HOL4 states as the value of
-   an ML expression: ABS_REFL' *)
+(* HOL4 DoubleProgScript.sml:699: HOL4 computes this statement *)
+let ABS_REFL' = prove
+ (`!(x:real). real_lte (real_of_num 0) x ==> abs x = x`,
+  CHEAT_TAC);;
 
 (* HOL4 DoubleProgScript.sml:701: ML code, not ported *)
 
-(* HOL4 DoubleProgScript.sml:703-705: a theorem that HOL4 states as the
-   value of an ML expression: abs_sub_lemma *)
+(* HOL4 DoubleProgScript.sml:703-705: HOL4 computes this statement *)
+let abs_sub_lemma = prove
+ (`(real_lte (real_of_num 0) (x:real) <=> real_lte (real_of_num 0) (y:real))
+  /\ real_lt (abs y) (abs x) ==> abs (real_sub x y) = real_sub (abs x) (abs
+  y)`,
+  CHEAT_TAC);;
 
 let ffloat_ulp_correct = prove
  (`float_is_finite f ==>

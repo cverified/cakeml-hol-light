@@ -11,6 +11,7 @@
 
 needs "basis/pure/basis_cv.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi_tailrec.ml";;
@@ -1509,34 +1510,34 @@ let cons_measure_alt_thm = prove
 (* HOL4 to_data_cvScript.sml:1765: ML code, not ported *)
 
 let cv_mul_zero = prove
- (`cv_mul (num_of_int (&0)) x = num_of_int (&0)`,
+ (`cv_mul (Num 0) x = Num 0`,
   CHEAT_TAC);;
 
 let cv_lt_zero = prove
- (`cv_lt x (num_of_int (&0)) = num_of_int (&0)`,
+ (`cv_lt x (Num 0) = Num 0`,
   CHEAT_TAC);;
 
 (* [local] *)
 let cv_lt_eq_SUC = prove
- (`cv_lt x y = num_of_int (SUC k) <=>
-   k = 0 /\ (?n m. x = num_of_int n /\ y = num_of_int m /\ n < m)`,
+ (`cv_lt x y = Num (SUC k) <=>
+   k = 0 /\ (?n m. x = Num n /\ y = Num m /\ n < m)`,
   CHEAT_TAC);;
 
 (* why doesn't online cvTheory.cv_mul_def achieve this?*)
 let cv_mul_oneline = prove
  (`cv_mul x y =
    match (x,y) with
-     (num_of_int m,num_of_int n) -> num_of_int (m * n)
-   | _ -> num_of_int (&0)`,
+     (Num m,Num n) -> Num (m * n)
+   | _ -> Num 0`,
   CHEAT_TAC);;
 
 let cv_add_oneline = prove
  (`cv_add x y =
    match (x,y) with
-     (num_of_int m,num_of_int n) -> num_of_int (m + n)
-   | (num_of_int m,_) -> num_of_int m
-   | (_,num_of_int n) -> num_of_int n
-   | _ -> num_of_int (&0)`,
+     (Num m,Num n) -> Num (m + n)
+   | (Num m,_) -> Num m
+   | (_,Num n) -> Num n
+   | _ -> Num 0`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:1809-1829: a proof *)
@@ -1661,20 +1662,19 @@ let clos_annotate_alt_free_sing_pre = prove
 (* bvl_jump *)
 
 let cv_LENGTH_right_depth = prove
- (`cv_LENGTH cv_xs = num_of_int (cv_right_depth cv_xs)`,
+ (`cv_LENGTH cv_xs = Num (cv_right_depth cv_xs)`,
   CHEAT_TAC);;
 
 let cv_right_depth_cv_TAKE = prove
  (`!cv_xs n.
      n <= cv_right_depth cv_xs ==>
-     cv_right_depth (cv_TAKE (num_of_int n) cv_xs) = n`,
+     cv_right_depth (cv_TAKE (Num n) cv_xs) = n`,
   CHEAT_TAC);;
 
 let cv_right_depth_cv_DROP = prove
  (`!cv_xs n.
      n <= cv_right_depth cv_xs ==>
-     cv_right_depth (cv_DROP (num_of_int n) cv_xs) = cv_right_depth cv_xs
-       - n`,
+     cv_right_depth (cv_DROP (Num n) cv_xs) = cv_right_depth cv_xs - n`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2043-2050: a proof *)

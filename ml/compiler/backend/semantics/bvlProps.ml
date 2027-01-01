@@ -48,8 +48,7 @@ add_simp dec_clock_with_code;;
 
 (* HOL4 bvlPropsScript.sml:34-42: ML code, not ported *)
 
-(* HOL4 bvlPropsScript.sml:44-45: a theorem that HOL4 states as the value of
-   an ML expression: case_eq_thms *)
+let bvlProps_case_eq_thms = bvlSem_case_eq_thms;;
 
 (* [local] *)
 let do_app_split_list = prove

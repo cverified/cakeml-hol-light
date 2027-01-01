@@ -76,13 +76,13 @@ let nextFD_def = new_definition
 (* adds a new file in infds *)
 let openFile_def = new_definition
   `openFile fnm fsys md pos =
-      (let fd = nextFD fsys in
+      let fd = nextFD fsys in
            OPTION_IGNORE_BIND (assert (fd <= IO_fs_maxFD fsys)) (OPTION_BIND
              (ALOOKUP (IO_fs_files fsys) fnm) (\iname.
            OPTION_IGNORE_BIND (ALOOKUP (IO_fs_inode_tbl fsys) (File iname))
              (
            SOME (fd,IO_fs_infds_fupd (K (CONS (nextFD fsys,(File
-             iname,md,pos)) (IO_fs_infds fsys))) fsys)))))`;;
+             iname,md,pos)) (IO_fs_infds fsys))) fsys))))`;;
 
 let openFileFS_def = new_definition
   `openFileFS fnm fs md pos =
@@ -93,7 +93,7 @@ let openFileFS_def = new_definition
 (* adds a new file in infds and truncate it *)
 let openFile_truncate_def = new_definition
   `openFile_truncate fnm fsys md =
-     (let fd = nextFD fsys in
+     let fd = nextFD fsys in
          OPTION_IGNORE_BIND (assert (fd <= IO_fs_maxFD fsys)) (OPTION_BIND
            (ALOOKUP (IO_fs_files fsys) fnm) (\iname.
          OPTION_IGNORE_BIND (ALOOKUP (IO_fs_inode_tbl fsys) (File iname)) (
@@ -101,7 +101,7 @@ let openFile_truncate_def = new_definition
                            IO_fs_inode_tbl_fupd (AFUPDKEY (File iname)
                              (\x. "")) (IO_fs_infds_fupd (K (CONS (nextFD
                              fsys,(File iname,md,0)) (IO_fs_infds fsys)))
-                             fsys))))))`;;
+                             fsys)))))`;;
 
 (* checks if a descriptor index is in infds *)
 let validFD_def = new_definition
@@ -128,11 +128,11 @@ let fsFFI_read_def = new_definition
 * set the position in the file and skip k fsnumchars elements*)
 let fsupdate_def = new_definition
   `fsupdate fs fd k pos content =
-     (match ALOOKUP (IO_fs_infds fs) fd with NONE -> fs | SOME (fnm,_) ->
+     match ALOOKUP (IO_fs_infds fs) fd with NONE -> fs | SOME (fnm,_) ->
      (IO_fs_infds_fupd (K ((AFUPDKEY fd (I ## I ## (K pos))) (IO_fs_infds
        fs))) (IO_fs_numchars_fupd (K (THE (LDROP k (IO_fs_numchars fs))))
        (IO_fs_inode_tbl_fupd (K (AFUPDKEY fnm (K content) (IO_fs_inode_tbl
-       fs))) fs))))`;;
+       fs))) fs)))`;;
 
 (* "The write function returns the number of bytes successfully written into the
 *  array, which may at times be less than the specified nbytes. It returns -1 if

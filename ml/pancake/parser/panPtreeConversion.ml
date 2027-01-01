@@ -561,8 +561,8 @@ let parsetree_locs_def = new_definition
      | Lf (_,Locs p1 p2) -> (p1,p2))`;;
 
 let posn_string_def = define_cases
-  `(posn_string (POSN lnum cnum) = (strcat (strcat (mlint_toString lnum)
-    (implode ":")) (mlint_toString cnum))) /\
+  `(posn_string (POSN lnum cnum) = (strcat (strcat (num_to_str lnum)
+    (implode ":")) (num_to_str cnum))) /\
    (posn_string EOFpt = (implode "EOF")) /\
    (posn_string UNKNOWNpt = (implode "UNKNOWN"))`;;
 
@@ -805,7 +805,7 @@ let parse_to_ast_def = new_definition
      | _ -> NONE`;;
 
 let collect_globals_def,collect_globals_ind = define_guess
-  `(collect_globals [] = peg_empty mlstring_compare) /\
+  `(collect_globals [] = mlmap_empty mlstring_compare) /\
    (collect_globals (CONS d ds) =
     match d with
       Decl _ v _ -> mlmap_insert (collect_globals ds) v one
@@ -915,7 +915,7 @@ let localise_topdec_def = define_cases_clauses
    `localise_topdec ls (ExnDecl nm sh) = ExnDecl nm sh`];;
 
 let localise_topdecs_def = new_definition
-  `localise_topdecs decs = MAP (localise_topdec (peg_empty
+  `localise_topdecs decs = MAP (localise_topdec (mlmap_empty
   mlstring_compare)) decs`;;
 
 let parse_topdecs_to_ast_def = assume_definition

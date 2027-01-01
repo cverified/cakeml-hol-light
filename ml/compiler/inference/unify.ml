@@ -200,8 +200,14 @@ let term_CASE_encode = prove
                 vf`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:239-247: a theorem that HOL4 states as the value of
-   an ML expression: cvwalk_thm *)
+(* HOL4 unifyScript.sml:239-247: HOL4 computes this statement *)
+let cvwalk_thm = prove
+ (`swfs (sptree_map encode_infer_t (s:infer_t spt)) ==> sptree_wf (sptree_map
+  encode_infer_t s) ==> cvwalk s (n:num) = (match sptree_lookup n s with NONE
+  -> Infer_Tuvar n | SOME v1 -> (match v1 with Infer_Tvar_db v9 ->
+  Infer_Tvar_db v9 | Infer_Tapp l n -> Infer_Tapp l n | Infer_Tuvar u ->
+  cvwalk s u))`,
+  CHEAT_TAC);;
 
 let cwalk_def = new_definition
   `cwalk s it = decode_infer_t (swalk (sptree_map encode_infer_t s)
@@ -226,8 +232,12 @@ let substR_walk = prove
 
 (* HOL4 unifyScript.sml:286-287: the ML values that the definitions below
    antiquote *)
-(* HOL4 unifyScript.sml:288-293: a theorem that HOL4 states as the value of
-   an ML expression: cwalk_thm *)
+(* HOL4 unifyScript.sml:288-293: HOL4 computes this statement *)
+let cwalk_thm = prove
+ (`cwfs (s:infer_t spt) ==> cwalk s (it:infer_t) = (match it with
+  Infer_Tvar_db v8 -> Infer_Tvar_db v8 | Infer_Tapp l n -> Infer_Tapp l n |
+  Infer_Tuvar v -> cvwalk s v)`,
+  CHEAT_TAC);;
 
 let coc_def = new_definition
   `coc s it n = soc (sptree_map encode_infer_t s) (encode_infer_t it) n`;;
@@ -243,8 +253,12 @@ let substR_oc = prove
  (`(FUN_REL substR (FUN_REL RKC (FUN_REL (=) (=)))) oc coc`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:315-321: a theorem that HOL4 states as the value of
-   an ML expression: coc_thm *)
+(* HOL4 unifyScript.sml:315-321: HOL4 computes this statement *)
+let coc_thm = prove
+ (`cwfs (s:infer_t spt) ==> (coc s (it:infer_t) (n:num) <=> (match cwalk s it
+  with Infer_Tvar_db x -> F | Infer_Tapp l n' -> EX (\(i:infer_t). coc s i n)
+  l | Infer_Tuvar u -> n = u))`,
+  CHEAT_TAC);;
 
 let t_vars_def = new_definition
   `t_vars t = term_vars (encode_infer_t t)`;;
@@ -374,18 +388,43 @@ let capply_subst_def,capply_subst_ind = define_shaped_rec
 let capply_subst_thm = SIMP_RULE [] capply_subst_def;;
 add_simp capply_subst_thm;;
 
-(* HOL4 unifyScript.sml:581-592: a theorem that HOL4 states as the value of
-   an ML expression: cunify_thm *)
+(* HOL4 unifyScript.sml:581-592: HOL4 computes this statement *)
+let cunify_thm = prove
+ (`cwfs (s:infer_t spt) ==> cunify s (t1:infer_t) (t2:infer_t) = (match cwalk
+  s t1 with Infer_Tvar_db x -> (match cwalk s t2 with Infer_Tvar_db x' -> (if
+  x = x' then SOME s else NONE) | Infer_Tapp l n -> NONE | Infer_Tuvar v42 ->
+  SOME (sptree_insert v42 (Infer_Tvar_db x) s)) | Infer_Tapp l n -> (match
+  cwalk s t2 with Infer_Tvar_db x -> NONE | Infer_Tapp l' n' -> (if n = n'
+  then cunifyl s l l' else NONE) | Infer_Tuvar v34 -> (if EX (\(i:infer_t).
+  coc s i v34) l then NONE else SOME (sptree_insert v34 (Infer_Tapp l n) s)))
+  | Infer_Tuvar v1 -> (match cwalk s t2 with Infer_Tvar_db x -> SOME
+  (sptree_insert v1 (Infer_Tvar_db x) s) | Infer_Tapp l n -> (if EX
+  (\(i:infer_t). coc s i v1) l then NONE else SOME (sptree_insert v1
+  (Infer_Tapp l n) s)) | Infer_Tuvar v2 -> (if v1 = v2 then SOME s else SOME
+  (sptree_insert v1 (Infer_Tuvar v2) s))))`,
+  CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:594-601: a theorem that HOL4 states as the value of
-   an ML expression: cunifyl_NIL2 *)
-(* HOL4 unifyScript.sml:602-609: a theorem that HOL4 states as the value of
-   an ML expression: cunifyl_NILCONS *)
-(* HOL4 unifyScript.sml:610-617: a theorem that HOL4 states as the value of
-   an ML expression: cunifyl_CONSNIL *)
+(* HOL4 unifyScript.sml:594-601: HOL4 computes this statement *)
+let cunifyl_NIL2 = prove
+ (`cwfs (s:infer_t spt) ==> cunifyl s [] [] = SOME s`,
+  CHEAT_TAC);;
+(* HOL4 unifyScript.sml:602-609: HOL4 computes this statement *)
+let cunifyl_NILCONS = prove
+ (`cwfs (s:infer_t spt) ==> cunifyl s [] (CONS (t2:infer_t) (ts2:infer_t
+  list)) = NONE`,
+  CHEAT_TAC);;
+(* HOL4 unifyScript.sml:610-617: HOL4 computes this statement *)
+let cunifyl_CONSNIL = prove
+ (`cwfs (s:infer_t spt) ==> cunifyl s (CONS (t1:infer_t) (ts1:infer_t list))
+  [] = NONE`,
+  CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:619-630: a theorem that HOL4 states as the value of
-   an ML expression: cunifyl_CONS2 *)
+(* HOL4 unifyScript.sml:619-630: HOL4 computes this statement *)
+let cunifyl_CONS2 = prove
+ (`cwfs (s:infer_t spt) ==> cunifyl s (CONS (t1:infer_t) (ts1:infer_t list))
+  (CONS (t2:infer_t) (ts2:infer_t list)) = OPTION_BIND (cunify s t1 t2)
+  (\(x:infer_t spt). cunifyl x ts1 ts2)`,
+  CHEAT_TAC);;
 
 let cunify_preserves_cwfs = prove
  (`cwfs s0 /\ cunify s0 t1 t2 = SOME s ==> cwfs s`,
@@ -424,8 +463,14 @@ let decode_infer_ts_walkstar = prove
    MAP (cwalkstar s) l`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:692-704: a theorem that HOL4 states as the value of
-   an ML expression: cwalkstar_thm *)
+(* HOL4 unifyScript.sml:692-704: HOL4 computes this statement *)
+let cwalkstar_thm = prove
+ (`cwfs (s:infer_t spt) ==> cwalkstar s (it:infer_t) = (match it with
+  Infer_Tvar_db c -> Infer_Tvar_db c | Infer_Tapp l n -> Infer_Tapp (MAP
+  (cwalkstar s) l) n | Infer_Tuvar v -> (match cvwalk s v with Infer_Tvar_db
+  x -> Infer_Tvar_db x | Infer_Tapp l n -> Infer_Tapp (MAP (cwalkstar s) l) n
+  | Infer_Tuvar v4 -> Infer_Tuvar v4))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let walkstar_def' =
@@ -495,8 +540,13 @@ let cvwalk_eta = prove
  (`(\n. cvwalk_code s n) = cvwalk_code s`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:833-837: a theorem that HOL4 states as the value of
-   an ML expression: tcvwalk_thm *)
+(* HOL4 unifyScript.sml:833-837: HOL4 computes this statement *)
+let tcvwalk_thm = prove
+ (`!(s:infer_t spt) (n:num). tcvwalk s n = (match sptree_lookup n s with NONE
+  -> Infer_Tuvar n | SOME v1 -> (match v1 with Infer_Tvar_db v9 ->
+  Infer_Tvar_db v9 | Infer_Tapp l n -> Infer_Tapp l n | Infer_Tuvar u ->
+  tcvwalk s u))`,
+  CHEAT_TAC);;
 
 let tcvwalk_correct =
   SIMP_RULE [FORALL_PAIR_THM; GSYM tcvwalk_def] cvwalk_cleaned;;
@@ -519,8 +569,7 @@ let cocl_EXISTS = prove
  (`cocl s its n <=> EX (\i. coc s i n) its`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:866: a theorem that HOL4 states as the value of an
-   ML expression: coc_thm' *)
+let coc_thm' = CONJ (SIMP_RULE [GSYM cocl_EXISTS] coc_thm) cocl_def;;
 
 let kcoc_def = new_definition
   `kcoc s it n k = cwc (coc s it n) k`;;
@@ -536,8 +585,12 @@ let contify_infer_case = prove
            it`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:886-893: a theorem that HOL4 states as the value of
-   an ML expression: kcoc_thm *)
+(* HOL4 unifyScript.sml:886-893: HOL4 computes this statement *)
+let kcoc_thm = prove
+ (`cwfs (s:infer_t spt) ==> kcoc s (it:infer_t) (n:num) (k:bool->'a) = (match
+  cwalk s it with Infer_Tvar_db c -> k F | Infer_Tapp l n' -> kcocl s l n k |
+  Infer_Tuvar v -> k (n = v))`,
+  CHEAT_TAC);;
 
 let cwc_OR = prove
  (`cwc (bool (\/) b) k = if b then k (K T) else k I`,
@@ -547,8 +600,12 @@ let kcocl_Ky = prove
  (`kcocl s t n (\x. y) = y`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:907-916: a theorem that HOL4 states as the value of
-   an ML expression: kcocl_thm *)
+(* HOL4 unifyScript.sml:907-916: HOL4 computes this statement *)
+let kcocl_thm = prove
+ (`kcocl (s:infer_t spt) (its:infer_t list) (n:num) (k:bool->'a) = (match its
+  with [] -> k F | (CONS h t) -> kcoc s h n (\(xk:bool). (if xk then k T else
+  kcocl s t n k)))`,
+  CHEAT_TAC);;
 
 new_type_abbrev("kcockont",`:(infer_t list) list`);;
 
@@ -575,11 +632,13 @@ let dfkcocl_def = new_definition
 let apply_kcockont_thm =
   REWRITE_RULE [GSYM dfkcocl_def; apply_kcockontT] apply_kcockont_def;;
 
-(* HOL4 unifyScript.sml:944-947: a theorem that HOL4 states as the value of
-   an ML expression: dfkcoc_thm *)
+let dfkcoc_thm =
+  SIMP_RULE [GSYM apply_kcockont_thm; GSYM dfkcocl_def] (ONCE_REWRITE_RULE
+  [kcoc_thm] (SPEC_ALL dfkcoc_def));;
 
-(* HOL4 unifyScript.sml:949-953: a theorem that HOL4 states as the value of
-   an ML expression: dfkcocl_thm *)
+let dfkcocl_thm =
+  SIMP_RULE [GSYM dfkcoc_def] (SIMP_RULE [GSYM apply_kcockont_thm; GSYM
+  dfkcocl_def] (ONCE_REWRITE_RULE [kcocl_thm] (SPEC_ALL dfkcocl_def)));;
 
 let apply_kcockont_HDNIL = prove
  (`apply_kcockont s n (CONS [] k) = apply_kcockont s n k`,
@@ -594,16 +653,23 @@ let dfkcocl_removed = prove
   CHEAT_TAC);;
 
 (* HOL4 unifyScript.sml:975: ML code, not ported *)
-(* HOL4 unifyScript.sml:976: a theorem that HOL4 states as the value of an
-   ML expression: dfkcocl_nonrecursive0 *)
+(* HOL4 unifyScript.sml:976: HOL4 computes this statement *)
+let dfkcocl_nonrecursive0 = prove
+ (`dfkcocl (s:infer_t spt) (ts:infer_t list) (n:num) (k:(infer_t list) list)
+  <=> (match ts with [] -> apply_kcockont s n k F | (CONS h t) -> dfkcoc s h
+  n (CONS t k))`,
+  CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:978-983: a theorem that HOL4 states as the value of
-   an ML expression: dfkcocl_nonrecursive *)
+let dfkcocl_nonrecursive =
+  CONV_RULE (RAND_CONV (SIMP_CONV [dfkcocl_removed])) (SIMP_RULE [dfkcoc_thm;
+  apply_kcockont_HDNIL; dfkcocl_HDNIL] (CONV_RULE (RAND_CONV (SIMP_CONV
+  [dfkcocl_thm])) (SIMP_RULE [apply_kcockont_thm] dfkcocl_nonrecursive0)));;
 
 (* HOL4 unifyScript.sml:985: the overload kcocwl0, which the port expands *)
 
-(* HOL4 unifyScript.sml:987-991: a theorem that HOL4 states as the value of
-   an ML expression: kcocwl0_thm *)
+let kcocwl0_thm =
+  end_itlist CONJ (map (GEN_ALL o PURE_REWRITE_RULE [dfkcocl_nonrecursive] o
+  SPEC_ALL) (CONJUNCTS apply_kcockont_thm));;
 
 let kcocwl_def = new_definition
   `kcocwl s n ts = apply_kcockont s n ts F`;;
@@ -612,8 +678,15 @@ let kcocwl0_varcheck = prove
  (`apply_kcockont s n ts b = if b then T else kcocwl s n ts`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:1001-1006: a theorem that HOL4 states as the value
-   of an ML expression: kcocwl_thm *)
+(* HOL4 unifyScript.sml:1001-1006: HOL4 computes this statement *)
+let kcocwl_thm = prove
+ (`cwfs (s:infer_t spt) ==> (!(s':infer_t spt) (n:num). kcocwl s' n [] <=> F)
+  /\ (!(ts:infer_t list) (rest:(infer_t list) list) (n:num). kcocwl s n (CONS
+  ts rest) <=> (match ts with [] -> kcocwl s n rest | (CONS h t) -> (match
+  tcwalk s h with Infer_Tvar_db c -> kcocwl s n (CONS t rest) | Infer_Tapp l
+  n' -> kcocwl s n (CONS l (CONS t rest)) | Infer_Tuvar v -> (if n = v then T
+  else kcocwl s n (CONS t rest)))))`,
+  CHEAT_TAC);;
 
 (* HOL4 unifyScript.sml:1008-1014: the ML values that the definitions below
    antiquote *)
@@ -730,8 +803,14 @@ let disj2cond = prove
  (`p \/ q <=> (if p then T else q)`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:1217-1222: a theorem that HOL4 states as the value
-   of an ML expression: tcocwl_thm *)
+(* HOL4 unifyScript.sml:1217-1222: HOL4 computes this statement *)
+let tcocwl_thm = prove
+ (`!(s:infer_t spt) (n:num) (is:(infer_t list) list). tcocwl s n is <=>
+  (match is with [] -> F | (CONS v1 v2) -> (match v1 with [] -> tcocwl s n v2
+  | (CONS h t) -> (match tcwalk s h with Infer_Tvar_db c -> tcocwl s n (CONS
+  t v2) | Infer_Tapp l n' -> tcocwl s n (CONS l (CONS t v2)) | Infer_Tuvar v
+  -> (if n = v then T else tcocwl s n (CONS t v2)))))`,
+  CHEAT_TAC);;
 
 (* ----------------------------------------------------------------------
     tail-recursification of cwalkstar
@@ -752,17 +831,28 @@ let kcwalkstar_def = new_definition
 let kcwalkstarl_def = new_definition
   `kcwalkstarl s its k = cwc (cwalkstarl s its) k`;;
 
-(* HOL4 unifyScript.sml:1247-1252: a theorem that HOL4 states as the value
-   of an ML expression: cwalkstar_thm' *)
+let cwalkstar_thm' =
+  CONJ (UNDISCH_ALL (SIMP_RULE [MAP_cwalkstar; UNDISCH_ALL (SPEC_ALL
+  tcvwalk_correct)] cwalkstar_thm)) cwalkstarl_def;;
 
-(* HOL4 unifyScript.sml:1254-1263: a theorem that HOL4 states as the value
-   of an ML expression: kcwalkstar_thm *)
+(* HOL4 unifyScript.sml:1254-1263: HOL4 computes this statement *)
+let kcwalkstar_thm = prove
+ (`cwfs (s:infer_t spt) ==> kcwalkstar s (it:infer_t) (k:infer_t->'a) =
+  (match it with Infer_Tvar_db c -> k (Infer_Tvar_db c) | Infer_Tapp l n ->
+  kcwalkstarl s l (\(xk:infer_t list). k (Infer_Tapp xk n)) | Infer_Tuvar v
+  -> (match tcvwalk s v with Infer_Tvar_db c -> k (Infer_Tvar_db c) |
+  Infer_Tapp l n -> kcwalkstarl s l (\(xk:infer_t list). k (Infer_Tapp xk n))
+  | Infer_Tuvar v -> k (Infer_Tuvar v)))`,
+  CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:1265-1274: a theorem that HOL4 states as the value
-   of an ML expression: kcwalkstarl_thm0 *)
+(* HOL4 unifyScript.sml:1265-1274: HOL4 computes this statement *)
+let kcwalkstarl_thm0 = prove
+ (`kcwalkstarl (s:infer_t spt) (its:infer_t list) (k:infer_t list->'a) =
+  (match its with [] -> k [] | (CONS h t) -> kcwalkstar s h (\(xk:infer_t).
+  kcwalkstarl s t (\(xk':infer_t list). k (CONS xk xk'))))`,
+  CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:1276-1277: a theorem that HOL4 states as the value
-   of an ML expression: kcwalkstarl_thm *)
+let kcwalkstarl_thm = SIMP_RULE [kcwalkstar_thm] kcwalkstarl_thm0;;
 
 let kclkont_INDUCT,kclkont_RECURSION = define_datatype
   "kclkont =
@@ -805,18 +895,45 @@ let apply_kclkont5 =
   SIMP_RULE [GSYM (el 2 (CONJUNCTS apply_kclkont_def))] (el 4 (CONJUNCTS
   apply_kclkont_def));;
 
-(* HOL4 unifyScript.sml:1301-1306: a theorem that HOL4 states as the value
-   of an ML expression: apply_kclkont_thm *)
+(* HOL4 unifyScript.sml:1301-1306: HOL4 computes this statement *)
+let apply_kclkont_thm = prove
+ (`(!(s:infer_t spt) (its:infer_t list). apply_kclkont s [] its = its)
+  /\ (!(s:infer_t spt) (n:num) (k:kclkont list) (its:infer_t list).
+  apply_kclkont s (CONS (DBk n) k) its = apply_kclkont s k (CONS
+  (Infer_Tvar_db n) its)) /\ (!(s:infer_t spt) (n:num) (k:kclkont list)
+  (its:infer_t list) (aits:infer_t list). apply_kclkont s (CONS (APPk aits n)
+  k) its = apply_kclkont s k (CONS (Infer_Tapp aits n) its)) /\ (!(s:infer_t
+  spt) (n:num) (k:kclkont list) (its:infer_t list). apply_kclkont s (CONS
+  (UVk n) k) its = apply_kclkont s k (CONS (Infer_Tuvar n) its))
+  /\ (!(s:infer_t spt) (n:num) (k:kclkont list) (its:infer_t list)
+  (cits:infer_t list). apply_kclkont s (CONS (CONSk cits n) k) its =
+  dfkcwalkstarl s cits (CONS (APPk its n) k))`,
+  CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:1308-1313: a theorem that HOL4 states as the value
-   of an ML expression: dfkcwalkstarl_thm *)
+let dfkcwalkstarl_thm =
+  SIMP_RULE [GSYM dfkcwalkstarl_def] (SIMP_RULE [GSYM apply_kclkont_thm; GSYM
+  apply_kclkont5] (ONCE_REWRITE_RULE [kcwalkstarl_thm] (SPEC_ALL
+  dfkcwalkstarl_def)));;
 
 let kcwalkstarwl_def = define_general
   `(kcwalkstarwl s T t k = apply_kclkont s k t) /\
    (kcwalkstarwl s F t k = dfkcwalkstarl s t k)`;;
 
-(* HOL4 unifyScript.sml:1320-1324: a theorem that HOL4 states as the value
-   of an ML expression: kcwalkstarwl_thm *)
+(* HOL4 unifyScript.sml:1320-1324: HOL4 computes this statement *)
+let kcwalkstarwl_thm = prove
+ (`cwfs (s:infer_t spt) ==> kcwalkstarwl s (v2:bool) (t:infer_t list)
+  (k:kclkont list) = (if v2 then (match k with [] -> t | (CONS v1 k) ->
+  (match v1 with DBk n -> kcwalkstarwl s T (CONS (Infer_Tvar_db n) t) k |
+  APPk aits n' -> kcwalkstarwl s T (CONS (Infer_Tapp aits n') t) k | UVk n''
+  -> kcwalkstarwl s T (CONS (Infer_Tuvar n'') t) k | CONSk cits n1 ->
+  kcwalkstarwl s F cits (CONS (APPk t n1) k))) else (match t with [] ->
+  kcwalkstarwl s T [] k | (CONS h t) -> (match h with Infer_Tvar_db c ->
+  kcwalkstarwl s F t (CONS (DBk c) k) | Infer_Tapp l n -> kcwalkstarwl s F l
+  (CONS (CONSk t n) k) | Infer_Tuvar v -> (match tcvwalk s v with
+  Infer_Tvar_db c -> kcwalkstarwl s F t (CONS (DBk c) k) | Infer_Tapp l n ->
+  kcwalkstarwl s F l (CONS (CONSk t n) k) | Infer_Tuvar v -> kcwalkstarwl s F
+  t (CONS (UVk v) k)))))`,
+  CHEAT_TAC);;
 
 let dfkcwalkstarl_removed = GSYM (el 1 (CONJUNCTS kcwalkstarwl_def));;
 let apply_kclkont_ID = prove
@@ -928,8 +1045,22 @@ let tcwalkstar_p1_def = new_definition
 let tcwalkstar_p2_def = new_definition
   `tcwalkstar_p2 s its k = tcwalkstarwl s T its k`;;
 
-(* HOL4 unifyScript.sml:1492-1503: a theorem that HOL4 states as the value
-   of an ML expression: tcwalkstarwl_thm *)
+(* HOL4 unifyScript.sml:1492-1503: HOL4 computes this statement *)
+let tcwalkstarwl_thm = prove
+ (`(!(s:infer_t spt) (k:kclkont list) (its:infer_t list). tcwalkstar_p2 s its
+  k = (match k with [] -> its | (CONS v1 k) -> (match v1 with DBk n ->
+  tcwalkstar_p2 s (CONS (Infer_Tvar_db n) its) k | APPk aits n' ->
+  tcwalkstar_p2 s (CONS (Infer_Tapp aits n') its) k | UVk n'' ->
+  tcwalkstar_p2 s (CONS (Infer_Tuvar n'') its) k | CONSk cits n1 ->
+  tcwalkstar_p1 s cits (CONS (APPk its n1) k)))) /\ (!(s:infer_t spt)
+  (k:kclkont list) (its:infer_t list). tcwalkstar_p1 s its k = (match its
+  with [] -> tcwalkstar_p2 s [] k | (CONS h t) -> (match h with Infer_Tvar_db
+  c -> tcwalkstar_p1 s t (CONS (DBk c) k) | Infer_Tapp l n -> tcwalkstar_p1 s
+  l (CONS (CONSk t n) k) | Infer_Tuvar v -> (match tcvwalk s v with
+  Infer_Tvar_db c -> tcwalkstar_p1 s t (CONS (DBk c) k) | Infer_Tapp l n ->
+  tcwalkstar_p1 s l (CONS (CONSk t n) k) | Infer_Tuvar v -> tcwalkstar_p1 s t
+  (CONS (UVk v) k)))))`,
+  CHEAT_TAC);;
 
 let tcwalkstarwl_correct0 =
   SIMP_RULE [FORALL_PAIR_THM; GSYM tcwalkstarwl_def] kcwalkstarwl_cleaned;;
@@ -944,11 +1075,29 @@ let tcwalkstarwl_correct = prove
 let kcunifyl_def = new_definition
   `kcunifyl s ts us k = cwc (cunifyl s ts us) k`;;
 
-(* HOL4 unifyScript.sml:1523-1525: a theorem that HOL4 states as the value
-   of an ML expression: cunifyl_thm' *)
+let cunifyl_thm' =
+  SIMP_RULE [cunify_thm; GSYM cocl_EXISTS; tcocwl_correct; tcwalk_correct]
+  cunifyl_thm;;
 
-(* HOL4 unifyScript.sml:1527-1541: a theorem that HOL4 states as the value
-   of an ML expression: kcunifyl_thm *)
+(* HOL4 unifyScript.sml:1527-1541: HOL4 computes this statement *)
+let kcunifyl_thm = prove
+ (`cwfs (s:infer_t spt) ==> kcunifyl s (ts:infer_t list) (us:infer_t list)
+  (k:(infer_t spt) option->'a) = (match ts with [] -> (match us with [] -> k
+  (SOME s) | (CONS h t) -> k NONE) | (CONS h t) -> (match us with [] -> k
+  NONE | (CONS h' t') -> (match tcwalk s h with Infer_Tvar_db c -> (match
+  tcwalk s h' with Infer_Tvar_db c' -> (if c = c' then kcunifyl s t t' k else
+  k NONE) | Infer_Tapp l n -> k NONE | Infer_Tuvar v -> kcunifyl
+  (sptree_insert v (Infer_Tvar_db c) s) t t' k) | Infer_Tapp l n -> (match
+  tcwalk s h' with Infer_Tvar_db c -> k NONE | Infer_Tapp l' n' -> (if n = n'
+  then kcunifyl s l l' (\(ov:(infer_t spt) option). (match ov with NONE -> k
+  NONE | SOME x -> kcunifyl x t t' k)) else k NONE) | Infer_Tuvar v -> (if
+  tcocwl s v [l] then k NONE else kcunifyl (sptree_insert v (Infer_Tapp l n)
+  s) t t' k)) | Infer_Tuvar v -> (match tcwalk s h' with Infer_Tvar_db c ->
+  kcunifyl (sptree_insert v (Infer_Tvar_db c) s) t t' k | Infer_Tapp l n ->
+  (if tcocwl s v [l] then k NONE else kcunifyl (sptree_insert v (Infer_Tapp l
+  n) s) t t' k) | Infer_Tuvar v' -> (if v = v' then kcunifyl s t t' k else
+  kcunifyl (sptree_insert v (Infer_Tuvar v') s) t t' k)))))`,
+  CHEAT_TAC);;
 
 new_type_abbrev("kcunifkont",`:(infer_t list#infer_t list) list`);;
 (* the termination relation is not in the HOL4 source; this one is
@@ -975,17 +1124,21 @@ let abs_EQ_apply_cunifk = prove
 
 let apply_cunifk_thm = SIMP_RULE [GSYM dfkcunifyl_def] apply_cunifk_def;;
 
-(* HOL4 unifyScript.sml:1571-1577: a theorem that HOL4 states as the value
-   of an ML expression: dfkcunifyl_thm *)
+let dfkcunifyl_thm =
+  CONV_RULE (RAND_CONV (REWRITE_CONV [GSYM (el 1 (CONJUNCTS
+  apply_cunifk_thm))])) (SIMP_RULE [GSYM dfkcunifyl_def; abs_EQ_apply_cunifk]
+  (ONCE_REWRITE_RULE [kcunifyl_thm] (SPEC_ALL dfkcunifyl_def)));;
 
-(* HOL4 unifyScript.sml:1579-1582: a theorem that HOL4 states as the value
-   of an ML expression: cunifywl0 *)
+let cunifywl0 =
+  PURE_REWRITE_RULE [dfkcunifyl_thm] (CAKE_INST [`s`,`m`] (end_itlist CONJ
+  (map SPEC_ALL (CONJUNCTS apply_cunifk_thm))));;
 
 let kcunifywl_def = new_definition
   `kcunifywl s k = apply_cunifk k (SOME s)`;;
 
-(* HOL4 unifyScript.sml:1588-1591: a theorem that HOL4 states as the value
-   of an ML expression: kcunifywl_thm *)
+let kcunifywl_thm =
+  REWRITE_RULE [GSYM kcunifywl_def] (CONJ (CAKE_INST [`SOME s`,`x`] (el 0
+  (CONJUNCTS cunifywl0))) (el 1 (CONJUNCTS cunifywl0)));;
 
 (* HOL4 unifyScript.sml:1593: ML code, not ported *)
 cake_declare "cunify_code"
@@ -1083,8 +1236,12 @@ let tcwalk_EQ_Infer_Tuvar = prove
   = Infer_Tuvar u)`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:1814-1818: a theorem that HOL4 states as the value
-   of an ML expression: svwalk_result_encodable' *)
+(* HOL4 unifyScript.sml:1814-1818: HOL4 computes this statement *)
+let svwalk_result_encodable' = prove
+ (`sptree_wf (fm:infer_t spt) /\ swfs (sptree_map encode_infer_t fm) ==>
+  (!(x:num). ?(y:infer_t). svwalk (sptree_map encode_infer_t fm) x =
+  encode_infer_t y)`,
+  CHEAT_TAC);;
 
 let tcvwalk_substvars = prove
  (`cwfs s /\ tcvwalk s v = t ==>
@@ -1147,8 +1304,26 @@ let kcunifywl_cleaned = prove
 let tcunify_def = new_definition
   `tcunify s wl = TAILREC cunify_code (s,wl)`;;
 
-(* HOL4 unifyScript.sml:2007-2012: a theorem that HOL4 states as the value
-   of an ML expression: tcunify_thm *)
+(* HOL4 unifyScript.sml:2007-2012: HOL4 computes this statement *)
+let tcunify_thm = prove
+ (`!(s:infer_t spt) (wl:(infer_t list#infer_t list) list). tcunify s wl =
+  (match wl with [] -> SOME s | (CONS v1 v2) -> (match v1 with (v3,v4) ->
+  (match v3 with [] -> (match v4 with [] -> tcunify s v2 | (CONS h t) ->
+  NONE) | (CONS h t) -> (match v4 with [] -> NONE | (CONS h' t') -> (match
+  tcwalk s h with Infer_Tvar_db c -> (match tcwalk s h' with Infer_Tvar_db c'
+  -> (if c = c' then tcunify s (CONS (t,t') v2) else NONE) | Infer_Tapp l n
+  -> NONE | Infer_Tuvar v -> tcunify (sptree_insert v (Infer_Tvar_db c) s)
+  (CONS (t,t') v2)) | Infer_Tapp l n -> (match tcwalk s h' with Infer_Tvar_db
+  c -> NONE | Infer_Tapp l' n' -> (if n = n' then tcunify s (CONS (l,l')
+  (CONS (t,t') v2)) else NONE) | Infer_Tuvar v -> (if tcocwl s v [l] then
+  NONE else tcunify (sptree_insert v (Infer_Tapp l n) s) (CONS (t,t') v2))) |
+  Infer_Tuvar v -> (match tcwalk s h' with Infer_Tvar_db c -> tcunify
+  (sptree_insert v (Infer_Tvar_db c) s) (CONS (t,t') v2) | Infer_Tapp l n ->
+  (if tcocwl s v [l] then NONE else tcunify (sptree_insert v (Infer_Tapp l n)
+  s) (CONS (t,t') v2)) | Infer_Tuvar v' -> (if v = v' then tcunify s (CONS
+  (t,t') v2) else tcunify (sptree_insert v (Infer_Tuvar v') s) (CONS (t,t')
+  v2))))))))`,
+  CHEAT_TAC);;
 
 let tcunify_correct0 =
   SIMP_RULE [FORALL_PAIR_THM; GSYM tcunify_def] kcunifywl_cleaned;;
@@ -1180,8 +1355,12 @@ let t_vwalk_ind' = prove
       (!v. P v))`,
   CHEAT_TAC);;
 
-(* HOL4 unifyScript.sml:2064-2065: a theorem that HOL4 states as the value
-   of an ML expression: t_vwalk_ind *)
+(* HOL4 unifyScript.sml:2064-2065: HOL4 computes this statement *)
+let t_vwalk_ind = prove
+ (`t_wfs (s:(num,infer_t)fmap) ==> (!(P:num->bool). (!(v:num). (!(v1:infer_t)
+  (u:num). FLOOKUP s v = SOME v1 /\ v1 = Infer_Tuvar u ==> P u) ==> P v) ==>
+  (!(v:num). P v))`,
+  CHEAT_TAC);;
 
 let t_vwalk_eqn = prove
  (`!s.

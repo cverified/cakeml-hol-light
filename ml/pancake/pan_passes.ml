@@ -214,11 +214,12 @@ let pan_seqs_def,pan_seqs_ind = define_guess
          | _ -> misc_Append (pan_seqs x) (pan_seqs y))
      | _ -> misc_List [z]`;;
 
+make_size "pan_prog";;
 (* [local] *)
 let MEM_append_pan_seqs = prove
  (`!prog1 a.
      MEM a (append (pan_seqs prog1)) ==>
-     lab_prog_size ARB a <= lab_prog_size ARB prog1`,
+     pan_prog_size ARB a <= pan_prog_size ARB prog1`,
   CHEAT_TAC);;
 
 (* the clauses in two quotations: args is (('a exp) list) and ('a exp list);
@@ -401,13 +402,14 @@ let crep_exp_to_display_def,crep_exp_to_display_ind = define_guess
 let crep_seqs_def,crep_seqs_ind = define_guess
   `crep_seqs z =
      match z with crep_Seq x y -> misc_Append (crep_seqs x) (crep_seqs y)
-     | _ -> display_List [z]`;;
+     | _ -> misc_List [z]`;;
 
+make_size "crep_prog";;
 (* [local] *)
 let MEM_append_crep_seqs = prove
  (`!prog1 a.
      MEM a (append (crep_seqs prog1)) ==>
-     lab_prog_size ARB a <= lab_prog_size ARB prog1`,
+     crep_prog_size ARB a <= crep_prog_size ARB prog1`,
   CHEAT_TAC);;
 
 (* the clauses in two quotations: e1 is varname and ('a exp); e2 is varname
@@ -560,13 +562,14 @@ let loop_exp_to_display_def,loop_exp_to_display_ind = define_guess
 let loop_seqs_def,loop_seqs_ind = define_guess
   `loop_seqs z =
      match z with loop_Seq x y -> misc_Append (loop_seqs x) (loop_seqs y)
-     | _ -> display_List [z]`;;
+     | _ -> misc_List [z]`;;
 
+make_size "loop_prog";;
 (* [local] *)
 let MEM_append_loop_seqs = prove
  (`!prog1 a.
      MEM a (append (loop_seqs prog1)) ==>
-     lab_prog_size ARB a <= lab_prog_size ARB prog1`,
+     loop_prog_size ARB a <= loop_prog_size ARB prog1`,
   CHEAT_TAC);;
 
 (* the clauses in two quotations: a is loop_arith and ((num list # num_set)

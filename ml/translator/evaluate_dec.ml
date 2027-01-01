@@ -104,9 +104,9 @@ let evaluate_dec_list_def,evaluate_dec_list_ind = define_guess
 
 let evaluate_dec_list_with_clock_def = new_definition
   `evaluate_dec_list_with_clock st env k prog =
-     (let (st',r) =
+     let (st',r) =
        evaluate_dec_list (semanticPrimitives_state_clock_fupd (K k) st)
-         env prog in (semanticPrimitives_state_ffi st',r))`;;
+         env prog in (semanticPrimitives_state_ffi st',r)`;;
 
 let semantics_dec_list_def = define_cases
   `(semantics_dec_list st env prog (ffi_Terminate outcome io_list) <=>

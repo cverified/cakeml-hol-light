@@ -11,6 +11,7 @@
   pattern-matches occurring in HOL functions.
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "lib/patternMatches.ml";;
 needs "semantics/ast.ml";;
@@ -100,8 +101,24 @@ let pmatch_cons = prove
       | SOME env' -> Pmatch env' refs ps vs`,
   CHEAT_TAC);;
 
-(* HOL4 ml_pmatchScript.sml:83-136: a theorem that HOL4 states as the value
-   of an ML expression: pmatch_imp_Pmatch *)
+(* HOL4 ml_pmatchScript.sml:83-136: HOL4 computes this statement *)
+let pmatch_imp_Pmatch = prove
+ (`(!(s:(semanticPrimitives_v store_v) list) (p:ast_pat)
+  (v:semanticPrimitives_v) (env:(mlstring#semanticPrimitives_v) list)
+  (aenv:semanticPrimitives_v sem_env). (match semanticPrimitives_pmatch
+  (sem_env_c aenv) s p v env with No_match -> Pmatch aenv s [p] [v] = NONE |
+  Match_type_error -> T | Match env' ->
+  (?(ext:(mlstring#semanticPrimitives_v) list). env' = APPEND ext env
+  /\ Pmatch aenv s [p] [v] = SOME (sem_env_v_fupd (K (nsAppend (alist_to_ns
+  ext) (sem_env_v aenv))) aenv)))) /\ (!(s:(semanticPrimitives_v store_v)
+  list) (ps:ast_pat list) (vs:semanticPrimitives_v list)
+  (env:(mlstring#semanticPrimitives_v) list) (aenv:semanticPrimitives_v
+  sem_env). (match semanticPrimitives_pmatch_list (sem_env_c aenv) s ps vs
+  env with No_match -> Pmatch aenv s ps vs = NONE | Match_type_error -> T |
+  Match env' -> (?(ext:(mlstring#semanticPrimitives_v) list). env' = APPEND
+  ext env /\ Pmatch aenv s ps vs = SOME (sem_env_v_fupd (K (nsAppend
+  (alist_to_ns ext) (sem_env_v aenv))) aenv))))`,
+  CHEAT_TAC);;
 
 let Pmatch_SOME_const = prove
  (`!env refs ps vs env'.

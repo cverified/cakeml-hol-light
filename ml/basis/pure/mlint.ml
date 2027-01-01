@@ -258,8 +258,15 @@ let fromString_unsafe_thm = prove
            else &(num_from_dec_string str))`,
   CHEAT_TAC);;
 
-(* HOL4 mlintScript.sml:355-362: a theorem that HOL4 states as the value of
-   an ML expression: fromChars_range_lemma *)
+(* HOL4 mlintScript.sml:355-362: HOL4 computes this statement *)
+(* [local] *)
+let fromChars_range_lemma = prove
+ (`(ALL isDigit (DROP 1 (str':char list)) ==> fromChars_range_unsafe 0
+  (LENGTH str' - 1) (implode (DROP 1 str')) = num_from_dec_string (DROP 1
+  str')) /\ (ALL isDigit (CONS (h:char) (t:char list)) ==>
+  fromChars_range_unsafe 0 (SUC (LENGTH t)) (implode (CONS h t)) =
+  num_from_dec_string (CONS h t))`,
+  CHEAT_TAC);;
 
 let fromString_thm = prove
  (`!str. ~(str = "") /\

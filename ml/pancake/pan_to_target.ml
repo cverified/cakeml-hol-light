@@ -42,7 +42,7 @@ let exports_def,exports_ind = define_guess
 let pan_to_target_compile_prog_def = new_definition
   `pan_to_target_compile_prog asm_conf c prog =
      // Ensure either user-written main or new main that does nothing is first in func list
-     (let prog1:('a decl) list = (match SPLITP (\x. match x with
+     let prog1:('a decl) list = (match SPLITP (\x. match x with
                               Function fi -> fun_decl_name fi = (implode
                                 "main")
                               | _ -> F) prog with
@@ -70,7 +70,7 @@ let pan_to_target_compile_prog_def = new_definition
          in
      // Add exported functions to
      let c = backend_config_exported_fupd (K (exports prog)) c in
-       backend_from_word asm_conf c names prog3)
+       backend_from_word asm_conf c names prog3
    // func names`;;
 
 (*  TODO: evaluate max_depth ... (full_call_graph dest (fromAList prog))  *)

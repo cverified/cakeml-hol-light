@@ -12,6 +12,7 @@
 needs "basis/pure/mllist.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/regexp_compiler.ml";;
+needs "lib/sptree.ml";;
 needs "lib/ternaryComparisons.ml";;
 needs "misc/misc.ml";;
 
@@ -21,8 +22,10 @@ let _ = cake_theory "mlvector"
 
 let _ = do_list hide_constant ["Equal"; "Greater"; "Less"];;
 
-(* HOL4 mlvectorScript.sml:10-11: a theorem that HOL4 states as the value of
-   an ML expression: vector_nchotomy *)
+(* HOL4 mlvectorScript.sml:10-11: HOL4 computes this statement *)
+let vector_nchotomy = prove
+ (`!(vv:'a regexp_compiler_vector). ?(l:'a list). vv = Vector l`,
+  CHEAT_TAC);;
 
 let mlvector_sub_def = sub_def;;
 
@@ -71,7 +74,7 @@ let EL_toList = prove
   CHEAT_TAC);;
 
 let toList_fromList = prove
- (`(mlvector_toList (Vector l) = l) /\ (Vector (mlvector_toList v) = v)`,
+ (`(mlvector_toList (fromList l) = l) /\ (fromList (mlvector_toList v) = v)`,
   CHEAT_TAC);;
 add_simp toList_fromList;;
 

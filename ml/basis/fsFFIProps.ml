@@ -673,8 +673,7 @@ let all_lines_from_def = define_cases
 
 let concat_lines_of = prove
  (`!s. mlstring_concat (lines_of s) = s \/
-        mlstring_concat (lines_of s) = strcat s (integer_word_toString
-          (CHR 10))`,
+        mlstring_concat (lines_of s) = strcat s (chr_to_str (CHR 10))`,
   CHEAT_TAC);;
 
 let concat_all_lines_file = prove
@@ -682,7 +681,7 @@ let concat_all_lines_file = prove
   (IO_fs_inode_tbl fs) (File (THE (ALOOKUP (IO_fs_files fs) fname))))) \/
    mlstring_concat (all_lines_file fs fname) = strcat (implode (THE
      (ALOOKUP (IO_fs_inode_tbl fs) (File (THE (ALOOKUP (IO_fs_files fs)
-     fname)))))) (integer_word_toString (CHR 10))`,
+     fname)))))) (chr_to_str (CHR 10))`,
   CHEAT_TAC);;
 
 let all_lines_file_with_numchars = prove

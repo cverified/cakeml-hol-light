@@ -16,8 +16,6 @@
 
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/stackLang.ml";;
-needs "compiler/encoders/asm/asm.ml";;
-needs "lib/patternMatches.ml";;
 needs "lib/sptree.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -87,37 +85,15 @@ let stack_rawcall_comp_def,stack_rawcall_comp_ind = define_wf
 (* HOL4 stack_rawcallScript.sml:85-93: HOL4 computes this statement *)
 (* comp_pmatch *)
 let stack_rawcall_comp_pmatch = prove
- (`!(i:num spt) (p:'a stack_prog). stack_rawcall_comp i p = PMATCH p
-  [PMATCH_ROW (UNCURRY (\(p1:'a stack_prog) (p2:'a stack_prog). stack_Seq p1
-  p2)) (UNCURRY (\(p1:'a stack_prog) (p2:'a stack_prog). T)) (UNCURRY
-  (\(p1:'a stack_prog) (p2:'a stack_prog). comp_seq p1 p2 i (stack_Seq
-  (stack_rawcall_comp i p1) (stack_rawcall_comp i p2)))); PMATCH_ROW (UNCURRY
-  (\(c:cmp). UNCURRY (\(r:num). UNCURRY (\(ri:'a asm_reg_imm). UNCURRY
-  (\(p1:'a stack_prog) (p2:'a stack_prog). stack_If c r ri p1 p2)))))
-  (UNCURRY (\(c:cmp). UNCURRY (\(r:num). UNCURRY (\(ri:'a asm_reg_imm).
-  UNCURRY (\(p1:'a stack_prog) (p2:'a stack_prog). T))))) (UNCURRY (\(c:cmp).
-  UNCURRY (\(r:num). UNCURRY (\(ri:'a asm_reg_imm). UNCURRY (\(p1:'a
-  stack_prog) (p2:'a stack_prog). stack_If c r ri (stack_rawcall_comp i p1)
-  (stack_rawcall_comp i p2)))))); PMATCH_ROW (\(p1:'a stack_prog). stack_Loop
-  p1) (\(p1:'a stack_prog). T) (\(p1:'a stack_prog). stack_Loop
-  (stack_rawcall_comp i p1)); PMATCH_ROW (UNCURRY (\(p1:'a stack_prog).
-  UNCURRY (\(lr:num). UNCURRY (\(l1:num). UNCURRY (\(l2:num) (dest:num+num).
-  stack_Call (SOME (p1,lr,l1,l2)) dest NONE))))) (UNCURRY (\(p1:'a
-  stack_prog). UNCURRY (\(lr:num). UNCURRY (\(l1:num). UNCURRY (\(l2:num)
-  (dest:num+num). T))))) (UNCURRY (\(p1:'a stack_prog). UNCURRY (\(lr:num).
-  UNCURRY (\(l1:num). UNCURRY (\(l2:num) (dest:num+num). stack_Call (SOME
-  (stack_rawcall_comp i p1,lr,l1,l2)) dest NONE))))); PMATCH_ROW (UNCURRY
-  (\(p1:'a stack_prog). UNCURRY (\(lr:num). UNCURRY (\(l1:num). UNCURRY
-  (\(l2:num). UNCURRY (\(dest:num+num). UNCURRY (\(p2:'a stack_prog). UNCURRY
-  (\(k1:num) (k2:num). stack_Call (SOME (p1,lr,l1,l2)) dest (SOME
-  (p2,k1,k2)))))))))) (UNCURRY (\(p1:'a stack_prog). UNCURRY (\(lr:num).
-  UNCURRY (\(l1:num). UNCURRY (\(l2:num). UNCURRY (\(dest:num+num). UNCURRY
-  (\(p2:'a stack_prog). UNCURRY (\(k1:num) (k2:num). T)))))))) (UNCURRY
-  (\(p1:'a stack_prog). UNCURRY (\(lr:num). UNCURRY (\(l1:num). UNCURRY
-  (\(l2:num). UNCURRY (\(dest:num+num). UNCURRY (\(p2:'a stack_prog). UNCURRY
-  (\(k1:num) (k2:num). stack_Call (SOME (stack_rawcall_comp i p1,lr,l1,l2))
-  dest (SOME (stack_rawcall_comp i p2,k1,k2)))))))))); PMATCH_ROW (\(_0':'a
-  stack_prog). _0') (\(_0':'a stack_prog). T) (\(_0':'a stack_prog). p)]`,
+ (`!(i:num spt) (p:'a stack_prog). stack_rawcall_comp i p = (match p with
+  stack_Seq p1 p2 -> comp_seq p1 p2 i (stack_Seq (stack_rawcall_comp i p1)
+  (stack_rawcall_comp i p2)) | stack_If c r ri p1 p2 -> stack_If c r ri
+  (stack_rawcall_comp i p1) (stack_rawcall_comp i p2) | stack_Loop p1 ->
+  stack_Loop (stack_rawcall_comp i p1) | stack_Call (SOME (p1,lr,l1,l2)) dest
+  NONE -> stack_Call (SOME (stack_rawcall_comp i p1,lr,l1,l2)) dest NONE |
+  stack_Call (SOME (p1,lr,l1,l2)) dest (SOME (p2,k1,k2)) -> stack_Call (SOME
+  (stack_rawcall_comp i p1,lr,l1,l2)) dest (SOME (stack_rawcall_comp i
+  p2,k1,k2)) | _0' -> p)`,
   CHEAT_TAC);;
 
 let comp_top_def = new_definition

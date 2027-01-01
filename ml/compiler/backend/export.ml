@@ -185,7 +185,7 @@ let get_sym_label_def = new_definition
   `get_sym_label (ix,appl) (name,start',len) =
      let label = strcat (strcat (strcat (implode "cml_") (mlstring_concat
        (MAP escape_sym_char (explode name))))
-       (implode "_")) (num_to_str (ix)) in
+       (implode "_")) (mlint_toString (ix)) in
      (ix + 1,APPEND appl [(name,label,start',len)])`;;
 
 let get_sym_labels_def = new_definition

@@ -996,13 +996,12 @@ let IMP_app_POSTd_old = prove
              app p stepv [vs i] (Hs i * set_sep_one (cfHeapsBase_FFI_full
                (events i)))
                (POSTv (\v'.
-                    &(v' = semanticPrimitives_Conv (SOME (TypeStamp (implode
-                      "Inl") 4))
+                    cond (v' = semanticPrimitives_Conv (SOME (TypeStamp
+                      (implode "Inl") 4))
                              [vs (SUC i)]) *
                   Hs (SUC i) * set_sep_one (cfHeapsBase_FFI_full (events
                     (SUC i)))))) /\
-        lprefix_lub (IMAGE (sptree_fromList o events) univ (:num)) io /\ Q
-          io) ==>
+        lprefix_lub (IMAGE (fromList o events) univ (:num)) io /\ Q io) ==>
    app p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname)
      [xv] H (POSTd Q)`,
   CHEAT_TAC);;
@@ -1523,11 +1522,10 @@ let IMP_app_POSTd = prove
         (!i.
              app p stepv [vs i] (Hs i * set_sep_one (cfHeapsBase_FFI_full
                (events i)))
-               (POSTv (\v'. &(v' = vs (SUC i)) *
+               (POSTv (\v'. cond (v' = vs (SUC i)) *
                           Hs (SUC i) * set_sep_one (cfHeapsBase_FFI_full
                             (events (SUC i)))))) /\
-        lprefix_lub (IMAGE (sptree_fromList o events) univ (:num)) io /\ Q
-          io) ==>
+        lprefix_lub (IMAGE (fromList o events) univ (:num)) io /\ Q io) ==>
    app p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname)
      [xv] H (POSTd Q)`,
   CHEAT_TAC);;
@@ -1579,11 +1577,10 @@ let IMP_app_POSTd_one_FFI_part = prove
              vs i xv' ==>
              app p stepv [xv'] (Hs i * set_sep_one (cfHeapsBase_FFI_part (ss
                i) u ns (events i)))
-               (POSTv (\v'. &(vs (SUC i) v') *
+               (POSTv (\v'. cond (vs (SUC i) v') *
                           Hs (SUC i) * set_sep_one (cfHeapsBase_FFI_part (ss
                             (SUC i)) u ns (events (SUC i)))))) /\
-        lprefix_lub (IMAGE (sptree_fromList o events) univ (:num)) io /\ Q
-          io) ==>
+        lprefix_lub (IMAGE (fromList o events) univ (:num)) io /\ Q io) ==>
    app p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname)
      [xv] H (POSTd Q)`,
   CHEAT_TAC);;
@@ -1654,8 +1651,7 @@ let LLIST_BISIM_UPTO = prove
 
 let LFLATTEN_fromList = prove
  (`!l.
-     LFLATTEN (sptree_fromList (MAP sptree_fromList l)) = sptree_fromList
-       (FLAT l)`,
+     LFLATTEN (fromList (MAP fromList l)) = fromList (FLAT l)`,
   CHEAT_TAC);;
 
 let parts_ok_remove_events = prove
@@ -1796,7 +1792,7 @@ let IMAGE_purge_parts_no_parts2 = prove
   CHEAT_TAC);;
 
 let LFLATTEN_fromList_REPLICATE_LNIL = prove
- (`LFLATTEN (sptree_fromList (REPLICATE a1 LNIL)) = LNIL`,
+ (`LFLATTEN (fromList (REPLICATE a1 LNIL)) = LNIL`,
   CHEAT_TAC);;
 
 let repeat_POSTd_one_FFI_part_FLATTEN = prove
@@ -1812,12 +1808,12 @@ let repeat_POSTd_one_FFI_part_FLATTEN = prove
                              cond (vs (SUC i) v') * Hs (SUC i) * set_sep_one
                                (cfHeapsBase_FFI_part (ss (SUC i)) u ns (events
                                (SUC i))))))) /\
-        Q (LFLATTEN (LGENLIST (sptree_fromList o events) NONE))) ==>
+        Q (LFLATTEN (LGENLIST (fromList o events) NONE))) ==>
      app p (some_repeat_clos env) [fv'; xv] H (POSTd Q)`,
   CHEAT_TAC);;
 
 let LFLATTEN_LGENLIST_REPEAT = prove
- (`LFLATTEN (LGENLIST (\x. sptree_fromList l) NONE) = LREPEAT l`,
+ (`LFLATTEN (LGENLIST (\x. fromList l) NONE) = LREPEAT l`,
   CHEAT_TAC);;
 
 let IMP_app_POSTd_one_FFI_part_FLATTEN = prove
@@ -1833,7 +1829,7 @@ let IMP_app_POSTd_one_FFI_part_FLATTEN = prove
                            cond (vs (SUC i) v') * Hs (SUC i) * set_sep_one
                              (cfHeapsBase_FFI_part (ss (SUC i)) u ns (events
                              (SUC i))))))) /\
-      Q (LFLATTEN (LGENLIST (sptree_fromList o events) NONE))) ==>
+      Q (LFLATTEN (LGENLIST (fromList o events) NONE))) ==>
    app p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname)
      [xv] H (POSTd Q)`,
   CHEAT_TAC);;

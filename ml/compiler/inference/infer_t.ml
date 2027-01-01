@@ -28,8 +28,12 @@ let infer_t_INDUCT,infer_t_RECURSION = define_datatype
    | Infer_Tapp (infer_t list) type_ident
    | Infer_Tuvar num";;
 
-(* HOL4 infer_tScript.sml:19-20: a theorem that HOL4 states as the value of
-   an ML expression: infer_t_ind *)
+(* HOL4 infer_tScript.sml:19-20: HOL4 computes this statement *)
+let infer_t_ind = prove
+ (`(!(n:num). (P:infer_t->bool) (Infer_Tvar_db n)) /\ (!(l:infer_t list).
+  (!(e:infer_t). e IN set_of_list l ==> P e) ==> (!(n:num). P (Infer_Tapp l
+  n))) /\ (!(n:num). P (Infer_Tuvar n)) ==> (!(i:infer_t). P i)`,
+  CHEAT_TAC);;
 
 let id_to_string_def,id_to_string_ind = define_rec
   `(id_to_string (Short s) = s) /\

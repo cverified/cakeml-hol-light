@@ -358,7 +358,7 @@ let fsupdate_add_stdout_implode = prove
 let fsupdate_add_stdout_str = prove
  (`STD_streams fs /\ get_file_content fs 1 = SOME (content,pos) ==>
    (fsupdate fs 1 0 (pos + 1) (insert_atI [c] pos content)) =
-   ((add_stdo 1 "stdout") fs (integer_word_toString c))`,
+   ((add_stdo 1 "stdout") fs (chr_to_str c))`,
   CHEAT_TAC);;
 
 let fsupdate_add_stderr_implode = prove
@@ -658,8 +658,8 @@ let instream_buffered_inv_alt = prove
 let INSTREAM_BUFFERED_def = new_definition
   `INSTREAM_BUFFERED bactive is =
      SEP_EXISTS (\rr r wr w buff bcontent fd fdv.
-       &(is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv; rr;
-         wr; buff]) /\
+       cond (is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv;
+         rr; wr; buff]) /\
          INSTREAM fd fdv /\
          instream_buffered_inv r w bcontent bactive) *
        REF_NUM rr r *
@@ -669,8 +669,8 @@ let INSTREAM_BUFFERED_def = new_definition
 let INSTREAM_BUFFERED_FD_def = new_definition
   `INSTREAM_BUFFERED_FD bactive fd is =
      SEP_EXISTS (\rr r wr w buff bcontent fdv.
-       &(is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv; rr;
-         wr; buff]) /\
+       cond (is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv;
+         rr; wr; buff]) /\
          INSTREAM fd fdv /\
          instream_buffered_inv r w bcontent bactive) *
        REF_NUM rr r *
@@ -680,8 +680,8 @@ let INSTREAM_BUFFERED_FD_def = new_definition
 let INSTREAM_BUFFERED_BL_FD_def = new_definition
   `INSTREAM_BUFFERED_BL_FD bcontent bactive fd is =
      SEP_EXISTS (\rr r wr w buff fdv.
-       &(is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv; rr;
-         wr; buff]) /\
+       cond (is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv;
+         rr; wr; buff]) /\
          INSTREAM fd fdv /\
          instream_buffered_inv r w bcontent bactive) *
        REF_NUM rr r *
@@ -691,8 +691,8 @@ let INSTREAM_BUFFERED_BL_FD_def = new_definition
 let INSTREAM_BUFFERED_BL_FD_RW_def = new_definition
   `INSTREAM_BUFFERED_BL_FD_RW bcontent bactive fd r w is =
      SEP_EXISTS (\rr wr buff fdv.
-       &(is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv; rr;
-         wr; buff]) /\
+       cond (is = (semanticPrimitives_Conv instreambuffered_con_stamp [fdv;
+         rr; wr; buff]) /\
          INSTREAM fd fdv /\
          instream_buffered_inv r w bcontent bactive) *
        REF_NUM rr r *
@@ -709,11 +709,11 @@ let raw_openIn_spec = prove
        TextIO_raw_openIn_v [sv]
        (IOFS fs)
        (POSTve
-          (\fdv. &(INSTREAM (nextFD fs) fdv /\
+          (\fdv. cond (INSTREAM (nextFD fs) fdv /\
                   validFD (nextFD fs) (openFileFS s fs ReadMode 0) /\
                   inFS_fname fs s) *
                 IOFS (openFileFS s fs ReadMode 0))
-          (\e. &(BadFileName_exn e /\ ~(inFS_fname fs s)) * IOFS fs))`,
+          (\e. cond (BadFileName_exn e /\ ~(inFS_fname fs s)) * IOFS fs))`,
   CHEAT_TAC);;
 
 (* STDIO version *)
@@ -726,11 +726,11 @@ let raw_openIn_STDIO_spec = prove
        TextIO_raw_openIn_v [sv]
        (STDIO fs)
        (POSTve
-          (\fdv. &(INSTREAM (nextFD fs) fdv /\
+          (\fdv. cond (INSTREAM (nextFD fs) fdv /\
                   validFD (nextFD fs) (openFileFS s fs ReadMode 0) /\
                   inFS_fname fs s) *
                 STDIO (openFileFS s fs ReadMode 0))
-          (\e. &(BadFileName_exn e /\ ~(inFS_fname fs s)) * STDIO fs))`,
+          (\e. cond (BadFileName_exn e /\ ~(inFS_fname fs s)) * STDIO fs))`,
   CHEAT_TAC);;
 
 (* openOut, openAppend here *)
@@ -743,10 +743,10 @@ let raw_closeIn_spec = prove
        TextIO_raw_closeIn_v [fdv]
        (IOFS fs)
        (POSTve
-          (\u. &(UNIT_TYPE one u /\ validFileFD fdw (IO_fs_infds fs)) *
+          (\u. cond (UNIT_TYPE one u /\ validFileFD fdw (IO_fs_infds fs)) *
                IOFS (IO_fs_infds_fupd (ADELKEY fdw) fs))
-          (\e. &(InvalidFD_exn e /\ ~(validFileFD fdw (IO_fs_infds fs))) *
-            IOFS fs))`,
+          (\e. cond (InvalidFD_exn e /\ ~(validFileFD fdw (IO_fs_infds
+            fs))) * IOFS fs))`,
   CHEAT_TAC);;
 
 let closeOut_spec = prove
@@ -757,10 +757,10 @@ let closeOut_spec = prove
        TextIO_closeOut_v [fdv]
        (IOFS fs)
        (POSTve
-         (\u. &(UNIT_TYPE one u /\ validFileFD fdw (IO_fs_infds fs)) *
+         (\u. cond (UNIT_TYPE one u /\ validFileFD fdw (IO_fs_infds fs)) *
               IOFS (IO_fs_infds_fupd (ADELKEY fdw) fs))
-         (\e. &(InvalidFD_exn e /\ ~(validFileFD fdw (IO_fs_infds fs))) *
-           IOFS fs))`,
+         (\e. cond (InvalidFD_exn e /\ ~(validFileFD fdw (IO_fs_infds
+           fs))) * IOFS fs))`,
   CHEAT_TAC);;
 
 let raw_closeIn_STDIO_spec = prove
@@ -771,10 +771,10 @@ let raw_closeIn_STDIO_spec = prove
        TextIO_raw_closeIn_v [fdv]
        (STDIO fs)
        (POSTve
-          (\u. &(UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
+          (\u. cond (UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
                STDIO (IO_fs_infds_fupd (ADELKEY fd) fs))
-          (\e. &(InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds fs))) *
-            STDIO fs))`,
+          (\e. cond (InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds
+            fs))) * STDIO fs))`,
   CHEAT_TAC);;
 
 let closeOut_STDIO_spec = prove
@@ -785,10 +785,10 @@ let closeOut_STDIO_spec = prove
        TextIO_closeOut_v [fdv]
        (STDIO fs)
        (POSTve
-          (\u. &(UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
+          (\u. cond (UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
                STDIO (IO_fs_infds_fupd (ADELKEY fd) fs))
-          (\e. &(InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds fs))) *
-            STDIO fs))`,
+          (\e. cond (InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds
+            fs))) * STDIO fs))`,
   CHEAT_TAC);;
 
 let writei_spec = prove
@@ -803,7 +803,8 @@ let writei_spec = prove
      TextIO_writei_v [fdv; nv; iv]
    (IOx fs_ffi_part fs * W8ARRAY iobuff_loc bc)
    (POSTve
-     (\nwv. SEP_EXISTS (\nw. &(NUM nw nwv) * &(nw > 0) * &(nw <= n) *
+     (\nwv. SEP_EXISTS (\nw. cond (NUM nw nwv) * cond (nw > 0) * cond (nw <=
+       n) *
             W8ARRAY iobuff_loc (APPEND (CONS (n2w 0) (n2w2 nw)) (CONS (n2w
               i) rest)) *
             IOx fs_ffi_part
@@ -811,8 +812,8 @@ let writei_spec = prove
                   nw)
                    (insert_atI (TAKE nw (MAP (CHR o w2n) (DROP i rest))) pos
                               content))))
-     (\e. &(InvalidFD_exn e) * W8ARRAY iobuff_loc (APPEND (CONS (n2w 1)
-       (CONS (n2w n) (n2w2 i))) rest) * &(F) *
+     (\e. cond (InvalidFD_exn e) * W8ARRAY iobuff_loc (APPEND (CONS (n2w 1)
+       (CONS (n2w n) (n2w2 i))) rest) * cond (F) *
           IOFS (IO_fs_numchars_fupd (K (THE (LDROP (1 + Lnext_pos
             (IO_fs_numchars fs)) (IO_fs_numchars fs)))) fs)))`,
   CHEAT_TAC);;
@@ -844,7 +845,7 @@ let output1_spec = prove
       TextIO_output1_v [fdv; cv]
     (IOFS fs)
     (POSTv (\uv.
-      &(UNIT_TYPE one uv) * SEP_EXISTS (\k.
+      cond (UNIT_TYPE one uv) * SEP_EXISTS (\k.
       IOFS (fsupdate fs fd k (pos + 1) (insert_atI [c] pos content)))))`,
   CHEAT_TAC);;
 
@@ -857,7 +858,7 @@ let output1_STDIO_spec = prove
      TextIO_output1_v [fdv; cv]
    (STDIO fs)
    (POSTv (\uv.
-     &(UNIT_TYPE one uv) *
+     cond (UNIT_TYPE one uv) *
      STDIO (fsupdate fs fd 0 (pos + 1) (insert_atI [c] pos content))))`,
   CHEAT_TAC);;
 
@@ -867,8 +868,8 @@ let output1_stdOut_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_output1_v [stdout_v; cv]
      (STDIO fs)
-     (POSTv (\uv. &(UNIT_TYPE one uv) * STDIO ((add_stdo 1 "stdout") fs
-       (integer_word_toString c))))`,
+     (POSTv (\uv. cond (UNIT_TYPE one uv) * STDIO ((add_stdo 1 "stdout")
+       fs (chr_to_str c))))`,
   CHEAT_TAC);;
 
 (* HOL4 TextIOProofScript.sml:1532-1543: a proof *)
@@ -879,8 +880,8 @@ let output1_stdout_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_output1_v
      [fdv; cv] (STDIO fs)
-     (POSTv (\uv. &(UNIT_TYPE one uv) * STDIO ((add_stdo 1 "stdout") fs
-       (integer_word_toString c))))`,
+     (POSTv (\uv. cond (UNIT_TYPE one uv) * STDIO ((add_stdo 1 "stdout")
+       fs (chr_to_str c))))`,
   CHEAT_TAC);;
 
 let output1_stderr_spec = prove
@@ -889,8 +890,8 @@ let output1_stderr_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_output1_v
      [fdv; cv] (STDIO fs)
-     (POSTv (\uv. &(UNIT_TYPE one uv) * STDIO ((add_stdo 2 "stderr") fs
-       (integer_word_toString c))))`,
+     (POSTv (\uv. cond (UNIT_TYPE one uv) * STDIO ((add_stdo 2 "stderr")
+       fs (chr_to_str c))))`,
   CHEAT_TAC);;
 
 (* TODO Move? *)
@@ -912,7 +913,7 @@ let output_aux_spec = prove
        TextIO_output_aux_v [fdv; sv; iv; zv]
        (IOFS fs)
        (POSTv (\uv.
-          &(UNIT_TYPE one uv) *
+          cond (UNIT_TYPE one uv) *
           SEP_EXISTS (\k.
             IOFS
               (fsupdate fs fd k (pos + (z - i))
@@ -929,7 +930,7 @@ let output_spec = prove
       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
       TextIO_output_v [fdv; sv]
     (IOFS fs)
-    (POSTv (\uv. &(UNIT_TYPE one uv) *
+    (POSTv (\uv. cond (UNIT_TYPE one uv) *
        SEP_EXISTS (\k. IOFS (fsupdate fs fd k (pos + (strlen s))
                               (insert_atI (explode s) pos content)))))`,
   CHEAT_TAC);;
@@ -942,7 +943,7 @@ let output_STDIO_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_output_v [fdv; sv]
    (STDIO fs)
-   (POSTv (\uv. &(UNIT_TYPE one uv) *
+   (POSTv (\uv. cond (UNIT_TYPE one uv) *
       STDIO (fsupdate fs fd 0 (pos + strlen s) (insert_atI (explode s) pos
         content))))`,
   CHEAT_TAC);;
@@ -954,7 +955,7 @@ let print_spec = prove
       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
       TextIO_print_v [sv]
     (STDIO fs)
-    (POSTv (\uv. &(UNIT_TYPE one uv) * STDIO ((add_stdo 1 "stdout") fs
+    (POSTv (\uv. cond (UNIT_TYPE one uv) * STDIO ((add_stdo 1 "stdout") fs
       s)))`,
   CHEAT_TAC);;
 
@@ -962,7 +963,7 @@ let print_def = new_definition
   `print s = (\fs. (M_success one,(add_stdo 1 "stdout") fs s))`;;
 
 let EvalM_print = prove
- (`ast_Eval env exp (STRING_TYPE x) /\
+ (`ml_translator_Eval env exp (STRING_TYPE x) /\
    (nsLookup (sem_env_v env) (Short (implode "print")) = SOME
      TextIO_print_v) ==>
     EvalM F env st (ast_App ast_Opapp [ast_Var (Short (implode "print"));
@@ -980,7 +981,7 @@ let output_stderr_spec = prove
       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
       TextIO_output_v [fdv; sv]
     (STDIO fs)
-    (POSTv (\uv. &(UNIT_TYPE one uv) * STDIO ((add_stdo 2 "stderr") fs
+    (POSTv (\uv. cond (UNIT_TYPE one uv) * STDIO ((add_stdo 2 "stderr") fs
       s)))`,
   CHEAT_TAC);;
 
@@ -991,7 +992,7 @@ let print_err_spec = prove
       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
       TextIO_print_err_v [sv]
     (STDIO fs)
-    (POSTv (\uv. &(UNIT_TYPE one uv) * STDIO ((add_stdo 2 "stderr") fs
+    (POSTv (\uv. cond (UNIT_TYPE one uv) * STDIO ((add_stdo 2 "stderr") fs
       s)))`,
   CHEAT_TAC);;
 
@@ -999,7 +1000,7 @@ let print_err_def = new_definition
   `print_err s = (\fs. (M_success one,(add_stdo 2 "stderr") fs s))`;;
 
 let EvalM_print_err = prove
- (`ast_Eval env exp (STRING_TYPE x) /\
+ (`ml_translator_Eval env exp (STRING_TYPE x) /\
     (nsLookup (sem_env_v env) (Long (implode "TextIO") (Short (implode
       "print_err"))) =
       SOME TextIO_print_err_v) ==>
@@ -1021,9 +1022,9 @@ let read_spec = prove
       fs_ffi_part fs)
     (POSTve
       (\nrv. SEP_EXISTS (\(nr:num).
-       &(NUM nr nrv) *
+       cond (NUM nr nrv) *
        SEP_EXISTS (\content pos.
-         &(get_file_content fs fd = SOME (content,pos) /\
+         cond (get_file_content fs fd = SOME (content,pos) /\
            get_mode fs fd = SOME ReadMode /\
            (nr <= MIN n (LENGTH content - pos)) /\
            (nr = 0 <=> eof fd fs = SOME T \/ n = 0)) *
@@ -1032,7 +1033,7 @@ let read_spec = prove
          (CONS (n2w nr) (CONS h4
          (MAP (n2w o ORD) (TAKE nr (DROP pos content))))))) (DROP nr
            rest)))))
-      (\e. &(InvalidFD_exn e) * &(get_file_content fs fd = NONE \/
+      (\e. cond (InvalidFD_exn e) * cond (get_file_content fs fd = NONE \/
         ~(get_mode fs fd = SOME ReadMode)) * IOFS fs))`,
   CHEAT_TAC);;
 
@@ -1046,9 +1047,9 @@ let read_into_spec = prove
       fs_ffi_part fs)
     (POSTve
       (\nrv. SEP_EXISTS (\(nr:num).
-       &(NUM nr nrv) *
+       cond (NUM nr nrv) *
        SEP_EXISTS (\content pos.
-         &(get_file_content fs fd = SOME (content,pos) /\
+         cond (get_file_content fs fd = SOME (content,pos) /\
            get_mode fs fd = SOME ReadMode /\
            (nr <= MIN n (LENGTH content - pos) /\
             nr <= LENGTH content - pos) /\
@@ -1058,7 +1059,7 @@ let read_into_spec = prove
          nr) (CONS h4
          (MAP (n2w o ORD) (TAKE nr (DROP pos content))))))) (DROP nr
            rest)))))
-      (\e. &(InvalidFD_exn e) * &(get_file_content fs fd = NONE \/
+      (\e. cond (InvalidFD_exn e) * cond (get_file_content fs fd = NONE \/
         ~(get_mode fs fd = SOME ReadMode)) * IOFS_WO_iobuff fs))`,
   CHEAT_TAC);;
 
@@ -1074,7 +1075,7 @@ let raw_input_IOFS_spec = prove
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
        TextIO_raw_input_v [fdv; bufv; offv; lenv]
      (IOFS fs * W8ARRAY bufv buf)
-     (POSTv (\nv. &(NUM (MIN len (LENGTH content - pos)) nv) *
+     (POSTv (\nv. cond (NUM (MIN len (LENGTH content - pos)) nv) *
         W8ARRAY bufv (insert_atI (TAKE len (DROP pos (MAP (n2w o ORD)
           content)))
                               off buf) *
@@ -1092,7 +1093,7 @@ let raw_input_spec = prove
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
        TextIO_raw_input_v [fdv; bufv; offv; lenv]
      (STDIO fs * W8ARRAY bufv buf)
-     (POSTv (\nv. &(NUM (MIN len (LENGTH content - pos)) nv /\
+     (POSTv (\nv. cond (NUM (MIN len (LENGTH content - pos)) nv /\
         LENGTH buf = LENGTH (insert_atI (TAKE len (DROP pos (MAP (n2w o ORD)
           content)))
                               off buf)) *
@@ -1150,13 +1151,14 @@ let openInSetBufferSize_spec = prove
         TextIO_openInSetBufferSize_v [sv; bsizev]
         (IOFS fs)
         (POSTve
-           (\is. &(
+           (\is. cond (
                    validFD (nextFD fs) (openFileFS s fs ReadMode 0) /\
                    inFS_fname fs s) *
                  INSTREAM_BUFFERED_FD [] (nextFD fs) is *
                  IOFS (openFileFS s fs ReadMode 0))
            (\e.
-                    &(BadFileName_exn e /\ ~(inFS_fname fs s)) * IOFS fs))`,
+                    cond (BadFileName_exn e /\ ~(inFS_fname fs s)) * IOFS
+                      fs))`,
   CHEAT_TAC);;
 
 let openIn_spec = prove
@@ -1168,13 +1170,14 @@ let openIn_spec = prove
         TextIO_openIn_v [sv]
         (IOFS fs)
         (POSTve
-           (\is. &(
+           (\is. cond (
                    validFD (nextFD fs) (openFileFS s fs ReadMode 0) /\
                    inFS_fname fs s) *
                  INSTREAM_BUFFERED_FD [] (nextFD fs) is *
                  IOFS (openFileFS s fs ReadMode 0))
            (\e.
-                    &(BadFileName_exn e /\ ~(inFS_fname fs s)) * IOFS fs))`,
+                    cond (BadFileName_exn e /\ ~(inFS_fname fs s)) * IOFS
+                      fs))`,
   CHEAT_TAC);;
 
 (* STDIO version *)
@@ -1187,11 +1190,11 @@ let openIn_STDIO_spec = prove
        TextIO_openIn_v [sv]
        (STDIO fs)
        (POSTve
-          (\is. &(validFD (nextFD fs) (openFileFS s fs ReadMode 0) /\
+          (\is. cond (validFD (nextFD fs) (openFileFS s fs ReadMode 0) /\
                   inFS_fname fs s) *
                 INSTREAM_BUFFERED_FD [] (nextFD fs) is *
                 STDIO (openFileFS s fs ReadMode 0))
-          (\e. &(BadFileName_exn e /\ ~(inFS_fname fs s)) * STDIO fs))`,
+          (\e. cond (BadFileName_exn e /\ ~(inFS_fname fs s)) * STDIO fs))`,
   CHEAT_TAC);;
 
 let closeIn_spec = prove
@@ -1201,10 +1204,10 @@ let closeIn_spec = prove
        TextIO_closeIn_v [is]
        (IOFS fs * INSTREAM_BUFFERED_FD bactive fd is)
        (POSTve
-          (\u. &(UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
+          (\u. cond (UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
                IOFS (IO_fs_infds_fupd (ADELKEY fd) fs))
-          (\e. &(InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds fs))) *
-            IOFS fs))`,
+          (\e. cond (InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds
+            fs))) * IOFS fs))`,
   CHEAT_TAC);;
 
 let closeIn_STDIO_spec = prove
@@ -1215,10 +1218,10 @@ let closeIn_STDIO_spec = prove
        TextIO_closeIn_v [is]
        (STDIO fs * INSTREAM_BUFFERED_FD bactive fd is)
        (POSTve
-          (\u. &(UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
+          (\u. cond (UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
                STDIO (IO_fs_infds_fupd (ADELKEY fd) fs))
-          (\e. &(InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds fs))) *
-            STDIO fs))`,
+          (\e. cond (InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds
+            fs))) * STDIO fs))`,
   CHEAT_TAC);;
 
 let take_fromI_def = new_definition
@@ -1249,7 +1252,7 @@ let refillBuffer_with_read_spec = prove
      TextIO_refillBuffer_with_read_v [is]
    (IOFS fs * INSTREAM_BUFFERED_BL_FD bcontent bactive fd is)
    (POSTv (\wv. SEP_EXISTS (\(nr:num) h4 rest.
-                  &(NUM nr wv /\
+                  cond (NUM nr wv /\
                     LENGTH bcontent =
                      LENGTH (CONS (n2w 0) (CONS (n2w (nr DIV 256)) (CONS
                        (n2w nr) (CONS h4 rest)))) /\
@@ -1276,10 +1279,10 @@ let input1_aux_spec = prove
    (POSTv (\chv. SEP_EXISTS (\cs.
      match bactive with
        [] ->
-         &(OPTION_TYPE CHAR NONE chv) *
+         cond (OPTION_TYPE CHAR NONE chv) *
          INSTREAM_BUFFERED_BL_FD_RW bcontent bactive fd r w is
        | (CONS c cs) ->
-         &(OPTION_TYPE CHAR (SOME ((CHR o w2n) c)) chv) *
+         cond (OPTION_TYPE CHAR (SOME ((CHR o w2n) c)) chv) *
          INSTREAM_BUFFERED_BL_FD_RW bcontent cs fd (r + 1) w is)))`,
   CHEAT_TAC);;
 
@@ -1291,10 +1294,10 @@ let peekChar_aux_spec = prove
    (POSTv (\chv. SEP_EXISTS (\cs.
      match bactive with
        [] ->
-         &(OPTION_TYPE CHAR NONE chv) *
+         cond (OPTION_TYPE CHAR NONE chv) *
          INSTREAM_BUFFERED_BL_FD_RW bcontent bactive fd r w is
        | (CONS c cs) ->
-         &(OPTION_TYPE CHAR (SOME ((CHR o w2n) c)) chv) *
+         cond (OPTION_TYPE CHAR (SOME ((CHR o w2n) c)) chv) *
          INSTREAM_BUFFERED_BL_FD_RW bcontent bactive fd r w is)))`,
   CHEAT_TAC);;
 
@@ -1318,19 +1321,19 @@ let input1_IOFS_spec = prove
      TextIO_input1_v [is]
       (IOFS fs * INSTREAM_BUFFERED_FD bactive fd is)
       (POSTv (\chv.
-        match bactive with (CONS c cs) -> &(OPTION_TYPE CHAR (SOME ((CHR o
-          w2n) c)) chv) *
+        match bactive with (CONS c cs) -> cond (OPTION_TYPE CHAR (SOME ((CHR
+          o w2n) c)) chv) *
                      IOFS fs * INSTREAM_BUFFERED_FD cs fd is
         | [] ->
             if LENGTH content <= pos then
-              &(OPTION_TYPE CHAR NONE chv) *
+              cond (OPTION_TYPE CHAR NONE chv) *
               IOFS (bumpFD fd fs 0) * INSTREAM_BUFFERED_FD [] fd is
             else SEP_EXISTS (\leftover.
-                &(OPTION_TYPE CHAR (SOME (EL pos content)) chv) *
+                cond (OPTION_TYPE CHAR (SOME (EL pos content)) chv) *
                 IOFS (bumpFD fd fs (LENGTH leftover + 1)) *
                 INSTREAM_BUFFERED_FD leftover fd is *
-                &(leftover = explode_fromI (LENGTH leftover) content (pos +
-                  1) /\
+                cond (leftover = explode_fromI (LENGTH leftover) content
+                  (pos + 1) /\
                  (pos + LENGTH leftover + 1 <= LENGTH content)))))`,
   CHEAT_TAC);;
 
@@ -1343,18 +1346,19 @@ let peekChar_IOFS_spec = prove
      TextIO_peekChar_v [is]
       (IOFS fs * INSTREAM_BUFFERED_FD bactive fd is)
       (POSTv (\chv.
-        match bactive with (CONS c cs) -> &(OPTION_TYPE CHAR (SOME ((CHR o
-          w2n) c)) chv) *
+        match bactive with (CONS c cs) -> cond (OPTION_TYPE CHAR (SOME ((CHR
+          o w2n) c)) chv) *
                      IOFS fs * INSTREAM_BUFFERED_FD bactive fd is
         | [] ->
             if LENGTH content <= pos then
-              &(OPTION_TYPE CHAR NONE chv) *
+              cond (OPTION_TYPE CHAR NONE chv) *
               IOFS (bumpFD fd fs 0) * INSTREAM_BUFFERED_FD bactive fd is
             else SEP_EXISTS (\leftover.
-                &(OPTION_TYPE CHAR (SOME (EL pos content)) chv) *
+                cond (OPTION_TYPE CHAR (SOME (EL pos content)) chv) *
                 IOFS (bumpFD fd fs (LENGTH leftover)) *
                 INSTREAM_BUFFERED_FD leftover fd is *
-                &(leftover = explode_fromI (LENGTH leftover) content pos /\
+                cond (leftover = explode_fromI (LENGTH leftover) content pos
+                  /\
                  (pos + LENGTH leftover <= LENGTH content)))))`,
   CHEAT_TAC);;
 
@@ -1367,19 +1371,19 @@ let input1_spec = prove
      TextIO_input1_v [is]
       (STDIO fs * INSTREAM_BUFFERED_FD bactive fd is)
       (POSTv (\chv.
-        match bactive with (CONS (c:word8) cs) -> &(OPTION_TYPE CHAR (SOME
-          ((CHR o w2n) c)) chv) *
+        match bactive with (CONS (c:word8) cs) -> cond (OPTION_TYPE CHAR
+          (SOME ((CHR o w2n) c)) chv) *
                      STDIO fs * INSTREAM_BUFFERED_FD cs fd is
         | [] ->
             if LENGTH content <= pos then
-              &(OPTION_TYPE CHAR NONE chv) *
+              cond (OPTION_TYPE CHAR NONE chv) *
               STDIO (bumpFD fd fs 0) * INSTREAM_BUFFERED_FD [] fd is
             else SEP_EXISTS (\leftover.
-                &(OPTION_TYPE CHAR (SOME (EL pos content)) chv) *
+                cond (OPTION_TYPE CHAR (SOME (EL pos content)) chv) *
                 STDIO (bumpFD fd fs (LENGTH leftover + 1)) *
                 INSTREAM_BUFFERED_FD leftover fd is *
-                &(leftover = explode_fromI (LENGTH leftover) content (pos +
-                  1) /\
+                cond (leftover = explode_fromI (LENGTH leftover) content
+                  (pos + 1) /\
                  pos + LENGTH leftover + 1 <= LENGTH content))))`,
   CHEAT_TAC);;
 
@@ -1392,18 +1396,19 @@ let peekChar_spec = prove
      TextIO_peekChar_v [is]
       (STDIO fs * INSTREAM_BUFFERED_FD bactive fd is)
       (POSTv (\chv.
-        match bactive with (CONS (c:word8) cs) -> &(OPTION_TYPE CHAR (SOME
-          ((CHR o w2n) c)) chv) *
+        match bactive with (CONS (c:word8) cs) -> cond (OPTION_TYPE CHAR
+          (SOME ((CHR o w2n) c)) chv) *
                            STDIO fs * INSTREAM_BUFFERED_FD bactive fd is
         | [] ->
             if LENGTH content <= pos then
-              &(OPTION_TYPE CHAR NONE chv) *
+              cond (OPTION_TYPE CHAR NONE chv) *
               STDIO (bumpFD fd fs 0) * INSTREAM_BUFFERED_FD [] fd is
             else SEP_EXISTS (\leftover.
-                &(OPTION_TYPE CHAR (SOME (EL pos content)) chv) *
+                cond (OPTION_TYPE CHAR (SOME (EL pos content)) chv) *
                 STDIO (bumpFD fd fs (LENGTH leftover)) *
                 INSTREAM_BUFFERED_FD leftover fd is *
-                &(leftover = explode_fromI (LENGTH leftover) content pos /\
+                cond (leftover = explode_fromI (LENGTH leftover) content pos
+                  /\
                  pos + LENGTH leftover <= LENGTH content))))`,
   CHEAT_TAC);;
 
@@ -1607,8 +1612,7 @@ let takeUntilIncl_exists_last = prove
 let exists_chr_isSuffix = prove
  (`!P l.
        EX ((=) c) l ==>
-         (isSuffix (integer_word_toString c) (implode (takeUntilIncl ((=) c)
-           l)) <=>
+         (isSuffix (chr_to_str c) (implode (takeUntilIncl ((=) c) l)) <=>
            ((=) c) (LAST (takeUntilIncl ((=) c) l)))`,
   CHEAT_TAC);;
 
@@ -1616,13 +1620,12 @@ let not_exists_chr_not_isSuffix = prove
  (`!l.
        0 < LENGTH l /\
        ~(EX ((=) c) l) ==>
-         ~(isSuffix (integer_word_toString c) (implode l))`,
+         ~(isSuffix (chr_to_str c) (implode l))`,
   CHEAT_TAC);;
 
 let isSuffix_char_strlen_gt_0 = prove
  (`!P l.
-         isSuffix (integer_word_toString (c:char)) (implode l) ==> 0 <
-           LENGTH l`,
+         isSuffix (chr_to_str (c:char)) (implode l) ==> 0 < LENGTH l`,
   CHEAT_TAC);;
 
 let STRCAT_eq_MAP_n2w_o_ORD_append = prove
@@ -1638,8 +1641,8 @@ let EL_STRCAT = prove
 let isSuffix_char_implode_strcat = prove
  (`!l r (c:char).
          0 < LENGTH r ==>
-           (isSuffix (integer_word_toString c) (implode r) <=> isSuffix
-             (integer_word_toString c) (implode (APPEND l r)))`,
+           (isSuffix (chr_to_str c) (implode r) <=> isSuffix (chr_to_str
+             c) (implode (APPEND l r)))`,
   CHEAT_TAC);;
 
 let exists_eq_o_map = prove
@@ -2136,7 +2139,7 @@ let input_aux_w_content_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_input_aux_v [is; outbuf; offv; lenv]
    (W8ARRAY outbuf outcont * INSTREAM_BUFFERED_BL_FD bcontent bactive fd is)
-   (POSTv (\nReadv. &(NUM len nReadv) *
+   (POSTv (\nReadv. cond (NUM len nReadv) *
                    W8ARRAY outbuf
                      (insert_atI (TAKE len bactive) off outcont) *
                    INSTREAM_BUFFERED_BL_FD bcontent (DROP len bactive) fd
@@ -2151,7 +2154,7 @@ let input_aux_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_input_aux_v [is; outbuf; offv; lenv]
    (W8ARRAY outbuf outcont * INSTREAM_BUFFERED_FD bactive fd is)
-   (POSTv (\nReadv. &(NUM len nReadv) *
+   (POSTv (\nReadv. cond (NUM len nReadv) *
                    W8ARRAY outbuf
                      (insert_atI (TAKE len bactive) off outcont) *
                    INSTREAM_BUFFERED_FD (DROP len bactive) fd is))`,
@@ -2168,7 +2171,7 @@ let input_spec = prove
    (STDIO fs * W8ARRAY bufv buf * INSTREAM_BUFFERED_FD bactive fd is)
    (POSTve
      (\nv. SEP_EXISTS (\pbactive.
-       &(NUM (MIN req ((LENGTH content - pos) + LENGTH bactive)) nv /\
+       cond (NUM (MIN req ((LENGTH content - pos) + LENGTH bactive)) nv /\
          req + off <= LENGTH buf) *
        INSTREAM_BUFFERED_FD pbactive fd is *
        W8ARRAY bufv (insert_atI (APPEND (TAKE req bactive) (TAKE (req -
@@ -2178,7 +2181,7 @@ let input_spec = prove
        STDIO (fsupdate fs fd 0 (MIN ((req + LENGTH pbactive) - LENGTH
          bactive + pos)
                               (MAX pos (LENGTH content))) content)))
-     (\e. &(IllegalArgument_exn e /\ LENGTH buf < req + off) *
+     (\e. cond (IllegalArgument_exn e /\ LENGTH buf < req + off) *
            STDIO fs * W8ARRAY bufv buf * INSTREAM_BUFFERED_FD bactive fd
              is))`,
   CHEAT_TAC);;
@@ -2189,7 +2192,7 @@ let print_list_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_print_list_v [lv]
      (STDIO fs)
-     (POSTv (\v. &(UNIT_TYPE one v) * STDIO ((add_stdo 1 "stdout") fs
+     (POSTv (\v. cond (UNIT_TYPE one v) * STDIO ((add_stdo 1 "stdout") fs
        (mlstring_concat ls))))`,
   CHEAT_TAC);;
 
@@ -2199,7 +2202,7 @@ let INSTREAM_STR_def = new_definition
   `INSTREAM_STR fd is (str:string) fs =
      SEP_EXISTS (\read' active left.
        INSTREAM_BUFFERED_FD (MAP (n2w o ORD) active) fd is *
-       &(str = APPEND active left /\
+       cond (str = APPEND active left /\
           get_file_content fs fd = SOME (APPEND read' str,LENGTH read' +
             LENGTH active) /\
           get_mode fs fd = SOME ReadMode))`;;
@@ -2207,7 +2210,7 @@ let INSTREAM_STR_def = new_definition
 let INSTREAM_STR_fd_neq = prove
  (`STD_streams fs ==>
    INSTREAM_STR fd is s fs =
-   INSTREAM_STR fd is s fs * &(~(fd = 1) /\ ~(fd = 2))`,
+   INSTREAM_STR fd is s fs * cond (~(fd = 1) /\ ~(fd = 2))`,
   CHEAT_TAC);;
 
 let INSTREAM_STR_add_stdout = prove
@@ -2220,7 +2223,7 @@ let INSTREAM_STR'_def = new_definition
   `INSTREAM_STR' fd is (str:string) fs non_empty is_empty =
      SEP_EXISTS (\read' active left.
        INSTREAM_BUFFERED_FD (MAP (n2w o ORD) active) fd is *
-       &(str = APPEND active left /\
+       cond (str = APPEND active left /\
           (non_empty ==> ~(active = [])) /\ (is_empty ==> active = []) /\
           get_file_content fs fd = SOME (APPEND read' str,LENGTH read' +
             LENGTH active) /\
@@ -2235,7 +2238,7 @@ let INSTREAM_STR'_F_F = prove
 let INSTREAM_STR'_get_file_content = prove
  (`INSTREAM_STR' fd is s (forwardFD fs fd k) ne ie =
    INSTREAM_STR' fd is s (forwardFD fs fd k) ne ie *
-   &(?content pos.
+   cond (?content pos.
        get_file_content fs fd = SOME (content,pos) /\ pos + k <= LENGTH
          content)`,
   CHEAT_TAC);;
@@ -2244,7 +2247,7 @@ let INSTREAM_STR'_get_file_content = prove
 let INSTREAM_STR_get_file_content = prove
  (`INSTREAM_STR fd is s (forwardFD fs fd k) =
    INSTREAM_STR fd is s (forwardFD fs fd k) *
-   &(?content pos.
+   cond (?content pos.
        get_file_content fs fd = SOME (content,pos) /\ pos + k <= LENGTH
          content)`,
   CHEAT_TAC);;
@@ -2257,8 +2260,8 @@ let splitlines_at_def = new_definition
 
 let lines_of_gen_def = new_definition
   `lines_of_gen c0 s =
-     MAP (\x. strcat (implode x) (integer_word_toString c0))
-       (splitlines_at c0 (explode s))`;;
+     MAP (\x. strcat (implode x) (chr_to_str c0)) (splitlines_at c0
+       (explode s))`;;
 
 (* TODO Maybe splitlines should be defined exactly like this. *)
 let splitlines_at_splitlines = prove
@@ -2274,13 +2277,13 @@ let INSTREAM_LINES_def = new_definition
   `INSTREAM_LINES c0 fd is (lines:mlstring list) fs =
      SEP_EXISTS (\rest.
        INSTREAM_STR fd is rest fs *
-       &(lines_of_gen c0 (implode rest) = lines))`;;
+       cond (lines_of_gen c0 (implode rest) = lines))`;;
 
 (* Useful for applying fastForwardFD_forwardFD *)
 let INSTREAM_LINES_get_file_content = prove
  (`INSTREAM_LINES c0 fd is lines (forwardFD fs fd k) =
    INSTREAM_LINES c0 fd is lines (forwardFD fs fd k) *
-   &(?content pos.
+   cond (?content pos.
        get_file_content fs fd = SOME (content,pos) /\ pos + k <= LENGTH
          content)`,
   CHEAT_TAC);;
@@ -2288,7 +2291,7 @@ let INSTREAM_LINES_get_file_content = prove
 let INSTREAM_LINES_fd_neq = prove
  (`STD_streams fs ==>
    INSTREAM_LINES c0 fd is s fs =
-   INSTREAM_LINES c0 fd is s fs * &(~(fd = 1) /\ ~(fd = 2))`,
+   INSTREAM_LINES c0 fd is s fs * cond (~(fd = 1) /\ ~(fd = 2))`,
   CHEAT_TAC);;
 
 let INSTREAM_LINES_add_stdout = prove
@@ -2386,7 +2389,7 @@ let input1_spec_str = prove
         SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_STR fd is (TL s) (forwardFD fs fd k) *
-          &(OPTION_TYPE CHAR (oHD s) chv))))`,
+          cond (OPTION_TYPE CHAR (oHD s) chv))))`,
   CHEAT_TAC);;
 
 let peekChar_spec_str = prove
@@ -2398,7 +2401,7 @@ let peekChar_spec_str = prove
         SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_STR fd is s (forwardFD fs fd k) *
-          &(OPTION_TYPE CHAR (oHD s) chv))))`,
+          cond (OPTION_TYPE CHAR (oHD s) chv))))`,
   CHEAT_TAC);;
 
 let peekChar_spec_lines = prove
@@ -2410,21 +2413,21 @@ let peekChar_spec_lines = prove
         SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_LINES c0 fd is s (forwardFD fs fd k) *
-          &(OPTION_TYPE CHAR (match s with [] -> NONE | (CONS l ls) -> oHD
-            (APPEND (explode l) [c0])) chv))))`,
+          cond (OPTION_TYPE CHAR (match s with [] -> NONE | (CONS l ls) ->
+            oHD (APPEND (explode l) [c0])) chv))))`,
   CHEAT_TAC);;
 
 let file_content_def = new_definition
   `file_content fs fname =
-     (match ALOOKUP (IO_fs_files fs) fname with NONE -> NONE
-     | SOME ino -> ALOOKUP (IO_fs_inode_tbl fs) (File ino))`;;
+     match ALOOKUP (IO_fs_files fs) fname with NONE -> NONE
+     | SOME ino -> ALOOKUP (IO_fs_inode_tbl fs) (File ino)`;;
 
 let stdin_content_def = new_definition
   `stdin_content fs =
-     (if ALOOKUP (IO_fs_infds fs) 0 = SOME (UStream (implode
+     if ALOOKUP (IO_fs_infds fs) 0 = SOME (UStream (implode
        "stdin"),ReadMode,0) then
        SOME (THE (ALOOKUP (IO_fs_inode_tbl fs) (UStream (implode "stdin"))))
-     else NONE)`;;
+     else NONE`;;
 
 let openStdIn_spec_str = prove
  (`stdin_content fs = SOME text /\
@@ -2455,14 +2458,14 @@ let closeIn_spec_str = prove
      TextIO_closeIn_v [is]
      (STDIO fs * INSTREAM_STR fd is text fs)
      (POSTve
-        (\u. &(UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
+        (\u. cond (UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
              STDIO (IO_fs_infds_fupd (ADELKEY fd) fs))
-        (\e. &(InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds fs))) *
-          STDIO fs))`,
+        (\e. cond (InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds fs)))
+          * STDIO fs))`,
   CHEAT_TAC);;
 
 let toString_STRING = prove
- (`integer_word_toString h = implode (CONS h "")`,
+ (`chr_to_str h = implode (CONS h "")`,
   CHEAT_TAC);;
 
 let TOKENS_EQ_SING = prove
@@ -2527,10 +2530,10 @@ let closeIn_spec_lines = prove
      TextIO_closeIn_v [is]
      (STDIO fs * INSTREAM_LINES c0 fd is lines fs)
      (POSTve
-        (\u. &(UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
+        (\u. cond (UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
              STDIO (IO_fs_infds_fupd (ADELKEY fd) fs))
-        (\e. &(InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds fs))) *
-          STDIO fs))`,
+        (\e. cond (InvalidFD_exn e /\ ~(validFileFD fd (IO_fs_infds fs)))
+          * STDIO fs))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -2589,7 +2592,7 @@ let find_surplus = prove
      TextIO_find_surplus_v [cv; av; iv; jv]
      (cell a (semanticPrimitives_W8array wl))
      (POSTv (\retv. cell a (semanticPrimitives_W8array wl) *
-         &(OPTION_TYPE NUM (find_surplus_fun c wl i j) retv)))`,
+         cond (OPTION_TYPE NUM (find_surplus_fun c wl i j) retv)))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -2623,7 +2626,7 @@ let inputUntil_1_not_found = prove
      (INSTREAM_BUFFERED_FD bactive fd is)
      (POSTv (\retv.
          INSTREAM_BUFFERED_FD [] fd is *
-         &(SUM_TYPE STRING_TYPE STRING_TYPE
+         cond (SUM_TYPE STRING_TYPE STRING_TYPE
               (INL (implode (MAP (CHR o w2n) bactive))) retv)))`,
   CHEAT_TAC);;
 
@@ -2640,7 +2643,7 @@ let inputUntil_1_found = prove
      (INSTREAM_BUFFERED_FD (APPEND bs1 (CONS (n2w (ORD c)) bs2)) fd is)
      (POSTv (\retv.
          INSTREAM_BUFFERED_FD bs2 fd is *
-         &(SUM_TYPE STRING_TYPE STRING_TYPE
+         cond (SUM_TYPE STRING_TYPE STRING_TYPE
               (INR (implode (APPEND (MAP (CHR o w2n) bs1) [c]))) retv)))`,
   CHEAT_TAC);;
 
@@ -2659,7 +2662,7 @@ let inputUntil_1_spec = prove
      (POSTv (\retv.
          SEP_EXISTS (\bs1 bs2 is_empty1.
            INSTREAM_STR' fd is bs2 fs F is_empty1 *
-           &(input = APPEND bs1 bs2 /\
+           cond (input = APPEND bs1 bs2 /\
               (non_empty ==> ~(bs1 = [])) /\
               (
                ALL (\v. ~(v = c)) bs1 /\ is_empty1 /\
@@ -2692,7 +2695,7 @@ let refillBuffer_with_read_guard_spec_STR = prove
           STDIO (forwardFD fs fd nr) *
           INSTREAM_STR' fd is input (forwardFD fs fd nr) (~(NULL input))
             (NULL input) *
-          &(BOOL (NULL input) retv))))`,
+          cond (BOOL (NULL input) retv))))`,
   CHEAT_TAC);;
 
 let takeUnitlIncl_append = prove
@@ -2729,7 +2732,7 @@ let inputUntil_2_spec_STR_lemma = prove
             STDIO (forwardFD fs fd nr) *
             INSTREAM_STR fd is (dropUntilIncl ((=) c) input) (forwardFD fs
               fd nr) *
-            &(OPTION_TYPE STRING_TYPE
+            cond (OPTION_TYPE STRING_TYPE
                 (SOME (strcat (mlstring_concat (REVERSE acc))
                   (gen_inputLine c input))) retv))))`,
   CHEAT_TAC);;
@@ -2745,7 +2748,7 @@ let inputUntil_2_spec_STR = prove
           STDIO (forwardFD fs fd nr) *
           INSTREAM_STR fd is (dropUntilIncl ((=) c) input) (forwardFD fs fd
             nr) *
-          &(OPTION_TYPE STRING_TYPE
+          cond (OPTION_TYPE STRING_TYPE
               (if input = "" then NONE else SOME (gen_inputLine c input))
                 retv))))`,
   CHEAT_TAC);;
@@ -2768,14 +2771,14 @@ let takeUntilIncl_cons2 = prove
   CHEAT_TAC);;
 
 let implode_cons_str = prove
- (`strcat (integer_word_toString c) (implode cs) =
+ (`strcat (chr_to_str c) (implode cs) =
      implode (CONS c cs)`,
   CHEAT_TAC);;
 
 let gen_inputLine_cons = prove
  (`gen_inputLine c (CONS x xs) =
-   if x = c then integer_word_toString c else strcat
-     (integer_word_toString x) (gen_inputLine c xs)`,
+   if x = c then chr_to_str c else strcat (chr_to_str x) (gen_inputLine c
+     xs)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -2790,7 +2793,7 @@ let inputLineWith_spec_STR = prove
      (POSTv (\v. SEP_EXISTS (\k.
                  cond (OPTION_TYPE STRING_TYPE
                          (match to_read with [] -> (if text = "" then NONE
-                           else SOME (integer_word_toString c0))
+                           else SOME (chr_to_str c0))
                           | _ -> SOME (implode (APPEND to_read [c0]))) v) *
                  STDIO (forwardFD fs fd k) *
                  INSTREAM_STR fd is (TL text) (forwardFD fs fd k))))`,
@@ -2829,7 +2832,7 @@ let inputLineTokens_spec_lines = prove
         SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_LINES c0 fd is (TL lines) (forwardFD fs fd k) *
-          &(OPTION_TYPE (LIST_TYPE a)
+          cond (OPTION_TYPE (LIST_TYPE a)
               (OPTION_MAP (MAP g o tokens f) (oHD lines)) v))))`,
   CHEAT_TAC);;
 
@@ -2848,7 +2851,7 @@ let inputAllTokens_aux_spec = prove
              SEP_EXISTS (\k.
                  STDIO (forwardFD fs fd k) *
                  INSTREAM_LINES c0 fd is [] (forwardFD fs fd k) *
-                 &(LIST_TYPE (LIST_TYPE a)
+                 cond (LIST_TYPE (LIST_TYPE a)
                      (APPEND (REVERSE acc) (MAP (MAP g o tokens f) lines))
                        v))))`,
   CHEAT_TAC);;
@@ -2865,7 +2868,8 @@ let inputAllTokens_spec = prove
        (POSTv (\v.
           STDIO (fastForwardFD fs fd) *
           INSTREAM_LINES c0 fd is [] (fastForwardFD fs fd) *
-          &(LIST_TYPE (LIST_TYPE a) (MAP (MAP g o tokens f) lines) v)))`,
+          cond (LIST_TYPE (LIST_TYPE a) (MAP (MAP g o tokens f) lines)
+            v)))`,
   CHEAT_TAC);;
 
 let inputAllTokensFile_spec = prove
@@ -2879,7 +2883,7 @@ let inputAllTokensFile_spec = prove
      TextIO_inputAllTokensFile_v
      [c0v; fnamev; fv; gv]
      (STDIO fs)
-     (POSTv (\sv. &(OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
+     (POSTv (\sv. cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
             (if inFS_fname fs fname then
                SOME (MAP (MAP g o tokens f) (all_lines_file_gen c0 fs
                  fname))
@@ -2893,7 +2897,7 @@ let open_option_SOME_fail = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      TextIO_open_option_v [fnv]
      (STDIO fs)
-     (POSTv (\retv. STDIO fs * &(OPTION_TYPE a NONE retv)))`,
+     (POSTv (\retv. STDIO fs * cond (OPTION_TYPE a NONE retv)))`,
   CHEAT_TAC);;
 
 let sub_spec_def = new_definition
@@ -2906,7 +2910,8 @@ let sub_spec_def = new_definition
                cfHeapsBase_ffi_result) option)) list) f [v] (STDIO fs *
                INSTREAM_STR fd is text fs)
                (POSTv (\u.
-                  &(UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs)) *
+                  cond (UNIT_TYPE one u /\ validFileFD fd (IO_fs_infds fs))
+                    *
                   STDIO (IO_fs_infds_fupd (ADELKEY fd) fs))))`;;
 
 let open_option_SOME = prove
@@ -2920,7 +2925,7 @@ let open_option_SOME = prove
      (POSTv (\retv. SEP_EXISTS (\is f.
         STDIO (openFileFS s fs ReadMode 0) *
         INSTREAM_STR (nextFD fs) is text (openFileFS s fs ReadMode 0) *
-        &(OPTION_TYPE (PAIR_TYPE (\x v. v = is) (\x v. v = f)) (SOME
+        cond (OPTION_TYPE (PAIR_TYPE (\x v. v = is) (\x v. v = f)) (SOME
           (one,one)) retv /\
            sub_spec f p is (nextFD fs)))))`,
   CHEAT_TAC);;
@@ -2961,7 +2966,7 @@ let open_option_NONE = prove
      (STDIO fs)
      (POSTv (\retv. SEP_EXISTS (\is f.
         STDIO fs * INSTREAM_STR 0 is text fs *
-        &(OPTION_TYPE (PAIR_TYPE (\x v. v = is) (\x v. v = f)) (SOME
+        cond (OPTION_TYPE (PAIR_TYPE (\x v. v = is) (\x v. v = f)) (SOME
           (one,one)) retv /\
            sub_spec_none f p is))))`,
   CHEAT_TAC);;
@@ -2982,7 +2987,7 @@ let inputAllTokensFrom_SOME = prove
      TextIO_inputAllTokensFrom_v
      [c0v; fnamev; fv; gv]
      (STDIO fs)
-     (POSTv (\sv. &(OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
+     (POSTv (\sv. cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
             (if inFS_fname fs fname then
                SOME (MAP (MAP g o tokens f) (all_lines_file_gen c0 fs
                  fname))
@@ -3015,7 +3020,7 @@ let inputAllTokensFrom_NONE = prove
      (STDIO fs)
      (POSTv (\sv.
         STDIO (fastForwardFD fs 0) *
-        &(OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
+        cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
           (SOME (MAP (MAP g o tokens f) (lines_of_gen c0 (implode text))))
             sv)))`,
   CHEAT_TAC);;
@@ -3030,9 +3035,9 @@ let inputLineWith_spec_lines_and_terminator = prove
         SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_LINES c0 fd is (TL lines) (forwardFD fs fd k) *
-          &(OPTION_TYPE STRING_TYPE (oHD lines) v /\
-             (!s. oHD lines = SOME s ==> (?s0. s = strcat s0
-               (integer_word_toString c0)))))))`,
+          cond (OPTION_TYPE STRING_TYPE (oHD lines) v /\
+             (!s. oHD lines = SOME s ==> (?s0. s = strcat s0 (chr_to_str
+               c0)))))))`,
   CHEAT_TAC);;
 
 let inputLine_spec_lines_and_terminator = prove
@@ -3044,9 +3049,9 @@ let inputLine_spec_lines_and_terminator = prove
         SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_LINES (CHR 10) fd is (TL lines) (forwardFD fs fd k) *
-          &(OPTION_TYPE STRING_TYPE (oHD lines) v /\
-             (!s. oHD lines = SOME s ==> (?s0. s = strcat s0
-               (integer_word_toString (CHR 10))))))))`,
+          cond (OPTION_TYPE STRING_TYPE (oHD lines) v /\
+             (!s. oHD lines = SOME s ==> (?s0. s = strcat s0 (chr_to_str
+               (CHR 10))))))))`,
   CHEAT_TAC);;
 
 let inputLineWith_spec_lines = prove
@@ -3059,7 +3064,7 @@ let inputLineWith_spec_lines = prove
         SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_LINES c0 fd is (TL lines) (forwardFD fs fd k) *
-          &(OPTION_TYPE STRING_TYPE (oHD lines) v))))`,
+          cond (OPTION_TYPE STRING_TYPE (oHD lines) v))))`,
   CHEAT_TAC);;
 
 let inputLine_spec_lines = prove
@@ -3071,7 +3076,7 @@ let inputLine_spec_lines = prove
         SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_LINES (CHR 10) fd is (TL lines) (forwardFD fs fd k) *
-          &(OPTION_TYPE STRING_TYPE (oHD lines) v))))`,
+          cond (OPTION_TYPE STRING_TYPE (oHD lines) v))))`,
   CHEAT_TAC);;
 
 let inputLines_aux_spec = prove
@@ -3087,7 +3092,7 @@ let inputLines_aux_spec = prove
              SEP_EXISTS (\k.
                  STDIO (forwardFD fs fd k) *
                  INSTREAM_LINES c0 fd is [] (forwardFD fs fd k) *
-                 &(LIST_TYPE STRING_TYPE (APPEND (REVERSE acc) lines)
+                 cond (LIST_TYPE STRING_TYPE (APPEND (REVERSE acc) lines)
                    v))))`,
   CHEAT_TAC);;
 
@@ -3101,7 +3106,7 @@ let inputLines_spec = prove
        (POSTv (\v.
          STDIO (fastForwardFD fs fd) *
          INSTREAM_LINES c0 fd is [] (fastForwardFD fs fd) *
-         &(LIST_TYPE STRING_TYPE lines v)))`,
+         cond (LIST_TYPE STRING_TYPE lines v)))`,
   CHEAT_TAC);;
 
 let inputLinesFile_spec = prove
@@ -3114,7 +3119,7 @@ let inputLinesFile_spec = prove
      [c0v; fv]
      (STDIO fs)
      (POSTv (\sv.
-             &(OPTION_TYPE (LIST_TYPE STRING_TYPE)
+             cond (OPTION_TYPE (LIST_TYPE STRING_TYPE)
             (if inFS_fname fs f then
                SOME (all_lines_file_gen c0 fs f)
              else NONE) sv) * STDIO fs))`,
@@ -3129,7 +3134,7 @@ let inputLinesStdIn_spec = prove
       [c0v]
       (STDIO fs)
       (POSTv (\sv.
-        &(LIST_TYPE STRING_TYPE (lines_of_gen c0 (implode text)) sv) *
+        cond (LIST_TYPE STRING_TYPE (lines_of_gen c0 (implode text)) sv) *
           STDIO (fastForwardFD fs 0)))`,
   CHEAT_TAC);;
 
@@ -3157,7 +3162,7 @@ let inputBuff_spec = prove
        (STDIO fs * INSTREAM_STR' fd is text fs ne ie)
        (POSTv (\v.
           SEP_EXISTS (\xs ys.
-            &(text = APPEND xs ys /\
+            cond (text = APPEND xs ys /\
                STRING_TYPE (implode xs) v /\
                (ne ==> LENGTH ys < LENGTH text)) *
             INSTREAM_STR' fd is ys fs F T *
@@ -3173,7 +3178,7 @@ let inputAll_aux_spec = prove
        TextIO_inputAll_aux_v [is; accv]
        (STDIO fs * INSTREAM_STR' fd is text fs ne ie)
        (POSTv (\v.
-          &(STRING_TYPE (mlstring_concat (APPEND (REVERSE acc) [implode
+          cond (STRING_TYPE (mlstring_concat (APPEND (REVERSE acc) [implode
             text])) v) *
           INSTREAM_STR fd is [] (fastForwardFD fs fd) *
           STDIO (fastForwardFD fs fd)))`,
@@ -3185,7 +3190,7 @@ let inputAll_spec = prove
   TextIO_inputAll_v [is]
      (STDIO fs * INSTREAM_STR fd is text fs)
      (POSTv (\v.
-        &(STRING_TYPE (implode text) v) *
+        cond (STRING_TYPE (implode text) v) *
         INSTREAM_STR fd is [] (fastForwardFD fs fd) *
         STDIO (fastForwardFD fs fd)))`,
   CHEAT_TAC);;
@@ -3199,7 +3204,7 @@ let inputAllFrom_SOME_spec = prove
      TextIO_inputAllFrom_v [fnamev]
      (STDIO fs)
      (POSTv (\sv.
-        &(OPTION_TYPE STRING_TYPE
+        cond (OPTION_TYPE STRING_TYPE
            (OPTION_BIND (file_content fs fname) (SOME o implode)) sv) *
         STDIO fs))`,
   CHEAT_TAC);;
@@ -3212,7 +3217,7 @@ let inputAllFrom_NONE_spec = prove
      TextIO_inputAllFrom_v [fnamev]
      (STDIO fs)
      (POSTv (\sv.
-        &(OPTION_TYPE STRING_TYPE (SOME (implode text)) sv) *
+        cond (OPTION_TYPE STRING_TYPE (SOME (implode text)) sv) *
         STDIO (fastForwardFD fs 0)))`,
   CHEAT_TAC);;
 
@@ -3226,7 +3231,7 @@ let fold_chars_loop_thm = prove
        (POSTv (\retv. SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_STR fd is [] (forwardFD fs fd k) *
-          &(a (mllist_foldl f y s) retv))))`,
+          cond (a (mllist_foldl f y s) retv))))`,
   CHEAT_TAC);;
 
 let fold_lines_loop_thm = prove
@@ -3240,7 +3245,7 @@ let fold_lines_loop_thm = prove
        (POSTv (\retv. SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_LINES c0 fd is [] (forwardFD fs fd k) *
-          &(a (mllist_foldl f y s) retv))))`,
+          cond (a (mllist_foldl f y s) retv))))`,
   CHEAT_TAC);;
 
 let foldChars_SOME = prove
@@ -3252,8 +3257,8 @@ let foldChars_SOME = prove
      TextIO_foldChars_v [fv; xv; fnv]
      (STDIO fs)
      (POSTv (\retv. STDIO fs *
-                  &(OPTION_TYPE a
-                       (OPTION_MAP (mlvector_foldl f x) (file_content fs s))
+                  cond (OPTION_TYPE a
+                       (OPTION_MAP (mllist_foldl f x) (file_content fs s))
                        retv)))`,
   CHEAT_TAC);;
 
@@ -3266,7 +3271,8 @@ let foldChars_NONE = prove
      TextIO_foldChars_v [fv; xv; fnv]
      (STDIO fs)
      (POSTv (\retv. STDIO (fastForwardFD fs 0) *
-                  &(OPTION_TYPE a (SOME (mlvector_foldl f x text)) retv)))`,
+                  cond (OPTION_TYPE a (SOME (mllist_foldl f x text))
+                    retv)))`,
   CHEAT_TAC);;
 
 let foldLines_SOME = prove
@@ -3279,8 +3285,8 @@ let foldLines_SOME = prove
      TextIO_foldLines_v [c0v; fv; xv; fnv]
      (STDIO fs)
      (POSTv (\retv. STDIO fs *
-                  &(OPTION_TYPE a
-                       (OPTION_MAP (mlvector_foldl f x o lines_of_gen c0 o
+                  cond (OPTION_TYPE a
+                       (OPTION_MAP (mllist_foldl f x o lines_of_gen c0 o
                          implode) (file_content fs s))
                        retv)))`,
   CHEAT_TAC);;
@@ -3295,7 +3301,7 @@ let foldLines_NONE = prove
      TextIO_foldLines_v [c0v; fv; xv; fnv]
      (STDIO fs)
      (POSTv (\retv. STDIO (fastForwardFD fs 0) *
-         &(OPTION_TYPE a (SOME (mlvector_foldl f x (lines_of_gen c0
+         cond (OPTION_TYPE a (SOME (mllist_foldl f x (lines_of_gen c0
            (implode text)))) retv)))`,
   CHEAT_TAC);;
 

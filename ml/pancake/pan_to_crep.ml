@@ -137,11 +137,11 @@ let ret_var_def = define_cases_clauses
 (* the clauses in two quotations: sh is (shape list) and stcname, which one
    quotation cannot typecheck *)
 let ret_hdl_def = define_cases_clauses
-  [`(ret_hdl pan_One ns = pan_Skip) /\
+  [`(ret_hdl pan_One ns = crep_Skip) /\
     (ret_hdl (pan_Comb sh) ns =
          if 1 < size_of_shape ((pan_Comb sh:shape)) then (assign_ret ns)
-         else pan_Skip)`;
-   `ret_hdl (pan_Named sh) ns = pan_Skip
+         else crep_Skip)`;
+   `ret_hdl (pan_Named sh) ns = crep_Skip
     // should never happen`];;
 
 (* defining it with inner case to enable rewriting later *)
@@ -327,7 +327,7 @@ let pan_to_crep_compile_def,pan_to_crep_compile_ind = define_guess_clauses
         | _ -> crep_Skip)):'a crep_prog)) /\
     (pan_to_crep_compile ctxt crep_Tick = ((crep_Tick):'a crep_prog)) /\
     (pan_to_crep_compile _ (pan_Annot _ _) = ((crep_Skip):'a crep_prog))`;
-   `(pan_to_crep_compile ctxt (crep_Store ad v) =
+   `(pan_to_crep_compile ctxt (pan_Store ad v) =
        ((match pan_to_crep_compile_exp ctxt ad with (CONS e es',sh') ->
            let (es,sh) = pan_to_crep_compile_exp ctxt v in let
                 adv = pan_to_crep_context_vmax ctxt + 1 in let

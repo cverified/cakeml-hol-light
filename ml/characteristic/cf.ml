@@ -20,6 +20,7 @@ needs "characteristic/cfStore.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/set_sep.ml";;
+needs "lib/sptree.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;
@@ -1009,11 +1010,10 @@ let app_wordToInt_def = new_definition
 
 let app_arith_def = new_definition
   `app_arith arith i1 i2 H Q =
-     ((if arith = cfHeapsBase_Div \/ arith = ast_Mod then ~(i2 = 0) else T)
-       /\
-      MEM arith [ast_Add; ast_Sub; ast_Mul; cfHeapsBase_Div; ast_Mod]
-        /\ SEP_IMP H (Q (cfHeapsBase_Val (semanticPrimitives_Litv (ast_IntLit
-        (match arith with ast_Add -> i1 + i2
+     ((if arith = ast_Div \/ arith = ast_Mod then ~(i2 = 0) else T) /\
+      MEM arith [ast_Add; ast_Sub; ast_Mul; ast_Div; ast_Mod] /\ SEP_IMP H
+        (Q (cfHeapsBase_Val (semanticPrimitives_Litv (ast_IntLit (match arith
+        with ast_Add -> i1 + i2
                               | ast_Sub -> i1 - i2
                               | ast_Mul -> i1 * i2
                               | ast_Div -> i1 / i2
@@ -1713,7 +1713,7 @@ let cf_cases_evaluate_match = prove
             (semanticPrimitives_state_clock_fupd (K ck) st) env v rows
             nomatch_exn =
               (st',Rerr (Rabort Rtimeout_error))) /\
-          lprefix_lub (IMAGE (\ck. sptree_fromList (ffi_state_io_events
+          lprefix_lub (IMAGE (\ck. fromList (ffi_state_io_events
             (semanticPrimitives_state_ffi (FST (evaluate_evaluate_match
             (semanticPrimitives_state_clock_fupd (K ck) st) env v rows
             nomatch_exn))))) UNIV) io))`,
@@ -1762,7 +1762,7 @@ let lprefix_lub_subset = prove
   CHEAT_TAC);;
 
 let LPREFIX_fromList_fromList = prove
- (`LPREFIX (sptree_fromList x) (sptree_fromList y) = (x <<= y)`,
+ (`LPREFIX (fromList x) (fromList y) = (x <<= y)`,
   CHEAT_TAC);;
 
 let isPREFIX_TRANS = prove
@@ -1898,7 +1898,7 @@ let cf_sound' = prove
             (!ck. ?st'. evaluate (semanticPrimitives_state_clock_fupd (K ck)
               st) env [e] =
             (st',Rerr (Rabort Rtimeout_error))) /\
-            lprefix_lub (IMAGE (\ck. sptree_fromList (ffi_state_io_events
+            lprefix_lub (IMAGE (\ck. fromList (ffi_state_io_events
               (semanticPrimitives_state_ffi (FST (evaluate
               (semanticPrimitives_state_clock_fupd (K ck) st) env [e])))))
               UNIV) io))`,
@@ -1945,7 +1945,7 @@ let cf_sound_local = prove
             (!ck. ?st'. evaluate (semanticPrimitives_state_clock_fupd (K ck)
               st) env [e] =
             (st',Rerr (Rabort Rtimeout_error))) /\
-            lprefix_lub (IMAGE (\ck. sptree_fromList (ffi_state_io_events
+            lprefix_lub (IMAGE (\ck. fromList (ffi_state_io_events
               (semanticPrimitives_state_ffi (FST (evaluate
               (semanticPrimitives_state_clock_fupd (K ck) st) env [e])))))
               UNIV) io))`,

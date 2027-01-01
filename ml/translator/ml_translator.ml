@@ -822,20 +822,45 @@ let eval_int_negate = prove
   CHEAT_TAC);;
 
 (* arithmetic for num *)
-(* HOL4 ml_translatorScript.sml:1124-1131: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_SUB *)
+(* HOL4 ml_translatorScript.sml:1124-1131: HOL4 computes this statement *)
+let Eval_NUM_SUB = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (m:num)) ==>
+  PRECONDITION (m <= n) ==> ml_translator_Eval env (ast_App (ast_Arith
+  ast_Sub ast_IntT) [x1; x2]) (NUM (n - m))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1133-1135: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_ADD *)
+(* HOL4 ml_translatorScript.sml:1133-1135: HOL4 computes this statement *)
+let Eval_NUM_ADD = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
+  ml_translator_Eval env (ast_App (ast_Arith ast_Add ast_IntT) [x1; x2]) (NUM
+  (n1 + n2))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1137-1139: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_MULT *)
+(* HOL4 ml_translatorScript.sml:1137-1139: HOL4 computes this statement *)
+let Eval_NUM_MULT = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
+  ml_translator_Eval env (ast_App (ast_Arith ast_Mul ast_IntT) [x1; x2]) (NUM
+  (n1 * n2))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1141-1148: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_DIV *)
+(* HOL4 ml_translatorScript.sml:1141-1148: HOL4 computes this statement *)
+let Eval_NUM_DIV = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
+  PRECONDITION (~(n2 = 0)) ==> ml_translator_Eval env (ast_App (ast_Arith
+  ast_Div ast_IntT) [x1; x2]) (NUM (DIV n1 n2))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1150-1157: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_MOD *)
+(* HOL4 ml_translatorScript.sml:1150-1157: HOL4 computes this statement *)
+let Eval_NUM_MOD = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
+  PRECONDITION (~(n2 = 0)) ==> ml_translator_Eval env (ast_App (ast_Arith
+  ast_Mod ast_IntT) [x1; x2]) (NUM (MOD n1 n2))`,
+  CHEAT_TAC);;
 
 (* HOL4 ml_translatorScript.sml:1159-1161: ML code, not ported *)
 
@@ -873,17 +898,37 @@ let Eval_NUM_SUB_check' = prove
 
 (* HOL4 ml_translatorScript.sml:1209: ML code, not ported *)
 
-(* HOL4 ml_translatorScript.sml:1211-1213: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_LESS *)
+(* HOL4 ml_translatorScript.sml:1211-1213: HOL4 computes this statement *)
+let Eval_NUM_LESS = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
+  ml_translator_Eval env (ast_App (ast_Test (ast_Compare ast_Lt) ast_IntT)
+  [x1; x2]) (BOOL (n1 < n2))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1215-1217: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_LESS_EQ *)
+(* HOL4 ml_translatorScript.sml:1215-1217: HOL4 computes this statement *)
+let Eval_NUM_LESS_EQ = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
+  ml_translator_Eval env (ast_App (ast_Test (ast_Compare ast_Leq) ast_IntT)
+  [x1; x2]) (BOOL (n1 <= n2))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1219-1222: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_GREATER *)
+(* HOL4 ml_translatorScript.sml:1219-1222: HOL4 computes this statement *)
+let Eval_NUM_GREATER = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
+  ml_translator_Eval env (ast_App (ast_Test (ast_Compare ast_Gt) ast_IntT)
+  [x1; x2]) (BOOL (n1 > n2))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1224-1227: a theorem that HOL4 states as the
-   value of an ML expression: Eval_NUM_GREATER_EQ *)
+(* HOL4 ml_translatorScript.sml:1224-1227: HOL4 computes this statement *)
+let Eval_NUM_GREATER_EQ = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (NUM
+  (n1:num)) ==> ml_translator_Eval env (x2:ast_exp) (NUM (n2:num)) ==>
+  ml_translator_Eval env (ast_App (ast_Test (ast_Compare ast_Geq) ast_IntT)
+  [x1; x2]) (BOOL (n1 >= n2))`,
+  CHEAT_TAC);;
 
 let Eval_NUM_EQ_0 = prove
  (`!n. ml_translator_Eval env x (NUM n) ==>
@@ -1025,11 +1070,29 @@ let eval_word_ls = prove
      (BOOL (w1 <=+ w2))`,
   CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1454-1457: a theorem that HOL4 states as the
-   value of an ML expression: Eval_word_hi *)
+(* HOL4 ml_translatorScript.sml:1454-1457: HOL4 computes this statement *)
+(* Eval_word_hi *)
+let eval_word_hi = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (WORD
+  (w1:'a word)) /\ ml_translator_Eval env (x2:ast_exp) (WORD (w2:'a word))
+  ==> ml_translator_Eval env (if dimindex the_value <= 8 then ast_App
+  (ast_Test (ast_Compare ast_Lt) (ast_WordT ast_W8)) [x2; x1] else ast_App
+  (ast_Test (ast_Compare ast_Lt) ast_IntT) [ast_App (ast_FromTo (ast_WordT
+  ast_W64) ast_IntT) [x2]; ast_App (ast_FromTo (ast_WordT ast_W64) ast_IntT)
+  [x1]]) (BOOL (word_hi w1 w2))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:1459-1462: a theorem that HOL4 states as the
-   value of an ML expression: Eval_word_hs *)
+(* HOL4 ml_translatorScript.sml:1459-1462: HOL4 computes this statement *)
+(* Eval_word_hs *)
+let eval_word_hs = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (WORD
+  (w1:'a word)) /\ ml_translator_Eval env (x2:ast_exp) (WORD (w2:'a word))
+  ==> ml_translator_Eval env (if dimindex the_value <= 8 then ast_App
+  (ast_Test (ast_Compare ast_Leq) (ast_WordT ast_W8)) [x2; x1] else ast_App
+  (ast_Test (ast_Compare ast_Leq) ast_IntT) [ast_App (ast_FromTo (ast_WordT
+  ast_W64) ast_IntT) [x2]; ast_App (ast_FromTo (ast_WordT ast_W64) ast_IntT)
+  [x1]]) (BOOL (word_hs w1 w2))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let w2n_w2w_8 = prove
@@ -1386,11 +1449,15 @@ let LIST_TYPE_def = define_cases
          v = semanticPrimitives_Conv (SOME (TypeStamp (implode "[]")
              1)) [])`;;
 
-(* HOL4 ml_translatorScript.sml:2115-2120: a theorem that HOL4 states as the
-   value of an ML expression: LIST_TYPE_SIMP' *)
+(* HOL4 ml_translatorScript.sml:2115-2120: HOL4 computes this statement *)
+let LIST_TYPE_SIMP' = prove
+ (`!(xs:'a list) (b:'a->bool). LIST_TYPE (p:'a->semanticPrimitives_v->bool)
+  xs = CONTAINER LIST_TYPE (\(x:'a) (v:semanticPrimitives_v). (if b x \/ x IN
+  set_of_list xs then p x v else ARB)) xs`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:2122-2123: a theorem that HOL4 states as the
-   value of an ML expression: LIST_TYPE_SIMP *)
+let LIST_TYPE_SIMP =
+  SIMP_RULE [] (CAKE_SPECL [`xs`; `\x. F`] LIST_TYPE_SIMP');;
 
 let LIST_TYPE_IF_ELIM = prove
  (`!v. LIST_TYPE (\x v. if MEM x l then P x v else Q x v) l v = LIST_TYPE P l
@@ -1420,8 +1487,13 @@ let PAIR_TYPE_def = new_definition
    (?v1_1 v1_2. v = semanticPrimitives_Conv NONE [v1_1; v1_2] /\ a x_2
      v1_1 /\ b x_1 v1_2)`;;
 
-(* HOL4 ml_translatorScript.sml:2163-2168: a theorem that HOL4 states as the
-   value of an ML expression: PAIR_TYPE_SIMP *)
+(* HOL4 ml_translatorScript.sml:2163-2168: HOL4 computes this statement *)
+let PAIR_TYPE_SIMP = prove
+ (`PAIR_TYPE (a:'a->semanticPrimitives_v->bool)
+  (b:'b->semanticPrimitives_v->bool) (x:'a#'b) = CONTAINER PAIR_TYPE
+  (\(y1:'a) (v:semanticPrimitives_v). (if y1 = FST x then a y1 v else ARB))
+  (\(y:'b) (v:semanticPrimitives_v). (if y = SND x then b y v else ARB)) x`,
+  CHEAT_TAC);;
 
 let PAIR_v_def = new_definition
   `PAIR_v a_v b_v (x,y) = semanticPrimitives_Conv NONE [a_v x; b_v y]`;;
@@ -1481,11 +1553,23 @@ let eval_char_le = prove
      ast_CharT) [x1; x2]) (BOOL (c1 <= c2))`,
   CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:2254-2258: a theorem that HOL4 states as the
-   value of an ML expression: Eval_char_gt *)
+(* HOL4 ml_translatorScript.sml:2254-2258: HOL4 computes this statement *)
+(* Eval_char_gt *)
+let eval_char_gt = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (CHAR
+  (c1:char)) ==> ml_translator_Eval env (x2:ast_exp) (CHAR (c2:char)) ==>
+  ml_translator_Eval env (ast_App (ast_Test (ast_Compare ast_Lt) ast_CharT)
+  [x2; x1]) (BOOL (char_gt c1 c2))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_translatorScript.sml:2260-2264: a theorem that HOL4 states as the
-   value of an ML expression: Eval_char_ge *)
+(* HOL4 ml_translatorScript.sml:2260-2264: HOL4 computes this statement *)
+(* Eval_char_ge *)
+let eval_char_ge = prove
+ (`ml_translator_Eval (env:semanticPrimitives_v sem_env) (x1:ast_exp) (CHAR
+  (c1:char)) ==> ml_translator_Eval env (x2:ast_exp) (CHAR (c2:char)) ==>
+  ml_translator_Eval env (ast_App (ast_Test (ast_Compare ast_Leq) ast_CharT)
+  [x2; x1]) (BOOL (char_ge c1 c2))`,
+  CHEAT_TAC);;
 
 (* Eval_char_eq *)
 let eval_char_eq = prove
@@ -2115,7 +2199,7 @@ let no_change_refs_def,no_change_refs_ind = define_guess
    | ast_App oper es -> ((match oper with
            ast_Opassign -> F
          | ast_Opapp -> F
-         | ml_translator_Eval -> F
+         | ast_Eval -> F
          | ast_Opref -> F
          | ast_Aw8alloc -> F
          | ast_Aw8update -> F
@@ -2198,7 +2282,7 @@ let EQ_COND_INTRO = prove
   CHEAT_TAC);;
 
 let LIST_TYPE_And = prove
- (`LIST_TYPE (ast_And a P) = ml_translator_And (LIST_TYPE a) (ALL
+ (`LIST_TYPE (ml_translator_And a P) = ml_translator_And (LIST_TYPE a) (ALL
   (P:'a->bool))`,
   CHEAT_TAC);;
 

@@ -256,9 +256,9 @@ let type_name_check_subst_def,type_name_check_subst_ind = define_wf
           st_ex_ignore_bind (infer_guard (LENGTH tvs' = LENGTH ts) l
                      (mlstring_concat [(implode "Type constructor ");
                          id_to_string tc; (implode " given ");
-                              mlint_toString (&(LENGTH ts)); (implode
+                              num_to_str (&(LENGTH ts)); (implode
                                   " arguments, but expected ");
-                              mlint_toString (&(LENGTH tvs'))])) (
+                              num_to_str (&(LENGTH tvs'))])) (
           st_ex_return (typeSystem_type_subst (alist_to_fmap (ZIP tvs'
               ts')) t'))))) /\
    (type_name_check_subst_list l f tenvT fvs [] = st_ex_return []) /\
@@ -502,9 +502,9 @@ let infer_p_def,infer_p_ind = assume_definition_rec_clauses
                  st_ex_ignore_bind (infer_guard (LENGTH ts'' = LENGTH ts) l
                        (mlstring_concat [(implode "Constructor ");
                            id_to_string cn; (implode " given ");
-                              mlint_toString (&(LENGTH ts'')); (implode
+                              num_to_str (&(LENGTH ts'')); (implode
                                   " arguments, but expected ");
-                              mlint_toString (&(LENGTH ts))])) (st_ex_bind
+                              num_to_str (&(LENGTH ts))])) (st_ex_bind
                                   (add_constraints l ts'' (MAP
                                   (infer_type_subst (ZIP tvs' ts')) ts)) (\one.
                  st_ex_return (Infer_Tapp ts' tn,tenv)))))))) /\
@@ -676,8 +676,8 @@ let op_n_args_msg_def = new_definition
   `op_n_args_msg op n =
      let (ops,args) = op_to_string op in
      mlstring_concat [(implode "Primitive "); ops; (implode " given ");
-         mlint_toString (&n); (implode " arguments, but expects ");
-         mlint_toString (&args)]`;;
+         num_to_str (&n); (implode " arguments, but expects ");
+         num_to_str (&args)]`;;
 
 let constrain_op_def = new_definition
   `constrain_op l op ts s =
@@ -768,11 +768,133 @@ let constrain_op_def = new_definition
       | (ast_Test _ _,_) -> infer_failwith l ((implode "Type mismatch")) s
       | _ -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s`;;
 
-(* HOL4 inferScript.sml:796-797: a theorem that HOL4 states as the value of
-   an ML expression: constrain_op_case_def *)
+(* HOL4 inferScript.sml:796-797: HOL4 computes this statement *)
+(* [compute] *)
+let constrain_op_case_def = prove
+ (`!(l:loc_err_info) (op:ast_op) (ts:infer_t list) (s:infer_st). constrain_op
+  l op ts s = (let ((simple:bool),(op_arg_ts:infer_t
+  list),(op_ret_t:infer_t)) = op_simple_constraints op in (if simple then (if
+  ~(LENGTH ts = LENGTH op_arg_ts) then infer_failwith l (op_n_args_msg op
+  (LENGTH ts)) s else st_ex_bind (add_constraints l ts (MAP I op_arg_ts))
+  (\(one:1). st_ex_return op_ret_t) s) else (match (op,ts) with (v2,v3) ->
+  (match v2 with ast_Arith v15 v16 -> infer_failwith l (implode
+  "Type mismatch") s | ast_FromTo v17 v18 -> infer_failwith l (implode
+  "Type mismatch") s | ast_Shift v19 v20 v21 -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | ast_Equality -> (match v3 with [] ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t1 v29) -> (match
+  v29 with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t2
+  v33) -> (match v33 with [] -> st_ex_bind (add_constraint l t1 t2)
+  (\(one:1). st_ex_return (Infer_Tapp [] Tbool_num)) s | (CONS v36 v37) ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s))) | ast_Test v22 v23 ->
+  infer_failwith l (implode "Type mismatch") s | ast_Opapp -> (match v3 with
+  [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t1' v41) ->
+  (match v41 with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  (CONS t2' v45) -> (match v45 with [] -> st_ex_bind fresh_uvar
+  (\(uvar:infer_t). st_ex_bind (add_constraint l t1' (Infer_Tapp [t2'; uvar]
+  Tfn_num)) (\(one:1). st_ex_return uvar)) s | (CONS v48 v49) ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s))) | ast_Opassign ->
+  (match v3 with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  (CONS t1'' v53) -> (match v53 with [] -> infer_failwith l (op_n_args_msg op
+  (LENGTH ts)) s | (CONS t2'' v57) -> (match v57 with [] -> st_ex_bind
+  (add_constraint l t1'' (Infer_Tapp [t2''] Tref_num)) (\(one:1).
+  st_ex_return (Infer_Tapp [] Ttup_num)) s | (CONS v60 v61) -> infer_failwith
+  l (op_n_args_msg op (LENGTH ts)) s))) | ast_Opref -> (match v3 with [] ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t v65) -> (match
+  v65 with [] -> st_ex_return (Infer_Tapp [t] Tref_num) s | (CONS v68 v69) ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s)) | ast_Opderef -> (match
+  v3 with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t'
+  v73) -> (match v73 with [] -> st_ex_bind fresh_uvar (\(uvar:infer_t).
+  st_ex_bind (add_constraint l t' (Infer_Tapp [uvar] Tref_num)) (\(one:1).
+  st_ex_return uvar)) s | (CONS v76 v77) -> infer_failwith l (op_n_args_msg
+  op (LENGTH ts)) s)) | ast_Aw8alloc -> infer_failwith l (op_n_args_msg op
+  (LENGTH ts)) s | ast_Aw8sub -> infer_failwith l (op_n_args_msg op (LENGTH
+  ts)) s | ast_Aw8length -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s
+  | ast_Aw8update -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  ast_CopyStrStr -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  ast_CopyStrAw8 -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  ast_CopyAw8Str -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  ast_CopyAw8Aw8 -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  ast_XorAw8Str_unsafe -> infer_failwith l (implode
+  "Unsafe ops do not have a type") s | ast_Implode -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | ast_Explode -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | ast_Strsub -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | ast_Strlen -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | ast_Strcat -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | ast_VfromList -> (match v3 with [] ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t'' v81) ->
+  (match v81 with [] -> st_ex_bind fresh_uvar (\(uvar:infer_t). st_ex_bind
+  (add_constraint l t'' (Infer_Tapp [uvar] Tlist_num)) (\(one:1).
+  st_ex_return (Infer_Tapp [uvar] Tvector_num))) s | (CONS v84 v85) ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s)) | ast_Vsub -> (match v3
+  with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t16
+  v89) -> (match v89 with [] -> infer_failwith l (op_n_args_msg op (LENGTH
+  ts)) s | (CONS t25 v93) -> (match v93 with [] -> st_ex_bind fresh_uvar
+  (\(uvar:infer_t). st_ex_bind (add_constraint l t16 (Infer_Tapp [uvar]
+  Tvector_num)) (\(one:1). st_ex_bind (add_constraint l t25 (Infer_Tapp []
+  Tint_num)) (\(():1). st_ex_return uvar))) s | (CONS v96 v97) ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s))) | ast_Vlength ->
+  (match v3 with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  (CONS t5 v101) -> (match v101 with [] -> st_ex_bind fresh_uvar
+  (\(uvar:infer_t). st_ex_bind (add_constraint l t5 (Infer_Tapp [uvar]
+  Tvector_num)) (\(one:1). st_ex_return (Infer_Tapp [] Tint_num))) s | (CONS
+  v104 v105) -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s)) |
+  ast_Aalloc -> (match v3 with [] -> infer_failwith l (op_n_args_msg op
+  (LENGTH ts)) s | (CONS t15 v109) -> (match v109 with [] -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | (CONS t24 v113) -> (match v113 with []
+  -> st_ex_bind (add_constraint l t15 (Infer_Tapp [] Tint_num)) (\(one:1).
+  st_ex_return (Infer_Tapp [t24] Tarray_num)) s | (CONS v116 v117) ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s))) | ast_AallocEmpty ->
+  (match v3 with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  (CONS t14 v121) -> (match v121 with [] -> st_ex_bind fresh_uvar
+  (\(uvar:infer_t). st_ex_bind (add_constraint l t14 (Infer_Tapp []
+  Ttup_num)) (\(one:1). st_ex_return (Infer_Tapp [uvar] Tarray_num))) s |
+  (CONS v124 v125) -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s)) |
+  ast_AallocFixed -> infer_failwith l (implode
+  "Unsafe ops do not have a type") s | ast_Asub -> (match v3 with [] ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t13 v129) ->
+  (match v129 with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  (CONS t23 v133) -> (match v133 with [] -> st_ex_bind fresh_uvar
+  (\(uvar:infer_t). st_ex_bind (add_constraint l t13 (Infer_Tapp [uvar]
+  Tarray_num)) (\(one:1). st_ex_bind (add_constraint l t23 (Infer_Tapp []
+  Tint_num)) (\(():1). st_ex_return uvar))) s | (CONS v136 v137) ->
+  infer_failwith l (op_n_args_msg op (LENGTH ts)) s))) | ast_Alength ->
+  (match v3 with [] -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s |
+  (CONS t4 v141) -> (match v141 with [] -> st_ex_bind fresh_uvar
+  (\(uvar:infer_t). st_ex_bind (add_constraint l t4 (Infer_Tapp [uvar]
+  Tarray_num)) (\(one:1). st_ex_return (Infer_Tapp [] Tint_num))) s | (CONS
+  v144 v145) -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s)) |
+  ast_Aupdate -> (match v3 with [] -> infer_failwith l (op_n_args_msg op
+  (LENGTH ts)) s | (CONS t12 v149) -> (match v149 with [] -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | (CONS t22 v153) -> (match v153 with []
+  -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s | (CONS t3 v157) ->
+  (match v157 with [] -> st_ex_bind (add_constraint l t12 (Infer_Tapp [t3]
+  Tarray_num)) (\(one:1). st_ex_bind (add_constraint l t22 (Infer_Tapp []
+  Tint_num)) (\(():1). st_ex_return (Infer_Tapp [] Ttup_num))) s | (CONS v160
+  v161) -> infer_failwith l (op_n_args_msg op (LENGTH ts)) s)))) |
+  ast_Vsub_unsafe -> infer_failwith l (implode
+  "Unsafe ops do not have a type") s | ast_Asub_unsafe -> infer_failwith l
+  (implode "Unsafe ops do not have a type") s | ast_Aupdate_unsafe ->
+  infer_failwith l (implode "Unsafe ops do not have a type") s |
+  ast_Aw8sub_unsafe -> infer_failwith l (implode
+  "Unsafe ops do not have a type") s | ast_Aw8update_unsafe -> infer_failwith
+  l (implode "Unsafe ops do not have a type") s | ast_ThunkOp v24 ->
+  infer_failwith l (implode "Thunk ops do not have a type") s |
+  ast_ListAppend -> (match v3 with [] -> infer_failwith l (op_n_args_msg op
+  (LENGTH ts)) s | (CONS t11 v165) -> (match v165 with [] -> infer_failwith l
+  (op_n_args_msg op (LENGTH ts)) s | (CONS t21 v169) -> (match v169 with []
+  -> st_ex_bind fresh_uvar (\(uvar:infer_t). st_ex_bind (add_constraint l t11
+  (Infer_Tapp [uvar] Tlist_num)) (\(one:1). st_ex_bind (add_constraint l t21
+  (Infer_Tapp [uvar] Tlist_num)) (\(():1). st_ex_return (Infer_Tapp [uvar]
+  Tlist_num)))) s | (CONS v172 v173) -> infer_failwith l (op_n_args_msg op
+  (LENGTH ts)) s))) | ast_ConfigGC -> infer_failwith l (op_n_args_msg op
+  (LENGTH ts)) s | ast_FFI v25 -> infer_failwith l (op_n_args_msg op (LENGTH
+  ts)) s | ast_Eval -> infer_failwith l (implode
+  "Unsafe ops do not have a type") s | ast_Env_id -> infer_failwith l
+  (implode "Unsafe ops do not have a type") s))))`,
+  CHEAT_TAC);;
 
-(* HOL4 inferScript.sml:799-800: a theorem that HOL4 states as the value of
-   an ML expression: constrain_op_expand *)
+let constrain_op_expand =
+  SIMP_RULE [st_ex_bind_def; st_ex_return_def] constrain_op_case_def;;
 
 let st_ex_bind_failure = prove
  (`st_ex_bind f g s = (M_failure r,s') <=>
@@ -868,9 +990,9 @@ let infer_e_def,infer_e_ind = assume_definition_rec_clauses
                  st_ex_ignore_bind (infer_guard (LENGTH ts'' = LENGTH ts) l
                        (mlstring_concat [(implode "Constructor ");
                            id_to_string cn; (implode " given ");
-                              mlint_toString (&(LENGTH ts'')); (implode
+                              num_to_str (&(LENGTH ts'')); (implode
                                   " arguments, but expected ");
-                              mlint_toString (&(LENGTH ts))])) (st_ex_bind
+                              num_to_str (&(LENGTH ts))])) (st_ex_bind
                                   (add_constraints l ts'' (MAP
                                   (infer_type_subst (ZIP tvs' ts')) ts)) (\one.
                 st_ex_return (Infer_Tapp ts' tn)))))))) /\
@@ -1091,11 +1213,11 @@ let infertype_prog_def = new_definition
 
 let infertype_prog_inc_def = new_definition
   `infertype_prog_inc (ienv,next_id) prog =
-   (match infer_ds ienv prog (init_infer_state (mk_infer_st ARB ARB
-     next_id)) with
+   match infer_ds ienv prog (init_infer_state (mk_infer_st ARB ARB next_id))
+     with
      (M_success new_ienv,st) ->
      (M_success (extend_dec_ienv new_ienv ienv,infer_st_next_id st))
-   | (M_failure x,_) -> M_failure x)`;;
+   | (M_failure x,_) -> M_failure x`;;
 
 let infer_init_config_def = new_definition
   `(infer_init_config:inf_env) =

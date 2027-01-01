@@ -216,8 +216,12 @@ let REPLICATE_APPEND_DECOMPOSE = prove
      LENGTH b = n`,
   CHEAT_TAC);;
 
-(* HOL4 cfLetAutoScript.sml:340-341: a theorem that HOL4 states as the value
-   of an ML expression: REPLICATE_APPEND_DECOMPOSE_SYM *)
+(* HOL4 cfLetAutoScript.sml:340-341: HOL4 computes this statement *)
+let REPLICATE_APPEND_DECOMPOSE_SYM = prove
+ (`REPLICATE (n:num) (x:'a) = APPEND (a:'a list) (b:'a list) <=> a =
+  REPLICATE (LENGTH a) x /\ b = REPLICATE (LENGTH b) x /\ LENGTH a + LENGTH b
+  = n`,
+  CHEAT_TAC);;
 
 let REPLICATE_PLUS_ONE = prove
  (`REPLICATE (n + 1) x = CONS x (REPLICATE n x)`,

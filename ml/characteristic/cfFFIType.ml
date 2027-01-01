@@ -2,7 +2,7 @@
 (*  cfFFIType: ported from HOL4's
     characteristic/cfFFITypeScript.sml
     A definition theory, with 9 definitions, 2 datatypes and 16
-    theorems.  Needed by 83 files of the port.  *)
+    theorems.  Needed by 86 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -114,7 +114,7 @@ add_simp cons_11;;
 
 (* List_11 *)
 let list_11 = prove
- (`!xs ys. misc_List xs = misc_List ys <=> xs = ys`,
+ (`!xs ys. cfFFIType_List xs = cfFFIType_List ys <=> xs = ys`,
   CHEAT_TAC);;
 add_simp list_11;;
 
@@ -138,8 +138,23 @@ add_simp inner_11;;
 
 (* distinctness *)
 
-(* HOL4 cfFFITypeScript.sml:162-167: a theorem that HOL4 states as the value
-   of an ML expression: ffi_distinct *)
+(* HOL4 cfFFITypeScript.sml:162-167: HOL4 computes this statement *)
+let ffi_distinct = prove
+ (`!(y:ffi) (x:ffi) (s:mlstring) (n:num) (ll:num llist) (l:ffi list)
+  (i:ffi_inner) (f:ffi_inner->ffi). ~(cfFFIType_Num n = cfFFIType_Str s)
+  /\ ~(cfFFIType_Num n = cfFFIType_Cons x y) /\ ~(cfFFIType_Num n =
+  cfFFIType_List l) /\ ~(cfFFIType_Num n = Stream ll) /\ ~(cfFFIType_Num n =
+  cfFFIType_Fun f) /\ ~(cfFFIType_Num n = Inner i) /\ ~(cfFFIType_Str s =
+  cfFFIType_Cons x y) /\ ~(cfFFIType_Str s = cfFFIType_List l)
+  /\ ~(cfFFIType_Str s = Stream ll) /\ ~(cfFFIType_Str s = cfFFIType_Fun f)
+  /\ ~(cfFFIType_Str s = Inner i) /\ ~(cfFFIType_Cons x y = cfFFIType_List l)
+  /\ ~(cfFFIType_Cons x y = Stream ll) /\ ~(cfFFIType_Cons x y =
+  cfFFIType_Fun f) /\ ~(cfFFIType_Cons x y = Inner i) /\ ~(cfFFIType_List l =
+  Stream ll) /\ ~(cfFFIType_List l = cfFFIType_Fun f) /\ ~(cfFFIType_List l =
+  Inner i) /\ ~(Stream ll = cfFFIType_Fun f) /\ ~(Stream ll = Inner i)
+  /\ ~(cfFFIType_Fun f = Inner i)`,
+  CHEAT_TAC);;
+add_simp ffi_distinct;;
 
 (* destructors *)
 (* [local] *)
