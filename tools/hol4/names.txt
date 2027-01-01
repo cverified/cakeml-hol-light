@@ -20171,6 +20171,12 @@ mlstring	collate	collate	mlstring
 mlstring	collate_aux	Equal	ternaryComparisons$EQUAL
 mlstring	collate_aux_compute	Equal	ternaryComparisons$EQUAL
 mlstring	collate_aux_def	Equal	ternaryComparisons$EQUAL
+mlstring	collate_aux_equal_thm	Equal	ternaryComparisons$EQUAL
+mlstring	collate_aux_equal_thm	collate	mllist
+mlstring	collate_aux_greater_thm	Greater	ternaryComparisons$GREATER
+mlstring	collate_aux_greater_thm	collate	mllist
+mlstring	collate_aux_less_thm	Less	ternaryComparisons$LESS
+mlstring	collate_aux_less_thm	collate	mllist
 mlstring	collate_def	Equal	ternaryComparisons$EQUAL
 mlstring	collate_def	Greater	ternaryComparisons$GREATER
 mlstring	collate_def	Less	ternaryComparisons$LESS
@@ -20183,6 +20189,11 @@ mlstring	compare_aux	Greater	ternaryComparisons$GREATER
 mlstring	compare_aux	Less	ternaryComparisons$LESS
 mlstring	compare_aux_def	Greater	ternaryComparisons$GREATER
 mlstring	compare_aux_def	Less	ternaryComparisons$LESS
+mlstring	compare_aux_equal	Equal	ternaryComparisons$EQUAL
+mlstring	compare_aux_refl	Equal	ternaryComparisons$EQUAL
+mlstring	compare_aux_spec	Greater	ternaryComparisons$GREATER
+mlstring	compare_aux_spec	Less	ternaryComparisons$LESS
+mlstring	compare_aux_sym	flip_ord	ternaryComparisons$invert_comparison
 mlstring	compare_def	Equal	ternaryComparisons$EQUAL
 mlstring	compare_def	Greater	ternaryComparisons$GREATER
 mlstring	compare_def	Less	ternaryComparisons$LESS
@@ -20214,6 +20225,7 @@ mlstring	extract_def	strlit	mlstring$implode
 mlstring	fields_aux	strlit	mlstring$implode
 mlstring	fields_aux_compute	strlit	mlstring$implode
 mlstring	fields_aux_def	strlit	mlstring$implode
+mlstring	fields_aux_filter	strlit	mlstring$implode
 mlstring	fields_filter	strlit	mlstring$implode
 mlstring	good_cmp_compare	compare	mlstring
 mlstring	implode_BIJ	strlit	mlstring$implode
@@ -20221,6 +20233,7 @@ mlstring	implode_STRCAT	strlit	mlstring$implode
 mlstring	implode_explode	strlit	mlstring$implode
 mlstring	isStringThere_SEG	strlit	mlstring$implode
 mlstring	isSubstring_SEG	strlit	mlstring$implode
+mlstring	isprefix_thm_aux	strlit	mlstring$implode
 mlstring	make_app_list_ann	Append	misc
 mlstring	make_app_list_ann	List	misc
 mlstring	make_app_list_ann_def	Append	misc
@@ -20261,6 +20274,9 @@ mlstring	splitl_SPLITL	strlit	mlstring$implode
 mlstring	splitl_aux	extract	mlstring
 mlstring	splitl_aux_SPLITP	strlit	mlstring$implode
 mlstring	splitl_aux_def	extract	mlstring
+mlstring	str_app_list_opt_test	Append	misc
+mlstring	str_app_list_opt_test	List	misc
+mlstring	str_app_list_opt_test	strlit	mlstring$implode
 mlstring	strcat_nil	strlit	mlstring$implode
 mlstring	strcat_thm	strlit	mlstring$implode
 mlstring	strlen	strlit	mlstring$implode
@@ -20281,6 +20297,7 @@ mlstring	tokens_append	toString	mlstring$chr_to_str
 mlstring	tokens_aux	strlit	mlstring$implode
 mlstring	tokens_aux_compute	strlit	mlstring$implode
 mlstring	tokens_aux_def	strlit	mlstring$implode
+mlstring	tokens_aux_filter	strlit	mlstring$implode
 mlstring	tokens_filter	strlit	mlstring$implode
 mlstring	translate	strlit	mlstring$implode
 mlstring	translate_def	strlit	mlstring$implode

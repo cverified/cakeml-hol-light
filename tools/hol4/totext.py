@@ -12,6 +12,8 @@
 import glob, os, re, sys
 
 C = os.path.dirname(os.path.abspath(__file__)) + '/../../'
+# a local theorem, as the preamble of the reference build saves it
+LOC = re.compile(r'^zzlocal_\d+_')
 TOK = re.compile(r'\(|\)|"(?:[^"\\]|\\\d\d\d)*"|[^\s()"]+')
 
 
@@ -274,7 +276,7 @@ def dump(thy):
   out = {}
   for l in open(C + 'tmp/hol4/%s.txt' % thy, encoding='ascii'):
     _, n, k, t = l.rstrip('\n').split('\t', 3)
-    if k != 'type': out[n] = t
+    if k != 'type': out[LOC.sub('', n)] = t
   return out
 
 

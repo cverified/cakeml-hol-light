@@ -20,6 +20,7 @@ C = T + '../../'
 CON = re.compile(r'\(C (\S+) "((?:[^"\\]|\\\d\d\d)*)"')
 VAR = re.compile(r'\(V "((?:[^"\\]|\\\d\d\d)*)"')
 REC = re.compile(r'recordtype\.(\w+)\.seldef\.(.*)$')
+LOC = re.compile(r'^zzlocal_\d+_')
 SUF = re.compile(r'_(rules|cases|strongind|ind|def)$')
 
 
@@ -51,8 +52,16 @@ def main():
   rows = []
   cons = {}          # (theory, type) -> its constructors
   for f in glob.glob(C + 'tmp/hol4/*.txt'):
-    for l in open(f, encoding='ascii'):
-      thy, n, k, t = l.rstrip('\n').split('\t', 3)
+    lines = [l.rstrip('\n').split('\t', 3)
+             for l in open(f, encoding='ascii')]
+    # a local theorem is there as zzlocal_<k>_<name> (the preamble of
+    # the reference build); of a name that a source has twice it is
+    # not plain which block is meant
+    many = collections.Counter(LOC.sub('', x[1]) for x in lines
+                               if x[2] != 'type')
+    for thy, n, k, t in lines:
+      n = LOC.sub('', n)
+      if k != 'type' and many[n] > 1: continue
       if k == 'type':
         cons[thy, n] = re.findall(r'\(K (\S+) "([^"]*)"\)', t)
         continue
