@@ -9,8 +9,12 @@
   Prove perms theorems for kernel functions
  *)
 
-needs "basis/MapProg.ml";;
-needs "basis/RatProg.ml";;
+needs "basis/CharProg.ml";;
+needs "basis/IntProg.ml";;
+needs "basis/ListProg.ml";;
+needs "basis/SexpProg.ml";;
+needs "basis/StringProg.ml";;
+needs "basis/Word8Prog.ml";;
 needs "candle/prover/ast_extras.ml";;
 needs "candle/prover/candle_kernelProg.ml";;
 needs "candle/prover/candle_kernel_vals.ml";;
@@ -25,6 +29,7 @@ needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/namespaceProps.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
+needs "translator/std_prelude.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "candle_kernel_perms"
@@ -69,7 +74,7 @@ let perms_ok_length_v = prove
 add_simp perms_ok_length_v;;
 
 let perms_ok_map_1_v = prove
- (`perms_ok ps map_1_v`,
+ (`perms_ok ps ListProg_map_1_v`,
   CHEAT_TAC);;
 add_simp perms_ok_map_1_v;;
 
@@ -149,7 +154,7 @@ let perms_ok_string_le_v = prove
 add_simp perms_ok_string_le_v;;
 
 let perms_ok_mmap_1_v = prove
- (`perms_ok ps map_1_v`,
+ (`perms_ok ps ml_hol_kernel_funsProg_map_1_v`,
   CHEAT_TAC);;
 add_simp perms_ok_mmap_1_v;;
 
@@ -274,12 +279,12 @@ let perms_ok_itlist_v = prove
 add_simp perms_ok_itlist_v;;
 
 let perms_ok_insert_1_v = prove
- (`perms_ok ps insert_1_v`,
+ (`perms_ok ps ml_hol_kernel_funsProg_insert_1_v`,
   CHEAT_TAC);;
 add_simp perms_ok_insert_1_v;;
 
 let perms_ok_union_1_v = prove
- (`perms_ok ps union_1_v`,
+ (`perms_ok ps ml_hol_kernel_funsProg_union_1_v`,
   CHEAT_TAC);;
 add_simp perms_ok_union_1_v;;
 
@@ -584,7 +589,7 @@ let perms_ok_int_to_string_v = prove
 add_simp perms_ok_int_to_string_v;;
 
 let perms_ok_tostring_v = prove
- (`perms_ok ps tostring_v`,
+ (`perms_ok ps IntProg_tostring_v`,
   CHEAT_TAC);;
 add_simp perms_ok_tostring_v;;
 

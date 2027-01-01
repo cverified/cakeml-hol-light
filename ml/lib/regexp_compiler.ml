@@ -2,7 +2,7 @@
 (*  regexp_compiler: ported from HOL4's
     examples/formal-languages/regular/regexp_compilerScript.sml
     A HOL4 library theory, of which the port has the definitions
-    that CakeML needs.  Needed by 11 files of the port.  *)
+    that CakeML needs.  Needed by 12 files of the port.  *)
 (* ======================================================== *)
 
 needs "lib/balanced_map.ml";;

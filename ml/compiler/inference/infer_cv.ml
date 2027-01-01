@@ -10,8 +10,10 @@
 *)
 
 needs "basis/pure/basis_cv.ml";;
+needs "basis/pure/mlstring.ml";;
 needs "compiler/inference/infer.ml";;
 needs "compiler/inference/inferProps.ml";;
+needs "compiler/inference/infer_t.ml";;
 needs "compiler/inference/unify.ml";;
 needs "compiler/inference/unify_cv.ml";;
 needs "misc/misc.ml";;
@@ -35,6 +37,13 @@ let _ = cake_theory "infer_cv"
 (* HOL4 infer_cvScript.sml:25: ML code, not ported *)
 
 (* HOL4 infer_cvScript.sml:27-29: ML code, not ported *)
+
+(* n_fresh_uvar_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let n_fresh_uvar_pre_def = new_specification ["n_fresh_uvar_pre"] (prove
+ (`?(n_fresh_uvar_pre':num->infer_st->bool). !(a0:num) (a1:infer_st).
+  n_fresh_uvar_pre' a0 a1`,
+  CHEAT_TAC));;
 
 (* [cv_pre,local] *)
 let n_fresh_uvar_pre = prove
@@ -63,6 +72,13 @@ let map_t_walkstar_thm = prove
 
 (* HOL4 infer_cvScript.sml:61: ML code, not ported *)
 
+(* get_tyname_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let get_tyname_pre_def = new_specification ["get_tyname_pre"] (prove
+ (`?(get_tyname_pre':num->(mlstring,mlstring,'a#t)namespace->bool). !(a0:num)
+  (a1:(mlstring,mlstring,'a#t)namespace). get_tyname_pre' a0 a1`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let get_tyname_pre = prove
  (`!a0 a1. get_tyname_pre a0 a1`,
@@ -71,6 +87,12 @@ let get_tyname_pre = prove
 (* HOL4 infer_cvScript.sml:70: ML code, not ported *)
 
 (* HOL4 infer_cvScript.sml:72: ML code, not ported *)
+
+(* ty_var_name_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let ty_var_name_pre_def = new_specification ["ty_var_name_pre"] (prove
+ (`?(ty_var_name_pre':num->bool). !(a0:num). ty_var_name_pre' a0`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let ty_var_name_pre = prove
@@ -96,6 +118,15 @@ let add_constraints_pre_eq = prove
 (* HOL4 infer_cvScript.sml:107-108: ML code, not ported *)
 
 (* HOL4 infer_cvScript.sml:110: ML code, not ported *)
+
+(* infer_deBruijn_subst_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let infer_deBruijn_subst_pre_def = new_specification
+  ["infer_deBruijn_subst_pre"] (prove
+ (`?(infer_deBruijn_subst_pre':infer_t list->infer_t->bool). (!(a1:infer_t)
+  (a0:infer_t list). infer_deBruijn_subst_pre' a0 a1) /\ (!(a3:infer_t list)
+  (a2:infer_t list). infer_deBruijn_subst_list_pre a2 a3)`,
+  CHEAT_TAC));;
 
 (* [cv_pre,local] *)
 let infer_deBruijn_subst_pre = prove
@@ -125,6 +156,19 @@ let type_subst_alist_to_fmap = prove
 
 (* HOL4 infer_cvScript.sml:152-154: ML code, not ported *)
 
+(* type_name_check_sub_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let type_name_check_sub_pre_def = new_specification
+  ["type_name_check_sub_pre"] (prove
+ (`?(type_name_check_sub_pre':loc_err_info->(mlstring,mlstring,mlstring
+  list#t)namespace->mlstring list->ast_t->'a->bool). (!(t1:ast_t)
+  (a0:loc_err_info) (a1:(mlstring,mlstring,mlstring list#t)namespace)
+  (a2:mlstring list) (a4:'a). type_name_check_sub_pre' a0 a1 a2 t1 a4)
+  /\ (!(t:ast_t list) (a5:loc_err_info) (a6:(mlstring,mlstring,mlstring
+  list#t)namespace) (a7:mlstring list) (a9:'a). type_name_check_sub_list_pre
+  a5 a6 a7 t a9)`,
+  CHEAT_TAC));;
+
 (* [local,cv_pre] *)
 let type_name_check_sub_pre = prove
  (`(!t a0 a1 a2 (a4:'a). type_name_check_sub_pre a0 a1 a2 t a4) /\
@@ -133,12 +177,33 @@ let type_name_check_sub_pre = prove
 
 (* HOL4 infer_cvScript.sml:164: ML code, not ported *)
 
+(* check_ctor_types_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let check_ctor_types_pre_def = new_specification
+  ["check_ctor_types_pre"] (prove
+ (`?(check_ctor_types_pre':loc_err_info->(mlstring,mlstring,mlstring
+  list#t)namespace->mlstring list->(mlstring#ast_t list) list->'a->bool).
+  !(a0:loc_err_info) (a1:(mlstring,mlstring,mlstring list#t)namespace)
+  (a2:mlstring list) (a3:(mlstring#ast_t list) list) (a4:'a).
+  check_ctor_types_pre' a0 a1 a2 a3 a4`,
+  CHEAT_TAC));;
+
 (* [local,cv_pre] *)
 let check_ctor_types_pre = prove
  (`!a0 a1 a2 a3 a4. check_ctor_types_pre a0 a1 a2 a3 a4`,
   CHEAT_TAC);;
 
 (* HOL4 infer_cvScript.sml:172: ML code, not ported *)
+
+(* check_ctors_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let check_ctors_pre_def = new_specification ["check_ctors_pre"] (prove
+ (`?(check_ctors_pre':loc_err_info->(mlstring,mlstring,mlstring
+  list#t)namespace->(mlstring list#mlstring#(mlstring#ast_t list) list)
+  list->'a->bool). !(a0:loc_err_info) (a1:(mlstring,mlstring,mlstring
+  list#t)namespace) (a2:(mlstring list#mlstring#(mlstring#ast_t list) list)
+  list) (a3:'a). check_ctors_pre' a0 a1 a2 a3`,
+  CHEAT_TAC));;
 
 (* [local,cv_pre] *)
 let check_ctors_pre = prove
@@ -203,6 +268,15 @@ let type_name_subst_1_eq = prove
   CHEAT_TAC);;
 
 (* HOL4 infer_cvScript.sml:254-255: ML code, not ported *)
+
+(* build_ctor_tenv_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let build_ctor_tenv_pre_def = new_specification ["build_ctor_tenv_pre"] (prove
+ (`?(build_ctor_tenv_pre':(mlstring,mlstring,mlstring
+  list#t)namespace->('a#'b#('c#ast_t list) list) list->'d list->bool).
+  !(a0:(mlstring,mlstring,mlstring list#t)namespace) (a1:('a#'b#('c#ast_t
+  list) list) list) (a2:'d list). build_ctor_tenv_pre' a0 a1 a2`,
+  CHEAT_TAC));;
 
 (* [cv_pre,local] *)
 let build_ctor_tenv_pre = prove

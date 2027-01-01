@@ -2,7 +2,7 @@
 (*  MapProg: ported from HOL4's
     basis/MapProgScript.sml
     A definition theory, with 1 definition and 10 theorems.  Needed
-    by 6 files of the port.  *)
+    by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -234,7 +234,7 @@ let lookup_1_v_0_def = new_specification ["lookup_1_v_0"] (prove
 
 (* union_1_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let union_1_v_def = new_specification ["union_1_v"] (prove
+let union_1_v_def = new_specification ["MapProg_union_1_v"] (prove
  (`?(union_1_v':semanticPrimitives_v). T`,
   CHEAT_TAC));;
 
@@ -246,7 +246,7 @@ let delete_1_v_0_def = new_specification ["delete_1_v_0"] (prove
 
 (* insert_1_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let insert_1_v_def = new_specification ["insert_1_v"] (prove
+let insert_1_v_def = new_specification ["MapProg_insert_1_v"] (prove
  (`?(insert_1_v':semanticPrimitives_v). T`,
   CHEAT_TAC));;
 
@@ -255,9 +255,9 @@ let mlmap_op_v_thms = prove
  (`Arrow (MAP_TYPE (b:'b->semanticPrimitives_v->bool)
   (a:'a->semanticPrimitives_v->bool)) (Arrow b (OPTION_TYPE a)) mlmap_lookup
   lookup_1_v_0 /\ Arrow (MAP_TYPE a b) (Arrow (MAP_TYPE a b) (MAP_TYPE a b))
-  mlmap_union union_1_v /\ Arrow (MAP_TYPE a b) (Arrow a (MAP_TYPE a b))
-  mlmap_delete delete_1_v_0 /\ Arrow (MAP_TYPE a b) (Arrow a (Arrow b
-  (MAP_TYPE a b))) mlmap_insert insert_1_v`,
+  mlmap_union MapProg_union_1_v /\ Arrow (MAP_TYPE a b) (Arrow a (MAP_TYPE a
+  b)) mlmap_delete delete_1_v_0 /\ Arrow (MAP_TYPE a b) (Arrow a (Arrow b
+  (MAP_TYPE a b))) mlmap_insert MapProg_insert_1_v`,
   CHEAT_TAC);;
 
 (* ratio_refs, which another file uses, is made by ML code of the source;

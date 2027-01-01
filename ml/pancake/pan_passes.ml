@@ -198,15 +198,15 @@ let pan_exp_to_display_def,pan_exp_to_display_ind = define_guess_clauses
     (pan_exp_to_display (pan_Op b xs) = insert_es (asm_binop_to_display b)
     (MAP pan_exp_to_display xs)) /\
     (pan_exp_to_display (pan_Panop p xs) = match p with pan_Mul ->
-    display_Item NONE (implode "Mul") (MAP pan_exp_to_display xs)) /\
+    display_Item NONE (implode "Mul") (MAP pan_exp_to_display xs))`;
+   `(pan_exp_to_display (pan_RField n e) = display_Item NONE (implode
+    "RawField") [num_to_display n; pan_exp_to_display e]) /\
     (pan_exp_to_display (pan_NField f e) =
       // #!TEST
       display_Item NONE (implode "NamedField") [display_String f;
           pan_exp_to_display e]) /\
     (pan_exp_to_display (pan_Shift sh e e') = insert_es (shift_to_display
-    sh) [pan_exp_to_display e; pan_exp_to_display e'])`;
-   `pan_exp_to_display (pan_RField n e) = display_Item NONE (implode
-    "RawField") [num_to_display n; pan_exp_to_display e]`];;
+    sh) [pan_exp_to_display e; pan_exp_to_display e'])`];;
 
 let dest_annot_def = new_definition
   `dest_annot x1 =
@@ -304,7 +304,10 @@ let pan_prog_to_display_def,pan_prog_to_display_ind = define_guess_clauses
     (pan_prog_to_display pan_Break = empty_item (implode "break")) /\
     (pan_prog_to_display pan_Continue = empty_item (implode "continue")) /\
     (pan_prog_to_display (pan_Return e) =
-         display_Item NONE (implode "return") [pan_exp_to_display e]) /\
+         display_Item NONE (implode "return") [pan_exp_to_display e])`;
+   `(pan_prog_to_display (pan_Raise n e) =
+         display_Item NONE (implode "raise") [display_String n;
+             pan_exp_to_display e]) /\
     (pan_prog_to_display (pan_Seq prog1 prog2) =
          let xs = append (misc_Append (pan_seqs prog1) (pan_seqs prog2)) in
          separate_lines (implode "seq") (MAP pan_prog_to_display xs)) /\
@@ -338,10 +341,7 @@ let pan_prog_to_display_def,pan_prog_to_display_ind = define_guess_clauses
     (pan_prog_to_display_handler (SOME (v1,v2,p)) =
         display_Item NONE (implode "handler")
           [display_Tuple [display_String v1; display_String v2;
-              pan_prog_to_display p]])`;
-   `pan_prog_to_display (pan_Raise n e) =
-         display_Item NONE (implode "raise") [display_String n;
-             pan_exp_to_display e]`];;
+              pan_prog_to_display p]])`];;
 
 let pan_fun_to_display_def = new_definition
   `pan_fun_to_display decl =
@@ -658,17 +658,8 @@ let loop_prog_to_display_def,loop_prog_to_display_ind = define_guess_clauses
         [loop_prog_to_display ns prog]) /\
     (loop_prog_to_display ns (loop_Store exp n) = display_Tuple
         [display_String (implode "mem"); loop_exp_to_display exp;
-         display_String (implode ":="); num_to_display n]) /\
-    (loop_prog_to_display_handler ns NONE = empty_item (implode
-    "no_handler")) /\
-    (loop_prog_to_display_handler ns (SOME (n1,p1,p2,ms)) =
-        display_Item NONE (implode "handler")
-          [display_Tuple
-             [num_to_display n1;
-              loop_prog_to_display ns p1;
-              loop_prog_to_display ns p2;
-              num_set_to_display ms]])`;
-   `loop_prog_to_display ns (loop_Call a b c d) =
+         display_String (implode ":="); num_to_display n])`;
+   `(loop_prog_to_display ns (loop_Call a b c d) =
          match a with NONE -> display_Item NONE (implode "tail_call")
                      [(\f opt. match opt with NONE -> empty_item (implode
                          "none")
@@ -686,7 +677,16 @@ let loop_prog_to_display_def,loop_prog_to_display_ind = define_guess_clauses
                   (\n. display_String (attach_name ns (SOME n))) b;
                       (\f xs. display_Tuple (MAP f xs)) num_to_display c;
                       num_set_to_display ms;
-                      loop_prog_to_display_handler ns d]]`];;
+                      loop_prog_to_display_handler ns d]]) /\
+    (loop_prog_to_display_handler ns NONE = empty_item (implode
+    "no_handler")) /\
+    (loop_prog_to_display_handler ns (SOME (n1,p1,p2,ms)) =
+        display_Item NONE (implode "handler")
+          [display_Tuple
+             [num_to_display n1;
+              loop_prog_to_display ns p1;
+              loop_prog_to_display ns p2;
+              num_set_to_display ms]])`];;
 
 let loop_fun_to_display_def = new_definition
   `loop_fun_to_display names (n,args,body) =

@@ -107,7 +107,6 @@ TextIOProof map_w82c_takeUntilIncl_eq_takeUntilIncl_map_c2w8
 TextIOProof map_w82c_takeUntilIncl_eq_takeUntilIncl_map_c2w8_2
 TextIOProof open_option_SOME
 TextIOProof splitlines_at_nil
-to_data_cv compile_decs_alt_def
 unify apply_kclkont5
 unify coc_thm'
 unify cunifywl0

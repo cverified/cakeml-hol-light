@@ -2,7 +2,7 @@
 (*  pattern_semantics: ported from HOL4's
     compiler/backend/pattern_matching/pattern_semanticsScript.sml
     A definition theory, with 7 definitions, 5 datatypes and no
-    theorems.  Needed by 15 files of the port.  *)
+    theorems.  Needed by 16 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -72,7 +72,7 @@ let is_sibling_def = define_cases
   `(is_sibling x NONE = T) /\
    (is_sibling x (SOME l) = MEM x l)`;;
 
-(* the clauses in 4 quotations: pargs is (pat list) and (_)list; targs is
+(* the clauses in 5 quotations: pargs is (pat list) and (_)list; targs is
    (term list) and (_)list, which one quotation cannot typecheck *)
 let pattern_semantics_pmatch_def,pattern_semantics_pmatch_ind =
   assume_definition_rec_clauses
@@ -81,8 +81,17 @@ let pattern_semantics_pmatch_def,pattern_semantics_pmatch_ind =
     (pattern_semantics_pmatch refs (pattern_semantics_Lit l)
     (pattern_semantics_Litv l') =
          if ~(lit_same_type l l') then PTypeFailure else if l = l' then
-             PMatchSuccess else PMatchFailure) /\
-    (pattern_semantics_pmatch refs (pattern_semantics_Ref p)
+             PMatchSuccess else PMatchFailure)`;
+   `pattern_semantics_pmatch refs (pattern_semantics_Cons (SOME (tag,siblings))
+    pargs) (pattern_semantics_Term (SOME t) targs) =
+        if tag = t /\ LENGTH pargs = LENGTH targs then
+            pattern_semantics_pmatch_list refs pargs targs else if
+            is_sibling (t,LENGTH targs) siblings then PMatchFailure else
+            PTypeFailure`;
+   `pattern_semantics_pmatch refs (pattern_semantics_Cons NONE pargs)
+    (pattern_semantics_Term NONE targs) =
+        pattern_semantics_pmatch_list refs pargs targs`;
+   `(pattern_semantics_pmatch refs (pattern_semantics_Ref p)
     (pattern_semantics_RefPtr r) =
         match FLOOKUP refs r with NONE -> PTypeFailure
         | SOME v -> pattern_semantics_pmatch refs p v) /\
@@ -97,15 +106,6 @@ let pattern_semantics_pmatch_def,pattern_semantics_pmatch_ind =
     (pattern_semantics_pmatch_list refs [] [] = PMatchSuccess) /\
     (pattern_semantics_pmatch_list refs [] ts = PTypeFailure) /\
     (pattern_semantics_pmatch_list refs ps [] = PTypeFailure)`;
-   `pattern_semantics_pmatch refs (pattern_semantics_Cons (SOME (tag,siblings))
-    pargs) (pattern_semantics_Term (SOME t) targs) =
-        if tag = t /\ LENGTH pargs = LENGTH targs then
-            pattern_semantics_pmatch_list refs pargs targs else if
-            is_sibling (t,LENGTH targs) siblings then PMatchFailure else
-            PTypeFailure`;
-   `pattern_semantics_pmatch refs (pattern_semantics_Cons NONE pargs)
-    (pattern_semantics_Term NONE targs) =
-        pattern_semantics_pmatch_list refs pargs targs`;
    `pattern_semantics_pmatch_list refs (CONS p ps) (CONS t ts) =
         match pattern_semantics_pmatch refs p t with
           PMatchSuccess -> pattern_semantics_pmatch_list refs ps ts

@@ -16,28 +16,22 @@ needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi.ml";;
 needs "compiler/backend/bvi_tailrec.ml";;
 needs "compiler/backend/bvi_to_data.ml";;
+needs "compiler/backend/bvl.ml";;
 needs "compiler/backend/bvl_const.ml";;
-needs "compiler/backend/bvl_to_bvi.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_call.ml";;
 needs "compiler/backend/clos_known.ml";;
 needs "compiler/backend/clos_mti.ml";;
 needs "compiler/backend/clos_op.ml";;
-needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/cv_compute/backend_asm.ml";;
-needs "compiler/backend/data_live.ml";;
-needs "compiler/backend/data_to_word.ml";;
+needs "compiler/backend/dataLang.ml";;
 needs "compiler/backend/db_vars.ml";;
-needs "compiler/backend/displayLang.ml";;
 needs "compiler/backend/flatLang.ml";;
 needs "compiler/backend/flat_elim.ml";;
 needs "compiler/backend/flat_pattern.ml";;
 needs "compiler/backend/flat_to_clos.ml";;
-needs "compiler/backend/jsonLang.ml";;
 needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "compiler/backend/source_to_flat.ml";;
-needs "compiler/backend/wordLang.ml";;
-needs "compiler/backend/word_inst.ml";;
 needs "lib/cv_std.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/sptree.ml";;
@@ -45,7 +39,6 @@ needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/proofs/source_cv.ml";;
-needs "semantics/typeSystem.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "to_data_cv"
@@ -61,6 +54,14 @@ let to_data_cv_list_mem = MEM;;
 (* HOL4 to_data_cvScript.sml:16-19: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:21: ML code, not ported *)
+(* source_let_compile_decs_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let source_let_compile_decs_pre_def = new_specification
+  ["source_let_compile_decs_pre"] (prove
+ (`?(source_let_compile_decs_pre':dec list->bool). !(v:dec list).
+  source_let_compile_decs_pre' v`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let source_let_compile_decs_pre = prove
  (`!v. source_let_compile_decs_pre v`,
@@ -99,6 +100,22 @@ let compile_pat_alt_thm = prove
 (* HOL4 to_data_cvScript.sml:66: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:68-71: ML code, not ported *)
+
+(* source_to_flat_compile_exp_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let source_to_flat_compile_exp_pre_def = new_specification
+  ["source_to_flat_compile_exp_pre"] (prove
+ (`?(source_to_flat_compile_exp_pre':mlstring
+  list->source_to_flat_environment->ast_exp->bool). (!(t:mlstring list)
+  (env:source_to_flat_environment) (v3:ast_exp).
+  source_to_flat_compile_exp_pre' t env v3) /\ (!(t:mlstring list)
+  (env:source_to_flat_environment) (v2:ast_exp list).
+  source_to_flat_compile_exps_pre t env v2) /\ (!(t:mlstring list)
+  (env:source_to_flat_environment) (v1:(ast_pat#ast_exp) list).
+  source_to_flat_compile_pes_pre t env v1) /\ (!(t:mlstring list)
+  (env:source_to_flat_environment) (v:(mlstring#mlstring#ast_exp) list).
+  source_to_flat_compile_funs_pre t env v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre,local] *)
 let source_to_flat_compile_exp_pre = prove
@@ -152,94 +169,113 @@ let nsMap_alt_thm = prove
 
 (* HOL4 to_data_cvScript.sml:128-129: ML code, not ported *)
 
-(* the clauses in two quotations: ds is (dec list) and (_)list; funs is
-   ((varN # varN # exp) list) and (_#_)list; lds is (dec list) and (_)list,
-   which one quotation cannot typecheck *)
-let compile_decs_alt_def,compile_decs_alt_ind = define_guess_clauses
-  [`(compile_dec_alt (t:mlstring list) n next'' env envs''' (Dlet locs p e) =
-         match simple_dlet p e with SOME (pv,v) ->
-             (match nsLookup (sem_env_v env) v with SOME
-                 (source_to_flat_Glob t i) ->
-                     (n,next'',mk_sem_env (alist_to_ns
-                         [(pv,source_to_flat_Glob t i)]) nsEmpty,envs''',[])
-              | _ -> (n,next'',mk_sem_env nsEmpty nsEmpty,envs''',[]))
-         | NONE ->
-             let n' = n + 4 in
-             let xs = REVERSE (ast_pat_bindings p) in
-             let e' = source_to_flat_compile_exp (APPEND xs t) env e in
-             let l = LENGTH xs in
-             let n'' = n' + l in
-               (n'',(next_indices_vidx_fupd (K (next_indices_vidx next'' +
-                   l)) next''),
-                mk_sem_env (alist_to_ns (alloc_defs n' (next_indices_vidx
-                    next'') xs)) nsEmpty,
-                envs''',
-                [(flat_Mat backend_common_None e'
-                  [(compile_pat env p,make_varls 0 data_to_word_None
-                      (next_indices_vidx next'') xs)])])) /\
-    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dletrec locs funs)
-    =
-         let fun_names = MAP FST funs in
-         let new_env = nsBindList (MAP (\x. (x,source_to_flat_Local
-             backend_common_None x)) fun_names) (sem_env_v env) in
-         let flat_funs = compile_funs t (sem_env_v_fupd (K new_env) env)
-             funs in
-         let n' = n + 1 in
-         let env' = mk_sem_env (alist_to_ns (alloc_defs n'
-             (next_indices_vidx next'') (REVERSE fun_names))) nsEmpty in
-           (n' + LENGTH funs,(next_indices_vidx_fupd (K (next_indices_vidx
-               next'' + LENGTH funs)) next''),
-            env',envs''',
-            [(flat_Letrec (join_all_names t) flat_funs
-               (make_varls 0 data_to_word_None (next_indices_vidx
-                   next'') (REVERSE fun_names)))])) /\
-    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dtype locs
-    type_def) =
-        let new_env = MAPi (\tid (_,_,constrs). alloc_tags
-            (next_indices_tidx next'' + tid) constrs) type_def in
-         (n,(next_indices_tidx_fupd (K (next_indices_tidx next'' + LENGTH
-             type_def)) next''),
-          mk_sem_env nsEmpty (FOLDL (\ns (l,cids). nsAppend l ns) nsEmpty
-              new_env),
-          envs''',[])) /\
-    (compile_dec_alt _ n next'' env envs''' (Dtabbrev locs tvs tn t) =
-         (n,next'',source_to_flat_empty_env,envs''',[])) /\
-    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dexn locs cn ts) =
-         (n,(next_indices_eidx_fupd (K (next_indices_eidx next'' + 1))
-             next''),
-          mk_sem_env nsEmpty (nsSing cn (next_indices_eidx next'',NONE)),
-          envs''',[])) /\
-    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dlocal lds ds) =
-         let (n',next1,new_env1,envs',lds') = compile_decs_alt t n next''
-             env envs''' lds in
-         let (n'',next2,new_env2,envs'',ds') = compile_decs_alt t n' next1
-            (source_to_flat_extend_env new_env1 env) envs' ds in
-                (n'',next2,new_env2,envs'',APPEND lds' ds')) /\
-    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Denv nenv) =
-         (n + 1,next_indices_vidx_fupd (K (next_indices_vidx next'' + 1))
-             next'',
-            mk_sem_env (nsBind nenv (source_to_flat_Glob
-                backend_common_None (next_indices_vidx next'')) nsEmpty)
-                nsEmpty,envs_fupd (K (sptree_insert (next envs''') env (envs
-                envs'''))) (next_fupd (K (next envs''' + 1))
-            envs'''),
-            [(flat_App backend_common_None (flat_GlobalVarInit
-                (next_indices_vidx next''))
-                [env_id_tuple (generation envs''') (next envs''')])])) /\
-    (compile_decs_alt (t:mlstring list) n next'' env envs''' [] =
-        (n,next'',source_to_flat_empty_env,envs''',[])) /\
-    (compile_decs_alt (t:mlstring list) n next'' env envs''' (CONS d ds) =
-         let (n',next1,new_env1,envs1,d') = compile_dec_alt t n next'' env
-             envs''' d in
-         let (n'',next2,new_env2,envs2,ds') =
-           compile_decs_alt t n' next1 (source_to_flat_extend_env new_env1
-               env) envs1 ds in
-           (n'',next2,source_to_flat_extend_env new_env2
-               new_env1,envs2,APPEND d' ds'))`;
-   `compile_dec_alt (t:mlstring list) n next'' env envs''' (Dmod mn ds) =
-         let (n',next',new_env,envs',ds') = compile_decs_alt (CONS mn t) n
-             next'' env envs''' ds in
-           (n',next',(lift_env mn new_env),envs',ds')`];;
+(* HOL4 to_data_cvScript.sml:131-196: this definition as HOL4 prints it *)
+let compile_decs_alt_def = define_cases
+  `(compile_dec_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    (Dlet (locs:locs) (p:ast_pat) (e:ast_exp)) = (match simple_dlet p e
+    with NONE -> (let n' = n + 4 in (let xs = REVERSE (ast_pat_bindings p)
+    in (let e' = source_to_flat_compile_exp (APPEND xs t) env e in (let l1
+    = LENGTH xs in (let n'' = n' + l1 in (n'',next_indices_vidx_fupd (K
+    (next_indices_vidx next'' + l1))
+    next'',source_to_flat_environment_v_fupd (K (alist_to_ns (alloc_defs n'
+    (next_indices_vidx next'') xs))) (source_to_flat_environment_c_fupd (K
+    nsEmpty) ARB),envs''',[flat_Mat backend_common_None e' [(compile_pat
+    env p,make_varls 0 backend_common_None (next_indices_vidx next'')
+    xs)]])))))) | SOME v2 -> (match v2 with (pv,v) -> (match nsLookup
+    (source_to_flat_environment_v env) v with NONE ->
+    (n,next'',source_to_flat_environment_v_fupd (K nsEmpty)
+    (source_to_flat_environment_c_fupd (K nsEmpty) ARB),envs''',[]) | SOME
+    v1 -> (match v1 with source_to_flat_Glob t2 i ->
+    (n,next'',source_to_flat_environment_v_fupd (K (alist_to_ns
+    [(pv,source_to_flat_Glob t2 i)])) (source_to_flat_environment_c_fupd (K
+    nsEmpty) ARB),envs''',[]) | source_to_flat_Local v8 v9 ->
+    (n,next'',source_to_flat_environment_v_fupd (K nsEmpty)
+    (source_to_flat_environment_c_fupd (K nsEmpty) ARB),envs''',[])))))) /\
+   (compile_dec_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    (Dletrec locs (funs:(mlstring#mlstring#ast_exp) list)) = (let fun_names
+    = MAP FST funs in (let new_env4 = nsBindList (MAP (\(x:mlstring).
+    (x,source_to_flat_Local backend_common_None x)) fun_names)
+    (source_to_flat_environment_v env) in (let flat_funs = compile_funs t
+    (source_to_flat_environment_v_fupd (K new_env4) env) funs in (let n' =
+    n + 1 in (let env' = source_to_flat_environment_v_fupd (K (alist_to_ns
+    (alloc_defs n' (next_indices_vidx next'') (REVERSE fun_names))))
+    (source_to_flat_environment_c_fupd (K nsEmpty) ARB) in (n' + LENGTH
+    funs,next_indices_vidx_fupd (K (next_indices_vidx next'' + LENGTH
+    funs)) next'',env',envs''',[flat_Letrec (join_all_names t) flat_funs
+    (make_varls 0 backend_common_None (next_indices_vidx next'') (REVERSE
+    fun_names))]))))))) /\
+   (compile_dec_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    (Dtype locs (type_def:(mlstring list#mlstring#(mlstring#ast_t list)
+    list) list)) = (let new_env3 = MAPi (\(tid:num) ((_0':mlstring
+    list),(_1:mlstring),(constrs:(mlstring#ast_t list) list)). alloc_tags
+    (next_indices_tidx next'' + tid) constrs) type_def in
+    (n,next_indices_tidx_fupd (K (next_indices_tidx next'' + LENGTH
+    type_def)) next'',source_to_flat_environment_v_fupd (K nsEmpty)
+    (source_to_flat_environment_c_fupd (K (FOLDL
+    (\(ns:(mlstring,mlstring,num#(num#(num#num) list) option)namespace)
+    ((l:(mlstring,mlstring,num#(num#(num#num) list)
+    option)namespace),(cids:num spt)). nsAppend l ns) nsEmpty new_env3))
+    ARB),envs''',[]))) /\
+   (compile_dec_alt (v0:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    (Dtabbrev locs (tvs:mlstring list) (tn:mlstring) (t1:ast_t)) =
+    (n,next'',source_to_flat_empty_env,envs''',[])) /\
+   (compile_dec_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    (Dexn locs (cn:mlstring) (ts:ast_t list)) = (n,next_indices_eidx_fupd
+    (K (next_indices_eidx next'' + 1))
+    next'',source_to_flat_environment_v_fupd (K nsEmpty)
+    (source_to_flat_environment_c_fupd (K (nsSing cn (next_indices_eidx
+    next'',NONE))) ARB),envs''',[])) /\
+   (compile_dec_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    (Dmod (mn:mlstring) (ds:dec list)) = (let
+    ((n':num),(next':next_indices),(new_env:source_to_flat_environment),
+    (envs':environment_generation_store),(ds':flat_exp list)) =
+    compile_decs_alt (CONS mn t) n next'' env envs''' ds in
+    (n',next',lift_env mn new_env,envs',ds'))) /\
+   (compile_dec_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    (Dlocal (lds:dec list) ds) = (let
+    ((n':num),(next1:next_indices),(new_env1:source_to_flat_environment),
+    (envs':environment_generation_store),(lds':flat_exp list)) =
+    compile_decs_alt t n next'' env envs''' lds in (let
+    ((n'':num),(next2:next_indices),(new_env2:source_to_flat_environment),
+    (envs'':environment_generation_store),(ds':flat_exp list)) =
+    compile_decs_alt t n' next1 (source_to_flat_extend_env new_env1 env)
+    envs' ds in (n'',next2,new_env2,envs'',APPEND lds' ds')))) /\
+   (compile_dec_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    (Denv (nenv:mlstring)) = (n + 1,next_indices_vidx_fupd (K
+    (next_indices_vidx next'' + 1))
+    next'',source_to_flat_environment_v_fupd (K (nsBind nenv
+    (source_to_flat_Glob backend_common_None (next_indices_vidx next''))
+    nsEmpty)) (source_to_flat_environment_c_fupd (K nsEmpty)
+    ARB),environment_generation_store_next_fupd (K
+    (environment_generation_store_next envs''' + 1))
+    (environment_generation_store_envs_fupd (K (sptree_insert
+    (environment_generation_store_next envs''') env
+    (environment_generation_store_envs envs'''))) envs'''),[flat_App
+    backend_common_None (flat_GlobalVarInit (next_indices_vidx next''))
+    [env_id_tuple (environment_generation_store_generation envs''')
+    (environment_generation_store_next envs''')]])) /\
+   (compile_decs_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment) (envs''':environment_generation_store)
+    [] = (n,next'',source_to_flat_empty_env,envs''',[])) /\
+   (compile_decs_alt (t:mlstring list) (n:num) (next'':next_indices)
+    (env:source_to_flat_environment)
+    (envs''':environment_generation_store) (CONS (d:dec) ds) = (let
+    ((n':num),(next1:next_indices),(new_env1:source_to_flat_environment),
+    (envs1:environment_generation_store),(d':flat_exp list)) =
+    compile_dec_alt t n next'' env envs''' d in (let
+    ((n'':num),(next2:next_indices),(new_env2:source_to_flat_environment),
+    (envs2:environment_generation_store),(ds':flat_exp list)) =
+    compile_decs_alt t n' next1 (source_to_flat_extend_env new_env1 env)
+    envs1 ds in (n'',next2,source_to_flat_extend_env new_env2
+    new_env1,envs2,APPEND d' ds'))))`;;
 
 let compile_decs_cons = prove
  (`source_to_flat_compile_decs t n next env envs (CONS d ds) =
@@ -272,14 +308,14 @@ let compile_pat_bindings_clocked_def,compile_pat_bindings_clocked_ind =
    match (x1,m) with
      (_,[]) -> (LN,exp)
    | (0,m) -> (LN,exp)
-   | (SUC ck,CONS (ast_Pany,_,_) m) ->
+   | (SUC ck,CONS (flat_Pany,_,_) m) ->
      compile_pat_bindings_clocked ck t i m exp
-   | (SUC ck,CONS (ast_Pvar s,k,x) m) -> (
+   | (SUC ck,CONS (flat_Pvar s,k,x) m) -> (
      let (spt,exp2) = compile_pat_bindings_clocked ck t i m exp in
      (sptree_insert k one spt,flat_Let t (SOME s) x exp2))
-   | (SUC ck,CONS (ast_Plit _,_,_) m) ->
+   | (SUC ck,CONS (flat_Plit _,_,_) m) ->
      compile_pat_bindings_clocked ck t i m exp
-   | (SUC ck,CONS (ast_Pcon _ ps,k,x) m) -> (
+   | (SUC ck,CONS (flat_Pcon _ ps,k,x) m) -> (
      let j_nms = MAP (\(j,p). let k = i + 1 + j in
          let nm = enc_num_to_name k in
          ((j,nm),(p,k,flat_Var_local t nm))) (enumerate 0 ps) in
@@ -293,14 +329,14 @@ let compile_pat_bindings_clocked_def,compile_pat_bindings_clocked_ind =
      let spt2 = (if NULL j_nms_used then spt else sptree_insert k one spt)
        in
      (spt2,exp3))
-   | (SUC ck,CONS (ast_Pas p v,k,x) m) -> (
+   | (SUC ck,CONS (flat_Pas p v,k,x) m) -> (
      let nm = enc_num_to_name (i + 1) in
      let (spt,exp2) = compile_pat_bindings_clocked ck t (i + 2)
                        (CONS (p,i + 1,flat_Var_local t nm) m) exp in
      (sptree_insert k one spt,flat_Let t (SOME v) x
                              (flat_Let t (SOME nm) (flat_Var_local t v)
                                exp2)))
-   | (SUC ck,CONS (ast_Pref p,k,x) m) -> (
+   | (SUC ck,CONS (flat_Pref p,k,x) m) -> (
      let nm = enc_num_to_name (i + 1) in
      let (spt,exp2) = compile_pat_bindings_clocked ck t (i + 2)
          (CONS (p,i + 1,flat_Var_local t nm) m) exp in
@@ -308,6 +344,16 @@ let compile_pat_bindings_clocked_def,compile_pat_bindings_clocked_ind =
        0) [x]) exp2))`;;
 
 (* HOL4 to_data_cvScript.sml:279-280: ML code, not ported *)
+
+(* compile_pat_bindings_clocked_pre, which the next block uses, is made by
+   ML code of the source; this is what HOL4 knows of it *)
+let compile_pat_bindings_clocked_pre_def = new_specification
+  ["compile_pat_bindings_clocked_pre"] (prove
+ (`?(compile_pat_bindings_clocked_pre':num->tra->num->(flat_pat#num#flat_exp)
+  list->flat_exp->bool). !(v0:num) (v1:tra) (v2:num)
+  (v:(flat_pat#num#flat_exp) list) (exp:flat_exp).
+  compile_pat_bindings_clocked_pre' v0 v1 v2 v exp`,
+  CHEAT_TAC));;
 
 (* [cv_pre,local] *)
 let compile_pat_bindings_clocked_pre = prove
@@ -320,17 +366,17 @@ let list_size_SUM = prove
    LENGTH ls + SUM (MAP f ls)`,
   CHEAT_TAC);;
 
-make_size "pattern_semantics_pat";;
+make_size "flat_pat";;
 let compile_pat_bindings_thm = prove
  (`!n t i m exp.
-   SUM (MAP (pattern_semantics_pat_size o FST) m) + LENGTH m <= n ==>
+   SUM (MAP (flat_pat_size o FST) m) + LENGTH m <= n ==>
    compile_pat_bindings_clocked n t i m exp = compile_pat_bindings t i m
      exp`,
   CHEAT_TAC);;
 
 let compile_pat_bindings_clocked_eq = prove
  (`compile_pat_bindings t i m exp = compile_pat_bindings_clocked (SUM (MAP
-  (pattern_semantics_pat_size o FST) m) + LENGTH m) t i m exp`,
+  (flat_pat_size o FST) m) + LENGTH m) t i m exp`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:325: ML code, not ported *)
@@ -345,8 +391,8 @@ let flatLang_pat_size_pre = prove
 
 let naive_pattern_match_clocked_def,naive_pattern_match_clocked_ind =
   define_guess
-  `(naive_pattern_match_clocked 0 t xs = json_Bool t T) /\
-   (naive_pattern_match_clocked (SUC ck) t [] = json_Bool t T) /\
+  `(naive_pattern_match_clocked 0 t xs = flat_Bool t T) /\
+   (naive_pattern_match_clocked (SUC ck) t [] = flat_Bool t T) /\
    (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pany,_) mats) =
     naive_pattern_match_clocked ck t mats) /\
    (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pvar _,_) mats) =
@@ -354,7 +400,7 @@ let naive_pattern_match_clocked_def,naive_pattern_match_clocked_ind =
    (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Plit l,v) mats) =
     SmartIf t
       (flat_App t (flat_Src ast_Equality) [v; flat_Lit t l])
-          (naive_pattern_match_clocked ck t mats) (json_Bool t F)) /\
+          (naive_pattern_match_clocked ck t mats) (flat_Bool t F)) /\
    (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pcon NONE ps,v) mats) =
       naive_pattern_match_clocked ck t (APPEND (MAPi (\i p. (p,flat_App
           t (flat_El i) [v])) ps) mats)) /\
@@ -365,12 +411,21 @@ let naive_pattern_match_clocked_def,naive_pattern_match_clocked_ind =
       SmartIf t (flat_App t (flat_TagLenEq (FST stmp) (LENGTH ps)) [v])
         (naive_pattern_match_clocked ck t (APPEND (MAPi (\i p. (p,flat_App
             t (flat_El i) [v])) ps) mats))
-        (json_Bool t F)) /\
+        (flat_Bool t F)) /\
    (naive_pattern_match_clocked (SUC ck) t (CONS (flat_Pref p,v) mats) =
       naive_pattern_match_clocked ck t (CONS (p,flat_App t (flat_El 0)
           [v]) mats))`;;
 
 (* HOL4 to_data_cvScript.sml:357: ML code, not ported *)
+
+(* naive_pattern_match_clocked_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let naive_pattern_match_clocked_pre_def = new_specification
+  ["naive_pattern_match_clocked_pre"] (prove
+ (`?(naive_pattern_match_clocked_pre':num->tra->(flat_pat#flat_exp)
+  list->bool). !(v0:num) (t:tra) (v:(flat_pat#flat_exp) list).
+  naive_pattern_match_clocked_pre' v0 t v`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let naive_pattern_match_clocked_pre = prove
@@ -378,14 +433,13 @@ let naive_pattern_match_clocked_pre = prove
   CHEAT_TAC);;
 
 let naive_pattern_match_clocked_thm = prove
- (`!ck t xs. SUM (MAP (pattern_semantics_pat_size o FST) xs) + LENGTH xs <= ck
-  ==>
+ (`!ck t xs. SUM (MAP (flat_pat_size o FST) xs) + LENGTH xs <= ck ==>
    naive_pattern_match_clocked ck t xs = naive_pattern_match t xs`,
   CHEAT_TAC);;
 
 let naive_pattern_matched_clocked_eq = prove
  (`naive_pattern_match t xs = naive_pattern_match_clocked (SUM (MAP
-  (pattern_semantics_pat_size o FST) xs) + LENGTH xs) t xs`,
+  (flat_pat_size o FST) xs) + LENGTH xs) t xs`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:389: ML code, not ported *)
@@ -393,8 +447,8 @@ let naive_pattern_matched_clocked_eq = prove
 let encode_pat_alt_def,encode_pat_alt_ind = define_guess
   `(encode_pat_alt flat_Pany = pattern_semantics_Any) /\
    (encode_pat_alt (flat_Plit l) = pattern_semantics_Lit l) /\
-   (encode_pat_alt (flat_Pvar _) = bvi_tailrec_Any) /\
-   (encode_pat_alt (flat_Pcon stmp ps) = backend_common_Cons
+   (encode_pat_alt (flat_Pvar _) = pattern_semantics_Any) /\
+   (encode_pat_alt (flat_Pcon stmp ps) = pattern_semantics_Cons
       (match stmp with NONE -> NONE | SOME (i,NONE) -> SOME (i,NONE)
           | SOME (i,SOME (ty,ctors)) -> SOME (i,SOME ctors))
       (encode_pats_alt ps)) /\
@@ -425,15 +479,23 @@ let encode_pat_alt_thm = prove
 
 (* HOL4 to_data_cvScript.sml:436: ML code, not ported *)
 
+(* flat_pattern_dec_name_to_num_pre, which the next block uses, is made by
+   ML code of the source; this is what HOL4 knows of it *)
+let flat_pattern_dec_name_to_num_pre_def = new_specification
+  ["flat_pattern_dec_name_to_num_pre"] (prove
+ (`?(flat_pattern_dec_name_to_num_pre':mlstring->bool). !(name:mlstring).
+  flat_pattern_dec_name_to_num_pre' name`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let flat_pattern_dec_name_to_num_pre = prove
  (`!name. flat_pattern_dec_name_to_num_pre name`,
   CHEAT_TAC);;
 
-(* the clauses in three quotations: fs is ((varN # varN # exp) list) and
-   (_)list; ps is ((pat # exp) list), (_)list and (_#_)list; t is tra and
-   varN; xs is (exp list), (_#_#_)list and (_)list, which one quotation
-   cannot typecheck *)
+(* the clauses in 6 quotations: fs is ((varN # varN # exp) list) and (_)list;
+   ps is ((pat # exp) list), (_)list and (_#_)list; t is tra and varN; xs is
+   (exp list), (_)list and (_#_#_)list, which one quotation cannot typecheck
+   *)
 let compile_exp_alt_def,compile_exp_alt_ind = define_guess_clauses
   [`(compile_exp_alt cfg (flat_Var_local t vid) =
         (dec_name_to_num vid,F,flat_Var_local t vid)) /\
@@ -451,8 +513,11 @@ let compile_exp_alt_def,compile_exp_alt_ind = define_guess_clauses
         (k,(sgx \/ sgp),flat_Handle t y [(flat_Pvar nm,exp)])) /\
     (compile_exp_alt cfg (flat_Con t ts xs) =
         let (i,sg,ys) = compile_exp_alts_alt cfg (REVERSE xs) in
-        (i,sg,flat_Con t ts (REVERSE ys))) /\
-    (compile_exp_alt cfg (flat_App t op xs) =
+        (i,sg,flat_Con t ts (REVERSE ys)))`;
+   `compile_exp_alt cfg (flat_Fun t vs x) =
+        let (i,sg,y) = compile_exp_alt cfg x in
+        (i,sg,flat_Fun t vs y)`;
+   `(compile_exp_alt cfg (flat_App t op xs) =
         let (i,sg,ys) = compile_exp_alts_alt cfg (REVERSE xs) in
         (i,(sg \/ op_sets_globals op),flat_App t op (REVERSE ys))) /\
     (compile_exp_alt cfg (flat_Mat t x ps) =
@@ -469,37 +534,34 @@ let compile_exp_alt_def,compile_exp_alt_ind = define_guess_clauses
         let (j,sg2,y2) = compile_exp_alt cfg x2 in
         let k = (match v with NONE -> 0 | SOME vid -> dec_name_to_num vid)
             in
-        (MAX i (MAX j k),(sg1 \/ sg2),flat_Let t v y1 y2)) /\
-    (compile_exp_alt cfg (flat_If t x1 x2 x3) =
+        (MAX i (MAX j k),(sg1 \/ sg2),flat_Let t v y1 y2))`;
+   `compile_exp_alt cfg (flat_Letrec t fs x) =
+        let ys = compile_letexps_alt cfg fs in
+        let (i,sgx,y) = compile_exp_alt cfg x in
+        let j = MAX_LIST (MAP (\(_,_,(j,_,_)). j) ys) in
+        let sgfs = EX (\(_,_,(_,sg,_)). sg) ys in
+        let fs2 = MAP (\(a,b,(_,_,exp)). (a,b,exp)) ys in
+        (MAX i j,(sgfs \/ sgx),flat_Letrec t fs2 y)`;
+   `(compile_exp_alt cfg (flat_If t x1 x2 x3) =
         let (i,sg1,y1) = compile_exp_alt cfg x1 in
         let (j,sg2,y2) = compile_exp_alt cfg x2 in
         let (k,sg3,y3) = compile_exp_alt cfg x3 in
         (MAX i (MAX j k),(sg1 \/ sg2 \/ sg3),SmartIf t y1 y2 y3)) /\
     (compile_exp_alt cfg exp = (0,F,exp)) /\
     (compile_exp_alts_alt cfg [] = (0,F,[])) /\
-    (compile_letexps_alt cfg [] = []) /\
+    (compile_exp_alts_alt cfg (CONS x xs) =
+        let (i,sgx,y) = compile_exp_alt cfg x in
+        let (j,sgy,ys) = compile_exp_alts_alt cfg xs in
+        (MAX i j,(sgx \/ sgy),CONS y ys)) /\
+    (compile_letexps_alt cfg [] = [])`;
+   `(compile_letexps_alt cfg (CONS (a,b,c) xs) = CONS (a,b,compile_exp_alt
+    cfg c) (compile_letexps_alt cfg xs)) /\
     (compile_match_alt cfg [] = (0,F,[])) /\
     (compile_match_alt cfg (CONS (p,x) ps) =
         let (i,sgx,y) = compile_exp_alt cfg x in
-        let j = max_dec_name (ast_pat_bindings p) in
+        let j = max_dec_name (flat_pat_bindings p) in
         let (k,sgp,ps2) = compile_match_alt cfg ps in
-        (MAX i (MAX j k),(sgx \/ sgp),(CONS (p,y) ps2)))`;
-   `(compile_exp_alt cfg (flat_Fun t vs x) =
-        let (i,sg,y) = compile_exp_alt cfg x in
-        (i,sg,flat_Fun t vs y)) /\
-    (compile_exp_alt cfg (flat_Letrec t fs x) =
-        let ys = compile_letexps_alt cfg fs in
-        let (i,sgx,y) = compile_exp_alt cfg x in
-        let j = MAX_LIST (MAP (\(_,_,(j,_,_)). j) ys) in
-        let sgfs = EX (\(_,_,(_,sg,_)). sg) ys in
-        let fs2 = MAP (\(a,b,(_,_,exp)). (a,b,exp)) ys in
-        (MAX i j,(sgfs \/ sgx),flat_Letrec t fs2 y)) /\
-    (compile_letexps_alt cfg (CONS (a,b,c) xs) = CONS (a,b,compile_exp_alt
-    cfg c) (compile_letexps_alt cfg xs))`;
-   `compile_exp_alts_alt cfg (CONS x xs) =
-        let (i,sgx,y) = compile_exp_alt cfg x in
-        let (j,sgy,ys) = compile_exp_alts_alt cfg xs in
-        (MAX i j,(sgx \/ sgy),CONS y ys)`];;
+        (MAX i (MAX j k),(sgx \/ sgp),(CONS (p,y) ps2)))`];;
 
 (* TODO: move *)
 let cv_REV_size = prove
@@ -513,6 +575,17 @@ let cv_REVERSE_size = prove
 
 (* HOL4 to_data_cvScript.sml:536-544: a proof *)
 
+(* compile_exp_alt_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let compile_exp_alt_pre_def = new_specification ["compile_exp_alt_pre"] (prove
+ (`?(compile_exp_alt_pre':flat_pattern_config->flat_exp->bool).
+  (!(cfg:flat_pattern_config) (v3:flat_exp). compile_exp_alt_pre' cfg v3)
+  /\ (!(cfg:flat_pattern_config) (v2:flat_exp list). compile_exp_alts_alt_pre
+  cfg v2) /\ (!(cfg:flat_pattern_config) (v1:(mlstring#mlstring#flat_exp)
+  list). compile_letexps_alt_pre cfg v1) /\ (!(cfg:flat_pattern_config)
+  (v:(flat_pat#flat_exp) list). compile_match_alt_pre cfg v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let compile_exp_alt_pre = prove
  (`(!cfg v. compile_exp_alt_pre cfg v) /\
@@ -522,11 +595,11 @@ let compile_exp_alt_pre = prove
   CHEAT_TAC);;
 
 let compile_exp_alt_thm = prove
- (`(!cfg exp. compile_exp_alt cfg exp = bvi_to_data_compile_exp cfg exp) /\
-   (!cfg xs. compile_exp_alts_alt cfg xs = bvl_to_bvi_compile_exps cfg xs)
+ (`(!cfg exp. compile_exp_alt cfg exp = flat_pattern_compile_exp cfg exp) /\
+   (!cfg xs. compile_exp_alts_alt cfg xs = flat_pattern_compile_exps cfg xs)
      /\
    (!cfg xs. compile_letexps_alt cfg xs = MAP (\(x,y,z).
-     (x,y,bvi_to_data_compile_exp cfg z)) xs) /\
+     (x,y,flat_pattern_compile_exp cfg z)) xs) /\
    (!cfg xs. compile_match_alt cfg xs = compile_match cfg xs)`,
   CHEAT_TAC);;
 
@@ -537,6 +610,17 @@ let compile_exp_alt_thm = prove
 (* flat_elim *)
 
 (* HOL4 to_data_cvScript.sml:574: ML code, not ported *)
+
+(* flat_elim_has_Eval_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let flat_elim_has_Eval_pre_def = new_specification
+  ["flat_elim_has_Eval_pre"] (prove
+ (`?(flat_elim_has_Eval_pre':flat_exp->bool). (!(v3:flat_exp).
+  flat_elim_has_Eval_pre' v3) /\ (!(v2:flat_exp list).
+  flat_elim_has_Eval_list_pre v2) /\ (!(v1:(flat_pat#flat_exp) list).
+  flat_elim_has_Eval_pats_pre v1) /\ (!(v:(mlstring#mlstring#flat_exp) list).
+  flat_elim_has_Eval_funs_pre v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let flat_elim_has_Eval_pre = prove
@@ -552,6 +636,15 @@ let cv_size_map_snd = prove
 
 (* HOL4 to_data_cvScript.sml:594-612: a proof *)
 
+(* flat_elim_find_loc_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let flat_elim_find_loc_pre_def = new_specification
+  ["flat_elim_find_loc_pre"] (prove
+ (`?(flat_elim_find_loc_pre':flat_exp->bool). (!(v1:flat_exp).
+  flat_elim_find_loc_pre' v1) /\ (!(v:flat_exp list). flat_elim_find_locL_pre
+  v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let flat_elim_find_loc_pre = prove
  (`(!v. flat_elim_find_loc_pre v) /\
@@ -559,6 +652,15 @@ let flat_elim_find_loc_pre = prove
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:623-641: a proof *)
+
+(* flat_elim_find_lookups_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let flat_elim_find_lookups_pre_def = new_specification
+  ["flat_elim_find_lookups_pre"] (prove
+ (`?(flat_elim_find_lookups_pre':flat_exp->bool). (!(v1:flat_exp).
+  flat_elim_find_lookups_pre' v1) /\ (!(v:flat_exp list).
+  flat_elim_find_lookupsL_pre v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let flat_elim_find_lookups_pre = prove
@@ -568,8 +670,8 @@ let flat_elim_find_lookups_pre = prove
 
 (* HOL4 to_data_cvScript.sml:651: ML code, not ported *)
 
-(* the clauses in two quotations: es is (exp list) and (_)list; pes is ((pat
-   # exp) list) and (_#_)list; t is tra and varN, which one quotation cannot
+(* the clauses in 4 quotations: es is (exp list) and (_)list; pes is ((pat #
+   exp) list) and (_#_)list; t is tra and varN, which one quotation cannot
    typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE (\e. sum_CASE e flat_exp_size (list_size flat_exp_size))
@@ -580,22 +682,28 @@ let is_pure_alt_def,is_pure_alt_ind = define_guess_clauses
   [`(is_pure_alt (flat_Handle t e pes) = is_pure_alt e) /\
     (is_pure_alt (flat_Lit t l) = T) /\
     (is_pure_alt (flat_Con t id_option es) = is_pure_alts es) /\
-    (is_pure_alt (flat_Var_local t str) = T) /\
-    (is_pure_alt (flat_App t (flat_GlobalVarInit g) es) = is_pure_alts es) /\
+    (is_pure_alt (flat_Var_local t str) = T)`;
+   `is_pure_alt (flat_Fun t name body) = T`;
+   `(is_pure_alt (flat_App t (flat_GlobalVarInit g) es) = is_pure_alts es) /\
     (is_pure_alt (flat_If t e1 e2 e3) = (is_pure_alt e1 /\ is_pure_alt e2
     /\ is_pure_alt e3)) /\
     (is_pure_alt (flat_Mat t e1 pes) =
           (is_pure_alt e1 /\ is_pure_alts (MAP SND pes) /\ EX total_pat
               (MAP FST pes))) /\
-    (is_pure_alt (flat_Let t opt e1 e2) = (is_pure_alt e1 /\ is_pure_alt e2))
-      /\
+    (is_pure_alt (flat_Let t opt e1 e2) = (is_pure_alt e1 /\ is_pure_alt e2))`;
+   `(is_pure_alt (flat_Letrec t funs e) = is_pure_alt e) /\
     (is_pure_alt _ = F) /\
     (is_pure_alts [] = T) /\
-    (is_pure_alts (CONS x xs) = (is_pure_alt x /\ is_pure_alts xs))`;
-   `(is_pure_alt (flat_Fun t name body) = T) /\
-    (is_pure_alt (flat_Letrec t funs e) = is_pure_alt e)`];;
+    (is_pure_alts (CONS x xs) = (is_pure_alt x /\ is_pure_alts xs))`];;
 
 (* HOL4 to_data_cvScript.sml:673-679: a proof *)
+
+(* is_pure_alt_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let is_pure_alt_pre_def = new_specification ["is_pure_alt_pre"] (prove
+ (`?(is_pure_alt_pre':flat_exp->bool). (!(v1:flat_exp). is_pure_alt_pre' v1)
+  /\ (!(v:flat_exp list). is_pure_alts_pre v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let is_pure_alt_pre = prove
@@ -604,20 +712,22 @@ let is_pure_alt_pre = prove
   CHEAT_TAC);;
 
 let is_pure_alt_thm = prove
- (`(!v. is_pure_alt v = data_live_is_pure v) /\
-   (!v. is_pure_alts v = ALL data_live_is_pure v)`,
+ (`(!v. is_pure_alt v = flat_elim_is_pure v) /\
+   (!v. is_pure_alts v = ALL flat_elim_is_pure v)`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:698: ML code, not ported *)
 
-(* the clauses in three quotations: es is (exp list) and (_)list; l is lit
-   and (exp list); t is tra and varN, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: es is (exp list) and (_)list; l is lit and
+   (exp list); t is tra and varN, which one quotation cannot typecheck *)
 let is_hidden_alt_def,is_hidden_alt_ind = define_guess_clauses
   [`(is_hidden_alt (flat_Raise t e) = is_hidden_alt e) /\
     (is_hidden_alt (flat_Handle t e pes) = F) /\
     (is_hidden_alt (flat_Lit t l) = T) /\
     (is_hidden_alt (flat_Con t id_option es) = is_hidden_alts es) /\
-    (is_hidden_alt (flat_Var_local t str) = T) /\
+    (is_hidden_alt (flat_Var_local t str) = T)`;
+   `is_hidden_alt (flat_Fun t name body) = T`;
+   `(is_hidden_alt (flat_App t (flat_Src ast_Opapp) l) = F) /\
     (is_hidden_alt (flat_App t (flat_GlobalVarInit g) [e]) = is_hidden_alt e)
       /\
     (is_hidden_alt (flat_App t (flat_GlobalVarLookup g) [e]) = F) /\
@@ -626,15 +736,20 @@ let is_hidden_alt_def,is_hidden_alt_ind = define_guess_clauses
     (is_hidden_alt (flat_Mat t e1 [p,e2]) = (is_hidden_alt e1
     /\ is_hidden_alt e2)) /\
     (is_hidden_alt (flat_Let t opt e1 e2) = (is_hidden_alt e1
-    /\ is_hidden_alt e2)) /\
+    /\ is_hidden_alt e2))`;
+   `(is_hidden_alt (flat_Letrec t funs e) = is_hidden_alt e) /\
     (is_hidden_alt _ = F) /\
     (is_hidden_alts [] = T) /\
-    (is_hidden_alts (CONS x xs) = (is_hidden_alt x /\ is_hidden_alts xs))`;
-   `(is_hidden_alt (flat_Fun t name body) = T) /\
-    (is_hidden_alt (flat_Letrec t funs e) = is_hidden_alt e)`;
-   `is_hidden_alt (flat_App t (flat_Src ast_Opapp) l) = F`];;
+    (is_hidden_alts (CONS x xs) = (is_hidden_alt x /\ is_hidden_alts xs))`];;
 
 (* HOL4 to_data_cvScript.sml:719: ML code, not ported *)
+
+(* is_hidden_alt_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let is_hidden_alt_pre_def = new_specification ["is_hidden_alt_pre"] (prove
+ (`?(is_hidden_alt_pre':flat_exp->bool). (!(v1:flat_exp). is_hidden_alt_pre'
+  v1) /\ (!(v:flat_exp list). is_hidden_alts_pre v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let is_hidden_alt_pre = prove
@@ -665,6 +780,14 @@ let spt_fold_union_thm = prove
 
 (* HOL4 to_data_cvScript.sml:755: ML code, not ported *)
 
+(* spt_closure_closure_spt_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let spt_closure_closure_spt_pre_def = new_specification
+  ["spt_closure_closure_spt_pre"] (prove
+ (`?(spt_closure_closure_spt_pre':1 spt->(1 spt) spt->bool). !(reachable:1
+  spt) (tree:(1 spt) spt). spt_closure_closure_spt_pre' reachable tree`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let spt_closure_closure_spt_pre = prove
  (`!reachable tree. spt_closure_closure_spt_pre reachable tree`,
@@ -682,7 +805,7 @@ let list_size_thm = prove
  (`list_size f xs = LENGTH xs + SUM (MAP f xs)`,
   CHEAT_TAC);;
 
-(* the clauses in two quotations: funs is ((varN # varN # exp) list) and
+(* the clauses in 4 quotations: funs is ((varN # varN # exp) list) and
    (_)list; t is tra and varN; xs is (_)list and (_#_#_)list, which one
    quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
@@ -711,30 +834,30 @@ let flat_to_clos_compile_alt_def,flat_to_clos_compile_alt_ind =
     (flat_to_clos_compile_alt m (flat_App t op es) =
          match dest_nop op es with SOME e -> flat_to_clos_compile_alt m e
          | NONE -> (flat_to_clos_compile_op t op
-             (flat_to_clos_compile_alts m (REVERSE es)))) /\
-    (flat_to_clos_compile_alt m (flat_If t x1 x2 x3) =
-         (flat_If t (flat_to_clos_compile_alt m (x1))
+             (flat_to_clos_compile_alts m (REVERSE es))))`;
+   `flat_to_clos_compile_alt m (flat_Fun t v e) =
+         (clos_Fn t NONE NONE 1 (flat_to_clos_compile_alt (CONS (SOME
+             v) m) (e)))`;
+   `(flat_to_clos_compile_alt m (flat_If t x1 x2 x3) =
+         (clos_If t (flat_to_clos_compile_alt m (x1))
                (flat_to_clos_compile_alt m (x2))
                (flat_to_clos_compile_alt m (x3)))) /\
     (flat_to_clos_compile_alt m (flat_Let t vo e1 e2) =
-         (ast_Let t [flat_to_clos_compile_alt m (e1)]
+         (clos_Let t [flat_to_clos_compile_alt m (e1)]
              (flat_to_clos_compile_alt (CONS vo m) (e2)))) /\
     (flat_to_clos_compile_alt m (flat_Mat t e pes) = (clos_Op t (clos_IntOp
     (clos_Const (&0))) [])) /\
     (flat_to_clos_compile_alt m (flat_Handle t e pes) =
-         match dest_pat pes with SOME (v,h) -> (flat_Handle t
+         match dest_pat pes with SOME (v,h) -> (clos_Handle t
              (flat_to_clos_compile_alt m (e)) (flat_to_clos_compile_alt (CONS
              (SOME v) m) (h)))
-         | _ -> flat_to_clos_compile_alt m (e)) /\
-    (flat_to_clos_compile_lets_alt m [] = [])`;
-   `(flat_to_clos_compile_alt m (flat_Fun t v e) =
-         (clos_Fn t NONE NONE 1 (flat_to_clos_compile_alt (CONS (SOME
-             v) m) (e)))) /\
-    (flat_to_clos_compile_alt m (flat_Letrec t funs e) =
+         | _ -> flat_to_clos_compile_alt m (e))`;
+   `(flat_to_clos_compile_alt m (flat_Letrec t funs e) =
          let new_m = APPEND (MAP (\n. SOME (FST n)) funs) m in
            (clos_Letrec (MAP (\n. join_strings t (FST n)) funs) NONE NONE
               (flat_to_clos_compile_lets_alt new_m funs)
               (flat_to_clos_compile_alt new_m (e)))) /\
+    (flat_to_clos_compile_lets_alt m [] = []) /\
     (flat_to_clos_compile_lets_alt m (CONS (f,v,x) xs) = CONS
     (1,flat_to_clos_compile_alt (CONS (SOME v) m) x)
     (flat_to_clos_compile_lets_alt m xs))`];;
@@ -742,6 +865,18 @@ let flat_to_clos_compile_alt_def,flat_to_clos_compile_alt_ind =
 (* HOL4 to_data_cvScript.sml:825-826: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:828-847: a proof *)
+
+(* flat_to_clos_compile_alts_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let flat_to_clos_compile_alts_pre_def = new_specification
+  ["flat_to_clos_compile_alts_pre"] (prove
+ (`?(flat_to_clos_compile_alts_pre':(mlstring option) list->flat_exp
+  list->bool). (!(m:(mlstring option) list) (v2:flat_exp list).
+  flat_to_clos_compile_alts_pre' m v2) /\ (!(m:(mlstring option) list)
+  (v1:flat_exp). flat_to_clos_compile_alt_pre m v1) /\ (!(m:(mlstring option)
+  list) (v:(mlstring#mlstring#flat_exp) list).
+  flat_to_clos_compile_lets_alt_pre m v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let flat_to_clos_compile_alts_pre = prove
@@ -751,16 +886,25 @@ let flat_to_clos_compile_alts_pre = prove
   CHEAT_TAC);;
 
 let flat_to_clos_compile_alt_thm = prove
- (`(!m xs. flat_to_clos_compile_alts m xs = clos_to_bvl_compile m xs) /\
-   (!m x. flat_to_clos_compile_alt m x = HD (clos_to_bvl_compile m [x])) /\
+ (`(!m xs. flat_to_clos_compile_alts m xs = flat_to_clos_compile m xs) /\
+   (!m x. flat_to_clos_compile_alt m x = HD (flat_to_clos_compile m [x])) /\
    (!m xs. flat_to_clos_compile_lets_alt m xs =
-          (MAP (\(f,v,x). (1,HD (clos_to_bvl_compile (CONS (SOME v) m)
+          (MAP (\(f,v,x). (1,HD (flat_to_clos_compile (CONS (SOME v) m)
             [x]))) xs))`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:871: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:873-879: a proof *)
+
+(* closLang_has_install_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let closLang_has_install_pre_def = new_specification
+  ["closLang_has_install_pre"] (prove
+ (`?(closLang_has_install_pre':clos_exp->bool). (!(v1:clos_exp).
+  closLang_has_install_pre' v1) /\ (!(v:clos_exp list).
+  closLang_has_install_list_pre v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let closLang_has_install_pre = prove
@@ -780,9 +924,9 @@ let closLang_has_install_pre = prove
 
 (* HOL4 to_data_cvScript.sml:899: ML code, not ported *)
 
-(* the clauses in three quotations: es is (exp list) and (_)list; fs is
-   (_#_)list and (_)list; funs is ((num # exp) list) and (_)list; t is tra,
-   mlstring and (mlstring list), which one quotation cannot typecheck *)
+(* the clauses in 5 quotations: es is (exp list) and (_)list; fs is (_#_)list
+   and (_)list; funs is ((num # exp) list) and (_)list; t is tra, mlstring
+   and (mlstring list), which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE (\x. match x with INL (n,_,_) -> n
                                    | INR (INL (n,_,_)) -> n
@@ -815,26 +959,14 @@ let intro_multi_alt_def,intro_multi_alt_ind = define_guess_clauses
               (intro_multis_alt ck max_app es'))) /\
     (intro_multi_alt (SUC ck) max_app (clos_App t (SOME l) e es) =
         (clos_App t (SOME l) ((intro_multi_alt ck max_app (e)))
-            (intro_multis_alt ck max_app es))) /\
-    (intro_multi_alt (SUC ck) max_app (clos_Op t op es) =
-        (clos_Op t op (intro_multis_alt ck max_app es))) /\
-    (intro_multis_alt 0 max_app _ = []) /\
-    (intro_multis_alt (SUC ck) max_app [] = []) /\
-    (intro_multis_alt (SUC ck) max_app (CONS e1 es) = CONS (intro_multi_alt
-    ck max_app e1) (intro_multis_alt ck max_app es)) /\
-    (intro_multi_collect_alt 0 max_app _ = []) /\
-    (intro_multi_collect_alt (SUC ck) max_app [] = [])`;
+            (intro_multis_alt ck max_app es)))`;
    `(intro_multi_alt (SUC ck) max_app (clos_Fn t NONE NONE num_args e) =
         let (num_args',e') = collect_args max_app num_args e in
           (clos_Fn t NONE NONE num_args' ((intro_multi_alt ck max_app
               (e'))))) /\
     (intro_multi_alt (SUC ck) max_app (clos_Fn t loc fvs num_args e) =
           (clos_Fn t loc fvs num_args ((intro_multi_alt ck max_app
-              (e))))) /\
-    (intro_multi_collect_alt (SUC ck) max_app (CONS (num_args,e) fs) =
-       let (num_args',e') = collect_args max_app num_args e in
-         (CONS (num_args',intro_multi_alt ck max_app e')
-             (intro_multi_collect_alt ck max_app fs)))`;
+              (e)))))`;
    `(intro_multi_alt (SUC ck) max_app (clos_Letrec t NONE NONE funs e) =
         (clos_Letrec t NONE NONE (intro_multi_collect_alt ck max_app funs)
                 ((intro_multi_alt ck max_app (e))))) /\
@@ -843,7 +975,19 @@ let intro_multi_alt_def,intro_multi_alt_ind = define_guess_clauses
              max_app (e))))) /\
     (intro_multi_alt (SUC ck) max_app (clos_Letrec t NONE (SOME fvs) funs e) =
          (clos_Letrec t NONE (SOME fvs) funs ((intro_multi_alt ck
-             max_app (e)))))`];;
+             max_app (e)))))`;
+   `(intro_multi_alt (SUC ck) max_app (clos_Op t op es) =
+        (clos_Op t op (intro_multis_alt ck max_app es))) /\
+    (intro_multis_alt 0 max_app _ = []) /\
+    (intro_multis_alt (SUC ck) max_app [] = []) /\
+    (intro_multis_alt (SUC ck) max_app (CONS e1 es) = CONS (intro_multi_alt
+    ck max_app e1) (intro_multis_alt ck max_app es)) /\
+    (intro_multi_collect_alt 0 max_app _ = []) /\
+    (intro_multi_collect_alt (SUC ck) max_app [] = [])`;
+   `intro_multi_collect_alt (SUC ck) max_app (CONS (num_args,e) fs) =
+       let (num_args',e') = collect_args max_app num_args e in
+         (CONS (num_args',intro_multi_alt ck max_app e')
+             (intro_multi_collect_alt ck max_app fs))`];;
 
 (* the clauses in 6 quotations: a0 is tra, mlstring and (mlstring list); a1
    is exp, num, (num option) and op; a2 is exp, num, (num list option), (exp
@@ -866,16 +1010,16 @@ let exp_size_alt_def,exp_size_alt_ind = define_guess_clauses
     (exp_size_alt (clos_Handle a0 a1 a2) = ((1 + exp_size_alt a1 +
     exp_size_alt a2):num)) /\
     (exp_size_alt (clos_Raise a0 a1) = ((1 + exp_size_alt a1):num)) /\
-    (exp_size_alt (clos_Tick a0 a1) = ((1 + exp_size_alt a1):num)) /\
-    (exp_sizes_alt [] = 0)`;
-   `(exp_size_alt (clos_Call a0 a1 a2 a3) = ((1 + exp_sizes_alt a3):num)) /\
-    (exp_sizes_alt (CONS x xs) = 1 + exp_size_alt x + exp_sizes_alt xs)`;
+    (exp_size_alt (clos_Tick a0 a1) = ((1 + exp_size_alt a1):num))`;
+   `exp_size_alt (clos_Call a0 a1 a2 a3) = ((1 + exp_sizes_alt a3):num)`;
    `exp_size_alt (clos_App a0 a1 a2 a3) = ((1 + exp_size_alt a2 +
     exp_sizes_alt a3):num)`;
    `exp_size_alt (clos_Fn a0 a1 a2 a3 a4) = ((1 + exp_size_alt a4):num)`;
    `exp_size_alt (clos_Letrec a0 a1 a2 a3 a4) = ((1 + exp_sizes_alt (MAP
     SND a3) + exp_size_alt a4):num)`;
-   `exp_size_alt (clos_Op a0 a1 a2) = ((1 + exp_sizes_alt a2):num)`];;
+   `(exp_size_alt (clos_Op a0 a1 a2) = ((1 + exp_sizes_alt a2):num)) /\
+    (exp_sizes_alt [] = 0) /\
+    (exp_sizes_alt (CONS x xs) = 1 + exp_size_alt x + exp_sizes_alt xs)`];;
 
 (* HOL4 to_data_cvScript.sml:974-982: a proof *)
 
@@ -894,6 +1038,16 @@ let exp_sizes_alt_append = prove
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:1004: ML code, not ported *)
+
+(* intro_multi_alt_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let intro_multi_alt_pre_def = new_specification ["intro_multi_alt_pre"] (prove
+ (`?(intro_multi_alt_pre':num->num->clos_exp->bool). (!(v0:num) (max_app:num)
+  (v2:clos_exp). intro_multi_alt_pre' v0 max_app v2) /\ (!(v0:num)
+  (max_app:num) (v1:clos_exp list). intro_multis_alt_pre v0 max_app v1)
+  /\ (!(v0:num) (max_app:num) (v:(num#clos_exp) list).
+  intro_multi_collect_alt_pre v0 max_app v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let intro_multi_alt_pre = prove
@@ -962,6 +1116,15 @@ let intro_multi_alt_eq = prove
 
 (* HOL4 to_data_cvScript.sml:1096-1102: a proof *)
 
+(* clos_number_renumber_code_locs_list_pre, which the next block uses, is
+   made by ML code of the source; this is what HOL4 knows of it *)
+let clos_number_renumber_code_locs_list_pre_def = new_specification
+  ["clos_number_renumber_code_locs_list_pre"] (prove
+ (`?(clos_number_renumber_code_locs_list_pre':num->clos_exp list->bool).
+  (!(n:num) (v1:clos_exp list). clos_number_renumber_code_locs_list_pre' n
+  v1) /\ (!(n:num) (v:clos_exp). clos_number_renumber_code_locs_pre n v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let clos_number_renumber_code_locs_list_pre = prove
  (`(!n v. clos_number_renumber_code_locs_list_pre n v) /\
@@ -970,9 +1133,9 @@ let clos_number_renumber_code_locs_list_pre = prove
 
 (* clos_known *)
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list,
-   which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list, which one
+   quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE (\x. sum_CASE x (flat_exp_size o SND) (list_size flat_exp_size o
        SND))
@@ -1003,21 +1166,21 @@ let get_size_sc_aux_alt_def,get_size_sc_aux_alt_ind = define_guess_clauses
     (get_size_sc_aux_alt n (clos_Tick t x) = get_size_sc_aux_alt n x) /\
     (get_size_sc_aux_alt n (clos_Call t ticks dest xs) =
          let n = n - 1 in if n = 0 then 0 else get_size_sc_aux_alts n
-             xs) /\
-    (get_size_sc_aux_alt n (clos_App t loc_opt x1 xs) =
+             xs)`;
+   `get_size_sc_aux_alt n (clos_Fn t loc_opt ws_opt num_args x1) =
+         let n = n - 1 in if n = 0 then 0 else get_size_sc_aux_alt n x1`;
+   `get_size_sc_aux_alt n (clos_Letrec t loc_opt ws_opt fns x1) =
+         let n = n - 1 in if n = 0 then 0 else let n =
+             get_size_sc_aux_alts n (MAP SND fns) in if n = 0 then 0 else
+             get_size_sc_aux_alt n x1`;
+   `(get_size_sc_aux_alt n (clos_App t loc_opt x1 xs) =
          let n = n - 1 in if n = 0 then 0 else let n =
              get_size_sc_aux_alt n x1 in if n = 0 then 0 else
              get_size_sc_aux_alts n xs) /\
     (get_size_sc_aux_alts n [] = n) /\
     (get_size_sc_aux_alts n (CONS x xs) =
          if n = 0 then n else let n = get_size_sc_aux_alt n x in if n
-             = 0 then n else get_size_sc_aux_alts n xs)`;
-   `get_size_sc_aux_alt n (clos_Fn t loc_opt ws_opt num_args x1) =
-         let n = n - 1 in if n = 0 then 0 else get_size_sc_aux_alt n x1`;
-   `get_size_sc_aux_alt n (clos_Letrec t loc_opt ws_opt fns x1) =
-         let n = n - 1 in if n = 0 then 0 else let n =
-             get_size_sc_aux_alts n (MAP SND fns) in if n = 0 then 0 else
-             get_size_sc_aux_alt n x1`];;
+             = 0 then n else get_size_sc_aux_alts n xs)`];;
 
 (* HOL4 to_data_cvScript.sml:1160-1166: a proof *)
 
@@ -1038,8 +1201,8 @@ let get_size_aux_sc_alt_thm = prove
 
 (* HOL4 to_data_cvScript.sml:1191: ML code, not ported *)
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_)list; t
-   is tra, mlstring and (mlstring list); xs is (exp list), (_)list and
+(* the clauses in 5 quotations: fns is ((num # exp) list) and (_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list), (_)list and
    (_#_)list; xs2 is (exp list) and (_)list, which one quotation cannot
    typecheck *)
 (* the termination relation that HOL4 gives is
@@ -1076,27 +1239,11 @@ let free_alt_def,free_alt_ind = define_guess_clauses
     (free_alt (clos_App t loc_opt x1 xs2) =
          let (c1,l1) = free_alt (x1) in
          let (c2,l2) = free_alts xs2 in
-           ((clos_App t loc_opt (c1) c2),mk_Union l1 l2)) /\
-    (free_alt (clos_Handle t x1 x2) =
-         let (c1,l1) = free_alt (x1) in
-         let (c2,l2) = free_alt (x2) in
-           ((clos_Handle t (c1) (c2)),mk_Union l1 (db_vars_Shift 1 l2))) /\
-    (free_alt (clos_Call t ticks dest xs) =
-         let (c1,l1) = free_alts xs in
-           ((clos_Call t ticks dest c1),l1)) /\
-    (free_alts [] = ([],typeSystem_Empty)) /\
-    (free_alts (CONS (x:clos_exp) xs) =
-         let (c1,l1) = free_alt x in
-         let (c2,l2) = free_alts xs in
-           (CONS c1 c2,mk_Union l1 l2)) /\
-    (free_let_alts m [] = [])`;
-   `(free_alt (clos_Fn t loc _ num_args x1) =
+           ((clos_App t loc_opt (c1) c2),mk_Union l1 l2))`;
+   `free_alt (clos_Fn t loc _ num_args x1) =
          let (c1,l1) = free_alt (x1) in
          let l2 = db_vars_Shift num_args l1 in
-           ((clos_Fn t loc (SOME (vars_to_list l2)) num_args (c1)),l2)) /\
-    (free_let_alts m (CONS (n,x) xs) =
-       let (c,l) = free_alt (x) in CONS ((n,c),db_vars_Shift (n + m)
-           l) (free_let_alts m xs))`;
+           ((clos_Fn t loc (SOME (vars_to_list l2)) num_args (c1)),l2)`;
    `free_alt (clos_Letrec t loc _ fns x1) =
          let m = LENGTH fns in
          let res = free_let_alts m fns in
@@ -1104,9 +1251,33 @@ let free_alt_def,free_alt_ind = define_guess_clauses
          let l1 = list_mk_Union (MAP SND res) in
          let (c2,l2) = free_alt (x1) in
            ((clos_Letrec t loc (SOME (vars_to_list l1)) c1 (c2)),
-            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`];;
+            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`;
+   `(free_alt (clos_Handle t x1 x2) =
+         let (c1,l1) = free_alt (x1) in
+         let (c2,l2) = free_alt (x2) in
+           ((clos_Handle t (c1) (c2)),mk_Union l1 (db_vars_Shift 1 l2))) /\
+    (free_alt (clos_Call t ticks dest xs) =
+         let (c1,l1) = free_alts xs in
+           ((clos_Call t ticks dest c1),l1)) /\
+    (free_alts [] = ([],db_vars_Empty)) /\
+    (free_alts (CONS (x:clos_exp) xs) =
+         let (c1,l1) = free_alt x in
+         let (c2,l2) = free_alts xs in
+           (CONS c1 c2,mk_Union l1 l2)) /\
+    (free_let_alts m [] = [])`;
+   `free_let_alts m (CONS (n,x) xs) =
+       let (c,l) = free_alt (x) in CONS ((n,c),db_vars_Shift (n + m)
+           l) (free_let_alts m xs)`];;
 
 (* HOL4 to_data_cvScript.sml:1254: ML code, not ported *)
+
+(* free_alt_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let free_alt_pre_def = new_specification ["free_alt_pre"] (prove
+ (`?(free_alt_pre':clos_exp->bool). (!(v2:clos_exp). free_alt_pre' v2)
+  /\ (!(v1:clos_exp list). free_alts_pre v1) /\ (!(m:num) (v:(num#clos_exp)
+  list). free_let_alts_pre m v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let free_alt_pre = prove
@@ -1132,8 +1303,8 @@ let free_alt_thm = prove
 
 (* HOL4 to_data_cvScript.sml:1290: ML code, not ported *)
 
-(* the clauses in three quotations: t is tra, mlstring and (mlstring list);
-   xs is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: t is tra, mlstring and (mlstring list); xs is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 let contains_closures_alt_def,contains_closures_alt_ind = define_guess_clauses
   [`(contains_closures_alt (clos_Var t v) = F) /\
     (contains_closures_alt (clos_If t x1 x2 x3) =
@@ -1150,18 +1321,27 @@ let contains_closures_alt_def,contains_closures_alt_ind = define_guess_clauses
     (contains_closures_alt (clos_Op t op xs) = contains_closures_alts xs) /\
     (contains_closures_alt (clos_Tick t x) = contains_closures_alt (x)) /\
     (contains_closures_alt (clos_Call t ticks dest xs) =
-    contains_closures_alts xs) /\
-    (contains_closures_alt (clos_App t loc_opt x1 xs) =
+    contains_closures_alts xs)`;
+   `contains_closures_alt (clos_Fn t loc_opt ws_opt num_args x1) = T`;
+   `contains_closures_alt (clos_Letrec t loc_opt ws_opt fns x1) = T`;
+   `(contains_closures_alt (clos_App t loc_opt x1 xs) =
          if contains_closures_alt (x1) then T else
              contains_closures_alts xs) /\
     (contains_closures_alts [] = F) /\
     (contains_closures_alts (CONS x xs) =
         if contains_closures_alt x then T else contains_closures_alts
-            xs)`;
-   `contains_closures_alt (clos_Fn t loc_opt ws_opt num_args x1) = T`;
-   `contains_closures_alt (clos_Letrec t loc_opt ws_opt fns x1) = T`];;
+            xs)`];;
 
 (* HOL4 to_data_cvScript.sml:1319: ML code, not ported *)
+
+(* contains_closures_alt_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let contains_closures_alt_pre_def = new_specification
+  ["contains_closures_alt_pre"] (prove
+ (`?(contains_closures_alt_pre':clos_exp->bool). (!(v1:clos_exp).
+  contains_closures_alt_pre' v1) /\ (!(v:clos_exp list).
+  contains_closures_alts_pre v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let contains_closures_alt_pre = prove
@@ -1183,9 +1363,13 @@ let contains_closures_alt_thm = prove
 
 let merge_alt_def,merge_alt_ind = define_guess_clauses
   [`(merge_alt clos_known_Impossible y = y) /\
-    (merge_alt x clos_known_Impossible = x) /\
-    (merge_alt (clos_known_ClosNoInline m1 n1) (clos_known_ClosNoInline m2 n2)
-      =
+    (merge_alt x clos_known_Impossible = x)`;
+   `merge_alt (clos_known_Tuple tg1 xs) (clos_known_Tuple tg2 ys) =
+         if LENGTH xs = LENGTH ys /\ tg1 = tg2 then clos_known_Tuple tg1
+             (merge_alts xs ys)
+         else clos_known_Other`;
+   `(merge_alt (clos_known_ClosNoInline m1 n1) (clos_known_ClosNoInline m2 n2)
+     =
          if m1 = m2 /\ n1 = n2 then clos_known_ClosNoInline m1 n1 else
              clos_known_Other) /\
     (merge_alt (clos_known_Clos m1 n1 e1 s1) (clos_known_Clos m2 n2 e2 s2) =
@@ -1193,16 +1377,20 @@ let merge_alt_def,merge_alt_ind = define_guess_clauses
              (clos_known_Clos m1 n1 e1 s1:val_approx) else clos_known_Other) /\
     (merge_alt (clos_known_Int i) (clos_known_Int j) = if i = j then
     (clos_known_Int i:val_approx) else clos_known_Other) /\
-    (merge_alt _ _ = clos_known_Other) /\
-    (merge_alts _ _ = [])`;
-   `merge_alt (clos_known_Tuple tg1 xs) (clos_known_Tuple tg2 ys) =
-         if LENGTH xs = LENGTH ys /\ tg1 = tg2 then clos_known_Tuple tg1
-             (merge_alts xs ys)
-         else clos_known_Other`;
+    (merge_alt _ _ = clos_known_Other)`;
    `merge_alts (CONS x xs) (CONS y ys) = CONS (merge_alt x y) (merge_alts
-    xs ys)`];;
+    xs ys)`;
+   `merge_alts _ _ = []`];;
 
 (* HOL4 to_data_cvScript.sml:1364: ML code, not ported *)
+
+(* merge_alt_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let merge_alt_pre_def = new_specification ["merge_alt_pre"] (prove
+ (`?(merge_alt_pre':val_approx->val_approx->bool). (!(v01:val_approx)
+  (v1:val_approx). merge_alt_pre' v01 v1) /\ (!(v0:val_approx list)
+  (v:val_approx list). merge_alts_pre v0 v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let merge_alt_pre = prove
@@ -1218,6 +1406,15 @@ let merge_alt_thm = prove
 (* HOL4 to_data_cvScript.sml:1382: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:1384: ML code, not ported *)
+
+(* clos_known_known_op_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let clos_known_known_op_pre_def = new_specification
+  ["clos_known_known_op_pre"] (prove
+ (`?(clos_known_known_op_pre':clos_op->val_approx list->val_approx
+  spt->bool). !(v:clos_op) (as:val_approx list) (g:val_approx spt).
+  clos_known_known_op_pre' v as g`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let clos_known_known_op_pre = prove
@@ -1251,6 +1448,13 @@ let pure_alt_def,pure_alt_ind = define_guess
    (pure_alts (CONS x xs) <=> pure_alt x /\ pure_alts xs)`;;
 
 (* HOL4 to_data_cvScript.sml:1432: ML code, not ported *)
+
+(* pure_alt_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let pure_alt_pre_def = new_specification ["pure_alt_pre"] (prove
+ (`?(pure_alt_pre':clos_exp->bool). (!(v1:clos_exp). pure_alt_pre' v1)
+  /\ (!(v:clos_exp list). pure_alts_pre v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let pure_alt_pre = prove
@@ -1295,8 +1499,8 @@ let decide_inline_alt_LetInline = prove
      decide_inline_alt c fapx lopt arity = inlD_LetInline body ==> 0 < c`,
   CHEAT_TAC);;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_)list; t
-   is tra, mlstring and (mlstring list); xs is (exp list), (_)list and
+(* the clauses in 5 quotations: fns is ((num # exp) list) and (_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list), (_)list and
    (_#_)list, which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      inv_image (MEASURE I LEX MEASURE I)
@@ -1387,15 +1591,8 @@ let known_alt_def,known_alt_ind = define_guess_clauses
                         // but we must do so after evaluating the args.
                         clos_Let (mk_cons t 0) (SNOC e1 (MAP FST ea2))
                               (clos_known_mk_Ticks t 1 (LENGTH xs)
-                                  ebody),abody)),g)) /\
-    (known_alts inl_factor inl_max [] vs (g:val_approx spt) = ([],g)) /\
-    (known_alts inl_factor inl_max (CONS (x:clos_exp) xs) vs (g:val_approx spt)
-    =
-         let (eas1,g) = known_alt inl_factor inl_max (x) vs g in
-         let (eas2,g) = known_alts inl_factor inl_max (xs) vs g in
-           (CONS eas1 eas2,g)) /\
-    (known_let_alts _ _ _ _ _ [] = [])`;
-   `(known_alt inl_factor inl_max (clos_Fn t loc_opt ws_opt num_args x1) vs
+                                  ebody),abody)),g))`;
+   `known_alt inl_factor inl_max (clos_Fn t loc_opt ws_opt num_args x1) vs
     (g:val_approx spt) =
          let (ea1,g) = known_alt inl_factor inl_max (x1) (APPEND (REPLICATE
              num_args clos_known_Other) vs) g in
@@ -1403,16 +1600,8 @@ let known_alt_def,known_alt_ind = define_guess_clauses
            (((clos_Fn t loc_opt NONE num_args body,
               (match loc_opt with SOME loc -> clos_approx inl_max loc
                   num_args x1
-                | NONE -> clos_known_Other))),g)) /\
-    (known_let_alts clos vs inl_factor inl_max (g:val_approx spt) (CONS
-    (num_args,x) xs) =
-       let
-         new_vs = APPEND (APPEND (REPLICATE num_args clos_known_Other)
-             clos) vs in let
-         res = known_alt inl_factor inl_max x new_vs g in CONS
-             (num_args,FST (FST res)) (known_let_alts clos vs inl_factor
-             inl_max g xs))`;
-   `known_alt inl_factor inl_max (clos_Letrec t loc_opt _ fns x1) vs
+                | NONE -> clos_known_Other))),g)`;
+   `(known_alt inl_factor inl_max (clos_Letrec t loc_opt _ fns x1) vs
     (g:val_approx spt) =
          let clos = (match loc_opt with
                        NONE -> REPLICATE (LENGTH fns) clos_known_Other
@@ -1423,9 +1612,33 @@ let known_alt_def,known_alt_ind = define_guess_clauses
          let (ea1,g) = known_alt inl_factor inl_max (x1) (APPEND clos vs) g
              in
          let (e1,a1) = ea1 in
-           (((clos_Letrec t loc_opt NONE new_fns e1,a1)),g)`];;
+           (((clos_Letrec t loc_opt NONE new_fns e1,a1)),g)) /\
+    (known_alts inl_factor inl_max [] vs (g:val_approx spt) = ([],g))`;
+   `(known_alts inl_factor inl_max (CONS (x:clos_exp) xs) vs (g:val_approx spt)
+    =
+         let (eas1,g) = known_alt inl_factor inl_max (x) vs g in
+         let (eas2,g) = known_alts inl_factor inl_max (xs) vs g in
+           (CONS eas1 eas2,g)) /\
+    (known_let_alts _ _ _ _ _ [] = [])`;
+   `known_let_alts clos vs inl_factor inl_max (g:val_approx spt) (CONS
+    (num_args,x) xs) =
+       let
+         new_vs = APPEND (APPEND (REPLICATE num_args clos_known_Other)
+             clos) vs in let
+         res = known_alt inl_factor inl_max x new_vs g in CONS
+             (num_args,FST (FST res)) (known_let_alts clos vs inl_factor
+             inl_max g xs)`];;
 
 (* HOL4 to_data_cvScript.sml:1593-1606: a proof *)
+
+(* clos_op_lift_exps_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let clos_op_lift_exps_pre_def = new_specification
+  ["clos_op_lift_exps_pre"] (prove
+ (`?(clos_op_lift_exps_pre':clos_exp list->num->clos_exp list->bool).
+  !(v:clos_exp list) (n:num) (binds:clos_exp list). clos_op_lift_exps_pre' v
+  n binds`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let clos_op_lift_exps_pre = prove
@@ -1436,13 +1649,13 @@ let eq_pure_list_alt,eq_pure_list_alt_ind = define_guess
   `eq_pure_list_alt x1 x2 =
    match (x1,x2) with
      (SUC ck,[x,y]) ->
-    (match eq_direct x y with SOME z -> display_List [z]
+    (match eq_direct x y with SOME z -> misc_List [z]
      | NONE ->
        (match dest_Op clos_op_dest_Cons x,dest_Op clos_op_dest_Cons y with
-         (NONE,NONE) -> display_List [clos_Op backend_common_None (clos_BlockOp
-         ast_Equal) [x; y]]
+         (NONE,NONE) -> misc_List [clos_Op backend_common_None (clos_BlockOp
+         clos_Equal) [x; y]]
        | (SOME (t1,xs),SOME (t2,ys)) ->
-            if ~(t1 = t2) \/ ~(LENGTH xs = LENGTH ys) then display_List
+            if ~(t1 = t2) \/ ~(LENGTH xs = LENGTH ys) then misc_List
               [MakeBool F]
             else eq_pure_list_alt ck (ZIP (REVERSE xs) (REVERSE ys))
        | (SOME (t1,xs),NONE) ->
@@ -1458,13 +1671,25 @@ let eq_pure_list_alt,eq_pure_list_alt_ind = define_guess
 
 (* HOL4 to_data_cvScript.sml:1633: ML code, not ported *)
 
+(* eq_pure_list_alt_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let eq_pure_list_alt_pre_def = new_specification
+  ["eq_pure_list_alt_pre"] (prove
+ (`?(eq_pure_list_alt_pre':num->(clos_exp#clos_exp) list->bool). !(v0:num)
+  (v:(clos_exp#clos_exp) list). eq_pure_list_alt_pre' v0 v`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let eq_pure_list_alt_pre = prove
  (`!v0 v. eq_pure_list_alt_pre v0 v`,
   CHEAT_TAC);;
 
-(* HOL4 to_data_cvScript.sml:1644-1648: a theorem that HOL4 states as the
-   value of an ML expression: SUM_MAP_const *)
+(* HOL4 to_data_cvScript.sml:1644-1648: HOL4 computes this statement *)
+(* [local] *)
+let SUM_MAP_const = prove
+ (`!(f:'a->num) (ls:'a list). SUM (MAP (\(x':'a). f x' + (x:num)) ls) = SUM
+  (MAP f ls) + LENGTH ls * x`,
+  CHEAT_TAC);;
 
 let eq_pure_list_alt_thm = prove
  (`!ck xs. SUM (MAP (\(x,y). 1 + cons_measure x + cons_measure y +
@@ -1497,14 +1722,27 @@ let cons_measure_alt_def,cons_measure_alt_ind = define_guess
 
 (* HOL4 to_data_cvScript.sml:1725-1736: a proof *)
 
+(* cons_measure_alt_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let cons_measure_alt_pre_def = new_specification
+  ["cons_measure_alt_pre"] (prove
+ (`?(cons_measure_alt_pre':clos_exp->bool). (!(x:clos_exp).
+  cons_measure_alt_pre' x) /\ (!(v:clos_exp list). cons_measures_alt_pre v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let cons_measure_alt_pre = prove
  (`(!x. cons_measure_alt_pre x) /\
    (!v. cons_measures_alt_pre v)`,
   CHEAT_TAC);;
 
-(* HOL4 to_data_cvScript.sml:1746-1747: a theorem that HOL4 states as the
-   value of an ML expression: cons_measure_pmatch_elim *)
+(* HOL4 to_data_cvScript.sml:1746-1747: HOL4 computes this statement *)
+(* [local] *)
+let cons_measure_pmatch_elim = prove
+ (`!(x:clos_exp). cons_measure x = (match dest_Op clos_op_dest_Cons x with
+  NONE -> 0 | SOME v -> (match v with (v1,xs) -> SUM (MAP (\(a:clos_exp).
+  cons_measure a) xs) + LENGTH xs + 1))`,
+  CHEAT_TAC);;
 
 let cons_measure_alt_thm = prove
  (`(!x. cons_measure_alt x = cons_measure x) /\
@@ -1550,6 +1788,19 @@ let cv_add_oneline = prove
 
 (* HOL4 to_data_cvScript.sml:1809-1829: a proof *)
 
+(* known_alt_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let known_alt_pre_def = new_specification ["known_alt_pre"] (prove
+ (`?(known_alt_pre':num->num->clos_exp->val_approx list->val_approx
+  spt->bool). (!(inl_factor:num) (inl_max:num) (v7:clos_exp) (vs:val_approx
+  list) (g:val_approx spt). known_alt_pre' inl_factor inl_max v7 vs g)
+  /\ (!(inl_factor:num) (inl_max:num) (v6:clos_exp list) (vs:val_approx list)
+  (g:val_approx spt). known_alts_pre inl_factor inl_max v6 vs g)
+  /\ (!(v1:val_approx list) (v2:val_approx list) (v3:num) (v4:num)
+  (v5:val_approx spt) (v:(num#clos_exp) list). known_let_alts_pre v1 v2 v3 v4
+  v5 v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let known_alt_pre = prove
  (`(!inl_factor inl_max v vs g. known_alt_pre inl_factor inl_max v vs g) /\
@@ -1586,6 +1837,16 @@ let known_alt_thm = prove
 
 (* HOL4 to_data_cvScript.sml:1880: ML code, not ported *)
 
+(* clos_fvs_remove_fvs_sing_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let clos_fvs_remove_fvs_sing_pre_def = new_specification
+  ["clos_fvs_remove_fvs_sing_pre"] (prove
+ (`?(clos_fvs_remove_fvs_sing_pre':num->clos_exp->bool). (!(fvs:num)
+  (v2:clos_exp). clos_fvs_remove_fvs_sing_pre' fvs v2) /\ (!(fvs:num)
+  (v1:clos_exp list). clos_fvs_remove_fvs_list_pre fvs v1) /\ (!(m:num)
+  (fvs:num) (v:(num#clos_exp) list). clos_fvs_remove_fvs_let_pre m fvs v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let clos_fvs_remove_fvs_sing_pre = prove
  (`(!fvs v. clos_fvs_remove_fvs_sing_pre fvs v) /\
@@ -1599,6 +1860,16 @@ let clos_fvs_remove_fvs_sing_pre = prove
 
 (* HOL4 to_data_cvScript.sml:1894: ML code, not ported *)
 
+(* clos_ticks_remove_ticks_sing_pre, which the next block uses, is made by
+   ML code of the source; this is what HOL4 knows of it *)
+let clos_ticks_remove_ticks_sing_pre_def = new_specification
+  ["clos_ticks_remove_ticks_sing_pre"] (prove
+ (`?(clos_ticks_remove_ticks_sing_pre':clos_exp->bool). (!(v2:clos_exp).
+  clos_ticks_remove_ticks_sing_pre' v2) /\ (!(v1:clos_exp list).
+  clos_ticks_remove_ticks_list_pre v1) /\ (!(v:(num#clos_exp) list).
+  clos_ticks_remove_ticks_let_pre v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let clos_ticks_remove_ticks_sing_pre = prove
  (`(!v. clos_ticks_remove_ticks_sing_pre v) /\
@@ -1609,6 +1880,16 @@ let clos_ticks_remove_ticks_sing_pre = prove
 (* HOL4 to_data_cvScript.sml:1904: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:1906: ML code, not ported *)
+
+(* clos_letop_let_op_sing_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let clos_letop_let_op_sing_pre_def = new_specification
+  ["clos_letop_let_op_sing_pre"] (prove
+ (`?(clos_letop_let_op_sing_pre':clos_exp->bool). (!(v2:clos_exp).
+  clos_letop_let_op_sing_pre' v2) /\ (!(v1:clos_exp list).
+  clos_letop_let_op_list_pre v1) /\ (!(v:(num#clos_exp) list).
+  clos_letop_let_op_let_pre v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let clos_letop_let_op_sing_pre = prove
@@ -1633,6 +1914,16 @@ let free_eq_free = prove
 
 (* HOL4 to_data_cvScript.sml:1951-1958: a proof *)
 
+(* clos_call_calls_sing_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let clos_call_calls_sing_pre_def = new_specification
+  ["clos_call_calls_sing_pre"] (prove
+ (`?(clos_call_calls_sing_pre':clos_exp->1 spt#(num#num#clos_exp)
+  list->bool). (!(v1:clos_exp) (g:1 spt#(num#num#clos_exp) list).
+  clos_call_calls_sing_pre' v1 g) /\ (!(v:clos_exp list) (g:1
+  spt#(num#num#clos_exp) list). clos_call_calls_sing_list_pre v g)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let clos_call_calls_sing_pre = prove
  (`(!v g. clos_call_calls_sing_pre v g) /\
@@ -1646,6 +1937,18 @@ let clos_call_calls_sing_pre = prove
 (* clos_annotate *)
 
 (* HOL4 to_data_cvScript.sml:1986: ML code, not ported *)
+(* clos_annotate_shift_sing_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let clos_annotate_shift_sing_pre_def = new_specification
+  ["clos_annotate_shift_sing_pre"] (prove
+ (`?(clos_annotate_shift_sing_pre':clos_exp->num->num->num spt->bool).
+  (!(v2:clos_exp) (m:num) (l:num) (i:num spt). clos_annotate_shift_sing_pre'
+  v2 m l i) /\ (!(v1:clos_exp list) (m:num) (l:num) (i:num spt).
+  clos_annotate_shift_list_pre v1 m l i) /\ (!(fns_len:num) (k:num)
+  (new_i:num spt) (v:(num#clos_exp) list). clos_annotate_shift_letrec_pre
+  fns_len k new_i v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let clos_annotate_shift_sing_pre = prove
  (`(!v m l i. clos_annotate_shift_sing_pre v m l i) /\
@@ -1654,6 +1957,16 @@ let clos_annotate_shift_sing_pre = prove
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:1996: ML code, not ported *)
+(* clos_annotate_alt_free_sing_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let clos_annotate_alt_free_sing_pre_def = new_specification
+  ["clos_annotate_alt_free_sing_pre"] (prove
+ (`?(clos_annotate_alt_free_sing_pre':clos_exp->bool). (!(v2:clos_exp).
+  clos_annotate_alt_free_sing_pre' v2) /\ (!(v1:clos_exp list).
+  clos_annotate_alt_free_list_pre v1) /\ (!(m:num) (v:(num#clos_exp) list).
+  clos_annotate_alt_free_letrec_pre m v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let clos_annotate_alt_free_sing_pre = prove
  (`(!v. clos_annotate_alt_free_sing_pre v) /\
@@ -1697,6 +2010,16 @@ let cv_size_cv_map_snd_le = prove
 
 (* HOL4 to_data_cvScript.sml:2065-2071: a proof *)
 
+(* clos_to_bvl_get_src_names_sing_pre, which the next block uses, is made by
+   ML code of the source; this is what HOL4 knows of it *)
+let clos_to_bvl_get_src_names_sing_pre_def = new_specification
+  ["clos_to_bvl_get_src_names_sing_pre"] (prove
+ (`?(clos_to_bvl_get_src_names_sing_pre':clos_exp->mlstring spt->bool).
+  (!(v1:clos_exp) (l:mlstring spt). clos_to_bvl_get_src_names_sing_pre' v1 l)
+  /\ (!(v:clos_exp list) (l:mlstring spt). clos_to_bvl_get_src_names_list_pre
+  v l)`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let clos_to_bvl_get_src_names_sing_pre = prove
  (`(!v l. clos_to_bvl_get_src_names_sing_pre v l) /\
@@ -1708,6 +2031,12 @@ let clos_to_bvl_get_src_names_sing_pre = prove
 (* HOL4 to_data_cvScript.sml:2083: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2085: ML code, not ported *)
+(* clos_to_bvl_recc_Lets_pre, which the next block uses, is made by ML code
+   of the source; this is its definition *)
+let clos_to_bvl_recc_Lets_pre_def = new_definition
+  `clos_to_bvl_recc_Lets_pre (n:num) (nargs:num list) (k:num) (rest:bvl_exp)
+  <=> k <= LENGTH nargs`;;
+
 (* [cv_pre] *)
 let clos_to_bvl_recc_Lets_pre = prove
  (`!n nargs k rest.
@@ -1717,6 +2046,12 @@ let clos_to_bvl_recc_Lets_pre = prove
 (* HOL4 to_data_cvScript.sml:2093: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2095: ML code, not ported *)
+(* clos_to_bvl_build_recc_lets_pre, which the next block uses, is made by ML
+   code of the source; this is its definition *)
+let clos_to_bvl_build_recc_lets_pre_def = new_definition
+  `clos_to_bvl_build_recc_lets_pre (nargs:num list) (vs:num list) (n1:num)
+  (fns_l:num) (c3:bvl_exp) <=> ~(nargs = []) /\ fns_l <= LENGTH nargs`;;
+
 (* [cv_pre] *)
 let clos_to_bvl_build_recc_lets_pre = prove
  (`!nargs vs n1 fns_l c3.
@@ -1727,6 +2062,17 @@ let clos_to_bvl_build_recc_lets_pre = prove
 (* HOL4 to_data_cvScript.sml:2105: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2107-2113: a proof *)
+
+(* clos_to_bvl_compile_exp_sing_pre, which the next block uses, is made by
+   ML code of the source; this is what HOL4 knows of it *)
+let clos_to_bvl_compile_exp_sing_pre_def = new_specification
+  ["clos_to_bvl_compile_exp_sing_pre"] (prove
+ (`?(clos_to_bvl_compile_exp_sing_pre':num->clos_exp->(num#num#bvl_exp)
+  list->bool). (!(max_app:num) (v1:clos_exp) (aux:(num#num#bvl_exp) list).
+  clos_to_bvl_compile_exp_sing_pre' max_app v1 aux) /\ (!(max_app:num)
+  (v:clos_exp list) (aux:(num#num#bvl_exp) list).
+  clos_to_bvl_compile_exp_list_pre max_app v aux)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let clos_to_bvl_compile_exp_sing_pre = prove
@@ -1740,6 +2086,16 @@ let clos_to_bvl_compile_exp_sing_pre = prove
 
 (* HOL4 to_data_cvScript.sml:2128-2130: a proof *)
 
+(* cv_clos_to_bvl_code_split, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let cv_clos_to_bvl_code_split_def = new_specification
+  ["cv_clos_to_bvl_code_split"] (prove
+ (`?(cv_clos_to_bvl_code_split':cv->cv->cv->cv). !(cv_v:cv) (cv_xs:cv)
+  (cv_ys:cv). cv_clos_to_bvl_code_split' cv_v cv_xs cv_ys = cv_if (cv_ispair
+  cv_v) (cv_clos_to_bvl_code_split' (cv_snd cv_v) (cv_Pair (cv_fst cv_v)
+  cv_ys) cv_xs) (cv_Pair cv_xs cv_ys)`,
+  CHEAT_TAC));;
+
 let cv_clos_to_bvl_code_split_imp = prove
  (`!x y z r1 r2.
      cv_clos_to_bvl_code_split x y z = cv_Pair r1 r2 /\ ~(cv_size y = 0)
@@ -1749,6 +2105,14 @@ let cv_clos_to_bvl_code_split_imp = prove
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2144-2147: a proof *)
+
+(* clos_to_bvl_code_sort_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let clos_to_bvl_code_sort_pre_def = new_specification
+  ["clos_to_bvl_code_sort_pre"] (prove
+ (`?(clos_to_bvl_code_sort_pre':(num#'a) list->bool). !(v:(num#'a) list).
+  clos_to_bvl_code_sort_pre' v`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let clos_to_bvl_code_sort_pre = prove
@@ -1768,13 +2132,13 @@ let clos_to_bvl_code_sort_pre = prove
 
 let mk_add_const_def = new_definition
   `mk_add_const = (\x1 c2.
-             if c2 = (&0) then x1 else word_Op (clos_IntOp clos_Add) [x1;
-               word_Op (clos_IntOp (clos_Const c2)) []])`;;
+             if c2 = (&0) then x1 else bvl_Op (clos_IntOp clos_Add) [x1;
+               bvl_Op (clos_IntOp (clos_Const c2)) []])`;;
 
 let mk_add_def = new_definition
   `mk_add = (\x1 x2.
    (let
-      default = word_Op (clos_IntOp clos_Add) [x1; x2] in
+      default = bvl_Op (clos_IntOp clos_Add) [x1; x2] in
       match dest_simple x2 with
         NONE ->
           (match case_op_const x1 with
@@ -1787,16 +2151,16 @@ let mk_add_def = new_definition
                  (op1,x11,n12) ->
                    if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp clos_Add
                      then
-                     mk_add_const (word_Op (clos_IntOp clos_Add) [x11; x21])
+                     mk_add_const (bvl_Op (clos_IntOp clos_Add) [x11; x21])
                        (n22 + n12)
                    else if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp
                      clos_Sub then
-                     word_Op (clos_IntOp clos_Sub)
-                       [word_Op (clos_IntOp clos_Sub) [x11; x21];
-                        word_Op (clos_IntOp (clos_Const (n22 + n12))) []]
+                     bvl_Op (clos_IntOp clos_Sub)
+                       [bvl_Op (clos_IntOp clos_Sub) [x11; x21];
+                        bvl_Op (clos_IntOp (clos_Const (n22 + n12))) []]
                    else if op1 = clos_IntOp clos_Sub /\ op2 = clos_IntOp
                      clos_Add then
-                     mk_add_const (word_Op (clos_IntOp clos_Sub) [x11; x21])
+                     mk_add_const (bvl_Op (clos_IntOp clos_Sub) [x11; x21])
                        (n22 + n12)
                    else default)))
       | SOME n2 ->
@@ -1804,17 +2168,17 @@ let mk_add_def = new_definition
           NONE ->
             (match dest_simple x1 with
                NONE -> mk_add_const x1 n2
-             | SOME n1 -> word_Op (clos_IntOp (clos_Const (n2 + n1))) [])
+             | SOME n1 -> bvl_Op (clos_IntOp (clos_Const (n2 + n1))) [])
         | SOME (clos_IntOp clos_Add,x11,n12) -> mk_add_const x11 (n2 + n12)
         | SOME (clos_IntOp clos_Sub,x11,n12) ->
-          word_Op (clos_IntOp clos_Sub) [x11; word_Op (clos_IntOp
-            (clos_Const (n2 + n12))) []]
+          bvl_Op (clos_IntOp clos_Sub) [x11; bvl_Op (clos_IntOp (clos_Const
+            (n2 + n12))) []]
         | SOME (op,x11,n12) -> default)))`;;
 
 let mk_sub_def = new_definition
   `mk_sub = (\x1 x2.
    (let
-      default = word_Op (clos_IntOp clos_Sub) [x1; x2] in
+      default = bvl_Op (clos_IntOp clos_Sub) [x1; x2] in
       match dest_simple x2 with
         NONE ->
           (match case_op_const x1 with
@@ -1827,17 +2191,17 @@ let mk_sub_def = new_definition
                  (op1,x11,n12) ->
                    if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp clos_Add
                      then
-                     word_Op (clos_IntOp clos_Add)
-                       [word_Op (clos_IntOp clos_Sub) [x11; x21];
-                        word_Op (clos_IntOp (clos_Const (n22 - n12))) []]
+                     bvl_Op (clos_IntOp clos_Add)
+                       [bvl_Op (clos_IntOp clos_Sub) [x11; x21];
+                        bvl_Op (clos_IntOp (clos_Const (n22 - n12))) []]
                    else if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp
                      clos_Sub then
-                     word_Op (clos_IntOp clos_Sub)
-                       [word_Op (clos_IntOp clos_Add) [x11; x21];
-                        word_Op (clos_IntOp (clos_Const (n22 - n12))) []]
+                     bvl_Op (clos_IntOp clos_Sub)
+                       [bvl_Op (clos_IntOp clos_Add) [x11; x21];
+                        bvl_Op (clos_IntOp (clos_Const (n22 - n12))) []]
                    else if op1 = clos_IntOp clos_Sub /\ op2 = clos_IntOp
                      clos_Add then
-                     mk_add_const (word_Op (clos_IntOp clos_Add) [x11; x21])
+                     mk_add_const (bvl_Op (clos_IntOp clos_Add) [x11; x21])
                        (n22 - n12)
                    else default)))
       | SOME n2 ->
@@ -1845,17 +2209,17 @@ let mk_sub_def = new_definition
           NONE ->
             (match dest_simple x1 with
                NONE -> default
-             | SOME n1 -> word_Op (clos_IntOp (clos_Const (n2 - n1))) [])
+             | SOME n1 -> bvl_Op (clos_IntOp (clos_Const (n2 - n1))) [])
         | SOME (clos_IntOp clos_Add,x11,n12) ->
-          word_Op (clos_IntOp clos_Sub) [x11; word_Op (clos_IntOp
-            (clos_Const (n2 - n12))) []]
+          bvl_Op (clos_IntOp clos_Sub) [x11; bvl_Op (clos_IntOp (clos_Const
+            (n2 - n12))) []]
         | SOME (clos_IntOp clos_Sub,x11,n12) -> mk_add_const x11 (n2 - n12)
         | SOME (op,x11,n12) -> default)))`;;
 
 let mk_mul_def = new_definition
   `mk_mul = (\x1 x2.
    (let
-      default = word_Op (clos_IntOp clos_Mult) [x1; x2] in
+      default = bvl_Op (clos_IntOp clos_Mult) [x1; x2] in
       match dest_simple x2 with
         NONE ->
           (match case_op_const x1 with
@@ -1868,45 +2232,136 @@ let mk_mul_def = new_definition
                  (op1,x11,n12) ->
                    if op1 = clos_IntOp clos_Mult /\ op2 = clos_IntOp
                      clos_Mult then
-                     word_Op (clos_IntOp clos_Mult)
-                       [word_Op (clos_IntOp (clos_Const (n22 * n12))) [];
-                        word_Op (clos_IntOp clos_Mult) [x11; x21]]
+                     bvl_Op (clos_IntOp clos_Mult)
+                       [bvl_Op (clos_IntOp (clos_Const (n22 * n12))) [];
+                        bvl_Op (clos_IntOp clos_Mult) [x11; x21]]
                    else default)))
       | SOME n2 ->
         (match case_op_const x1 with
           NONE ->
             (match dest_simple x1 with
                NONE ->
-                 if n2 = 1 then x1
-                 else if n2 = --1 then
+                 if n2 = (&1) then x1
+                 else if n2 = --(&1) then
                    (let
-                      default = word_Op (clos_IntOp clos_Sub) [x1; word_Op
+                      default = bvl_Op (clos_IntOp clos_Sub) [x1; bvl_Op
                         (clos_IntOp (clos_Const (&0))) []] in
                       match case_op_const x1 with
                         NONE ->
                           (match dest_simple x1 with
                              NONE -> default
-                           | SOME n1 -> word_Op (clos_IntOp (clos_Const
+                           | SOME n1 -> bvl_Op (clos_IntOp (clos_Const
                              (--n1))) [])
                       | SOME (clos_IntOp clos_Add,x11,n12) ->
-                        word_Op (clos_IntOp clos_Sub) [x11; word_Op
+                        bvl_Op (clos_IntOp clos_Sub) [x11; bvl_Op
                           (clos_IntOp (clos_Const (--n12))) []]
                       | SOME (clos_IntOp clos_Sub,x11,n12) ->
                         mk_add_const x11 (--n12)
                       | SOME (op,x11,n12) -> default)
                  else default
-             | SOME n1 -> word_Op (clos_IntOp (clos_Const (n2 * n1))) [])
+             | SOME n1 -> bvl_Op (clos_IntOp (clos_Const (n2 * n1))) [])
         | SOME (clos_IntOp clos_Mult,x11,n12) ->
-          word_Op (clos_IntOp clos_Mult) [x11; word_Op (clos_IntOp
-            (clos_Const (n2 * n12))) []]
+          bvl_Op (clos_IntOp clos_Mult) [x11; bvl_Op (clos_IntOp (clos_Const
+            (n2 * n12))) []]
         | SOME (op,x11,n12) -> default)))`;;
 
-(* HOL4 to_data_cvScript.sml:2298-2306: a theorem that HOL4 states as the
-   value of an ML expression: SmartOp2_eq *)
+(* HOL4 to_data_cvScript.sml:2298-2306: HOL4 computes this statement *)
+let SmartOp2_eq = prove
+ (`!(op:clos_op) (x1:bvl_exp) (x2:bvl_exp). SmartOp2 (op,x1,x2) = (let
+  default = bvl_Op op [x1; x2] in (if op = clos_IntOp clos_Add then (let
+  default = bvl_Op (clos_IntOp clos_Add) [x1; x2] in (match dest_simple x2
+  with NONE -> (match case_op_const x1 with NONE -> default | SOME v51 ->
+  (match case_op_const x2 with NONE -> default | SOME v7 -> (match v7 with
+  (op2,v111) -> (match v111 with (x21,n22) -> (match v51 with (op1,v191) ->
+  (match v191 with (x11,n12) -> (if op1 = clos_IntOp clos_Add /\ op2 =
+  clos_IntOp clos_Add then mk_add_const (bvl_Op (clos_IntOp clos_Add) [x11;
+  x21]) (n22 + n12) else (if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp
+  clos_Sub then bvl_Op (clos_IntOp clos_Sub) [bvl_Op (clos_IntOp clos_Sub)
+  [x11; x21]; bvl_Op (clos_IntOp (clos_Const (n22 + n12))) []] else (if op1 =
+  clos_IntOp clos_Sub /\ op2 = clos_IntOp clos_Add then mk_add_const (bvl_Op
+  (clos_IntOp clos_Sub) [x11; x21]) (n22 + n12) else default))))))))) | SOME
+  n2 -> (match case_op_const x1 with NONE -> (match dest_simple x1 with NONE
+  -> mk_add_const x1 n2 | SOME n1 -> bvl_Op (clos_IntOp (clos_Const (n2 +
+  n1))) []) | SOME v1 -> (match v1 with (op,v5) -> (match v5 with (x11,n12)
+  -> (if op = clos_IntOp clos_Add then mk_add_const x11 (n2 + n12) else (if
+  op = clos_IntOp clos_Sub then bvl_Op (clos_IntOp clos_Sub) [x11; bvl_Op
+  (clos_IntOp (clos_Const (n2 + n12))) []] else default))))))) else (if op =
+  clos_IntOp clos_Sub then (let default = bvl_Op (clos_IntOp clos_Sub) [x1;
+  x2] in (match dest_simple x2 with NONE -> (match case_op_const x1 with NONE
+  -> default | SOME v51 -> (match case_op_const x2 with NONE -> default |
+  SOME v7 -> (match v7 with (op2,v111) -> (match v111 with (x21,n22) ->
+  (match v51 with (op1,v191) -> (match v191 with (x11,n12) -> (if op1 =
+  clos_IntOp clos_Add /\ op2 = clos_IntOp clos_Add then bvl_Op (clos_IntOp
+  clos_Add) [bvl_Op (clos_IntOp clos_Sub) [x11; x21]; bvl_Op (clos_IntOp
+  (clos_Const (n22 - n12))) []] else (if op1 = clos_IntOp clos_Add /\ op2 =
+  clos_IntOp clos_Sub then bvl_Op (clos_IntOp clos_Sub) [bvl_Op (clos_IntOp
+  clos_Add) [x11; x21]; bvl_Op (clos_IntOp (clos_Const (n22 - n12))) []] else
+  (if op1 = clos_IntOp clos_Sub /\ op2 = clos_IntOp clos_Add then
+  mk_add_const (bvl_Op (clos_IntOp clos_Add) [x11; x21]) (n22 - n12) else
+  default))))))))) | SOME n2 -> (match case_op_const x1 with NONE -> (match
+  dest_simple x1 with NONE -> default | SOME n1 -> bvl_Op (clos_IntOp
+  (clos_Const (n2 - n1))) []) | SOME v1 -> (match v1 with (op,v5) -> (match
+  v5 with (x11,n12) -> (if op = clos_IntOp clos_Add then bvl_Op (clos_IntOp
+  clos_Sub) [x11; bvl_Op (clos_IntOp (clos_Const (n2 - n12))) []] else (if op
+  = clos_IntOp clos_Sub then mk_add_const x11 (n2 - n12) else default)))))))
+  else (if op = clos_IntOp clos_Mult then (let default = bvl_Op (clos_IntOp
+  clos_Mult) [x1; x2] in (match dest_simple x2 with NONE -> (match
+  case_op_const x1 with NONE -> default | SOME v51 -> (match case_op_const x2
+  with NONE -> default | SOME v7 -> (match v7 with (op2,v111) -> (match v111
+  with (x21,n22) -> (match v51 with (op1,v191) -> (match v191 with (x11,n12)
+  -> (if op1 = clos_IntOp clos_Mult /\ op2 = clos_IntOp clos_Mult then bvl_Op
+  (clos_IntOp clos_Mult) [bvl_Op (clos_IntOp (clos_Const (n22 * n12))) [];
+  bvl_Op (clos_IntOp clos_Mult) [x11; x21]] else default))))))) | SOME n2 ->
+  (match case_op_const x1 with NONE -> (match dest_simple x1 with NONE -> (if
+  n2 = &1 then x1 else (if n2 = --(&1) then (let default = bvl_Op (clos_IntOp
+  clos_Sub) [x1; bvl_Op (clos_IntOp (clos_Const (&0))) []] in (match
+  case_op_const x1 with NONE -> (match dest_simple x1 with NONE -> default |
+  SOME n1 -> bvl_Op (clos_IntOp (clos_Const (--n1))) []) | SOME v1 -> (match
+  v1 with (op,v5) -> (match v5 with (x11,n12) -> (if op = clos_IntOp clos_Add
+  then bvl_Op (clos_IntOp clos_Sub) [x11; bvl_Op (clos_IntOp (clos_Const
+  (--n12))) []] else (if op = clos_IntOp clos_Sub then mk_add_const x11
+  (--n12) else default)))))) else default)) | SOME n1 -> bvl_Op (clos_IntOp
+  (clos_Const (n2 * n1))) []) | SOME v1 -> (match v1 with (op,v5) -> (match
+  v5 with (x11,n12) -> (if op = clos_IntOp clos_Mult then bvl_Op (clos_IntOp
+  clos_Mult) [x11; bvl_Op (clos_IntOp (clos_Const (n2 * n12))) []] else
+  default)))))) else (if op = clos_IntOp clos_Div \/ op = clos_IntOp clos_Mod
+  \/ op = clos_IntOp clos_Less \/ op = clos_IntOp clos_LessEq \/ op =
+  clos_IntOp clos_Greater \/ op = clos_IntOp clos_GreaterEq then (match
+  dest_simple x1 with NONE -> default | SOME x12 -> (match dest_simple x2
+  with NONE -> default | SOME x22 -> (match op with clos_Label v81 -> default
+  | clos_FFI v9 -> default | clos_IntOp v10 -> (match v10 with clos_Const v18
+  -> default | clos_Add -> default | clos_Sub -> default | clos_Mult ->
+  default | clos_Div -> (if x12 = &0 then default else bvl_Op (clos_IntOp
+  (clos_Const (int_div x22 x12))) []) | clos_Mod -> (if x12 = &0 then default
+  else bvl_Op (clos_IntOp (clos_Const (integer_int_mod x22 x12))) []) |
+  clos_Less -> bvl_Bool (x22 < x12) | clos_LessEq -> bvl_Bool (x22 <= x12) |
+  clos_Greater -> bvl_Bool (x22 > x12) | clos_GreaterEq -> bvl_Bool (x22 >=
+  x12) | clos_LessConstSmall v19 -> default) | clos_WordOp v11 -> default |
+  clos_BlockOp v12 -> default | clos_GlobOp v13 -> default | clos_MemOp v14
+  -> default | clos_Install -> default | clos_ThunkOp v15 -> default))) else
+  (if op = clos_BlockOp clos_Equal then (match dest_simple x1 with NONE ->
+  (match dest_simple x2 with NONE -> default | SOME v8 -> bvl_Op
+  (clos_BlockOp (clos_EqualConst (clos_Int v8))) [x1]) | SOME i -> (match
+  dest_simple x2 with NONE -> bvl_Op (clos_BlockOp (clos_EqualConst (clos_Int
+  i))) [x2] | SOME j -> bvl_Bool (j = i))) else (if op = clos_MemOp clos_El
+  then (match dest_simple x1 with NONE -> default | SOME i -> (if i < &0 then
+  default else bvl_Op (clos_BlockOp (clos_ElemAt (num_of_int i))) [x2])) else
+  default)))))))`,
+  CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2308-2313: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2315: ML code, not ported *)
+(* bvl_const_compile_sing_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvl_const_compile_sing_pre_def = new_specification
+  ["bvl_const_compile_sing_pre"] (prove
+ (`?(bvl_const_compile_sing_pre':(bvl_exp option) list->bvl_exp->bool).
+  (!(v1:bvl_exp) (env:(bvl_exp option) list). bvl_const_compile_sing_pre' env
+  v1) /\ (!(v:bvl_exp list) (env:(bvl_exp option) list).
+  bvl_const_compile_list_pre env v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvl_const_compile_sing_pre = prove
  (`(!v env. bvl_const_compile_sing_pre env v) /\
@@ -1920,6 +2375,15 @@ let bvl_const_compile_sing_pre = prove
 (* HOL4 to_data_cvScript.sml:2327-2329: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2331: ML code, not ported *)
+(* bvl_handle_compile_sing_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvl_handle_compile_sing_pre_def = new_specification
+  ["bvl_handle_compile_sing_pre"] (prove
+ (`?(bvl_handle_compile_sing_pre':num->num->bvl_exp->bool). (!(v1:bvl_exp)
+  (l:num) (n:num). bvl_handle_compile_sing_pre' l n v1) /\ (!(v:bvl_exp list)
+  (l:num) (n:num). bvl_handle_compile_list_pre l n v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvl_handle_compile_sing_pre = prove
  (`(!v l n. bvl_handle_compile_sing_pre l n v) /\
@@ -1929,6 +2393,15 @@ let bvl_handle_compile_sing_pre = prove
 (* HOL4 to_data_cvScript.sml:2339-2341: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2343: ML code, not ported *)
+(* bvl_handle_handle_adj_vars_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvl_handle_handle_adj_vars_pre_def = new_specification
+  ["bvl_handle_handle_adj_vars_pre"] (prove
+ (`?(bvl_handle_handle_adj_vars_pre':num->num->bvl_exp->bool). (!(v1:bvl_exp)
+  (l:num) (d:num). bvl_handle_handle_adj_vars_pre' l d v1) /\ (!(v:bvl_exp
+  list) (l:num) (d:num). bvl_handle_handle_adj_vars1_pre l d v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvl_handle_handle_adj_vars_pre = prove
  (`(!v l d. bvl_handle_handle_adj_vars_pre l d v) /\
@@ -1936,6 +2409,16 @@ let bvl_handle_handle_adj_vars_pre = prove
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2351-2360: a proof *)
+
+(* bvl_handle_handle_simp_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvl_handle_handle_simp_pre_def = new_specification
+  ["bvl_handle_handle_simp_pre"] (prove
+ (`?(bvl_handle_handle_simp_pre':bvl_exp->bool). (!(v1:bvl_exp).
+  bvl_handle_handle_simp_pre' v1) /\ (!(v:bvl_exp list).
+  bvl_handle_handle_simp_list_pre v) /\ (!(x1:bvl_exp) (x2:bvl_exp) (l:num).
+  bvl_handle_make_handle_pre x1 x2 l)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let bvl_handle_handle_simp_pre = prove
@@ -1947,6 +2430,15 @@ let bvl_handle_handle_simp_pre = prove
 (* HOL4 to_data_cvScript.sml:2371-2372: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2374-2378: a proof *)
+
+(* bvl_handle_compile_seqs_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvl_handle_compile_seqs_pre_def = new_specification
+  ["bvl_handle_compile_seqs_pre"] (prove
+ (`?(bvl_handle_compile_seqs_pre':num->bvl_exp->bvl_exp option->bool).
+  !(cut_size:num) (e:bvl_exp) (acc:bvl_exp option).
+  bvl_handle_compile_seqs_pre' cut_size e acc`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let bvl_handle_compile_seqs_pre = prove
@@ -1960,6 +2452,15 @@ let bvl_handle_compile_seqs_pre = prove
 (* HOL4 to_data_cvScript.sml:2391: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2393: ML code, not ported *)
+(* bvl_inline_is_small_sing_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvl_inline_is_small_sing_pre_def = new_specification
+  ["bvl_inline_is_small_sing_pre"] (prove
+ (`?(bvl_inline_is_small_sing_pre':num->bvl_exp->bool). (!(v1:bvl_exp)
+  (n:num). bvl_inline_is_small_sing_pre' n v1) /\ (!(v:bvl_exp list) (n:num).
+  bvl_inline_is_small_list_pre n v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvl_inline_is_small_sing_pre = prove
  (`(!v n. bvl_inline_is_small_sing_pre n v) /\
@@ -1969,6 +2470,15 @@ let bvl_inline_is_small_sing_pre = prove
 (* HOL4 to_data_cvScript.sml:2401: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2403: ML code, not ported *)
+(* bvl_inline_is_rec_sing_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvl_inline_is_rec_sing_pre_def = new_specification
+  ["bvl_inline_is_rec_sing_pre"] (prove
+ (`?(bvl_inline_is_rec_sing_pre':num->bvl_exp->bool). (!(v1:bvl_exp) (n:num).
+  bvl_inline_is_rec_sing_pre' n v1) /\ (!(v:bvl_exp list) (n:num).
+  bvl_inline_is_rec_list_pre n v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvl_inline_is_rec_sing_pre = prove
  (`(!v n. bvl_inline_is_rec_sing_pre n v) /\
@@ -1978,6 +2488,17 @@ let bvl_inline_is_rec_sing_pre = prove
 (* HOL4 to_data_cvScript.sml:2411: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2413: ML code, not ported *)
+(* bvl_inline_tick_inline_all_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvl_inline_tick_inline_all_pre_def = new_specification
+  ["bvl_inline_tick_inline_all_pre"] (prove
+ (`?(bvl_inline_tick_inline_all_pre':num->(num#bvl_exp)
+  spt->(num#num#bvl_exp) list->(num#num#bvl_exp) list->bool).
+  !(v:(num#num#bvl_exp) list) (limit':num) (cs:(num#bvl_exp) spt)
+  (aux:(num#num#bvl_exp) list). bvl_inline_tick_inline_all_pre' limit' cs v
+  aux`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvl_inline_tick_inline_all_pre = prove
  (`!v limit' cs aux. bvl_inline_tick_inline_all_pre limit' cs v aux`,
@@ -1986,6 +2507,15 @@ let bvl_inline_tick_inline_all_pre = prove
 (* HOL4 to_data_cvScript.sml:2420: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2422: ML code, not ported *)
+(* bvl_inline_let_op_one_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvl_inline_let_op_one_pre_def = new_specification
+  ["bvl_inline_let_op_one_pre"] (prove
+ (`?(bvl_inline_let_op_one_pre':bvl_exp->bool). (!(v1:bvl_exp).
+  bvl_inline_let_op_one_pre' v1) /\ (!(v:bvl_exp list).
+  bvl_inline_let_op_list_pre v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvl_inline_let_op_one_pre = prove
  (`(!v. bvl_inline_let_op_one_pre v) /\
@@ -1995,6 +2525,15 @@ let bvl_inline_let_op_one_pre = prove
 (* HOL4 to_data_cvScript.sml:2430: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2432: ML code, not ported *)
+(* bvl_inline_remove_ticks_sing_pre, which the next block uses, is made by
+   ML code of the source; this is what HOL4 knows of it *)
+let bvl_inline_remove_ticks_sing_pre_def = new_specification
+  ["bvl_inline_remove_ticks_sing_pre"] (prove
+ (`?(bvl_inline_remove_ticks_sing_pre':bvl_exp->bool). (!(v1:bvl_exp).
+  bvl_inline_remove_ticks_sing_pre' v1) /\ (!(v:bvl_exp list).
+  bvl_inline_remove_ticks_list_pre v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvl_inline_remove_ticks_sing_pre = prove
  (`(!v. bvl_inline_remove_ticks_sing_pre v) /\
@@ -2013,19 +2552,38 @@ let term_ok_int_eq = prove
    (match expr with bvi_Var i -> if i < LENGTH ts then EL i ts =
      bvi_tailrec_Int else F
    | bvi_Op op xs ->
-      (if xs = [] /\ word_inst_is_const op then T else match xs with [x; y]
-        -> is_arith op /\ term_ok_int ts x /\ term_ok_int ts y
+      (if xs = [] /\ bvi_tailrec_is_const op then T else match xs with [x;
+        y] -> is_arith op /\ term_ok_int ts x /\ term_ok_int ts y
          | _ -> F)
    | _ -> F)`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2468: ML code, not ported *)
+(* bvi_tailrec_term_ok_int_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvi_tailrec_term_ok_int_pre_def = new_specification
+  ["bvi_tailrec_term_ok_int_pre"] (prove
+ (`?(bvi_tailrec_term_ok_int_pre':v_ty list->bvi_exp->bool). !(ts:v_ty list)
+  (expr:bvi_exp). bvi_tailrec_term_ok_int_pre' ts expr`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvi_tailrec_term_ok_int_pre = prove
  (`!ts expr. bvi_tailrec_term_ok_int_pre ts expr`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2477: ML code, not ported *)
+
+(* cv_bvi_tailrec_get_bin_args, which the next block uses, is made by ML
+   code of the source; this is its definition *)
+let cv_bvi_tailrec_get_bin_args_def = new_definition
+  `cv_bvi_tailrec_get_bin_args (cv_op:cv) = cv_if (cv_lt (cv_Num 4) (cv_fst
+  cv_op)) (cv_if (cv_lt (cv_Num 6) (cv_fst cv_op)) (cv_if (cv_lt (cv_Num 7)
+  (cv_fst cv_op)) (cv_Num 0) (cv_if (cv_ispair (cv_snd (cv_snd cv_op)))
+  (cv_if (cv_ispair (cv_snd (cv_snd (cv_snd cv_op)))) (cv_if (cv_ispair
+  (cv_snd (cv_snd (cv_snd (cv_snd cv_op))))) (cv_Num 0) (cv_Pair (cv_Num 1)
+  (cv_Pair (cv_fst (cv_snd (cv_snd cv_op))) (cv_fst (cv_snd (cv_snd (cv_snd
+  cv_op))))))) (cv_Num 0)) (cv_Num 0))) (cv_Num 0)) (cv_Num 0)`;;
 
 (* [local] *)
 let cv_bvi_tailrec_get_bin_args_lemma = prove
@@ -2036,12 +2594,30 @@ let cv_bvi_tailrec_get_bin_args_lemma = prove
 
 (* HOL4 to_data_cvScript.sml:2488-2493: a proof *)
 
+(* bvi_tailrec_term_ok_any_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvi_tailrec_term_ok_any_pre_def = new_specification
+  ["bvi_tailrec_term_ok_any_pre"] (prove
+ (`?(bvi_tailrec_term_ok_any_pre':v_ty list->bool->bvi_exp->bool). !(ts:v_ty
+  list) (list':bool) (v:bvi_exp). bvi_tailrec_term_ok_any_pre' ts list' v`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvi_tailrec_term_ok_any_pre = prove
  (`!ts list' v. bvi_tailrec_term_ok_any_pre ts list' v`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2503: ML code, not ported *)
+(* bvi_tailrec_scan_expr_sing_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvi_tailrec_scan_expr_sing_pre_def = new_specification
+  ["bvi_tailrec_scan_expr_sing_pre"] (prove
+ (`?(bvi_tailrec_scan_expr_sing_pre':v_ty list->num->bvi_exp->bool).
+  (!(v1:bvi_exp) (ts:v_ty list) (loc:num). bvi_tailrec_scan_expr_sing_pre' ts
+  loc v1) /\ (!(v:bvi_exp list) (ts:v_ty list) (loc:num).
+  bvi_tailrec_scan_expr_list_pre ts loc v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvi_tailrec_scan_expr_sing_pre = prove
  (`(!v ts loc. bvi_tailrec_scan_expr_sing_pre ts loc v) /\
@@ -2049,12 +2625,30 @@ let bvi_tailrec_scan_expr_sing_pre = prove
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2511: ML code, not ported *)
+(* bvi_tailrec_rewrite_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let bvi_tailrec_rewrite_pre_def = new_specification
+  ["bvi_tailrec_rewrite_pre"] (prove
+ (`?(bvi_tailrec_rewrite_pre':num->num->assoc_op->num->v_ty
+  list->bvi_exp->bool). !(loc:num) (next':num) (opr:assoc_op) (acc:num)
+  (ts:v_ty list) (v:bvi_exp). bvi_tailrec_rewrite_pre' loc next' opr acc ts v`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvi_tailrec_rewrite_pre = prove
  (`!loc next' opr acc ts v. bvi_tailrec_rewrite_pre loc next' opr acc ts v`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2520: ML code, not ported *)
+(* bvi_tailrec_has_rec_sing_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvi_tailrec_has_rec_sing_pre_def = new_specification
+  ["bvi_tailrec_has_rec_sing_pre"] (prove
+ (`?(bvi_tailrec_has_rec_sing_pre':num->bvi_exp->bool). (!(v1:bvi_exp)
+  (loc:num). bvi_tailrec_has_rec_sing_pre' loc v1) /\ (!(v:bvi_exp list)
+  (loc:num). bvi_tailrec_has_rec_list_pre loc v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvi_tailrec_has_rec_sing_pre = prove
  (`(!v loc. bvi_tailrec_has_rec_sing_pre loc v) /\
@@ -2064,6 +2658,15 @@ let bvi_tailrec_has_rec_sing_pre = prove
 (* HOL4 to_data_cvScript.sml:2528-2529: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2531: ML code, not ported *)
+(* bvi_tailrec_compile_each_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvi_tailrec_compile_each_pre_def = new_specification
+  ["bvi_tailrec_compile_each_pre"] (prove
+ (`?(bvi_tailrec_compile_each_pre':num->(num#num#bvi_exp) list->bool).
+  !(next':num) (v:(num#num#bvi_exp) list). bvi_tailrec_compile_each_pre'
+  next' v`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvi_tailrec_compile_each_pre = prove
  (`!next' v. bvi_tailrec_compile_each_pre next' v`,
@@ -2083,6 +2686,16 @@ let cv_size_FRONT = prove
 
 (* HOL4 to_data_cvScript.sml:2555-2565: a proof *)
 
+(* bvi_let_compile_sing_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvi_let_compile_sing_pre_def = new_specification
+  ["bvi_let_compile_sing_pre"] (prove
+ (`?(bvi_let_compile_sing_pre':num list->num->bvi_exp->bool). (!(env:num
+  list) (d:num) (v1:bvi_exp). bvi_let_compile_sing_pre' env d v1)
+  /\ (!(env:num list) (d:num) (v:bvi_exp list). bvi_let_compile_list_pre env
+  d v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvi_let_compile_sing_pre = prove
  (`(!env d v. bvi_let_compile_sing_pre env d v) /\
@@ -2094,6 +2707,14 @@ let bvi_let_compile_sing_pre = prove
 (* bvi_inline *)
 
 (* HOL4 to_data_cvScript.sml:2579: ML code, not ported *)
+(* bvi_inline_bvi_mk_tick_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvi_inline_bvi_mk_tick_pre_def = new_specification
+  ["bvi_inline_bvi_mk_tick_pre"] (prove
+ (`?(bvi_inline_bvi_mk_tick_pre':num->bvi_exp->bool). !(n:num) (e:bvi_exp).
+  bvi_inline_bvi_mk_tick_pre' n e`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvi_inline_bvi_mk_tick_pre = prove
  (`!n e. bvi_inline_bvi_mk_tick_pre n e`,
@@ -2102,6 +2723,16 @@ let bvi_inline_bvi_mk_tick_pre = prove
 (* HOL4 to_data_cvScript.sml:2586-2587: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2589: ML code, not ported *)
+(* bvi_inline_inline_exp_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvi_inline_inline_exp_pre_def = new_specification
+  ["bvi_inline_inline_exp_pre"] (prove
+ (`?(bvi_inline_inline_exp_pre':(num#bvi_exp) spt->bvi_exp->bool).
+  (!(cs:(num#bvi_exp) spt) (v1:bvi_exp). bvi_inline_inline_exp_pre' cs v1)
+  /\ (!(cs:(num#bvi_exp) spt) (v:bvi_exp list). bvi_inline_inline_exps_pre cs
+  v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvi_inline_inline_exp_pre = prove
  (`(!cs v. bvi_inline_inline_exp_pre cs v) /\
@@ -2109,6 +2740,15 @@ let bvi_inline_inline_exp_pre = prove
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2598-2600: ML code, not ported *)
+(* bvi_inline_remove_ticks_exp_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvi_inline_remove_ticks_exp_pre_def = new_specification
+  ["bvi_inline_remove_ticks_exp_pre"] (prove
+ (`?(bvi_inline_remove_ticks_exp_pre':bvi_exp->bool). (!(v1:bvi_exp).
+  bvi_inline_remove_ticks_exp_pre' v1) /\ (!(v:bvi_exp list).
+  bvi_inline_remove_ticks_exps_pre v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let bvi_inline_remove_ticks_exp_pre = prove
  (`(!v. bvi_inline_remove_ticks_exp_pre v) /\
@@ -2123,6 +2763,16 @@ let bvi_inline_remove_ticks_exp_pre = prove
 
 (* HOL4 to_data_cvScript.sml:2617: ML code, not ported *)
 
+(* bvi_tmc_bvi_to_cb_aux_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvi_tmc_bvi_to_cb_aux_pre_def = new_specification
+  ["bvi_tmc_bvi_to_cb_aux_pre"] (prove
+ (`?(bvi_tmc_bvi_to_cb_aux_pre':num->num->num->bvi_exp list->bool). (!(n:num)
+  (loc:num) (tag:num) (v1:bvi_exp). bvi_tmc_bvi_to_cb_aux_sing_pre n loc tag
+  v1) /\ (!(n:num) (loc:num) (tag:num) (v:bvi_exp list).
+  bvi_tmc_bvi_to_cb_aux_pre' n loc tag v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvi_tmc_bvi_to_cb_aux_pre = prove
  (`(!n loc tag v. bvi_tmc_bvi_to_cb_aux_sing_pre n loc tag v) /\
@@ -2132,6 +2782,14 @@ let bvi_tmc_bvi_to_cb_aux_pre = prove
 (* HOL4 to_data_cvScript.sml:2627-2628: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2630: ML code, not ported *)
+(* bvi_tmc_compile_each_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let bvi_tmc_compile_each_pre_def = new_specification
+  ["bvi_tmc_compile_each_pre"] (prove
+ (`?(bvi_tmc_compile_each_pre':num->(num#num#bvi_exp) list->bool).
+  !(next':num) (v:(num#num#bvi_exp) list). bvi_tmc_compile_each_pre' next' v`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvi_tmc_compile_each_pre = prove
  (`!next' v. bvi_tmc_compile_each_pre next' v`,
@@ -2144,6 +2802,17 @@ let bvi_tmc_compile_each_pre = prove
 (* HOL4 to_data_cvScript.sml:2642-2644: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2646: ML code, not ported *)
+
+(* cv_bvl_to_bvi_destLet, which the next block uses, is made by ML code of
+   the source; this is its definition *)
+let cv_bvl_to_bvi_destLet_def = new_definition
+  `cv_bvl_to_bvi_destLet (cv_v:cv) = cv_if (cv_lt (cv_Num 3) (cv_fst cv_v))
+  (cv_Pair (cv_Num 0) (cv_Pair (cv_Num 0) (cv_Num 0))) (cv_if (cv_lt (cv_Num
+  1) (cv_fst cv_v)) (cv_if (cv_lt (cv_Num 2) (cv_fst cv_v)) (cv_Pair (cv_Num
+  0) (cv_Pair (cv_Num 0) (cv_Num 0))) (cv_Pair (cv_fst (cv_snd cv_v)) (cv_snd
+  (cv_snd cv_v)))) (cv_if (cv_lt (cv_Num 0) (cv_fst cv_v)) (cv_Pair (cv_Num
+  0) (cv_Pair (cv_Num 0) (cv_Num 0))) (cv_if (cv_ispair cv_v) (cv_Pair
+  (cv_Num 0) (cv_Pair (cv_Num 0) (cv_Num 0))) (cv_Num 0))))`;;
 
 (* [local] *)
 let destLet_lemma = prove
@@ -2161,6 +2830,15 @@ let destLet_lemma2 = prove
 
 (* HOL4 to_data_cvScript.sml:2672-2679: a proof *)
 
+(* bvl_to_bvi_compile_exps_sing_pre, which the next block uses, is made by
+   ML code of the source; this is what HOL4 knows of it *)
+let bvl_to_bvi_compile_exps_sing_pre_def = new_specification
+  ["bvl_to_bvi_compile_exps_sing_pre"] (prove
+ (`?(bvl_to_bvi_compile_exps_sing_pre':num->bvl_exp->bool). (!(n:num)
+  (v1:bvl_exp). bvl_to_bvi_compile_exps_sing_pre' n v1) /\ (!(n:num)
+  (v:bvl_exp list). bvl_to_bvi_compile_exps_list_pre n v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvl_to_bvi_compile_exps_sing_pre = prove
  (`(!n v. bvl_to_bvi_compile_exps_sing_pre n v) /\
@@ -2170,6 +2848,15 @@ let bvl_to_bvi_compile_exps_sing_pre = prove
 (* HOL4 to_data_cvScript.sml:2689: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2691: ML code, not ported *)
+(* bvl_to_bvi_global_count_sing_pre, which the next block uses, is made by
+   ML code of the source; this is what HOL4 knows of it *)
+let bvl_to_bvi_global_count_sing_pre_def = new_specification
+  ["bvl_to_bvi_global_count_sing_pre"] (prove
+ (`?(bvl_to_bvi_global_count_sing_pre':bvl_exp->bool). (!(v1:bvl_exp).
+  bvl_to_bvi_global_count_sing_pre' v1) /\ (!(v:bvl_exp list).
+  bvl_to_bvi_global_count_list_pre v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let bvl_to_bvi_global_count_sing_pre = prove
  (`(!v. bvl_to_bvi_global_count_sing_pre v) /\
@@ -2196,6 +2883,14 @@ let num_size_eq_acc = prove
 (* HOL4 to_data_cvScript.sml:2722-2723: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2725: ML code, not ported *)
+(* data_live_compile_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let data_live_compile_pre_def = new_specification
+  ["data_live_compile_pre"] (prove
+ (`?(data_live_compile_pre':data_prog->1 spt->bool). !(v:data_prog) (live:1
+  spt). data_live_compile_pre' v live`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let data_live_compile_pre = prove
  (`!v live. data_live_compile_pre v live`,
@@ -2204,6 +2899,17 @@ let data_live_compile_pre = prove
 (* HOL4 to_data_cvScript.sml:2732-2733: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2735: ML code, not ported *)
+
+(* bvi_to_data_compile_sing_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let bvi_to_data_compile_sing_pre_def = new_specification
+  ["bvi_to_data_compile_sing_pre"] (prove
+ (`?(bvi_to_data_compile_sing_pre':num->num list->bool->num
+  list->bvi_exp->bool). (!(n:num) (env:num list) (tail:bool) (live:num list)
+  (v1:bvi_exp). bvi_to_data_compile_sing_pre' n env tail live v1)
+  /\ (!(n:num) (env:num list) (live:num list) (v:bvi_exp list).
+  bvi_to_data_compile_list_pre n env live v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre,local] *)
 let bvi_to_data_compile_sing_pre = prove
@@ -2227,12 +2933,28 @@ let bvi_to_data_compile_sing = prove
 
 (* HOL4 to_data_cvScript.sml:2777: ML code, not ported *)
 
+(* jsonLang_num_to_hex_digit_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let jsonLang_num_to_hex_digit_pre_def = new_specification
+  ["jsonLang_num_to_hex_digit_pre"] (prove
+ (`?(jsonLang_num_to_hex_digit_pre':num->bool). !(n:num).
+  jsonLang_num_to_hex_digit_pre' n`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let jsonLang_num_to_hex_digit_pre = prove
  (`!n. jsonLang_num_to_hex_digit_pre n`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2785-2790: a proof *)
+
+(* presLang_num_to_hex_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let presLang_num_to_hex_pre_def = new_specification
+  ["presLang_num_to_hex_pre"] (prove
+ (`?(presLang_num_to_hex_pre':num->bool). !(n:num). presLang_num_to_hex_pre'
+  n`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let presLang_num_to_hex_pre = prove
@@ -2244,6 +2966,18 @@ let presLang_num_to_hex_pre = prove
 (* HOL4 to_data_cvScript.sml:2801: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2803: ML code, not ported *)
+
+(* presLang_exp_to_display_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let presLang_exp_to_display_pre_def = new_specification
+  ["presLang_exp_to_display_pre"] (prove
+ (`?(presLang_exp_to_display_pre':ast_exp->bool). (!(c:ast_exp).
+  presLang_exp_to_display_pre' c) /\ (!(v2:ast_exp list).
+  presLang_exp_to_display_list_pre v2) /\ (!(v1:(ast_pat#ast_exp) list).
+  presLang_pat_exp_to_display_list_pre v1)
+  /\ (!(v:(mlstring#mlstring#ast_exp) list). presLang_fun_to_display_list_pre
+  v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let presLang_exp_to_display_pre = prove
@@ -2259,6 +2993,18 @@ let presLang_exp_to_display_pre = prove
 
 (* HOL4 to_data_cvScript.sml:2819: ML code, not ported *)
 
+(* presLang_flat_to_display_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let presLang_flat_to_display_pre_def = new_specification
+  ["presLang_flat_to_display_pre"] (prove
+ (`?(presLang_flat_to_display_pre':flat_exp->bool). (!(v3:flat_exp).
+  presLang_flat_to_display_pre' v3) /\ (!(v2:flat_exp list).
+  presLang_flat_to_display_list_pre v2) /\ (!(v1:(flat_pat#flat_exp) list).
+  presLang_pat_flat_to_display_list_pre v1)
+  /\ (!(v:(mlstring#mlstring#flat_exp) list).
+  presLang_fun_flat_to_display_list_pre v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let presLang_flat_to_display_pre = prove
  (`(!v. presLang_flat_to_display_pre v) /\
@@ -2271,6 +3017,14 @@ let presLang_flat_to_display_pre = prove
 
 (* HOL4 to_data_cvScript.sml:2833-2838: a proof *)
 
+(* presLang_num_to_varn_aux_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let presLang_num_to_varn_aux_pre_def = new_specification
+  ["presLang_num_to_varn_aux_pre"] (prove
+ (`?(presLang_num_to_varn_aux_pre':num->bool). !(n:num).
+  presLang_num_to_varn_aux_pre' n`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let presLang_num_to_varn_aux_pre = prove
  (`!n. presLang_num_to_varn_aux_pre n`,
@@ -2280,6 +3034,14 @@ let presLang_num_to_varn_aux_pre = prove
 
 (* HOL4 to_data_cvScript.sml:2853-2857: a proof *)
 
+(* presLang_num_to_varn_list_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let presLang_num_to_varn_list_pre_def = new_specification
+  ["presLang_num_to_varn_list_pre"] (prove
+ (`?(presLang_num_to_varn_list_pre':num->num->bool). !(ls:num) (n:num).
+  presLang_num_to_varn_list_pre' ls n`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let presLang_num_to_varn_list_pre = prove
  (`!ls n. presLang_num_to_varn_list_pre ls n`,
@@ -2288,6 +3050,19 @@ let presLang_num_to_varn_list_pre = prove
 (* HOL4 to_data_cvScript.sml:2866: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2868: ML code, not ported *)
+
+(* presLang_clos_to_display_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let presLang_clos_to_display_pre_def = new_specification
+  ["presLang_clos_to_display_pre"] (prove
+ (`?(presLang_clos_to_display_pre':mlstring spt->num->clos_exp->bool).
+  (!(ns:mlstring spt) (h:num) (v2:clos_exp). presLang_clos_to_display_pre' ns
+  h v2) /\ (!(ns:mlstring spt) (h:num) (v1:clos_exp list).
+  presLang_clos_to_display_list_pre ns h v1) /\ (!(ns:mlstring spt) (h:num)
+  (i:num) (v1:clos_exp list). presLang_clos_to_display_lets_pre ns h i v1)
+  /\ (!(ns:mlstring spt) (h:num) (i:num) (len:num) (v:(num#clos_exp) list).
+  presLang_clos_to_display_letrecs_pre ns h i len v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let presLang_clos_to_display_pre = prove
@@ -2299,6 +3074,17 @@ let presLang_clos_to_display_pre = prove
 
 (* HOL4 to_data_cvScript.sml:2880: ML code, not ported *)
 
+(* presLang_bvl_to_display_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let presLang_bvl_to_display_pre_def = new_specification
+  ["presLang_bvl_to_display_pre"] (prove
+ (`?(presLang_bvl_to_display_pre':mlstring spt->num->bvl_exp->bool).
+  (!(ns:mlstring spt) (h:num) (v1:bvl_exp). presLang_bvl_to_display_pre' ns h
+  v1) /\ (!(ns:mlstring spt) (h:num) (v:bvl_exp list).
+  presLang_bvl_to_display_list_pre ns h v) /\ (!(ns:mlstring spt) (h:num)
+  (i:num) (v:bvl_exp list). presLang_bvl_to_display_lets_pre ns h i v)`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let presLang_bvl_to_display_pre = prove
  (`(!ns h v. presLang_bvl_to_display_pre ns h v) /\
@@ -2307,6 +3093,17 @@ let presLang_bvl_to_display_pre = prove
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:2891: ML code, not ported *)
+
+(* presLang_bvi_to_display_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let presLang_bvi_to_display_pre_def = new_specification
+  ["presLang_bvi_to_display_pre"] (prove
+ (`?(presLang_bvi_to_display_pre':mlstring spt->num->bvi_exp->bool).
+  (!(ns:mlstring spt) (h:num) (v1:bvi_exp). presLang_bvi_to_display_pre' ns h
+  v1) /\ (!(ns:mlstring spt) (h:num) (v:bvi_exp list).
+  presLang_bvi_to_display_list_pre ns h v) /\ (!(ns:mlstring spt) (h:num)
+  (i:num) (v:bvi_exp list). presLang_bvi_to_display_lets_pre ns h i v)`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let presLang_bvi_to_display_pre = prove

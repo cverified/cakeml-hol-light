@@ -44,7 +44,6 @@ needs "semantics/cmlPtreeConversion.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "semantics/namespace.ml";;
-needs "semantics/tokenUtils.ml";;
 needs "semantics/tokens.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -148,18 +147,18 @@ let ppat_INDUCT,ppat_RECURSION = define_datatype
 
 make_size "mlstring";;
 make_size "ppat";;
-(* the clauses in 6 quotations: a is varN and lit; x is ((modN , conN) id
+(* the clauses in 7 quotations: a is varN and lit; x is ((modN , conN) id
    option), ((modN , conN) id) and ppat; xs is (ppat list) and (varN list); y
    is ppat, ast_t, (varN list) and varN, which one quotation cannot typecheck
    *)
 let ppat_size'_def = define_cases_clauses
   [`(ppat_size' Pp_any = 0) /\
-    (ppat_size' (Pp_var a) = 1) /\
-    (ppat_size' (Pp_con x xs) = (1 + list_size ppat_size' xs)) /\
-    (ppat_size' (Pp_prod xs) = (1 + list_size ppat_size' xs))`;
+    (ppat_size' (Pp_var a) = 1)`;
    `(ppat_size' (Pp_lit a) = 1) /\
-    (ppat_size' (Pp_record x xs) = (1 + list_size mlstring_size xs))`;
-   `ppat_size' (Pp_or x y) = (1 + ppat_size' x + ppat_size' y)`;
+    (ppat_size' (Pp_con x xs) = (1 + list_size ppat_size' xs))`;
+   `ppat_size' (Pp_record x xs) = (1 + list_size mlstring_size xs)`;
+   `(ppat_size' (Pp_prod xs) = (1 + list_size ppat_size' xs)) /\
+    (ppat_size' (Pp_or x y) = (1 + ppat_size' x + ppat_size' y))`;
    `ppat_size' (Pp_tannot x y) = (1 + ppat_size' x)`;
    `ppat_size' (Pp_alias x y) = (1 + ppat_size' x)`;
    `ppat_size' (Pp_as x y) = (1 + ppat_size' x)`];;
@@ -192,7 +191,9 @@ let ppat_to_pat_def,ppat_to_pat_ind = define_guess_clauses
     (ppat_to_pat (Pp_con id pps) =
       camlPtreeConversion_bind (ppat_to_pats pps) (\qs.
         camlPtreeConversion_return (MAP (\ps. ast_Pcon id ps)
-            (list_cart_prod qs)))) /\
+            (list_cart_prod qs))))`;
+   `(ppat_to_pat (Pp_record id fs) =
+      camlPtreeConversion_fail (unknown_loc,(implode ""))) /\
     (ppat_to_pat (Pp_prod pps) =
       camlPtreeConversion_bind (ppat_to_pats pps) (\qs.
         camlPtreeConversion_return (MAP (\ps. ast_Pcon NONE ps)
@@ -210,9 +211,7 @@ let ppat_to_pat_def,ppat_to_pat_ind = define_guess_clauses
     (ppat_to_pats (CONS p ps) =
       camlPtreeConversion_bind (ppat_to_pat p) (\p1.
           camlPtreeConversion_bind (ppat_to_pats ps) (\ps1.
-        camlPtreeConversion_return (CONS p1 ps1))))`;
-   `ppat_to_pat (Pp_record id fs) =
-      camlPtreeConversion_fail (unknown_loc,(implode ""))`];;
+        camlPtreeConversion_return (CONS p1 ps1))))`];;
 
 (* Fix some constructor applications that needs to be in CakeML's curried
  * style. These are things from basis and Candle; all new constructors will
@@ -699,119 +698,106 @@ let ptree_TVar_def = define_cases
       else camlPtreeConversion_fail (locs,(implode
           "Expected type variable non-terminal")))`;;
 
-(* the clauses in two quotations: args is (parsetree list) and parsetree,
-   which one quotation cannot typecheck *)
-(* the termination relation that HOL4 gives is
-     MEASURE (sum_size (parsetree_size (K 0) (K 0) (K 0))
-                                (sum_size (parsetree_size (K 0) (K 0) (K 0))
-                                  (list_size (parsetree_size (K 0) (K 0) (K
-                                    0)))))
-   which is not one that HOL Light takes here, so the
-   port lets its own machinery find one *)
-(* HOL4 camlPtreeConversionScript.sml:784-788: the tactic that proves the
-   termination *)
-let camlPtreeConversion_ptree_Type_def,camlPtreeConversion_ptree_Type_ind =
-  define_guess_clauses
-  [`(camlPtreeConversion_ptree_Type (Lf (_,locs)) =
-        camlPtreeConversion_fail (locs,(implode
-            "Expected a type non-terminal"))) /\
-    (ptree_TypeList (Lf (_,locs)) =
-        camlPtreeConversion_fail (locs,(implode
-            "Expected a type list non-terminal"))) /\
-    (ptree_TypeList (Nd (nterm,locs) args) =
-        if nterm = INL camlPEG_nTypeList then
-          match args with
-            [typ; comma; tlist] ->
-              camlPtreeConversion_bind (camlPtreeConversion_ptree_Type typ)
-                  (\t.
-                ignore_bind (expect_tok comma caml_lex_CommaT)
-                    (camlPtreeConversion_bind (ptree_TypeList tlist) (\ts.
-                camlPtreeConversion_return (CONS t ts))))
-          | _ -> camlPtreeConversion_fail (locs,(implode
-              "Impossible: nTypeList"))
-        else if nterm = INL camlPEG_nTypeLists then
-          match args with
-            [typ; comma; tlist] ->
-              camlPtreeConversion_bind (camlPtreeConversion_ptree_Type typ)
-                  (\t.
-                ignore_bind (expect_tok comma caml_lex_CommaT)
-                    (camlPtreeConversion_bind (ptree_TypeList tlist) (\ts.
-                camlPtreeConversion_return (CONS t ts))))
-          | [typ] -> camlPtreeConversion_fmap (\t. [t])
-              (camlPtreeConversion_ptree_Type typ)
-          | _ -> camlPtreeConversion_fail (locs,(implode
-              "Impossible: nTypeLists"))
-        else camlPtreeConversion_fail (locs,(implode
-            "Expected a type list non-terminal"))) /\
-    (ptree_StarTypes [] = camlPtreeConversion_return []) /\
-    (ptree_StarTypes (CONS x xs) = APPEND (
-          ignore_bind (expect_tok x caml_lex_StarT) (
-          ptree_StarTypes xs))
-        (camlPtreeConversion_bind (camlPtreeConversion_ptree_Type x) (\t.
-            camlPtreeConversion_bind (ptree_StarTypes xs) (\ts.
-          camlPtreeConversion_return (CONS t ts)))))`;
-   `camlPtreeConversion_ptree_Type (Nd (nterm,locs) args) =
-        if nterm = INL camlPEG_nType then
-          match args with
-            [ty] -> camlPtreeConversion_ptree_Type ty
-          | _ -> camlPtreeConversion_fail (locs,(implode
-              "Impossible: nType"))
-        else if nterm = INL camlPEG_nTBase then
-          match args with
-            [lpar; args; rpar; ctor] ->
-                ignore_bind (expect_tok lpar caml_lex_LparT) (
-                ignore_bind (expect_tok rpar caml_lex_RparT)
-                    (camlPtreeConversion_bind (ptree_TypeList args) (\ts.
-                    camlPtreeConversion_bind (ptree_TypeConstr ctor) (\nm.
-                    camlPtreeConversion_bind (path_to_ns locs nm) (\ns.
-                camlPtreeConversion_return (Atapp ts ns))))))
-          | [lpar; arg; rpar] ->
-                ignore_bind (expect_tok lpar caml_lex_LparT) (
-                ignore_bind (expect_tok rpar caml_lex_RparT) (
-                camlPtreeConversion_ptree_Type arg))
-          | [arg] ->
-              ptree_TVar arg
-          | _ -> camlPtreeConversion_fail (locs,(implode
-              "Impossible: nTBase"))
-        else if nterm = INL camlPEG_nTConstr then
-          match args with CONS arg rest -> APPEND (camlPtreeConversion_bind
-              (camlPtreeConversion_ptree_Type arg) (\ty.
-              camlPtreeConversion_bind (camlPtreeConversion_mapM
-              ptree_TypeConstr rest) (\ids. camlPtreeConversion_bind
-              (camlPtreeConversion_mapM (path_to_ns locs) ids) (\cns.
-                camlPtreeConversion_return (FOLDL (\t id. Atapp [t] id) ty
-                    cns)))))
-              (camlPtreeConversion_bind (ptree_TypeConstr arg) (\id.
-                  camlPtreeConversion_bind (path_to_ns locs id) (\cn.
-                  camlPtreeConversion_bind (camlPtreeConversion_mapM
-                  ptree_TypeConstr rest) (\ids. camlPtreeConversion_bind
-                  (camlPtreeConversion_mapM (path_to_ns locs) ids) (\cns.
-                camlPtreeConversion_return (FOLDL (\t id. Atapp [t] id)
-                    (Atapp [] cn) cns))))))
-          | _ -> camlPtreeConversion_fail (locs,(implode
-              "Impossible: nTConstr"))
-        else if nterm = INL camlPEG_nTProd then
-          match args with
-            [arg] -> camlPtreeConversion_ptree_Type arg
-          | CONS arg rest ->
-              camlPtreeConversion_bind (camlPtreeConversion_ptree_Type arg)
-                  (\ty. camlPtreeConversion_bind (ptree_StarTypes rest) (\ts.
-                camlPtreeConversion_return (Attup (CONS ty ts))))
-          | _ -> camlPtreeConversion_fail (locs,(implode
-              "Impossible: nTProd"))
-        else if nterm = INL camlPEG_nTFun then
-          match args with
-            [arg] -> camlPtreeConversion_ptree_Type arg
-          | [arg; rarrow; fun'] ->
-                ignore_bind (expect_tok rarrow caml_lex_RarrowT)
-                    (camlPtreeConversion_bind (camlPtreeConversion_ptree_Type
-                    arg) (\ty1. camlPtreeConversion_bind
-                    (camlPtreeConversion_ptree_Type fun') (\ty2.
-                camlPtreeConversion_return (Atfun ty1 ty2))))
-          | _ -> camlPtreeConversion_fail (locs,(implode
-              "Impossible: nTFun"))
-        else camlPtreeConversion_fail (locs,(implode
-            "Expected type non-terminal"))`];;
+(* HOL4 camlPtreeConversionScript.sml:679-788: this definition as HOL4
+   prints it *)
+let camlPtreeConversion_ptree_Type_def = define_cases
+  `(camlPtreeConversion_ptree_Type (Lf
+    ((v0:(caml_lex_token,camlNT)grammar_symbol),(locs:locs))) =
+    camlPtreeConversion_fail (locs,implode "Expected a type non-terminal")) /\
+   (camlPtreeConversion_ptree_Type (Nd ((nterm:camlNT+num),locs)
+    (args:((caml_lex_token,camlNT,locs)parsetree) list)) = (if nterm = INL
+    camlPEG_nType then (match args with [] -> camlPtreeConversion_fail
+    (locs,implode "Impossible: nType") | (CONS ty3 v3) -> (match v3 with []
+    -> camlPtreeConversion_ptree_Type ty3 | (CONS v6 v7) ->
+    camlPtreeConversion_fail (locs,implode "Impossible: nType"))) else (if
+    nterm = INL camlPEG_nTBase then (match args with [] ->
+    camlPtreeConversion_fail (locs,implode "Impossible: nTBase") | (CONS
+    lpar v3) -> (match v3 with [] -> ptree_TVar lpar | (CONS args' v7) ->
+    (match v7 with [] -> camlPtreeConversion_fail (locs,implode
+    "Impossible: nTBase") | (CONS rpar v11) -> (match v11 with [] ->
+    ignore_bind (expect_tok lpar caml_lex_LparT) (ignore_bind (expect_tok
+    rpar caml_lex_RparT) (camlPtreeConversion_ptree_Type args')) | (CONS
+    ctor v15) -> (match v15 with [] -> ignore_bind (expect_tok lpar
+    caml_lex_LparT) (ignore_bind (expect_tok rpar caml_lex_RparT)
+    (camlPtreeConversion_bind (ptree_TypeList args') (\(ts:ast_t list).
+    camlPtreeConversion_bind (ptree_TypeConstr ctor) (\(nm:mlstring list).
+    camlPtreeConversion_bind (path_to_ns locs nm)
+    (\(ns:(mlstring,mlstring)namespace_id). camlPtreeConversion_return
+    (Atapp ts ns)))))) | (CONS v18 v19) -> camlPtreeConversion_fail
+    (locs,implode "Impossible: nTBase")))))) else (if nterm = INL
+    camlPEG_nTConstr then (match args with [] -> camlPtreeConversion_fail
+    (locs,implode "Impossible: nTConstr") | (CONS arg rest) ->
+    camlPtreeConversion_choice (camlPtreeConversion_bind
+    (camlPtreeConversion_ptree_Type arg) (\(ty:ast_t).
+    camlPtreeConversion_bind (camlPtreeConversion_mapM ptree_TypeConstr
+    rest) (\(ids:(mlstring list) list). camlPtreeConversion_bind
+    (camlPtreeConversion_mapM (path_to_ns locs) ids)
+    (\(cns:((mlstring,mlstring)namespace_id) list).
+    camlPtreeConversion_return (FOLDL (\(t:ast_t)
+    (id:(mlstring,mlstring)namespace_id). Atapp [t] id) ty cns)))))
+    (camlPtreeConversion_bind (ptree_TypeConstr arg) (\(id1:mlstring list).
+    camlPtreeConversion_bind (path_to_ns locs id1)
+    (\(cn:(mlstring,mlstring)namespace_id). camlPtreeConversion_bind
+    (camlPtreeConversion_mapM ptree_TypeConstr rest) (\(ids:(mlstring list)
+    list). camlPtreeConversion_bind (camlPtreeConversion_mapM (path_to_ns
+    locs) ids) (\(cns:((mlstring,mlstring)namespace_id) list).
+    camlPtreeConversion_return (FOLDL (\(t:ast_t)
+    (id:(mlstring,mlstring)namespace_id). Atapp [t] id) (Atapp [] cn)
+    cns))))))) else (if nterm = INL camlPEG_nTProd then (match args with []
+    -> camlPtreeConversion_fail (locs,implode "Impossible: nTProd") | (CONS
+    arg v3) -> (match v3 with [] -> camlPtreeConversion_ptree_Type arg |
+    (CONS v8 v9) -> camlPtreeConversion_bind
+    (camlPtreeConversion_ptree_Type arg) (\(ty:ast_t).
+    camlPtreeConversion_bind (ptree_StarTypes (CONS v8 v9)) (\(ts:ast_t
+    list). camlPtreeConversion_return (Attup (CONS ty ts)))))) else (if
+    nterm = INL camlPEG_nTFun then (match args with [] ->
+    camlPtreeConversion_fail (locs,implode "Impossible: nTFun") | (CONS arg
+    v3) -> (match v3 with [] -> camlPtreeConversion_ptree_Type arg | (CONS
+    rarrow v7) -> (match v7 with [] -> camlPtreeConversion_fail
+    (locs,implode "Impossible: nTFun") | (CONS fun' v11) -> (match v11 with
+    [] -> ignore_bind (expect_tok rarrow caml_lex_RarrowT)
+    (camlPtreeConversion_bind (camlPtreeConversion_ptree_Type arg)
+    (\(ty1:ast_t). camlPtreeConversion_bind (camlPtreeConversion_ptree_Type
+    fun') (\(ty2:ast_t). camlPtreeConversion_return (Atfun ty1 ty2)))) |
+    (CONS v14 v15) -> camlPtreeConversion_fail (locs,implode
+    "Impossible: nTFun"))))) else camlPtreeConversion_fail (locs,implode
+    "Expected type non-terminal"))))))) /\
+   (ptree_TypeList (Lf ((v1:(caml_lex_token,camlNT)grammar_symbol),locs)) =
+    camlPtreeConversion_fail (locs,implode
+    "Expected a type list non-terminal")) /\
+   (ptree_TypeList (Nd (nterm,locs) args) = (if nterm = INL
+    camlPEG_nTypeList then (match args with [] -> camlPtreeConversion_fail
+    (locs,implode "Impossible: nTypeList") | (CONS typ v3) -> (match v3
+    with [] -> camlPtreeConversion_fail (locs,implode
+    "Impossible: nTypeList") | (CONS comma v7) -> (match v7 with [] ->
+    camlPtreeConversion_fail (locs,implode "Impossible: nTypeList") | (CONS
+    tlist v11) -> (match v11 with [] -> camlPtreeConversion_bind
+    (camlPtreeConversion_ptree_Type typ) (\(t:ast_t). ignore_bind
+    (expect_tok comma caml_lex_CommaT) (camlPtreeConversion_bind
+    (ptree_TypeList tlist) (\(ts:ast_t list). camlPtreeConversion_return
+    (CONS t ts)))) | (CONS v14 v15) -> camlPtreeConversion_fail
+    (locs,implode "Impossible: nTypeList"))))) else (if nterm = INL
+    camlPEG_nTypeLists then (match args with [] -> camlPtreeConversion_fail
+    (locs,implode "Impossible: nTypeLists") | (CONS typ v3) -> (match v3
+    with [] -> camlPtreeConversion_fmap (\(t:ast_t). [t])
+    (camlPtreeConversion_ptree_Type typ) | (CONS comma v7) -> (match v7
+    with [] -> camlPtreeConversion_fail (locs,implode
+    "Impossible: nTypeLists") | (CONS tlist v11) -> (match v11 with [] ->
+    camlPtreeConversion_bind (camlPtreeConversion_ptree_Type typ)
+    (\(t:ast_t). ignore_bind (expect_tok comma caml_lex_CommaT)
+    (camlPtreeConversion_bind (ptree_TypeList tlist) (\(ts:ast_t list).
+    camlPtreeConversion_return (CONS t ts)))) | (CONS v14 v15) ->
+    camlPtreeConversion_fail (locs,implode "Impossible: nTypeLists")))))
+    else camlPtreeConversion_fail (locs,implode
+    "Expected a type list non-terminal")))) /\
+   (ptree_StarTypes [] = camlPtreeConversion_return []) /\
+   (ptree_StarTypes (CONS (x:(caml_lex_token,camlNT,locs)parsetree)
+    (xs:((caml_lex_token,camlNT,locs)parsetree) list)) =
+    camlPtreeConversion_choice (ignore_bind (expect_tok x caml_lex_StarT)
+    (ptree_StarTypes xs)) (camlPtreeConversion_bind
+    (camlPtreeConversion_ptree_Type x) (\(t:ast_t).
+    camlPtreeConversion_bind (ptree_StarTypes xs) (\(ts:ast_t list).
+    camlPtreeConversion_return (CONS t ts)))))`;;
 
 let ptree_Literal_def = define_cases
   `(ptree_Literal (Lf (_,locs)) =
@@ -1208,8 +1194,74 @@ let ptree_PPattern_def,ptree_PPattern_ind = define_guess
           | _ -> grabPairs (CONS (INR (INL v)) (CONS (INL opv) A))
               rest)))`;;
 
-(* HOL4 camlPtreeConversionScript.sml:1208-1209: a theorem that HOL4 states
-   as the value of an ML expression: ptree_PPattern_ind *)
+(* HOL4 camlPtreeConversionScript.sml:1208-1209: HOL4 computes this
+   statement *)
+(* [allow_rebind] *)
+let ptree_PPattern_ind = prove
+ (`!(P0:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P1:((caml_lex_token,camlNT,locs)parsetree) list->bool)
+  (P2:(pp_op+ppat+mlstring list)
+  list->((caml_lex_token,camlNT,locs)parsetree) list->bool).
+  (!(v03:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P0 (Lf
+  (v03,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (rest:((caml_lex_token,camlNT,locs)parsetree) list) (p1:ppat). nterm = INL
+  camlPEG_nPOps /\ args = CONS pat rest ==> P2 (match dest_alias p1 with NONE
+  -> [INR (INL p1)] | SOME v2 -> (match v2 with (pp,ns) -> [INR (INR ns); INL
+  po_alias; INR (INL pp)])) rest)
+  /\ (!(l:(caml_lex_token,camlNT,locs)parsetree)
+  (r:(caml_lex_token,camlNT,locs)parsetree)
+  (r':(caml_lex_token,camlNT,locs)parsetree)
+  (typ:(caml_lex_token,camlNT,locs)parsetree)
+  (rpar:(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nPPar
+  /\ args = [l; r; r'; typ; rpar] ==> P0 r)
+  /\ (!(l:(caml_lex_token,camlNT,locs)parsetree)
+  (r:(caml_lex_token,camlNT,locs)parsetree)
+  (r':(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nPPar
+  /\ args = [l; r; r'] ==> P0 r)
+  /\ (!(cn:(caml_lex_token,camlNT,locs)parsetree)
+  (arg:(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nPCons
+  /\ args = [cn; arg] ==> P0 arg)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree) (n:camlNT+num). nterm =
+  INL camlPEG_nPBase /\ args = [arg] /\ ~(n = INL camlPEG_nValueName) /\ ~(n
+  = INL camlPEG_nConstr) /\ (n = INL camlPEG_nPatLiteral \/ n = INL
+  camlPEG_nPAny \/ n = INL camlPEG_nPList \/ n = INL camlPEG_nPPar) ==> P0
+  arg) /\ (!(pat:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPattern /\ args = [pat] ==> P0 pat)
+  /\ (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (rest:((caml_lex_token,camlNT,locs)parsetree) list). nterm = INL
+  camlPEG_nPOps /\ args = CONS pat rest ==> P0 pat)
+  /\ (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (asids:((caml_lex_token,camlNT,locs)parsetree) list). nterm = INL
+  camlPEG_nPAs /\ args = CONS pat asids ==> P0 pat)
+  /\ (!(cn:(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nPCons
+  /\ args = [cn] ==> P0 cn)
+  /\ (!(lbrack:(caml_lex_token,camlNT,locs)parsetree)
+  (rest:((caml_lex_token,camlNT,locs)parsetree) list). nterm = INL
+  camlPEG_nPList /\ args = CONS lbrack rest ==> P1 rest) ==> P0 (Nd
+  (nterm,locs) args)) /\ P1 []
+  /\ (!(t:(caml_lex_token,camlNT,locs)parsetree). P1 [t])
+  /\ (!(p:(caml_lex_token,camlNT,locs)parsetree)
+  (v25:(caml_lex_token,camlNT,locs)parsetree)
+  (v26:((caml_lex_token,camlNT,locs)parsetree) list). P0 p /\ P1 (CONS v25
+  v26) ==> P1 (CONS p (CONS v25 v26))) /\ (!(A:(pp_op+ppat+mlstring list)
+  list). P2 A []) /\ (!(A:(pp_op+ppat+mlstring list) list)
+  (v11:(caml_lex_token,camlNT,locs)parsetree). P2 A [v11])
+  /\ (!(A:(pp_op+ppat+mlstring list) list)
+  (pt1:(caml_lex_token,camlNT,locs)parsetree)
+  (pt2:(caml_lex_token,camlNT,locs)parsetree)
+  (rest:((caml_lex_token,camlNT,locs)parsetree) list). (!(v:ppat)
+  (opv:pp_op). dest_alias v = NONE ==> P2 (CONS (INR (INL v)) (CONS (INL opv)
+  A)) rest) /\ (!(v:ppat) (pp:ppat) (ns:mlstring list) (opv:pp_op).
+  dest_alias v = SOME (pp,ns) ==> P2 (CONS (INR (INR ns)) (CONS (INL
+  po_alias) (CONS (INR (INL pp)) (CONS (INL opv) A)))) rest) /\ P0 pt2 ==> P2
+  A (CONS pt1 (CONS pt2 rest))) ==>
+  (!(v02:(caml_lex_token,camlNT,locs)parsetree). P0 v02)
+  /\ (!(v01:((caml_lex_token,camlNT,locs)parsetree) list). P1 v01)
+  /\ (!(v0:(pp_op+ppat+mlstring list) list)
+  (v1:((caml_lex_token,camlNT,locs)parsetree) list). P2 v0 v1)`,
+  CHEAT_TAC);;
 
 (* The pattern parser functions return INL for record patterns, and INR for
  * real patterns. Record patterns do not have a counterpart in the :pat type,
@@ -2386,8 +2438,611 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
 (* Tidy up the list bits of the induction theorem.
  *)
 
-(* HOL4 camlPtreeConversionScript.sml:2361-2362: a theorem that HOL4 states
-   as the value of an ML expression: ptree_Expr_ind *)
+(* HOL4 camlPtreeConversionScript.sml:2361-2362: HOL4 computes this
+   statement *)
+(* [allow_rebind] *)
+let ptree_Expr_ind = prove
+ (`!(P0:camlNT->(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P1:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P2:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P3:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P4:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P5:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P6:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P7:((caml_lex_token,camlNT,locs)parsetree) list->bool)
+  (P8:((caml_lex_token,camlNT,locs)parsetree) list->bool)
+  (P9:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P10:(caml_lex_token,camlNT,locs)parsetree->bool)
+  (P11:(caml_lex_token,camlNT,locs)parsetree->bool). (!(et:camlNT)
+  (v03:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P0 et (Lf
+  (v03,locs))) /\ (!(et:camlNT) (nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(for:(caml_lex_token,camlNT,locs)parsetree)
+  (ident:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (ubd:(caml_lex_token,camlNT,locs)parsetree)
+  (updown:(caml_lex_token,camlNT,locs)parsetree)
+  (lbd:(caml_lex_token,camlNT,locs)parsetree)
+  (dot:(caml_lex_token,camlNT,locs)parsetree)
+  (body:(caml_lex_token,camlNT,locs)parsetree)
+  (donet:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEFor /\ nterm
+  = INL camlPEG_nEFor /\ args = [for; ident; eq; ubd; updown; lbd; dot; body;
+  donet] ==> P0 camlPEG_nExpr body)
+  /\ (!(for:(caml_lex_token,camlNT,locs)parsetree)
+  (ident:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (ubd:(caml_lex_token,camlNT,locs)parsetree)
+  (updown:(caml_lex_token,camlNT,locs)parsetree)
+  (lbd:(caml_lex_token,camlNT,locs)parsetree)
+  (dot:(caml_lex_token,camlNT,locs)parsetree)
+  (body:(caml_lex_token,camlNT,locs)parsetree)
+  (donet:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEFor /\ nterm
+  = INL camlPEG_nEFor /\ args = [for; ident; eq; ubd; updown; lbd; dot; body;
+  donet] ==> P0 camlPEG_nExpr lbd)
+  /\ (!(for:(caml_lex_token,camlNT,locs)parsetree)
+  (ident:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (ubd:(caml_lex_token,camlNT,locs)parsetree)
+  (updown:(caml_lex_token,camlNT,locs)parsetree)
+  (lbd:(caml_lex_token,camlNT,locs)parsetree)
+  (dot:(caml_lex_token,camlNT,locs)parsetree)
+  (body:(caml_lex_token,camlNT,locs)parsetree)
+  (donet:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEFor /\ nterm
+  = INL camlPEG_nEFor /\ args = [for; ident; eq; ubd; updown; lbd; dot; body;
+  donet] ==> P0 camlPEG_nExpr ubd)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree)
+  (lb:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (witht:(caml_lex_token,camlNT,locs)parsetree)
+  (upds:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree)
+  (rb:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERecUpdate
+  /\ nterm = INL camlPEG_nERecUpdate /\ args = [arg; lb; x; witht; upds;
+  semi; rb] ==> P0 camlPEG_nExpr x)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree)
+  (lb:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (witht:(caml_lex_token,camlNT,locs)parsetree)
+  (upds:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree)
+  (rb:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERecUpdate
+  /\ nterm = INL camlPEG_nERecUpdate /\ args = [arg; lb; x; witht; upds;
+  semi; rb] ==> P10 upds) /\ (!(funt:(caml_lex_token,camlNT,locs)parsetree)
+  (params':(caml_lex_token,camlNT,locs)parsetree)
+  (rarrow:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (rarrow':(caml_lex_token,camlNT,locs)parsetree)
+  (expr':(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEFun /\ nterm
+  = INL camlPEG_nEFun /\ args = [funt; params'; rarrow; expr; rarrow'; expr']
+  ==> P0 camlPEG_nExpr expr')
+  /\ (!(ift:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (thent:(caml_lex_token,camlNT,locs)parsetree)
+  (y:(caml_lex_token,camlNT,locs)parsetree)
+  (elset:(caml_lex_token,camlNT,locs)parsetree)
+  (z:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEIf /\ nterm = INL
+  camlPEG_nEIf /\ args = [ift; x; thent; y; elset; z] ==> P0 camlPEG_nEIf z)
+  /\ (!(ift:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (thent:(caml_lex_token,camlNT,locs)parsetree)
+  (y:(caml_lex_token,camlNT,locs)parsetree)
+  (elset:(caml_lex_token,camlNT,locs)parsetree)
+  (z:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEIf /\ nterm = INL
+  camlPEG_nEIf /\ args = [ift; x; thent; y; elset; z] ==> P0 camlPEG_nEIf y)
+  /\ (!(ift:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (thent:(caml_lex_token,camlNT,locs)parsetree)
+  (y:(caml_lex_token,camlNT,locs)parsetree)
+  (elset:(caml_lex_token,camlNT,locs)parsetree)
+  (z:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEIf /\ nterm = INL
+  camlPEG_nEIf /\ args = [ift; x; thent; y; elset; z] ==> P0 camlPEG_nExpr x)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree)
+  (lb:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (witht:(caml_lex_token,camlNT,locs)parsetree)
+  (upds:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERecUpdate
+  /\ nterm = INL camlPEG_nERecUpdate /\ args = [arg; lb; x; witht; upds;
+  semi] ==> P0 camlPEG_nExpr x)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree)
+  (lb:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (witht:(caml_lex_token,camlNT,locs)parsetree)
+  (upds:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERecUpdate
+  /\ nterm = INL camlPEG_nERecUpdate /\ args = [arg; lb; x; witht; upds;
+  semi] ==> P10 upds) /\ (!(while:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (dot:(caml_lex_token,camlNT,locs)parsetree)
+  (body:(caml_lex_token,camlNT,locs)parsetree)
+  (donet:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEWhile
+  /\ nterm = INL camlPEG_nEWhile /\ args = [while; expr; dot; body; donet]
+  ==> P0 camlPEG_nExpr body)
+  /\ (!(while:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (dot:(caml_lex_token,camlNT,locs)parsetree)
+  (body:(caml_lex_token,camlNT,locs)parsetree)
+  (donet:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEWhile
+  /\ nterm = INL camlPEG_nEWhile /\ args = [while; expr; dot; body; donet]
+  ==> P0 camlPEG_nExpr expr)
+  /\ (!(lett:(caml_lex_token,camlNT,locs)parsetree)
+  (rec:(caml_lex_token,camlNT,locs)parsetree)
+  (binds:(caml_lex_token,camlNT,locs)parsetree)
+  (int':(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nELetRec
+  /\ nterm = INL camlPEG_nELetRec /\ args = [lett; rec; binds; int'; expr]
+  ==> P0 camlPEG_nExpr expr)
+  /\ (!(lett:(caml_lex_token,camlNT,locs)parsetree)
+  (rec:(caml_lex_token,camlNT,locs)parsetree)
+  (binds:(caml_lex_token,camlNT,locs)parsetree)
+  (int':(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nELetRec
+  /\ nterm = INL camlPEG_nELetRec /\ args = [lett; rec; binds; int'; expr]
+  ==> P2 binds) /\ (!(cons:(caml_lex_token,camlNT,locs)parsetree)
+  (lb:(caml_lex_token,camlNT,locs)parsetree)
+  (upds:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree)
+  (rb:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERecCons /\ nterm
+  = INL camlPEG_nERecCons /\ args = [cons; lb; upds; semi; rb] ==> P10 upds)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree)
+  (dot1:(caml_lex_token,camlNT,locs)parsetree)
+  (cons:(caml_lex_token,camlNT,locs)parsetree)
+  (dot2:(caml_lex_token,camlNT,locs)parsetree)
+  (fn:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERecProj /\ nterm
+  = INL camlPEG_nERecProj /\ args = [arg; dot1; cons; dot2; fn] ==> P0
+  camlPEG_nEIndex arg) /\ (!(lpar:(caml_lex_token,camlNT,locs)parsetree)
+  (rpar:(caml_lex_token,camlNT,locs)parsetree)
+  (rpar':(caml_lex_token,camlNT,locs)parsetree)
+  (typ:(caml_lex_token,camlNT,locs)parsetree)
+  (rpar'':(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEBase
+  /\ nterm = INL camlPEG_nEBase /\ args = [lpar; rpar; rpar'; typ; rpar'']
+  ==> P0 camlPEG_nExpr rpar)
+  /\ (!(tryt:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (witht:(caml_lex_token,camlNT,locs)parsetree)
+  (pm:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nETry /\ nterm =
+  INL camlPEG_nETry /\ args = [tryt; expr; witht; pm] ==> P0 camlPEG_nExpr
+  expr) /\ (!(tryt:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (witht:(caml_lex_token,camlNT,locs)parsetree)
+  (pm:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nETry /\ nterm =
+  INL camlPEG_nETry /\ args = [tryt; expr; witht; pm] ==> P6 pm)
+  /\ (!(funt:(caml_lex_token,camlNT,locs)parsetree)
+  (params':(caml_lex_token,camlNT,locs)parsetree)
+  (rarrow:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEFun /\ nterm =
+  INL camlPEG_nEFun /\ args = [funt; params'; rarrow; expr] ==> P0
+  camlPEG_nExpr expr) /\ (!(match':(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (witht:(caml_lex_token,camlNT,locs)parsetree)
+  (pm:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEMatch /\ nterm =
+  INL camlPEG_nEMatch /\ args = [match'; expr; witht; pm] ==> P0
+  camlPEG_nExpr expr) /\ (!(match':(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (witht:(caml_lex_token,camlNT,locs)parsetree)
+  (pm:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEMatch /\ nterm =
+  INL camlPEG_nEMatch /\ args = [match'; expr; witht; pm] ==> P6 pm)
+  /\ (!(lett:(caml_lex_token,camlNT,locs)parsetree)
+  (binds:(caml_lex_token,camlNT,locs)parsetree)
+  (int':(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nELet /\ nterm =
+  INL camlPEG_nELet /\ args = [lett; binds; int'; expr] ==> P0 camlPEG_nExpr
+  expr) /\ (!(lett:(caml_lex_token,camlNT,locs)parsetree)
+  (binds:(caml_lex_token,camlNT,locs)parsetree)
+  (int':(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nELet /\ nterm =
+  INL camlPEG_nELet /\ args = [lett; binds; int'; expr] ==> P4 binds)
+  /\ (!(ift:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (thent:(caml_lex_token,camlNT,locs)parsetree)
+  (y:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEIf /\ nterm = INL
+  camlPEG_nEIf /\ args = [ift; x; thent; y] ==> P0 camlPEG_nEIf y)
+  /\ (!(ift:(caml_lex_token,camlNT,locs)parsetree)
+  (x:(caml_lex_token,camlNT,locs)parsetree)
+  (thent:(caml_lex_token,camlNT,locs)parsetree)
+  (y:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEIf /\ nterm = INL
+  camlPEG_nEIf /\ args = [ift; x; thent; y] ==> P0 camlPEG_nExpr x)
+  /\ (!(cons:(caml_lex_token,camlNT,locs)parsetree)
+  (lb:(caml_lex_token,camlNT,locs)parsetree)
+  (upds:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERecCons
+  /\ nterm = INL camlPEG_nERecCons /\ args = [cons; lb; upds; semi] ==> P10
+  upds) /\ (!(x:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree)
+  (y:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nESeq /\ nterm =
+  INL camlPEG_nESeq /\ args = [x; semi; y] ==> P0 camlPEG_nEIf x)
+  /\ (!(x:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree)
+  (y:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nESeq /\ nterm =
+  INL camlPEG_nESeq /\ args = [x; semi; y] ==> P0 camlPEG_nExpr y)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEAssign /\ nterm
+  = INL camlPEG_nEAssign /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEAssign
+  rhs) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEAssign /\ nterm
+  = INL camlPEG_nEAssign /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEProd exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEHolInfix
+  /\ nterm = INL camlPEG_nEHolInfix /\ args = [exp; opn; rhs] ==> P0
+  camlPEG_nEHolInfix exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEHolInfix
+  /\ nterm = INL camlPEG_nEHolInfix /\ args = [exp; opn; rhs] ==> P0
+  camlPEG_nEOr rhs) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEOr /\ nterm =
+  INL camlPEG_nEOr /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEAnd exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEOr /\ nterm =
+  INL camlPEG_nEOr /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEOr rhs)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEAnd /\ nterm =
+  INL camlPEG_nEAnd /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEAnd rhs)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEAnd /\ nterm =
+  INL camlPEG_nEAnd /\ args = [exp; opn; rhs] ==> P0 camlPEG_nERel exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERel /\ nterm =
+  INL camlPEG_nERel /\ args = [exp; opn; rhs] ==> P0 camlPEG_nECat rhs)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nERel /\ nterm =
+  INL camlPEG_nERel /\ args = [exp; opn; rhs] ==> P0 camlPEG_nERel exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nECat /\ nterm =
+  INL camlPEG_nECat /\ args = [exp; opn; rhs] ==> P0 camlPEG_nECat rhs)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nECat /\ nterm =
+  INL camlPEG_nECat /\ args = [exp; opn; rhs] ==> P0 camlPEG_nECons exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (colons:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nECons /\ nterm =
+  INL camlPEG_nECons /\ args = [exp; colons; rhs] ==> P0 camlPEG_nEAdd exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (colons:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nECons /\ nterm =
+  INL camlPEG_nECons /\ args = [exp; colons; rhs] ==> P0 camlPEG_nECons rhs)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEAdd /\ nterm =
+  INL camlPEG_nEAdd /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEAdd exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEAdd /\ nterm =
+  INL camlPEG_nEAdd /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEMult rhs)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEMult /\ nterm =
+  INL camlPEG_nEMult /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEMult exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEMult /\ nterm =
+  INL camlPEG_nEMult /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEShift rhs)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEShift /\ nterm
+  = INL camlPEG_nEShift /\ args = [exp; opn; rhs] ==> P0 camlPEG_nENeg exp)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (opn:(caml_lex_token,camlNT,locs)parsetree)
+  (rhs:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEShift /\ nterm
+  = INL camlPEG_nEShift /\ args = [exp; opn; rhs] ==> P0 camlPEG_nEShift rhs)
+  /\ (!(lpar:(caml_lex_token,camlNT,locs)parsetree)
+  (rpar:(caml_lex_token,camlNT,locs)parsetree)
+  (rpar':(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEBase /\ nterm
+  = INL camlPEG_nEBase /\ args = [lpar; rpar; rpar'] ==> P0 camlPEG_nExpr
+  rpar) /\ (!(funct:(caml_lex_token,camlNT,locs)parsetree)
+  (pm:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEFunction
+  /\ nterm = INL camlPEG_nEFunction /\ args = [funct; pm] ==> P6 pm)
+  /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (v81:(caml_lex_token,camlNT,locs)parsetree)
+  (v91:((caml_lex_token,camlNT,locs)parsetree) list). et = camlPEG_nEProd
+  /\ nterm = INL camlPEG_nEProd /\ args = CONS exp (CONS v81 v91) ==> P0
+  camlPEG_nEHolInfix exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (v81:(caml_lex_token,camlNT,locs)parsetree)
+  (v91:((caml_lex_token,camlNT,locs)parsetree) list). et = camlPEG_nEProd
+  /\ nterm = INL camlPEG_nEProd /\ args = CONS exp (CONS v81 v91) ==> P8
+  (CONS v81 v91)) /\ (!(pref:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nENeg /\ nterm =
+  INL camlPEG_nENeg /\ args = [pref; expr] ==> P0 camlPEG_nEUnclosed expr)
+  /\ (!(opn:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEPrefix
+  /\ nterm = INL camlPEG_nEPrefix /\ args = [opn; expr] ==> P0 camlPEG_nEBase
+  expr) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (aexp:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEFunapp
+  /\ nterm = INL camlPEG_nEFunapp /\ args = [exp; aexp] ==> P0
+  camlPEG_nEFunapp exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree)
+  (aexp:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEFunapp
+  /\ nterm = INL camlPEG_nEFunapp /\ args = [exp; aexp] ==> P0
+  camlPEG_nERecProj aexp) /\ (!(consid:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEConstr
+  /\ nterm = INL camlPEG_nEConstr /\ args = [consid; expr] ==> P0
+  camlPEG_nERecProj expr) /\ (!(lazy:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nELazy /\ nterm
+  = INL camlPEG_nELazy /\ args = [lazy; expr] ==> P0 camlPEG_nERecProj expr)
+  /\ (!(assr:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEAssert
+  /\ nterm = INL camlPEG_nEAssert /\ args = [assr; expr] ==> P0
+  camlPEG_nERecProj expr) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree)
+  (idx:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEIndex /\ nterm
+  = INL camlPEG_nEIndex /\ args = [arg; idx] ==> P0 camlPEG_nEPrefix arg)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree)
+  (idx:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEIndex /\ nterm
+  = INL camlPEG_nEIndex /\ args = [arg; idx] ==> P11 idx)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEApp
+  /\ nterm = INL camlPEG_nEApp /\ args = [arg] ==> P0 camlPEG_nERecProj arg)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEApp
+  /\ nterm = INL camlPEG_nEApp /\ args = [arg] ==> P0 camlPEG_nERecCons arg)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEApp
+  /\ nterm = INL camlPEG_nEApp /\ args = [arg] ==> P0 camlPEG_nEFunapp arg)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEApp
+  /\ nterm = INL camlPEG_nEApp /\ args = [arg] ==> P0 camlPEG_nEConstr arg)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEApp
+  /\ nterm = INL camlPEG_nEApp /\ args = [arg] ==> P0 camlPEG_nEAssert arg)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEApp
+  /\ nterm = INL camlPEG_nEApp /\ args = [arg] ==> P0 camlPEG_nELazy arg)
+  /\ (!(lpar:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEBase
+  /\ nterm = INL camlPEG_nEBase /\ args = [lpar] ==> P0 camlPEG_nEList lpar)
+  /\ (!(lpar:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEBase
+  /\ nterm = INL camlPEG_nEBase /\ args = [lpar] ==> P0 camlPEG_nERecUpdate
+  lpar) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEUnclosed /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg] ==> P0
+  camlPEG_nEApp arg) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEUnclosed /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg] ==> P0
+  camlPEG_nEFor arg) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEUnclosed /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg] ==> P0
+  camlPEG_nEWhile arg) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEUnclosed /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg] ==> P0
+  camlPEG_nETry arg) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEUnclosed /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg] ==> P0
+  camlPEG_nEFunction arg) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree).
+  et = camlPEG_nEUnclosed /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg]
+  ==> P0 camlPEG_nEFun arg) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree).
+  et = camlPEG_nEUnclosed /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg]
+  ==> P0 camlPEG_nEMatch arg)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nEUnclosed
+  /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg] ==> P0 camlPEG_nELetRec
+  arg) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEUnclosed /\ nterm = INL camlPEG_nEUnclosed /\ args = [arg] ==> P0
+  camlPEG_nELet arg) /\ (!(x:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nESeq /\ nterm = INL camlPEG_nESeq /\ args = [x] ==> P0
+  camlPEG_nEIf x) /\ (!(ift:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEIf /\ nterm = INL camlPEG_nEIf /\ args = [ift] ==> P0
+  camlPEG_nEAssign ift) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et
+  = camlPEG_nEAssign /\ nterm = INL camlPEG_nEAssign /\ args = [exp] ==> P0
+  camlPEG_nEProd exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEProd /\ nterm = INL camlPEG_nEProd /\ args = [exp] ==> P0
+  camlPEG_nEHolInfix exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree).
+  et = camlPEG_nEHolInfix /\ nterm = INL camlPEG_nEHolInfix /\ args = [exp]
+  ==> P0 camlPEG_nEOr exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree).
+  et = camlPEG_nEOr /\ nterm = INL camlPEG_nEOr /\ args = [exp] ==> P0
+  camlPEG_nEAnd exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEAnd /\ nterm = INL camlPEG_nEAnd /\ args = [exp] ==> P0
+  camlPEG_nERel exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nERel /\ nterm = INL camlPEG_nERel /\ args = [exp] ==> P0
+  camlPEG_nECat exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nECat /\ nterm = INL camlPEG_nECat /\ args = [exp] ==> P0
+  camlPEG_nECons exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nECons /\ nterm = INL camlPEG_nECons /\ args = [exp] ==> P0
+  camlPEG_nEAdd exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEAdd /\ nterm = INL camlPEG_nEAdd /\ args = [exp] ==> P0
+  camlPEG_nEMult exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEMult /\ nterm = INL camlPEG_nEMult /\ args = [exp] ==> P0
+  camlPEG_nEShift exp) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEShift /\ nterm = INL camlPEG_nEShift /\ args = [exp] ==> P0
+  camlPEG_nENeg exp) /\ (!(pref:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nENeg /\ nterm = INL camlPEG_nENeg /\ args = [pref] ==> P0
+  camlPEG_nEUnclosed pref) /\ (!(opn:(caml_lex_token,camlNT,locs)parsetree).
+  et = camlPEG_nEPrefix /\ nterm = INL camlPEG_nEPrefix /\ args = [opn] ==>
+  P0 camlPEG_nEBase opn) /\ (!(exp:(caml_lex_token,camlNT,locs)parsetree). et
+  = camlPEG_nEFunapp /\ nterm = INL camlPEG_nEFunapp /\ args = [exp] ==> P0
+  camlPEG_nERecProj exp) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et
+  = camlPEG_nERecProj /\ nterm = INL camlPEG_nERecProj /\ args = [arg] ==> P0
+  camlPEG_nEIndex arg) /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et =
+  camlPEG_nEIndex /\ nterm = INL camlPEG_nEIndex /\ args = [arg] ==> P0
+  camlPEG_nEPrefix arg) /\ (!(lbrack:(caml_lex_token,camlNT,locs)parsetree)
+  (rest:((caml_lex_token,camlNT,locs)parsetree) list). et = camlPEG_nEList
+  /\ nterm = INL camlPEG_nEList /\ args = CONS lbrack rest ==> P7 rest)
+  /\ (!(arg:(caml_lex_token,camlNT,locs)parsetree). et = camlPEG_nExpr
+  /\ nterm = INL camlPEG_nExpr /\ args = [arg] ==> P0 camlPEG_nESeq arg) ==>
+  P0 et (Nd (nterm,locs) args))
+  /\ (!(v11:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P1 (Lf
+  (v11,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(id:(caml_lex_token,camlNT,locs)parsetree)
+  (pats:(caml_lex_token,camlNT,locs)parsetree)
+  (colon:(caml_lex_token,camlNT,locs)parsetree)
+  (type:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetRecBinding /\ args = [id; pats; colon; type; eq; expr] ==> P0
+  camlPEG_nExpr expr) /\ (!(id:(caml_lex_token,camlNT,locs)parsetree)
+  (pats:(caml_lex_token,camlNT,locs)parsetree)
+  (colon:(caml_lex_token,camlNT,locs)parsetree)
+  (type:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetRecBinding /\ args = [id; pats; colon; type; eq] ==> P0
+  camlPEG_nExpr eq) /\ (!(id:(caml_lex_token,camlNT,locs)parsetree)
+  (pats:(caml_lex_token,camlNT,locs)parsetree)
+  (colon:(caml_lex_token,camlNT,locs)parsetree)
+  (type:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetRecBinding /\ args = [id; pats; colon; type] ==> P0
+  camlPEG_nExpr type) /\ (!(id:(caml_lex_token,camlNT,locs)parsetree)
+  (pats:(caml_lex_token,camlNT,locs)parsetree)
+  (colon:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetRecBinding /\ args = [id; pats; colon] ==> P0 camlPEG_nExpr
+  colon) ==> P1 (Nd (nterm,locs) args))
+  /\ (!(v2:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P2 (Lf
+  (v2,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(rec:(caml_lex_token,camlNT,locs)parsetree)
+  (andt:(caml_lex_token,camlNT,locs)parsetree)
+  (recs:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetRecBindings /\ args = [rec; andt; recs] ==> P1 rec)
+  /\ (!(rec:(caml_lex_token,camlNT,locs)parsetree)
+  (andt:(caml_lex_token,camlNT,locs)parsetree)
+  (recs:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetRecBindings /\ args = [rec; andt; recs] ==> P2 recs)
+  /\ (!(rec:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetRecBindings /\ args = [rec] ==> P1 rec) ==> P2 (Nd (nterm,locs)
+  args)) /\ (!(v3:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P3 (Lf
+  (v3,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (bod:(caml_lex_token,camlNT,locs)parsetree)
+  (bod':(caml_lex_token,camlNT,locs)parsetree)
+  (bod'':(caml_lex_token,camlNT,locs)parsetree)
+  (bod1:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetBinding /\ args = [pat; eq; bod; bod'; bod''; bod1] ==> P0
+  camlPEG_nExpr bod1) /\ (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (bod:(caml_lex_token,camlNT,locs)parsetree)
+  (bod':(caml_lex_token,camlNT,locs)parsetree)
+  (bod'':(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetBinding /\ args = [pat; eq; bod; bod'; bod''] ==> P0
+  camlPEG_nExpr bod'') /\ (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (bod:(caml_lex_token,camlNT,locs)parsetree)
+  (bod':(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetBinding /\ args = [pat; eq; bod; bod'] ==> P0 camlPEG_nExpr
+  bod') /\ (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (bod:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetBinding /\ args = [pat; eq; bod] ==> P0 camlPEG_nExpr bod) ==>
+  P3 (Nd (nterm,locs) args)) /\ (!(v4:(caml_lex_token,camlNT)grammar_symbol)
+  (locs:locs). P4 (Lf (v4,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(letb:(caml_lex_token,camlNT,locs)parsetree)
+  (andt:(caml_lex_token,camlNT,locs)parsetree)
+  (lets:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetBindings /\ args = [letb; andt; lets] ==> P3 letb)
+  /\ (!(letb:(caml_lex_token,camlNT,locs)parsetree)
+  (andt:(caml_lex_token,camlNT,locs)parsetree)
+  (lets:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetBindings /\ args = [letb; andt; lets] ==> P4 lets)
+  /\ (!(letb:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nLetBindings /\ args = [letb] ==> P3 letb) ==> P4 (Nd (nterm,locs)
+  args)) /\ (!(v5:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P5 (Lf
+  (v5,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(a:(caml_lex_token,camlNT,locs)parsetree)
+  (b:(caml_lex_token,camlNT,locs)parsetree)
+  (c:(caml_lex_token,camlNT,locs)parsetree)
+  (d:(caml_lex_token,camlNT,locs)parsetree)
+  (e:(caml_lex_token,camlNT,locs)parsetree)
+  (bar:(caml_lex_token,camlNT,locs)parsetree)
+  (pms:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatches /\ args = [a; b; c; d; e; bar; pms] ==> P0
+  camlPEG_nExpr e) /\ (!(a:(caml_lex_token,camlNT,locs)parsetree)
+  (b:(caml_lex_token,camlNT,locs)parsetree)
+  (c:(caml_lex_token,camlNT,locs)parsetree)
+  (d:(caml_lex_token,camlNT,locs)parsetree)
+  (e:(caml_lex_token,camlNT,locs)parsetree)
+  (bar:(caml_lex_token,camlNT,locs)parsetree)
+  (pms:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatches /\ args = [a; b; c; d; e; bar; pms] ==> P0
+  camlPEG_nExpr c) /\ (!(a:(caml_lex_token,camlNT,locs)parsetree)
+  (b:(caml_lex_token,camlNT,locs)parsetree)
+  (c:(caml_lex_token,camlNT,locs)parsetree)
+  (d:(caml_lex_token,camlNT,locs)parsetree)
+  (e:(caml_lex_token,camlNT,locs)parsetree)
+  (bar:(caml_lex_token,camlNT,locs)parsetree)
+  (pms:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatches /\ args = [a; b; c; d; e; bar; pms] ==> P5 pms)
+  /\ (!(pat':(caml_lex_token,camlNT,locs)parsetree)
+  (rarrow':(caml_lex_token,camlNT,locs)parsetree)
+  (body':(caml_lex_token,camlNT,locs)parsetree)
+  (bar:(caml_lex_token,camlNT,locs)parsetree)
+  (pms:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatches /\ args = [pat'; rarrow'; body'; bar; pms] ==> P5
+  pms) /\ (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (whent:(caml_lex_token,camlNT,locs)parsetree)
+  (whenx:(caml_lex_token,camlNT,locs)parsetree)
+  (rarrow:(caml_lex_token,camlNT,locs)parsetree)
+  (body:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatches /\ args = [pat; whent; whenx; rarrow; body] ==> P0
+  camlPEG_nExpr body) /\ (!(pat:(caml_lex_token,camlNT,locs)parsetree)
+  (whent:(caml_lex_token,camlNT,locs)parsetree)
+  (whenx:(caml_lex_token,camlNT,locs)parsetree)
+  (rarrow:(caml_lex_token,camlNT,locs)parsetree)
+  (body:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatches /\ args = [pat; whent; whenx; rarrow; body] ==> P0
+  camlPEG_nExpr whenx) /\ (!(a:(caml_lex_token,camlNT,locs)parsetree)
+  (b:(caml_lex_token,camlNT,locs)parsetree)
+  (c:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatches /\ args = [a; b; c] ==> P0 camlPEG_nExpr c) ==> P5
+  (Nd (nterm,locs) args)) /\ (!(v6:(caml_lex_token,camlNT)grammar_symbol)
+  (locs:locs). P6 (Lf (v6,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(bar:(caml_lex_token,camlNT,locs)parsetree)
+  (pms:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatch /\ args = [bar; pms] ==> P5 pms)
+  /\ (!(bar:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nPatternMatch /\ args = [bar] ==> P5 bar) ==> P6 (Nd (nterm,locs)
+  args)) /\ P7 [] /\ (!(t:(caml_lex_token,camlNT,locs)parsetree). P7 [t])
+  /\ (!(x:(caml_lex_token,camlNT,locs)parsetree)
+  (v93:(caml_lex_token,camlNT,locs)parsetree)
+  (v94:((caml_lex_token,camlNT,locs)parsetree) list). P0 camlPEG_nEIf x /\ P7
+  (CONS v93 v94) ==> P7 (CONS x (CONS v93 v94))) /\ P8 []
+  /\ (!(x:(caml_lex_token,camlNT,locs)parsetree)
+  (xs:((caml_lex_token,camlNT,locs)parsetree) list). P0 camlPEG_nEHolInfix x
+  /\ P8 xs ==> P8 (CONS x xs))
+  /\ (!(v7:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P9 (Lf
+  (v7,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(fd:(caml_lex_token,camlNT,locs)parsetree)
+  (eq:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nUpdate
+  /\ args = [fd; eq; expr] ==> P0 camlPEG_nEIf expr) ==> P9 (Nd (nterm,locs)
+  args)) /\ (!(v8:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P10 (Lf
+  (v8,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(upd:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree)
+  (upds:(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nUpdates
+  /\ args = [upd; semi; upds] ==> P9 upd)
+  /\ (!(upd:(caml_lex_token,camlNT,locs)parsetree)
+  (semi:(caml_lex_token,camlNT,locs)parsetree)
+  (upds:(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nUpdates
+  /\ args = [upd; semi; upds] ==> P10 upds)
+  /\ (!(upd:(caml_lex_token,camlNT,locs)parsetree). nterm = INL
+  camlPEG_nUpdates /\ args = [upd] ==> P9 upd) ==> P10 (Nd (nterm,locs)
+  args)) /\ (!(v9:(caml_lex_token,camlNT)grammar_symbol) (locs:locs). P11 (Lf
+  (v9,locs))) /\ (!(nterm:camlNT+num) (locs:locs)
+  (args:((caml_lex_token,camlNT,locs)parsetree) list).
+  (!(dott:(caml_lex_token,camlNT,locs)parsetree)
+  (lbrack:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (rbrack:(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nStrIdx
+  /\ args = [dott; lbrack; expr; rbrack] ==> P0 camlPEG_nExpr expr)
+  /\ (!(dott:(caml_lex_token,camlNT,locs)parsetree)
+  (lpar:(caml_lex_token,camlNT,locs)parsetree)
+  (expr:(caml_lex_token,camlNT,locs)parsetree)
+  (rpar:(caml_lex_token,camlNT,locs)parsetree). nterm = INL camlPEG_nArrIdx
+  /\ args = [dott; lpar; expr; rpar] ==> P0 camlPEG_nExpr expr) ==> P11 (Nd
+  (nterm,locs) args)) ==> (!(v02:camlNT)
+  (v1:(caml_lex_token,camlNT,locs)parsetree). P0 v02 v1)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P1 v0)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P2 v0)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P3 v0)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P4 v0)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P5 v0)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P6 v0)
+  /\ (!(v01:((caml_lex_token,camlNT,locs)parsetree) list). P7 v01)
+  /\ (!(v01:((caml_lex_token,camlNT,locs)parsetree) list). P8 v01)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P9 v0)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P10 v0)
+  /\ (!(v0:(caml_lex_token,camlNT,locs)parsetree). P11 v0)`,
+  CHEAT_TAC);;
 
 let ptree_FieldDec_def = define_cases
   `(ptree_FieldDec (Lf (_,locs)) =
@@ -3168,10 +3823,10 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
             [arg] ->
               camlPtreeConversion_bind (camlPtreeConversion_destLf arg)
                   (\lf. camlPtreeConversion_bind (camlPtreeConversion_option
-                  (tokenUtils_destTOK lf)) (\tk. camlPtreeConversion_bind
+                  (grammar_destTOK lf)) (\tk. camlPtreeConversion_bind
                   (camlPtreeConversion_option (destPragma tk)) (\str. let
                 toks = lexer_fun (explode str) in
-                if EX (\t. FST t = caml_lex_LexErrorT) toks then
+                if EX (\t. FST t = tokens_LexErrorT) toks then
                   camlPtreeConversion_fail (locs,(implode
                       "The CakeML lexer failed"))
                 else APPEND (camlPtreeConversion_bind

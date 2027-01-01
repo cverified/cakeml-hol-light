@@ -346,8 +346,10 @@ let no_closures_def,no_closures_ind = define_guess
    is (v list) and (_)list; vs2 is (v list) and (_)list, which one quotation
    cannot typecheck *)
 let types_match_def,types_match_ind = define_guess_clauses
-  [`(types_match (semanticPrimitives_Litv l1) (semanticPrimitives_Litv l2) =
-    lit_same_type l1 l2) /\
+  [`types_match (semanticPrimitives_Litv l1) (semanticPrimitives_Litv l2) =
+    lit_same_type l1 l2`;
+   `(types_match (semanticPrimitives_Loc b1 l1) (semanticPrimitives_Loc b2
+    l2) = (b1 /\ b2)) /\
     (types_match (semanticPrimitives_Conv cn1 vs1) (semanticPrimitives_Conv cn2
     vs2) =
         (semanticPrimitives_ctor_same_type cn1 cn2 /\ ((cn1 = cn2) ==>
@@ -358,9 +360,7 @@ let types_match_def,types_match_ind = define_guess_clauses
         (types_match v1 v2 /\ types_match_list vs1 vs2)) /\
     // We could change this case to T, or change the semantics to have a type error
     // * when equality reaches unequal-length lists
-    (types_match_list _ _ = F)`;
-   `types_match (semanticPrimitives_Loc b1 l1) (semanticPrimitives_Loc b2
-    l2) = (b1 /\ b2)`];;
+    (types_match_list _ _ = F)`];;
 
 let EqualityType_def = new_definition
   `EqualityType (abs':'a->semanticPrimitives_v->bool) <=>
@@ -1984,7 +1984,13 @@ let UNCURRY3 = prove
  (`pair_CASE (x,y) f = f x y`,
   CHEAT_TAC);;
 
-let UNCURRY_SIMP = end_itlist CONJ [UNCURRY1; UNCURRY2; UNCURRY3];;
+(* HOL4 ml_translatorScript.sml:2890-2891: HOL4 computes this statement *)
+let UNCURRY_SIMP = prove
+ (`(!(f2:'a->'b->'c). UNCURRY f2 = (\(x':'a#'b). (match x' with (x2,y1) -> f2
+  x2 y1))) /\ (!(x1:'a#'b) (y:'c) (f1:'a->'b->'c->'d). pair_CASE x1 f1 y =
+  (match x1 with (z1,z2) -> f1 z1 z2 y)) /\ (!(y:'c) (x:'b) (f:'b->'c->'a).
+  pair_CASE (x,y) f = f x y)`,
+  CHEAT_TAC);;
 
 let num_case_thm = prove
  (`num_CASE = (\n b f. if n = 0 then b else f (n - 1))`,

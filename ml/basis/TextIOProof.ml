@@ -1946,15 +1946,18 @@ let isPREFIX_EQ_LENGTH = prove
   CHEAT_TAC);;
 
 let NULL_LAST_FIELDS_IMPL_P_LAST = prove
- (`!ls. ~(ls = []) ==> (NULL (LAST (FIELDS P ls)) ==> P (LAST ls))`,
+ (`!ls. ~(ls = []) ==> (NULL (LAST (FIELDS (P:char->bool) ls)) ==> P (LAST
+  ls))`,
   CHEAT_TAC);;
 
 let P_LAST_IMPL_NULL_LAST_FIELDS = prove
- (`!ls. ~(ls = []) ==> (P (LAST ls) ==> NULL (LAST (FIELDS P ls)))`,
+ (`!ls. ~(ls = []) ==> ((P:char->bool) (LAST ls) ==> NULL (LAST (FIELDS P
+  ls)))`,
   CHEAT_TAC);;
 
 let NULL_LAST_FIELDS_THM = prove
- (`!P ls. ~(ls = []) ==> (P (LAST ls) <=> NULL (LAST (FIELDS P ls)))`,
+ (`!P (ls:(char)list). ~(ls = []) ==> (P (LAST ls) <=> NULL (LAST (FIELDS P
+  ls)))`,
   CHEAT_TAC);;
 
 let EXISTS_dropUntilIncl_right = prove
@@ -2303,16 +2306,19 @@ let INSTREAM_LINES_add_stdout = prove
 
 (* TODO: COPIED THEOREMS ABOUT splitlines *)
 let splitlines_at_next = prove
- (`splitlines_at c0 ls = CONS ln lns ==>
+ (`splitlines_at c0 ls = CONS ln (lns:((char)list)list) ==>
    splitlines_at c0 (DROP (SUC (LENGTH ln)) ls) = lns /\
    ln <<= ls /\ (LENGTH ln < LENGTH ls ==> APPEND ln [c0] <<= ls)`,
   CHEAT_TAC);;
 
-let splitlines_at_nil = CAKE_EVAL [splitlines_at_def] `splitlines_at c0 ""`;;
+(* HOL4 TextIOProofScript.sml:5669: HOL4 computes this statement *)
+let splitlines_at_nil = prove
+ (`splitlines_at (c0:char) [] = []`,
+  CHEAT_TAC);;
 add_simp splitlines_at_nil;;
 
 let splitlines_at_eq_nil = prove
- (`splitlines_at c0 ls = [] <=> (ls = [])`,
+ (`splitlines_at c0 (ls:(char)list) = [] <=> (ls = [])`,
   CHEAT_TAC);;
 add_simp splitlines_at_eq_nil;;
 
@@ -2322,12 +2328,13 @@ let lines_of_gen_nil = prove
 add_simp lines_of_gen_nil;;
 
 let splitlines_at_CONS_FST_SPLITP = prove
- (`splitlines_at c0 ls = CONS ln lns ==> FST (SPLITP ((=) c0) ls) = ln`,
+ (`splitlines_at c0 ls = CONS ln (lns:((char)list)list) ==> FST (SPLITP ((=)
+  c0) ls) = ln`,
   CHEAT_TAC);;
 
 let splitlines_at_not_exists2 = prove
  (`!l.
-         ~(EX ((=) c0) l) ==>
+         ~(EX ((=) (c0:char)) l) ==>
          splitlines_at c0 l = (if l = "" then [] else [l])`,
   CHEAT_TAC);;
 
@@ -2344,7 +2351,7 @@ let SPLITP_takeUntil_c0 = prove
 
 let FIELDS_takeUntil_c0 = prove
  (`!l.
-       LENGTH (takeUntil ((=) c0) l) < LENGTH l ==>
+       LENGTH (takeUntil ((=) (c0:char)) l) < LENGTH l ==>
        FIELDS ((=) c0) l = CONS (takeUntil ((=) c0) l)
              (FIELDS ((=) c0) (TL (DROP (LENGTH (takeUntil ((=) c0) l))
                l)))`,
@@ -2357,7 +2364,7 @@ let splitlines_at_hd_c0 = prove
 
 let splitlines_at_takeUntil_exists = prove
  (`!l.
-         EX ((=) c0) l ==>
+         EX ((=) (c0:char)) l ==>
          splitlines_at c0 l =
            (CONS (takeUntil ((=) c0) l)
              (splitlines_at c0 (TL (DROP (LENGTH (takeUntil ((=) c0) l))
@@ -2366,7 +2373,7 @@ let splitlines_at_takeUntil_exists = prove
 
 let splitlines_at_takeUntil_exists2 = prove
  (`!l.
-         EX ((=) c0) l ==>
+         EX ((=) (c0:char)) l ==>
          splitlines_at c0 l =
            (CONS (takeUntil ((=) c0) l)
              (splitlines_at c0 (DROP (SUC (LENGTH (takeUntil ((=) c0) l)))
@@ -2470,11 +2477,11 @@ let toString_STRING = prove
   CHEAT_TAC);;
 
 let TOKENS_EQ_SING = prove
- (`ALL ((~) o f) xs /\ ~(xs = []) ==> TOKENS f xs = [xs]`,
+ (`ALL ((~) o f) (xs:(char)list) /\ ~(xs = []) ==> TOKENS f xs = [xs]`,
   CHEAT_TAC);;
 
 let TOKENS_CONS = prove
- (`f x ==> TOKENS f (CONS x xs) = TOKENS f xs`,
+ (`f x ==> TOKENS f (CONS x (xs:(char)list)) = TOKENS f xs`,
   CHEAT_TAC);;
 
 let openStdIn_spec_lines = prove
@@ -2542,7 +2549,8 @@ let split_exists = prove
  (`!input.
      ?to_read text.
        input = APPEND to_read text /\
-       ((~(text = "") ==> HD text = c0) /\ ALL (\c. ~(c = c0)) to_read)`,
+       ((~(text = "") ==> HD text = c0) /\ ALL (\(c:char). ~(c = c0))
+         to_read)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -2701,7 +2709,7 @@ let refillBuffer_with_read_guard_spec_STR = prove
 
 let takeUnitlIncl_append = prove
  (`!bs1 bs2 p.
-     ALL (\x. ~(p x)) bs1 ==>
+     ALL (\(x:char). ~(p x)) bs1 ==>
      takeUntilIncl p (APPEND bs1 bs2) =
      APPEND bs1 (takeUntilIncl p bs2)`,
   CHEAT_TAC);;
@@ -2755,7 +2763,7 @@ let inputUntil_2_spec_STR = prove
   CHEAT_TAC);;
 
 let dropUntilIncl_empty = prove
- (`ALL (\c. ~(c = c0)) ls ==>
+ (`ALL (\c. ~(c = c0)) (ls:(char)list) ==>
    dropUntilIncl ((=) c0) ls = ""`,
   CHEAT_TAC);;
 
@@ -2924,11 +2932,11 @@ let open_option_SOME = prove
   word) list->(8 word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
   TextIO_open_option_v [fnv] (STDIO fs) (POSTv (\(retv:semanticPrimitives_v).
   SEP_EXISTS (\(is:semanticPrimitives_v). SEP_EXISTS
-  (\(f:semanticPrimitives_v). STAR (STAR (STDIO (openFileFS s fs ReadMode 0))
-  (INSTREAM_STR (nextFD fs) is text (openFileFS s fs ReadMode 0))) (cond
+  (\(f:semanticPrimitives_v). STDIO (openFileFS s fs ReadMode 0) *
+  INSTREAM_STR (nextFD fs) is text (openFileFS s fs ReadMode 0) * cond
   (OPTION_TYPE (PAIR_TYPE (\(x:1) (v:semanticPrimitives_v). v = is) (\(x:1)
   (v:semanticPrimitives_v). v = f)) (SOME (one,one)) retv /\ sub_spec f p is
-  (nextFD fs)))))))`,
+  (nextFD fs))))))`,
   CHEAT_TAC);;
 
 let sub_spec_none_def = new_definition
@@ -2988,9 +2996,9 @@ let inputAllTokensFrom_SOME = prove
   (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
   word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
   TextIO_inputAllTokensFrom_v [c0v; fnamev; fv; gv] (STDIO fs) (POSTv
-  (\(sv:semanticPrimitives_v). STAR (cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE
-  a)) (if inFS_fname fs fname then SOME (MAP (MAP g o tokens f)
-  (all_lines_file_gen c0 fs fname)) else NONE) sv)) (STDIO fs)))`,
+  (\(sv:semanticPrimitives_v). cond (OPTION_TYPE (LIST_TYPE (LIST_TYPE a))
+  (if inFS_fname fs fname then SOME (MAP (MAP g o tokens f)
+  (all_lines_file_gen c0 fs fname)) else NONE) sv) * STDIO fs))`,
   CHEAT_TAC);;
 
 let fs_with_infds_updated_by = prove
@@ -3017,9 +3025,9 @@ let inputAllTokensFrom_NONE = prove
   (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
   word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
   TextIO_inputAllTokensFrom_v [c0v; fnamev; fv; gv] (STDIO fs) (POSTv
-  (\(sv:semanticPrimitives_v). STAR (STDIO (fastForwardFD fs 0)) (cond
-  (OPTION_TYPE (LIST_TYPE (LIST_TYPE a)) (SOME (MAP (MAP g o tokens f)
-  (lines_of_gen c0 (implode text)))) sv))))`,
+  (\(sv:semanticPrimitives_v). STDIO (fastForwardFD fs 0) * cond (OPTION_TYPE
+  (LIST_TYPE (LIST_TYPE a)) (SOME (MAP (MAP g o tokens f) (lines_of_gen c0
+  (implode text)))) sv)))`,
   CHEAT_TAC);;
 
 let inputLineWith_spec_lines_and_terminator = prove

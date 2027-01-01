@@ -207,7 +207,11 @@ let must_inline_def = new_definition
   `must_inline name limit' e =
      if is_small limit' e then ~(bvl_inline_is_rec name [e]) else F`;;
 
-let must_inline_eq = SIMP_RULE [is_rec_sing] must_inline_def;;
+(* HOL4 bvl_inlineScript.sml:227: HOL4 computes this statement *)
+let must_inline_eq = prove
+ (`!(name:num) (limit':num) (e:bvl_exp). must_inline name limit' e <=>
+  is_small limit' e /\ ~(is_rec_sing name e)`,
+  CHEAT_TAC);;
 
 let tick_inline_all_def,tick_inline_all_ind = define_rec
   `(tick_inline_all limit' cs [] aux = (cs,REVERSE aux)) /\

@@ -1033,9 +1033,10 @@ if concl closSem_fix_clock_IMP <> `T` then
   cake_term_facts := closSem_fix_clock_IMP :: (!cake_term_facts);;
 
 (* the clauses in two quotations: a0 is tra, mlstring, (mlstring list) and
-   exp; a1 is num, exp, (exp list), (_)list, (num option) and op; a2 is num,
-   exp, (num list option), (exp list) and (_)list; a3 is (exp list), (_)list,
-   exp, num and ((num # exp) list), which one quotation cannot typecheck *)
+   exp; a1 is num, exp, (exp list), (_)list, (num option) and op; a2 is exp,
+   num, (num list option), (exp list) and (_)list; a3 is exp, (exp list),
+   (_)list, num and ((num # exp) list), which one quotation cannot typecheck
+   *)
 let closSem_evaluate_def,closSem_evaluate_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(closSem_evaluate ([],(env:closSem_v list),(s:('c,'ffi)closSem_state)) =

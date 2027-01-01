@@ -2,8 +2,7 @@
 (*  PrettyPrinterProg: ported from HOL4's
     basis/PrettyPrinterProgScript.sml
     A definition theory, with 5 definitions and 1 theorem.  Needed
-    by RatProg.ml, TextIOProg.ml, basisProg.ml, basis_ffi.ml,
-    candle_kernelProg.ml and ml_hol_kernel_funsProg.ml.  *)
+    by 8 files of the port.  *)
 (* ======================================================== *)
 
 (*

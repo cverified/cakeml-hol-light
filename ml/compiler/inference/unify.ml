@@ -569,7 +569,14 @@ let cocl_EXISTS = prove
  (`cocl s its n <=> EX (\i. coc s i n) its`,
   CHEAT_TAC);;
 
-let coc_thm' = CONJ (SIMP_RULE [GSYM cocl_EXISTS] coc_thm) cocl_def;;
+(* HOL4 unifyScript.sml:866: HOL4 computes this statement *)
+let coc_thm' = prove
+ (`cwfs (s:infer_t spt) ==> (coc s (it:infer_t) (n:num) <=> (match cwalk s it
+  with Infer_Tvar_db x -> F | Infer_Tapp l n' -> cocl s l n | Infer_Tuvar u
+  -> n = u)) /\ (!(s:infer_t spt) (n:num). cocl s [] n <=> F) /\ (!(s:infer_t
+  spt) (i:infer_t) (is:infer_t list) (n:num). cocl s (CONS i is) n <=> coc s
+  i n \/ cocl s is n)`,
+  CHEAT_TAC);;
 
 let kcoc_def = new_definition
   `kcoc s it n k = cwc (coc s it n) k`;;
@@ -632,13 +639,20 @@ let dfkcocl_def = new_definition
 let apply_kcockont_thm =
   REWRITE_RULE [GSYM dfkcocl_def; apply_kcockontT] apply_kcockont_def;;
 
-let dfkcoc_thm =
-  SIMP_RULE [GSYM apply_kcockont_thm; GSYM dfkcocl_def] (ONCE_REWRITE_RULE
-  [kcoc_thm] (SPEC_ALL dfkcoc_def));;
+(* HOL4 unifyScript.sml:944-947: HOL4 computes this statement *)
+let dfkcoc_thm = prove
+ (`cwfs (s:infer_t spt) ==> (dfkcoc s (t:infer_t) (n:num) (k:(infer_t list)
+  list) <=> (match cwalk s t with Infer_Tvar_db c -> apply_kcockont s n k F |
+  Infer_Tapp l n' -> dfkcocl s l n k | Infer_Tuvar v -> apply_kcockont s n k
+  (n = v)))`,
+  CHEAT_TAC);;
 
-let dfkcocl_thm =
-  SIMP_RULE [GSYM dfkcoc_def] (SIMP_RULE [GSYM apply_kcockont_thm; GSYM
-  dfkcocl_def] (ONCE_REWRITE_RULE [kcocl_thm] (SPEC_ALL dfkcocl_def)));;
+(* HOL4 unifyScript.sml:949-953: HOL4 computes this statement *)
+let dfkcocl_thm = prove
+ (`dfkcocl (s:infer_t spt) (ts:infer_t list) (n:num) (k:(infer_t list) list)
+  <=> (match ts with [] -> apply_kcockont s n k F | (CONS h t) -> dfkcoc s h
+  n (CONS t k))`,
+  CHEAT_TAC);;
 
 let apply_kcockont_HDNIL = prove
  (`apply_kcockont s n (CONS [] k) = apply_kcockont s n k`,
@@ -660,16 +674,27 @@ let dfkcocl_nonrecursive0 = prove
   n (CONS t k))`,
   CHEAT_TAC);;
 
-let dfkcocl_nonrecursive =
-  CONV_RULE (RAND_CONV (SIMP_CONV [dfkcocl_removed])) (SIMP_RULE [dfkcoc_thm;
-  apply_kcockont_HDNIL; dfkcocl_HDNIL] (CONV_RULE (RAND_CONV (SIMP_CONV
-  [dfkcocl_thm])) (SIMP_RULE [apply_kcockont_thm] dfkcocl_nonrecursive0)));;
+(* HOL4 unifyScript.sml:978-983: HOL4 computes this statement *)
+let dfkcocl_nonrecursive = prove
+ (`cwfs (s:infer_t spt) ==> (dfkcocl s (ts:infer_t list) (n:num) (k:(infer_t
+  list) list) <=> (match ts with [] -> apply_kcockont s n k F | (CONS h t) ->
+  (match cwalk s h with Infer_Tvar_db c -> apply_kcockont s n (CONS t k) F |
+  Infer_Tapp l n' -> apply_kcockont s n (CONS l (CONS t k)) F | Infer_Tuvar v
+  -> apply_kcockont s n (CONS t k) (n = v))))`,
+  CHEAT_TAC);;
 
 (* HOL4 unifyScript.sml:985: the overload kcocwl0, which the port expands *)
 
-let kcocwl0_thm =
-  end_itlist CONJ (map (GEN_ALL o PURE_REWRITE_RULE [dfkcocl_nonrecursive] o
-  SPEC_ALL) (CONJUNCTS apply_kcockont_thm));;
+(* HOL4 unifyScript.sml:987-991: HOL4 computes this statement *)
+let kcocwl0_thm = prove
+ (`cwfs (s:infer_t spt) ==> (!(s:infer_t spt) (n:num) (b:bool).
+  apply_kcockont s n [] b <=> b) /\ (!(ts:infer_t list) (rest:(infer_t list)
+  list) (n:num) (b:bool). apply_kcockont s n (CONS ts rest) b <=> (if b then
+  T else (match ts with [] -> apply_kcockont s n rest F | (CONS h t) ->
+  (match cwalk s h with Infer_Tvar_db c -> apply_kcockont s n (CONS t rest) F
+  | Infer_Tapp l n' -> apply_kcockont s n (CONS l (CONS t rest)) F |
+  Infer_Tuvar v -> apply_kcockont s n (CONS t rest) (n = v)))))`,
+  CHEAT_TAC);;
 
 let kcocwl_def = new_definition
   `kcocwl s n ts = apply_kcockont s n ts F`;;
@@ -831,9 +856,16 @@ let kcwalkstar_def = new_definition
 let kcwalkstarl_def = new_definition
   `kcwalkstarl s its k = cwc (cwalkstarl s its) k`;;
 
-let cwalkstar_thm' =
-  CONJ (UNDISCH_ALL (SIMP_RULE [MAP_cwalkstar; UNDISCH_ALL (SPEC_ALL
-  tcvwalk_correct)] cwalkstar_thm)) cwalkstarl_def;;
+(* HOL4 unifyScript.sml:1247-1252: HOL4 computes this statement *)
+let cwalkstar_thm' = prove
+ (`cwfs (s:infer_t spt) ==> cwalkstar s (it:infer_t) = (match it with
+  Infer_Tvar_db c -> Infer_Tvar_db c | Infer_Tapp l n -> Infer_Tapp
+  (cwalkstarl s l) n | Infer_Tuvar v -> (match tcvwalk s v with Infer_Tvar_db
+  x -> Infer_Tvar_db x | Infer_Tapp l n -> Infer_Tapp (cwalkstarl s l) n |
+  Infer_Tuvar v4 -> Infer_Tuvar v4)) /\ (!(s:infer_t spt). cwalkstarl s [] =
+  []) /\ (!(s:infer_t spt) (it:infer_t) (its:infer_t list). cwalkstarl s
+  (CONS it its) = CONS (cwalkstar s it) (cwalkstarl s its))`,
+  CHEAT_TAC);;
 
 (* HOL4 unifyScript.sml:1254-1263: HOL4 computes this statement *)
 let kcwalkstar_thm = prove
@@ -852,7 +884,19 @@ let kcwalkstarl_thm0 = prove
   kcwalkstarl s t (\(xk':infer_t list). k (CONS xk xk'))))`,
   CHEAT_TAC);;
 
-let kcwalkstarl_thm = SIMP_RULE [kcwalkstar_thm] kcwalkstarl_thm0;;
+(* HOL4 unifyScript.sml:1276-1277: HOL4 computes this statement *)
+let kcwalkstarl_thm = prove
+ (`cwfs (s:infer_t spt) ==> kcwalkstarl s (its:infer_t list) (k:infer_t
+  list->'a) = (match its with [] -> k [] | (CONS h t) -> (match h with
+  Infer_Tvar_db c -> kcwalkstarl s t (\(xk':infer_t list). k (CONS
+  (Infer_Tvar_db c) xk')) | Infer_Tapp l n -> kcwalkstarl s l (\(xk:infer_t
+  list). kcwalkstarl s t (\(xk':infer_t list). k (CONS (Infer_Tapp xk n)
+  xk'))) | Infer_Tuvar v -> (match tcvwalk s v with Infer_Tvar_db c ->
+  kcwalkstarl s t (\(xk':infer_t list). k (CONS (Infer_Tvar_db c) xk')) |
+  Infer_Tapp l n -> kcwalkstarl s l (\(xk:infer_t list). kcwalkstarl s t
+  (\(xk':infer_t list). k (CONS (Infer_Tapp xk n) xk'))) | Infer_Tuvar v ->
+  kcwalkstarl s t (\(xk':infer_t list). k (CONS (Infer_Tuvar v) xk')))))`,
+  CHEAT_TAC);;
 
 let kclkont_INDUCT,kclkont_RECURSION = define_datatype
   "kclkont =
@@ -862,19 +906,19 @@ let kclkont_INDUCT,kclkont_RECURSION = define_datatype
    | CONSk (infer_t list) num";;
 
 make_size "kclkont";;
-(* the clauses in three quotations: n is num and type_ident, which one
-   quotation cannot typecheck *)
+(* the clauses in 4 quotations: n is num and type_ident, which one quotation
+   cannot typecheck *)
 (* the termination relation is not in the HOL4 source; this one is
    what the port found for it *)
 let apply_kclkont_def,apply_kclkont_ind = define_wf_clauses
   `MEASURE (\(x0,x1,x2). list_size kclkont_size x1)`
   [`(apply_kclkont s [] its = its) /\
     (apply_kclkont s (CONS (DBk n) k) its = apply_kclkont s k (CONS
-    (Infer_Tvar_db n) its)) /\
-    (apply_kclkont s (CONS (UVk n) k) its = apply_kclkont s k (CONS
-    (Infer_Tuvar n) its))`;
+    (Infer_Tvar_db n) its))`;
    `apply_kclkont s (CONS (APPk aits n) k) its =
       apply_kclkont s k (CONS (Infer_Tapp aits n) its)`;
+   `apply_kclkont s (CONS (UVk n) k) its = apply_kclkont s k (CONS
+    (Infer_Tuvar n) its)`;
    `apply_kclkont s (CONS (CONSk cits n) k) its =
     kcwalkstarl s cits (\xk'. apply_kclkont s k (CONS (Infer_Tapp its
         n) xk'))`];;
@@ -891,9 +935,12 @@ let kclkont_CASE = new_recursive_definition kclkont_RECURSION
 let dfkcwalkstarl_def = new_definition
   `dfkcwalkstarl s t k = kcwalkstarl s t (apply_kclkont s k)`;;
 
-let apply_kclkont5 =
-  SIMP_RULE [GSYM (el 2 (CONJUNCTS apply_kclkont_def))] (el 4 (CONJUNCTS
-  apply_kclkont_def));;
+(* HOL4 unifyScript.sml:1298-1299: HOL4 computes this statement *)
+let apply_kclkont5 = prove
+ (`!(s:infer_t spt) (n:num) (k:kclkont list) (its:infer_t list) (cits:infer_t
+  list). apply_kclkont s (CONS (CONSk cits n) k) its = kcwalkstarl s cits
+  (apply_kclkont s (CONS (APPk its n) k))`,
+  CHEAT_TAC);;
 
 (* HOL4 unifyScript.sml:1301-1306: HOL4 computes this statement *)
 let apply_kclkont_thm = prove
@@ -910,10 +957,16 @@ let apply_kclkont_thm = prove
   dfkcwalkstarl s cits (CONS (APPk its n) k))`,
   CHEAT_TAC);;
 
-let dfkcwalkstarl_thm =
-  SIMP_RULE [GSYM dfkcwalkstarl_def] (SIMP_RULE [GSYM apply_kclkont_thm; GSYM
-  apply_kclkont5] (ONCE_REWRITE_RULE [kcwalkstarl_thm] (SPEC_ALL
-  dfkcwalkstarl_def)));;
+(* HOL4 unifyScript.sml:1308-1313: HOL4 computes this statement *)
+let dfkcwalkstarl_thm = prove
+ (`cwfs (s:infer_t spt) ==> dfkcwalkstarl s (t:infer_t list) (k:kclkont list)
+  = (match t with [] -> apply_kclkont s k [] | (CONS h t) -> (match h with
+  Infer_Tvar_db c -> dfkcwalkstarl s t (CONS (DBk c) k) | Infer_Tapp l n ->
+  dfkcwalkstarl s l (CONS (CONSk t n) k) | Infer_Tuvar v -> (match tcvwalk s
+  v with Infer_Tvar_db c -> dfkcwalkstarl s t (CONS (DBk c) k) | Infer_Tapp l
+  n -> dfkcwalkstarl s l (CONS (CONSk t n) k) | Infer_Tuvar v ->
+  dfkcwalkstarl s t (CONS (UVk v) k))))`,
+  CHEAT_TAC);;
 
 let kcwalkstarwl_def = define_general
   `(kcwalkstarwl s T t k = apply_kclkont s k t) /\
@@ -1124,21 +1177,72 @@ let abs_EQ_apply_cunifk = prove
 
 let apply_cunifk_thm = SIMP_RULE [GSYM dfkcunifyl_def] apply_cunifk_def;;
 
-let dfkcunifyl_thm =
-  CONV_RULE (RAND_CONV (REWRITE_CONV [GSYM (el 1 (CONJUNCTS
-  apply_cunifk_thm))])) (SIMP_RULE [GSYM dfkcunifyl_def; abs_EQ_apply_cunifk]
-  (ONCE_REWRITE_RULE [kcunifyl_thm] (SPEC_ALL dfkcunifyl_def)));;
+(* HOL4 unifyScript.sml:1571-1577: HOL4 computes this statement *)
+let dfkcunifyl_thm = prove
+ (`cwfs (s:infer_t spt) ==> dfkcunifyl s (ts:infer_t list) (us:infer_t list)
+  (k:(infer_t list#infer_t list) list) = (match ts with [] -> (match us with
+  [] -> apply_cunifk k (SOME s) | (CONS h t) -> NONE) | (CONS h t) -> (match
+  us with [] -> NONE | (CONS h' t') -> (match tcwalk s h with Infer_Tvar_db c
+  -> (match tcwalk s h' with Infer_Tvar_db c' -> (if c = c' then apply_cunifk
+  (CONS (t,t') k) (SOME s) else NONE) | Infer_Tapp l n -> NONE | Infer_Tuvar
+  v -> apply_cunifk (CONS (t,t') k) (SOME (sptree_insert v (Infer_Tvar_db c)
+  s))) | Infer_Tapp l n -> (match tcwalk s h' with Infer_Tvar_db c -> NONE |
+  Infer_Tapp l' n' -> (if n = n' then apply_cunifk (CONS (l,l') (CONS (t,t')
+  k)) (SOME s) else NONE) | Infer_Tuvar v -> (if tcocwl s v [l] then NONE
+  else apply_cunifk (CONS (t,t') k) (SOME (sptree_insert v (Infer_Tapp l n)
+  s)))) | Infer_Tuvar v -> (match tcwalk s h' with Infer_Tvar_db c ->
+  apply_cunifk (CONS (t,t') k) (SOME (sptree_insert v (Infer_Tvar_db c) s)) |
+  Infer_Tapp l n -> (if tcocwl s v [l] then NONE else apply_cunifk (CONS
+  (t,t') k) (SOME (sptree_insert v (Infer_Tapp l n) s))) | Infer_Tuvar v' ->
+  (if v = v' then apply_cunifk (CONS (t,t') k) (SOME s) else apply_cunifk
+  (CONS (t,t') k) (SOME (sptree_insert v (Infer_Tuvar v') s)))))))`,
+  CHEAT_TAC);;
 
-let cunifywl0 =
-  PURE_REWRITE_RULE [dfkcunifyl_thm] (CAKE_INST [`s`,`m`] (end_itlist CONJ
-  (map SPEC_ALL (CONJUNCTS apply_cunifk_thm))));;
+(* HOL4 unifyScript.sml:1579-1582: HOL4 computes this statement *)
+let cunifywl0 = prove
+ (`cwfs (s:infer_t spt) ==> apply_cunifk [] (x:(infer_t spt) option) = x
+  /\ apply_cunifk (CONS ((ts:infer_t list),(us:infer_t list)) (k:(infer_t
+  list#infer_t list) list)) (SOME s) = (match ts with [] -> (match us with []
+  -> apply_cunifk k (SOME s) | (CONS h t) -> NONE) | (CONS h t) -> (match us
+  with [] -> NONE | (CONS h' t') -> (match tcwalk s h with Infer_Tvar_db c ->
+  (match tcwalk s h' with Infer_Tvar_db c' -> (if c = c' then apply_cunifk
+  (CONS (t,t') k) (SOME s) else NONE) | Infer_Tapp l n -> NONE | Infer_Tuvar
+  v -> apply_cunifk (CONS (t,t') k) (SOME (sptree_insert v (Infer_Tvar_db c)
+  s))) | Infer_Tapp l n -> (match tcwalk s h' with Infer_Tvar_db c -> NONE |
+  Infer_Tapp l' n' -> (if n = n' then apply_cunifk (CONS (l,l') (CONS (t,t')
+  k)) (SOME s) else NONE) | Infer_Tuvar v -> (if tcocwl s v [l] then NONE
+  else apply_cunifk (CONS (t,t') k) (SOME (sptree_insert v (Infer_Tapp l n)
+  s)))) | Infer_Tuvar v -> (match tcwalk s h' with Infer_Tvar_db c ->
+  apply_cunifk (CONS (t,t') k) (SOME (sptree_insert v (Infer_Tvar_db c) s)) |
+  Infer_Tapp l n -> (if tcocwl s v [l] then NONE else apply_cunifk (CONS
+  (t,t') k) (SOME (sptree_insert v (Infer_Tapp l n) s))) | Infer_Tuvar v' ->
+  (if v = v' then apply_cunifk (CONS (t,t') k) (SOME s) else apply_cunifk
+  (CONS (t,t') k) (SOME (sptree_insert v (Infer_Tuvar v') s)))))))`,
+  CHEAT_TAC);;
 
 let kcunifywl_def = new_definition
   `kcunifywl s k = apply_cunifk k (SOME s)`;;
 
-let kcunifywl_thm =
-  REWRITE_RULE [GSYM kcunifywl_def] (CONJ (CAKE_INST [`SOME s`,`x`] (el 0
-  (CONJUNCTS cunifywl0))) (el 1 (CONJUNCTS cunifywl0)));;
+(* HOL4 unifyScript.sml:1588-1591: HOL4 computes this statement *)
+let kcunifywl_thm = prove
+ (`cwfs (s:infer_t spt) ==> kcunifywl s [] = SOME s /\ kcunifywl s (CONS
+  ((ts:infer_t list),(us:infer_t list)) (k:(infer_t list#infer_t list) list))
+  = (match ts with [] -> (match us with [] -> kcunifywl s k | (CONS h t) ->
+  NONE) | (CONS h t) -> (match us with [] -> NONE | (CONS h' t') -> (match
+  tcwalk s h with Infer_Tvar_db c -> (match tcwalk s h' with Infer_Tvar_db c'
+  -> (if c = c' then kcunifywl s (CONS (t,t') k) else NONE) | Infer_Tapp l n
+  -> NONE | Infer_Tuvar v -> kcunifywl (sptree_insert v (Infer_Tvar_db c) s)
+  (CONS (t,t') k)) | Infer_Tapp l n -> (match tcwalk s h' with Infer_Tvar_db
+  c -> NONE | Infer_Tapp l' n' -> (if n = n' then kcunifywl s (CONS (l,l')
+  (CONS (t,t') k)) else NONE) | Infer_Tuvar v -> (if tcocwl s v [l] then NONE
+  else kcunifywl (sptree_insert v (Infer_Tapp l n) s) (CONS (t,t') k))) |
+  Infer_Tuvar v -> (match tcwalk s h' with Infer_Tvar_db c -> kcunifywl
+  (sptree_insert v (Infer_Tvar_db c) s) (CONS (t,t') k) | Infer_Tapp l n ->
+  (if tcocwl s v [l] then NONE else kcunifywl (sptree_insert v (Infer_Tapp l
+  n) s) (CONS (t,t') k)) | Infer_Tuvar v' -> (if v = v' then kcunifywl s
+  (CONS (t,t') k) else kcunifywl (sptree_insert v (Infer_Tuvar v') s) (CONS
+  (t,t') k))))))`,
+  CHEAT_TAC);;
 
 (* HOL4 unifyScript.sml:1593: ML code, not ported *)
 cake_declare "cunify_code"

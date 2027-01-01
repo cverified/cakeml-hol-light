@@ -288,12 +288,12 @@ let var_exp_def,var_exp_ind = assume_definition_rec_clauses
     (var_exp (pan_Op bop es) = ((FLAT (MAP var_exp es)):mlstring list)) /\
     (var_exp (pan_Panop op es) = ((FLAT (MAP var_exp es)):mlstring list)) /\
     (var_exp (pan_Cmp c e1 e2) = ((APPEND (var_exp e1) (var_exp
+    e2)):mlstring list))`;
+   `(var_exp (pan_Shift sh e1 e2) = ((APPEND (var_exp e1) (var_exp
     e2)):mlstring list)) /\
     (var_exp pan_BaseAddr = (([]):mlstring list)) /\
     (var_exp pan_TopAddr = (([]):mlstring list)) /\
-    (var_exp pan_BytesInWord = (([]):mlstring list))`;
-   `var_exp (pan_Shift sh e1 e2) = ((APPEND (var_exp e1) (var_exp
-    e2)):mlstring list)`];;
+    (var_exp pan_BytesInWord = (([]):mlstring list))`];;
 
 (* the clauses in two quotations: fes is ((fldname # exp) list) and
    (_#_)list; sh is shape and shift, which one quotation cannot typecheck *)

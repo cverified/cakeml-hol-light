@@ -582,9 +582,11 @@ let gen_gc_LESS_IMP_heap_lookup = prove
   heap_lookup j xs)`,
   CHEAT_TAC);;
 
-let heap_lookup_IMP_heap_addresses =
-  GEN_ALL (SIMP_RULE [] (CAKE_SPECL [`xs`; `0`]
-  heap_lookup_IMP_heap_addresses_GEN));;
+(* HOL4 gen_gcScript.sml:1619-1623: HOL4 computes this statement *)
+let heap_lookup_IMP_heap_addresses = prove
+ (`!(xs:(('a,'b)heap_element) list) (x:('a,'b)heap_element) (j:num).
+  heap_lookup j xs = SOME x ==> j IN heap_addresses 0 xs`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let heap_lookup_AND_APPEND_IMP = prove

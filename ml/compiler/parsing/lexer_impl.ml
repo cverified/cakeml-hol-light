@@ -448,8 +448,16 @@ let lex_aux_tokens_thm_1 = prove
                (res1 = SOME (ts,lexer_fun_lexer_fun_aux rest l')))`,
   CHEAT_TAC);;
 
+(* HOL4 lexer_implScript.sml:578: HOL4 computes this statement *)
 (* [local] *)
-let lex_aux_tokens_thm = SIMP_RULE [] lex_aux_tokens_thm_1;;
+let lex_aux_tokens_thm = prove
+ (`!(input:char list) (l:locn) (acc:(tokens_token#locs) list) (d:num). (match
+  lexer_impl_lex_aux acc d input l with NONE -> lex_aux_tokens acc d
+  (lexer_fun_lexer_fun_aux input l) = NONE | SOME v -> (match v with (ts,v2)
+  -> (match v2 with (l',rest) -> lex_aux_tokens acc d
+  (lexer_fun_lexer_fun_aux input l) = SOME (ts,lexer_fun_lexer_fun_aux rest
+  l'))))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let lex_impl_all_tokens_thm = prove
@@ -467,10 +475,16 @@ let lexer_impl_lex_aux_tokens_thm_1 = prove
            (APPEND (REVERSE acc) input = APPEND toks rest)`,
   CHEAT_TAC);;
 
-(* [local] *)
-let lexer_impl_lex_aux_tokens_thm =
-  SIMP_RULE [LENGTH] (CAKE_SPECL [`input`; `0`; `[]`]
-  lexer_impl_lex_aux_tokens_thm_1);;
+(* HOL4 lexer_implScript.sml:614-615: HOL4 computes this statement *)
+(* lex_aux_tokens_thm[local] *)
+let lexer_impl_lex_aux_tokens_thm = prove
+ (`!(input:char list) (l:locn) (acc:(tokens_token#locs) list) (d:num). (match
+  lexer_impl_lex_aux acc d input l with NONE -> lex_aux_tokens acc d
+  (lexer_fun_lexer_fun_aux input l) = NONE | SOME v -> (match v with (ts,v2)
+  -> (match v2 with (l',rest) -> lex_aux_tokens acc d
+  (lexer_fun_lexer_fun_aux input l) = SOME (ts,lexer_fun_lexer_fun_aux rest
+  l'))))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let split_top_level_semi_thm = prove

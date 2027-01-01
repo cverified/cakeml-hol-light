@@ -102,8 +102,20 @@ let good_pref_def = new_definition
 (* HOL4 reg_allocProofScript.sml:92: ML code, not ported *)
 
 (* M_success conditions *)
-(* HOL4 reg_allocProofScript.sml:95-98: a theorem that HOL4 states as the
-   value of an ML expression: case_eq_thms *)
+(* HOL4 reg_allocProofScript.sml:95-98: HOL4 computes this statement *)
+(* case_eq_thms *)
+let reg_allocProof_case_eq_thms = prove
+ (`(pair_CASE (p:'b#'c) (f5:'b->'c->'a) = (v3:'a) <=> (?(x4:'b) (y:'c). p =
+  (x4,y) /\ f5 x4 y = v3)) /\ (exc_CASE (x3:('a,'b)exc) (f4:'a->'c)
+  (f1:'b->'c) = (v4:'c) <=> (?(a:'a). x3 = M_success a /\ f4 a = v4) \/
+  (?(b:'b). x3 = M_failure b /\ f1 b = v4)) /\ (reg_alloc_tag_CASE
+  (x2:reg_alloc_tag) (f3:num->'a) v3 (v1:'a) = (v2:'a) <=> (?(n:num). x2 =
+  Fixed n /\ f3 n = v2) \/ x2 = Atemp /\ v3 = v2 \/ x2 = Stemp /\ v1 = v2)
+  /\ (list_CASE (x1:'a list) v (f2:'a->'a list->'b) = (v':'b) <=> x1 = []
+  /\ v = v' \/ (?(a:'a) (l:'a list). x1 = CONS a l /\ f2 a l = v'))
+  /\ (option_CASE (x:'a option) v (f:'a->'b) = v' <=> x = NONE /\ v = v' \/
+  (?(a:'a). x = SOME a /\ f a = v'))`,
+  CHEAT_TAC);;
 
 let tag_case_st = prove
  (`!t.

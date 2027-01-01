@@ -115,6 +115,36 @@ let SORTED_string_lt_ALL_DISTINCT = prove
    ALL_DISTINCT ls`,
   CHEAT_TAC);;
 
+(* cv_char_lt, which the next block uses, is made by ML code of the source;
+   this is its definition *)
+let cv_char_lt_def = new_definition
+  `cv_char_lt (cv_a:cv) (cv_b:cv) = cv_lt cv_a cv_b`;;
+
+(* cv_string_lt, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let cv_string_lt_def = new_specification ["cv_string_lt"] (prove
+ (`?(cv_string_lt':cv->cv->cv). !(cv_v0:cv) (cv_v:cv). cv_string_lt' cv_v0
+  cv_v = (let cv0 = cv_Pair cv_v0 cv_v in cv_if (cv_ispair cv0) (cv_if
+  (cv_ispair (cv_fst cv0)) (cv_if (cv_ispair (cv_snd cv0)) (cv_if (cv_char_lt
+  (cv_fst (cv_fst cv0)) (cv_fst (cv_snd cv0))) (cv_Num 1) (cv_if (cv_eq
+  (cv_fst (cv_fst cv0)) (cv_fst (cv_snd cv0))) (cv_string_lt' (cv_snd (cv_fst
+  cv0)) (cv_snd (cv_snd cv0))) (cv_Num 0))) (cv_Num 0)) (cv_if (cv_ispair
+  (cv_snd cv0)) (cv_Num 1) (cv_Num 0))) (cv_Num 0))`,
+  CHEAT_TAC));;
+
+(* cv_str_insert, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let cv_str_insert_def = new_specification ["cv_str_insert"] (prove
+ (`?(cv_str_insert':cv->cv->cv->cv). !(cv_v0:cv) (cv_v:cv) (cv_k:cv).
+  cv_str_insert' cv_v0 cv_k cv_v = cv_if (cv_ispair cv_v0) (cv_if (cv_ispair
+  (cv_fst cv_v0)) (cv_if (cv_string_lt (cv_fst (cv_fst cv_v0)) cv_k) (cv_Pair
+  (cv_Pair (cv_fst (cv_fst cv_v0)) (cv_snd (cv_fst cv_v0))) (cv_str_insert'
+  (cv_snd cv_v0) cv_k cv_v)) (cv_if (cv_eq cv_k (cv_fst (cv_fst cv_v0)))
+  (cv_Pair (cv_Pair cv_k cv_v) (cv_snd cv_v0)) (cv_Pair (cv_Pair cv_k cv_v)
+  (cv_Pair (cv_Pair (cv_fst (cv_fst cv_v0)) (cv_snd (cv_fst cv_v0))) (cv_snd
+  cv_v0))))) (cv_Num 0)) (cv_Pair (cv_Pair cv_k cv_v) (cv_Num 0))`,
+  CHEAT_TAC));;
+
 (* [cv_rep] *)
 let FUPDATE_cv_rep = prove
  (`from_str_fmap f_a (m |+ (k,(v:'a))) =

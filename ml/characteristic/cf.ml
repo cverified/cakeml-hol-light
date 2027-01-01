@@ -394,17 +394,19 @@ let v_of_matching_pat_aux_measure_def = new_definition
        (\(_,p,_,_). ast_pat_size p)
        (\(_,ps,_,_). list_size ast_pat_size ps)`;;
 
-(* the clauses in two quotations: args is (pat list) and (_)list; p is pat
-   and varN; x is varN and pat, which one quotation cannot typecheck *)
+(* the clauses in three quotations: args is (pat list) and (_)list; p is varN
+   and pat; x is varN and pat, which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE v_of_matching_pat_aux_measure
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 (* HOL4 cfScript.sml:555-560: the tactic that proves the termination *)
 let v_of_pat_def,v_of_pat_ind = define_guess_clauses
-  [`(v_of_pat envC (ast_Pvar x) insts wildcards =
+  [`v_of_pat envC (ast_Pvar x) insts wildcards =
       (match insts with CONS xv rest -> SOME (xv,rest,wildcards)
-         | _ -> NONE)) /\
+         | _ -> NONE)`;
+   `(v_of_pat envC (ast_Pas x p) insts wildcards =
+      NONE) /\
     // unsupported
     (v_of_pat envC ast_Pany insts wildcards =
       (match wildcards with CONS xv rest -> SOME (xv,insts,rest)
@@ -427,8 +429,8 @@ let v_of_pat_def,v_of_pat_ind = define_guess_clauses
                     else NONE))
         | NONE -> NONE)) /\
     (v_of_pat _ (ast_Pref pat) _ _ =
-      NONE) /\
-    // unsupported
+      NONE)`;
+   `// unsupported
     (v_of_pat envC (ast_Ptannot p _) insts wildcards =
       v_of_pat envC p insts wildcards) /\
     (v_of_pat _ _ _ _ = NONE) /\
@@ -441,9 +443,7 @@ let v_of_pat_def,v_of_pat_ind = define_guess_clauses
                   SOME (CONS v vs,insts_rest',wildcards_rest')
               | NONE -> NONE)
          | NONE -> NONE)) /\
-    (v_of_pat_list _ _ _ _ = NONE)`;
-   `v_of_pat envC (ast_Pas x p) insts wildcards =
-      NONE`];;
+    (v_of_pat_list _ _ _ _ = NONE)`];;
 
 let v_of_pat_list_length = prove
  (`!envC pats insts wildcards vs rest.

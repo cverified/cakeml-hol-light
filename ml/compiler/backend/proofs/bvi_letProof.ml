@@ -23,12 +23,12 @@ let _ = cake_theory "bvi_letProof"
 (* HOL4 bvi_letProofScript.sml:10: an overload that the source brings to the
    front: compile, written out as bvi_let_compile *)
 
-let v_rel_def = new_definition
+let bvi_letProof_v_rel_def = new_definition
   `bvi_letProof_v_rel a x y xs ys <=> (\l n. oEL n l) ys a = SOME x`;;
 
 (* the termination relation is not in the HOL4 source; this one is
    what the port found for it *)
-let env_rel_def,env_rel_ind = define_wf
+let bvi_letProof_env_rel_def,bvi_letProof_env_rel_ind = define_wf
   `MEASURE (\(x0,x1,x2,x3). list_size (\n. n) x0)`
   `bvi_letProof_env_rel x1 d e1 e2 =
      match (x1,e1,e2) with
@@ -165,8 +165,8 @@ let evaluate_env_rel = prove
 (* HOL4 bvi_letProofScript.sml:389: a proof *)
 
 let compile_thm =
-  SIMP_RULE [env_rel_def] (GEN_ALL (CAKE_SPECL [`xs`; `env`; `s1`; `[]`;
-  `env`; `res`; `s2`; `ys`; `0`] evaluate_env_rel));;
+  SIMP_RULE [bvi_letProof_env_rel_def] (GEN_ALL (CAKE_SPECL [`xs`; `env`;
+  `s1`; `[]`; `env`; `res`; `s2`; `ys`; `0`] evaluate_env_rel));;
 
 let evaluate_compile_exp = prove
  (`bviSem_evaluate ([d],env,s) = (r,t) /\ ~(r = Rerr (Rabort Rtype_error)) ==>

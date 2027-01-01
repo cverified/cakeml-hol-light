@@ -93,11 +93,11 @@ let no_mutcons_def,no_mutcons_ind = define_wf_clauses
     (no_mutcons (bvi_Call ticks dest xs handler) <=>
          ALL no_mutcons xs /\ (match handler with NONE -> T | SOME x ->
              no_mutcons x)) /\
-    (no_mutcons (bvi_Force loc n) <=> T) /\
+    (no_mutcons (bvi_Force loc n) <=> T)`;
+   `(no_mutcons (bvi_LetCall rets ticks dest xs y) <=> ALL no_mutcons xs
+    /\ no_mutcons y) /\
     (no_mutcons (bvi_Return xs) <=> ALL no_mutcons xs) /\
-    (no_mutcons (bvi_Op op xs) <=> no_mutcons_op op /\ ALL no_mutcons xs)`;
-   `no_mutcons (bvi_LetCall rets ticks dest xs y) <=> ALL no_mutcons xs
-    /\ no_mutcons y`];;
+    (no_mutcons (bvi_Op op xs) <=> no_mutcons_op op /\ ALL no_mutcons xs)`];;
 add_simp no_mutcons_def;;
 
 let bvi_tmcProof_code_rel_def = new_definition

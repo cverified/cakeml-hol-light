@@ -106,17 +106,17 @@ let pan_to_crep_compile_exp_def,pan_to_crep_compile_exp_ind =
            ce' = FST (pan_to_crep_compile_exp ctxt e') in
        match (ce,ce') with (CONS e es,CONS e' es') -> ([crep_Cmp cmp e
            e'],pan_One)
-       | (_,_) -> ([crep_Const (n2w 0)],pan_One)) /\
-    (pan_to_crep_compile_exp ctxt pan_BaseAddr = ([crep_BaseAddr],pan_One)) /\
-    (pan_to_crep_compile_exp ctxt pan_TopAddr = ([crep_TopAddr],pan_One)) /\
-    (pan_to_crep_compile_exp ctxt pan_BytesInWord = ([crep_Const
-    bytes_in_word],pan_One))`;
-   `pan_to_crep_compile_exp ctxt (pan_Shift sh e e') =
+       | (_,_) -> ([crep_Const (n2w 0)],pan_One))`;
+   `(pan_to_crep_compile_exp ctxt (pan_Shift sh e e') =
        let ce = FST (pan_to_crep_compile_exp ctxt e) in let
            ce' = FST (pan_to_crep_compile_exp ctxt e') in
        match (ce,ce') with (CONS e es,CONS e' es') -> ([crep_Shift sh e
            e'],pan_One)
-       | _ -> ([crep_Const (n2w 0)],pan_One)`];;
+       | _ -> ([crep_Const (n2w 0)],pan_One)) /\
+    (pan_to_crep_compile_exp ctxt pan_BaseAddr = ([crep_BaseAddr],pan_One)) /\
+    (pan_to_crep_compile_exp ctxt pan_TopAddr = ([crep_TopAddr],pan_One)) /\
+    (pan_to_crep_compile_exp ctxt pan_BytesInWord = ([crep_Const
+    bytes_in_word],pan_One))`];;
 
 let exp_hdl_def = new_definition
   `exp_hdl fm v =
@@ -151,8 +151,8 @@ let wrap_rt_def = new_definition
      | SOME (pan_One,[]) -> NONE
      | m -> m`;;
 
-(* the clauses in two quotations: es is ('a exp list) and (('a exp) list); r
-   is ('a exp) and varname; v is varname and ('a exp), which one quotation
+(* the clauses in 4 quotations: es is ('a exp list) and (('a exp) list); r is
+   ('a exp) and varname; v is varname and ('a exp), which one quotation
    cannot typecheck *)
 let pan_to_crep_compile_def,pan_to_crep_compile_ind = define_guess_clauses
   [`(pan_to_crep_compile _ (pan_Skip:'a pan_prog) = (crep_Skip:'a crep_prog))
@@ -192,7 +192,18 @@ let pan_to_crep_compile_def,pan_to_crep_compile_ind = define_guess_clauses
            let vmax = pan_to_crep_context_vmax ctxt in let
                temps = list_of_seq (\x. vmax + SUC x) (LENGTH ces) in
              nested_decs temps ces
-                         (crep_Primitive ns pop temps)):'a crep_prog)) /\
+                         (crep_Primitive ns pop temps)):'a crep_prog))`;
+   `(pan_to_crep_compile ctxt (pan_Store ad v) =
+       ((match pan_to_crep_compile_exp ctxt ad with (CONS e es',sh') ->
+           let (es,sh) = pan_to_crep_compile_exp ctxt v in let
+                adv = pan_to_crep_context_vmax ctxt + 1 in let
+                temps = list_of_seq (\x. adv + SUC x) (size_of_shape sh) in
+                if size_of_shape sh = LENGTH es then nested_decs (CONS adv
+                    temps) (CONS e es)
+                     (crep_nested_seq (stores (crep_Var adv) (MAP crep_Var
+                         temps) (n2w 0)))
+                else crep_Skip
+        | (_,_) -> crep_Skip):'a crep_prog)) /\
     (pan_to_crep_compile ctxt (pan_Store32 dest src) =
        ((match (pan_to_crep_compile_exp ctxt dest,pan_to_crep_compile_exp
            ctxt src) with (CONS ad ads,_),(CONS e es,_) -> crep_Store32 ad e
@@ -286,8 +297,8 @@ let pan_to_crep_compile_def,pan_to_crep_compile_ind = define_guess_clauses
                                   (pan_to_crep_context_vars ctxt) evar)
                                   comp_hdl in
                               crep_Call (SOME (ns,(SOME (neid,hndlr))))
-                                  ce args)))):'a crep_prog)) /\
-    (pan_to_crep_compile ctxt (pan_DecCall v s ce es p) =
+                                  ce args)))):'a crep_prog))`;
+   `(pan_to_crep_compile ctxt (pan_DecCall v s ce es p) =
        ((let
          cexps = MAP (pan_to_crep_compile_exp ctxt) es in let
          args = FLAT (MAP FST cexps) in let
@@ -324,21 +335,8 @@ let pan_to_crep_compile_def,pan_to_crep_compile_ind = define_guess_clauses
           ((CONS e _,_),(CONS a _,_)) ->
             let n = FOLDR MAX 0 (var_cexp e) in
               crep_Dec (n + 1) a (crep_ShMem (store_op op) (n + 1) e)
-        | _ -> crep_Skip)):'a crep_prog)) /\
-    (pan_to_crep_compile ctxt pan_Tick = ((crep_Tick):'a crep_prog)) /\
-    (pan_to_crep_compile _ (pan_Annot _ _) = ((crep_Skip):'a crep_prog))`;
-   `(pan_to_crep_compile ctxt (pan_Store ad v) =
-       ((match pan_to_crep_compile_exp ctxt ad with (CONS e es',sh') ->
-           let (es,sh) = pan_to_crep_compile_exp ctxt v in let
-                adv = pan_to_crep_context_vmax ctxt + 1 in let
-                temps = list_of_seq (\x. adv + SUC x) (size_of_shape sh) in
-                if size_of_shape sh = LENGTH es then nested_decs (CONS adv
-                    temps) (CONS e es)
-                     (crep_nested_seq (stores (crep_Var adv) (MAP crep_Var
-                         temps) (n2w 0)))
-                else crep_Skip
-        | (_,_) -> crep_Skip):'a crep_prog)) /\
-    (pan_to_crep_compile ctxt (pan_ShMemLoad op pan_Local r ad) =
+        | _ -> crep_Skip)):'a crep_prog))`;
+   `(pan_to_crep_compile ctxt (pan_ShMemLoad op pan_Local r ad) =
        (((match pan_to_crep_compile_exp ctxt ad with
           (CONS a _,_) ->
             (match FLOOKUP (pan_to_crep_context_vars ctxt) r with
@@ -346,7 +344,9 @@ let pan_to_crep_compile_def,pan_to_crep_compile_ind = define_guess_clauses
              | _ -> crep_Skip)
          | _ -> crep_Skip)):'a crep_prog)) /\
     (pan_to_crep_compile ctxt (pan_ShMemLoad op pan_Global r ad) =
-    ((crep_Skip):'a crep_prog))`];;
+    ((crep_Skip):'a crep_prog)) /\
+    (pan_to_crep_compile ctxt pan_Tick = ((crep_Tick):'a crep_prog)) /\
+    (pan_to_crep_compile _ (pan_Annot _ _) = ((crep_Skip):'a crep_prog))`];;
 
 let pan_to_crep_mk_ctxt_def = new_definition
   `pan_to_crep_mk_ctxt vmap fs m (es:(mlstring,'a word)fmap) =

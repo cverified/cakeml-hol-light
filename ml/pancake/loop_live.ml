@@ -142,8 +142,7 @@ let loop_live_shrink_def,loop_live_shrink_ind = define_guess_clauses
     (loop_live_shrink (lt:(1 spt#1 spt) list) (loop_Store e n) l =
         (loop_Store e n,vars_of_exp e (sptree_insert n one l))) /\
     (loop_live_shrink (lt:(1 spt#1 spt) list) (loop_SetGlobal name e) l =
-        (loop_SetGlobal name e,vars_of_exp e l)) /\
-    (loop_live_shrink (lt:(1 spt#1 spt) list) prog l = (prog,l))`;
+        (loop_SetGlobal name e,vars_of_exp e l))`;
    `(loop_live_shrink (lt:(1 spt#1 spt) list) (loop_Call ret dest args handler)
     l =
          let a = fromAList (MAP (\x. (x,one)) args) in
@@ -175,6 +174,7 @@ let loop_live_shrink_def,loop_live_shrink_ind = define_guess_clauses
     (loop_live_shrink (lt:(1 spt#1 spt) list) (loop_StoreByte x y) l =
         (loop_StoreByte x y,sptree_insert x one (sptree_insert y one
             l))) /\
+    (loop_live_shrink (lt:(1 spt#1 spt) list) prog l = (prog,l)) /\
     (fixedpoint (lt:(1 spt#1 spt) list) live_in l1 l2 body =
          let (b,l0) = loop_live_shrink (CONS (inter live_in l1,l2) lt) body
              l2 in

@@ -31,6 +31,11 @@ let list_mem = MEM;;
 
 (* HOL4 basis_cvScript.sml:25: ML code, not ported *)
 
+(* strsub_pre, which the next block uses, is made by ML code of the source;
+   this is its definition *)
+let strsub_pre_def = new_definition
+  `strsub_pre (v:mlstring) (n:num) <=> n < strlen v`;;
+
 (* [cv_pre] *)
 let strsub_pre = prove
  (`!v n. strsub_pre v n <=> n < strlen v`,

@@ -1304,15 +1304,15 @@ let alloc_IMP_alloc2 = prove
 (* the clauses in two quotations: w2 is (('w word_loc) list) and ('w
    word_loc), which one quotation cannot typecheck *)
 let compile_result_def = define_cases_clauses
-  [`(compile_result (wordSem_Result w1 w2) = stackSem_Result w1) /\
+  [`compile_result (wordSem_Result w1 w2) = stackSem_Result w1`;
+   `(compile_result (wordSem_Exception w1 w2) = stackSem_Exception w1) /\
     (compile_result wordSem_TimeOut = stackSem_TimeOut) /\
     (compile_result wordSem_NotEnoughSpace = stackSem_Halt (word_Word (n2w
     1))) /\
     (compile_result (wordSem_FinalFFI f) = stackSem_FinalFFI f) /\
     (compile_result (wordSem_Break k) = stackSem_Break k) /\
     (compile_result (wordSem_Continue k) = stackSem_Continue k) /\
-    (compile_result wordSem_Error = stackSem_Error)`;
-   `compile_result (wordSem_Exception w1 w2) = stackSem_Exception w1`];;
+    (compile_result wordSem_Error = stackSem_Error)`];;
 add_simp compile_result_def;;
 
 (* [local] *)

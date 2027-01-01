@@ -222,16 +222,8 @@ let crep_to_loop_compile_def,crep_to_loop_compile_ind = define_guess_clauses
                     loop_Assign tmp le;
                     loop_If asm_NotEqual tmp (asm_Imm (n2w 0))
                        (loop_Seq lp (loop_Continue 0)) (loop_Break 0) l]))
-              l):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (crep_ExtCall f ptr1 len1 ptr2 len2) =
-        ((match (FLOOKUP (crep_to_loop_context_vars ctxt) ptr1,FLOOKUP
-            (crep_to_loop_context_vars ctxt) len1,
-              FLOOKUP (crep_to_loop_context_vars ctxt) ptr2,FLOOKUP
-                  (crep_to_loop_context_vars ctxt) len2) with (SOME pc'',SOME
-                  lc,SOME pc',SOME lc') ->
-             loop_FFI f pc'' lc pc' lc' l
-         | _ -> loop_Skip):'a loop_prog))`;
-   `crep_to_loop_compile ctxt l (crep_Call call_type e es) =
+              l):'a loop_prog))`;
+   `(crep_to_loop_compile ctxt l (crep_Call call_type e es) =
        ((let dest = crep_to_loop_find_lab ctxt e in let
            (p,les,tmp,nl) = crep_to_loop_compile_exps ctxt
                (crep_to_loop_context_vmax ctxt + 1) l es in let
@@ -248,7 +240,15 @@ let crep_to_loop_compile_def,crep_to_loop_compile_ind = define_guess_clauses
                               (loop_Raise en) (loop_Seq loop_Tick cpe) l)) in
                               (SOME (rns,l),SOME (en,pe,loop_Skip,l))) in
           loop_nested_seq (APPEND (APPEND p (MAP2 loop_Assign nargs
-              les)) [loop_Call rt1 (SOME dest) nargs rt2])):'a loop_prog)`];;
+              les)) [loop_Call rt1 (SOME dest) nargs rt2])):'a loop_prog)) /\
+    (crep_to_loop_compile ctxt l (crep_ExtCall f ptr1 len1 ptr2 len2) =
+        ((match (FLOOKUP (crep_to_loop_context_vars ctxt) ptr1,FLOOKUP
+            (crep_to_loop_context_vars ctxt) len1,
+              FLOOKUP (crep_to_loop_context_vars ctxt) ptr2,FLOOKUP
+                  (crep_to_loop_context_vars ctxt) len2) with (SOME pc'',SOME
+                  lc,SOME pc',SOME lc') ->
+             loop_FFI f pc'' lc pc' lc' l
+         | _ -> loop_Skip):'a loop_prog))`];;
 
 
 let ocompile_def = new_definition

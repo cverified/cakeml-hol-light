@@ -124,8 +124,16 @@ let pmatch_nsAppend = prove
       m))`,
   CHEAT_TAC);;
 
-let pmatch_nsAppend_No_match =
-  el 0 (CONJUNCTS (el 0 (CONJUNCTS pmatch_nsAppend)));;
+(* HOL4 semanticPrimitivesPropsScript.sml:163: HOL4 computes this statement *)
+let pmatch_nsAppend_No_match = prove
+ (`!(ns:(mlstring,mlstring,num#stamp)namespace) (st:(semanticPrimitives_v
+  store_v) list) (pat:ast_pat) (v:semanticPrimitives_v)
+  (env:(mlstring#semanticPrimitives_v) list)
+  (m:(mlstring#semanticPrimitives_v) list)
+  (ns':(mlstring,mlstring,num#stamp)namespace). semanticPrimitives_pmatch ns
+  st pat v env = No_match ==> semanticPrimitives_pmatch (nsAppend ns ns') st
+  pat v env = No_match`,
+  CHEAT_TAC);;
 (* HOL4 semanticPrimitivesPropsScript.sml:164: HOL4 computes this statement *)
 let pmatch_nsAppend_Match = prove
  (`!(ns:(mlstring,mlstring,num#stamp)namespace) (st:(semanticPrimitives_v
@@ -176,7 +184,8 @@ let semanticPrimitivesProps_pair_lam_lem = prove
 
 (* HOL4 semanticPrimitivesPropsScript.sml:211-215: HOL4 computes this
    statement *)
-let do_app_cases = prove
+(* do_app_cases *)
+let semanticPrimitivesProps_do_app_cases = prove
  (`semanticPrimitives_do_app ((s:(semanticPrimitives_v store_v) list),(t:'a
   ffi_state)) (op:ast_op) (vs:semanticPrimitives_v list) = SOME
   ((st':(semanticPrimitives_v store_v) list#'a
@@ -184,14 +193,14 @@ let do_app_cases = prove
   ,semanticPrimitives_v)semanticPrimitives_result)) <=> (?(a:ast_arith)
   (ty:prim_type) (v8:semanticPrimitives_v+semanticPrimitives_v). op =
   ast_Arith a ty /\ ALL (semanticPrimitives_check_type ty) vs
-  /\ semanticPrimitives_do_arith a ty vs = SOME v8 /\ (match v8 with INL exn
-  -> SOME ((s,t),Rerr (Rraise exn)) | INR res -> SOME ((s,t),Rval res)) =
+  /\ semanticPrimitives_do_arith a ty vs = SOME v8 /\ (match v8 with INL exn'
+  -> SOME ((s,t),Rerr (Rraise exn')) | INR res -> SOME ((s,t),Rval res)) =
   SOME (st',v)) \/ (?(ty1:prim_type) (ty2:prim_type)
   (v9:semanticPrimitives_v) (l:semanticPrimitives_v list). op = ast_FromTo
   ty1 ty2 /\ vs = CONS v9 l /\ (~(semanticPrimitives_check_type ty1 v9) \/
   (?(v8:semanticPrimitives_v+semanticPrimitives_v). l = [] /\ do_conversion
-  v9 ty1 ty2 = SOME v8 /\ (match v8 with INL exn -> SOME ((s,t),Rerr (Rraise
-  exn)) | INR res -> SOME ((s,t),Rval res)) = SOME (st',v)))
+  v9 ty1 ty2 = SOME v8 /\ (match v8 with INL exn' -> SOME ((s,t),Rerr (Rraise
+  exn')) | INR res -> SOME ((s,t),Rval res)) = SOME (st',v)))
   /\ semanticPrimitives_check_type ty1 v9) \/ (?(v50:word_size)
   (op':ast_shift) (n:num) (v83:lit). op = ast_Shift v50 op' n /\ vs =
   [semanticPrimitives_Litv v83] /\ ((?(w:8 word). v50 = ast_W8 /\ v83 =
@@ -433,7 +442,8 @@ let do_app_cases = prove
   (semanticPrimitives_Conv NONE [nat_to_v gen; nat_to_v id]) = v)))`,
   CHEAT_TAC);;
 
-let do_opapp_cases = prove
+(* do_opapp_cases *)
+let semanticPrimitivesProps_do_opapp_cases = prove
  (`!env' vs v.
     (semanticPrimitives_do_opapp vs = SOME (env',v)) =
    ((?v2 env'' n e.
@@ -779,35 +789,35 @@ add_simp ctors_of_dec_def;;
 
 (* free vars *)
 
-(* the clauses in three quotations: defs is ((varN # varN # exp) list),
-   (_)list, (_#_)list and (_#_#_)list; es is (exp list) and (_)list; ls is
-   (exp list) and (_)list; pes is ((pat # exp) list), (_)list and (_#_)list,
-   which one quotation cannot typecheck *)
+(* the clauses in 6 quotations: defs is ((varN # varN # exp) list), (_)list,
+   (_#_)list and (_#_#_)list; es is (exp list) and (_)list; ls is (exp list)
+   and (_)list; pes is ((pat # exp) list), (_)list and (_#_)list, which one
+   quotation cannot typecheck *)
 let FV_def,FV_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(FV (ast_Raise e) = FV e) /\
     (FV (ast_Handle e pes) = FV e UNION FV_pes pes) /\
-    (FV (ast_Lit _) = {}) /\
+    (FV (ast_Lit _) = {})`;
+   `(FV (ast_Con _ ls) = FV_list ls) /\
     (FV (ast_Var id) = {id}) /\
     (FV (ast_Fun x e) = FV e DIFF {Short x}) /\
-    (FV (ast_Log _ e1 e2) = FV e1 UNION FV e2) /\
-    (FV (ast_If e1 e2 e3) = FV e1 UNION FV e2 UNION FV e3) /\
-    (FV (ast_Mat e pes) = FV e UNION FV_pes pes) /\
-    (FV (ast_Let xo e b) = FV e UNION (FV b DIFF (match xo with NONE -> {} |
-    SOME x -> {Short x}))) /\
-    (FV (ast_Tannot e t) = FV e) /\
-    (FV (ast_Lannot e l) = FV e) /\
-    (FV_list [] = {}) /\
-    (FV_pes [] = {}) /\
-    (FV_pes (CONS (p,e) pes) =
-         (FV e DIFF (IMAGE Short (set_of_list (ast_pat_bindings p))))
-             UNION FV_pes pes) /\
-    (FV_defs [] = {})`;
-   `(FV (ast_Con _ ls) = FV_list ls) /\
     (FV (ast_App _ es) = FV_list es) /\
-    (FV_list (CONS e es) = FV e UNION FV_list es)`;
+    (FV (ast_Log _ e1 e2) = FV e1 UNION FV e2) /\
+    (FV (ast_If e1 e2 e3) = FV e1 UNION FV e2 UNION FV e3)`;
+   `(FV (ast_Mat e pes) = FV e UNION FV_pes pes) /\
+    (FV (ast_Let xo e b) = FV e UNION (FV b DIFF (match xo with NONE -> {} |
+    SOME x -> {Short x})))`;
    `(FV (ast_Letrec defs b) = (FV_defs defs UNION FV b) DIFF set_of_list
     (MAP (Short o FST) defs)) /\
+    (FV (ast_Tannot e t) = FV e) /\
+    (FV (ast_Lannot e l) = FV e) /\
+    (FV_list [] = {})`;
+   `(FV_list (CONS e es) = FV e UNION FV_list es) /\
+    (FV_pes [] = {})`;
+   `(FV_pes (CONS (p,e) pes) =
+         (FV e DIFF (IMAGE Short (set_of_list (ast_pat_bindings p))))
+             UNION FV_pes pes) /\
+    (FV_defs [] = {}) /\
     (FV_defs (CONS (_,x,e) defs) =
          (FV e DIFF {Short x}) UNION FV_defs defs)`];;
 add_simp FV_def;;

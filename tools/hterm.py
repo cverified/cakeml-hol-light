@@ -2744,7 +2744,8 @@ class Printer:
         return t[:-1]
       if t.startswith('0x'):
         t = str(int(t, 16))
-      if self.ctx.intnums:
+      # (HOL4's print writes the & of an integer itself)
+      if self.ctx.intnums and not self.ctx.printed:
         return '(&' + t + ')'
       return t
     if k == 'str':

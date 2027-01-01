@@ -220,17 +220,17 @@ let evaluate_eval = prove
           (semanticPrimitives_state_clock_fupd (K
           (semanticPrimitives_state_clock st - ck)) st) \/
         (?f. res = Rerr (Rabort (Rffi_error f))) \/
-        (?exn st7 ck1 ck2 s2_v s2.
+        (?exn' st7 ck1 ck2 s2_v s2.
            evaluate_evaluate_decs (semanticPrimitives_state_eval_state_fupd
              (K NONE) (semanticPrimitives_state_refs_fupd (K (APPEND
              (semanticPrimitives_state_refs st) junk))
              (semanticPrimitives_state_clock_fupd (K
              (semanticPrimitives_state_clock st - ck1)) st))) env1 decs =
-             (st7,Rerr (Rraise exn)) /\
+             (st7,Rerr (Rraise exn')) /\
            BACKEND_CONFIG_TYPE s2 s2_v /\
            res = Rval [flatSem_Conv (SOME (TypeStamp (implode "Eval_exn")
              eval_res_stamp))
-                            [exn; flatSem_Conv NONE [s2_v; flatSem_Litv
+                            [exn'; flatSem_Conv NONE [s2_v; flatSem_Litv
                               (ast_IntLit (&next_gen + (&1)))]]] /\
            s1 = semanticPrimitives_state_eval_state_fupd (K (SOME (EvalDecs
                               (eval_decs_state_env_id_counter_fupd (K
@@ -312,7 +312,7 @@ let evaluate_decs_with_NONE = prove
 let evaluate_repl = prove
  (`!(st:'ffi semanticPrimitives_state) s repl_str arg_str
     env s1_v types' cur_gen next_id next_gen env1
-    parse_v types_v conf_v env_v decs_v input_str_v
+    parse_v types_v' conf_v env_v decs_v input_str_v
     types' decs input_str env_id s1 parse'.
       semanticPrimitives_state_eval_state
       st = SOME (EvalDecs s) /\ eval_decs_state_compiler
@@ -324,7 +324,7 @@ let evaluate_repl = prove
       BACKEND_CONFIG_TYPE s1 (eval_decs_state_compiler_state s) /\
       LIST_TYPE AST_DEC_TYPE decs decs_v /\
       (PAIR_TYPE ADDPRINTVALS_TYPE_NAMES_TYPE (PAIR_TYPE INFER_INF_ENV_TYPE
-        NUM)) types' types_v /\
+        NUM)) types' types_v' /\
       STRING_TYPE input_str input_str_v /\
       (Arrow STRING_TYPE (SUM_TYPE STRING_TYPE (LIST_TYPE AST_DEC_TYPE)))
         parse' parse_v /\
@@ -336,7 +336,7 @@ let evaluate_repl = prove
         types',semanticPrimitives_state_eval_state_fupd (K NONE) st,env1) /\
       nsLookup (sem_env_v env) repl_str = SOME repl_v ==>
       nsLookup (sem_env_v env) arg_str =
-        SOME (flatSem_Conv NONE [parse_v; types_v; conf_v; env_v; decs_v;
+        SOME (flatSem_Conv NONE [parse_v; types_v'; conf_v; env_v; decs_v;
           input_str_v]) ==>
       (?res s1.
         evaluate st env [compute_syntax_App ast_Opapp [panStatic_Var

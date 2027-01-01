@@ -2,7 +2,7 @@
 (*  std_prelude: ported from HOL4's
     translator/std_preludeScript.sml
     A definition theory, with 1 definition and 6 theorems.  Needed
-    by 17 files of the port.  *)
+    by 18 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -151,6 +151,42 @@ let APP_LIST_TYPE_def = new_specification ["APP_LIST_TYPE"] (prove
   (v:semanticPrimitives_v). APP_LIST_TYPE' a (misc_List x_1_x1_1_) v <=>
   (?(v1_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME (TypeStamp
   (implode "List") 5)) [v1_1] /\ LIST_TYPE a x_1_x1_1_ v1_1))`,
+  CHEAT_TAC));;
+
+(* fst_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let fst_v_def = new_specification ["fst_v"] (prove
+ (`?(fst_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* snd_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let snd_v_def = new_specification ["snd_v"] (prove
+ (`?(snd_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* o_1_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let o_1_v_def = new_specification ["o_1_v"] (prove
+ (`?(o_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* exp_1_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let exp_1_v_def = new_specification ["exp_1_v"] (prove
+ (`?(exp_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* funpow_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let funpow_v_def = new_specification ["funpow_v"] (prove
+ (`?(funpow_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* i_v, which another file uses, is made by ML code of the source; its value
+   is a program that the port leaves out *)
+let i_v_def = new_specification ["i_v"] (prove
+ (`?(i_v':semanticPrimitives_v). T`,
   CHEAT_TAC));;
 
 (* SUM_TYPE, which another file uses, is made by ML code of the source; this

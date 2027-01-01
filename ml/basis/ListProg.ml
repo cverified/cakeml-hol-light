@@ -2,7 +2,7 @@
 (*  ListProg: ported from HOL4's
     basis/ListProgScript.sml
     A definition theory, with 7 definitions and 23 theorems.  Needed
-    by VectorProg.ml.  *)
+    by VectorProg.ml and candle_kernel_perms.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -428,6 +428,144 @@ let FMAP_EQ_ALIST_ADEL = prove
    of an ML expression: Eval_fmap_domsub *)
 
 (* HOL4 ListProgScript.sml:612: ML code, not ported *)
+
+(* exists_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let exists_v_def = new_specification ["exists_v"] (prove
+ (`?(exists_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* length_aux_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let length_aux_v_def = new_specification ["length_aux_v"] (prove
+ (`?(length_aux_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* length_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let length_v_def = new_specification ["length_v"] (prove
+ (`?(length_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* map_1_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let map_1_v_def = new_specification ["ListProg_map_1_v"] (prove
+ (`?(map_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* member_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let member_v_def = new_specification ["member_v"] (prove
+ (`?(member_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* every_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let every_v_def = new_specification ["every_v"] (prove
+ (`?(every_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* sort2_tail_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let sort2_tail_v_def = new_specification ["sort2_tail_v"] (prove
+ (`?(sort2_tail_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* sort3_tail_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let sort3_tail_v_def = new_specification ["sort3_tail_v"] (prove
+ (`?(sort3_tail_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* div2_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let div2_v_def = new_specification ["div2_v"] (prove
+ (`?(div2_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* rev_1_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let rev_1_v_def = new_specification ["rev_1_v"] (prove
+ (`?(rev_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* drop_1_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let drop_1_v_def = new_specification ["drop_1_v"] (prove
+ (`?(drop_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* merge_tail_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let merge_tail_v_def = new_specification ["merge_tail_v"] (prove
+ (`?(merge_tail_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* mergesortn_tail_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let mergesortn_tail_v_def = new_specification ["mergesortn_tail_v"] (prove
+ (`?(mergesortn_tail_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* mergesort_tail_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let mergesort_tail_v_def = new_specification ["mergesort_tail_v"] (prove
+ (`?(mergesort_tail_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* sort_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let sort_v_def = new_specification ["sort_v"] (prove
+ (`?(sort_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* null_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let null_v_def = new_specification ["null_v"] (prove
+ (`?(null_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* flat_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let flat_v_def = new_specification ["flat_v"] (prove
+ (`?(flat_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* alookup_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let alookup_v_def = new_specification ["alookup_v"] (prove
+ (`?(alookup_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* zip_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let zip_v_def = new_specification ["zip_v"] (prove
+ (`?(zip_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* rev_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let rev_v_def = new_specification ["rev_v"] (prove
+ (`?(rev_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* reverse_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let reverse_v_def = new_specification ["reverse_v"] (prove
+ (`?(reverse_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* hd_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let hd_v_def = new_specification ["hd_v"] (prove
+ (`?(hd_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* all_distinct_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let all_distinct_v_def = new_specification ["all_distinct_v"] (prove
+ (`?(all_distinct_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

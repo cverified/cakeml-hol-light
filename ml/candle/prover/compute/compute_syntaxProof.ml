@@ -37,8 +37,16 @@ let trans_equation_simple = prove
   ((===) a c)`,
   CHEAT_TAC);;
 
-(* HOL4 compute_syntaxProofScript.sml:31-32: a theorem that HOL4 states as
-   the value of an ML expression: MK_COMB_simple *)
+(* HOL4 compute_syntaxProofScript.sml:31-32: HOL4 computes this statement *)
+let MK_COMB_simple = prove
+ (`!(l1:holSyntax_term) (l2:holSyntax_term) (r1:holSyntax_term)
+  (r2:holSyntax_term)
+  (thy:((mlstring,num)fmap#(mlstring,type)fmap)#(holSyntax_term->bool))
+  (rty:type). (|-) (thy,[]) ((===) l1 r1) /\ (|-) (thy,[]) ((===) l2 r2)
+  /\ welltyped l1 /\ welltyped l2 /\ typeof l1 = holSyntax_Tyapp (implode
+  "fun") [typeof l2; rty] ==> (|-) (thy,[]) ((===) (holSyntax_Comb l1 l2)
+  (holSyntax_Comb r1 r2))`,
+  CHEAT_TAC);;
 
 let replaceL1 = prove
  (`(|-) (thy,[]) ((===) x y) /\ (|-) (thy,[]) ((===) (holSyntax_Comb

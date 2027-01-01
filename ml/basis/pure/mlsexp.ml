@@ -2,8 +2,7 @@
 (*  mlsexp: ported from HOL4's
     basis/pure/mlsexpScript.sml
     A definition theory, with 25 definitions, 4 datatypes and 25
-    theorems.  Needed by SexpProg.ml, basis_cv.ml, compiler.ml,
-    displayLang.ml, pan_passes.ml, presLang.ml and printTweaks.ml.  *)
+    theorems.  Needed by 8 files of the port.  *)
 (* ======================================================== *)
 
 (*

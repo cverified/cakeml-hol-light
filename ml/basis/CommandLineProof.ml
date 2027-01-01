@@ -2,7 +2,7 @@
 (*  CommandLineProof: ported from HOL4's
     basis/CommandLineProofScript.sml
     A proof theory, with 4 definitions and 16 theorems.  Needed by
-    15 files of the port.  *)
+    16 files of the port.  *)
 (* ======================================================== *)
 
 (*

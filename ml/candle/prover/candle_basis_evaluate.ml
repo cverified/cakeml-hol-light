@@ -16,7 +16,7 @@ needs "candle/prover/candle_kernel_vals.ml";;
 needs "candle/prover/candle_prover_evaluate.ml";;
 needs "candle/prover/candle_prover_inv.ml";;
 needs "candle/prover/perms.ml";;
-needs "candle/standard/syntax/holSyntax.ml";;
+needs "lib/location.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
@@ -50,8 +50,40 @@ let simple_exp_def = new_definition
      | ast_Con opt xs -> T
      | _ -> F)`;;
 
-(* HOL4 candle_basis_evaluateScript.sml:39-56: a theorem that HOL4 states as
-   the value of an ML expression: simple_exp_simps *)
+(* HOL4 candle_basis_evaluateScript.sml:39-56: HOL4 computes this statement *)
+let simple_exp_simps = prove
+ (`~(candle_basis_evaluate_simple_exp (ast_Raise (e:ast_exp)))
+  /\ ~(candle_basis_evaluate_simple_exp (ast_Handle e (pes:(ast_pat#ast_exp)
+  list))) /\ candle_basis_evaluate_simple_exp (ast_Lit (lit:lit))
+  /\ (candle_basis_evaluate_simple_exp (ast_Con
+  (opt1:((mlstring,mlstring)namespace_id) option) (xs:ast_exp list)) <=> ALL
+  candle_basis_evaluate_simple_exp xs) /\ candle_basis_evaluate_simple_exp
+  (ast_Var (n1:(mlstring,mlstring)namespace_id))
+  /\ ~(candle_basis_evaluate_simple_exp (ast_Fun (n:mlstring) (x:ast_exp)))
+  /\ (candle_basis_evaluate_simple_exp (ast_App (op:ast_op) xs) <=> (match op
+  with ast_Arith v11 v12 -> T | ast_FromTo v13 v14 -> T | ast_Shift v15 v16
+  v17 -> F | ast_Equality -> F | ast_Test v18 v19 -> T | ast_Opapp -> F |
+  ast_Opassign -> F | ast_Opref -> F | ast_Opderef -> F | ast_Aw8alloc -> T |
+  ast_Aw8sub -> F | ast_Aw8length -> F | ast_Aw8update -> F | ast_CopyStrStr
+  -> F | ast_CopyStrAw8 -> F | ast_CopyAw8Str -> F | ast_CopyAw8Aw8 -> F |
+  ast_XorAw8Str_unsafe -> F | ast_Implode -> F | ast_Explode -> F |
+  ast_Strsub -> F | ast_Strlen -> F | ast_Strcat -> F | ast_VfromList -> T |
+  ast_Vsub -> F | ast_Vlength -> F | ast_Aalloc -> F | ast_AallocEmpty -> F |
+  ast_AallocFixed -> F | ast_Asub -> F | ast_Alength -> F | ast_Aupdate -> F
+  | ast_Vsub_unsafe -> F | ast_Asub_unsafe -> F | ast_Aupdate_unsafe -> F |
+  ast_Aw8sub_unsafe -> F | ast_Aw8update_unsafe -> F | ast_ThunkOp v20 -> F |
+  ast_ListAppend -> F | ast_ConfigGC -> F | ast_FFI v21 -> F | ast_Eval -> F
+  | ast_Env_id -> F) /\ ALL candle_basis_evaluate_simple_exp xs)
+  /\ ~(candle_basis_evaluate_simple_exp (ast_Log (lop:lop) x (y:ast_exp)))
+  /\ ~(candle_basis_evaluate_simple_exp (ast_If x y (z:ast_exp)))
+  /\ ~(candle_basis_evaluate_simple_exp (ast_Mat e pes))
+  /\ ~(candle_basis_evaluate_simple_exp (ast_Let (opt:mlstring option) x y))
+  /\ ~(candle_basis_evaluate_simple_exp (ast_Letrec
+  (f:(mlstring#mlstring#ast_exp) list) x))
+  /\ ~(candle_basis_evaluate_simple_exp (ast_Tannot e (t:ast_t)))
+  /\ ~(candle_basis_evaluate_simple_exp (ast_Lannot e (l:locs)))`,
+  CHEAT_TAC);;
+add_simp simple_exp_simps;;
 
 let simple_pat_def = new_definition
   `simple_pat x1 =
@@ -61,24 +93,53 @@ let simple_pat_def = new_definition
    | _ -> F`;;
 add_simp simple_pat_def;;
 
+(* HOL4 candle_basis_evaluateScript.sml:64-71: this definition as HOL4
+   prints it *)
 let simple_dec_def = new_definition
-  `simple_dec = every_dec (\d.
-       match d with
-         Dlet l p ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) n x) ->
-           simple_pat p
-       | Dlet l p x -> candle_basis_evaluate_simple_exp x /\ simple_pat p
-       | Dletrec l f -> T
-       | _ -> T)`;;
+  `simple_dec = every_dec (\(d:dec). (match d with Dlet l p v21 -> (match
+  v21 with ast_Raise v94 -> candle_basis_evaluate_simple_exp (ast_Raise v94)
+  /\ simple_pat p | ast_Handle v95 v96 -> candle_basis_evaluate_simple_exp
+  (ast_Handle v95 v96) /\ simple_pat p | ast_Lit v97 ->
+  candle_basis_evaluate_simple_exp (ast_Lit v97) /\ simple_pat p | ast_Con
+  v98 v99 -> candle_basis_evaluate_simple_exp (ast_Con v98 v99)
+  /\ simple_pat p | ast_Var v100 -> candle_basis_evaluate_simple_exp
+  (ast_Var v100) /\ simple_pat p | ast_Fun n x -> simple_pat p | ast_App
+  v103 v104 -> candle_basis_evaluate_simple_exp (ast_App v103 v104)
+  /\ simple_pat p | ast_Log v105 v106 v107 ->
+  candle_basis_evaluate_simple_exp (ast_Log v105 v106 v107) /\ simple_pat p
+  | ast_If v108 v109 v110 -> candle_basis_evaluate_simple_exp (ast_If v108
+  v109 v110) /\ simple_pat p | ast_Mat v111 v112 ->
+  candle_basis_evaluate_simple_exp (ast_Mat v111 v112) /\ simple_pat p |
+  ast_Let v113 v114 v115 -> candle_basis_evaluate_simple_exp (ast_Let v113
+  v114 v115) /\ simple_pat p | ast_Letrec v116 v117 ->
+  candle_basis_evaluate_simple_exp (ast_Letrec v116 v117) /\ simple_pat p |
+  ast_Tannot v118 v119 -> candle_basis_evaluate_simple_exp (ast_Tannot v118
+  v119) /\ simple_pat p | ast_Lannot v120 v121 ->
+  candle_basis_evaluate_simple_exp (ast_Lannot v120 v121) /\ simple_pat p) |
+  Dletrec l' f -> T | Dtype v24 v25 -> T | Dtabbrev v26 v27 v28 v29 -> T |
+  Dexn v30 v31 v32 -> T | Dmod v33 v34 -> T | Dlocal v35 v36 -> T | Denv v37
+  -> T))`;;
 
+(* HOL4 candle_basis_evaluateScript.sml:73-79: this statement as HOL4 prints
+   it *)
 let simple_dec_Dlet = prove
- (`simple_dec (Dlet l p x) <=>
-     ((?n e. x = (\s t. holSyntax_Tyapp (implode "fun") [s; t]) n e) \/
-       candle_basis_evaluate_simple_exp x) /\ simple_pat p`,
+ (`simple_dec (Dlet (l:locs) (p:ast_pat) (x:ast_exp)) <=> ((?(n:mlstring)
+  (e:ast_exp). x = ast_Fun n e) \/ candle_basis_evaluate_simple_exp x)
+  /\ simple_pat p`,
   CHEAT_TAC);;
 add_simp simple_dec_Dlet;;
 
-(* HOL4 candle_basis_evaluateScript.sml:81-91: a theorem that HOL4 states as
-   the value of an ML expression: simple_dec_simps *)
+(* HOL4 candle_basis_evaluateScript.sml:81-91: HOL4 computes this statement *)
+let simple_dec_simps = prove
+ (`simple_dec (Dletrec (l:locs) (f:(mlstring#mlstring#ast_exp) list))
+  /\ simple_dec (Dtype l (tds:(mlstring list#mlstring#(mlstring#ast_t list)
+  list) list)) /\ simple_dec (Dtabbrev l (ns:mlstring list) (n:mlstring)
+  (t:ast_t)) /\ simple_dec (Dexn l n (ts:ast_t list)) /\ (simple_dec (Dmod
+  (mn:mlstring) (ds:dec list)) <=> ALL simple_dec ds) /\ (simple_dec (Dlocal
+  (ds1:dec list) (ds2:dec list)) <=> ALL simple_dec ds1 /\ ALL simple_dec
+  ds2) /\ simple_dec (Denv n)`,
+  CHEAT_TAC);;
+add_simp simple_dec_simps;;
 
 let post_state_ok_def = new_definition
   `post_state_ok s <=>

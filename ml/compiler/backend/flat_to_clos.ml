@@ -408,7 +408,7 @@ let SmartCons_def = new_definition
        (REVERSE cs)))) []`;;
 
 make_size "flat_exp";;
-(* the clauses in two quotations: funs is ((varN # varN # exp) list) and
+(* the clauses in 4 quotations: funs is ((varN # varN # exp) list) and
    (_#_#_)list; t is tra and varN, which one quotation cannot typecheck *)
 let flat_to_clos_compile_def,flat_to_clos_compile_ind =
   assume_definition_rec_clauses
@@ -427,8 +427,11 @@ let flat_to_clos_compile_def,flat_to_clos_compile_ind =
     (flat_to_clos_compile m [flat_App t op es] =
          match dest_nop op es with SOME e -> flat_to_clos_compile m [e]
          | NONE -> [flat_to_clos_compile_op t op (flat_to_clos_compile
-             m (REVERSE es))]) /\
-    (flat_to_clos_compile m [flat_If t x1 x2 x3] =
+             m (REVERSE es))])`;
+   `flat_to_clos_compile m [flat_Fun t v e] =
+         [clos_Fn t NONE NONE 1 (HD (flat_to_clos_compile (CONS (SOME
+             v) m) [e]))]`;
+   `(flat_to_clos_compile m [flat_If t x1 x2 x3] =
          [clos_If t (HD (flat_to_clos_compile m [x1]))
                (HD (flat_to_clos_compile m [x2]))
                (HD (flat_to_clos_compile m [x3]))]) /\
@@ -442,15 +445,12 @@ let flat_to_clos_compile_def,flat_to_clos_compile_ind =
              (flat_to_clos_compile m [e])) (HD (flat_to_clos_compile (CONS
              (SOME v) m) [h]))]
          | _ -> flat_to_clos_compile m [e])`;
-   `(flat_to_clos_compile m [flat_Fun t v e] =
-         [clos_Fn t NONE NONE 1 (HD (flat_to_clos_compile (CONS (SOME
-             v) m) [e]))]) /\
-    (flat_to_clos_compile m [flat_Letrec t funs e] =
+   `flat_to_clos_compile m [flat_Letrec t funs e] =
          let new_m = APPEND (MAP (\n. SOME (FST n)) funs) m in
            [clos_Letrec (MAP (\n. join_strings t (FST n)) funs) NONE NONE
               (MAP (\(f,v,x). (1,HD (flat_to_clos_compile (CONS (SOME v)
                   new_m) [x]))) funs)
-              (HD (flat_to_clos_compile new_m [e]))])`];;
+              (HD (flat_to_clos_compile new_m [e]))]`];;
 
 let compile_decs_def,compile_decs_ind = define_rec
   `(flat_to_clos_compile_decs [] = []) /\

@@ -2,7 +2,7 @@
 (*  IntProg: ported from HOL4's
     basis/IntProgScript.sml
     A definition theory, with no definitions and 9 theorems.  Needed
-    by 6 files of the port.  *)
+    by 9 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -234,6 +234,36 @@ let padlen_dec_refs_def = new_definition
    source; this is its definition *)
 let maxsmall_dec_refs_def = new_definition
   `maxsmall_dec_refs = []`;;
+
+(* exp_for_dec_enc_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let exp_for_dec_enc_v_def = new_specification ["exp_for_dec_enc_v"] (prove
+ (`?(exp_for_dec_enc_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* tochar_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let tochar_v_def = new_specification ["tochar_v"] (prove
+ (`?(tochar_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* num_to_chars_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let num_to_chars_v_def = new_specification ["num_to_chars_v"] (prove
+ (`?(num_to_chars_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* int_to_string_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let int_to_string_v_def = new_specification ["int_to_string_v"] (prove
+ (`?(int_to_string_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* tostring_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let tostring_v_def = new_specification ["IntProg_tostring_v"] (prove
+ (`?(tostring_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

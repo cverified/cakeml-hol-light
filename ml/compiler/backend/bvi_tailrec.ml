@@ -518,7 +518,9 @@ let scan_expr_def,scan_expr_ind = assume_definition_rec_clauses
     // multi-value calls/returns decline the tail-rec optimisation. TODO(multiret):
     // to optimise them, is_rec/has_rec/scan_expr/rewrite must recognise LetCall
     // self-calls and Return-based accumulation.
-    (scan_expr ts loc [bvi_Return xs] = [(ts,bvi_tailrec_Any,F,NONE)]) /\
+    (scan_expr ts loc [bvi_Return xs] = [(ts,bvi_tailrec_Any,F,NONE)])`;
+   `(scan_expr ts loc [bvi_LetCall rets t d xs y] =
+    [(ts,bvi_tailrec_Any,F,NONE)]) /\
     (scan_expr ts loc [bvi_Op op xs] =
         let opr = from_op op in
         let opt = op_type opr in
@@ -550,9 +552,7 @@ let scan_expr_def,scan_expr_ind = assume_definition_rec_clauses
                   NONE -> [(ts,bvi_tailrec_Any,F,NONE)]
                 | SOME (x,y) ->
                     [(update_context opt ts x y,opt,F,NONE)]
-              else [(ts,bvi_tailrec_Any,F,NONE)])`;
-   `scan_expr ts loc [bvi_LetCall rets t d xs y] =
-    [(ts,bvi_tailrec_Any,F,NONE)]`];;
+              else [(ts,bvi_tailrec_Any,F,NONE)])`];;
 
 (* the clauses in two quotations: d is (num option) and num; xs is (exp list)
    and (_)list, which one quotation cannot typecheck *)
@@ -583,7 +583,9 @@ let scan_expr_sing_def,scan_expr_sing_ind = define_rec_clauses
           (ts,ty,F,NONE)) /\
     (scan_expr_sing ts loc (bvi_Call t d xs h) = (ts,bvi_tailrec_Any,F,NONE))
       /\
-    (scan_expr_sing ts loc (bvi_Return xs) = (ts,bvi_tailrec_Any,F,NONE)) /\
+    (scan_expr_sing ts loc (bvi_Return xs) = (ts,bvi_tailrec_Any,F,NONE))`;
+   `(scan_expr_sing ts loc (bvi_LetCall rets t d xs y) =
+    (ts,bvi_tailrec_Any,F,NONE)) /\
     (scan_expr_sing ts loc (bvi_Op op xs) =
         let opr = from_op op in
         let opt = op_type opr in
@@ -619,9 +621,7 @@ let scan_expr_sing_def,scan_expr_sing_ind = define_rec_clauses
     (scan_expr_list ts loc [] = []) /\
     (scan_expr_list ts loc (CONS x xs) =
         let (tx,ty,r,op) = scan_expr_sing ts loc x in CONS
-            (tx,ty,r,op) (scan_expr_list tx loc xs))`;
-   `scan_expr_sing ts loc (bvi_LetCall rets t d xs y) =
-    (ts,bvi_tailrec_Any,F,NONE)`];;
+            (tx,ty,r,op) (scan_expr_list tx loc xs))`];;
 
 let scan_expr_eq = prove
  (`(!e ts loc. scan_expr ts loc [e] = [scan_expr_sing ts loc e]) /\

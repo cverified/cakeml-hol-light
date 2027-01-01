@@ -10,6 +10,7 @@
   proofs of the type inferencer.
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "compiler/inference/infer.ml";;
 needs "compiler/inference/infer_t.ml";;
 needs "compiler/inference/unify.ml";;
@@ -296,8 +297,156 @@ let constrain_op_op_case = prove
 (* HOL4 inferPropsScript.sml:539-550: the ML values that the definitions
    below antiquote *)
 
-(* HOL4 inferPropsScript.sml:552-553: a theorem that HOL4 states as the
-   value of an ML expression: constrain_op_success *)
+(* HOL4 inferPropsScript.sml:552-553: HOL4 computes this statement *)
+let constrain_op_success = prove
+ (`constrain_op (l:loc_err_info) (op:ast_op) (ts:infer_t list) (st:infer_st)
+  = (M_success (v:infer_t),(st':infer_st)) <=> (?(a:ast_arith) (p:prim_type).
+  op = ast_Arith a p /\ UNCURRY (\(simple:bool) ((op_arg_ts:infer_t
+  list),(op_ret_t:infer_t)). (if simple then (if ~(LENGTH ts = LENGTH
+  op_arg_ts) then infer_failwith l (op_n_args_msg (ast_Arith a p) (LENGTH
+  ts)) st else st_ex_bind (add_constraints l ts op_arg_ts) (\(u_:1).
+  st_ex_return op_ret_t) st) else infer_failwith l (implode "Type mismatch")
+  st)) (match supported_arith a p with NONE -> (F,[],Infer_Tapp [] Tbool_num)
+  | SOME arity -> (T,REPLICATE arity (Infer_Tapp [] (t_num_of p)),Infer_Tapp
+  [] (t_num_of p))) = (M_success v,st')) \/ (?(p:prim_type) (p0:prim_type)
+  (t1:infer_t) (s:(num,infer_t)fmap). op = ast_FromTo p p0
+  /\ supported_conversion p p0 /\ ts = [t1] /\ t_unify (infer_st_subst st) t1
+  (Infer_Tapp [] (t_num_of p)) = SOME s /\ st' = infer_st_subst_fupd (K s) st
+  /\ Infer_Tapp [] (t_num_of p0) = v) \/ (?(w:word_size) (s1:ast_shift)
+  (n:num) (t1:infer_t) (s':(num,infer_t)fmap). op = ast_Shift w s1 n /\ ts =
+  [t1] /\ t_unify (infer_st_subst st) t1 v = SOME s' /\ st' =
+  infer_st_subst_fupd (K s') st /\ Infer_Tapp [] (word_tc w) = v) \/
+  (?(t1:infer_t) (t2:infer_t) (s:(num,infer_t)fmap). op = ast_Equality /\ ts
+  = [t1; t2] /\ t_unify (infer_st_subst st) t1 t2 = SOME s /\ st' =
+  infer_st_subst_fupd (K s) st /\ Infer_Tapp [] Tbool_num = v) \/
+  (?(t6:ast_test) (p:prim_type) (t1:infer_t) (s:(num,infer_t)fmap)
+  (t1':infer_t) (s':(num,infer_t)fmap). op = ast_Test t6 p /\ supported_test
+  t6 p /\ ts = [t1; t1'] /\ t_unify (infer_st_subst st) t1 (Infer_Tapp []
+  (t_num_of p)) = SOME s /\ t_unify s t1' (Infer_Tapp [] (t_num_of p)) = SOME
+  s' /\ st' = infer_st_subst_fupd (K s') st /\ Infer_Tapp [] Tbool_num = v)
+  \/ (?(t1':infer_t) (t2':infer_t) (st'':infer_st) (s:(num,infer_t)fmap). op
+  = ast_Opapp /\ ts = [t1'; t2'] /\ fresh_uvar st = (M_success v,st'')
+  /\ t_unify (infer_st_subst st'') t1' (Infer_Tapp [t2'; v] Tfn_num) = SOME s
+  /\ st' = infer_st_subst_fupd (K s) st'') \/ (?(t1'':infer_t) (t2'':infer_t)
+  (s:(num,infer_t)fmap). op = ast_Opassign /\ ts = [t1''; t2''] /\ t_unify
+  (infer_st_subst st) t1'' (Infer_Tapp [t2''] Tref_num) = SOME s /\ st' =
+  infer_st_subst_fupd (K s) st /\ Infer_Tapp [] Ttup_num = v) \/
+  (?(t:infer_t). op = ast_Opref /\ ts = [t] /\ Infer_Tapp [t] Tref_num = v
+  /\ st = st') \/ (?(t':infer_t) (st'':infer_st) (s:(num,infer_t)fmap). op =
+  ast_Opderef /\ ts = [t'] /\ fresh_uvar st = (M_success v,st'') /\ t_unify
+  (infer_st_subst st'') t' (Infer_Tapp [v] Tref_num) = SOME s /\ st' =
+  infer_st_subst_fupd (K s) st'') \/ (?(t1:infer_t) (s:(num,infer_t)fmap)
+  (t1':infer_t) (s':(num,infer_t)fmap). op = ast_Aw8alloc /\ ts = [t1; t1']
+  /\ t_unify (infer_st_subst st) t1 (Infer_Tapp [] Tint_num) = SOME s
+  /\ t_unify s t1' (Infer_Tapp [] Tword8_num) = SOME s' /\ st' =
+  infer_st_subst_fupd (K s') st /\ Infer_Tapp [] Tword8array_num = v) \/
+  (?(t1:infer_t) (s:(num,infer_t)fmap) (t1':infer_t) (s':(num,infer_t)fmap).
+  op = ast_Aw8sub /\ ts = [t1; t1'] /\ t_unify (infer_st_subst st) t1
+  (Infer_Tapp [] Tword8array_num) = SOME s /\ t_unify s t1' (Infer_Tapp []
+  Tint_num) = SOME s' /\ st' = infer_st_subst_fupd (K s') st /\ Infer_Tapp []
+  Tword8_num = v) \/ (?(t1:infer_t) (s:(num,infer_t)fmap). op = ast_Aw8length
+  /\ ts = [t1] /\ t_unify (infer_st_subst st) t1 (Infer_Tapp []
+  Tword8array_num) = SOME s /\ st' = infer_st_subst_fupd (K s) st
+  /\ Infer_Tapp [] Tint_num = v) \/ (?(t1:infer_t) (s:(num,infer_t)fmap)
+  (t1':infer_t) (s':(num,infer_t)fmap) (t1'':infer_t)
+  (s'':(num,infer_t)fmap). op = ast_Aw8update /\ ts = [t1; t1'; t1'']
+  /\ t_unify (infer_st_subst st) t1 (Infer_Tapp [] Tword8array_num) = SOME s
+  /\ t_unify s t1' (Infer_Tapp [] Tint_num) = SOME s' /\ t_unify s' t1''
+  (Infer_Tapp [] Tword8_num) = SOME s'' /\ st' = infer_st_subst_fupd (K s'')
+  st /\ Infer_Tapp [] Ttup_num = v) \/ (?(t1:infer_t) (s:(num,infer_t)fmap)
+  (t1':infer_t) (s':(num,infer_t)fmap) (t1'':infer_t)
+  (s'':(num,infer_t)fmap). op = ast_CopyStrStr /\ ts = [t1; t1'; t1'']
+  /\ t_unify (infer_st_subst st) t1 v = SOME s /\ t_unify s t1' (Infer_Tapp
+  [] Tint_num) = SOME s' /\ t_unify s' t1'' (Infer_Tapp [] Tint_num) = SOME
+  s'' /\ st' = infer_st_subst_fupd (K s'') st /\ Infer_Tapp [] Tstring_num =
+  v) \/ (?(t1:infer_t) (s:(num,infer_t)fmap) (t1':infer_t)
+  (s':(num,infer_t)fmap) (t1'':infer_t) (s'':(num,infer_t)fmap) (t16:infer_t)
+  (s3:(num,infer_t)fmap) (t15:infer_t) (s2:(num,infer_t)fmap). op =
+  ast_CopyStrAw8 /\ ts = [t1; t1'; t1''; t16; t15] /\ t_unify (infer_st_subst
+  st) t1 (Infer_Tapp [] Tstring_num) = SOME s /\ t_unify s t1' (Infer_Tapp []
+  Tint_num) = SOME s' /\ t_unify s' t1'' (Infer_Tapp [] Tint_num) = SOME s''
+  /\ t_unify s'' t16 (Infer_Tapp [] Tword8array_num) = SOME s3 /\ t_unify s3
+  t15 (Infer_Tapp [] Tint_num) = SOME s2 /\ st' = infer_st_subst_fupd (K s2)
+  st /\ Infer_Tapp [] Ttup_num = v) \/ (?(t1:infer_t) (s:(num,infer_t)fmap)
+  (t1':infer_t) (s':(num,infer_t)fmap) (t1'':infer_t)
+  (s'':(num,infer_t)fmap). op = ast_CopyAw8Str /\ ts = [t1; t1'; t1'']
+  /\ t_unify (infer_st_subst st) t1 (Infer_Tapp [] Tword8array_num) = SOME s
+  /\ t_unify s t1' (Infer_Tapp [] Tint_num) = SOME s' /\ t_unify s' t1''
+  (Infer_Tapp [] Tint_num) = SOME s'' /\ st' = infer_st_subst_fupd (K s'') st
+  /\ Infer_Tapp [] Tstring_num = v) \/ (?(t1:infer_t) (s:(num,infer_t)fmap)
+  (t1':infer_t) (s':(num,infer_t)fmap) (t1'':infer_t) (s'':(num,infer_t)fmap)
+  (t16:infer_t) (s3:(num,infer_t)fmap) (t15:infer_t) (s2:(num,infer_t)fmap).
+  op = ast_CopyAw8Aw8 /\ ts = [t1; t1'; t1''; t16; t15] /\ t_unify
+  (infer_st_subst st) t1 (Infer_Tapp [] Tword8array_num) = SOME s /\ t_unify
+  s t1' (Infer_Tapp [] Tint_num) = SOME s' /\ t_unify s' t1'' (Infer_Tapp []
+  Tint_num) = SOME s'' /\ t_unify s'' t16 (Infer_Tapp [] Tword8array_num) =
+  SOME s3 /\ t_unify s3 t15 (Infer_Tapp [] Tint_num) = SOME s2 /\ st' =
+  infer_st_subst_fupd (K s2) st /\ Infer_Tapp [] Ttup_num = v) \/
+  (?(t1:infer_t) (s:(num,infer_t)fmap). op = ast_Implode /\ ts = [t1]
+  /\ t_unify (infer_st_subst st) t1 (Infer_Tapp [Infer_Tapp [] Tchar_num]
+  Tlist_num) = SOME s /\ st' = infer_st_subst_fupd (K s) st /\ Infer_Tapp []
+  Tstring_num = v) \/ (?(t1:infer_t) (s:(num,infer_t)fmap). op = ast_Explode
+  /\ ts = [t1] /\ t_unify (infer_st_subst st) t1 (Infer_Tapp [] Tstring_num)
+  = SOME s /\ st' = infer_st_subst_fupd (K s) st /\ Infer_Tapp [Infer_Tapp []
+  Tchar_num] Tlist_num = v) \/ (?(t1:infer_t) (s:(num,infer_t)fmap)
+  (t1':infer_t) (s':(num,infer_t)fmap). op = ast_Strsub /\ ts = [t1; t1']
+  /\ t_unify (infer_st_subst st) t1 (Infer_Tapp [] Tstring_num) = SOME s
+  /\ t_unify s t1' (Infer_Tapp [] Tint_num) = SOME s' /\ st' =
+  infer_st_subst_fupd (K s') st /\ Infer_Tapp [] Tchar_num = v) \/
+  (?(t1:infer_t) (s:(num,infer_t)fmap). op = ast_Strlen /\ ts = [t1]
+  /\ t_unify (infer_st_subst st) t1 (Infer_Tapp [] Tstring_num) = SOME s
+  /\ st' = infer_st_subst_fupd (K s) st /\ Infer_Tapp [] Tint_num = v) \/
+  (?(t1:infer_t) (s:(num,infer_t)fmap). op = ast_Strcat /\ ts = [t1]
+  /\ t_unify (infer_st_subst st) t1 (Infer_Tapp [v] Tlist_num) = SOME s
+  /\ st' = infer_st_subst_fupd (K s) st /\ Infer_Tapp [] Tstring_num = v) \/
+  (?(t'':infer_t) (uvar:infer_t) (st'':infer_st) (s:(num,infer_t)fmap). op =
+  ast_VfromList /\ ts = [t''] /\ fresh_uvar st = (M_success uvar,st'')
+  /\ t_unify (infer_st_subst st'') t'' (Infer_Tapp [uvar] Tlist_num) = SOME s
+  /\ st' = infer_st_subst_fupd (K s) st'' /\ Infer_Tapp [uvar] Tvector_num =
+  v) \/ (?(t16:infer_t) (t25:infer_t) (st'':infer_st) (s:(num,infer_t)fmap)
+  (s':(num,infer_t)fmap). op = ast_Vsub /\ ts = [t16; t25] /\ fresh_uvar st =
+  (M_success v,st'') /\ t_unify (infer_st_subst st'') t16 (Infer_Tapp [v]
+  Tvector_num) = SOME s /\ t_unify s t25 (Infer_Tapp [] Tint_num) = SOME s'
+  /\ st' = infer_st_subst_fupd (K s') st'') \/ (?(t5:infer_t) (uvar:infer_t)
+  (st'':infer_st) (s:(num,infer_t)fmap). op = ast_Vlength /\ ts = [t5]
+  /\ fresh_uvar st = (M_success uvar,st'') /\ t_unify (infer_st_subst st'')
+  t5 (Infer_Tapp [uvar] Tvector_num) = SOME s /\ st' = infer_st_subst_fupd (K
+  s) st'' /\ Infer_Tapp [] Tint_num = v) \/ (?(t15:infer_t) (t24:infer_t)
+  (s:(num,infer_t)fmap). op = ast_Aalloc /\ ts = [t15; t24] /\ t_unify
+  (infer_st_subst st) t15 (Infer_Tapp [] Tint_num) = SOME s /\ st' =
+  infer_st_subst_fupd (K s) st /\ Infer_Tapp [t24] Tarray_num = v) \/
+  (?(t14:infer_t) (uvar:infer_t) (st'':infer_st) (s:(num,infer_t)fmap). op =
+  ast_AallocEmpty /\ ts = [t14] /\ fresh_uvar st = (M_success uvar,st'')
+  /\ t_unify (infer_st_subst st'') t14 (Infer_Tapp [] Ttup_num) = SOME s
+  /\ st' = infer_st_subst_fupd (K s) st'' /\ Infer_Tapp [uvar] Tarray_num =
+  v) \/ (?(t13:infer_t) (t23:infer_t) (st'':infer_st) (s:(num,infer_t)fmap)
+  (s':(num,infer_t)fmap). op = ast_Asub /\ ts = [t13; t23] /\ fresh_uvar st =
+  (M_success v,st'') /\ t_unify (infer_st_subst st'') t13 (Infer_Tapp [v]
+  Tarray_num) = SOME s /\ t_unify s t23 (Infer_Tapp [] Tint_num) = SOME s'
+  /\ st' = infer_st_subst_fupd (K s') st'') \/ (?(t4:infer_t) (uvar:infer_t)
+  (st'':infer_st) (s:(num,infer_t)fmap). op = ast_Alength /\ ts = [t4]
+  /\ fresh_uvar st = (M_success uvar,st'') /\ t_unify (infer_st_subst st'')
+  t4 (Infer_Tapp [uvar] Tarray_num) = SOME s /\ st' = infer_st_subst_fupd (K
+  s) st'' /\ Infer_Tapp [] Tint_num = v) \/ (?(t12:infer_t) (t22:infer_t)
+  (t3:infer_t) (s:(num,infer_t)fmap) (s':(num,infer_t)fmap). op = ast_Aupdate
+  /\ ts = [t12; t22; t3] /\ t_unify (infer_st_subst st) t12 (Infer_Tapp [t3]
+  Tarray_num) = SOME s /\ t_unify s t22 (Infer_Tapp [] Tint_num) = SOME s'
+  /\ st' = infer_st_subst_fupd (K s') st /\ Infer_Tapp [] Ttup_num = v) \/
+  (?(t11:infer_t) (t21:infer_t) (uvar:infer_t) (st'':infer_st)
+  (s:(num,infer_t)fmap) (s':(num,infer_t)fmap). op = ast_ListAppend /\ ts =
+  [t11; t21] /\ fresh_uvar st = (M_success uvar,st'') /\ t_unify
+  (infer_st_subst st'') t11 v = SOME s /\ t_unify s t21 v = SOME s' /\ st' =
+  infer_st_subst_fupd (K s') st'' /\ Infer_Tapp [uvar] Tlist_num = v) \/
+  (?(t1:infer_t) (s:(num,infer_t)fmap) (t1':infer_t) (s':(num,infer_t)fmap).
+  op = ast_ConfigGC /\ ts = [t1; t1'] /\ t_unify (infer_st_subst st) t1
+  (Infer_Tapp [] Tint_num) = SOME s /\ t_unify s t1' (Infer_Tapp [] Tint_num)
+  = SOME s' /\ st' = infer_st_subst_fupd (K s') st /\ Infer_Tapp [] Ttup_num
+  = v) \/ (?(m:mlstring) (t1:infer_t) (s:(num,infer_t)fmap) (t1':infer_t)
+  (s':(num,infer_t)fmap). op = ast_FFI m /\ ts = [t1; t1'] /\ t_unify
+  (infer_st_subst st) t1 (Infer_Tapp [] Tstring_num) = SOME s /\ t_unify s
+  t1' (Infer_Tapp [] Tword8array_num) = SOME s' /\ st' = infer_st_subst_fupd
+  (K s') st /\ Infer_Tapp [] Ttup_num = v)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let get_next_uvar_success = prove
@@ -368,8 +517,74 @@ let option_case_eq = prove
 
 (* HOL4 inferPropsScript.sml:724-734: ML code, not ported *)
 
-(* HOL4 inferPropsScript.sml:736-737: a theorem that HOL4 states as the
-   value of an ML expression: success_eqns *)
+(* HOL4 inferPropsScript.sml:736-737: HOL4 computes this statement *)
+let success_eqns = prove
+ (`(!(v4:'a) (st:'b) (v6:'a) (st3:'b). st_ex_return v4 st = (M_success
+  v6,st3) <=> v4 = v6 /\ st = st3) /\ (!(f3:'a->('b,'c)exc#'a)
+  (g2:'b->'a->('d,'c)exc#'a) (st7:'a) (st5:'a) (v5:'d). st_ex_bind f3 g2 st7
+  = (M_success v5,st5) <=> (?(v':'b) (st'':'a). f3 st7 = (M_success v',st'')
+  /\ g2 v' st'' = (M_success v5,st5))) /\ (!(f3:'a->('b,'c)exc#'a)
+  (g1:'a->('d,'c)exc#'a) (st7:'a) (st5:'a) (v5:'d). st_ex_ignore_bind f3 g1
+  st7 = (M_success v5,st5) <=> (?(v':'b) (st'':'a). f3 st7 = (M_success
+  v',st'') /\ g1 st'' = (M_success v5,st5))) /\ (!(st6:infer_st) (t3:infer_t)
+  (st4:infer_st). fresh_uvar st6 = (M_success t3,st4) <=> t3 = Infer_Tuvar
+  (infer_st_next_uvar st6) /\ st4 = infer_st_next_uvar_fupd (K
+  (infer_st_next_uvar st6 + 1)) st6) /\ (!(t1:infer_t) (st1:infer_st)
+  (t2:infer_t) (st2:infer_st). apply_subst t1 st1 = (M_success t2,st2) <=>
+  st2 = st1 /\ t2 = t_walkstar (infer_st_subst st1) t1) /\ (!(l:loc_err_info)
+  (t1:infer_t) (t2:infer_t) (st6:infer_st) (st4:infer_st) (x1:1).
+  add_constraint l t1 t2 st6 = (M_success x1,st4) <=> x1 = one
+  /\ (?(s2:(num,infer_t)fmap). t_unify (infer_st_subst st6) t1 t2 = SOME s2
+  /\ st4 = infer_st_subst_fupd (K s2) st6)) /\ (!(loc:loc_err_info)
+  (x2:(mlstring,mlstring)namespace_id) (err:mlstring)
+  (l1:(mlstring,mlstring,'a)namespace) (st:'b) (v4:'a) (st3:'b). lookup_st_ex
+  loc err x2 l1 st = (M_success v4,st3) <=> nsLookup l1 x2 = SOME v4 /\ st =
+  st3) /\ (!(n:num) (st6:infer_st) (ts4:infer_t list) (st4:infer_st).
+  n_fresh_uvar n st6 = (M_success ts4,st4) <=> ts4 = MAP (\(n:num).
+  Infer_Tuvar (infer_st_next_uvar st6 + n)) (COUNT_LIST n) /\ st4 =
+  infer_st_next_uvar_fupd (K (infer_st_next_uvar st6 + n)) st6)
+  /\ (!(l:loc_err_info) (m:'a) (st:'b) (v:'c) (st3:'b). infer_failwith l m st
+  = (M_success v,st3) <=> F) /\ (!(l:loc_err_info) (ts1:infer_t list)
+  (ts2:infer_t list) (st6:infer_st) (st4:infer_st) (x1:1). add_constraints l
+  ts1 ts2 st6 = (M_success x1,st4) <=> LENGTH ts1 = LENGTH ts2 /\ x1 = one
+  /\ infer_st_next_uvar st6 = infer_st_next_uvar st4 /\ infer_st_next_id st6
+  = infer_st_next_id st4 /\ pure_add_constraints (infer_st_subst st6) (ZIP
+  ts1 ts2) (infer_st_subst st4)) /\ (!(v1:1). v1 = one) /\ (!(l:loc_err_info)
+  (tenvT:(mlstring,mlstring,mlstring list#t)namespace) (tds:(mlstring
+  list#mlstring#(mlstring#ast_t list) list) list) (s:'a) (r2:1) (s':'a).
+  check_type_definition l tenvT tds s = (M_success r2,s') <=> s' = s
+  /\ check_ctor_tenv tenvT tds) /\ (!(st6:infer_st) (v3:num) (st4:infer_st).
+  get_next_uvar st6 = (M_success v3,st4) <=> v3 = infer_st_next_uvar st6
+  /\ st6 = st4) /\ (apply_subst_list ts4 st6 = (M_success (v2:infer_t
+  list),st4) <=> st_ex_bind infer_read (\(st6:infer_st). st_ex_return (MAP
+  (t_walkstar (infer_st_subst st6)) ts4)) st6 = (M_success v2,st4))
+  /\ (!(P:bool) (l:loc_err_info) (m:'a) (st:'b) (v1:1) (st3:'b). infer_guard
+  P l m st = (M_success v1,st3) <=> P /\ v1 = one /\ st = st3) /\ infer_read
+  = (\(s:'a). (M_success s,s)) /\ (!(opt:'a option) (f2:'b->('c,'d)exc#'e)
+  (g:'a->'b->('c,'d)exc#'e) (v:'c) (st:'b) (st':'e). ((match opt with NONE ->
+  f2 | SOME x -> g x) st) = (M_success v,st') <=> opt = NONE /\ f2 st =
+  (M_success v,st') \/ (?(x:'a). opt = SOME x /\ g x st = (M_success v,st')))
+  /\ (!(l:loc_err_info) (f1:'a->'b) (ls:'a list) (s1:'c) (r2:1) (s3:'c).
+  check_dups l f1 ls s1 = (M_success r2,s3) <=> s3 = s1 /\ ALL_DISTINCT ls)
+  /\ ((!(t:ast_t) (l:loc_err_info) (f:mlstring->mlstring)
+  (tenvT:(mlstring,mlstring,mlstring list#t)namespace) (tvs:mlstring list)
+  (r1:t) (s:'a) (s':'a). type_name_check_subst l f tenvT tvs t s = (M_success
+  r1,s') <=> s = s' /\ r1 = type_name_subst tenvT t /\ check_freevars_ast tvs
+  t /\ check_type_names tenvT t) /\ (!(ts3:ast_t list) (l:loc_err_info)
+  (f:mlstring->mlstring) (tenvT:(mlstring,mlstring,mlstring list#t)namespace)
+  (tvs:mlstring list) (r:t list) (s:'a) (s':'a). type_name_check_subst_list l
+  f tenvT tvs ts3 s = (M_success r,s') <=> s = s' /\ r = MAP (type_name_subst
+  tenvT) ts3 /\ ALL (check_freevars_ast tvs) ts3 /\ ALL (check_type_names
+  tenvT) ts3)) /\ (!(l:loc_err_info) (tenvT:(mlstring,mlstring,mlstring
+  list#t)namespace) (tvs:mlstring list) (ts:(mlstring#ast_t list) list)
+  (s:'a) (s':'a). check_ctor_types l tenvT tvs ts s = (M_success one,s') <=>
+  s = s' /\ ALL (\((cn:mlstring),(ts3:ast_t list)). ALL (check_freevars_ast
+  tvs) ts3 /\ ALL (check_type_names tenvT) ts3) ts) /\ (!(l:loc_err_info)
+  (tenvT:(mlstring,mlstring,mlstring list#t)namespace) (tds:(mlstring
+  list#mlstring#(mlstring#ast_t list) list) list) (s:'a) (s':'a).
+  ALL_DISTINCT (MAP (FST o SND) tds) ==> (check_ctors l tenvT tds s =
+  (M_success one,s') <=> s' = s /\ check_ctor_tenv tenvT tds))`,
+  CHEAT_TAC);;
 
 let remove_pair_lem = prove
  (`(!f v. (\(x,y). f x y) v = f (FST v) (SND v)) /\
@@ -974,8 +1189,11 @@ let inferProps_fst_lem = prove
  (`FST = (\(x,y). x)`,
   CHEAT_TAC);;
 
-(* HOL4 inferPropsScript.sml:2462-2468: a theorem that HOL4 states as the
-   value of an ML expression: t_ind *)
+(* HOL4 inferPropsScript.sml:2462-2468: HOL4 computes this statement *)
+let t_ind = prove
+ (`!(P:t->bool). (!(m:mlstring). P (Tvar m)) /\ (!(n:num). P (Tvar_db n))
+  /\ (!(l:t list). ALL P l ==> (!(n:num). P (Tapp l n))) ==> (!(t:t). P t)`,
+  CHEAT_TAC);;
 
 (* Rename (type_system) type identifiers with a function *)
 make_size "t";;

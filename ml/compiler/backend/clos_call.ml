@@ -2,7 +2,7 @@
 (*  clos_call: ported from HOL4's
     compiler/backend/clos_callScript.sml
     A definition theory, with 12 definitions and 16 theorems.
-    Needed by 11 files of the port.  *)
+    Needed by 12 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -21,9 +21,9 @@ needs "lib/sptree.ml";;
 let _ = cake_theory "clos_call"
   ["closLang"; "db_vars"];;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2
-   is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2 is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 let free_def,free_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(clos_call_free [] = ([],db_vars_Empty)) /\
@@ -56,15 +56,7 @@ let free_def,free_ind = assume_definition_rec_clauses
     (clos_call_free [clos_App t loc_opt x1 xs2] =
          let (c1,l1) = clos_call_free [x1] in
          let (c2,l2) = clos_call_free xs2 in
-           ([clos_App t loc_opt (HD c1) c2],mk_Union l1 l2)) /\
-    (clos_call_free [clos_Handle t x1 x2] =
-         let (c1,l1) = clos_call_free [x1] in
-         let (c2,l2) = clos_call_free [x2] in
-           ([clos_Handle t (HD c1) (HD c2)],mk_Union l1 (db_vars_Shift
-               1 l2))) /\
-    (clos_call_free [clos_Call t ticks dest xs] =
-         let (c1,l1) = clos_call_free xs in
-           ([clos_Call t ticks dest c1],l1))`;
+           ([clos_App t loc_opt (HD c1) c2],mk_Union l1 l2))`;
    `clos_call_free [clos_Fn t loc _ num_args x1] =
          let (c1,l1) = clos_call_free [x1] in
          let l2 = db_vars_Shift num_args l1 in
@@ -78,13 +70,21 @@ let free_def,free_ind = assume_definition_rec_clauses
          let l1 = list_mk_Union (MAP SND res) in
          let (c2,l2) = clos_call_free [x1] in
            ([clos_Letrec t loc (SOME (vars_to_list l1)) c1 (HD c2)],
-            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`];;
+            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`;
+   `(clos_call_free [clos_Handle t x1 x2] =
+         let (c1,l1) = clos_call_free [x1] in
+         let (c2,l2) = clos_call_free [x2] in
+           ([clos_Handle t (HD c1) (HD c2)],mk_Union l1 (db_vars_Shift
+               1 l2))) /\
+    (clos_call_free [clos_Call t ticks dest xs] =
+         let (c1,l1) = clos_call_free xs in
+           ([clos_Call t ticks dest c1],l1))`];;
 
 (* HOL4 clos_callScript.sml:63: ML code, not ported *)
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2
-   is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2 is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 let free_sing_def,free_sing_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(free_sing (clos_Var t v) = ((clos_Var t v:clos_exp),db_vars_Var v)) /\
@@ -110,19 +110,7 @@ let free_sing_def,free_sing_ind = assume_definition_rec_clauses
     (free_sing (clos_App t loc_opt x1 xs2) =
          let (c1,l1) = free_sing x1 in
          let (c2,l2) = free_list xs2 in
-           (clos_App t loc_opt c1 c2,mk_Union l1 l2)) /\
-    (free_sing (clos_Handle t x1 x2) =
-         let (c1,l1) = free_sing x1 in
-         let (c2,l2) = free_sing x2 in
-           (clos_Handle t c1 c2,mk_Union l1 (db_vars_Shift 1 l2))) /\
-    (free_sing (clos_Call t ticks dest xs) =
-         let (c1,l1) = free_list xs in
-           (clos_Call t ticks dest c1,l1)) /\
-    (free_list [] = ([],db_vars_Empty)) /\
-    (free_list (CONS (x:clos_exp) xs) =
-         let (c1,l1) = free_sing x in
-         let (c2,l2) = free_list xs in
-           (CONS c1 c2,mk_Union l1 l2))`;
+           (clos_App t loc_opt c1 c2,mk_Union l1 l2))`;
    `free_sing (clos_Fn t loc _ num_args x1) =
          let (c1,l1) = free_sing x1 in
          let l2 = db_vars_Shift num_args l1 in
@@ -135,7 +123,19 @@ let free_sing_def,free_sing_ind = assume_definition_rec_clauses
          let l1 = list_mk_Union (MAP SND res) in
          let (c2,l2) = free_sing x1 in
            (clos_Letrec t loc (SOME (vars_to_list l1)) c1 c2,
-            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`];;
+            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`;
+   `(free_sing (clos_Handle t x1 x2) =
+         let (c1,l1) = free_sing x1 in
+         let (c2,l2) = free_sing x2 in
+           (clos_Handle t c1 c2,mk_Union l1 (db_vars_Shift 1 l2))) /\
+    (free_sing (clos_Call t ticks dest xs) =
+         let (c1,l1) = free_list xs in
+           (clos_Call t ticks dest c1,l1)) /\
+    (free_list [] = ([],db_vars_Empty)) /\
+    (free_list (CONS (x:clos_exp) xs) =
+         let (c1,l1) = free_sing x in
+         let (c2,l2) = free_list xs in
+           (CONS c1 c2,mk_Union l1 l2))`];;
 
 let free_sing_eq = prove
  (`(!e. clos_call_free [e] = (\(e,vs). ([e],vs)) (free_sing e)) /\
@@ -341,12 +341,7 @@ let calls_sing_def,calls_sing_ind = assume_definition_rec_clauses
                  (clos_Let (mk_cons t 0) (SNOC e1 es)
                   (clos_Call (mk_cons t 1) (LENGTH es) (loc + 1)
                       (GENLIST_Var backend_common_None 2 (LENGTH es))),g)
-           else (clos_App t loc_opt e1 es,g)) /\
-    (calls_sing_list [] g = ([],g)) /\
-    (calls_sing_list (CONS (x:clos_exp) xs) g =
-         let (e1,g) = calls_sing x g in
-         let (e2,g) = calls_sing_list xs g in
-           (CONS e1 e2,g))`;
+           else (clos_App t loc_opt e1 es,g))`;
    `calls_sing (clos_Fn t loc_opt ws num_args x1) g =
          // loc_opt ought to be SOME loc, with loc being EVEN
          let loc = (match loc_opt with SOME loc -> loc | NONE -> 0) in
@@ -361,7 +356,7 @@ let calls_sing_def,calls_sing_ind = assume_definition_rec_clauses
                      backend_common_None 1 num_args)),new_g)
            else let (e1,g) = calls_sing x1 g in
                (clos_Fn t loc_opt ws num_args e1,g)`;
-   `calls_sing (clos_Letrec t loc_opt ws fns x1) g =
+   `(calls_sing (clos_Letrec t loc_opt ws fns x1) g =
          let loc = (match loc_opt with SOME loc -> loc | NONE -> 0) in
          let new_g = insert_each loc (LENGTH fns) g in
          let (fns1,new_g) = calls_sing_list (MAP SND fns) new_g in
@@ -373,7 +368,12 @@ let calls_sing_def,calls_sing_ind = assume_definition_rec_clauses
                    loc fns) e1,g)
            else let (fns1,g) = calls_sing_list (MAP SND fns) g in
              let (e1,g) = calls_sing x1 g in
-               (clos_Letrec t loc_opt ws (ZIP (MAP FST fns) fns1) e1,g)`];;
+               (clos_Letrec t loc_opt ws (ZIP (MAP FST fns) fns1) e1,g)) /\
+    (calls_sing_list [] g = ([],g)) /\
+    (calls_sing_list (CONS (x:clos_exp) xs) g =
+         let (e1,g) = calls_sing x g in
+         let (e2,g) = calls_sing_list xs g in
+           (CONS e1 e2,g))`];;
 
 let calls_sing_eq = prove
  (`(!e g. calls [e] g = (\(e,rest). ([e],rest)) (calls_sing e g)) /\

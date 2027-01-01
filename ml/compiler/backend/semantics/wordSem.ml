@@ -1094,7 +1094,7 @@ let wordSem_fix_clock_IMP =
 if concl wordSem_fix_clock_IMP <> `T` then
   cake_term_facts := wordSem_fix_clock_IMP :: (!cake_term_facts);;
 
-(* the clauses in two quotations: moves is ((num # num) list) and (_#_)list;
+(* the clauses in 4 quotations: moves is ((num # num) list) and (_#_)list;
    names is cutsets and num_set; v is num and store_name, which one quotation
    cannot typecheck *)
 let wordSem_evaluate_def,wordSem_evaluate_ind = assume_definition_rec_clauses
@@ -1131,12 +1131,17 @@ let wordSem_evaluate_def,wordSem_evaluate_ind = assume_definition_rec_clauses
          | SOME w -> (NONE,wordSem_set_var v w s)) /\
     (wordSem_evaluate (word_Get v name,s) =
          match wordSem_get_store name s with NONE -> (SOME wordSem_Error,s)
-         | SOME x -> (NONE,wordSem_set_var v x s)) /\
+         | SOME x -> (NONE,wordSem_set_var v x s))`;
+   `(wordSem_evaluate (word_Set v exp,s) =
+         if v = Handler \/ v = BitmapBase then (SOME wordSem_Error,s)
+         else match wordSem_word_exp s exp with NONE -> (SOME
+             wordSem_Error,s)
+         | SOME w -> (NONE,wordSem_set_store v w s)) /\
     (wordSem_evaluate (word_OpCurrHeap b dst src,s) =
          match wordSem_word_exp s (word_Op b [word_Var src; word_Lookup
              CurrHeap]) with NONE -> (SOME wordSem_Error,s)
-         | SOME w -> (NONE,wordSem_set_var dst w s)) /\
-    (wordSem_evaluate (word_Store exp v,s) =
+         | SOME w -> (NONE,wordSem_set_var dst w s))`;
+   `(wordSem_evaluate (word_Store exp v,s) =
          match (wordSem_word_exp s exp,wordSem_get_var v s) with (SOME
              (word_Word a),SOME w) ->
              (match wordSem_mem_store a w s with SOME s1 -> (NONE,s1)
@@ -1179,11 +1184,26 @@ let wordSem_evaluate_def,wordSem_evaluate_ind = assume_definition_rec_clauses
           | SOME F -> wordSem_evaluate (c2,s)
           | NONE -> (SOME wordSem_Error,s))
         | _ -> (SOME wordSem_Error,s))) /\
+    (wordSem_evaluate (word_Loop names c exit_names,s) =
+         match wordSem_cut_state (names,LN) s with NONE -> (SOME
+             wordSem_Error,s)
+         | SOME s ->
+             let (res,s1) = wordSem_fix_clock s (wordSem_evaluate (c,s)) in
+               if wordSem_cont_loop res then
+                 (if wordSem_state_clock s1 = 0 then (SOME
+                     wordSem_TimeOut,wordSem_flush_state T s1) else
+                     wordSem_evaluate (wordSem_STOP (word_Loop names c
+                     exit_names),wordSem_dec_clock s1))
+               else if res = SOME (wordSem_Break 0) then
+                 match wordSem_cut_state (exit_names,LN) s1 with NONE ->
+                     (SOME wordSem_Error,s1)
+                 | SOME s2 -> (NONE,s2)
+               else (wordSem_exit_loop res,s1)) /\
     (wordSem_evaluate (word_LocValue r l1,s) =
          if l1 IN sptree_domain (wordSem_state_code s) then
            (NONE,wordSem_set_var r (word_Loc l1 0) s)
-         else (SOME wordSem_Error,s)) /\
-    (wordSem_evaluate (word_Install ptr len dptr dlen names,s) =
+         else (SOME wordSem_Error,s))`;
+   `(wordSem_evaluate (word_Install ptr len dptr dlen names,s) =
         match wordSem_cut_env names (wordSem_state_locals s) with NONE ->
             (SOME wordSem_Error,s)
         | SOME env ->
@@ -1338,27 +1358,7 @@ let wordSem_evaluate_def,wordSem_evaluate_ind = assume_definition_rec_clauses
                                   wordSem_Error,s)
                               | (SOME (wordSem_Continue _),s) -> (SOME
                                   wordSem_Error,s)
-                              | res -> res)))))))`;
-   `(wordSem_evaluate (word_Set v exp,s) =
-         if v = Handler \/ v = BitmapBase then (SOME wordSem_Error,s)
-         else match wordSem_word_exp s exp with NONE -> (SOME
-             wordSem_Error,s)
-         | SOME w -> (NONE,wordSem_set_store v w s)) /\
-    (wordSem_evaluate (word_Loop names c exit_names,s) =
-         match wordSem_cut_state (names,LN) s with NONE -> (SOME
-             wordSem_Error,s)
-         | SOME s ->
-             let (res,s1) = wordSem_fix_clock s (wordSem_evaluate (c,s)) in
-               if wordSem_cont_loop res then
-                 (if wordSem_state_clock s1 = 0 then (SOME
-                     wordSem_TimeOut,wordSem_flush_state T s1) else
-                     wordSem_evaluate (wordSem_STOP (word_Loop names c
-                     exit_names),wordSem_dec_clock s1))
-               else if res = SOME (wordSem_Break 0) then
-                 match wordSem_cut_state (exit_names,LN) s1 with NONE ->
-                     (SOME wordSem_Error,s1)
-                 | SOME s2 -> (NONE,s2)
-               else (wordSem_exit_loop res,s1))`];;
+                              | res -> res)))))))`];;
 
 (* We prove that the clock never increases and that termdep is constant. *)
 

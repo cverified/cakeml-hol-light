@@ -2,7 +2,7 @@
 (*  clos_to_bvl: ported from HOL4's
     compiler/backend/clos_to_bvlScript.sml
     A definition theory, with 45 definitions, 1 datatype and 24
-    theorems.  Needed by 16 files of the port.  *)
+    theorems.  Needed by 15 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -454,9 +454,9 @@ let force_thunk_code_def = new_definition
            0; bvl_Var 1]] (bvl_Var 1))):bvl_exp)`;;
 
 make_size "clos_exp";;
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2
-   is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2 is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 let clos_to_bvl_compile_exps_def,clos_to_bvl_compile_exps_ind =
   assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -500,15 +500,7 @@ let clos_to_bvl_compile_exps_def,clos_to_bvl_compile_exps_ind =
              | SOME loc ->
                  (bvl_Call (LENGTH c2 - 1) (SOME (loc + (num_stubs
                      max_app))) (APPEND c2 c1))],
-            aux2)) /\
-    (clos_to_bvl_compile_exps max_app [clos_Handle t x1 x2] aux =
-         let (c1,aux1) = clos_to_bvl_compile_exps max_app [x1] aux in
-         let (c2,aux2) = clos_to_bvl_compile_exps max_app [x2] aux1 in
-           ([bvl_Handle (HD c1) (HD c2)],aux2)) /\
-    (clos_to_bvl_compile_exps max_app [clos_Call t ticks dest xs] aux =
-         let (c1,aux1) = clos_to_bvl_compile_exps max_app xs aux in
-           ([bvl_Call ticks (SOME (dest + (num_stubs max_app)))
-               c1],aux1))`;
+            aux2))`;
    `clos_to_bvl_compile_exps max_app [clos_Fn t loc_opt vs_opt num_args x1] aux
     =
          let loc = (match loc_opt with NONE -> 0 | SOME n -> n) in
@@ -551,14 +543,22 @@ let clos_to_bvl_compile_exps_def,clos_to_bvl_compile_exps_ind =
              let (c3,aux3) = clos_to_bvl_compile_exps max_app [x1] aux2 in
              let c4 = build_recc_lets (MAP FST fns) vs (loc + (num_stubs
                  max_app)) fns_l (HD c3) in
-               ([c4],aux3)`];;
+               ([c4],aux3)`;
+   `(clos_to_bvl_compile_exps max_app [clos_Handle t x1 x2] aux =
+         let (c1,aux1) = clos_to_bvl_compile_exps max_app [x1] aux in
+         let (c2,aux2) = clos_to_bvl_compile_exps max_app [x2] aux1 in
+           ([bvl_Handle (HD c1) (HD c2)],aux2)) /\
+    (clos_to_bvl_compile_exps max_app [clos_Call t ticks dest xs] aux =
+         let (c1,aux1) = clos_to_bvl_compile_exps max_app xs aux in
+           ([bvl_Call ticks (SOME (dest + (num_stubs max_app)))
+               c1],aux1))`];;
 
 (* HOL4 clos_to_bvlScript.sml:495: ML code, not ported *)
 
 make_size "bvl_exp";;
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2
-   is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2 is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 let compile_exp_sing_def,compile_exp_sing_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(compile_exp_sing max_app (clos_Var t v) aux = (((bvl_Var
@@ -595,19 +595,7 @@ let compile_exp_sing_def,compile_exp_sing_ind = assume_definition_rec_clauses
              | SOME loc ->
                  (bvl_Call (LENGTH c2 - 1) (SOME (loc + (num_stubs
                      max_app))) (APPEND c2 [c1]))),
-            aux2)) /\
-    (compile_exp_sing max_app (clos_Handle t x1 x2) aux =
-         let (c1,aux1) = compile_exp_sing max_app x1 aux in
-         let (c2,aux2) = compile_exp_sing max_app x2 aux1 in
-           (bvl_Handle c1 c2,aux2)) /\
-    (compile_exp_sing max_app (clos_Call t ticks dest xs) aux =
-         let (c1,aux1) = compile_exp_list max_app xs aux in
-           (bvl_Call ticks (SOME (dest + (num_stubs max_app))) c1,aux1)) /\
-    (compile_exp_list max_app [] aux = ([],aux)) /\
-    (compile_exp_list max_app (CONS (x:clos_exp) xs) aux =
-         let (c1,aux1) = compile_exp_sing max_app x aux in
-         let (c2,aux2) = compile_exp_list max_app xs aux1 in
-           (CONS c1 c2,aux2))`;
+            aux2))`;
    `compile_exp_sing max_app (clos_Fn t loc_opt vs_opt num_args x1) aux =
          let loc = (match loc_opt with NONE -> 0 | SOME n -> n) in
          let vs = (match vs_opt with NONE -> [] | SOME vs -> vs) in
@@ -647,7 +635,19 @@ let compile_exp_sing_def,compile_exp_sing_ind = assume_definition_rec_clauses
              let (c3,aux3) = compile_exp_sing max_app x1 aux2 in
              let c4 = build_recc_lets (MAP FST fns) vs (loc + (num_stubs
                  max_app)) fns_l c3 in
-               (c4,aux3)`];;
+               (c4,aux3)`;
+   `(compile_exp_sing max_app (clos_Handle t x1 x2) aux =
+         let (c1,aux1) = compile_exp_sing max_app x1 aux in
+         let (c2,aux2) = compile_exp_sing max_app x2 aux1 in
+           (bvl_Handle c1 c2,aux2)) /\
+    (compile_exp_sing max_app (clos_Call t ticks dest xs) aux =
+         let (c1,aux1) = compile_exp_list max_app xs aux in
+           (bvl_Call ticks (SOME (dest + (num_stubs max_app))) c1,aux1)) /\
+    (compile_exp_list max_app [] aux = ([],aux)) /\
+    (compile_exp_list max_app (CONS (x:clos_exp) xs) aux =
+         let (c1,aux1) = compile_exp_sing max_app x aux in
+         let (c2,aux2) = compile_exp_list max_app xs aux1 in
+           (CONS c1 c2,aux2))`];;
 
 let compile_exp_sing_eq = prove
  (`(!n e l. clos_to_bvl_compile_exps n [e] l = (\(a,b). ([a],b))

@@ -2,7 +2,7 @@
 (*  clos_known: ported from HOL4's
     compiler/backend/clos_knownScript.sml
     A definition theory, with 29 definitions, 4 datatypes and 12
-    theorems.  Needed by 13 files of the port.  *)
+    theorems.  Needed by 14 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -37,9 +37,9 @@ let _ = do_list hide_constant ["Num"; "all"; "pmatch"];;
 
 (* This definition is written to short-circuit,
    i.e. exit as soon as possible. *)
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list,
-   which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list, which one
+   quotation cannot typecheck *)
 let get_size_sc_aux_def,get_size_sc_aux_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(get_size_sc_aux n [] = n) /\
@@ -63,24 +63,24 @@ let get_size_sc_aux_def,get_size_sc_aux_ind = assume_definition_rec_clauses
          let n = n - 1 in if n = 0 then 0 else get_size_sc_aux n xs) /\
     (get_size_sc_aux n [clos_Tick t x] = get_size_sc_aux n [x]) /\
     (get_size_sc_aux n [clos_Call t ticks dest xs] =
-         let n = n - 1 in if n = 0 then 0 else get_size_sc_aux n xs) /\
-    (get_size_sc_aux n [clos_App t loc_opt x1 xs] =
-         let n = n - 1 in if n = 0 then 0 else let n = get_size_sc_aux
-             n [x1] in if n = 0 then 0 else get_size_sc_aux n xs)`;
+         let n = n - 1 in if n = 0 then 0 else get_size_sc_aux n xs)`;
    `get_size_sc_aux n [clos_Fn t loc_opt ws_opt num_args x1] =
          let n = n - 1 in if n = 0 then 0 else get_size_sc_aux n [x1]`;
    `get_size_sc_aux n [clos_Letrec t loc_opt ws_opt fns x1] =
          let n = n - 1 in if n = 0 then 0 else let n = get_size_sc_aux
-             n (MAP SND fns) in if n = 0 then 0 else get_size_sc_aux n [x1]`];;
+             n (MAP SND fns) in if n = 0 then 0 else get_size_sc_aux n [x1]`;
+   `get_size_sc_aux n [clos_App t loc_opt x1 xs] =
+         let n = n - 1 in if n = 0 then 0 else let n = get_size_sc_aux
+             n [x1] in if n = 0 then 0 else get_size_sc_aux n xs`];;
 
 let get_size_sc_def = new_definition
   `get_size_sc limit' e =
      let n = get_size_sc_aux (limit' + 1) [e] in
        if n = 0 then NONE else SOME ((limit' + 1) - n)`;;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list,
-   which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list, which one
+   quotation cannot typecheck *)
 (* the termination relation that HOL4 gives, with
    the names that the port gives the constants *)
 (* HOL4 clos_knownScript.sml:99-102: the tactic that proves the termination *)
@@ -103,13 +103,13 @@ let get_size_aux_def,get_size_aux_ind = define_wf_clauses
     (get_size_aux [clos_Tick t x] =
          get_size_aux [x]) /\
     (get_size_aux [clos_Call t ticks dest xs] =
-         1 + get_size_aux xs) /\
-    (get_size_aux [clos_App t loc_opt x1 xs] =
-         1 + get_size_aux [x1] + get_size_aux xs)`;
+         1 + get_size_aux xs)`;
    `get_size_aux [clos_Fn t loc_opt ws_opt num_args x1] =
          1 + get_size_aux [x1]`;
    `get_size_aux [clos_Letrec t loc_opt ws_opt fns x1] =
-         1 + get_size_aux (MAP SND fns) + get_size_aux [x1]`];;
+         1 + get_size_aux (MAP SND fns) + get_size_aux [x1]`;
+   `get_size_aux [clos_App t loc_opt x1 xs] =
+         1 + get_size_aux [x1] + get_size_aux xs`];;
 
 (* HOL4 clos_knownScript.sml:104: ML code, not ported *)
 
@@ -125,9 +125,9 @@ let get_size_sc_SOME = prove
   = n`,
   CHEAT_TAC);;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2
-   is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2 is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 let clos_known_free_def,clos_known_free_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(clos_known_free [] = ([],db_vars_Empty)) /\
@@ -160,15 +160,7 @@ let clos_known_free_def,clos_known_free_ind = assume_definition_rec_clauses
     (clos_known_free [clos_App t loc_opt x1 xs2] =
          let (c1,l1) = clos_known_free [x1] in
          let (c2,l2) = clos_known_free xs2 in
-           ([clos_App t loc_opt (HD c1) c2],mk_Union l1 l2)) /\
-    (clos_known_free [clos_Handle t x1 x2] =
-         let (c1,l1) = clos_known_free [x1] in
-         let (c2,l2) = clos_known_free [x2] in
-           ([clos_Handle t (HD c1) (HD c2)],mk_Union l1 (db_vars_Shift
-               1 l2))) /\
-    (clos_known_free [clos_Call t ticks dest xs] =
-         let (c1,l1) = clos_known_free xs in
-           ([clos_Call t ticks dest c1],l1))`;
+           ([clos_App t loc_opt (HD c1) c2],mk_Union l1 l2))`;
    `clos_known_free [clos_Fn t loc _ num_args x1] =
          let (c1,l1) = clos_known_free [x1] in
          let l2 = db_vars_Shift num_args l1 in
@@ -182,7 +174,15 @@ let clos_known_free_def,clos_known_free_ind = assume_definition_rec_clauses
          let l1 = list_mk_Union (MAP SND res) in
          let (c2,l2) = clos_known_free [x1] in
            ([clos_Letrec t loc (SOME (vars_to_list l1)) c1 (HD c2)],
-            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`];;
+            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`;
+   `(clos_known_free [clos_Handle t x1 x2] =
+         let (c1,l1) = clos_known_free [x1] in
+         let (c2,l2) = clos_known_free [x2] in
+           ([clos_Handle t (HD c1) (HD c2)],mk_Union l1 (db_vars_Shift
+               1 l2))) /\
+    (clos_known_free [clos_Call t ticks dest xs] =
+         let (c1,l1) = clos_known_free xs in
+           ([clos_Call t ticks dest c1],l1))`];;
 
 (* HOL4 clos_knownScript.sml:175-220: code that the source has in a comment *)
 
@@ -190,8 +190,8 @@ let clos_known_closed_def = new_definition
   `clos_known_closed x = (\t. t = LN) (db_to_set (SND (clos_known_free
   [x])))`;;
 
-(* the clauses in three quotations: t is tra, mlstring and (mlstring list);
-   xs is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: t is tra, mlstring and (mlstring list); xs is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 (* the termination relation is not in the HOL4 source; this one is
    what the port found for it *)
 let contains_closures_def,contains_closures_ind = define_wf_clauses
@@ -211,11 +211,11 @@ let contains_closures_def,contains_closures_ind = define_wf_clauses
          if contains_closures [x1] then T else contains_closures [x2]) /\
     (contains_closures [clos_Op t op xs] = contains_closures xs) /\
     (contains_closures [clos_Tick t x] = contains_closures [x]) /\
-    (contains_closures [clos_Call t ticks dest xs] = contains_closures xs) /\
-    (contains_closures [clos_App t loc_opt x1 xs] =
-         if contains_closures [x1] then T else contains_closures xs)`;
+    (contains_closures [clos_Call t ticks dest xs] = contains_closures xs)`;
    `contains_closures [clos_Fn t loc_opt ws_opt num_args x1] = T`;
-   `contains_closures [clos_Letrec t loc_opt ws_opt fns x1] = T`];;
+   `contains_closures [clos_Letrec t loc_opt ws_opt fns x1] = T`;
+   `contains_closures [clos_App t loc_opt x1 xs] =
+         if contains_closures [x1] then T else contains_closures xs`];;
 
 (* -----------------------------------------------------------------
 

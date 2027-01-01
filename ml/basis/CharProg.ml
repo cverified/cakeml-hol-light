@@ -2,8 +2,7 @@
 (*  CharProg: ported from HOL4's
     basis/CharProgScript.sml
     A definition theory, with 2 definitions and 2 theorems.  Needed
-    by TextIOProg.ml, Word64Prog.ml, basis_ffi.ml,
-    candle_kernelProg.ml and ml_hol_kernel_funsProg.ml.  *)
+    by 8 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -12,6 +11,7 @@
 
 needs "basis/RatProg.ml";;
 needs "lib/regexp_compiler.ml";;
+needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "CharProg"
@@ -74,6 +74,12 @@ let some_char_side_thm = prove
    the source; this is its definition *)
 let some_chars_vector_refs_def = new_definition
   `some_chars_vector_refs = []`;;
+
+(* isspace_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let isspace_v_def = new_specification ["isspace_v"] (prove
+ (`?(isspace_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

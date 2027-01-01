@@ -51,23 +51,27 @@ let dec_ok_fix_res = prove
  (`dec_ok d ==> (!ns. fix_res ns (d ns) = d ns)`,
   CHEAT_TAC);;
 
+(* HOL4 num_tree_enc_decScript.sml:38-51: this definition as HOL4 prints it *)
 let num_tree_dec'_def = new_definition
-  `num_tree_dec' c ns =
-     if c = 0 then ([],ns) else match ns with [] -> ([],ns)
-        | [t] -> ([],ns)
-        | (CONS t (CONS l ns)) ->
-             let (ts1,ns1) = fix_res ns (num_tree_dec' l ns) in
-             let (ts2,ns2) = fix_res ns1 (num_tree_dec' (c - 1) ns1) in
-               (CONS (Tree t ts1) ts2,ns2)`;;
+  `num_tree_dec' (c:num) (ns:num list) = (if c = 0 then ([],ns) else (match
+  ns with [] -> ([],ns) | (CONS t v1) -> (match v1 with [] -> ([],ns) |
+  (CONS v2 v3) -> (let ((ts1:num_tree list),(ns1:num list)) = num_tree_dec'
+  v2 v3 in (let ((ts2:num_tree list),(ns2:num list)) = num_tree_dec' (c - 1)
+  ns1 in (CONS (Tree t ts1) ts2,ns2))))))`;;
 
 let dec_ok_num_tree_dec' = prove
  (`!l. dec_ok (num_tree_dec' l)`,
   CHEAT_TAC);;
 
-(* [allow_rebind] *)
-let num_tree_enc_dec_num_tree_dec'_def =
-  SIMP_RULE [MATCH_MP dec_ok_fix_res (SPEC_ALL dec_ok_num_tree_dec')]
-  num_tree_dec'_def;;
+(* HOL4 num_tree_enc_decScript.sml:65-66: HOL4 computes this statement *)
+(* num_tree_dec'_def[allow_rebind] *)
+let num_tree_enc_dec_num_tree_dec'_def = prove
+ (`num_tree_dec' (c:num) (ns:num list) = (if c = 0 then ([],ns) else (match
+  ns with [] -> ([],ns) | (CONS t v1) -> (match v1 with [] -> ([],ns) | (CONS
+  v2 v3) -> (let ((ts1:num_tree list),(ns1:num list)) = num_tree_dec' v2 v3
+  in (let ((ts2:num_tree list),(ns2:num list)) = num_tree_dec' (c - 1) ns1 in
+  (CONS (Tree t ts1) ts2,ns2))))))`,
+  CHEAT_TAC);;
 
 (* HOL4 num_tree_enc_decScript.sml:68-69: HOL4 computes this statement *)
 (* [allow_rebind] *)

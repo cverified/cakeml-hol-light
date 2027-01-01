@@ -2,7 +2,7 @@
 (*  StringProg: ported from HOL4's
     basis/StringProgScript.sml
     A definition theory, with no definitions and 6 theorems.  Needed
-    by mlbasicsProg.ml.  *)
+    by candle_kernel_perms.ml and mlbasicsProg.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -11,6 +11,8 @@
 
 needs "basis/VectorProg.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "lib/ternaryComparisons.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -187,6 +189,20 @@ let isSubstring_aux_side_thm = prove
 
 (* HOL4 StringProgScript.sml:186-188: ML code, not ported *)
 
+(* collate_aux_side, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let StringProg_collate_aux_side_def = new_specification
+  ["StringProg_collate_aux_side"] (prove
+ (`?(collate_aux_side':
+  (char->char->ordering)->mlstring->mlstring->ordering->num->num->bool).
+  !(a0:char->char->ordering) (a1:mlstring) (a2:mlstring) (a3:ordering)
+  (a4:num) (a5:num). collate_aux_side' a0 a1 a2 a3 a4 a5 <=> (!(x1_n_:num).
+  a5 = SUC x1_n_ ==> (a4 < strlen a2 /\ a4 < strlen a1) /\ (a0 (strsub a1 a4)
+  (strsub a2 a4) = EQUAL ==> (T /\ collate_aux_side' a0 a1 a2 a3 (a4 + 1)
+  (SUC x1_n_ - 1)) /\ 1 <= SUC x1_n_) /\ (~(a0 (strsub a1 a4) (strsub a2 a4)
+  = EQUAL) ==> a4 < strlen a2 /\ a4 < strlen a1))`,
+  CHEAT_TAC));;
+
 (* collate_aux_side_thm[local] *)
 let StringProg_collate_aux_side_thm = prove
  (`!f s1 s2 ord n len. (n + len =
@@ -200,6 +216,36 @@ let StringProg_collate_aux_side_thm = prove
 (* HOL4 StringProgScript.sml:203-208: ML code, not ported *)
 
 (* HOL4 StringProgScript.sml:210-211: ML code, not ported *)
+
+(* strcat_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let strcat_v_def = new_specification ["strcat_v"] (prove
+ (`?(strcat_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* compare_1_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let compare_1_v_def = new_specification ["compare_1_v"] (prove
+ (`?(compare_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* char_escape_seq_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let char_escape_seq_v_def = new_specification ["char_escape_seq_v"] (prove
+ (`?(char_escape_seq_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* char_escaped_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let char_escaped_v_def = new_specification ["char_escaped_v"] (prove
+ (`?(char_escaped_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* escape_str_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let escape_str_v_def = new_specification ["escape_str_v"] (prove
+ (`?(escape_str_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

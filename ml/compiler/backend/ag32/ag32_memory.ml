@@ -352,7 +352,7 @@ let ag32_ffi_copy_code_def = new_definition
    termination *)
 let ag32_ffi_copy_def,ag32_ffi_copy_ind = define_guess
   `ag32_ffi_copy s0 =
-   (let s = dfn'JumpIfZero (fSnd,ag32_Reg (n2w 2),ag32_Imm (n2w 0),ag32_Reg
+   let s = dfn'JumpIfZero (fSnd,ag32_Reg (n2w 2),ag32_Imm (n2w 0),ag32_Reg
      (n2w 1)) s0 in
    if (ag32_state_R s0 (n2w 1) = (n2w 0)) then s else let s =
      dfn'LoadMEMByte ((n2w 8),ag32_Reg (n2w 3)) s in
@@ -362,7 +362,7 @@ let ag32_ffi_copy_def,ag32_ffi_copy_ind = define_guess
    let s0 = dfn'Normal (fDec,(n2w 1),ag32_Reg (n2w 1),ag32_Imm (n2w 1)) s in
    let s = dfn'JumpIfZero (fSnd,ag32_Imm ((n2w 4) * --(n2w 6)),ag32_Imm (n2w
      0),ag32_Imm (n2w 0)) s0 in
-   ag32_ffi_copy s)`;;
+   ag32_ffi_copy s`;;
 
 let ag32_ffi_copy_thm = prove
  (`!s written.
@@ -573,8 +573,8 @@ let ag32_ffi_get_arg_length_setup_thm = prove
 let ag32_ffi_get_arg_length_loop1_def,ag32_ffi_get_arg_length_loop1_ind =
   define_guess
   `ag32_ffi_get_arg_length_loop1 s =
-     (if (!n. ~(ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) = (n2w
-       0))) then s else let s = dfn'LoadMEMByte ((n2w 8),ag32_Reg (n2w 5)) s in
+     if (!n. ~(ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) = (n2w 0)))
+       then s else let s = dfn'LoadMEMByte ((n2w 8),ag32_Reg (n2w 5)) s in
      let s = dfn'Normal (fInc,(n2w 5),ag32_Reg (n2w 5),ag32_Imm (n2w 1)) s
        in
      let s0 = dfn'Normal (fInc,(n2w 4),ag32_Reg (n2w 4),ag32_Imm (n2w 1)) s
@@ -582,11 +582,11 @@ let ag32_ffi_get_arg_length_loop1_def,ag32_ffi_get_arg_length_loop1_ind =
      let s = dfn'JumpIfNotZero (fSnd,ag32_Imm ((n2w 4) * --(n2w 3)),ag32_Imm
        (n2w 0),ag32_Reg (n2w 8)) s0 in
      if (ag32_state_R s0 (n2w 8) = (n2w 0)) then s else
-       ag32_ffi_get_arg_length_loop1 s)`;;
+       ag32_ffi_get_arg_length_loop1 s`;;
 
 let ag32_ffi_get_arg_length_loop1_thm = prove
  (`ag32_ffi_get_arg_length_loop1 s =
-   (match OLEAST (\n. ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) =
+   match OLEAST (\n. ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) =
      (n2w 0)) with
      NONE -> s
    | SOME n -> ag32_state_R_fupd (K (((n2w 8) =+ (n2w 0))
@@ -594,7 +594,7 @@ let ag32_ffi_get_arg_length_loop1_thm = prove
                     (((n2w 5) =+ (ag32_state_R s (n2w 5) + n2w (n + 1)))
                       (ag32_state_R s))))) (ag32_state_PC_fupd (K
                       (ag32_state_PC s + n2w (4 * 4)))
-     s))`,
+     s)`,
   CHEAT_TAC);;
 
 (* the termination relation that HOL4 gives is
@@ -606,7 +606,7 @@ let ag32_ffi_get_arg_length_loop1_thm = prove
 let ag32_ffi_get_arg_length_loop_def,ag32_ffi_get_arg_length_loop_ind =
   define_guess
   `ag32_ffi_get_arg_length_loop s0 =
-   (let s = dfn'JumpIfZero (fSnd,ag32_Reg (n2w 7),ag32_Imm (n2w 0),ag32_Reg
+   let s = dfn'JumpIfZero (fSnd,ag32_Reg (n2w 7),ag32_Imm (n2w 0),ag32_Reg
      (n2w 6)) s0 in
    if (ag32_state_R s0 (n2w 6) = (n2w 0)) then s else let s = dfn'Normal
      (fSnd,(n2w 4),ag32_Reg (n2w 4),ag32_Imm (n2w 0)) s in
@@ -614,7 +614,7 @@ let ag32_ffi_get_arg_length_loop_def,ag32_ffi_get_arg_length_loop_ind =
    let s = dfn'Normal (fDec,(n2w 6),ag32_Reg (n2w 6),ag32_Imm (n2w 1)) s in
    let s = dfn'JumpIfZero (fSnd,ag32_Imm ((n2w 4) * --(n2w 7)),ag32_Imm (n2w
      0),ag32_Imm (n2w 0)) s in
-   ag32_ffi_get_arg_length_loop s)`;;
+   ag32_ffi_get_arg_length_loop s`;;
 
 (* the termination relation that HOL4 gives is
      MEASURE (\(m,a,acc). minimal n. m (a + n2w n) = (n2w 0))
@@ -781,25 +781,25 @@ let ag32_ffi_get_arg_setup_thm = prove
    termination *)
 let ag32_ffi_get_arg_find1_def,ag32_ffi_get_arg_find1_ind = define_guess
   `ag32_ffi_get_arg_find1 s =
-     (if (!n. ~(ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) = (n2w
-       0))) then s else let s = dfn'LoadMEMByte ((n2w 8),ag32_Reg (n2w 5)) s in
+     if (!n. ~(ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) = (n2w 0)))
+       then s else let s = dfn'LoadMEMByte ((n2w 8),ag32_Reg (n2w 5)) s in
      let s0 = dfn'Normal (fInc,(n2w 5),ag32_Reg (n2w 5),ag32_Imm (n2w 1)) s
        in
      let s = dfn'JumpIfNotZero (fSnd,ag32_Imm ((n2w 4) * --(n2w 2)),ag32_Imm
        (n2w 0),ag32_Reg (n2w 8)) s0 in
      if (ag32_state_R s0 (n2w 8) = (n2w 0)) then s else
-       ag32_ffi_get_arg_find1 s)`;;
+       ag32_ffi_get_arg_find1 s`;;
 
 let ag32_ffi_get_arg_find1_thm = prove
  (`ag32_ffi_get_arg_find1 s =
-   (match OLEAST (\n. ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) =
+   match OLEAST (\n. ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) =
      (n2w 0)) with
      NONE -> s
    | SOME n -> ag32_state_R_fupd (K (((n2w 8) =+ (n2w 0))
                     (((n2w 5) =+ (ag32_state_R s (n2w 5) + n2w (n + 1)))
                       (ag32_state_R s)))) (ag32_state_PC_fupd (K (ag32_state_PC
                       s + n2w (4 * 3)))
-     s))`,
+     s)`,
   CHEAT_TAC);;
 
 (* the termination relation that HOL4 gives is
@@ -810,14 +810,14 @@ let ag32_ffi_get_arg_find1_thm = prove
    termination *)
 let ag32_ffi_get_arg_find_def,ag32_ffi_get_arg_find_ind = define_guess
   `ag32_ffi_get_arg_find s0 =
-   (let s = dfn'JumpIfZero (fSnd,ag32_Imm ((n2w 4) * (n2w 6)),ag32_Imm (n2w
+   let s = dfn'JumpIfZero (fSnd,ag32_Imm ((n2w 4) * (n2w 6)),ag32_Imm (n2w
      0),ag32_Reg (n2w 6)) s0 in
    if (ag32_state_R s0 (n2w 6) = (n2w 0)) then s else let s =
      ag32_ffi_get_arg_find1 s in
    let s = dfn'Normal (fDec,(n2w 6),ag32_Reg (n2w 6),ag32_Imm (n2w 1)) s in
    let s = dfn'JumpIfZero (fSnd,ag32_Imm ((n2w 4) * --(n2w 5)),ag32_Imm (n2w
      0),ag32_Imm (n2w 0)) s in
-   ag32_ffi_get_arg_find s)`;;
+   ag32_ffi_get_arg_find s`;;
 
 let ag32_ffi_get_arg_find_thm = prove
  (`(ag32_state_R s (n2w 6) = n2w (index)) /\ index <= cline_size /\
@@ -842,7 +842,7 @@ let ag32_ffi_get_arg_find_thm = prove
    termination *)
 let ag32_ffi_get_arg_store_def,ag32_ffi_get_arg_store_ind = define_guess
   `ag32_ffi_get_arg_store s =
-   (if ~(?n. (ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) = (n2w 0))
+   if ~(?n. (ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) = (n2w 0))
      /\ (!i. i <= n ==> ~(ag32_state_R s (n2w 3) = ag32_state_R s (n2w 5) + n2w
      i))) then s else let s0 = dfn'LoadMEMByte ((n2w 8),ag32_Reg (n2w 5)) s in
    let s = dfn'JumpIfZero (fSnd,ag32_Imm ((n2w 4) * (n2w 5)),ag32_Imm (n2w
@@ -853,7 +853,7 @@ let ag32_ffi_get_arg_store_def,ag32_ffi_get_arg_store_ind = define_guess
    let s = dfn'Normal (fInc,(n2w 5),ag32_Reg (n2w 5),ag32_Imm (n2w 1)) s in
    let s = dfn'JumpIfZero (fSnd,ag32_Imm ((n2w 4) * --(n2w 5)),ag32_Imm (n2w
      0),ag32_Imm (n2w 0)) s in
-   ag32_ffi_get_arg_store s)`;;
+   ag32_ffi_get_arg_store s`;;
 
 let ag32_ffi_get_arg_store_thm = prove
  (`((OLEAST (\n. ag32_state_MEM s (ag32_state_R s (n2w 5) + n2w n) = (n2w 0)))
@@ -1192,7 +1192,7 @@ let ag32_ffi_read_check_length_thm = prove
 
 let ag32_ffi_read_num_written_def = new_definition
   `ag32_ffi_read_num_written s =
-    (let s = dfn'StoreMEMByte (ag32_Imm (n2w 0),ag32_Reg (n2w 3)) s in
+    let s = dfn'StoreMEMByte (ag32_Imm (n2w 0),ag32_Reg (n2w 3)) s in
     let s = dfn'Normal (fInc,(n2w 3),ag32_Reg (n2w 3),ag32_Imm (n2w 1)) s in
     let s0 = dfn'LoadConstant ((n2w 8),F,n2w (output_buffer_size + 1)) s in
     let s = dfn'JumpIfZero (fLess,ag32_Imm (n2w 8),ag32_Reg (n2w 8),ag32_Reg
@@ -1215,7 +1215,7 @@ let ag32_ffi_read_num_written_def = new_definition
     let s = dfn'Normal (fAdd,(n2w 3),ag32_Reg (n2w 2),ag32_Reg (n2w 5)) s in
     let s = dfn'Normal (fAdd,(n2w 5),ag32_Reg (n2w 4),ag32_Imm (n2w 2)) s in
     let s = dfn'LoadConstant ((n2w 2),F,(n2w 4) * (n2w 8)) s in
-    s)`;;
+    s`;;
 
 let ag32_ffi_read_num_written_thm = prove
  (`bytes_in_memory (ag32_state_R s (n2w 3)) (CONS n1 (CONS n0 (CONS pad1 (CONS
@@ -1244,7 +1244,7 @@ let ag32_ffi_read_num_written_thm = prove
 
 let ag32_ffi_read_def = new_definition
   `ag32_ffi_read s =
-   (let s = ag32_ffi_read_set_id s in
+   let s = ag32_ffi_read_set_id s in
    let s = ag32_ffi_read_check_conf s in
    let s0 = ag32_ffi_read_load_lengths s in
    let s = ag32_ffi_read_check_length s0 in
@@ -1254,7 +1254,7 @@ let ag32_ffi_read_def = new_definition
        let s = ag32_ffi_read_num_written s in
        let s = ag32_ffi_copy s in s
      else dfn'StoreMEMByte (ag32_Imm (n2w 1),ag32_Reg (n2w 3)) s) in
-     ag32_ffi_return s)`;;
+     ag32_ffi_return s`;;
 
 (* write
    PC is ffi_code_start_offset + ag32_ffi_write_entrypoint
@@ -1751,7 +1751,7 @@ let ag32_ffi_write_write_header_R = prove
 
 let ag32_ffi_write_num_written_def = new_definition
   `ag32_ffi_write_num_written s =
-   (let s = dfn'Normal (fInc,(n2w 3),ag32_Reg (n2w 3),ag32_Imm (n2w 1)) s in
+   let s = dfn'Normal (fInc,(n2w 3),ag32_Reg (n2w 3),ag32_Imm (n2w 1)) s in
    let s0 = dfn'LoadConstant ((n2w 8),F,n2w output_buffer_size) s in
    let s = dfn'JumpIfZero (fLess,ag32_Imm (n2w 8),ag32_Reg (n2w 8),ag32_Reg
      (n2w 1)) s0 in
@@ -1765,7 +1765,7 @@ let ag32_ffi_write_num_written_def = new_definition
    let s = dfn'Normal (fAdd,(n2w 3),ag32_Reg (n2w 3),ag32_Imm (n2w 2)) s in
    let s = dfn'Normal (fAdd,(n2w 3),ag32_Reg (n2w 3),ag32_Reg (n2w 7)) s in
    let s = dfn'LoadConstant ((n2w 2),F,(n2w 4) * (n2w 9)) s in
-   s)`;;
+   s`;;
 
 let ag32_ffi_write_num_written_thm = prove
  (`bytes_in_memory (ag32_state_R s (n2w 3)) (CONS (n2w 0) (CONS n0 (CONS off1
@@ -1788,7 +1788,7 @@ let ag32_ffi_write_num_written_thm = prove
 
 let ag32_ffi_write_def = new_definition
   `ag32_ffi_write s =
-   (let s = ag32_ffi_write_set_id s in
+   let s = ag32_ffi_write_set_id s in
    let s = ag32_ffi_write_check_conf s in
    let s0 = ag32_ffi_write_load_noff s in
    let s = ag32_ffi_write_check_lengths s0 in
@@ -1800,7 +1800,7 @@ let ag32_ffi_write_def = new_definition
                ag32_ffi_copy s
      else let s = dfn'StoreMEMByte (ag32_Imm (n2w 1),ag32_Reg (n2w 3)) s in
                dfn'StoreMEMByte (ag32_Imm (n2w 1),ag32_Reg (n2w 5)) s) in
-                 ag32_ffi_return s)`;;
+                 ag32_ffi_return s`;;
 
 (* returns error code 1 after writing the appropriate ffi *)
 let ag32_ffi_fail_def = new_definition
@@ -1938,8 +1938,10 @@ let ag32_ffi_jumps_def = new_definition
   ffi_names') (REVERSE ffi_names'))) ccache_jump_ag32_code)
   halt_jump_ag32_code`;;
 
-(* HOL4 ag32_memoryScript.sml:3588-3593: a theorem that HOL4 states as the
-   value of an ML expression: LENGTH_ag32_ffi_jumps *)
+(* HOL4 ag32_memoryScript.sml:3588-3593: HOL4 computes this statement *)
+let LENGTH_ag32_ffi_jumps = prove
+ (`LENGTH (ag32_ffi_jumps (nms:mlstring list)) = LENGTH nms * 4 + 4 + 4`,
+  CHEAT_TAC);;
 
 let ag32_ffi_code_def = new_definition
   `ag32_ffi_code =
@@ -2033,16 +2035,16 @@ let startup_asm_code_def = new_definition
       asm_Inst (asm_Const 2 (n2w heap_start_offset));
       asm_Inst (asm_Const 4 (n2w (code_start_offset num_ffis)));
       asm_Inst (asm_Const 1 code_length);
-      asm_Inst (asm_Arith (asm_Binop asm_Add 4 4 (ag32_Reg 1)));
+      asm_Inst (asm_Arith (asm_Binop asm_Add 4 4 (asm_Reg 1)));
       asm_Inst (asm_Mem asm_Store 4 (Addr 2 ((n2w 0) * bytes_in_word)));
       asm_Inst (asm_Mem asm_Store 4 (Addr 2 ((n2w 3) * bytes_in_word)));
       asm_Inst (asm_Mem asm_Store 4 (Addr 2 ((n2w 4) * bytes_in_word)));
       asm_Inst (asm_Const 1 bitmaps_length);
-      asm_Inst (asm_Arith (asm_Binop asm_Add 4 1 (ag32_Reg 4)));
+      asm_Inst (asm_Arith (asm_Binop asm_Add 4 1 (asm_Reg 4)));
       asm_Inst (asm_Mem asm_Store 4 (Addr 2 ((n2w 1) * bytes_in_word)));
       asm_Inst (asm_Mem asm_Store 4 (Addr 2 ((n2w 2) * bytes_in_word)));
       asm_Inst (asm_Const 1 (n2w heap_size));
-      asm_Inst (asm_Arith (asm_Binop asm_Add 4 2 (ag32_Reg 1)));
+      asm_Inst (asm_Arith (asm_Binop asm_Add 4 2 (asm_Reg 1)));
       asm_Inst (asm_Const 1 (n2w (code_start_offset num_ffis)));
       asm_JumpReg 1]`;;
 

@@ -742,7 +742,7 @@ let commas_def,commas_ind = define_wf
 
 (* The clos_to_display ns function uses the same approach to de bruijn
    indices as the pat_to_display function *)
-(* the clauses in two quotations: es is ((num # exp) list), (_)list and
+(* the clauses in 4 quotations: es is ((num # exp) list), (_)list and
    (_#_)list; name_hint is mlstring and (mlstring list); xs is (exp list) and
    (_)list, which one quotation cannot typecheck *)
 let clos_to_display_def,clos_to_display_ind = assume_definition_rec_clauses
@@ -790,8 +790,20 @@ let clos_to_display_def,clos_to_display_ind = assume_definition_rec_clauses
                   ((\f xs. display_Tuple (MAP f xs)) num_to_display) n2;
              (\f xs. display_Tuple (MAP f xs)) string_imp (num_to_varn_list
                  h vn);
-             clos_to_display ns h x]) /\
-    (clos_to_display ns h (clos_Op t op xs) =
+             clos_to_display ns h x])`;
+   `clos_to_display ns h (clos_Letrec name_hint n1 n2 es e) =
+        display_Item (SOME backend_common_None) (add_name_hint (implode
+            "letrec") (pres_commas name_hint))
+            [(\f opt. match opt with NONE -> empty_item (implode "none")
+              | SOME opt' -> display_Item NONE (implode "some") [f opt'])
+                  num_to_display n1;
+             (\f opt. match opt with NONE -> empty_item (implode "none")
+              | SOME opt' -> display_Item NONE (implode "some") [f opt'])
+                  ((\f xs. display_Tuple (MAP f xs)) num_to_display) n2;
+             display_Tuple (clos_to_display_letrecs ns h (LENGTH es - 1)
+                 (LENGTH es) es);
+             clos_to_display ns h e]`;
+   `(clos_to_display ns h (clos_Op t op xs) =
         display_Item (SOME t) (implode "op") (CONS (clos_op_to_display LN
             op)
             (clos_to_display_list ns h xs))) /\
@@ -804,24 +816,12 @@ let clos_to_display_def,clos_to_display_ind = assume_definition_rec_clauses
               display_String (implode "<-"); clos_to_display ns h x])
               (clos_to_display_lets ns h (i - 1) xs)) /\
     (clos_to_display_letrecs ns h i len [] = [])`;
-   `(clos_to_display ns h (clos_Letrec name_hint n1 n2 es e) =
-        display_Item (SOME backend_common_None) (add_name_hint (implode
-            "letrec") (pres_commas name_hint))
-            [(\f opt. match opt with NONE -> empty_item (implode "none")
-              | SOME opt' -> display_Item NONE (implode "some") [f opt'])
-                  num_to_display n1;
-             (\f opt. match opt with NONE -> empty_item (implode "none")
-              | SOME opt' -> display_Item NONE (implode "some") [f opt'])
-                  ((\f xs. display_Tuple (MAP f xs)) num_to_display) n2;
-             display_Tuple (clos_to_display_letrecs ns h (LENGTH es - 1)
-                 (LENGTH es) es);
-             clos_to_display ns h e]) /\
-    (clos_to_display_letrecs ns h i len (CONS (vn,e) es) =
+   `clos_to_display_letrecs ns h i len (CONS (vn,e) es) =
         CONS (display_Tuple [display_num_as_varn (h + i);
             (\f xs. display_Tuple (MAP f xs)) string_imp (num_to_varn_list
                 ((h + len) - 1) vn);
             clos_to_display ns (h + len + vn) e])
-                (clos_to_display_letrecs ns h (i - 1) len es))`];;
+                (clos_to_display_letrecs ns h (i - 1) len es)`];;
 
 let clos_fun_to_display_def = new_definition
   `clos_fun_to_display names (n,argc,body) =
@@ -946,7 +946,15 @@ let bvi_to_display_def,bvi_to_display_ind = assume_definition_rec_clauses
                               (bvi_to_display_list ns h xs))) /\
     (bvi_to_display ns h (bvi_Return xs) =
         display_Item NONE (implode "return") (bvi_to_display_list ns h
-            xs)) /\
+            xs))`;
+   `(bvi_to_display ns h (bvi_LetCall rets ticks dest xs y) =
+        separate_lines (implode "letcall")
+            [display_Item NONE (implode "call")
+               (CONS (display_String (attach_name ns (SOME dest)))
+                   (bvi_to_display_list ns h xs));
+             display_Tuple (REVERSE (list_of_seq (\i. display_num_as_varn
+                 (h + i)) rets));
+             bvi_to_display ns (h + rets) y]) /\
     (bvi_to_display_list ns h [] = []) /\
     (bvi_to_display_list ns h (CONS x xs) = CONS (bvi_to_display ns h x)
     (bvi_to_display_list ns h xs)) /\
@@ -954,15 +962,7 @@ let bvi_to_display_def,bvi_to_display_ind = assume_definition_rec_clauses
     (bvi_to_display_lets ns h i (CONS x xs) =
         CONS (display_Tuple [display_num_as_varn (h + i);
             display_String (implode "<-"); bvi_to_display ns h x])
-            (bvi_to_display_lets ns h (i - 1) xs))`;
-   `bvi_to_display ns h (bvi_LetCall rets ticks dest xs y) =
-        separate_lines (implode "letcall")
-            [display_Item NONE (implode "call")
-               (CONS (display_String (attach_name ns (SOME dest)))
-                   (bvi_to_display_list ns h xs));
-             display_Tuple (REVERSE (list_of_seq (\i. display_num_as_varn
-                 (h + i)) rets));
-             bvi_to_display ns (h + rets) y]`];;
+            (bvi_to_display_lets ns h (i - 1) xs))`];;
 
 let bvi_fun_to_display_def = new_definition
   `bvi_fun_to_display names (n,argc,body) =
@@ -1280,8 +1280,17 @@ let stack_prog_to_display_def,stack_prog_to_display_ind =
     (stack_prog_to_display (SUC k) ns (stack_Seq x y) =
          (let xs = append (misc_Append (stack_seqs x) (stack_seqs y)) in
             separate_lines (implode "seq") (stack_prog_to_display_list
-                k ns xs))) /\
-    (stack_prog_to_display (SUC k) ns (stack_JumpLower n1 n2 n3) =
+                k ns xs)))`;
+   `stack_prog_to_display (SUC k) ns (stack_If c n to x y) = display_Item NONE
+    (implode "if")
+         [display_Tuple [asm_cmp_to_display c; num_to_display n;
+             asm_reg_imm_to_display to];
+          stack_prog_to_display k ns x;
+          stack_prog_to_display k ns y]`;
+   `stack_prog_to_display (SUC k) ns (stack_Loop x) = display_Item NONE
+    (implode "loop")
+         [stack_prog_to_display k ns x]`;
+   `(stack_prog_to_display (SUC k) ns (stack_JumpLower n1 n2 n3) =
       item_with_nums (implode "jump_lower") [n1; n2; n3]) /\
     (stack_prog_to_display (SUC k) ns (stack_Alloc n) = item_with_num
     (implode "alloc") n) /\
@@ -1347,20 +1356,11 @@ let stack_prog_to_display_def,stack_prog_to_display_ind =
                              (implode "]")])]) /\
     (stack_prog_to_display (SUC k) ns (stack_Halt n) = item_with_num
     (implode "halt") n) /\
-    (stack_prog_to_display_list k ns [] = [])`;
-   `stack_prog_to_display (SUC k) ns (stack_If c n to x y) = display_Item NONE
-    (implode "if")
-         [display_Tuple [asm_cmp_to_display c; num_to_display n;
-             asm_reg_imm_to_display to];
-          stack_prog_to_display k ns x;
-          stack_prog_to_display k ns y]`;
-   `stack_prog_to_display (SUC k) ns (stack_Loop x) = display_Item NONE
-    (implode "loop")
-         [stack_prog_to_display k ns x]`;
-   `stack_prog_to_display_list k ns (CONS x xs) =
+    (stack_prog_to_display_list k ns [] = []) /\
+    (stack_prog_to_display_list k ns (CONS x xs) =
         match k with 0 -> []
         | SUC k -> CONS (stack_prog_to_display k ns x)
-            (stack_prog_to_display_list k ns xs)`];;
+            (stack_prog_to_display_list k ns xs))`];;
 
 let stack_fun_to_display_def = new_definition
   `stack_fun_to_display names (n,body) =
@@ -1465,12 +1465,12 @@ let num_sets_to_display_def = new_definition
      display_Tuple [num_set_to_display l;
             num_set_to_display r]`;;
 
-(* the clauses in 6 quotations: a is ((num list # cutsets # wordLang$prog #
+(* the clauses in 7 quotations: a is ((num list # cutsets # wordLang$prog #
    num # num) option) and num; b is (num option), binop and num; c is (num
    list) and num; d is ((num # wordLang$prog # num # num) option) and num;
    mvs is ((num # num) list) and (_#_)list; p is wordLang$prog and prog; p1
-   is wordLang$prog and prog; p2 is wordLang$prog and prog; prog is prog and
-   wordLang$prog, which one quotation cannot typecheck *)
+   is wordLang$prog and prog; p2 is wordLang$prog and prog; prog is
+   wordLang$prog and prog, which one quotation cannot typecheck *)
 let word_prog_to_display_def,word_prog_to_display_ind =
   assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -1500,23 +1500,48 @@ let word_prog_to_display_def,word_prog_to_display_ind =
          display_String (implode ":="); num_to_display n]) /\
     (word_prog_to_display (SUC k) ns (word_ShareInst mop n exp) = display_Tuple
         [display_String (implode "share_mem"); asm_memop_to_display mop;
-         num_to_display n; word_exp_to_display exp]) /\
-    (word_prog_to_display (SUC k) ns (word_Call a b c d) = display_Item NONE
+         num_to_display n; word_exp_to_display exp])`;
+   `word_prog_to_display (SUC k) ns (word_MustTerminate prog) = display_Item
+    NONE (implode "must_terminate")
+        [word_prog_to_display k ns prog]`;
+   `word_prog_to_display (SUC k) ns (word_Call a b c d) = display_Item NONE
     (implode "call")
         [word_prog_to_display_ret k ns a;
          (\f opt. match opt with NONE -> empty_item (implode "none")
               | SOME opt' -> display_Item NONE (implode "some") [f opt'])
                   (\n. display_String (attach_name ns (SOME n))) b;
          (\f xs. display_Tuple (MAP f xs)) num_to_display c;
-         word_prog_to_display_handler k ns d]) /\
+         word_prog_to_display_handler k ns d]`;
+   `(word_prog_to_display (SUC k) ns (word_OpCurrHeap b n1 n2) = display_Tuple
+        [num_to_display n1; display_String (implode ":="); display_String
+            (implode "CurrHeap");
+         asm_binop_to_display b; num_to_display n2]) /\
     (word_prog_to_display (SUC k) ns (word_Seq prog1 prog2) =
         (let xs = append (misc_Append (word_seqs prog1) (word_seqs prog2))
             in
            separate_lines (implode "seq") (word_prog_to_display_list k
-               ns xs))) /\
-    (word_prog_to_display (SUC k) ns (word_Alloc n ms) = display_Item NONE
+               ns xs)))`;
+   `word_prog_to_display (SUC k) ns (word_If cmp n reg p1 p2) =
+        display_Item NONE (implode "if")
+          [display_Tuple [asm_cmp_to_display cmp;
+                  num_to_display n;
+                  asm_reg_imm_to_display reg];
+           word_prog_to_display k ns p1; word_prog_to_display k ns p2]`;
+   `word_prog_to_display (SUC k) ns (word_Loop ns1 p ns2) =
+        display_Item NONE (implode "Loop")
+          [num_set_to_display ns1;
+           word_prog_to_display k ns p;
+           num_set_to_display ns2]`;
+   `(word_prog_to_display (SUC k) ns (word_Alloc n ms) = display_Item NONE
     (implode "alloc")
         [num_to_display n; num_sets_to_display ms]) /\
+    (word_prog_to_display (SUC k) ns (word_StoreConsts a b c d ws) =
+    display_Item NONE (implode "store_consts")
+        [num_to_display a;
+         num_to_display b;
+         num_to_display c;
+         num_to_display d;
+         display_Tuple (ws_to_display ws)]) /\
     (word_prog_to_display (SUC k) ns (word_Raise n) = item_with_num (implode
     "raise") n) /\
     (word_prog_to_display (SUC k) ns (word_Break n) = item_with_num (implode
@@ -1567,32 +1592,7 @@ let word_prog_to_display_def,word_prog_to_display_ind =
             [num_to_display n1;
             word_prog_to_display k ns prog;
             display_String (attach_name ns (SOME n2));
-            num_to_display n3]])`;
-   `word_prog_to_display (SUC k) ns (word_MustTerminate prog) = display_Item
-    NONE (implode "must_terminate")
-        [word_prog_to_display k ns prog]`;
-   `word_prog_to_display (SUC k) ns (word_OpCurrHeap b n1 n2) = display_Tuple
-        [num_to_display n1; display_String (implode ":="); display_String
-            (implode "CurrHeap");
-         asm_binop_to_display b; num_to_display n2]`;
-   `word_prog_to_display (SUC k) ns (word_If cmp n reg p1 p2) =
-        display_Item NONE (implode "if")
-          [display_Tuple [asm_cmp_to_display cmp;
-                  num_to_display n;
-                  asm_reg_imm_to_display reg];
-           word_prog_to_display k ns p1; word_prog_to_display k ns p2]`;
-   `word_prog_to_display (SUC k) ns (word_Loop ns1 p ns2) =
-        display_Item NONE (implode "Loop")
-          [num_set_to_display ns1;
-           word_prog_to_display k ns p;
-           num_set_to_display ns2]`;
-   `word_prog_to_display (SUC k) ns (word_StoreConsts a b c d ws) =
-    display_Item NONE (implode "store_consts")
-        [num_to_display a;
-         num_to_display b;
-         num_to_display c;
-         num_to_display d;
-         display_Tuple (ws_to_display ws)]`];;
+            num_to_display n3]])`];;
 
 let word_fun_to_display_def = new_definition
   `word_fun_to_display names (n,argc,body) =

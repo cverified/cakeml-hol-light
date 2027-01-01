@@ -159,7 +159,8 @@ let acc_vars_def,acc_vars_ind = define_guess_clauses
     (acc_vars loop_Tick (l:1 spt) = ((l):1 spt)) /\
     (acc_vars loop_Skip (l:1 spt) = ((l):1 spt)) /\
     (acc_vars loop_Fail (l:1 spt) = ((l):1 spt)) /\
-    (acc_vars (loop_Raise v) (l:1 spt) = ((l):1 spt)) /\
+    (acc_vars (loop_Raise v) (l:1 spt) = ((l):1 spt))`;
+   `(acc_vars (loop_Return v) (l:1 spt) = ((l):1 spt)) /\
     (acc_vars (loop_Call ret dest args handler) (l:1 spt) =
            ((match ret with NONE -> l
            | SOME (vs,live) ->
@@ -183,8 +184,7 @@ let acc_vars_def,acc_vars_ind = define_guess_clauses
     spt)) /\
     (acc_vars (loop_Store32 n m) (l:1 spt) = ((l):1 spt)) /\
     (acc_vars (loop_StoreByte n m) (l:1 spt) = ((l):1 spt)) /\
-    (acc_vars (loop_FFI name n1 n2 n3 n4 live) (l:1 spt) = ((l):1 spt))`;
-   `acc_vars (loop_Return v) (l:1 spt) = ((l):1 spt)`];;
+    (acc_vars (loop_FFI name n1 n2 n3 n4 live) (l:1 spt) = ((l):1 spt))`];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

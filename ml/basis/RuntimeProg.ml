@@ -14,6 +14,7 @@
 needs "basis/pure/mloption.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfDiv.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -51,6 +52,12 @@ let debugMsg_def = new_definition
 (* HOL4 RuntimeProgScript.sml:58-60: ML code, not ported *)
 
 (* HOL4 RuntimeProgScript.sml:62: ML code, not ported *)
+
+(* Runtime_exit_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let runtime_exit_v_def = new_specification ["Runtime_exit_v"] (prove
+ (`?(Runtime_exit_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

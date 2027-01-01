@@ -65,8 +65,8 @@ let remove_fvs_def,remove_fvs_ind = define_shaped_rec_clauses
         [clos_Fn t loc_opt vs num_args (HD (remove_fvs (num_args +
             fvs) [x1]))]`];;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_)list; t
-   is tra, (mlstring list) and mlstring; xs is (exp list), (_)list and
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_)list; t is
+   tra, (mlstring list) and mlstring; xs is (exp list), (_)list and
    (_#_)list, which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE (\x. match x with INL (_,e) -> clos_exp_size e
@@ -104,24 +104,24 @@ let remove_fvs_sing_def,remove_fvs_sing_ind = define_shaped_rec_clauses
         clos_Call t ticks dest (remove_fvs_list fvs xs)) /\
     (remove_fvs_sing fvs (clos_App t loc_opt x1 xs) =
         clos_App t loc_opt (remove_fvs_sing fvs x1) (remove_fvs_list
-            fvs xs)) /\
-    (remove_fvs_list fvs [] = []) /\
-    (remove_fvs_list fvs (CONS (x:clos_exp) xs) = CONS (remove_fvs_sing fvs
-    x) (remove_fvs_list fvs xs)) /\
-    (remove_fvs_let m fvs [] = [])`;
-   `(remove_fvs_sing fvs (clos_Letrec t loc_opt vs fns x1) =
+            fvs xs))`;
+   `remove_fvs_sing fvs (clos_Letrec t loc_opt vs fns x1) =
          let m = LENGTH fns in
          let new_fvs = (match vs with NONE -> fvs | SOME x -> LENGTH x) in
          let new_fns = remove_fvs_let m new_fvs fns in
          clos_Letrec t loc_opt vs new_fns (remove_fvs_sing (m + fvs)
-             x1)) /\
-    (remove_fvs_let m new_fvs (CONS (num_args,x) xs) = CONS
-    (num_args,remove_fvs_sing (num_args + m + new_fvs) x) (remove_fvs_let
-    m new_fvs xs))`;
-   `remove_fvs_sing fvs (clos_Fn t loc_opt vs num_args x1) =
+             x1)`;
+   `(remove_fvs_sing fvs (clos_Fn t loc_opt vs num_args x1) =
         let fvs = (match vs with NONE -> fvs | SOME x -> LENGTH x) in
         clos_Fn t loc_opt vs num_args (remove_fvs_sing (num_args + fvs)
-            x1)`];;
+            x1)) /\
+    (remove_fvs_list fvs [] = []) /\
+    (remove_fvs_list fvs (CONS (x:clos_exp) xs) = CONS (remove_fvs_sing fvs
+    x) (remove_fvs_list fvs xs)) /\
+    (remove_fvs_let m fvs [] = [])`;
+   `remove_fvs_let m new_fvs (CONS (num_args,x) xs) = CONS
+    (num_args,remove_fvs_sing (num_args + m + new_fvs) x) (remove_fvs_let
+    m new_fvs xs)`];;
 
 let remove_fvs_sing_eq = prove
  (`(!fvs e. remove_fvs fvs [e] = [remove_fvs_sing fvs e]) /\

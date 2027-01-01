@@ -38,11 +38,11 @@ let _ = hide_overloads
 
 (* verification *)
 
-let from_cv_def,from_cv_ind = define_guess
-  `(from_cv (((holSyntax_Tyapp (implode "num") []) n):compute_exec_cv) =
-    ((holSyntax_Tyapp (implode "num") []) n:compute_exp)) /\
-   (from_cv (compute_exec_Pair x y) = ((compute_exec_Pair (from_cv x)
-    (from_cv y)):compute_exp))`;;
+(* HOL4 compute_execProofScript.sml:15-18: this definition as HOL4 prints it *)
+let from_cv_def = define_cases
+  `(from_cv (compute_exec_Num (n:num)) = compute_syntax_Num n) /\
+   (from_cv (compute_exec_Pair (x:compute_exec_cv) (y:compute_exec_cv)) =
+    compute_syntax_Pair (from_cv x) (from_cv y))`;;
 add_simp from_cv_def;;
 
 let from_res_def = define_cases
@@ -200,8 +200,15 @@ let exec_thm = prove
          from_res (MAP from_cv) res1))`,
   CHEAT_TAC);;
 
-(* HOL4 compute_execProofScript.sml:367-371: a theorem that HOL4 states as
-   the value of an ML expression: exec_lemma *)
+(* HOL4 compute_execProofScript.sml:367-371: HOL4 computes this statement *)
+let exec_lemma = prove
+ (`compute_eval (ck:num) (eqs:(mlstring#mlstring list#compute_exp) list)
+  (e:compute_exp) (s:hol_refs) =
+  ((res:(compute_exp,hol_exn)exc),(s1:hol_refs)) /\ cexp_vars e SUBSET EMPTY
+  /\ eqs_ok eqs /\ compute_execProof_code_rel eqs [] e (to_ce eqs [] e) ==>
+  (?(res1:(compute_exec_cv,hol_exn)exc). exec (build_funs eqs) [] ck (to_ce
+  eqs [] e) s = (res1,s1) /\ res = from_res from_cv res1)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let LIST_REL_MAP_lemma = prove

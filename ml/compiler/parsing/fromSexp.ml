@@ -283,11 +283,12 @@ let monad_unitbind_CONG = prove
       OPTION_IGNORE_BIND m11 m21 = OPTION_IGNORE_BIND m12 m22`,
   CHEAT_TAC);;
 
+(* HOL4 fromSexpScript.sml:411-418: this statement as HOL4 prints it *)
 let strip_sxcons_thm = prove
- (`strip_sxcons (SX_CONS (h) (t)) = OPTION_MAP (CONS h) (strip_sxcons t) /\
-   strip_sxcons (n) = NONE /\
-   strip_sxcons (SX_STR str) = NONE /\
-   strip_sxcons (SX_SYM s) = (if s = "nil" then SOME [] else NONE)`,
+ (`strip_sxcons (SX_CONS (h:simpleSexp_sexp) (t:simpleSexp_sexp)) =
+  OPTION_MAP (CONS h) (strip_sxcons t) /\ strip_sxcons (SX_NUM (n:num)) =
+  NONE /\ strip_sxcons (SX_STR (str:char list)) = NONE /\ strip_sxcons
+  (SX_SYM (s:char list)) = (if s = "nil" then SOME [] else NONE)`,
   CHEAT_TAC);;
 add_simp strip_sxcons_thm;;
 
@@ -1430,17 +1431,17 @@ let decsexp_def,decsexp_ind = define_shaped_rec_clauses
     (locssexp locs) (SX_CONS (listsexp (MAP (SEXSTR o explode) ns))
     (SX_CONS (SEXSTR (explode x)) (SX_CONS (typesexp t) (SX_SYM "nil"))))))) /\
     (decsexp (Denv name) = (SX_CONS (SX_SYM "Denv") (SX_CONS (SEXSTR
-    (explode name)) (SX_SYM "nil")))) /\
-    (decsexp (Dlocal ldecs decs) =
-      listsexp [SX_SYM "Dlocal"; listsexp (MAP decsexp ldecs);
-                listsexp (MAP decsexp decs)])`;
+    (explode name)) (SX_SYM "nil"))))`;
    `(decsexp (Dexn locs x ts) =
       (SX_CONS (SX_SYM "Dexn") (SX_CONS (locssexp locs) (SX_CONS
           (SEXSTR (explode x)) (SX_CONS (listsexp (MAP typesexp ts))
           (SX_SYM "nil")))))) /\
     (decsexp (Dmod name decs) =
       (SX_CONS (SX_SYM "Dmod") (SX_CONS (SEXSTR (explode name))
-          (SX_CONS (listsexp (MAP decsexp decs)) (SX_SYM "nil")))))`];;
+          (SX_CONS (listsexp (MAP decsexp decs)) (SX_SYM "nil"))))) /\
+    (decsexp (Dlocal ldecs decs) =
+      listsexp [SX_SYM "Dlocal"; listsexp (MAP decsexp ldecs);
+                listsexp (MAP decsexp decs)])`];;
 
 let decsexp_11 = prove
  (`!d1 d2. decsexp d1 = decsexp d2 <=> d1 = d2`,

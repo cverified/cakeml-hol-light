@@ -2,7 +2,7 @@
 (*  bvl: ported from HOL4's
     compiler/backend/bvlScript.sml
     A definition theory, with 2 definitions, 1 datatype and no
-    theorems.  Needed by 15 files of the port.  *)
+    theorems.  Needed by 17 files of the port.  *)
 (* ======================================================== *)
 
 (*

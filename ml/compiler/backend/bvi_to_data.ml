@@ -2,7 +2,7 @@
 (*  bvi_to_data: ported from HOL4's
     compiler/backend/bvi_to_dataScript.sml
     A definition theory, with 7 definitions and 10 theorems.  Needed
-    by 7 files of the port.  *)
+    by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -249,15 +249,9 @@ let compile_sing_def,compile_sing_ind = assume_definition_rec_clauses
            (data_Seq c1 (mk_ticks ticks
               (data_Seq (data_Call ret dest vs (SOME (n1,data_Seq c2
                   (data_Move n2 v)))) c3)),
-            n2,n2 + 1)) /\
-    (bvi_to_data_compile_list (n:num) (env:num list) live [] =
-        (data_Skip,([]:num list),n)) /\
-    (bvi_to_data_compile_list (n:num) (env:num list) live (CONS x xs) =
-         let (c1,v1,n1) = bvi_to_data_compile_sing n env F live x in
-           if NULL xs then (c1,[v1],n1) else let (c2,vs,n2) =
-               bvi_to_data_compile_list n1 env (CONS v1 live) xs in
-               (data_Seq c1 c2,CONS v1 vs,n2))`;
-   `bvi_to_data_compile_sing (n:num) (env:num list) tail live (bvi_LetCall rets
+            n2,n2 + 1))`;
+   `(bvi_to_data_compile_sing (n:num) (env:num list) tail live (bvi_LetCall
+     rets
     ticks dest xs y) =
          let (c1,vs,n1) = bvi_to_data_compile_list n env live xs in
            if y = bvi_Return (list_of_seq bvi_Var rets) then
@@ -272,7 +266,14 @@ let compile_sing_def,compile_sing_ind = assume_definition_rec_clauses
                  rs env) tail live y in
              let ret = (SOME (rs,list_to_num_set (APPEND live env))) in
                (data_Seq (data_Seq c1 (mk_ticks ticks (data_Call ret
-                   (SOME dest) vs NONE))) c2,v,n2)`];;
+                   (SOME dest) vs NONE))) c2,v,n2)) /\
+    (bvi_to_data_compile_list (n:num) (env:num list) live [] =
+        (data_Skip,([]:num list),n)) /\
+    (bvi_to_data_compile_list (n:num) (env:num list) live (CONS x xs) =
+         let (c1,v1,n1) = bvi_to_data_compile_sing n env F live x in
+           if NULL xs then (c1,[v1],n1) else let (c2,vs,n2) =
+               bvi_to_data_compile_list n1 env (CONS v1 live) xs in
+               (data_Seq c1 c2,CONS v1 vs,n2))`];;
 
 let compile_sing_eq = prove
  (`(!n env t l x c1 v1 n1.

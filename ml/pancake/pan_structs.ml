@@ -107,15 +107,23 @@ let old_exp_shape_def,old_exp_shape_ind = define_guess
     (old_exp_shapes ctxt es))`;;
 
 (* Returns converted expression *)
-(* the clauses in two quotations: eflds is ((fldname # exp) list), (_)list
-   and (_#_)list; es is (exp list) and (_)list; sh is shape and shift, which
-   one quotation cannot typecheck *)
+(* the clauses in 4 quotations: eflds is ((fldname # exp) list), (_)list and
+   (_#_)list; es is (exp list) and (_)list; sh is shape and shift, which one
+   quotation cannot typecheck *)
 let pan_structs_compile_exp_def,pan_structs_compile_exp_ind =
   define_guess_clauses
   [`(pan_structs_compile_exp ctxt (pan_RStruct es) =
         pan_RStruct (pan_structs_compile_exps ctxt es)) /\
     (pan_structs_compile_exp ctxt (pan_RField index e) =
-        pan_RField index (pan_structs_compile_exp ctxt e)) /\
+        pan_RField index (pan_structs_compile_exp ctxt e))`;
+   `(pan_structs_compile_exp ctxt (pan_NStruct nm eflds) =
+        let eflds' = compile_fields ctxt eflds in let
+            es' = (match ALOOKUP (pan_structs_context_structs ctxt) nm with
+                SOME flds -> FLAT (MAP (\(nm',sh). match ALOOKUP eflds' nm'
+                with NONE -> [] | SOME e -> [e]) flds)
+          | NONE -> []) in
+        // should never happen
+        pan_RStruct es') /\
     (pan_structs_compile_exp ctxt (pan_NField fld e) =
         let e' = pan_structs_compile_exp ctxt e in
         let index =
@@ -138,32 +146,24 @@ let pan_structs_compile_exp_def,pan_structs_compile_exp_ind =
     (pan_structs_compile_exp ctxt (pan_LoadByte e) =
         pan_LoadByte (pan_structs_compile_exp ctxt e)) /\
     (pan_structs_compile_exp ctxt (pan_Load32 e) =
-        pan_Load32 (pan_structs_compile_exp ctxt e)) /\
-    (pan_structs_compile_exp ctxt (pan_Op bop es) =
+        pan_Load32 (pan_structs_compile_exp ctxt e))`;
+   `(pan_structs_compile_exp ctxt (pan_Op bop es) =
         pan_Op bop (pan_structs_compile_exps ctxt es)) /\
     (pan_structs_compile_exp ctxt (pan_Panop pop es) =
         pan_Panop pop (pan_structs_compile_exps ctxt es)) /\
     (pan_structs_compile_exp ctxt (pan_Cmp cmp e1 e2) =
         pan_Cmp cmp (pan_structs_compile_exp ctxt e1)
             (pan_structs_compile_exp ctxt e2)) /\
+    (pan_structs_compile_exp ctxt (pan_Shift sh e e') =
+        pan_Shift sh (pan_structs_compile_exp ctxt e)
+            (pan_structs_compile_exp ctxt e')) /\
     (pan_structs_compile_exp ctxt e = e) /\
     (pan_structs_compile_exps ctxt [] = []) /\
     (pan_structs_compile_exps ctxt (CONS e es) = CONS
     (pan_structs_compile_exp ctxt e) (pan_structs_compile_exps ctxt es)) /\
     (compile_fields ctxt [] = [])`;
-   `(pan_structs_compile_exp ctxt (pan_NStruct nm eflds) =
-        let eflds' = compile_fields ctxt eflds in let
-            es' = (match ALOOKUP (pan_structs_context_structs ctxt) nm with
-                SOME flds -> FLAT (MAP (\(nm',sh). match ALOOKUP eflds' nm'
-                with NONE -> [] | SOME e -> [e]) flds)
-          | NONE -> []) in
-        // should never happen
-        pan_RStruct es') /\
-    (pan_structs_compile_exp ctxt (pan_Shift sh e e') =
-        pan_Shift sh (pan_structs_compile_exp ctxt e)
-            (pan_structs_compile_exp ctxt e')) /\
-    (compile_fields ctxt (CONS (fld,exp) eflds) = CONS
-    (fld,pan_structs_compile_exp ctxt exp) (compile_fields ctxt eflds))`];;
+   `compile_fields ctxt (CONS (fld,exp) eflds) = CONS
+    (fld,pan_structs_compile_exp ctxt exp) (compile_fields ctxt eflds)`];;
 
 (* Returns converted statement *)
 let pan_structs_compile_def,pan_structs_compile_ind = define_guess

@@ -10,12 +10,17 @@
 *)
 
 needs "compiler/backend/cv_compute/backend_x64.ml";;
+needs "compiler/backend/labLang.ml";;
+needs "compiler/backend/wordLang.ml";;
 needs "compiler/backend/x64/export_x64.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
 needs "cv_translator/backend_64_cv.ml";;
 needs "cv_translator/backend_cv.ml";;
 needs "cv_translator/to_data_cv.ml";;
 needs "lib/cv_std.ml";;
+needs "lib/sptree.ml";;
+needs "misc/misc.ml";;
+needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "backend_x64_cv"
@@ -109,6 +114,14 @@ let to_znop = prove
 
 (* HOL4 backend_x64_cvScript.sml:137: ML code, not ported *)
 
+(* comp_x64_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let comp_x64_pre_def = new_specification ["comp_x64_pre"] (prove
+ (`?(comp_x64_pre':bool->64 word_prog->(64 word)
+  app_list#num->num#num#num->bool). !(perf:bool) (v:64 word_prog) (bs:(64
+  word) app_list#num) (kf:num#num#num). comp_x64_pre' perf v bs kf`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let comp_x64_pre = prove
  (`!perf v bs kf. comp_x64_pre perf v bs kf`,
@@ -118,17 +131,37 @@ let comp_x64_pre = prove
 
 (* HOL4 backend_x64_cvScript.sml:152: ML code, not ported *)
 
+(* compile_word_to_stack_x64_pre, which the next block uses, is made by ML
+   code of the source; this is what HOL4 knows of it *)
+let compile_word_to_stack_x64_pre_def = new_specification
+  ["compile_word_to_stack_x64_pre"] (prove
+ (`?(compile_word_to_stack_x64_pre':bool->num->('a#num#64 word_prog)
+  list->(64 word) app_list#num->bool). !(perf:bool) (k:num) (v:('a#num#64
+  word_prog) list) (bitmaps:(64 word) app_list#num).
+  compile_word_to_stack_x64_pre' perf k v bitmaps`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let compile_word_to_stack_x64_pre = prove
  (`!perf k v bitmaps. compile_word_to_stack_x64_pre perf k v bitmaps`,
   CHEAT_TAC);;
 
-(* HOL4 backend_x64_cvScript.sml:161: a theorem that HOL4 states as the
-   value of an ML expression: fp_reg_ok_x64_def *)
+(* [local,cv_inline] *)
+let backend_x64_cv_fp_reg_ok_x64_def = fp_reg_ok_x64_def;;
 
 (* HOL4 backend_x64_cvScript.sml:163-166: ML code, not ported *)
 
 (* HOL4 backend_x64_cvScript.sml:168: ML code, not ported *)
+
+(* enc_lines_again_x64_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let enc_lines_again_x64_pre_def = new_specification
+  ["enc_lines_again_x64_pre"] (prove
+ (`?(enc_lines_again_x64_pre':(num spt) spt->ffiname list->num->(64 line)
+  list->(64 line) list#bool->bool). !(labs:(num spt) spt) (ffis:ffiname list)
+  (pos:num) (v0:(64 line) list) (v:(64 line) list#bool).
+  enc_lines_again_x64_pre' labs ffis pos v0 v`,
+  CHEAT_TAC));;
 
 (* [cv_pre,local] *)
 let enc_lines_again_x64_pre = prove
@@ -137,12 +170,31 @@ let enc_lines_again_x64_pre = prove
 
 (* HOL4 backend_x64_cvScript.sml:176: ML code, not ported *)
 
+(* enc_secs_again_x64_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let enc_secs_again_x64_pre_def = new_specification
+  ["enc_secs_again_x64_pre"] (prove
+ (`?(enc_secs_again_x64_pre':num->(num spt) spt->ffiname list->(64 sec)
+  list->bool). !(pos:num) (labs:(num spt) spt) (ffis:ffiname list) (v:(64
+  sec) list). enc_secs_again_x64_pre' pos labs ffis v`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let enc_secs_again_x64_pre = prove
  (`!pos labs ffis v. enc_secs_again_x64_pre pos labs ffis v`,
   CHEAT_TAC);;
 
 (* HOL4 backend_x64_cvScript.sml:184: ML code, not ported *)
+
+(* remove_labels_loop_x64_pre, which the next block uses, is made by ML code
+   of the source; this is what HOL4 knows of it *)
+let remove_labels_loop_x64_pre_def = new_specification
+  ["remove_labels_loop_x64_pre"] (prove
+ (`?(remove_labels_loop_x64_pre':num->num->(num spt) spt->ffiname list->(64
+  sec) list->bool). !(clock:num) (pos:num) (init_labs:(num spt) spt)
+  (ffis:ffiname list) (sec_list:(64 sec) list). remove_labels_loop_x64_pre'
+  clock pos init_labs ffis sec_list`,
+  CHEAT_TAC));;
 
 (* [cv_pre] *)
 let remove_labels_loop_x64_pre = prove
@@ -157,6 +209,13 @@ let remove_labels_loop_x64_pre = prove
 (* HOL4 backend_x64_cvScript.sml:204: ML code, not ported *)
 
 (* HOL4 backend_x64_cvScript.sml:206: ML code, not ported *)
+(* get_forced_x64_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let get_forced_x64_pre_def = new_specification ["get_forced_x64_pre"] (prove
+ (`?(get_forced_x64_pre':64 word_prog->(num#num) list->bool). !(v:64
+  word_prog) (acc:(num#num) list). get_forced_x64_pre' v acc`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let get_forced_x64_pre = prove
  (`!v acc. get_forced_x64_pre v acc`,
@@ -165,18 +224,42 @@ let get_forced_x64_pre = prove
 (* HOL4 backend_x64_cvScript.sml:217: ML code, not ported *)
 
 (* HOL4 backend_x64_cvScript.sml:219: ML code, not ported *)
+(* inst_select_exp_x64_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let inst_select_exp_x64_pre_def = new_specification
+  ["inst_select_exp_x64_pre"] (prove
+ (`?(inst_select_exp_x64_pre':num->num->64 word_exp->bool). !(v:64 word_exp)
+  (tar:num) (temp:num). inst_select_exp_x64_pre' tar temp v`,
+  CHEAT_TAC));;
+
 (* [cv_pre] *)
 let inst_select_exp_x64_pre = prove
  (`!v tar temp. inst_select_exp_x64_pre tar temp v`,
   CHEAT_TAC);;
 
 (* HOL4 backend_x64_cvScript.sml:231: ML code, not ported *)
+(* inst_select_x64_pre, which the next block uses, is made by ML code of the
+   source; this is what HOL4 knows of it *)
+let inst_select_x64_pre_def = new_specification ["inst_select_x64_pre"] (prove
+ (`?(inst_select_x64_pre':num->64 word_prog->bool). !(v:64 word_prog)
+  (temp:num). inst_select_x64_pre' temp v`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let inst_select_x64_pre = prove
  (`!v temp. inst_select_x64_pre temp v`,
   CHEAT_TAC);;
 
 (* HOL4 backend_x64_cvScript.sml:241: ML code, not ported *)
+(* each_inlogic_x64_pre, which the next block uses, is made by ML code of
+   the source; this is what HOL4 knows of it *)
+let each_inlogic_x64_pre_def = new_specification
+  ["each_inlogic_x64_pre"] (prove
+ (`?(each_inlogic_x64_pre':(('a#num#64 word_prog)#(num spt) option)
+  list->bool). !(v:(('a#num#64 word_prog)#(num spt) option) list).
+  each_inlogic_x64_pre' v`,
+  CHEAT_TAC));;
+
 (* [cv_pre,local] *)
 let each_inlogic_x64_pre = prove
  (`!v. each_inlogic_x64_pre v`,

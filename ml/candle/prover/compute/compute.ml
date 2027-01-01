@@ -2,7 +2,8 @@
 (*  compute: ported from HOL4's
     candle/prover/compute/computeScript.sml
     A definition theory, with 11 definitions and 1 theorem.  Needed
-    by candle_kernelProg.ml and computeProof.ml.  *)
+    by candle_kernelProg.ml, candle_kernel_vals.ml and
+    computeProof.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -1429,7 +1430,8 @@ let compute_add_def,compute_add_ind = define_guess
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 let const_list_def,const_list_ind = define_guess_clauses
-  [`(compute_const_list (compute_syntax_Var n) = []) /\
+  [`compute_const_list (compute_syntax_Var n) = []`;
+   `(compute_const_list (compute_syntax_Num n) = []) /\
     (compute_const_list (compute_syntax_Pair x y) = APPEND
     (compute_const_list x) (compute_const_list y)) /\
     (compute_const_list (compute_syntax_Uop uop x) = compute_const_list x) /\
@@ -1440,8 +1442,7 @@ let const_list_def,const_list_ind = define_guess_clauses
     (compute_const_list (compute_syntax_Let s x y) = APPEND
     (compute_const_list x) (compute_const_list y)) /\
     (compute_const_list (compute_syntax_App s xs) = CONS (s,LENGTH xs)
-    (FLAT (MAP compute_const_list xs)))`;
-   `compute_const_list (compute_syntax_Num n) = []`];;
+    (FLAT (MAP compute_const_list xs)))`];;
 
 (* the clauses in two quotations: n is mlstring and num, which one quotation
    cannot typecheck *)
@@ -1450,7 +1451,8 @@ let const_list_def,const_list_ind = define_guess_clauses
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 let compute_var_list_def,compute_var_list_ind = define_guess_clauses
-  [`(compute_var_list (compute_syntax_Var n) = [n]) /\
+  [`compute_var_list (compute_syntax_Var n) = [n]`;
+   `(compute_var_list (compute_syntax_Num n) = []) /\
     (compute_var_list (compute_syntax_Pair x y) = APPEND (compute_var_list
     x) (compute_var_list y)) /\
     (compute_var_list (compute_syntax_Uop uop x) = compute_var_list x) /\
@@ -1461,8 +1463,7 @@ let compute_var_list_def,compute_var_list_ind = define_guess_clauses
     (compute_var_list (compute_syntax_Let s x y) = APPEND (compute_var_list
     x) (FILTER (\n. ~(n = s)) (compute_var_list y))) /\
     (compute_var_list (compute_syntax_App s xs) = FLAT (MAP
-    compute_var_list xs))`;
-   `compute_var_list (compute_syntax_Num n) = []`];;
+    compute_var_list xs))`];;
 
 (* A valid equation is:
  *   [] |- const var1 ... varN = expr
@@ -1482,29 +1483,25 @@ let check_var_def = new_definition
      raise_Failure (implode (APPEND
        "Kernel.compute: non-variable argument on lhs of eq" "uation"))`;;
 
+(* HOL4 computeScript.sml:208-231: this definition as HOL4 prints it *)
 let check_eqn_def = new_definition
-  `check_eqn (holKernel_Sequent h c) =
-         st_ex_ignore_bind (if h = [] then st_ex_return one else
-           raise_Failure (implode
-           "Kernel.compute: non-empty hypotheses in equation")) (st_ex_bind
-           (dest_eq c) (\(ls,r). st_ex_bind (match list_dest_comb [] ls with
-           CONS f vs ->
-                       if ALL_DISTINCT vs then st_ex_return (f,vs)
-                       else raise_Failure (implode
-                         "Kernel.compute: variables not distinct")
-                   | _ -> raise_Failure (implode "")) (\(f,vs). st_ex_bind
-                     (APPEND (holKernel_dest_const f)
-                 (raise_Failure (implode (APPEND
-                   "Kernel.compute: not a constant being applied on lh" "s"))))
-                   (\(nm,ty). st_ex_bind (compute_eval_map check_var vs)
-                   (\args.
-         match dest_cexp r with NONE -> raise_Failure (implode
-           "Kernel.compute: rhs is not a cexp")
-         | SOME cv ->
-               st_ex_ignore_bind (if ALL (\v. MEM v args) (compute_var_list
-                 cv) then st_ex_return one else raise_Failure (implode
-                 "Kernel.compute: rhs contains free variable")) (
-               st_ex_return (nm,args,cv)))))))`;;
+  `check_eqn (holKernel_Sequent (h:holSyntax_term list) (c:holSyntax_term))
+  = st_ex_ignore_bind (if h = [] then st_ex_return one else raise_Failure
+  (implode "Kernel.compute: non-empty hypotheses in equation")) (st_ex_bind
+  (dest_eq c) (\((ls:holSyntax_term),(r:holSyntax_term)). st_ex_bind (match
+  list_dest_comb [] ls with [] -> raise_Failure (implode []) | (CONS f vs)
+  -> (if ALL_DISTINCT vs then st_ex_return (f,vs) else raise_Failure
+  (implode "Kernel.compute: variables not distinct")))
+  (\((f:holSyntax_term),(vs:holSyntax_term list)). st_ex_bind (otherwise
+  (holKernel_dest_const f) (raise_Failure (implode (APPEND
+  "Kernel.compute: not a constant being applied on lh" "s"))))
+  (\((nm:mlstring),(ty:type)). st_ex_bind (compute_eval_map check_var vs)
+  (\(args:mlstring list). (match dest_cexp r with NONE -> raise_Failure
+  (implode "Kernel.compute: rhs is not a cexp") | SOME cv ->
+  st_ex_ignore_bind (if ALL (\(v:mlstring). v IN set_of_list args)
+  (compute_var_list cv) then st_ex_return one else raise_Failure (implode
+  "Kernel.compute: rhs contains free variable")) (st_ex_return
+  (nm,args,cv))))))))`;;
 
 let compute_default_clock = new_definition
   `compute_default_clock = 1000000000`;;
@@ -1524,7 +1521,8 @@ let check_consts_def = new_definition
    port lets its own machinery find one *)
 (* HOL4 computeScript.sml:259-261: the tactic that proves the termination *)
 let check_cexp_closed_def,check_cexp_closed_ind = define_guess_clauses
-  [`(check_cexp_closed bvs (compute_syntax_Var n) = MEM n bvs) /\
+  [`check_cexp_closed bvs (compute_syntax_Var n) = MEM n bvs`;
+   `(check_cexp_closed bvs (compute_syntax_Num n) = T) /\
     (check_cexp_closed bvs (compute_syntax_Pair p q) =
       ALL (check_cexp_closed bvs) [p; q]) /\
     (check_cexp_closed bvs (compute_syntax_Uop uop p) =
@@ -1536,8 +1534,7 @@ let check_cexp_closed_def,check_cexp_closed_ind = define_guess_clauses
     (check_cexp_closed bvs (compute_syntax_Let s p q) =
       (check_cexp_closed bvs p /\ check_cexp_closed (CONS s bvs) q)) /\
     (check_cexp_closed bvs (compute_syntax_App f cs) =
-      ALL (check_cexp_closed bvs) cs)`;
-   `check_cexp_closed bvs (compute_syntax_Num n) = T`];;
+      ALL (check_cexp_closed bvs) cs)`];;
 
 let compute_def,compute_ind = define_guess
   `compute (ths,ceqs) tm =

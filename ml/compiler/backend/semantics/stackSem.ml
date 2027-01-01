@@ -835,9 +835,9 @@ let stackSem_fix_clock_IMP =
 if concl stackSem_fix_clock_IMP <> `T` then
   cake_term_facts := stackSem_fix_clock_IMP :: (!cake_term_facts);;
 
-(* the clauses in two quotations: dest is num and (num + num); ret is num and
-   ((stackLang$prog # num # num # num) option), which one quotation cannot
-   typecheck *)
+(* the clauses in three quotations: dest is num and (num + num); ret is
+   ((stackLang$prog # num # num # num) option) and num, which one quotation
+   cannot typecheck *)
 let stackSem_evaluate_def,stackSem_evaluate_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(stackSem_evaluate ((stack_Skip:'a stack_prog),s) =
@@ -934,8 +934,50 @@ let stackSem_evaluate_def,stackSem_evaluate_ind = assume_definition_rec_clauses
                    -> if stackSem_bad_fun_return res then (SOME
                    stackSem_Error,s) else (res,s)))
             | _ -> (SOME stackSem_Error,s))
-        | _ -> (SOME stackSem_Error,s)) /\
-    (stackSem_evaluate (stack_Install ptr len dptr dlen ret,s) =
+        | _ -> (SOME stackSem_Error,s))`;
+   `stackSem_evaluate (stack_Call ret dest handler,s) =
+         match ret with
+           // tail call
+           NONE ->
+           (match stackSem_find_code dest (stackSem_state_regs s)
+               (stackSem_state_code s) with NONE -> (SOME stackSem_Error,s)
+            | SOME prog ->
+               (if ~(handler = NONE) then (SOME stackSem_Error,s) else if
+                   stackSem_state_clock s = 0 then (SOME
+                   stackSem_TimeOut,stackSem_empty_env s) else (match
+                   stackSem_fix_clock (stackSem_dec_clock s) (stackSem_evaluate
+                   (prog,stackSem_dec_clock s)) with (res,s) -> if
+                   stackSem_bad_fun_return res then (SOME stackSem_Error,s)
+                   else (res,s))))
+         |
+           // returning call, returns into var n
+           SOME (ret_handler,link_reg',l1,l2) ->
+           (match stackSem_find_code dest (stackSem_state_regs s
+               \\ link_reg') (stackSem_state_code s) with NONE -> (SOME
+               stackSem_Error,s)
+            | SOME prog ->
+               (if stackSem_state_clock s = 0 then (SOME
+                   stackSem_TimeOut,stackSem_empty_env s) else (match
+                   stackSem_fix_clock (stackSem_dec_clock (stackSem_set_var
+                   link_reg' (word_Loc l1 l2) s))
+                 (stackSem_evaluate (prog,stackSem_dec_clock
+                     (stackSem_set_var link_reg' (word_Loc l1 l2) s))) with
+                     (SOME (stackSem_Result x),s2) ->
+                      if ~(x = word_Loc l1 l2) then (SOME
+                          stackSem_Error,s2)
+                      else stackSem_evaluate (ret_handler,s2)
+                  | (SOME (stackSem_Exception x),s2) ->
+                      (match handler with
+                         // if handler is present, then handle exc
+                         NONE -> (SOME (stackSem_Exception x),s2)
+                       | SOME (h,l1,l2) ->
+                          if ~(x = word_Loc l1 l2) then (SOME
+                              stackSem_Error,s2) else stackSem_evaluate (h,s2))
+                  | (NONE,s) -> (SOME stackSem_Error,s)
+                  | (SOME (stackSem_Break _),s) -> (SOME stackSem_Error,s)
+                  | (SOME (stackSem_Continue _),s) -> (SOME stackSem_Error,s)
+                  | (res,s) -> (res,s))))`;
+   `(stackSem_evaluate (stack_Install ptr len dptr dlen ret,s) =
         match (stackSem_get_var ptr s,stackSem_get_var len
             s,stackSem_get_var dptr s,stackSem_get_var dlen s) with SOME
             (word_Word w1),SOME (word_Word w2),SOME (word_Word w3),SOME
@@ -1099,49 +1141,7 @@ let stackSem_evaluate_def,stackSem_evaluate_ind = assume_definition_rec_clauses
                  stackSem_Error,s)
              else (NONE,stackSem_set_var r (word_Word (EL (w2n w)
                  (stackSem_state_bitmaps s))) s)
-         | _ -> (SOME stackSem_Error,s))`;
-   `stackSem_evaluate (stack_Call ret dest handler,s) =
-         match ret with
-           // tail call
-           NONE ->
-           (match stackSem_find_code dest (stackSem_state_regs s)
-               (stackSem_state_code s) with NONE -> (SOME stackSem_Error,s)
-            | SOME prog ->
-               (if ~(handler = NONE) then (SOME stackSem_Error,s) else if
-                   stackSem_state_clock s = 0 then (SOME
-                   stackSem_TimeOut,stackSem_empty_env s) else (match
-                   stackSem_fix_clock (stackSem_dec_clock s) (stackSem_evaluate
-                   (prog,stackSem_dec_clock s)) with (res,s) -> if
-                   stackSem_bad_fun_return res then (SOME stackSem_Error,s)
-                   else (res,s))))
-         |
-           // returning call, returns into var n
-           SOME (ret_handler,link_reg',l1,l2) ->
-           (match stackSem_find_code dest (stackSem_state_regs s
-               \\ link_reg') (stackSem_state_code s) with NONE -> (SOME
-               stackSem_Error,s)
-            | SOME prog ->
-               (if stackSem_state_clock s = 0 then (SOME
-                   stackSem_TimeOut,stackSem_empty_env s) else (match
-                   stackSem_fix_clock (stackSem_dec_clock (stackSem_set_var
-                   link_reg' (word_Loc l1 l2) s))
-                 (stackSem_evaluate (prog,stackSem_dec_clock
-                     (stackSem_set_var link_reg' (word_Loc l1 l2) s))) with
-                     (SOME (stackSem_Result x),s2) ->
-                      if ~(x = word_Loc l1 l2) then (SOME
-                          stackSem_Error,s2)
-                      else stackSem_evaluate (ret_handler,s2)
-                  | (SOME (stackSem_Exception x),s2) ->
-                      (match handler with
-                         // if handler is present, then handle exc
-                         NONE -> (SOME (stackSem_Exception x),s2)
-                       | SOME (h,l1,l2) ->
-                          if ~(x = word_Loc l1 l2) then (SOME
-                              stackSem_Error,s2) else stackSem_evaluate (h,s2))
-                  | (NONE,s) -> (SOME stackSem_Error,s)
-                  | (SOME (stackSem_Break _),s) -> (SOME stackSem_Error,s)
-                  | (SOME (stackSem_Continue _),s) -> (SOME stackSem_Error,s)
-                  | (res,s) -> (res,s))))`];;
+         | _ -> (SOME stackSem_Error,s))`];;
 
 (* We prove that the clock never increases. *)
 

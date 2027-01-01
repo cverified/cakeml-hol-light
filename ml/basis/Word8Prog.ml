@@ -2,7 +2,7 @@
 (*  Word8Prog: ported from HOL4's
     basis/Word8ProgScript.sml
     A definition theory, with 4 definitions and 11 theorems.  Needed
-    by TextIOProof.ml and Word8ArrayProg.ml.  *)
+    by TextIOProof.ml, Word8ArrayProg.ml and candle_kernel_perms.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -10,6 +10,7 @@
 *)
 
 needs "basis/Word64Prog.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -129,6 +130,11 @@ add_simp Word8Prog_var_word_ror_thm;;
 
 (* HOL4 Word8ProgScript.sml:157-158: ML code, not ported *)
 
+(* var_word_ror_side, which the next block uses, is made by ML code of the
+   source; this is its definition *)
+let Word8Prog_var_word_ror_side_def = new_definition
+  `Word8Prog_var_word_ror_side (v2:8 word) (v1:num) <=> v1 MOD 8 <= 8`;;
+
 (* var_word_ror_side[local] *)
 let Word8Prog_var_word_ror_side = prove
  (`!w n. Word8Prog_var_word_ror_side w n = T`,
@@ -164,6 +170,12 @@ let WORD_n2w_UNICITY_L = prove
   CHEAT_TAC);;
 
 (* HOL4 Word8ProgScript.sml:202: the overload WORD8, which the port expands *)
+
+(* word8_fromint_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let word8_fromint_v_def = new_specification ["word8_fromint_v"] (prove
+ (`?(word8_fromint_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

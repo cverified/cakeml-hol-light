@@ -194,7 +194,7 @@ let canonicalArith_def = define_cases_clauses
       asm_SubOverflow r1 (canonicalRegs' r1 data r2) (canonicalRegs'
           r1 data r3) r4)`];;
 
-(* the clauses in 4 quotations: r1 is reg and fp_reg; r2 is fp_reg and reg;
+(* the clauses in 5 quotations: r1 is reg and fp_reg; r2 is fp_reg and reg;
    r3 is fp_reg and reg, which one quotation cannot typecheck *)
 let canonicalFp_def = define_cases_clauses
   [`(canonicalFp data (FPLess r1 r2 r3) =
@@ -220,15 +220,15 @@ let canonicalFp_def = define_cases_clauses
     (canonicalFp data (FPFma r1 r2 r3) =
       FPFma r1 (canonicalRegs data r2) (canonicalRegs data r3)) /\
     (canonicalFp data (FPMov r1 r2) =
-      FPMov r1 (canonicalRegs data r2)) /\
-    (canonicalFp data (FPToInt r1 r2) =
-      FPToInt r1 (canonicalRegs data r2)) /\
-    (canonicalFp data (FPFromInt r1 r2) =
-      FPFromInt r1 (canonicalRegs data r2))`;
+      FPMov r1 (canonicalRegs data r2))`;
    `canonicalFp data (FPMovToReg r1 r2 r3) =
       FPMovToReg r1 (canonicalRegs data r2) (canonicalRegs data r3)`;
    `canonicalFp data (FPMovFromReg r1 r2 r3) =
-      FPMovFromReg r1 (canonicalRegs data r2) (canonicalRegs data r3)`];;
+      FPMovFromReg r1 (canonicalRegs data r2) (canonicalRegs data r3)`;
+   `(canonicalFp data (FPToInt r1 r2) =
+      FPToInt r1 (canonicalRegs data r2)) /\
+    (canonicalFp data (FPFromInt r1 r2) =
+      FPFromInt r1 (canonicalRegs data r2))`];;
 
 (* SEEN INSTRUCTIONS MEMORY *)
 
@@ -282,7 +282,7 @@ let memOpToNum_def = define_cases
 let loadToNumList_def = new_definition
   `loadToNumList op (a:num) ofs = [memOpToNum op; a + 100; wordToNum ofs]`;;
 
-(* the clauses in 4 quotations: r1 is reg and fp_reg; r2 is fp_reg and reg;
+(* the clauses in 5 quotations: r1 is reg and fp_reg; r2 is fp_reg and reg;
    r3 is fp_reg and reg, which one quotation cannot typecheck *)
 let fpToNumList_def = define_cases_clauses
   [`(fpToNumList (FPLess r1 r2 r3) = [5; r2 + 100; r3 + 100]) /\
@@ -297,11 +297,11 @@ let fpToNumList_def = define_cases_clauses
     (fpToNumList (FPDiv r1 r2 r3) = [14; r2 + 100; r3 + 100]) /\
     (fpToNumList (FPFma r1 r2 r3) = [15; r1 + 100; r2 + 100; r3 + 100]) /\
     // List never matched again
-    (fpToNumList (FPMov r1 r2) = [16; r2 + 100]) /\
-    (fpToNumList (FPToInt r1 r2) = [19; r2 + 100]) /\
-    (fpToNumList (FPFromInt r1 r2) = [20; r2 + 100])`;
+    (fpToNumList (FPMov r1 r2) = [16; r2 + 100])`;
    `fpToNumList (FPMovToReg r1 r2 r3) = [17; r2 + 100; r3 + 100]`;
-   `fpToNumList (FPMovFromReg r1 r2 r3) = [18; r2 + 100; r3 + 100]`];;
+   `fpToNumList (FPMovFromReg r1 r2 r3) = [18; r2 + 100; r3 + 100]`;
+   `(fpToNumList (FPToInt r1 r2) = [19; r2 + 100]) /\
+    (fpToNumList (FPFromInt r1 r2) = [20; r2 + 100])`];;
 
 let instToNumList_def = new_definition
   `instToNumList x1 =
@@ -546,10 +546,10 @@ Signification of the terms:
     b -> binop
     s -> string
 *)
-(* the clauses in 6 quotations: c is cmp, wordLang$prog and prog; p is num,
-   wordLang$prog and prog; p1 is num, wordLang$prog and prog; p2 is num,
-   wordLang$prog and prog; r2 is num, ('a reg_imm) and (num list), which one
-   quotation cannot typecheck *)
+(* the clauses in 10 quotations: c is cmp, wordLang$prog and prog; p is
+   wordLang$prog, prog and num; p1 is wordLang$prog, prog and num; p2 is
+   wordLang$prog, prog and num; r2 is ('a reg_imm), num and (num list), which
+   one quotation cannot typecheck *)
 let word_cse_def,word_cse_ind = define_rec_clauses
   [`(word_cse data (word_Move r rs) =
         let data' = canonicalMoveRegs data rs in
@@ -592,10 +592,21 @@ let word_cse_def,word_cse_ind = define_rec_clauses
                               data))) (knowledge_gets_mem_fupd (K (CONS
                                   (x,canonicalRegs data v) new_gets_mem))
                                   data),
-                           word_Set x e)) /\
-    (word_cse data (word_Call ret dest args handler) =
-                (empty_data,word_Call ret dest args handler)) /\
-    (word_cse data ((word_OpCurrHeap b r1 r2):'a word_prog) =
+                           word_Set x e))`;
+   `word_cse data (word_MustTerminate p) =
+                let (data',p') = word_cse data p in
+                    (data',word_MustTerminate p')`;
+   `word_cse data (word_Call ret dest args handler) =
+                (empty_data,word_Call ret dest args handler)`;
+   `word_cse data (word_Seq p1 p2) =
+        let (data1,p1') = word_cse data p1 in
+        let (data2,p2') = word_cse data1 p2 in
+          (data2,word_Seq p1' p2')`;
+   `word_cse data (word_If c r1 r2 p1 p2) =
+        let (data1,p1') = word_cse data p1 in
+        let (data2,p2') = word_cse data p2 in
+          (merge_data data1 data2,word_If c r1 r2 p1' p2')`;
+   `(word_cse data ((word_OpCurrHeap b r1 r2):'a word_prog) =
         let data = invalidate_data data r1 in
           // r2 = r1 reads the register the instruction overwrites; such a fact
           // would not describe the post-state, so it is not stored.
@@ -615,12 +626,13 @@ let word_cse_def,word_cse_ind = define_rec_clauses
     (word_cse data (word_Store e r) = (knowledge_loads_mem_fupd (K
         balanced_map_empty) data,word_Store e r)) /\
     (word_cse data (word_Assign r e) = (data,word_Assign r e)) /\
-    (word_cse data (word_Raise r) = (data,word_Raise r)) /\
+    (word_cse data (word_Raise r) = (data,word_Raise r))`;
+   `(word_cse data (word_Return r1 r2) = (data,word_Return r1 r2)) /\
     (word_cse data word_Tick = (data,word_Tick)) /\
     (word_cse data (word_Alloc r m) = (empty_data,word_Alloc r m)) /\
     (word_cse data (word_Install p l dp dl m) = (empty_data,word_Install p l
-    dp dl m)) /\
-    // Buffer writes touch only the code/data buffers, nothing we track.
+    dp dl m))`;
+   `// Buffer writes touch only the code/data buffers, nothing we track.
     (word_cse data (word_CodeBufferWrite r1 r2) =
         (data,word_CodeBufferWrite r1 r2)) /\
     (word_cse data (word_DataBufferWrite r1 r2) = (data,word_DataBufferWrite
@@ -639,25 +651,13 @@ let word_cse_def,word_cse_ind = define_rec_clauses
     // facts describe, so loads_mem survives both.
     (word_cse data (word_ShareInst op r exp) =
       let data = (if is_store op then data else invalidate_data data r) in
-        (data,word_ShareInst op r exp)) /\
-    (word_cse data (word_Break k) = (data,word_Break k)) /\
-    (word_cse data (word_Continue k) = (data,word_Continue k))`;
-   `word_cse data (word_MustTerminate p) =
-                let (data',p') = word_cse data p in
-                    (data',word_MustTerminate p')`;
-   `word_cse data (word_Seq p1 p2) =
-        let (data1,p1') = word_cse data p1 in
-        let (data2,p2') = word_cse data1 p2 in
-          (data2,word_Seq p1' p2')`;
-   `word_cse data (word_If c r1 r2 p1 p2) =
-        let (data1,p1') = word_cse data p1 in
-        let (data2,p2') = word_cse data p2 in
-          (merge_data data1 data2,word_If c r1 r2 p1' p2')`;
-   `word_cse data (word_Return r1 r2) = (data,word_Return r1 r2)`;
+        (data,word_ShareInst op r exp))`;
    `// Conservative: optimise the loop body from empty state.
     word_cse data (word_Loop names c exit_names) =
       let (_,c') = word_cse empty_data c in
-        (empty_data,word_Loop names c' exit_names)`];;
+        (empty_data,word_Loop names c' exit_names)`;
+   `(word_cse data (word_Break k) = (data,word_Break k)) /\
+    (word_cse data (word_Continue k) = (data,word_Continue k))`];;
 
 let word_common_subexp_elim_def = new_definition
   `word_common_subexp_elim prog =

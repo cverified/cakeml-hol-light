@@ -2,7 +2,7 @@
 (*  word_inst: ported from HOL4's
     compiler/backend/word_instScript.sml
     A definition theory, with 14 definitions and 7 theorems.  Needed
-    by 11 files of the port.  *)
+    by 10 files of the port.  *)
 (* ======================================================== *)
 
 (*

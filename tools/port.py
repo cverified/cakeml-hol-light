@@ -3077,7 +3077,9 @@ class Porter:
       rel = fmt(found_rel, last=1) if found_rel else None
       # a measure that uses the size function of a datatype needs
       # it to be there, and this relation was not there when the
-      # prelude was made
+      # prelude was made (and what that one asked for goes with it)
+      self.sizes_made = {t: b2 for t, b2 in self.sizes_made.items()
+                         if b2 != hterm.BLOCK[0]}
       sizes = self.size_prelude((rel or '') + ' ' +
                                 (term if term else clauses))
       def inset(r):

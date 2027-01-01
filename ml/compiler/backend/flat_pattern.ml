@@ -262,7 +262,7 @@ let op_sets_globals_EX = prove
  (`op_sets_globals op = (?n. op = flat_GlobalVarInit n)`,
   CHEAT_TAC);;
 
-(* the clauses in two quotations: fs is ((varN # varN # exp) list) and
+(* the clauses in 6 quotations: fs is ((varN # varN # exp) list) and
    (_#_#_)list; ps is ((pat # exp) list), (_)list and (_#_)list; t is tra and
    varN; xs is (exp list) and (_)list, which one quotation cannot typecheck
    *)
@@ -285,8 +285,11 @@ let flat_pattern_compile_exp_def,flat_pattern_compile_exp_ind =
         (k,(sgx \/ sgp),flat_Handle t y [(flat_Pvar nm,exp)])) /\
     (flat_pattern_compile_exp cfg (flat_Con t ts xs) =
         let (i,sg,ys) = flat_pattern_compile_exps cfg (REVERSE xs) in
-        (i,sg,flat_Con t ts (REVERSE ys))) /\
-    (flat_pattern_compile_exp cfg (flat_App t op xs) =
+        (i,sg,flat_Con t ts (REVERSE ys)))`;
+   `flat_pattern_compile_exp cfg (flat_Fun t vs x) =
+        let (i,sg,y) = flat_pattern_compile_exp cfg x in
+        (i,sg,flat_Fun t vs y)`;
+   `(flat_pattern_compile_exp cfg (flat_App t op xs) =
         let (i,sg,ys) = flat_pattern_compile_exps cfg (REVERSE xs) in
         (i,(sg \/ op_sets_globals op),flat_App t op (REVERSE ys))) /\
     (flat_pattern_compile_exp cfg (flat_Mat t x ps) =
@@ -303,34 +306,31 @@ let flat_pattern_compile_exp_def,flat_pattern_compile_exp_ind =
         let (j,sg2,y2) = flat_pattern_compile_exp cfg x2 in
         let k = (match v with NONE -> 0 | SOME vid -> dec_name_to_num vid)
             in
-        (MAX i (MAX j k),(sg1 \/ sg2),flat_Let t v y1 y2)) /\
-    (flat_pattern_compile_exp cfg (flat_If t x1 x2 x3) =
+        (MAX i (MAX j k),(sg1 \/ sg2),flat_Let t v y1 y2))`;
+   `flat_pattern_compile_exp cfg (flat_Letrec t fs x) =
+        let ys = MAP (\(a,b,c). (a,b,flat_pattern_compile_exp cfg c)) fs in
+        let (i,sgx,y) = flat_pattern_compile_exp cfg x in
+        let j = MAX_LIST (MAP (\(_,_,(j,_,_)). j) ys) in
+        let sgfs = EX (\(_,_,(_,sg,_)). sg) ys in
+        let fs2 = MAP (\(a,b,(_,_,exp)). (a,b,exp)) ys in
+        (MAX i j,(sgfs \/ sgx),flat_Letrec t fs2 y)`;
+   `(flat_pattern_compile_exp cfg (flat_If t x1 x2 x3) =
         let (i,sg1,y1) = flat_pattern_compile_exp cfg x1 in
         let (j,sg2,y2) = flat_pattern_compile_exp cfg x2 in
         let (k,sg3,y3) = flat_pattern_compile_exp cfg x3 in
         (MAX i (MAX j k),(sg1 \/ sg2 \/ sg3),SmartIf t y1 y2 y3)) /\
     (flat_pattern_compile_exp cfg exp = (0,F,exp)) /\
     (flat_pattern_compile_exps cfg [] = (0,F,[])) /\
-    (compile_match cfg [] = (0,F,[])) /\
-    (compile_match cfg (CONS (p,x) ps) =
-        let (i,sgx,y) = flat_pattern_compile_exp cfg x in
-        let j = max_dec_name (flat_pat_bindings p) in
-        let (k,sgp,ps2) = compile_match cfg ps in
-        (MAX i (MAX j k),(sgx \/ sgp),(CONS (p,y) ps2)))`;
-   `(flat_pattern_compile_exp cfg (flat_Fun t vs x) =
-        let (i,sg,y) = flat_pattern_compile_exp cfg x in
-        (i,sg,flat_Fun t vs y)) /\
-    (flat_pattern_compile_exp cfg (flat_Letrec t fs x) =
-        let ys = MAP (\(a,b,c). (a,b,flat_pattern_compile_exp cfg c)) fs in
-        let (i,sgx,y) = flat_pattern_compile_exp cfg x in
-        let j = MAX_LIST (MAP (\(_,_,(j,_,_)). j) ys) in
-        let sgfs = EX (\(_,_,(_,sg,_)). sg) ys in
-        let fs2 = MAP (\(a,b,(_,_,exp)). (a,b,exp)) ys in
-        (MAX i j,(sgfs \/ sgx),flat_Letrec t fs2 y)) /\
     (flat_pattern_compile_exps cfg (CONS x xs) =
         let (i,sgx,y) = flat_pattern_compile_exp cfg x in
         let (j,sgy,ys) = flat_pattern_compile_exps cfg xs in
-        (MAX i j,(sgx \/ sgy),CONS y ys))`];;
+        (MAX i j,(sgx \/ sgy),CONS y ys)) /\
+    (compile_match cfg [] = (0,F,[]))`;
+   `compile_match cfg (CONS (p,x) ps) =
+        let (i,sgx,y) = flat_pattern_compile_exp cfg x in
+        let j = max_dec_name (flat_pat_bindings p) in
+        let (k,sgp,ps2) = compile_match cfg ps in
+        (MAX i (MAX j k),(sgx \/ sgp),(CONS (p,y) ps2))`];;
 
 let LENGTH_compile_exps_IMP = prove
  (`(!cfg x. let v = flat_pattern_compile_exp cfg x in T) /\

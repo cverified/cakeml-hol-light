@@ -257,8 +257,8 @@ let contains_App_SOME_EXISTS = prove
   max_app [x]) ls`,
   CHEAT_TAC);;
 
-(* the clauses in two quotations: fns is ((num # exp) list) and (_#_)list; x2
-   is exp, (exp list) and (_)list; xs is (exp list) and (_)list, which one
+(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
+   x2 is exp, (exp list) and (_)list; xs is (exp list) and (_)list, which one
    quotation cannot typecheck *)
 let every_Fn_SOME_def,every_Fn_SOME_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -279,22 +279,22 @@ let every_Fn_SOME_def,every_Fn_SOME_ind = assume_definition_rec_clauses
     (every_Fn_SOME [clos_Tick _ x1] <=>
          every_Fn_SOME [x1]) /\
     (every_Fn_SOME [clos_Op _ op xs] <=>
-         every_Fn_SOME xs) /\
+         every_Fn_SOME xs)`;
+   `(every_Fn_SOME [clos_App _ loc_opt x1 x2] <=>
+         every_Fn_SOME [x1] /\
+         every_Fn_SOME x2) /\
     (every_Fn_SOME [clos_Fn _ loc_opt vs num_args x1] <=>
          IS_SOME loc_opt /\
          every_Fn_SOME [x1]) /\
     (every_Fn_SOME [clos_Letrec _ loc_opt vs fns x1] <=>
          IS_SOME loc_opt /\
          every_Fn_SOME (MAP SND fns) /\
-         every_Fn_SOME [x1]) /\
-    (every_Fn_SOME [clos_Handle _ x1 x2] <=>
+         every_Fn_SOME [x1])`;
+   `(every_Fn_SOME [clos_Handle _ x1 x2] <=>
          every_Fn_SOME [x1] /\
          every_Fn_SOME [x2]) /\
     (every_Fn_SOME [clos_Call _ ticks dest xs] <=>
-         every_Fn_SOME xs)`;
-   `every_Fn_SOME [clos_App _ loc_opt x1 x2] <=>
-         every_Fn_SOME [x1] /\
-         every_Fn_SOME x2`];;
+         every_Fn_SOME xs)`];;
 add_simp every_Fn_SOME_def;;
 
 let every_Fn_SOME_EVERY = prove
@@ -306,8 +306,8 @@ let every_Fn_SOME_APPEND = prove
   CHEAT_TAC);;
 add_simp every_Fn_SOME_APPEND;;
 
-(* the clauses in two quotations: fns is ((num # exp) list) and (_#_)list; x2
-   is exp, (exp list) and (_)list; xs is (exp list) and (_)list, which one
+(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
+   x2 is exp, (exp list) and (_)list; xs is (exp list) and (_)list, which one
    quotation cannot typecheck *)
 let every_Fn_vs_NONE_def,every_Fn_vs_NONE_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -328,22 +328,22 @@ let every_Fn_vs_NONE_def,every_Fn_vs_NONE_ind = assume_definition_rec_clauses
     (every_Fn_vs_NONE [clos_Tick _ x1] <=>
          every_Fn_vs_NONE [x1]) /\
     (every_Fn_vs_NONE [clos_Op _ op xs] <=>
-         every_Fn_vs_NONE xs) /\
+         every_Fn_vs_NONE xs)`;
+   `(every_Fn_vs_NONE [clos_App _ loc_opt x1 x2] <=>
+         every_Fn_vs_NONE [x1] /\
+         every_Fn_vs_NONE x2) /\
     (every_Fn_vs_NONE [clos_Fn _ loc vs_opt num_args x1] <=>
          IS_NONE vs_opt /\
          every_Fn_vs_NONE [x1]) /\
     (every_Fn_vs_NONE [clos_Letrec _ loc vs_opt fns x1] <=>
          IS_NONE vs_opt /\
          every_Fn_vs_NONE (MAP SND fns) /\
-         every_Fn_vs_NONE [x1]) /\
-    (every_Fn_vs_NONE [clos_Handle _ x1 x2] <=>
+         every_Fn_vs_NONE [x1])`;
+   `(every_Fn_vs_NONE [clos_Handle _ x1 x2] <=>
          every_Fn_vs_NONE [x1] /\
          every_Fn_vs_NONE [x2]) /\
     (every_Fn_vs_NONE [clos_Call _ ticks dest xs] <=>
-         every_Fn_vs_NONE xs)`;
-   `every_Fn_vs_NONE [clos_App _ loc_opt x1 x2] <=>
-         every_Fn_vs_NONE [x1] /\
-         every_Fn_vs_NONE x2`];;
+         every_Fn_vs_NONE xs)`];;
 add_simp every_Fn_vs_NONE_def;;
 
 let every_Fn_vs_NONE_EVERY = prove
@@ -360,8 +360,8 @@ let every_Fn_vs_NONE_APPEND = prove
   CHEAT_TAC);;
 add_simp every_Fn_vs_NONE_APPEND;;
 
-(* the clauses in two quotations: fns is ((num # exp) list) and (_#_)list; x2
-   is exp, (exp list) and (_)list; xs is (exp list) and (_)list, which one
+(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
+   x2 is exp, (exp list) and (_)list; xs is (exp list) and (_)list, which one
    quotation cannot typecheck *)
 let every_Fn_vs_SOME_def,every_Fn_vs_SOME_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -382,22 +382,22 @@ let every_Fn_vs_SOME_def,every_Fn_vs_SOME_ind = assume_definition_rec_clauses
     (every_Fn_vs_SOME [clos_Tick _ x1] <=>
          every_Fn_vs_SOME [x1]) /\
     (every_Fn_vs_SOME [clos_Op _ op xs] <=>
-         every_Fn_vs_SOME xs) /\
+         every_Fn_vs_SOME xs)`;
+   `(every_Fn_vs_SOME [clos_App _ loc_opt x1 x2] <=>
+         every_Fn_vs_SOME [x1] /\
+         every_Fn_vs_SOME x2) /\
     (every_Fn_vs_SOME [clos_Fn _ loc vs_opt num_args x1] <=>
          IS_SOME vs_opt /\
          every_Fn_vs_SOME [x1]) /\
     (every_Fn_vs_SOME [clos_Letrec _ loc vs_opt fns x1] <=>
          IS_SOME vs_opt /\
          every_Fn_vs_SOME (MAP SND fns) /\
-         every_Fn_vs_SOME [x1]) /\
-    (every_Fn_vs_SOME [clos_Handle _ x1 x2] <=>
+         every_Fn_vs_SOME [x1])`;
+   `(every_Fn_vs_SOME [clos_Handle _ x1 x2] <=>
          every_Fn_vs_SOME [x1] /\
          every_Fn_vs_SOME [x2]) /\
     (every_Fn_vs_SOME [clos_Call _ ticks dest xs] <=>
-         every_Fn_vs_SOME xs)`;
-   `every_Fn_vs_SOME [clos_App _ loc_opt x1 x2] <=>
-         every_Fn_vs_SOME [x1] /\
-         every_Fn_vs_SOME x2`];;
+         every_Fn_vs_SOME xs)`];;
 add_simp every_Fn_vs_SOME_def;;
 
 let every_Fn_vs_SOME_EVERY = prove
@@ -422,8 +422,8 @@ let exp1_size_rw = prove
   CHEAT_TAC);;
 add_simp exp1_size_rw;;
 
-(* the clauses in three quotations: t is tra, mlstring and (mlstring list),
-   which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: t is tra, mlstring and (mlstring list), which
+   one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE clos_exp_size
    which is not one that HOL Light takes here, so the
@@ -450,17 +450,17 @@ let no_mti_def,no_mti_ind = define_shaped_rec_clauses
     (no_mti (clos_App t opt e es) <=>
         LENGTH es = 1 /\ opt = NONE /\
         ALL no_mti es /\
-        no_mti e) /\
-    (no_mti (clos_Op t op es) <=>
-        ALL no_mti es)`;
+        no_mti e)`;
    `no_mti (clos_Fn t opt1 opt2 num_args e) <=>
         num_args = 1 /\ opt1 = NONE /\ opt2 = NONE /\
         no_mti e`;
    `no_mti (clos_Letrec t opt1 opt2 funs e) <=>
         no_mti e /\ opt1 = NONE /\ opt2 = NONE /\
-        ALL (\x. FST x = 1 /\ no_mti (SND x)) funs`];;
+        ALL (\x. FST x = 1 /\ no_mti (SND x)) funs`;
+   `no_mti (clos_Op t op es) <=>
+        ALL no_mti es`];;
 
-(* the clauses in two quotations: x2 is exp, (exp list) and (_)list; xs is
+(* the clauses in three quotations: x2 is exp, (exp list) and (_)list; xs is
    (exp list) and (_)list, which one quotation cannot typecheck *)
 let fv_def,fv_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -474,17 +474,17 @@ let fv_def,fv_ind = assume_definition_rec_clauses
          fv n xs \/ fv (n + LENGTH xs) [x2]) /\
     (fv n [clos_Raise _ x1] <=> fv n [x1]) /\
     (fv n [clos_Tick _ x1] <=> fv n [x1]) /\
-    (fv n [clos_Op _ op xs] <=> fv n xs) /\
+    (fv n [clos_Op _ op xs] <=> fv n xs)`;
+   `(fv n [clos_App _ loc_opt x1 x2] <=>
+         fv n [x1] \/ fv n x2) /\
     (fv n [clos_Fn _ loc vs num_args x1] <=>
          fv (n + num_args) [x1]) /\
     (fv n [clos_Letrec _ loc vs fns x1] <=>
          EX (\(num_args,x). fv (n + num_args + LENGTH fns) [x]) fns \/
-             fv (n + LENGTH fns) [x1]) /\
-    (fv n [clos_Handle _ x1 x2] <=>
+             fv (n + LENGTH fns) [x1])`;
+   `(fv n [clos_Handle _ x1 x2] <=>
          fv n [x1] \/ fv (n + 1) [x2]) /\
-    (fv n [clos_Call _ ticks dest xs] <=> fv n xs)`;
-   `fv n [clos_App _ loc_opt x1 x2] <=>
-         fv n [x1] \/ fv n x2`];;
+    (fv n [clos_Call _ ticks dest xs] <=> fv n xs)`];;
 
 let fv_append = prove
  (`!v l1. fv v (APPEND l1 l2) <=> fv v l1 \/ fv v l2`,
@@ -1253,12 +1253,12 @@ let esgc_free_def,esgc_free_ind = define_shaped_rec_clauses
     (closProps_esgc_free (clos_App _ _ e args) <=> closProps_esgc_free e
     /\ ALL closProps_esgc_free args) /\
     (closProps_esgc_free (clos_Fn _ _ _ _ b) <=> closProps_set_globals b =
-    EMPTY_BAG) /\
-    (closProps_esgc_free (clos_Op _ _ args) <=> ALL closProps_esgc_free
-    args)`;
-   `closProps_esgc_free (clos_Letrec _ _ _ binds bod) <=>
+    EMPTY_BAG)`;
+   `(closProps_esgc_free (clos_Letrec _ _ _ binds bod) <=>
         closProps_elist_globals (MAP SND binds) = EMPTY_BAG
-            /\ closProps_esgc_free bod`];;
+            /\ closProps_esgc_free bod) /\
+    (closProps_esgc_free (clos_Op _ _ args) <=> ALL closProps_esgc_free
+    args)`];;
 
 (* HOL4 closPropsScript.sml:1854-1855: a theorem that HOL4 states as the
    value of an ML expression: esgc_free_def *)
@@ -1955,7 +1955,7 @@ let evaluate_code_SUBMAP = prove
     SUBMAP_rel s1 s2))`,
   CHEAT_TAC);;
 
-(* the clauses in two quotations: es is (exp list), ((num # exp) list) and
+(* the clauses in three quotations: es is (exp list), ((num # exp) list) and
    (_#_)list, which one quotation cannot typecheck *)
 let obeys_max_app_def,obeys_max_app_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -1971,15 +1971,15 @@ let obeys_max_app_def,obeys_max_app_ind = assume_definition_rec_clauses
     (obeys_max_app m (clos_Call _ _ _ es) <=> ALL (obeys_max_app m) es) /\
     (obeys_max_app m (clos_App _ _ e es) <=> LENGTH es <= m /\ obeys_max_app
     m e /\ ALL (obeys_max_app m) es) /\
-    (obeys_max_app m (clos_Fn _ _ _ _ e) <=> obeys_max_app m e) /\
-    (obeys_max_app m (clos_Op _ _ es) <=> ALL (obeys_max_app m) es)`;
+    (obeys_max_app m (clos_Fn _ _ _ _ e) <=> obeys_max_app m e)`;
    `obeys_max_app m (clos_Letrec _ _ _ es e) <=> ALL (obeys_max_app m) (MAP
-    SND es) /\ obeys_max_app m e`];;
+    SND es) /\ obeys_max_app m e`;
+   `obeys_max_app m (clos_Op _ _ es) <=> ALL (obeys_max_app m) es`];;
 
 (* HOL4 closPropsScript.sml:3562-3564: a theorem that HOL4 states as the
    value of an ML expression: obeys_max_app_def *)
 
-(* the clauses in two quotations: es is (exp list), ((num # exp) list) and
+(* the clauses in three quotations: es is (exp list), ((num # exp) list) and
    (_#_)list, which one quotation cannot typecheck *)
 let no_Labels_def,no_Labels_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -1992,11 +1992,11 @@ let no_Labels_def,no_Labels_ind = assume_definition_rec_clauses
     (no_Labels (clos_Tick _ e) <=> no_Labels e) /\
     (no_Labels (clos_Call _ _ _ es) <=> ALL no_Labels es) /\
     (no_Labels (clos_App _ _ e es) <=> no_Labels e /\ ALL no_Labels es) /\
-    (no_Labels (clos_Fn _ _ _ _ e) <=> no_Labels e) /\
-    (no_Labels (clos_Op _ op es) <=> (!n. ~(op = clos_Label n)) /\ ALL
-    no_Labels es)`;
+    (no_Labels (clos_Fn _ _ _ _ e) <=> no_Labels e)`;
    `no_Labels (clos_Letrec _ _ _ es e) <=> ALL no_Labels (MAP SND es)
-    /\ no_Labels e`];;
+    /\ no_Labels e`;
+   `no_Labels (clos_Op _ op es) <=> (!n. ~(op = clos_Label n)) /\ ALL
+    no_Labels es`];;
 
 (* HOL4 closPropsScript.sml:3586-3588: a theorem that HOL4 states as the
    value of an ML expression: no_Labels_def *)
@@ -2085,7 +2085,7 @@ let any_dests_call_dests_app_dests = prove
   (app_call_dests (SOME F)) xs`,
   CHEAT_TAC);;
 
-(* the clauses in three quotations: es is (exp list), ((num # exp) list) and
+(* the clauses in 4 quotations: es is (exp list), ((num # exp) list) and
    (_#_)list; l is num and (num option), which one quotation cannot typecheck
    *)
 let closProps_get_code_labels_def,closProps_get_code_labels_ind =
@@ -2108,10 +2108,7 @@ let closProps_get_code_labels_def,closProps_get_code_labels_ind =
       /\
     (closProps_get_code_labels (clos_Call _ _ l es) =
         {l} UNION UNIONS (set_of_list (MAP closProps_get_code_labels
-            es))) /\
-    (closProps_get_code_labels (clos_Op _ op es) =
-        UNIONS (set_of_list (MAP closProps_get_code_labels es)) UNION
-        assign_get_code_label op)`;
+            es)))`;
    `(closProps_get_code_labels (clos_App _ l e es) =
         (match l with NONE -> {} | SOME n -> {n}) UNION
         closProps_get_code_labels e UNION
@@ -2124,7 +2121,10 @@ let closProps_get_code_labels_def,closProps_get_code_labels_ind =
          IMAGE (\k. n + 2 * k) (count (LENGTH es))) UNION
         closProps_get_code_labels e UNION
         UNIONS (set_of_list (MAP closProps_get_code_labels (MAP SND
-            es)))`];;
+            es)))`;
+   `closProps_get_code_labels (clos_Op _ op es) =
+        UNIONS (set_of_list (MAP closProps_get_code_labels es)) UNION
+        assign_get_code_label op`];;
 
 (* HOL4 closPropsScript.sml:3733-3735: a theorem that HOL4 states as the
    value of an ML expression: get_code_labels_def *)

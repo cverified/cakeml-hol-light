@@ -410,30 +410,30 @@ let conv_Exp_def,conv_Exp_ind = define_guess_clauses
                            then SOME (pan_Const (n2w 0))
                        else OPTION_CHOICE (conv_const leaf) (conv_var
                            leaf)) /\
-    (conv_binaryExps [] e = SOME e) /\
-    (conv_binaryExps _ _ = NONE) /\
-    // Impossible: ruled out by grammar.
-    (conv_panops [] e = SOME e) /\
-    (conv_panops _ _ = NONE) /\
-    // Impossible: ruled out by grammar.
-    (conv_shifts [] e = SOME e) /\
-    (conv_shifts _ _ = NONE)`;
-   `conv_binaryExps (CONS t1 (CONS t2 ts)) res =
+    (conv_binaryExps [] e = SOME e)`;
+   `(conv_binaryExps (CONS t1 (CONS t2 ts)) res =
         OPTION_BIND (conv_binop t1) (\op. OPTION_BIND (conv_Exp t2) (\e.
            match res with
              pan_Op bop es -> if ~(bop = op) \/ isSubOp res then
                             conv_binaryExps ts (pan_Op op [res; e])
                           else conv_binaryExps ts (pan_Op bop (APPEND es
                               [e]))
-           | e' -> conv_binaryExps ts (pan_Op op [e'; e])))`;
-   `conv_panops (CONS t1 (CONS t2 ts)) res =
+           | e' -> conv_binaryExps ts (pan_Op op [e'; e])))) /\
+    (conv_binaryExps _ _ = NONE) /\
+    // Impossible: ruled out by grammar.
+    (conv_panops [] e = SOME e)`;
+   `(conv_panops (CONS t1 (CONS t2 ts)) res =
         OPTION_BIND (conv_panop t1) (\op. OPTION_BIND (conv_Exp t2) (\e.
            match res with
              pan_Panop bop es -> conv_panops ts (pan_Panop op [res; e])
-           | e' -> conv_panops ts (pan_Panop op [e'; e])))`;
-   `conv_shifts (CONS t1 (CONS t2 ts)) res =
+           | e' -> conv_panops ts (pan_Panop op [e'; e])))) /\
+    (conv_panops _ _ = NONE) /\
+    // Impossible: ruled out by grammar.
+    (conv_shifts [] e = SOME e)`;
+   `(conv_shifts (CONS t1 (CONS t2 ts)) res =
         OPTION_BIND (conv_shift t1) (\op. OPTION_BIND (conv_Exp t2) (\e.
-           conv_shifts ts (pan_Shift op res e)))`];;
+           conv_shifts ts (pan_Shift op res e)))) /\
+    (conv_shifts _ _ = NONE)`];;
 
 (** Handles all statements which cannot contain
   * Prog nodes as children. *)
@@ -908,12 +908,12 @@ let localise_prog_def,localise_prog_ind = define_guess
    cannot typecheck *)
 let localise_topdec_def = define_cases_clauses
   [`(localise_topdec ls (Decl sh v e) = Decl sh v e) /\
-    (localise_topdec ls (Name nm fld) = Name nm fld) /\
+    (localise_topdec ls (Name nm fld) = Name nm fld)`;
+   `(localise_topdec ls (ExnDecl nm sh) = ExnDecl nm sh) /\
     (localise_topdec ls (Function fi) =
     Function (fun_decl_body_fupd (K (localise_prog (FOLDL (\m p.
         mlmap_insert m p one) ls (MAP FST (fun_decl_params fi)))
-        (fun_decl_body fi))) fi))`;
-   `localise_topdec ls (ExnDecl nm sh) = ExnDecl nm sh`];;
+        (fun_decl_body fi))) fi))`];;
 
 let localise_topdecs_def = new_definition
   `localise_topdecs decs = MAP (localise_topdec (mlmap_empty

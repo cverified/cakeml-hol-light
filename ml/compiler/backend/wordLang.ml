@@ -2,7 +2,7 @@
 (*  wordLang: ported from HOL4's
     compiler/backend/wordLangScript.sml
     A definition theory, with 15 definitions, 3 datatypes and 3
-    theorems.  Needed by 53 files of the port.  *)
+    theorems.  Needed by 57 files of the port.  *)
 (* ======================================================== *)
 
 (*

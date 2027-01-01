@@ -272,6 +272,7 @@ RECORD_OF = {
   # which it writes the c and the v: the global_env of the file
   # has those fields as well
   ('source_to_flatProof', 'env_all_rel'): 'sem_env',
+  ('to_data_cv', 'compile_decs_alt_def'): 'source_to_flat_environment',
 }
 
 # THM_RECLITS: the record types of the literals of a statement, in
@@ -654,6 +655,13 @@ CON_CLAUSE = {
 # stack_to_labProof is the state of stackSem everywhere except in
 # make_init, which builds one out of a state of labSem)
 FIELD_VAR_DEF = {
+  ('repl_types', 'check_ref_types_TS_def'): {'types': 'type_env'},
+  # the environment of source_to_flat, whose compile_decs this is
+  ('to_data_cv', 'compile_decs_alt_def'):
+    {'env': 'source_to_flat_environment',
+     'next': 'next_indices',
+     'envs': 'environment_generation_store',
+     "envs'": 'environment_generation_store'},
   # bvl_to_bvi takes the refs, the clock and the ffi of a state of
   # bvlSem and puts them in one of bviSem
   ('bviSem', 'bvl_to_bvi_def'):
@@ -4679,7 +4687,7 @@ AUX_SIZE = {
   ('crepLang', 'exp1_size'): '(list_size o crep_exp_size)',
   ('loopLang', 'exp1_size'): '(list_size o loop_exp_size)',
   ('ml_translator', 'v1_size'): 'list_size semanticPrimitives_v_size',
-  ('holSyntaxExtra', 'type1_size'): 'list_size holSyntax_type_size',
+  ('holSyntaxExtra', 'type1_size'): 'list_size type_size',
   # flatSem's v1_size is the size of the record of an environment,
   # and v2, v3 and v4 those of what is in one and of a v list
   ('flatProps', 'v1_size'): 'flatSem_environment_size',
@@ -4728,10 +4736,10 @@ AUX_SIZE = {
     'pair_size (\\x. x) clos_exp_size',
   ('closProps', 'v1_size'): 'list_size closSem_v_size',
   # fromSexp says the size itself: dec1_size is list_size dec_size
-  ('fromSexp', 'dec1_size'): 'list_size ast_dec_size',
+  ('fromSexp', 'dec1_size'): 'list_size dec_size',
   # panLang's shape1_size is the size of a shape list, and its
   # exp1_size the size of a list of its expressions
-  ('panLang', 'shape1_size'): 'list_size pan_shape_size',
+  ('panLang', 'shape1_size'): 'list_size shape_size',
   ('panLang', 'exp3_size'): '(list_size o pan_exp_size)',
   ('panLang', 'exp1_size'):
     '(\\l. list_size (pair_size mlstring_size'

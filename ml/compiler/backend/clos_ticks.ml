@@ -60,8 +60,8 @@ let clos_ticks_remove_ticks_def,clos_ticks_remove_ticks_ind =
          [clos_Fn t loc_opt vs num_args (HD (clos_ticks_remove_ticks
              [x1]))]`];;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_)list; t
-   is tra, (mlstring list) and mlstring; xs is (exp list), (_)list and
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_)list; t is
+   tra, (mlstring list) and mlstring; xs is (exp list), (_)list and
    (_#_)list, which one quotation cannot typecheck *)
 let clos_ticks_remove_ticks_sing_def,clos_ticks_remove_ticks_sing_ind =
   define_shaped_rec_clauses
@@ -88,20 +88,20 @@ let clos_ticks_remove_ticks_sing_def,clos_ticks_remove_ticks_sing_ind =
          (clos_Call t 0 dest (clos_ticks_remove_ticks_list xs))) /\
     (clos_ticks_remove_ticks_sing (clos_App t loc_opt x1 xs) =
          (clos_App t loc_opt ((clos_ticks_remove_ticks_sing (x1)))
-             (clos_ticks_remove_ticks_list xs))) /\
+             (clos_ticks_remove_ticks_list xs)))`;
+   `clos_ticks_remove_ticks_sing (clos_Letrec t loc_opt vs fns x1) =
+         let new_fns = remove_ticks_let fns in
+         (clos_Letrec t loc_opt vs new_fns
+             ((clos_ticks_remove_ticks_sing (x1))))`;
+   `(clos_ticks_remove_ticks_sing (clos_Fn t loc_opt vs num_args x1) =
+         (clos_Fn t loc_opt vs num_args ((clos_ticks_remove_ticks_sing
+             (x1))))) /\
     (clos_ticks_remove_ticks_list [] = []) /\
     (clos_ticks_remove_ticks_list (CONS (x:clos_exp) xs) = CONS
     (clos_ticks_remove_ticks_sing x) (clos_ticks_remove_ticks_list xs)) /\
     (remove_ticks_let [] = [])`;
-   `(clos_ticks_remove_ticks_sing (clos_Letrec t loc_opt vs fns x1) =
-         let new_fns = remove_ticks_let fns in
-         (clos_Letrec t loc_opt vs new_fns
-             ((clos_ticks_remove_ticks_sing (x1))))) /\
-    (remove_ticks_let (CONS (num_args,x) xs) = CONS
-    (num_args,clos_ticks_remove_ticks_sing x) (remove_ticks_let xs))`;
-   `clos_ticks_remove_ticks_sing (clos_Fn t loc_opt vs num_args x1) =
-         (clos_Fn t loc_opt vs num_args ((clos_ticks_remove_ticks_sing
-             (x1))))`];;
+   `remove_ticks_let (CONS (num_args,x) xs) = CONS
+    (num_args,clos_ticks_remove_ticks_sing x) (remove_ticks_let xs)`];;
 
 (* HOL4 clos_ticksScript.sml:77: ML code, not ported *)
 

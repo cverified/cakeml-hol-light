@@ -85,8 +85,8 @@ let LENGTH_let_op = prove
  (`!xs. LENGTH (clos_letop_let_op xs) = LENGTH xs`,
   CHEAT_TAC);;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_)list; t
-   is tra, (mlstring list) and mlstring; xs is (exp list), (_)list and
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_)list; t is
+   tra, (mlstring list) and mlstring; xs is (exp list), (_)list and
    (_#_)list, which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE (\x. match x with INL x -> clos_exp_size x
@@ -121,19 +121,19 @@ let clos_letop_let_op_sing_def,clos_letop_let_op_sing_ind =
     (clos_letop_let_op_sing (clos_Call t ticks dest xs) = (clos_Call t ticks
     dest (clos_letop_let_op_list xs))) /\
     (clos_letop_let_op_sing (clos_App t loc_opt x1 xs) = (clos_App t loc_opt
-    ((clos_letop_let_op_sing (x1))) (clos_letop_let_op_list xs))) /\
+    ((clos_letop_let_op_sing (x1))) (clos_letop_let_op_list xs)))`;
+   `clos_letop_let_op_sing (clos_Letrec t loc_opt vs fns x1) =
+         let new_fns = let_op_let fns in
+         (clos_Letrec t loc_opt vs new_fns ((clos_letop_let_op_sing
+             (x1))))`;
+   `(clos_letop_let_op_sing (clos_Fn t loc_opt vs num_args x1) = (clos_Fn t
+    loc_opt vs num_args ((clos_letop_let_op_sing (x1))))) /\
     (clos_letop_let_op_list [] = []) /\
     (clos_letop_let_op_list (CONS (x:clos_exp) xs) = CONS
     (clos_letop_let_op_sing x) (clos_letop_let_op_list xs)) /\
     (let_op_let [] = [])`;
-   `(clos_letop_let_op_sing (clos_Letrec t loc_opt vs fns x1) =
-         let new_fns = let_op_let fns in
-         (clos_Letrec t loc_opt vs new_fns ((clos_letop_let_op_sing
-             (x1))))) /\
-    (let_op_let (CONS (num_args,(x:clos_exp)) xs) = CONS
-    (num_args,clos_letop_let_op_sing x) (let_op_let xs))`;
-   `clos_letop_let_op_sing (clos_Fn t loc_opt vs num_args x1) = (clos_Fn t
-    loc_opt vs num_args ((clos_letop_let_op_sing (x1))))`];;
+   `let_op_let (CONS (num_args,(x:clos_exp)) xs) = CONS
+    (num_args,clos_letop_let_op_sing x) (let_op_let xs)`];;
 
 (* let_op_sing_eq *)
 let clos_letop_let_op_sing_eq = prove

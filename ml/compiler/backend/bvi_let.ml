@@ -192,13 +192,13 @@ let bvi_let_compile_sing_def,bvi_let_compile_sing_ind =
                       | SOME e -> SOME ((bvi_let_compile_sing (CONS 0
                           env) d e))))) /\
     (bvi_let_compile_sing env d (bvi_Return xs) = bvi_Return
-    (bvi_let_compile_list env d xs)) /\
+    (bvi_let_compile_list env d xs))`;
+   `(bvi_let_compile_sing env d (bvi_LetCall rets t dest xs y) =
+         bvi_LetCall rets t dest (bvi_let_compile_list env d xs)
+            (bvi_let_compile_sing (APPEND (REPLICATE rets 0) env) d y)) /\
     (bvi_let_compile_list env d [] = []) /\
     (bvi_let_compile_list env d (CONS x xs) = CONS (bvi_let_compile_sing
-    env d x) (bvi_let_compile_list env d xs))`;
-   `bvi_let_compile_sing env d (bvi_LetCall rets t dest xs y) =
-         bvi_LetCall rets t dest (bvi_let_compile_list env d xs)
-            (bvi_let_compile_sing (APPEND (REPLICATE rets 0) env) d y)`];;
+    env d x) (bvi_let_compile_list env d xs))`];;
 
 cake_term_facts := bvi_let_term_facts;;
 cake_cheat_budget := bvi_let_budget;;

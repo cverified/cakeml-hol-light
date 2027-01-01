@@ -136,16 +136,18 @@ let is_pure_def1 = prove
   v17) <=> F)`,
   CHEAT_TAC);;
 
-(* the clauses in three quotations: es is (exp list) and (_)list; fs is
+(* the clauses in 4 quotations: es is (exp list) and (_)list; fs is
    (_#_#_)list and (_)list; pes is ((pat # exp) list), (_)list and (_#_)list,
    which one quotation cannot typecheck *)
 let has_Eval_def,has_Eval_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
-  [`(has_Eval (flat_App t op es) <=> op = flat_Src ast_Eval \/ has_Eval_list
-    es) /\
+  [`has_Eval (flat_App t op es) <=> op = flat_Src ast_Eval \/ has_Eval_list
+    es`;
+   `(has_Eval (flat_Mat _ e pes) <=> has_Eval e \/ has_Eval_pats pes) /\
     (has_Eval (flat_Letrec _ funs e) <=> has_Eval e \/ has_Eval_funs funs) /\
     (has_Eval (flat_Raise _ e) <=> has_Eval e) /\
-    (has_Eval (flat_Con _ _ es) <=> has_Eval_list es) /\
+    (has_Eval (flat_Handle _ e pes) <=> has_Eval e \/ has_Eval_pats pes)`;
+   `(has_Eval (flat_Con _ _ es) <=> has_Eval_list es) /\
     (has_Eval (flat_Fun _ _ e) <=> has_Eval e) /\
     (has_Eval (flat_If _ e1 e2 e3) <=> has_Eval e1 \/ has_Eval e2 \/
     has_Eval e3) /\
@@ -153,12 +155,10 @@ let has_Eval_def,has_Eval_ind = assume_definition_rec_clauses
     (has_Eval _ <=> F) /\
     (has_Eval_list [] <=> F) /\
     (has_Eval_list (CONS e es) <=> has_Eval e \/ has_Eval_list es) /\
-    (has_Eval_pats [] <=> F) /\
-    (has_Eval_funs [] <=> F)`;
-   `(has_Eval (flat_Mat _ e pes) <=> has_Eval e \/ has_Eval_pats pes) /\
-    (has_Eval (flat_Handle _ e pes) <=> has_Eval e \/ has_Eval_pats pes) /\
-    (has_Eval_pats (CONS (p,e) pes) <=> has_Eval e \/ has_Eval_pats pes)`;
-   `has_Eval_funs (CONS (_,_,e) fs) <=> has_Eval e \/ has_Eval_funs fs`];;
+    (has_Eval_pats [] <=> F)`;
+   `(has_Eval_pats (CONS (p,e) pes) <=> has_Eval e \/ has_Eval_pats pes) /\
+    (has_Eval_funs [] <=> F) /\
+    (has_Eval_funs (CONS (_,_,e) fs) <=> has_Eval e \/ has_Eval_funs fs)`];;
 
 let dest_GlobalVarInit_def = new_definition
   `dest_GlobalVarInit x1 =
@@ -208,12 +208,12 @@ let find_loc_def,find_loc_ind = assume_definition_rec_clauses
             ((sptree_union (find_loc em) (find_locL (MAP SND p_es))):1
                 spt)) /\
     (find_loc (flat_Let _ _ el1 el2) = ((sptree_union (find_loc el1)
-    (find_loc el2)):1 spt)) /\
-    (find_locL [] = LN) /\
-    (find_locL (CONS e es) = sptree_union (find_loc e) (find_locL es))`;
-   `find_loc (flat_Letrec _ vv_es elr1) =
+    (find_loc el2)):1 spt))`;
+   `(find_loc (flat_Letrec _ vv_es elr1) =
             ((sptree_union (find_locL (MAP (SND o SND) vv_es))
-                (find_loc elr1)):1 spt)`];;
+                (find_loc elr1)):1 spt)) /\
+    (find_locL [] = LN) /\
+    (find_locL (CONS e es) = sptree_union (find_loc e) (find_locL es))`];;
 
 (* the clauses in two quotations: es is (exp list) and (_)list; p_es is ((pat
    # exp) list) and (_#_)list; vv_es is ((varN # varN # exp) list) and
@@ -238,13 +238,13 @@ let find_lookups_def,find_lookups_ind = assume_definition_rec_clauses
             sptree_union (find_lookups em) (find_lookupsL (MAP SND
                 p_es))) /\
     (find_lookups (flat_Let _ _ el1 el2) =
-            sptree_union (find_lookups el1) (find_lookups el2)) /\
+            sptree_union (find_lookups el1) (find_lookups el2))`;
+   `(find_lookups (flat_Letrec _ vv_es elr1) =
+            sptree_union (find_lookupsL (MAP (SND o SND) vv_es))
+                (find_lookups elr1)) /\
     (find_lookupsL [] = LN) /\
     (find_lookupsL (CONS e es) = sptree_union (find_lookups e)
-    (find_lookupsL es))`;
-   `find_lookups (flat_Letrec _ vv_es elr1) =
-            sptree_union (find_lookupsL (MAP (SND o SND) vv_es))
-                (find_lookups elr1)`];;
+    (find_lookupsL es))`];;
 
 let analyse_exp_def = new_definition
   `analyse_exp e = let locs = (find_loc e) in let lookups = (find_lookups e) in

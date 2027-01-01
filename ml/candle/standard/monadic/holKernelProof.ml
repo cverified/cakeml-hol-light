@@ -24,7 +24,7 @@ let _ = cake_theory "holKernelProof"
   ["holKernel"; "holSyntax"; "holSyntaxExtra"; "holSyntaxLib";
    "ml_monadBase"; "mllist"; "mlstring"];;
 
-let _ = do_list hide_constant ["Bool"; "const_list"];;
+let _ = do_list hide_constant ["Bool"; "const_list"; "exn"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
@@ -281,7 +281,7 @@ let can_thm = prove
   CHEAT_TAC);;
 
 let assoc_thm = prove
- (`!xs y z s s'.
+ (`!xs y z s (s':hol_refs).
       (assoc y xs s = (z,s')) ==>
       (s' = s) /\ (!i. (z = M_success i) ==> MEM (y,i) xs) /\
                   (!e. (z = M_failure e) ==> (!i. ~(MEM (y,i) xs)))`,
@@ -331,7 +331,7 @@ let dest_type_thm = prove
   CHEAT_TAC);;
 
 let dest_vartype_thm = prove
- (`!ty s z s'.
+ (`!ty s z (s':hol_refs).
       (dest_vartype ty s = (z,s')) ==> (s' = s) /\
       (!i. (z = M_success i) ==> (ty = holSyntax_Tyvar i))`,
   CHEAT_TAC);;
@@ -448,7 +448,7 @@ let mk_var_thm = prove
 
 let mk_abs_thm = prove
  (`!res.
-      (mk_abs (bvar,bod) s = (res,s1)) /\
+      (mk_abs (bvar,bod) s = (res,(s1:hol_refs))) /\
       TERM defs bvar /\
       TERM defs bod ==>
       (s1 = s) /\ (!t. (res = M_success t) ==> TERM defs t /\ (t =
@@ -719,12 +719,12 @@ let forall_thm = prove
 
 (* [local] *)
 let assoc_state = prove
- (`!xs x. ?r. assoc x xs s = (r,s)`,
+ (`!xs x. ?r. assoc x xs (s:hol_refs) = (r,s)`,
   CHEAT_TAC);;
 
 (* [local] *)
 let type_of_state = prove
- (`!tm. ?r. type_of tm s = (r,s)`,
+ (`!tm. ?r. type_of tm (s:hol_refs) = (r,s)`,
   CHEAT_TAC);;
 
 let variant_thm = prove
@@ -883,7 +883,7 @@ let map_type_of = prove
 
 (* [local] *)
 let map_type_of_state = prove
- (`!ls s r s'.
+ (`!ls s r (s':hol_refs).
        (holKernel_map type_of ls s = (r,s')) ==>
        (s' = s)`,
   CHEAT_TAC);;
@@ -1055,7 +1055,7 @@ let LIST_REL_MAP_EQ = prove
 
 let new_specification_thm = prove
  (`THM defs th /\ STATE defs s ==>
-    (match new_specification th s with (M_failure exn,s') -> (s' = s)
+    (match new_specification th s with (M_failure exn',s') -> (s' = s)
     | (M_success th,s') -> (?d. THM (CONS d defs) th /\
                               STATE (CONS d defs) s' /\
                               (!th. THM defs th ==> THM (CONS d defs)
@@ -1066,7 +1066,7 @@ let new_specification_thm = prove
 
 let new_basic_definition_thm = prove
  (`TERM defs tm /\ STATE defs s ==>
-    (match new_basic_definition tm s with (M_failure exn,s') -> (s' = s)
+    (match new_basic_definition tm s with (M_failure exn',s') -> (s' = s)
     | (M_success th,s') -> (?d. THM (CONS d defs) th /\
                               STATE (CONS d defs) s' /\
                               (!th. THM defs th ==> THM (CONS d defs)
@@ -1076,7 +1076,7 @@ let new_basic_definition_thm = prove
 let new_basic_type_definition_thm = prove
  (`THM defs th /\ STATE defs s ==>
     (match new_basic_type_definition (tyname,absname,repname,th) s with
-      (M_failure exn,s') -> (s' = s)
+      (M_failure exn',s') -> (s' = s)
     | (M_success (th1,th2),s') ->
       (?ds. THM (APPEND ds defs) th1 /\ THM (APPEND ds defs) th2 /\
             STATE (APPEND ds defs) s' /\
@@ -1089,7 +1089,7 @@ let new_basic_type_definition_thm = prove
 
 let new_type_thm = prove
  (`STATE defs s ==>
-    (match new_type (name,arity) s with (M_failure exn,s') -> (s' = s)
+    (match new_type (name,arity) s with (M_failure exn',s') -> (s' = s)
     | (M_success one,s') -> (?d. STATE (CONS d defs) s' /\
                               (!th. THM defs th ==> THM (CONS d defs)
                                 th)))`,
@@ -1097,14 +1097,14 @@ let new_type_thm = prove
 
 let new_constant_thm = prove
  (`STATE defs s /\ TYPE defs ty ==>
-    (match new_constant (name,ty) s with (M_failure exn,s') -> (s' = s)
+    (match new_constant (name,ty) s with (M_failure exn',s') -> (s' = s)
     | (M_success one,s') -> (?d. STATE (CONS d defs) s' /\
                            (!th. THM defs th ==> THM (CONS d defs) th)))`,
   CHEAT_TAC);;
 
 let new_axiom_thm = prove
  (`STATE defs s /\ TERM defs p ==>
-    (match new_axiom p s with (M_failure exn,s') -> (s' = s)
+    (match new_axiom p s with (M_failure exn',s') -> (s' = s)
     | (M_success th,s') -> (?d. THM (CONS d defs) th /\ STATE (CONS d defs)
       s' /\
                               (!th. THM defs th ==> THM (CONS d defs)
@@ -1138,22 +1138,22 @@ let image_clash_thm = prove
 (* Function specific theorems *)
 
 let dest_type_not_clash = prove
- (`~(dest_type x y = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(dest_type x y = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp dest_type_not_clash;;
 
 let type_of_not_clash = prove
- (`!x y. ~(type_of x y = (M_failure (holKernel_Clash tm),refs))`,
+ (`!x y. ~(type_of x y = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp type_of_not_clash;;
 
 let mk_abs_not_clash = prove
- (`~(mk_abs x y = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(mk_abs x y = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp mk_abs_not_clash;;
 
 let mk_comb_not_clash = prove
- (`~(mk_comb x y = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(mk_comb x y = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp mk_comb_not_clash;;
 
@@ -1168,7 +1168,7 @@ let mk_type_not_clash = prove
 add_simp mk_type_not_clash;;
 
 let safe_mk_eq_not_clash = prove
- (`~(safe_mk_eq x y s = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(safe_mk_eq x y s = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp safe_mk_eq_not_clash;;
 
@@ -1180,17 +1180,17 @@ let ABS_not_clash = prove
 add_simp ABS_not_clash;;
 
 let MK_COMB_not_clash = prove
- (`~(MK_COMB (a,b) c = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(MK_COMB (a,b) c = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp MK_COMB_not_clash;;
 
 let ASSUME_not_clash = prove
- (`!a b. ~(ASSUME a b = (M_failure (holKernel_Clash tm),refs))`,
+ (`!a b. ~(ASSUME a b = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp ASSUME_not_clash;;
 
 let BETA_not_clash = prove
- (`~(BETA a b = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(BETA a b = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp BETA_not_clash;;
 
@@ -1200,7 +1200,7 @@ let mk_const_not_clash = prove
 add_simp mk_const_not_clash;;
 
 let assoc_not_clash = prove
- (`!a b c. ~(assoc a b c = (M_failure (holKernel_Clash tm),refs))`,
+ (`!a b c. ~(assoc a b c = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp assoc_not_clash;;
 
@@ -1210,27 +1210,28 @@ let get_const_type_not_clash = prove
 add_simp get_const_type_not_clash;;
 
 let DEDUCT_ANTISYM_RULE_not_clash = prove
- (`~(DEDUCT_ANTISYM_RULE a b c = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(DEDUCT_ANTISYM_RULE a b c = (M_failure (holKernel_Clash
+  tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp DEDUCT_ANTISYM_RULE_not_clash;;
 
 let SYM_not_clash = prove
- (`~(SYM a b = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(SYM a b = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp SYM_not_clash;;
 
 let dest_comb_not_clash = prove
- (`~(dest_comb a b = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(dest_comb a b = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp dest_comb_not_clash;;
 
 let dest_eq_not_clash = prove
- (`~(dest_eq a b = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(dest_eq a b = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp dest_eq_not_clash;;
 
 let EQ_MP_not_clash = prove
- (`~(EQ_MP a b c = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(EQ_MP a b c = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp EQ_MP_not_clash;;
 
@@ -1240,17 +1241,18 @@ let PROVE_HYP_not_clash = prove
 add_simp PROVE_HYP_not_clash;;
 
 let REFL_not_clash = prove
- (`~(REFL a b = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(REFL a b = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp REFL_not_clash;;
 
 let TRANS_not_clash = prove
- (`~(TRANS a b c = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(TRANS a b c = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp TRANS_not_clash;;
 
 let ALPHA_THM_not_clash = prove
- (`!a b c d. ~(ALPHA_THM a (b,c) d = (M_failure (holKernel_Clash tm),refs))`,
+ (`!a b c d. ~(ALPHA_THM a (b,c) d = (M_failure (holKernel_Clash
+  tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp ALPHA_THM_not_clash;;
 
@@ -1265,7 +1267,8 @@ let add_def_not_clash = prove
 add_simp add_def_not_clash;;
 
 let dest_var_not_clash = prove
- (`~(holKernel_dest_var a b = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(holKernel_dest_var a b = (M_failure (holKernel_Clash
+  tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp dest_var_not_clash;;
 
@@ -1291,12 +1294,13 @@ let new_basic_type_definition_not_clash = prove
 add_simp new_basic_type_definition_not_clash;;
 
 let vsubst_not_clash = prove
- (`~(vsubst x y s = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(vsubst x y s = (M_failure (holKernel_Clash tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp vsubst_not_clash;;
 
 let INST_not_clash = prove
- (`~(holKernel_INST theta x s = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(holKernel_INST theta x s = (M_failure (holKernel_Clash
+  tm),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp INST_not_clash;;
 
@@ -1316,7 +1320,7 @@ let new_type_not_clash = prove
 add_simp new_type_not_clash;;
 
 let dest_abs_not_clash = prove
- (`~(dest_abs x s = (M_failure (holKernel_Clash tm),t))`,
+ (`~(dest_abs x s = (M_failure (holKernel_Clash tm),(t:hol_refs)))`,
   CHEAT_TAC);;
 add_simp dest_abs_not_clash;;
 
@@ -1329,7 +1333,8 @@ add_simp dest_abs_not_clash;;
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["Bool";
-   "const_list"];;
+   "const_list";
+   "exn"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

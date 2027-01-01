@@ -464,5 +464,352 @@ let EqualityType_UPDATE_TYPE = prove
 
 (* HOL4 candle_kernelProgScript.sml:165: ML code, not ported *)
 
+(* Kernel_print_thm_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let kernel_print_thm_v_def = new_specification ["Kernel_print_thm_v"] (prove
+ (`?(Kernel_print_thm_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* compute_add_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let compute_add_v_def = new_specification ["compute_add_v"] (prove
+ (`?(compute_add_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* compute_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let compute_v_def = new_specification ["compute_v"] (prove
+ (`?(compute_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* candle_kernelProg_env_56, which another file uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let candle_kernelProg_env_56_def = new_specification
+  ["candle_kernelProg_env_56"] (prove
+ (`?(candle_kernelProg_env_56':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* candle_kernelProg_env_55, which another file uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let candle_kernelProg_env_55_def = new_specification
+  ["candle_kernelProg_env_55"] (prove
+ (`?(candle_kernelProg_env_55':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* candle_kernelProg_env_4, which another file uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let candle_kernelProg_env_4_def = new_specification
+  ["candle_kernelProg_env_4"] (prove
+ (`?(candle_kernelProg_env_4':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* candle_kernelProg_env_3, which another file uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let candle_kernelProg_env_3_def = new_specification
+  ["candle_kernelProg_env_3"] (prove
+ (`?(candle_kernelProg_env_3':semanticPrimitives_v sem_env). T`,
+  CHEAT_TAC));;
+
+(* ty_to_v_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let ty_to_v_v_def = new_specification ["ty_to_v_v"] (prove
+ (`?(ty_to_v_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* term_to_v_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let term_to_v_v_def = new_specification ["term_to_v_v"] (prove
+ (`?(term_to_v_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* thm_to_v_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let thm_to_v_v_def = new_specification ["thm_to_v_v"] (prove
+ (`?(thm_to_v_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* update_to_v_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let update_to_v_v_def = new_specification ["update_to_v_v"] (prove
+ (`?(update_to_v_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* thm_to_string_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let thm_to_string_v_def = new_specification ["thm_to_string_v"] (prove
+ (`?(thm_to_string_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* app_type_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let app_type_v_def = new_specification ["app_type_v"] (prove
+ (`?(app_type_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* cv2term_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let cv2term_v_def = new_specification ["cv2term_v"] (prove
+ (`?(cv2term_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* safemod_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let safemod_v_def = new_specification ["safemod_v"] (prove
+ (`?(safemod_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* safediv_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let safediv_v_def = new_specification ["safediv_v"] (prove
+ (`?(safediv_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* option_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let option_v_def = new_specification ["option_v"] (prove
+ (`?(option_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* check_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let check_v_def = new_specification ["check_v"] (prove
+ (`?(check_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* get_code_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let get_code_v_def = new_specification ["get_code_v"] (prove
+ (`?(get_code_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* env_lookup_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let env_lookup_v_def = new_specification ["env_lookup_v"] (prove
+ (`?(env_lookup_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* exec_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let exec_v_def = new_specification ["exec_v"] (prove
+ (`?(exec_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* cv_t_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let cv_t_v_def = new_specification ["cv_t_v"] (prove
+ (`?(cv_t_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* cv_f_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let cv_f_v_def = new_specification ["cv_f_v"] (prove
+ (`?(cv_f_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* to_num_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let to_num_v_def = new_specification ["to_num_v"] (prove
+ (`?(to_num_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* monop_fst_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let monop_fst_v_def = new_specification ["monop_fst_v"] (prove
+ (`?(monop_fst_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* monop_snd_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let monop_snd_v_def = new_specification ["monop_snd_v"] (prove
+ (`?(monop_snd_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* monop_ispair_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let monop_ispair_v_def = new_specification ["monop_ispair_v"] (prove
+ (`?(monop_ispair_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* monop_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let monop_v_def = new_specification ["monop_v"] (prove
+ (`?(monop_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* binop_add_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let binop_add_v_def = new_specification ["binop_add_v"] (prove
+ (`?(binop_add_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* binop_sub_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let binop_sub_v_def = new_specification ["binop_sub_v"] (prove
+ (`?(binop_sub_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* binop_mul_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let binop_mul_v_def = new_specification ["binop_mul_v"] (prove
+ (`?(binop_mul_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* binop_div_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let binop_div_v_def = new_specification ["binop_div_v"] (prove
+ (`?(binop_div_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* binop_mod_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let binop_mod_v_def = new_specification ["binop_mod_v"] (prove
+ (`?(binop_mod_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* binop_eq_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let binop_eq_v_def = new_specification ["binop_eq_v"] (prove
+ (`?(binop_eq_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* binop_less_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let binop_less_v_def = new_specification ["binop_less_v"] (prove
+ (`?(binop_less_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* binop_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let binop_v_def = new_specification ["binop_v"] (prove
+ (`?(binop_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* findi_1_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let findi_1_v_def = new_specification ["findi_1_v"] (prove
+ (`?(findi_1_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* to_ce_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let to_ce_v_def = new_specification ["to_ce_v"] (prove
+ (`?(to_ce_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* compile_to_ce_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let compile_to_ce_v_def = new_specification ["compile_to_ce_v"] (prove
+ (`?(compile_to_ce_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* build_funs_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let build_funs_v_def = new_specification ["build_funs_v"] (prove
+ (`?(build_funs_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* compute_thms_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let compute_thms_v_def = new_specification ["compute_thms_v"] (prove
+ (`?(compute_thms_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* compute_init_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let compute_init_v_def = new_specification ["compute_init_v"] (prove
+ (`?(compute_init_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* list_dest_comb_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let list_dest_comb_v_def = new_specification ["list_dest_comb_v"] (prove
+ (`?(list_dest_comb_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* mapoption_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let mapoption_v_def = new_specification ["mapoption_v"] (prove
+ (`?(mapoption_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* dest_num_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let dest_num_v_def = new_specification ["dest_num_v"] (prove
+ (`?(dest_num_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* dest_numeral_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let dest_numeral_v_def = new_specification ["dest_numeral_v"] (prove
+ (`?(dest_numeral_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* dest_binary_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let dest_binary_v_def = new_specification ["dest_binary_v"] (prove
+ (`?(dest_binary_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* dest_numeral_opt_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let dest_numeral_opt_v_def = new_specification ["dest_numeral_opt_v"] (prove
+ (`?(dest_numeral_opt_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* dest_cexp_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let dest_cexp_v_def = new_specification ["dest_cexp_v"] (prove
+ (`?(dest_cexp_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* check_cexp_closed_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let check_cexp_closed_v_def = new_specification ["check_cexp_closed_v"] (prove
+ (`?(check_cexp_closed_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* map_2_v, which another file uses, is made by ML code of the source; its
+   value is a program that the port leaves out *)
+let map_2_v_def = new_specification ["map_2_v"] (prove
+ (`?(map_2_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* check_var_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let check_var_v_def = new_specification ["check_var_v"] (prove
+ (`?(check_var_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* var_list_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let var_list_v_def = new_specification ["var_list_v"] (prove
+ (`?(var_list_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* check_eqn_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let check_eqn_v_def = new_specification ["check_eqn_v"] (prove
+ (`?(check_eqn_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* const_list_v, which another file uses, is made by ML code of the source;
+   its value is a program that the port leaves out *)
+let const_list_v_def = new_specification ["const_list_v"] (prove
+ (`?(const_list_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* check_consts_v, which another file uses, is made by ML code of the
+   source; its value is a program that the port leaves out *)
+let check_consts_v_def = new_specification ["check_consts_v"] (prove
+ (`?(check_consts_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
+(* compute_default_clock_v, which another file uses, is made by ML code of
+   the source; its value is a program that the port leaves out *)
+let compute_default_clock_v_def = new_specification
+  ["compute_default_clock_v"] (prove
+ (`?(compute_default_clock_v':semanticPrimitives_v). T`,
+  CHEAT_TAC));;
+
 (* and the interface *)
 let _ = unhide_overloads ();;

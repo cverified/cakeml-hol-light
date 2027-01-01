@@ -2,8 +2,7 @@
 (*  TextIOProg: ported from HOL4's
     basis/TextIOProgScript.sml
     A definition theory, with 10 definitions, 2 datatypes and no
-    theorems.  Needed by SexpProg.ml, TextIOProof.ml, basis_ffi.ml,
-    candle_kernelProg.ml and ml_hol_kernel_funsProg.ml.  *)
+    theorems.  Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*

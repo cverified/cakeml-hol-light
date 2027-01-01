@@ -21,7 +21,7 @@ let _ = cake_theory "clos_number"
 
 (* add fresh code locations *)
 
-(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+(* the clauses in 5 quotations: fns is ((num # exp) list) and (_#_)list; t is
    tra, mlstring and (mlstring list); x2 is exp, (exp list) and (_)list; xs
    is (_)list and (exp list), which one quotation cannot typecheck *)
 let renumber_code_locs_def,renumber_code_locs_ind =
@@ -50,15 +50,7 @@ let renumber_code_locs_def,renumber_code_locs_ind =
            (n,(clos_Tick t x1:clos_exp))) /\
     (renumber_code_locs n (clos_Op t op xs) =
          let (n,xs) = renumber_code_locs_list n xs in
-           (n,(clos_Op t op xs:clos_exp))) /\
-    (renumber_code_locs n (clos_Handle t x1 x2) =
-         let (n,x1) = renumber_code_locs n x1 in
-         let (n,x2) = renumber_code_locs n x2 in
-           (n,(clos_Handle t x1 x2:clos_exp))) /\
-    (renumber_code_locs n (clos_Call t ticks dest xs) =
-         let (n,xs) = renumber_code_locs_list n xs in
-           (n,clos_Op t (clos_IntOp clos_Add) xs))
-    // this case cannot occur`;
+           (n,(clos_Op t op xs:clos_exp)))`;
    `renumber_code_locs n (clos_App t loc_opt x1 x2) =
          let (n,x1) = renumber_code_locs n x1 in
          let (n,x2) = renumber_code_locs_list n x2 in
@@ -69,7 +61,15 @@ let renumber_code_locs_def,renumber_code_locs_ind =
    `renumber_code_locs n (clos_Letrec t loc vs fns x1) =
          let (m,fns') = renumber_code_locs_list n (MAP SND fns) in
          let (n,x1) = renumber_code_locs (m + 2 * LENGTH fns') x1 in
-           (n,clos_Letrec t (SOME m) vs (ZIP (MAP FST fns) fns') x1)`];;
+           (n,clos_Letrec t (SOME m) vs (ZIP (MAP FST fns) fns') x1)`;
+   `(renumber_code_locs n (clos_Handle t x1 x2) =
+         let (n,x1) = renumber_code_locs n x1 in
+         let (n,x2) = renumber_code_locs n x2 in
+           (n,(clos_Handle t x1 x2:clos_exp))) /\
+    (renumber_code_locs n (clos_Call t ticks dest xs) =
+         let (n,xs) = renumber_code_locs_list n xs in
+           (n,clos_Op t (clos_IntOp clos_Add) xs))
+    // this case cannot occur`];;
 
 (* HOL4 clos_numberScript.sml:66: ML code, not ported *)
 

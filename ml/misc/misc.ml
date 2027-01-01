@@ -2,7 +2,7 @@
 (*  misc: ported from HOL4's
     misc/miscScript.sml
     A definition theory, with 50 definitions, 1 datatype and 393
-    theorems.  Needed by 143 files of the port.  *)
+    theorems.  Needed by 147 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -918,8 +918,9 @@ let MAP_ZIP_SND_triple = prove
 
 (* Specialisations to identity function *)
 
+(* HOL4 miscScript.sml:1689-1693: this statement as HOL4 prints it *)
 let I_PERMUTES = prove
- (`I PERMUTES s`,
+ (`BIJ I (s:'a->bool) s`,
   CHEAT_TAC);;
 add_simp I_PERMUTES;;
 
@@ -1322,7 +1323,7 @@ let EL_CONS_IF = prove
   CHEAT_TAC);;
 
 let EVERY_TOKENS = prove
- (`!P ls. ALL (ALL ((~) o P)) (TOKENS P ls)`,
+ (`!P (ls:(char)list). ALL (ALL ((~) o P)) (TOKENS P ls)`,
   CHEAT_TAC);;
 
 let TOKENS_START = prove
@@ -1588,7 +1589,7 @@ let LENGTH_FIELDS = prove
   CHEAT_TAC);;
 
 let FIELDS_NEQ_NIL = prove
- (`~(FIELDS P ls = [])`,
+ (`~(FIELDS P (ls:(char)list) = [])`,
   CHEAT_TAC);;
 add_simp FIELDS_NEQ_NIL;;
 
@@ -1601,18 +1602,18 @@ let FIELDS_next = prove
    FIELDS P ls = CONS l1 l2 ==>
    LENGTH l1 < LENGTH ls ==>
    FIELDS P (DROP (SUC (LENGTH l1)) ls) = l2 /\
-   (?c. APPEND l1 [c] <<= ls /\ P c)`,
+   (?(c:char). APPEND l1 [c] <<= ls /\ P c)`,
   CHEAT_TAC);;
 
 let FIELDS_full = prove
- (`!P ls l1 l2.
+ (`!P ls l1 (l2:((char)list)list).
    FIELDS P ls = CONS l1 l2 /\ LENGTH ls <= LENGTH l1 ==>
    l1 = ls /\ l2 = []`,
   CHEAT_TAC);;
 
 let FLAT_MAP_TOKENS_FIELDS = prove
  (`!P' ls P.
-    (!x. P' x ==> P x) ==>
+    (!(x:char). P' x ==> P x) ==>
      FLAT (MAP (TOKENS P) (FIELDS P' ls)) =
      TOKENS P ls`,
   CHEAT_TAC);;
@@ -1633,7 +1634,10 @@ let splitlines_next = prove
    ln <<= ls /\ (LENGTH ln < LENGTH ls ==> APPEND ln "\n" <<= ls)`,
   CHEAT_TAC);;
 
-let splitlines_nil = CAKE_EVAL [splitlines_def] `splitlines ""`;;
+(* HOL4 miscScript.sml:2935: HOL4 computes this statement *)
+let splitlines_nil = prove
+ (`splitlines [] = []`,
+  CHEAT_TAC);;
 add_simp splitlines_nil;;
 
 let splitlines_eq_nil = prove
@@ -1670,7 +1674,10 @@ let plus_0_I = prove
 add_simp plus_0_I;;
 
 (* used once *)
-let SUM_COUNT_LIST = SIMP_RULE [] (CAKE_SPECL [`n`; `0`] SUM_MAP_COUNT_LIST);;
+(* HOL4 miscScript.sml:3037-3038: HOL4 computes this statement *)
+let SUM_COUNT_LIST = prove
+ (`SUM (COUNT_LIST (n:num)) = (n * (n - 1)) DIV 2`,
+  CHEAT_TAC);;
 
 let OPTION_MAP_I = prove
  (`OPTION_MAP I x = x`,
@@ -1843,11 +1850,13 @@ let LAST_FLAT = prove
   CHEAT_TAC);;
 
 let TOKENS_unchanged = prove
- (`ALL ((~) o P) ls ==> TOKENS P ls = (if NULL ls then [] else [ls])`,
+ (`ALL ((~) o P) (ls:(char)list) ==> TOKENS P ls = (if NULL ls then [] else
+  [ls])`,
   CHEAT_TAC);;
 
 let TOKENS_FLAT_MAP_SNOC = prove
- (`ALL (ALL ((\x y. ~(x = y)) x)) ls /\ ALL ((~) o NULL) ls ==>
+ (`ALL (ALL ((\x y. ~(x = y)) x)) (ls:((char)list)list) /\ ALL ((~) o NULL) ls
+  ==>
    TOKENS ((=) x) (FLAT (MAP (SNOC x) ls)) = ls`,
   CHEAT_TAC);;
 
@@ -2509,9 +2518,10 @@ let TotOrd_num_cmp = prove
   CHEAT_TAC);;
 
 (* the shape num_cmp shares with mlint$int_cmp *)
+(* HOL4 miscScript.sml:4465-4471: this statement as HOL4 prints it *)
 let num_cmp_thm = prove
- (`comparison_num_cmp n1 n2 =
-     if n1 < n2 then LESS else if n2 < n1 then GREATER else EQUAL`,
+ (`num_compare (n1:num) (n2:num) = (if n1 < n2 then LESS else (if n2 < n1
+  then GREATER else EQUAL))`,
   CHEAT_TAC);;
 
 let TotOrd_pair_cmp = prove

@@ -144,7 +144,7 @@ let bignum_size_def = new_definition
   `bignum_size arch64 i =
      1 + bignum_digits arch64 (num_of_int (abs i))`;;
 
-(* the clauses in two quotations: vs is (_)list and (v list), which one
+(* the clauses in three quotations: vs is (_)list and (v list), which one
    quotation cannot typecheck *)
 let size_of_def,size_of_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -172,13 +172,13 @@ let size_of_def,size_of_ind = assume_definition_rec_clauses
          | SOME (bvlSem_MutBlock tg fin ls c rs) ->
              let (n,refs,seen) = size_of lims (APPEND (APPEND ls [c]) rs)
                  (sptree_delete r refs) seen in
-               (n + LENGTH ls + LENGTH rs + 2,refs,seen)) /\
-    (size_of lims [dataSem_Block ts tag vs] refs seen =
+               (n + LENGTH ls + LENGTH rs + 2,refs,seen))`;
+   `(size_of lims [dataSem_Block ts tag []]) refs seen = (0,refs,seen)`;
+   `size_of lims [dataSem_Block ts tag vs] refs seen =
          if IS_SOME (sptree_lookup ts seen) then (0,refs,seen) else let
              (n,refs,seen) = size_of lims vs refs (sptree_insert ts one seen)
              in
-             (n + LENGTH vs + 1,refs,seen))`;
-   `(size_of lims [dataSem_Block ts tag []]) refs seen = (0,refs,seen)`];;
+             (n + LENGTH vs + 1,refs,seen)`];;
 
 (* [local] *)
 let check_res_size_of = prove

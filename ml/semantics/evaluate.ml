@@ -66,8 +66,8 @@ let sing_env_def = new_definition
      (mk_sem_env (nsBind n v nsEmpty) nsEmpty:semanticPrimitives_v
        sem_env)`;;
 
-(* the clauses in three quotations: cn is (((modN , conN) id) option) and
-   conN; ds is (dec list) and (_)list; funs is ((varN # varN # exp) list) and
+(* the clauses in 4 quotations: cn is (((modN , conN) id) option) and conN;
+   ds is (dec list) and (_)list; funs is ((varN # varN # exp) list) and
    (_#_#_)list; l is lit and locs; lds is (dec list) and (_)list; n is ((modN
    , varN) id) and tvarN; pes is ((pat # exp) list), (_#_)list and (_)list,
    which one quotation cannot typecheck *)
@@ -87,8 +87,17 @@ let evaluate_def,evaluate_ind = assume_definition_rec_clauses
     (evaluate (st:'ffi semanticPrimitives_state) env [ast_Raise e] =
       (match evaluate st env [e] with
          (st',Rval v) -> (st',Rerr (Rraise (HD v)))
-       | (st',Rerr v8) -> (st',Rerr v8))) /\
-    (evaluate (st:'ffi semanticPrimitives_state) env [ast_Con cn es] =
+       | (st',Rerr v8) -> (st',Rerr v8)))`;
+   `evaluate (st:'ffi semanticPrimitives_state) env [ast_Handle e pes] =
+      (match evaluate_fix_clock st (evaluate st env [e]) with
+         (st',Rval v7) -> (st',Rval v7)
+       | (st',Rerr (Rraise v)) ->
+         if can_pmatch_all (sem_env_c env) (semanticPrimitives_state_refs
+             st') (MAP FST pes) v then
+           evaluate_evaluate_match st' env v pes v
+         else (st',Rerr (Rabort Rtype_error))
+       | (st',Rerr (Rabort v12)) -> (st',Rerr (Rabort v12)))`;
+   `(evaluate (st:'ffi semanticPrimitives_state) env [ast_Con cn es] =
       (if do_con_check (sem_env_c env) cn (LENGTH es) then
          match evaluate st env (REVERSE es) with
            (st',Rval vs) ->
@@ -205,6 +214,8 @@ let evaluate_def,evaluate_ind = assume_definition_rec_clauses
        else (st,Rerr (Rabort Rtype_error)))) /\
     (evaluate (st:'ffi semanticPrimitives_state) env [ast_Tannot e t] =
     evaluate st env [e]) /\
+    (evaluate (st:'ffi semanticPrimitives_state) env [ast_Lannot e l] =
+    evaluate st env [e]) /\
     (evaluate_evaluate_match (st:'ffi semanticPrimitives_state) env v []
     err_v = (st,Rerr (Rraise err_v))) /\
     (evaluate_evaluate_match (st:'ffi semanticPrimitives_state) env v (CONS
@@ -265,18 +276,7 @@ let evaluate_def,evaluate_ind = assume_definition_rec_clauses
     (evaluate_evaluate_decs (st:'ffi semanticPrimitives_state) env [Dtabbrev
     locs tvs tn t] =
       (st,Rval (mk_sem_env nsEmpty nsEmpty)))`;
-   `evaluate (st:'ffi semanticPrimitives_state) env [ast_Handle e pes] =
-      (match evaluate_fix_clock st (evaluate st env [e]) with
-         (st',Rval v7) -> (st',Rval v7)
-       | (st',Rerr (Rraise v)) ->
-         if can_pmatch_all (sem_env_c env) (semanticPrimitives_state_refs
-             st') (MAP FST pes) v then
-           evaluate_evaluate_match st' env v pes v
-         else (st',Rerr (Rabort Rtype_error))
-       | (st',Rerr (Rabort v12)) -> (st',Rerr (Rabort v12)))`;
-   `(evaluate (st:'ffi semanticPrimitives_state) env [ast_Lannot e l] =
-    evaluate st env [e]) /\
-    (evaluate_evaluate_decs (st:'ffi semanticPrimitives_state) env [Denv n] =
+   `(evaluate_evaluate_decs (st:'ffi semanticPrimitives_state) env [Denv n] =
       (match declare_env (semanticPrimitives_state_eval_state st) env with
          NONE -> (st,Rerr (Rabort Rtype_error))
        | SOME (x,es') ->

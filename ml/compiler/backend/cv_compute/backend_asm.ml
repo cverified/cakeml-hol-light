@@ -154,7 +154,7 @@ let backend_asm_remove_labels_loop_def =
 
 let backend_asm_compile_lab_def = new_definition
   `backend_asm_compile_lab asm_conf c sec_list =
-     (let current_ffis = find_ffi_names sec_list in
+     let current_ffis = find_ffi_names sec_list in
      let (ffis,ffis_ok) =
          (match lab_to_target_config_ffi_names c with SOME ffis ->
            (ffis,list_subset current_ffis ffis)
@@ -175,7 +175,7 @@ let backend_asm_compile_lab_def = new_definition
              l1)
                  c)))))
        | NONE -> NONE
-     else NONE)`;;
+     else NONE`;;
 
 let lab_to_target_def = new_definition
   `lab_to_target asm_conf c sec_list = backend_asm_compile_lab asm_conf c
@@ -255,11 +255,11 @@ let each_inlogic_def,each_inlogic_ind = define_guess
 
 let word_to_word_inlogic_def = new_definition
   `word_to_word_inlogic asm_conf word_conf progs =
-     (let (n_oracles,col) = next_n_oracle (LENGTH progs)
+     let (n_oracles,col) = next_n_oracle (LENGTH progs)
        (word_to_word_config_col_oracle word_conf) in
      let progs = ZIP progs n_oracles in
        match each_inlogic asm_conf progs with NONE -> NONE
-       | SOME res -> SOME (col,res))`;;
+       | SOME res -> SOME (col,res)`;;
 
 let backend_asm_from_word_0_def = new_definition
   `backend_asm_from_word_0 (asm_conf:'a asm_config) (c,p,names) =
@@ -363,7 +363,7 @@ let compile_cake_thm = prove
 
 let backend_asm_to_word_all_def = new_definition
   `backend_asm_to_word_all asm_conf (c:backend_config) p =
-     (let (ps,c,p,names) = to_data_all c p in
+     let (ps,c,p,names) = to_data_all c p in
      let data_conf = backend_config_data_conf c in
      let word_conf = backend_config_word_to_word_conf c in
      let data_conf = data_to_word_config_has_fp_tern_fupd (K
@@ -393,7 +393,7 @@ let backend_asm_to_word_all_def = new_definition
        names)] in
      let c = backend_config_word_to_word_conf_fupd (\c.
        word_to_word_config_col_oracle_fupd (K col) c) c in
-       ((ps:(mlstring#'a any_prog) list),c,p,names))`;;
+       ((ps:(mlstring#'a any_prog) list),c,p,names)`;;
 
 let backend_asm_to_stack_all_def = new_definition
   `backend_asm_to_stack_all asm_conf (c:backend_config) p =
@@ -407,7 +407,7 @@ let backend_asm_to_stack_all_def = new_definition
 
 let backend_asm_to_lab_all_def = new_definition
   `backend_asm_to_lab_all (asm_conf:'a asm_config) (c:backend_config) p =
-     (let (ps,bm,c,p,names) = backend_asm_to_stack_all asm_conf c p in
+     let (ps,bm,c,p,names) = backend_asm_to_stack_all asm_conf c p in
      let stack_conf = backend_config_stack_conf c in
      let data_conf = backend_config_data_conf c in
      let max_heap = 2 * max_heap_limit (:'a) (backend_config_data_conf c) -
@@ -433,7 +433,7 @@ let backend_asm_to_lab_all_def = new_definition
      let p = MAP prog_to_section prog in
      let ps = APPEND ps [((implode "after stack_to_lab"),backend_passes_Lab
        p names)] in
-       ((ps:(mlstring#'a any_prog) list),(bm:('a word) list),c,p,names))`;;
+       ((ps:(mlstring#'a any_prog) list),(bm:('a word) list),c,p,names)`;;
 
 let compile_cake_explore_def = new_definition
   `compile_cake_explore (asm_conf:'a asm_config) (c:backend_config) p =

@@ -808,7 +808,7 @@ let v_size_aux = prove
      xs))`,
   CHEAT_TAC);;
 
-(* the clauses in two quotations: funs is ((varN # varN # exp) list) and
+(* the clauses in 4 quotations: funs is ((varN # varN # exp) list) and
    (_#_)list; pes is ((pat # exp) list) and (_#_)list; t is tra and varN,
    which one quotation cannot typecheck *)
 let no_Mat_def,no_Mat_ind = assume_definition_rec_clauses
@@ -817,15 +817,15 @@ let no_Mat_def,no_Mat_ind = assume_definition_rec_clauses
     (no_Mat (flat_Lit t l) <=> T) /\
     (no_Mat (flat_Var_local t v) <=> T) /\
     (no_Mat (flat_Con t n es) <=> ALL no_Mat es) /\
-    (no_Mat (flat_App t op es) <=> ALL no_Mat es) /\
-    (no_Mat (flat_If t x1 x2 x3) <=> no_Mat x1 /\ no_Mat x2 /\ no_Mat x3) /\
+    (no_Mat (flat_App t op es) <=> ALL no_Mat es)`;
+   `no_Mat (flat_Fun t v e) <=> no_Mat e`;
+   `(no_Mat (flat_If t x1 x2 x3) <=> no_Mat x1 /\ no_Mat x2 /\ no_Mat x3) /\
     (no_Mat (flat_Let t vo e1 e2) <=> no_Mat e1 /\ no_Mat e2) /\
     (no_Mat (flat_Mat t e pes) <=> F) /\
     (no_Mat (flat_Handle t e pes) <=> no_Mat e /\ ALL no_Mat (MAP SND pes) /\
         (match pes with [(flat_Pvar _,_)] -> T | _ -> F))`;
-   `(no_Mat (flat_Fun t v e) <=> no_Mat e) /\
-    (no_Mat (flat_Letrec t funs e) <=> ALL no_Mat (MAP (SND o SND) funs)
-    /\ no_Mat e)`];;
+   `no_Mat (flat_Letrec t funs e) <=> ALL no_Mat (MAP (SND o SND) funs)
+    /\ no_Mat e`];;
 add_simp no_Mat_def;;
 
 let no_Mat_decs_def,no_Mat_decs_ind = define_rec

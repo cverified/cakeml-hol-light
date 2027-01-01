@@ -23,6 +23,7 @@ needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/flatProps.ml";;
 needs "compiler/backend/semantics/flatSem.ml";;
 needs "compiler/backend/source_to_flat.ml";;
+needs "compiler/repl/repl_moduleProg.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/sptree.ml";;
@@ -43,8 +44,8 @@ let _ = cake_theory "source_to_flatProof"
    "namespaceProps"; "semanticPrimitives"; "semanticPrimitivesProps";
    "semantics"; "source_evalProof"; "source_to_flat"];;
 
-let _ = do_list hide_constant ["build"; "exps"; "gc"; "id"; "path"; "test";
-       "unit"];;
+let _ = do_list hide_constant ["build"; "exn"; "exps"; "gc"; "id"; "path";
+       "test"; "unit"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
@@ -2443,6 +2444,7 @@ let monotonic_globals_state_co_compile = prove
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["build";
+   "exn";
    "exps";
    "gc";
    "id";

@@ -2,7 +2,7 @@
 (*  word_bignum: ported from HOL4's
     compiler/backend/word_bignumScript.sml
     A definition theory, with 17 definitions, 2 datatypes and 2
-    theorems.  Needed by 15 files of the port.  *)
+    theorems.  Needed by 13 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -432,11 +432,13 @@ let get_full_prog inp tm =
        `(word_bignum_Div n1 n2):num->num->num->(A)mini`;
        `(word_bignum_Div n1):num->num->num->num->(A)mini`] in
   let f tm = try dest_reg tm with Failure _ -> tm in
-  let ds = setify
+  (* (in the order that HOL4 has them in) *)
+  let mk_set l = itlist insert l [] in
+  let ds = mk_set
              (map rand (find_terms is_assign x) @
               itlist (fun t l -> dest_list (rand t) @ l)
                      (find_terms is_delete x) [] @
-              filter (fun t -> not (is_var t)) (map f (frees inp))) in
+              filter (fun t -> not (is_var t)) (map f (rev (frees inp)))) in
   let add_dels vs tm =
     if vs = [] then tm
     else mk_Seq (mk_Delete (mk_list (vs,type_of (hd vs))),tm) in

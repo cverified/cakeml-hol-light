@@ -268,19 +268,49 @@ let is_clock_io_mono_if_safe = prove
   is_clock_io_mono (\(st':'b semanticPrimitives_state). (if f st' then j st'
   else k st')) st`,
   CHEAT_TAC);;
-let is_clock_io_mono_option_case_safe =
-  SIMP_RULE [] (CAKE_SPEC `\v st. match v with NONE -> g st | SOME x -> h x
-  st` (ISPEC `NONE` is_clock_io_mono_acc_safe));;
-let is_clock_io_mono_match_case_safe =
-  SIMP_RULE [] (CAKE_SPEC `\m st. match m with No_match -> g st
-    |
-  Match_type_error -> h st | Match env -> j env st` (ISPEC `No_match`
-  is_clock_io_mono_acc_safe));;
-let is_clock_io_mono_match_case_pair_safe =
-  SIMP_RULE [] (CAKE_SPEC `\m st. (st,(match m with No_match -> g st
-    |
-  Match_type_error -> h st | Match env -> j env st))` (ISPEC `No_match`
-  is_clock_io_mono_acc_safe));;
+(* HOL4 evaluatePropsScript.sml:309-311: HOL4 computes this statement *)
+let is_clock_io_mono_option_case_safe = prove
+ (`(!(st:'b semanticPrimitives_state) (clk:num). (f:'b
+  semanticPrimitives_state->'a option) (semanticPrimitives_state_clock_fupd
+  (K clk) st) = f st) /\ is_clock_io_mono (\(st':'b
+  semanticPrimitives_state). (match f st with NONE -> (g:'b
+  semanticPrimitives_state->'b
+  semanticPrimitives_state#('c,'d)semanticPrimitives_result) st' | SOME x ->
+  (h:'a->'b semanticPrimitives_state->'b
+  semanticPrimitives_state#('c,'d)semanticPrimitives_result) x st')) st ==>
+  is_clock_io_mono (\(st':'b semanticPrimitives_state). (match f st' with
+  NONE -> g st' | SOME x -> h x st')) st`,
+  CHEAT_TAC);;
+(* HOL4 evaluatePropsScript.sml:312-315: HOL4 computes this statement *)
+let is_clock_io_mono_match_case_safe = prove
+ (`(!(st:'b semanticPrimitives_state) (clk:num). (f:'b
+  semanticPrimitives_state->'a match_result)
+  (semanticPrimitives_state_clock_fupd (K clk) st) = f st)
+  /\ is_clock_io_mono (\(st':'b semanticPrimitives_state). (match f st with
+  No_match -> (g:'b semanticPrimitives_state->'b
+  semanticPrimitives_state#('c,'d)semanticPrimitives_result) st' |
+  Match_type_error -> (h:'b semanticPrimitives_state->'b
+  semanticPrimitives_state#('c,'d)semanticPrimitives_result) st' | Match env
+  -> (j:'a->'b semanticPrimitives_state->'b
+  semanticPrimitives_state#('c,'d)semanticPrimitives_result) env st')) st ==>
+  is_clock_io_mono (\(st':'b semanticPrimitives_state). (match f st' with
+  No_match -> g st' | Match_type_error -> h st' | Match env -> j env st')) st`,
+  CHEAT_TAC);;
+(* HOL4 evaluatePropsScript.sml:316-319: HOL4 computes this statement *)
+let is_clock_io_mono_match_case_pair_safe = prove
+ (`(!(st:'b semanticPrimitives_state) (clk:num). (f:'b
+  semanticPrimitives_state->'a match_result)
+  (semanticPrimitives_state_clock_fupd (K clk) st) = f st)
+  /\ is_clock_io_mono (\(st':'b semanticPrimitives_state). (st',(match f st
+  with No_match -> (g:'b
+  semanticPrimitives_state->('c,'d)semanticPrimitives_result) st' |
+  Match_type_error -> (h:'b
+  semanticPrimitives_state->('c,'d)semanticPrimitives_result) st' | Match env
+  -> (j:'a->'b semanticPrimitives_state->('c,'d)semanticPrimitives_result)
+  env st'))) st ==> is_clock_io_mono (\(st':'b semanticPrimitives_state).
+  (st',(match f st' with No_match -> g st' | Match_type_error -> h st' |
+  Match env -> j env st'))) st`,
+  CHEAT_TAC);;
 
 (* HOL4 evaluatePropsScript.sml:321-326: a proof *)
 

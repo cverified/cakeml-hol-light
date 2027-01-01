@@ -20,6 +20,7 @@ needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/namespaceProps.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
+needs "semantics/typeSystem.ml";;
 needs "translator/ml_prog.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -70,8 +71,36 @@ let perms_ok_exp_def = new_definition
            (!m. op = ast_ThunkOp (UpdateThunk m) ==> RefUpdate IN ps)
        | _ -> T)`;;
 
-(* HOL4 permsScript.sml:46-63: a theorem that HOL4 states as the value of an
-   ML expression: perms_ok_exp_thm *)
+(* HOL4 permsScript.sml:46-63: HOL4 computes this statement *)
+let perms_ok_exp_thm = prove
+ (`(perms_ok_exp (ps:permission->bool) (ast_Raise (e:ast_exp)) <=>
+  perms_ok_exp ps e) /\ (perms_ok_exp ps (ast_Handle e (pes:(ast_pat#ast_exp)
+  list)) <=> perms_ok_exp ps e /\ ALL (perms_ok_exp ps) (MAP SND pes))
+  /\ perms_ok_exp ps (ast_Lit (lit:lit)) /\ (perms_ok_exp ps (ast_Con
+  (cn:((mlstring,mlstring)namespace_id) option) (es:ast_exp list)) <=> ALL
+  (perms_ok_exp ps) es) /\ perms_ok_exp ps (ast_Var
+  (n1:(mlstring,mlstring)namespace_id)) /\ (perms_ok_exp ps (ast_Fun
+  (n:mlstring) (x:ast_exp)) <=> perms_ok_exp ps x) /\ (perms_ok_exp ps
+  (ast_App (op:ast_op) (xs:ast_exp list)) <=> (~(op = ast_Eval) /\ (op =
+  ast_Opref ==> RefAlloc IN ps) /\ (op = ast_Aalloc ==> RefAlloc IN ps)
+  /\ (op = ast_AallocEmpty ==> RefAlloc IN ps) /\ (op = ast_AallocFixed ==>
+  RefAlloc IN ps) /\ (op = ast_Aw8alloc ==> W8Alloc IN ps) /\ (op =
+  ast_Opassign ==> RefUpdate IN ps) /\ (!(chn:mlstring). op = ast_FFI chn ==>
+  FFIWrite (explode chn) IN ps /\ DoFFI IN ps) /\ (!(m:thunk_mode). op =
+  ast_ThunkOp (AllocThunk m) ==> RefAlloc IN ps) /\ (!(m:thunk_mode). op =
+  ast_ThunkOp (UpdateThunk m) ==> RefUpdate IN ps)) /\ ALL (perms_ok_exp ps)
+  xs) /\ (perms_ok_exp ps (ast_Log (lop:lop) x (y:ast_exp)) <=> perms_ok_exp
+  ps x /\ perms_ok_exp ps y) /\ (perms_ok_exp ps (ast_If x y (z:ast_exp)) <=>
+  perms_ok_exp ps x /\ perms_ok_exp ps y /\ perms_ok_exp ps z)
+  /\ (perms_ok_exp ps (ast_Mat e pes) <=> perms_ok_exp ps e /\ ALL
+  (perms_ok_exp ps) (MAP SND pes)) /\ (perms_ok_exp ps (ast_Let (opt:mlstring
+  option) x y) <=> perms_ok_exp ps x /\ perms_ok_exp ps y) /\ (perms_ok_exp
+  ps (ast_Letrec (f:(mlstring#mlstring#ast_exp) list) x) <=> perms_ok_exp ps
+  x /\ ALL (perms_ok_exp ps) (MAP (SND o SND) f)) /\ (perms_ok_exp ps
+  (ast_Tannot x (t:ast_t)) <=> perms_ok_exp ps x) /\ (perms_ok_exp ps
+  (ast_Lannot x (l:locs)) <=> perms_ok_exp ps x)`,
+  CHEAT_TAC);;
+add_simp perms_ok_exp_thm;;
 
 let perms_ok_dec_def = new_definition
   `perms_ok_dec ps =
@@ -83,8 +112,20 @@ let perms_ok_dec_def = new_definition
        | Dletrec locs funs -> ALL (perms_ok_exp ps) (MAP (SND o SND) funs)
        | _ -> T)`;;
 
-(* HOL4 permsScript.sml:74-85: a theorem that HOL4 states as the value of an
-   ML expression: perms_ok_dec_thm *)
+(* HOL4 permsScript.sml:74-85: HOL4 computes this statement *)
+let perms_ok_dec_thm = prove
+ (`(perms_ok_dec (ps:permission->bool) (Dlet (l:locs) (p:ast_pat)
+  (e:ast_exp)) <=> perms_ok_exp ps e) /\ (perms_ok_dec ps (Dletrec l
+  (f:(mlstring#mlstring#ast_exp) list)) <=> ALL (perms_ok_exp ps) (MAP (SND o
+  SND) f)) /\ perms_ok_dec ps (Dtype l (tds:(mlstring
+  list#mlstring#(mlstring#ast_t list) list) list)) /\ perms_ok_dec ps
+  (Dtabbrev l (ns:mlstring list) (n:mlstring) (t:ast_t)) /\ perms_ok_dec ps
+  (Dexn l n (ts:ast_t list)) /\ (perms_ok_dec ps (Dmod n (ds:dec list)) <=>
+  ALL (perms_ok_dec ps) ds) /\ (perms_ok_dec ps (Dlocal (ds1:dec list)
+  (ds2:dec list)) <=> ALL (perms_ok_dec ps) ds1 /\ ALL (perms_ok_dec ps) ds2)
+  /\ perms_ok_dec ps (Denv n)`,
+  CHEAT_TAC);;
+add_simp perms_ok_dec_thm;;
 
 let perms_ok = cake_inductive
   `((!ps opt vs.
@@ -119,11 +160,31 @@ let perms_ok = cake_inductive
              perms_ok ps v) ==>
           perms_ok_env ps fvs env))`;;
 
-(* HOL4 permsScript.sml:129-138: a theorem that HOL4 states as the value of
-   an ML expression: perms_ok_def *)
+(* HOL4 permsScript.sml:129-138: HOL4 computes this statement *)
+let perms_ok_def = prove
+ (`(perms_ok (ps:permission->bool) (semanticPrimitives_Litv (lit:lit)) <=> T)
+  /\ (perms_ok ps (semanticPrimitives_Conv (opt:stamp option)
+  (vs:semanticPrimitives_v list)) <=> ALL (perms_ok ps) vs) /\ (perms_ok ps
+  (semanticPrimitives_Closure (env:semanticPrimitives_v sem_env) (n:mlstring)
+  (x:ast_exp)) <=> perms_ok_env ps (freevars x DIFF (Short n INSERT EMPTY))
+  env /\ perms_ok_exp ps x) /\ (perms_ok ps (semanticPrimitives_Recclosure
+  env (f:(mlstring#mlstring#ast_exp) list) n) <=> perms_ok_env ps (UNIONS
+  (set_of_list (MAP (\((fn:mlstring),(vn:mlstring),(x:ast_exp)). freevars x
+  DIFF (Short fn INSERT Short vn INSERT EMPTY)) f))) env /\ ALL (perms_ok_exp
+  ps) (MAP (SND o SND) f)) /\ (perms_ok ps (semanticPrimitives_Loc (b:bool)
+  (loc:num)) <=> RefMention loc IN ps) /\ (perms_ok ps
+  (semanticPrimitives_Vectorv vs) <=> ALL (perms_ok ps) vs) /\ (perms_ok ps
+  (semanticPrimitives_Env env (ns:num#num)) <=> perms_ok_env ps UNIV env)`,
+  CHEAT_TAC);;
 
-(* HOL4 permsScript.sml:140-141: a theorem that HOL4 states as the value of
-   an ML expression: perms_ok_env_def *)
+(* HOL4 permsScript.sml:140-141: HOL4 computes this statement *)
+let perms_ok_env_def = prove
+ (`perms_ok_env (ps:permission->bool)
+  (fvs:(mlstring,mlstring)namespace_id->bool) (env:semanticPrimitives_v
+  sem_env) <=> (!(n:(mlstring,mlstring)namespace_id)
+  (v:semanticPrimitives_v). n IN fvs /\ nsLookup (sem_env_v env) n = SOME v
+  ==> perms_ok ps v)`,
+  CHEAT_TAC);;
 
 let perms_ok_env_UNION = prove
  (`perms_ok_env ps (x UNION y) env <=>

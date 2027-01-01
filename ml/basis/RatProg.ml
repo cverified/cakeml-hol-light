@@ -2,7 +2,7 @@
 (*  RatProg: ported from HOL4's
     basis/RatProgScript.sml
     A definition theory, with 19 definitions and 27 theorems.
-    Needed by CharProg.ml and candle_kernel_perms.ml.  *)
+    Needed by CharProg.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -315,13 +315,13 @@ let real_to_str_lemma = prove
 
 (* tostring_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let tostring_v_def = new_specification ["tostring_v"] (prove
+let RatProg_tostring_v_def = new_specification ["RatProg_tostring_v"] (prove
  (`?(tostring_v':semanticPrimitives_v). T`,
   CHEAT_TAC));;
 
 (* HOL4 RatProgScript.sml:705-707: HOL4 computes this statement *)
 let real_to_str_v_thm = prove
- (`Arrow REAL_TYPE STRING_TYPE real_to_str tostring_v`,
+ (`Arrow REAL_TYPE STRING_TYPE real_to_str RatProg_tostring_v`,
   CHEAT_TAC);;
 
 let pp_rat_def = new_definition

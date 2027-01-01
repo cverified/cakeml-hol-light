@@ -36,9 +36,12 @@ let xret_lemma = prove
     local (\H' Q'. SEP_IMP H' (Q' v) /\ R Q') H Q`,
   CHEAT_TAC);;
 
-let xret_lemma1 =
-  CAKE_GENL [`H`; `Q`] (SIMP_RULE [] (CAKE_SPECL [`H`; `Q`; `K T`]
-  xret_lemma));;
+(* HOL4 cfTacticsScript.sml:33-34: HOL4 computes this statement *)
+let xret_lemma1 = prove
+ (`!(H:(heap_part->bool)->bool) (Q:res->(heap_part->bool)->bool). SEP_IMP H
+  (Q (v:res) * GC) ==> local (\(H':(heap_part->bool)->bool)
+  (Q':res->(heap_part->bool)->bool). SEP_IMP H' (Q' v)) H Q`,
+  CHEAT_TAC);;
 
 (* todo: does it even happen? *)
 let xret_lemma_unify = prove
@@ -131,15 +134,17 @@ let forall_v_of_pat_norest_length = prove
                         P insts)`,
   CHEAT_TAC);;
 
-let BOOL_T =
-  CAKE_EVAL [BOOL_def; bvlSem_Boolv_def; bool_to_tag_def; true_tag_def;
-  false_tag_def] `BOOL T (semanticPrimitives_Conv (SOME (TypeStamp (implode
-  "True") 0)) [])`;;
+(* HOL4 cfTacticsScript.sml:155-156: HOL4 computes this statement *)
+let BOOL_T = prove
+ (`BOOL T (semanticPrimitives_Conv (SOME (TypeStamp (implode "True") 0)) [])
+  <=> T`,
+  CHEAT_TAC);;
 
-let BOOL_F =
-  CAKE_EVAL [BOOL_def; bvlSem_Boolv_def; bool_to_tag_def; true_tag_def;
-  false_tag_def] `BOOL F (semanticPrimitives_Conv (SOME (TypeStamp (implode
-  "False") 0)) [])`;;
+(* HOL4 cfTacticsScript.sml:158-159: HOL4 computes this statement *)
+let BOOL_F = prove
+ (`BOOL F (semanticPrimitives_Conv (SOME (TypeStamp (implode "False") 0)) [])
+  <=> T`,
+  CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

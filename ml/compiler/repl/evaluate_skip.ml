@@ -79,11 +79,58 @@ let v_rel = cake_inductive
         env2) ==>
       evaluate_skip_env_rel fr ft fe env1 env2)`;;
 
-(* HOL4 evaluate_skipScript.sml:71-87: a theorem that HOL4 states as the
-   value of an ML expression: v_rel_def *)
+(* HOL4 evaluate_skipScript.sml:71-87: HOL4 computes this statement *)
+let v_rel_def = prove
+ (`(evaluate_skip_v_rel (fr:(num,num)fmap) (ft:(num,num)fmap)
+  (fe:(num,num)fmap) (semanticPrimitives_Conv (opt:stamp option)
+  (vs:semanticPrimitives_v list)) (v:semanticPrimitives_v) <=> (?(t2:stamp
+  option) (ys:semanticPrimitives_v list). v = semanticPrimitives_Conv t2 ys
+  /\ ALL2 (evaluate_skip_v_rel fr ft fe) vs ys /\ OPTREL (stamp_rel ft fe)
+  opt t2)) /\ (evaluate_skip_v_rel fr ft fe (semanticPrimitives_Closure
+  (env:semanticPrimitives_v sem_env) (n:mlstring) (x:ast_exp)) v <=>
+  (?(env2:semanticPrimitives_v sem_env). v = semanticPrimitives_Closure env2
+  n x /\ evaluate_skip_env_rel fr ft fe env env2)) /\ (evaluate_skip_v_rel fr
+  ft fe (semanticPrimitives_Recclosure env (f:(mlstring#mlstring#ast_exp)
+  list) n) v <=> (?(env2:semanticPrimitives_v sem_env). v =
+  semanticPrimitives_Recclosure env2 f n /\ evaluate_skip_env_rel fr ft fe
+  env env2)) /\ (evaluate_skip_v_rel fr ft fe (semanticPrimitives_Vectorv vs)
+  v <=> (?(ys:semanticPrimitives_v list). v = semanticPrimitives_Vectorv ys
+  /\ ALL2 (evaluate_skip_v_rel fr ft fe) vs ys)) /\ (evaluate_skip_v_rel fr
+  ft fe (semanticPrimitives_Litv (lit:lit)) v <=> v = semanticPrimitives_Litv
+  lit) /\ (evaluate_skip_v_rel fr ft fe (semanticPrimitives_Loc (b:bool)
+  (loc:num)) v <=> (?(l2:num). v = semanticPrimitives_Loc b l2 /\ FLOOKUP fr
+  loc = SOME l2)) /\ (evaluate_skip_v_rel fr ft fe (semanticPrimitives_Env
+  env (ns:num#num)) v <=> (?(env2:semanticPrimitives_v sem_env). v =
+  semanticPrimitives_Env env2 ns /\ evaluate_skip_env_rel fr ft fe env env2))
+  /\ (evaluate_skip_v_rel fr ft fe v (semanticPrimitives_Conv opt vs) <=>
+  (?(t1:stamp option) (xs:semanticPrimitives_v list). v =
+  semanticPrimitives_Conv t1 xs /\ ALL2 (evaluate_skip_v_rel fr ft fe) xs vs
+  /\ OPTREL (stamp_rel ft fe) t1 opt)) /\ (evaluate_skip_v_rel fr ft fe v
+  (semanticPrimitives_Closure env n x) <=> (?(env1:semanticPrimitives_v
+  sem_env). v = semanticPrimitives_Closure env1 n x /\ evaluate_skip_env_rel
+  fr ft fe env1 env)) /\ (evaluate_skip_v_rel fr ft fe v
+  (semanticPrimitives_Recclosure env f n) <=> (?(env1:semanticPrimitives_v
+  sem_env). v = semanticPrimitives_Recclosure env1 f n
+  /\ evaluate_skip_env_rel fr ft fe env1 env)) /\ (evaluate_skip_v_rel fr ft
+  fe v (semanticPrimitives_Vectorv vs) <=> (?(xs:semanticPrimitives_v list).
+  v = semanticPrimitives_Vectorv xs /\ ALL2 (evaluate_skip_v_rel fr ft fe) xs
+  vs)) /\ (evaluate_skip_v_rel fr ft fe v (semanticPrimitives_Litv lit) <=> v
+  = semanticPrimitives_Litv lit) /\ (evaluate_skip_v_rel fr ft fe v
+  (semanticPrimitives_Loc b loc) <=> (?(l1:num). v = semanticPrimitives_Loc b
+  l1 /\ FLOOKUP fr l1 = SOME loc)) /\ (evaluate_skip_v_rel fr ft fe v
+  (semanticPrimitives_Env env ns) <=> (?(env1:semanticPrimitives_v sem_env).
+  v = semanticPrimitives_Env env1 ns /\ evaluate_skip_env_rel fr ft fe env1
+  env))`,
+  CHEAT_TAC);;
 
-(* HOL4 evaluate_skipScript.sml:89-90: a theorem that HOL4 states as the
-   value of an ML expression: env_rel_def *)
+(* HOL4 evaluate_skipScript.sml:89-90: HOL4 computes this statement *)
+let env_rel_def = prove
+ (`evaluate_skip_env_rel (fr:(num,num)fmap) (ft:(num,num)fmap)
+  (fe:(num,num)fmap) (env1:semanticPrimitives_v sem_env)
+  (env2:semanticPrimitives_v sem_env) <=> ctor_rel ft fe (sem_env_c env1)
+  (sem_env_c env2) /\ nsAll2 (\(id:(mlstring,mlstring)namespace_id).
+  evaluate_skip_v_rel fr ft fe) (sem_env_v env1) (sem_env_v env2)`,
+  CHEAT_TAC);;
 
 let ref_rel_def = new_definition
   `evaluate_skip_ref_rel f x2 x3 =

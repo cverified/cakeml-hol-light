@@ -2,7 +2,7 @@
 (*  ml_prog: ported from HOL4's
     translator/ml_progScript.sml
     A definition theory, with 24 definitions and 79 theorems.
-    Needed by 26 files of the port.  *)
+    Needed by 27 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -821,10 +821,26 @@ let nsLookup_nsBind_compute = prove
    (nsLookup (nsBind n v e) (Long l1 l2) = nsLookup e (Long l1 l2))`,
   CHEAT_TAC);;
 
+(* HOL4 ml_progScript.sml:1118-1122: HOL4 computes this statement *)
 (* [compute] *)
-let nsLookup_nsAppend =
-  SIMP_RULE [] (CAKE_INST [`mk_sem_env e1v e1c`,`e1`; `mk_sem_env e2v
-  e2c`,`e2`] (SIMP_RULE [merge_env_def] nsLookup_merge_env));;
+let nsLookup_nsAppend = prove
+ (`nsLookup (nsAppend (e1v:(mlstring,mlstring,semanticPrimitives_v)namespace)
+  (e2v:(mlstring,mlstring,semanticPrimitives_v)namespace)) (Short
+  (n:mlstring)) = (match nsLookup e1v (Short n) with NONE -> nsLookup e2v
+  (Short n) | SOME x2 -> SOME x2) /\ nsLookup (nsAppend
+  (e1c:(mlstring,mlstring,num#stamp)namespace)
+  (e2c:(mlstring,mlstring,num#stamp)namespace)) (Short n) = (match nsLookup
+  e1c (Short n) with NONE -> nsLookup e2c (Short n) | SOME x1 -> SOME x1)
+  /\ nsLookup (nsAppend e1v e2v) (Long (mn:mlstring)
+  (ln:(mlstring,mlstring)namespace_id)) = (match nsLookup e1v (Long mn ln)
+  with NONE -> (if mod_defined e1v (Long mn ln) then NONE else nsLookup e2v
+  (Long mn ln)) | SOME x2 -> SOME x2) /\ nsLookup (nsAppend e1c e2c) (Long mn
+  ln) = (match nsLookup e1c (Long mn ln) with NONE -> (if mod_defined e1c
+  (Long mn ln) then NONE else nsLookup e2c (Long mn ln)) | SOME x1 -> SOME
+  x1) /\ (mod_defined (nsAppend e1v e2v) (x:(mlstring,'a)namespace_id) <=>
+  mod_defined e1v x \/ mod_defined e2v x) /\ (mod_defined (nsAppend e1c e2c)
+  x <=> mod_defined e1c x \/ mod_defined e2c x)`,
+  CHEAT_TAC);;
 
 (* Base case for mod_defined (?) *)
 (* [compute] *)

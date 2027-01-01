@@ -119,9 +119,11 @@ let flatSem_ctor_same_type_def = new_definition
    would be inconsistent. *)
 let flatSem_do_eq_def,flatSem_do_eq_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
-  [`(flatSem_do_eq (flatSem_Litv l1) (flatSem_Litv l2) =
+  [`flatSem_do_eq (flatSem_Litv l1) (flatSem_Litv l2) =
        (if lit_same_type l1 l2 then Eq_val (l1 = l2)
-       else Eq_type_error)) /\
+       else Eq_type_error)`;
+   `(flatSem_do_eq (flatSem_Loc b1 l1) (flatSem_Loc b2 l2) =
+        (if b1 /\ b2 then Eq_val (l1 = l2) else Eq_type_error)) /\
     (flatSem_do_eq (flatSem_Conv cn1 vs1) (flatSem_Conv cn2 vs2) =
        if (cn1 = cn2) /\ (LENGTH vs1 = LENGTH vs2) then
          flatSem_do_eq_list vs1 vs2
@@ -150,9 +152,7 @@ let flatSem_do_eq_def,flatSem_do_eq_ind = assume_definition_rec_clauses
           if r then
             flatSem_do_eq_list vs1 vs2
           else Eq_val F)
-      | (_,_) -> Eq_val F)`;
-   `flatSem_do_eq (flatSem_Loc b1 l1) (flatSem_Loc b2 l2) =
-        (if b1 /\ b2 then Eq_val (l1 = l2) else Eq_type_error)`];;
+      | (_,_) -> Eq_val F)`];;
 
 (* Do an application *)
 let flatSem_do_opapp_def = new_definition
@@ -346,7 +346,7 @@ let flatSem_do_app_def = new_definition
         if ALL (semanticPrimitives_check_type ty) vs then
           (match semanticPrimitives_do_arith a ty vs with SOME (INR res) ->
             SOME (s,Rval (v_to_flat res))
-           | SOME (INL exn) -> SOME (s,Rerr (Rraise flatSem_div_exn_v))
+           | SOME (INL exn') -> SOME (s,Rerr (Rraise flatSem_div_exn_v))
            | NONE -> NONE)
         else NONE)
    | (flat_Src (ast_FromTo ty1 ty2),[v]) ->
@@ -354,7 +354,7 @@ let flatSem_do_app_def = new_definition
         if semanticPrimitives_check_type ty1 v then
           (match do_conversion v ty1 ty2 with SOME (INR res) -> SOME (s,Rval
             (v_to_flat res))
-           | SOME (INL exn) -> SOME (s,Rerr (Rraise flatSem_chr_exn_v))
+           | SOME (INL exn') -> SOME (s,Rerr (Rraise flatSem_chr_exn_v))
            | NONE -> NONE)
         else NONE)
    | (flat_Src ast_Opassign,[flatSem_Loc _ lnum; v]) ->
@@ -692,8 +692,8 @@ let pmatch_stamps_ok = cake_inductive
      // tuples
      n_ps = n_vs ==> pmatch_stamps_ok NONE NONE n_ps n_vs)`;;
 
-(* the clauses in three quotations: ps is (pat list) and (_)list; vs is (v
-   list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 5 quotations: ps is (pat list) and (_)list; vs is (v list)
+   and (_)list, which one quotation cannot typecheck *)
 let flatSem_pmatch_def,flatSem_pmatch_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(flatSem_pmatch s (flat_Pvar x) v' bindings =
@@ -704,16 +704,7 @@ let flatSem_pmatch_def,flatSem_pmatch_ind = assume_definition_rec_clauses
           Match bindings
         else if lit_same_type l l' then
           No_match
-        else Match_type_error) /\
-    (flatSem_pmatch s (flat_Pas p i) v bindings =
-        flatSem_pmatch s p v (CONS (i,v) bindings)) /\
-    (flatSem_pmatch s (flat_Pref p) (flatSem_Loc _ lnum) bindings =
-        match store_lookup lnum (flatSem_state_refs s) with SOME
-            (semanticPrimitives_Refv v) -> flatSem_pmatch s p v bindings
-        | _ -> Match_type_error) /\
-    (flatSem_pmatch _ _ _ bindings = Match_type_error) /\
-    (flatSem_pmatch_list s [] [] bindings = Match bindings) /\
-    (flatSem_pmatch_list s _ _ bindings = Match_type_error)`;
+        else Match_type_error)`;
    `flatSem_pmatch s (flat_Pcon stmp ps) (flatSem_Conv stmp' vs) bindings =
         if ~(pmatch_stamps_ok stmp stmp' (LENGTH ps) (LENGTH vs)) then
           Match_type_error
@@ -721,6 +712,14 @@ let flatSem_pmatch_def,flatSem_pmatch_ind = assume_definition_rec_clauses
            LENGTH ps = LENGTH vs then
           flatSem_pmatch_list s ps vs bindings
         else No_match`;
+   `(flatSem_pmatch s (flat_Pas p i) v bindings =
+        flatSem_pmatch s p v (CONS (i,v) bindings)) /\
+    (flatSem_pmatch s (flat_Pref p) (flatSem_Loc _ lnum) bindings =
+        match store_lookup lnum (flatSem_state_refs s) with SOME
+            (semanticPrimitives_Refv v) -> flatSem_pmatch s p v bindings
+        | _ -> Match_type_error) /\
+    (flatSem_pmatch _ _ _ bindings = Match_type_error) /\
+    (flatSem_pmatch_list s [] [] bindings = Match bindings)`;
    `flatSem_pmatch_list s (CONS p ps) (CONS v vs) bindings =
         match flatSem_pmatch s p v bindings with Match_type_error ->
             Match_type_error
@@ -728,7 +727,8 @@ let flatSem_pmatch_def,flatSem_pmatch_ind = assume_definition_rec_clauses
         | No_match ->
           (match flatSem_pmatch_list s ps vs bindings with Match_type_error
               -> Match_type_error
-          | _ -> No_match)`];;
+          | _ -> No_match)`;
+   `flatSem_pmatch_list s _ _ bindings = Match_type_error`];;
 
 let pmatch_rows_def,pmatch_rows_ind = define_rec
   `(pmatch_rows [] s v = No_match) /\
@@ -979,6 +979,12 @@ let flatSem_evaluate_def,flatSem_evaluate_ind = assume_definition_rec_clauses
                    (flatSem_environment_v_fupd (K (APPEND env'
                    (flatSem_environment_v env))) env) s [e']
                else (s,Rerr (Rabort Rtype_error)))
+       | res -> res)`;
+   `(flatSem_evaluate (env:flatSem_v flatSem_environment)
+    (s:('c,'ffi)flatSem_state) [flat_Let _ n e1 e2] =
+       match flatSem_fix_clock s (flatSem_evaluate env s [e1]) with (s,Rval
+           vs) -> flatSem_evaluate (flatSem_environment_v_fupd (opt_bind n (HD
+           vs)) env) s [e2]
        | res -> res) /\
     (flatSem_evaluate (env:flatSem_v flatSem_environment)
     (s:('c,'ffi)flatSem_state) [flat_Letrec _ funs e] =
@@ -997,13 +1003,7 @@ let flatSem_evaluate_def,flatSem_evaluate_ind = assume_definition_rec_clauses
     (flatSem_evaluate_decs (s:('c,'ffi)flatSem_state) (CONS d ds) =
        match flatSem_fix_clock s (evaluate_dec s d) with (s,NONE) ->
            flatSem_evaluate_decs s ds
-       | (s,SOME e) -> (s,SOME e))`;
-   `flatSem_evaluate (env:flatSem_v flatSem_environment)
-    (s:('c,'ffi)flatSem_state) [flat_Let _ n e1 e2] =
-       match flatSem_fix_clock s (flatSem_evaluate env s [e1]) with (s,Rval
-           vs) -> flatSem_evaluate (flatSem_environment_v_fupd (opt_bind n (HD
-           vs)) env) s [e2]
-       | res -> res`];;
+       | (s,SOME e) -> (s,SOME e))`];;
 
 (* HOL4 flatSemScript.sml:947-950: ML code, not ported *)
 

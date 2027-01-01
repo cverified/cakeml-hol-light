@@ -113,7 +113,19 @@ let loop_to_word_comp_def,loop_to_word_comp_ind = define_guess_clauses
          (word_Store (comp_exp ctxt e) (loop_to_word_find_var ctxt
              v),l)) /\
     (loop_to_word_comp ctxt (loop_SetGlobal a e) l =
-         (word_Set (Temp a) (comp_exp ctxt e),l)) /\
+         (word_Set (Temp a) (comp_exp ctxt e),l))`;
+   `(loop_to_word_comp ctxt (loop_Load32 a v) l =
+         (word_Inst (asm_Mem asm_Load32 (loop_to_word_find_var ctxt v)
+                (Addr (loop_to_word_find_var ctxt a) (n2w 0))),l)) /\
+    (loop_to_word_comp ctxt (loop_LoadByte a v) l =
+         (word_Inst (asm_Mem asm_Load8 (loop_to_word_find_var ctxt v)
+                (Addr (loop_to_word_find_var ctxt a) (n2w 0))),l)) /\
+    (loop_to_word_comp ctxt (loop_Store32 a v) l =
+         (word_Inst (asm_Mem asm_Store32 (loop_to_word_find_var ctxt v)
+                (Addr (loop_to_word_find_var ctxt a) (n2w 0))),l)) /\
+    (loop_to_word_comp ctxt (loop_StoreByte a v) l =
+         (word_Inst (asm_Mem asm_Store8 (loop_to_word_find_var ctxt v)
+                (Addr (loop_to_word_find_var ctxt a) (n2w 0))),l)) /\
     (loop_to_word_comp ctxt (loop_Seq p q) l =
         let (wp,l) = loop_to_word_comp ctxt p l in
          let (wq,l) = loop_to_word_comp ctxt q l in
@@ -167,19 +179,7 @@ let loop_to_word_comp_def,loop_to_word_comp_ind = define_guess_clauses
                        (loop_to_word_find_var ctxt len2) (live,LN),l)) /\
     (loop_to_word_comp ctxt (loop_ShMem memop n e) l =
           (word_ShareInst memop (loop_to_word_find_var ctxt n)
-              (comp_exp ctxt e),l))`;
-   `(loop_to_word_comp ctxt (loop_Load32 a v) l =
-         (word_Inst (asm_Mem asm_Load32 (loop_to_word_find_var ctxt v)
-                (Addr (loop_to_word_find_var ctxt a) (n2w 0))),l)) /\
-    (loop_to_word_comp ctxt (loop_LoadByte a v) l =
-         (word_Inst (asm_Mem asm_Load8 (loop_to_word_find_var ctxt v)
-                (Addr (loop_to_word_find_var ctxt a) (n2w 0))),l)) /\
-    (loop_to_word_comp ctxt (loop_Store32 a v) l =
-         (word_Inst (asm_Mem asm_Store32 (loop_to_word_find_var ctxt v)
-                (Addr (loop_to_word_find_var ctxt a) (n2w 0))),l)) /\
-    (loop_to_word_comp ctxt (loop_StoreByte a v) l =
-         (word_Inst (asm_Mem asm_Store8 (loop_to_word_find_var ctxt v)
-                (Addr (loop_to_word_find_var ctxt a) (n2w 0))),l))`];;
+              (comp_exp ctxt e),l))`];;
 
 let make_ctxt_def,make_ctxt_ind = define_guess
   `(make_ctxt n [] l = l) /\

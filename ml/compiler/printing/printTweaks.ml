@@ -67,7 +67,7 @@ let add_prints_from_opts_def,add_prints_from_opts_ind = define_guess
 
 let add_print_features_def = new_definition
   `add_print_features st decs =
-   (let (tn,ienv,next_id) = st in
+   let (tn,ienv,next_id) = st in
    let decs2 = add_pp_decs (addPrintVals_type_names_pp_fixes tn) decs in
    match infer_ds ienv decs2 (init_infer_state (mk_infer_st ARB ARB
      next_id)) with
@@ -87,7 +87,7 @@ let add_print_features_def = new_definition
      "adding type pp funs: ") (SND x))
          [] (extend_dec_ienv ienv3 ienv,inf_st3) in
    (M_success (APPEND decs (REVERSE decs_ext),(tn,i_st)))
-   | (M_failure x,_) -> M_failure x))`;;
+   | (M_failure x,_) -> M_failure x)`;;
 
 let read_next_dec_def = new_definition
   `read_next_dec =
@@ -99,14 +99,14 @@ let read_next_dec_def = new_definition
 
 let add_print_then_read_def = new_definition
   `add_print_then_read types' decs =
-     (match add_print_features types' decs with M_failure x -> M_failure x
+     match add_print_features types' decs with M_failure x -> M_failure x
      | M_success (new_decs,(tn,ienv,inf_st)) ->
          (match infer_ds ienv read_next_dec inf_st with (M_success
            read_ienv,inf_st2) ->
              (M_success (APPEND new_decs read_next_dec,
                        (tn,extend_dec_ienv read_ienv ienv,infer_st_next_id
                          inf_st2)))
-         | (M_failure x,_) -> M_failure x))`;;
+         | (M_failure x,_) -> M_failure x)`;;
 
 (* HOL4 printTweaksScript.sml:91-93: a theorem that HOL4 states as the value
    of an ML expression: eq_inf_x *)

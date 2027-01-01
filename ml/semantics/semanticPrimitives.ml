@@ -2,7 +2,7 @@
 (*  semanticPrimitives: ported from HOL4's
     semantics/semanticPrimitivesScript.sml
     A definition theory, with 101 definitions, 15 datatypes and no
-    theorems.  Needed by 141 files of the port.  *)
+    theorems.  Needed by 146 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -314,7 +314,7 @@ let boolv_def = new_definition
  * number of arguments, and constructors in corresponding positions in the
  * pattern and value come from the same type.  Match_type_error is returned
  * when one of these conditions is violated *)
-(* the clauses in 4 quotations: ps is (pat list) and (_)list; vs is (v list)
+(* the clauses in 6 quotations: ps is (pat list) and (_)list; vs is (v list)
    and (_)list, which one quotation cannot typecheck *)
 let pmatch_def,pmatch_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
@@ -325,21 +325,7 @@ let pmatch_def,pmatch_ind = assume_definition_rec_clauses
     env =
     (if l = l' then Match env
      else if lit_same_type l l' then No_match
-     else Match_type_error)) /\
-    (semanticPrimitives_pmatch envC s (ast_Pref p) (semanticPrimitives_Loc _
-    lnum) env =
-    (match store_lookup lnum s with
-       NONE -> Match_type_error
-     | SOME (semanticPrimitives_Refv v) -> semanticPrimitives_pmatch envC s
-         p v env
-     | SOME _ -> Match_type_error)) /\
-    (semanticPrimitives_pmatch envC s (ast_Pas p i) v env =
-    semanticPrimitives_pmatch envC s p v (CONS (i,v) env)) /\
-    (semanticPrimitives_pmatch envC s (ast_Ptannot p t) v env =
-    semanticPrimitives_pmatch envC s p v env) /\
-    (semanticPrimitives_pmatch envC s _ _ env = Match_type_error) /\
-    (semanticPrimitives_pmatch_list envC s [] [] env = Match env) /\
-    (semanticPrimitives_pmatch_list envC s _ _ env = Match_type_error)`;
+     else Match_type_error))`;
    `semanticPrimitives_pmatch envC s (ast_Pcon (SOME n) ps)
     (semanticPrimitives_Conv (SOME stamp') vs) env =
     (match nsLookup envC n with
@@ -357,6 +343,19 @@ let pmatch_def,pmatch_ind = assume_definition_rec_clauses
     (if LENGTH ps = LENGTH vs then semanticPrimitives_pmatch_list envC s ps
         vs env
      else Match_type_error)`;
+   `(semanticPrimitives_pmatch envC s (ast_Pref p) (semanticPrimitives_Loc _
+    lnum) env =
+    (match store_lookup lnum s with
+       NONE -> Match_type_error
+     | SOME (semanticPrimitives_Refv v) -> semanticPrimitives_pmatch envC s
+         p v env
+     | SOME _ -> Match_type_error)) /\
+    (semanticPrimitives_pmatch envC s (ast_Pas p i) v env =
+    semanticPrimitives_pmatch envC s p v (CONS (i,v) env)) /\
+    (semanticPrimitives_pmatch envC s (ast_Ptannot p t) v env =
+    semanticPrimitives_pmatch envC s p v env) /\
+    (semanticPrimitives_pmatch envC s _ _ env = Match_type_error) /\
+    (semanticPrimitives_pmatch_list envC s [] [] env = Match env)`;
    `semanticPrimitives_pmatch_list envC s (CONS p ps) (CONS v vs) env =
     (match semanticPrimitives_pmatch envC s p v env with
        No_match ->
@@ -365,7 +364,8 @@ let pmatch_def,pmatch_ind = assume_definition_rec_clauses
           | Match_type_error -> Match_type_error
           | Match v1 -> No_match)
      | Match_type_error -> Match_type_error
-     | Match env' -> semanticPrimitives_pmatch_list envC s ps vs env')`];;
+     | Match env' -> semanticPrimitives_pmatch_list envC s ps vs env')`;
+   `semanticPrimitives_pmatch_list envC s _ _ env = Match_type_error`];;
 
 let can_pmatch_all_def,can_pmatch_all_ind = define_rec
   `(can_pmatch_all envC refs [] v <=> T) /\
@@ -409,9 +409,12 @@ let eq_result_INDUCT,eq_result_RECURSION = define_datatype
    would be inconsistent. *)
 let do_eq_def,do_eq_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
-  [`(semanticPrimitives_do_eq (semanticPrimitives_Litv l1)
+  [`semanticPrimitives_do_eq (semanticPrimitives_Litv l1)
     (semanticPrimitives_Litv l2) =
-      (if lit_same_type l1 l2 then Eq_val (l1 = l2) else Eq_type_error)) /\
+      (if lit_same_type l1 l2 then Eq_val (l1 = l2) else Eq_type_error)`;
+   `(semanticPrimitives_do_eq (semanticPrimitives_Loc b1 l1)
+    (semanticPrimitives_Loc b2 l2) =
+      (if b1 /\ b2 then Eq_val (l1 = l2) else Eq_type_error)) /\
     (semanticPrimitives_do_eq (semanticPrimitives_Conv cn1 vs1)
     (semanticPrimitives_Conv cn2 vs2) =
       (if cn1 = cn2 /\ LENGTH vs1 = LENGTH vs2 then
@@ -442,10 +445,7 @@ let do_eq_def,do_eq_ind = assume_definition_rec_clauses
          Eq_val r -> if ~r then Eq_val F else semanticPrimitives_do_eq_list
              vs1 vs2
        | Eq_type_error -> Eq_type_error)
-    | (_,_) -> Eq_val F)`;
-   `semanticPrimitives_do_eq (semanticPrimitives_Loc b1 l1)
-    (semanticPrimitives_Loc b2 l2) =
-      (if b1 /\ b2 then Eq_val (l1 = l2) else Eq_type_error)`];;
+    | (_,_) -> Eq_val F)`];;
 
 (* Do an application *)
 let do_opapp_def = new_definition
@@ -1347,14 +1347,14 @@ let do_app_def = new_definition
          (if ALL (semanticPrimitives_check_type ty) vs then
             (match semanticPrimitives_do_arith a ty vs with SOME (INR res)
               -> SOME ((s,t),Rval res)
-             | SOME (INL exn) -> SOME ((s,t),Rerr (Rraise exn))
+             | SOME (INL exn') -> SOME ((s,t),Rerr (Rraise exn'))
              | NONE -> NONE)
           else NONE)
      | (ast_FromTo ty1 ty2,[v]) ->
          (if semanticPrimitives_check_type ty1 v then
             (match do_conversion v ty1 ty2 with SOME (INR res) -> SOME
               ((s,t),Rval res)
-             | SOME (INL exn) -> SOME ((s,t),Rerr (Rraise exn))
+             | SOME (INL exn') -> SOME ((s,t),Rerr (Rraise exn'))
              | NONE -> NONE)
           else NONE)
      | (ast_Test test test_ty,[v1; v2]) ->

@@ -49,10 +49,10 @@ let part_space_req_def = define_cases_clauses
   [`(part_space_req (clos_W64 s) = 3) /\
     (part_space_req (clos_Int i) =
       (if num_of_int (abs i) < 2 EXP 29 then 0 else data_space_num_size
-          (num_of_int (abs i)))) /\
+          (num_of_int (abs i))))`;
+   `(part_space_req (clos_Str s) = strlen s DIV 4 + 2) /\
     (part_space_req (clos_Con t ns) =
-      let l = LENGTH ns in if l = 0 then 0 else l + 1)`;
-   `part_space_req (clos_Str s) = strlen s DIV 4 + 2`];;
+      let l = LENGTH ns in if l = 0 then 0 else l + 1)`];;
 
 let op_space_req_def = new_definition
   `op_space_req x1 l =

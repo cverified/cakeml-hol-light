@@ -109,8 +109,20 @@ let update_hash_tab_64_def = new_definition
 
 (* HOL4 monadic_enc64Script.sml:46: ML code, not ported *)
 
-(* HOL4 monadic_enc64Script.sml:48-49: a theorem that HOL4 states as the
-   value of an ML expression: hash_tab_64_accessor *)
+(* HOL4 monadic_enc64Script.sml:48-49: HOL4 computes this statement *)
+let hash_tab_64_accessor = prove
+ (`get_hash_tab_64 = (\(state:enc_state_64). (M_success
+  (enc_state_64_hash_tab_64 state),state)) /\ (!(x:((64 asm#(8 word) list)
+  list) list). set_hash_tab_64 x = (\(state:enc_state_64). (M_success
+  one,enc_state_64_hash_tab_64_fupd (K x) state))) /\ hash_tab_64_length =
+  Marray_length (\(state:enc_state_64). enc_state_64_hash_tab_64 state)
+  /\ hash_tab_64_sub = Marray_sub (\(state:enc_state_64).
+  enc_state_64_hash_tab_64 state) monadic_enc64_Subscript
+  /\ update_hash_tab_64 = Marray_update (\(state:enc_state_64).
+  enc_state_64_hash_tab_64 state) (\(x:((64 asm#(8 word) list) list) list)
+  (state:enc_state_64). enc_state_64_hash_tab_64_fupd (K x) state)
+  monadic_enc64_Subscript`,
+  CHEAT_TAC);;
 
 let lookup_ins_table_64_def = new_definition
   `lookup_ins_table_64 enc n a =

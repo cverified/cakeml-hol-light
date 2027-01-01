@@ -17,6 +17,7 @@ needs "candle/prover/candle_kernel_vals.ml";;
 needs "candle/prover/perms.ml";;
 needs "candle/standard/ml_kernel/ml_hol_kernel_funsProg.ml";;
 needs "candle/standard/monadic/holKernelProof.ml";;
+needs "candle/standard/syntax/holSyntax.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
@@ -58,8 +59,27 @@ let safe_exp_def = new_definition
                  | ast_App op xs -> ~(op = ast_FFI kernel_ffi)
                  | _ -> T)`;;
 
-(* HOL4 candle_prover_invScript.sml:33-50: a theorem that HOL4 states as the
-   value of an ML expression: safe_exp_simps *)
+(* HOL4 candle_prover_invScript.sml:33-50: HOL4 computes this statement *)
+let safe_exp_simps = prove
+ (`(safe_exp (ast_Raise (e:ast_exp)) <=> safe_exp e) /\ (safe_exp (ast_Handle
+  e (pes:(ast_pat#ast_exp) list)) <=> safe_exp e /\ ALL safe_exp (MAP SND
+  pes)) /\ safe_exp (ast_Lit (lit:lit)) /\ (safe_exp (ast_Con
+  (opt1:((mlstring,mlstring)namespace_id) option) (xs:ast_exp list)) <=>
+  (!(id:(mlstring,mlstring)namespace_id). opt1 = SOME id ==> ~(id_to_n id IN
+  kernel_ctors)) /\ ALL safe_exp xs) /\ safe_exp (ast_Var
+  (n1:(mlstring,mlstring)namespace_id)) /\ (safe_exp (ast_Fun (n:mlstring)
+  (x:ast_exp)) <=> safe_exp x) /\ (safe_exp (ast_App (op:ast_op) xs) <=> ~(op
+  = ast_FFI kernel_ffi) /\ ALL safe_exp xs) /\ (safe_exp (ast_Log (lop:lop) x
+  (y:ast_exp)) <=> safe_exp x /\ safe_exp y) /\ (safe_exp (ast_If x y
+  (z:ast_exp)) <=> safe_exp x /\ safe_exp y /\ safe_exp z) /\ (safe_exp
+  (ast_Mat e pes) <=> safe_exp e /\ ALL safe_exp (MAP SND pes)) /\ (safe_exp
+  (ast_Let (opt:mlstring option) x y) <=> safe_exp x /\ safe_exp y)
+  /\ (safe_exp (ast_Letrec (f:(mlstring#mlstring#ast_exp) list) x) <=>
+  safe_exp x /\ ALL safe_exp (MAP (SND o SND) f)) /\ (safe_exp (ast_Tannot e
+  (t:ast_t)) <=> safe_exp e) /\ (safe_exp (ast_Lannot e (l:locs)) <=>
+  safe_exp e)`,
+  CHEAT_TAC);;
+add_simp safe_exp_simps;;
 
 let safe_dec_def = new_definition
   `safe_dec = every_dec (\d.
@@ -68,8 +88,18 @@ let safe_dec_def = new_definition
                 | Dletrec locs funs -> ALL safe_exp (MAP (SND o SND) funs)
                 | _ -> T)`;;
 
-(* HOL4 candle_prover_invScript.sml:60-71: a theorem that HOL4 states as the
-   value of an ML expression: safe_dec_simps *)
+(* HOL4 candle_prover_invScript.sml:60-71: HOL4 computes this statement *)
+let safe_dec_simps = prove
+ (`(safe_dec (Dlet (l:locs) (p:ast_pat) (x:ast_exp)) <=> safe_exp x)
+  /\ (safe_dec (Dletrec l (f:(mlstring#mlstring#ast_exp) list)) <=> ALL
+  safe_exp (MAP (SND o SND) f)) /\ safe_dec (Dtype l (tds:(mlstring
+  list#mlstring#(mlstring#ast_t list) list) list)) /\ safe_dec (Dtabbrev l
+  (ns:mlstring list) (n:mlstring) (t:ast_t)) /\ safe_dec (Dexn l n (ts:ast_t
+  list)) /\ (safe_dec (Dmod (mn:mlstring) (ds:dec list)) <=> ALL safe_dec ds)
+  /\ (safe_dec (Dlocal (ds1:dec list) (ds2:dec list)) <=> ALL safe_dec ds1
+  /\ ALL safe_dec ds2) /\ safe_dec (Denv n)`,
+  CHEAT_TAC);;
+add_simp safe_dec_simps;;
 
 let v_ok = cake_inductive
   `((!ctxt v.
@@ -141,8 +171,27 @@ let kernel_vals_Loc = prove
   CHEAT_TAC);;
 add_simp kernel_vals_Loc;;
 
-(* HOL4 candle_prover_invScript.sml:162-171: a theorem that HOL4 states as
-   the value of an ML expression: v_ok_def *)
+(* HOL4 candle_prover_invScript.sml:162-171: HOL4 computes this statement *)
+let v_ok_def = prove
+ (`(candle_prover_inv_v_ok (ctxt:holSyntax_update list)
+  (semanticPrimitives_Conv (opt:stamp option) (vs:semanticPrimitives_v list))
+  <=> kernel_vals ctxt (semanticPrimitives_Conv opt vs) \/ ALL
+  (candle_prover_inv_v_ok ctxt) vs /\ (!(tag:mlstring) (x1:num). opt = SOME
+  (TypeStamp tag x1) ==> ~(x1 IN kernel_types))) /\ (candle_prover_inv_v_ok
+  ctxt (semanticPrimitives_Closure (env:semanticPrimitives_v sem_env)
+  (n:mlstring) (x:ast_exp)) <=> kernel_vals ctxt (semanticPrimitives_Closure
+  env n x) \/ candle_prover_inv_env_ok ctxt env /\ safe_exp x)
+  /\ (candle_prover_inv_v_ok ctxt (semanticPrimitives_Recclosure env
+  (f:(mlstring#mlstring#ast_exp) list) n) <=> kernel_vals ctxt
+  (semanticPrimitives_Recclosure env f n) \/ candle_prover_inv_env_ok ctxt
+  env /\ ALL safe_exp (MAP (SND o SND) f)) /\ (candle_prover_inv_v_ok ctxt
+  (semanticPrimitives_Vectorv vs) <=> ALL (candle_prover_inv_v_ok ctxt) vs)
+  /\ (candle_prover_inv_v_ok ctxt (semanticPrimitives_Litv (lit:lit)) <=> T)
+  /\ (candle_prover_inv_v_ok ctxt (semanticPrimitives_Loc (b:bool) (loc:num))
+  <=> ~(loc IN kernel_locs)) /\ (candle_prover_inv_v_ok ctxt
+  (semanticPrimitives_Env env (ns:num#num)) <=> candle_prover_inv_env_ok ctxt
+  env)`,
+  CHEAT_TAC);;
 
 let v_ok_div_exn_v = prove
  (`candle_prover_inv_v_ok ctxt semanticPrimitives_div_exn_v`,
@@ -164,8 +213,16 @@ let v_ok_sub_exn_v = prove
   CHEAT_TAC);;
 add_simp v_ok_sub_exn_v;;
 
-(* HOL4 candle_prover_invScript.sml:199: a theorem that HOL4 states as the
-   value of an ML expression: env_ok_def *)
+(* HOL4 candle_prover_invScript.sml:199: HOL4 computes this statement *)
+let env_ok_def = prove
+ (`candle_prover_inv_env_ok (ctxt:holSyntax_update list)
+  (env:semanticPrimitives_v sem_env) <=>
+  (!(id:(mlstring,mlstring)namespace_id) (len:num) (tag:mlstring) (tn:num).
+  nsLookup (sem_env_c env) id = SOME (len,TypeStamp tag tn) /\ tn IN
+  kernel_types ==> id_to_n id IN kernel_ctors)
+  /\ (!(n:(mlstring,mlstring)namespace_id) (v:semanticPrimitives_v). nsLookup
+  (sem_env_v env) n = SOME v ==> candle_prover_inv_v_ok ctxt v)`,
+  CHEAT_TAC);;
 
 let kernel_vals_ind =
   GEN_ALL (SIMP_RULE [] (CAKE_SPECL [`P`; `\uu0 uu1. T`; `\uu0 uu1. T`]
@@ -177,10 +234,10 @@ let ref_ok_def = define_cases_clauses
   [`(candle_prover_inv_ref_ok ctxt (semanticPrimitives_Varray vs) = ALL
     (candle_prover_inv_v_ok ctxt) vs) /\
     (candle_prover_inv_ref_ok ctxt (semanticPrimitives_Refv v) =
-    candle_prover_inv_v_ok ctxt v) /\
-    (candle_prover_inv_ref_ok ctxt (semanticPrimitives_Thunk m v) =
     candle_prover_inv_v_ok ctxt v)`;
-   `candle_prover_inv_ref_ok ctxt (semanticPrimitives_W8array vs) = T`];;
+   `(candle_prover_inv_ref_ok ctxt (semanticPrimitives_W8array vs) = T) /\
+    (candle_prover_inv_ref_ok ctxt (semanticPrimitives_Thunk m v) =
+    candle_prover_inv_v_ok ctxt v)`];;
 
 let kernel_loc_ok_def = new_definition
   `kernel_loc_ok s loc refs <=>

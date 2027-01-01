@@ -101,10 +101,10 @@ let mk_inr_def = new_definition
    ast_Let (SOME (implode "x")) e (ast_Con (SOME (Short (implode "Inr")))
      [ast_Var (Short (implode "x"))])`;;
 
-(* the clauses in three quotations: es is (exp list) and (_)list; l is lit
-   and locs; pes is ((pat # exp) list), (_)list and (_#_)list; recfuns is
-   ((varN # varN # exp) list), (_#_)list, (_)list and (_#_#_)list; v is 'n
-   and ((modN , varN) id), which one quotation cannot typecheck *)
+(* the clauses in 6 quotations: es is (exp list) and (_)list; l is lit and
+   locs; pes is ((pat # exp) list), (_)list and (_#_)list; recfuns is ((varN
+   # varN # exp) list), (_#_)list, (_)list and (_#_#_)list; v is 'n and
+   ((modN , varN) id), which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      inv_image (<) (\x. match x with INL (t,x,e) -> ast_exp_size e
            | INR (INL (t,x,es)) -> list_size ast_exp_size es
@@ -129,13 +129,22 @@ let mk_single_app_def,mk_single_app_ind = define_guess_clauses
     (mk_single_app fname allow_fname (ast_Lit l) =
         if allow_fname then
           SOME (mk_inr (ast_Lit l))
-        else SOME (ast_Lit l)) /\
+        else SOME (ast_Lit l))`;
+   `(mk_single_app fname allow_fname (ast_Con c es) =
+        OPTION_BIND (mk_single_apps fname F es) (\es.
+          if allow_fname then
+            SOME (mk_inr (ast_Con c es))
+          else SOME (ast_Con c es))) /\
     (mk_single_app fname allow_fname (ast_Var (Short v)) =
         if SOME v = fname then
           NONE
         else if allow_fname then
           SOME (mk_inr (ast_Var (Short v)))
-        else SOME (ast_Var (Short v))) /\
+        else SOME (ast_Var (Short v)))`;
+   `(mk_single_app fname allow_fname (ast_Var v) =
+        if allow_fname then
+          SOME (mk_inr (ast_Var v))
+        else SOME (ast_Var v)) /\
     (mk_single_app fname allow_fname (ast_Fun x e) =
         let fname' = (if SOME x = fname then
                        NONE
@@ -162,6 +171,9 @@ let mk_single_app_def,mk_single_app_ind = define_guess_clauses
     (mk_single_app fname allow_fname (ast_Tannot e ty) =
         OPTION_BIND (mk_single_app fname allow_fname e) (\e.
           SOME (ast_Tannot e ty))) /\
+    (mk_single_app fname allow_fname (ast_Lannot e l) =
+        OPTION_BIND (mk_single_app fname allow_fname e) (\e.
+          SOME (ast_Lannot e l))) /\
     (mk_single_app fname allow_fname (ast_Let NONE e1 e2) =
         OPTION_BIND (mk_single_app fname F e1) (\e1. OPTION_BIND
             (mk_single_app fname allow_fname e2) (\e2.
@@ -173,33 +185,14 @@ let mk_single_app_def,mk_single_app_ind = define_guess_clauses
             else fname) in
         OPTION_BIND (mk_single_app fname F e1) (\e1. OPTION_BIND
             (mk_single_app fname' allow_fname e2) (\e2.
-          SOME ((ast_Let (SOME x) e1 e2:ast_exp))))) /\
-    (mk_single_apps fname allow_fname [] =
-        SOME []) /\
-    (mk_single_appps fname allow_fname (CONS (p,e) pes) =
-        let fname' = (if EX ((=) fname o SOME) (ast_pat_bindings p) then
-            NONE
-                     else fname) in
-        OPTION_BIND (mk_single_app fname' allow_fname e) (\e. OPTION_BIND
-            (mk_single_appps fname allow_fname pes) (\pes.
-          SOME (CONS (p,e) pes)))) /\
-    (mk_single_appps fname allow_fname [] =
-        SOME []) /\
-    (mk_single_appr fname allow_fname [] =
-        SOME [])`;
-   `(mk_single_app fname allow_fname (ast_Con c es) =
-        OPTION_BIND (mk_single_apps fname F es) (\es.
-          if allow_fname then
-            SOME (mk_inr (ast_Con c es))
-          else SOME (ast_Con c es))) /\
-    (mk_single_app fname allow_fname (ast_Var v) =
-        if allow_fname then
-          SOME (mk_inr (ast_Var v))
-        else SOME (ast_Var v)) /\
-    (mk_single_app fname allow_fname (ast_Lannot e l) =
-        OPTION_BIND (mk_single_app fname allow_fname e) (\e.
-          SOME (ast_Lannot e l))) /\
-    (mk_single_app fname allow_fname (ast_App op es) =
+          SOME ((ast_Let (SOME x) e1 e2:ast_exp)))))`;
+   `mk_single_app fname allow_fname (ast_Letrec recfuns e) =
+        let fname' = (if EX ((=) fname o SOME) (MAP FST recfuns) then NONE
+            else fname) in
+        OPTION_BIND (mk_single_appr fname' F recfuns) (\recfuns.
+            OPTION_BIND (mk_single_app fname' allow_fname e) (\e.
+          SOME ((ast_Letrec recfuns e:ast_exp))))`;
+   `(mk_single_app fname allow_fname (ast_App op es) =
           (match dest_opapp (ast_App op es) with
              SOME (ast_Var (Short f),[arg]) ->
                (if SOME f = fname then
@@ -219,18 +212,25 @@ let mk_single_app_def,mk_single_app_ind = define_guess_clauses
     (mk_single_apps fname allow_fname (CONS e es) =
         OPTION_BIND (mk_single_app fname allow_fname e) (\e. OPTION_BIND
             (mk_single_apps fname allow_fname es) (\es.
-          SOME (CONS e es))))`;
-   `(mk_single_app fname allow_fname (ast_Letrec recfuns e) =
-        let fname' = (if EX ((=) fname o SOME) (MAP FST recfuns) then NONE
-            else fname) in
-        OPTION_BIND (mk_single_appr fname' F recfuns) (\recfuns.
-            OPTION_BIND (mk_single_app fname' allow_fname e) (\e.
-          SOME ((ast_Letrec recfuns e:ast_exp))))) /\
+          SOME (CONS e es)))) /\
+    (mk_single_apps fname allow_fname [] =
+        SOME [])`;
+   `(mk_single_appps fname allow_fname (CONS (p,e) pes) =
+        let fname' = (if EX ((=) fname o SOME) (ast_pat_bindings p) then
+            NONE
+                     else fname) in
+        OPTION_BIND (mk_single_app fname' allow_fname e) (\e. OPTION_BIND
+            (mk_single_appps fname allow_fname pes) (\pes.
+          SOME (CONS (p,e) pes)))) /\
+    (mk_single_appps fname allow_fname [] =
+        SOME []) /\
     (mk_single_appr fname allow_fname (CONS (f,x,e) recfuns) =
         let fname' = (if SOME x = fname then NONE else fname) in
         OPTION_BIND (mk_single_app fname allow_fname e) (\e. OPTION_BIND
             (mk_single_appr fname allow_fname recfuns) (\recfun.
-          SOME (CONS (f,x,e) recfuns))))`];;
+          SOME (CONS (f,x,e) recfuns)))) /\
+    (mk_single_appr fname allow_fname [] =
+        SOME [])`];;
 
 (* HOL4 cfDivScript.sml:316: ML code, not ported *)
 
@@ -283,7 +283,18 @@ let mk_single_app_F_unchanged_gen = prove
                    /\ allow_fname = F ==> recfuns = recfuns')`,
   CHEAT_TAC);;
 
-let mk_single_app_F_unchanged = SIMP_RULE [] mk_single_app_F_unchanged_gen;;
+(* HOL4 cfDivScript.sml:361-362: HOL4 computes this statement *)
+let mk_single_app_F_unchanged = prove
+ (`(!(fname:mlstring option) (e:ast_exp) (e':ast_exp). mk_single_app fname F
+  e = SOME e' ==> e = e') /\ (!(fname:mlstring option) (es:ast_exp list)
+  (es':ast_exp list). mk_single_apps fname F es = SOME es' ==> es = es')
+  /\ (!(fname:mlstring option) (pes:(ast_pat#ast_exp) list)
+  (pes':(ast_pat#ast_exp) list). mk_single_appps fname F pes = SOME pes' ==>
+  pes = pes') /\ (!(fname:mlstring option)
+  (recfuns:(mlstring#mlstring#ast_exp) list)
+  (recfuns':(mlstring#mlstring#ast_exp) list). mk_single_appr fname F recfuns
+  = SOME recfuns' ==> recfuns = recfuns')`,
+  CHEAT_TAC);;
 
 let mk_inr_res_def = new_definition
   `mk_inr_res res =
@@ -993,16 +1004,16 @@ let IMP_app_POSTd_old = prove
   (implode "Inl") 4)) [v])) /\ ~(fname = farg)
   /\ (?(Hs:num->(heap_part->bool)->bool) (events:num->io_event list)
   (vs:num->semanticPrimitives_v) (io:io_event llist). vs 0 =
-  (xv:semanticPrimitives_v) /\ SEP_IMP (H:(heap_part->bool)->bool) (STAR (Hs
-  0) (set_sep_one (cfHeapsBase_FFI_full (events 0)))) /\ (!(i:num). app
+  (xv:semanticPrimitives_v) /\ SEP_IMP (H:(heap_part->bool)->bool) (Hs 0 *
+  set_sep_one (cfHeapsBase_FFI_full (events 0))) /\ (!(i:num). app
   (p:('a->(mlstring,ffi)fmap)#(mlstring list#(mlstring->(8 word) list->(8
   word) list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) stepv [vs i]
-  (STAR (Hs i) (set_sep_one (cfHeapsBase_FFI_full (events i)))) (POSTv
-  (\(v':semanticPrimitives_v). STAR (STAR (cond (v' = semanticPrimitives_Conv
-  (SOME (TypeStamp (implode "Inl") 4)) [vs (SUC i)])) (Hs (SUC i)))
-  (set_sep_one (cfHeapsBase_FFI_full (events (SUC i))))))) /\ lprefix_lub
-  (IMAGE (fromList o events) UNIV) io /\ (Q:io_event llist->bool) io) ==> app
-  p (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname) [xv] H
+  (Hs i * set_sep_one (cfHeapsBase_FFI_full (events i))) (POSTv
+  (\(v':semanticPrimitives_v). cond (v' = semanticPrimitives_Conv (SOME
+  (TypeStamp (implode "Inl") 4)) [vs (SUC i)]) * Hs (SUC i) * set_sep_one
+  (cfHeapsBase_FFI_full (events (SUC i)))))) /\ lprefix_lub (IMAGE (fromList
+  o events) UNIV) io /\ (Q:io_event llist->bool) io) ==> app p
+  (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname) [xv] H
   (POSTd Q)`,
   CHEAT_TAC);;
 
@@ -1027,10 +1038,10 @@ let then_tyerr_def = new_definition
   `then_tyerr e =
    ast_Let NONE e cause_type_error`;;
 
-(* the clauses in three quotations: es is (exp list) and (_)list; l is lit
-   and locs; pes is ((pat # exp) list), (_)list and (_#_)list; recfuns is
-   ((varN # varN # exp) list), (_#_)list, (_)list and (_#_#_)list; v is 'n
-   and ((modN , varN) id), which one quotation cannot typecheck *)
+(* the clauses in 6 quotations: es is (exp list) and (_)list; l is lit and
+   locs; pes is ((pat # exp) list), (_)list and (_#_)list; recfuns is ((varN
+   # varN # exp) list), (_#_)list, (_)list and (_#_#_)list; v is 'n and
+   ((modN , varN) id), which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      inv_image (<) (\x. match x with INL (t,x,e) -> ast_exp_size e
                                    | INR (INL (t,es)) -> list_size ast_exp_size
@@ -1057,13 +1068,22 @@ let make_single_app_def,make_single_app_ind = define_guess_clauses
     (make_single_app fname allow_fname (ast_Lit l) =
         if allow_fname then
           SOME (then_tyerr (ast_Lit l))
-        else SOME (ast_Lit l)) /\
+        else SOME (ast_Lit l))`;
+   `(make_single_app fname allow_fname (ast_Con c es) =
+        OPTION_BIND (make_single_apps fname es) (\es.
+          if allow_fname then
+            SOME (then_tyerr (ast_Con c es))
+          else SOME (ast_Con c es))) /\
     (make_single_app fname allow_fname (ast_Var (Short v)) =
         if SOME v = fname then
           NONE
         else if allow_fname then
           SOME (then_tyerr (ast_Var (Short v)))
-        else SOME (ast_Var (Short v))) /\
+        else SOME (ast_Var (Short v)))`;
+   `(make_single_app fname allow_fname (ast_Var v) =
+        if allow_fname then
+          SOME (then_tyerr (ast_Var v))
+        else SOME (ast_Var v)) /\
     (make_single_app fname allow_fname (ast_Fun x e) =
         let fname' = (if SOME x = fname then
                        NONE
@@ -1090,6 +1110,9 @@ let make_single_app_def,make_single_app_ind = define_guess_clauses
     (make_single_app fname allow_fname (ast_Tannot e ty) =
         OPTION_BIND (make_single_app fname allow_fname e) (\e.
           SOME (ast_Tannot e ty))) /\
+    (make_single_app fname allow_fname (ast_Lannot e l) =
+        OPTION_BIND (make_single_app fname allow_fname e) (\e.
+          SOME (ast_Lannot e l))) /\
     (make_single_app fname allow_fname (ast_Let NONE e1 e2) =
         OPTION_BIND (make_single_app fname F e1) (\e1. OPTION_BIND
             (make_single_app fname allow_fname e2) (\e2.
@@ -1101,31 +1124,14 @@ let make_single_app_def,make_single_app_ind = define_guess_clauses
             else fname) in
         OPTION_BIND (make_single_app fname F e1) (\e1. OPTION_BIND
             (make_single_app fname' allow_fname e2) (\e2.
-          SOME ((ast_Let (SOME x) e1 e2:ast_exp))))) /\
-    (make_single_apps fname [] = SOME []) /\
-    (make_single_appps fname allow_fname (CONS (p,e) pes) =
-        let fname' = (if EX ((=) fname o SOME) (ast_pat_bindings p) then
-            NONE
-                     else fname) in
-        OPTION_BIND (make_single_app fname' allow_fname e) (\e. OPTION_BIND
-            (make_single_appps fname allow_fname pes) (\pes.
-          SOME (CONS (p,e) pes)))) /\
-    (make_single_appps fname allow_fname [] =
-        SOME []) /\
-    (make_single_appr fname [] = SOME [])`;
-   `(make_single_app fname allow_fname (ast_Con c es) =
-        OPTION_BIND (make_single_apps fname es) (\es.
-          if allow_fname then
-            SOME (then_tyerr (ast_Con c es))
-          else SOME (ast_Con c es))) /\
-    (make_single_app fname allow_fname (ast_Var v) =
-        if allow_fname then
-          SOME (then_tyerr (ast_Var v))
-        else SOME (ast_Var v)) /\
-    (make_single_app fname allow_fname (ast_Lannot e l) =
-        OPTION_BIND (make_single_app fname allow_fname e) (\e.
-          SOME (ast_Lannot e l))) /\
-    (make_single_app fname allow_fname (ast_App op es) =
+          SOME ((ast_Let (SOME x) e1 e2:ast_exp)))))`;
+   `make_single_app fname allow_fname (ast_Letrec recfuns e) =
+        let fname' = (if EX ((=) fname o SOME) (MAP FST recfuns) then NONE
+            else fname) in
+        OPTION_BIND (make_single_appr fname' recfuns) (\recfuns.
+            OPTION_BIND (make_single_app fname' allow_fname e) (\e.
+          SOME ((ast_Letrec recfuns e:ast_exp))))`;
+   `(make_single_app fname allow_fname (ast_App op es) =
           (match dest_opapp (ast_App op es) with
              SOME (ast_Var (Short f),[arg]) ->
                (if SOME f = fname then
@@ -1146,18 +1152,23 @@ let make_single_app_def,make_single_app_ind = define_guess_clauses
     (make_single_apps fname (CONS e es) =
         OPTION_BIND (make_single_app fname F e) (\e. OPTION_BIND
             (make_single_apps fname es) (\es.
-          SOME (CONS e es))))`;
-   `(make_single_app fname allow_fname (ast_Letrec recfuns e) =
-        let fname' = (if EX ((=) fname o SOME) (MAP FST recfuns) then NONE
-            else fname) in
-        OPTION_BIND (make_single_appr fname' recfuns) (\recfuns.
-            OPTION_BIND (make_single_app fname' allow_fname e) (\e.
-          SOME ((ast_Letrec recfuns e:ast_exp))))) /\
+          SOME (CONS e es)))) /\
+    (make_single_apps fname [] = SOME [])`;
+   `(make_single_appps fname allow_fname (CONS (p,e) pes) =
+        let fname' = (if EX ((=) fname o SOME) (ast_pat_bindings p) then
+            NONE
+                     else fname) in
+        OPTION_BIND (make_single_app fname' allow_fname e) (\e. OPTION_BIND
+            (make_single_appps fname allow_fname pes) (\pes.
+          SOME (CONS (p,e) pes)))) /\
+    (make_single_appps fname allow_fname [] =
+        SOME []) /\
     (make_single_appr fname (CONS (f,x,e) recfuns) =
         let fname' = (if SOME x = fname then NONE else fname) in
         OPTION_BIND (make_single_app fname F e) (\e. OPTION_BIND
             (make_single_appr fname recfuns) (\recfun.
-          SOME (CONS (f,x,e) recfuns))))`];;
+          SOME (CONS (f,x,e) recfuns)))) /\
+    (make_single_appr fname [] = SOME [])`];;
 
 (* HOL4 cfDivScript.sml:2465: ML code, not ported *)
 
@@ -1204,8 +1215,18 @@ let make_single_app_F_unchanged_gen = prove
                   = recfuns')`,
   CHEAT_TAC);;
 
-let make_single_app_F_unchanged =
-  SIMP_RULE [] make_single_app_F_unchanged_gen;;
+(* HOL4 cfDivScript.sml:2510-2511: HOL4 computes this statement *)
+let make_single_app_F_unchanged = prove
+ (`(!(fname:mlstring option) (e:ast_exp) (e':ast_exp). make_single_app fname
+  F e = SOME e' ==> e = e') /\ (!(fname:mlstring option) (es:ast_exp list)
+  (es':ast_exp list). make_single_apps fname es = SOME es' ==> es = es')
+  /\ (!(fname:mlstring option) (pes:(ast_pat#ast_exp) list)
+  (pes':(ast_pat#ast_exp) list). make_single_appps fname F pes = SOME pes'
+  ==> pes = pes') /\ (!(fname:mlstring option)
+  (recfuns:(mlstring#mlstring#ast_exp) list)
+  (recfuns':(mlstring#mlstring#ast_exp) list). make_single_appr fname recfuns
+  = SOME recfuns' ==> recfuns = recfuns')`,
+  CHEAT_TAC);;
 
 let mk_tyerr_res_def = new_definition
   `mk_tyerr_res r =
@@ -1521,16 +1542,15 @@ let IMP_app_POSTd = prove
   /\ ~(fname = farg) /\ (?(Hs:num->(heap_part->bool)->bool)
   (events:num->io_event list) (vs:num->semanticPrimitives_v) (io:io_event
   llist). vs 0 = (xv:semanticPrimitives_v) /\ SEP_IMP
-  (H:(heap_part->bool)->bool) (STAR (Hs 0) (set_sep_one (cfHeapsBase_FFI_full
-  (events 0)))) /\ (!(i:num). app (p:('a->(mlstring,ffi)fmap)#(mlstring
+  (H:(heap_part->bool)->bool) (Hs 0 * set_sep_one (cfHeapsBase_FFI_full
+  (events 0))) /\ (!(i:num). app (p:('a->(mlstring,ffi)fmap)#(mlstring
   list#(mlstring->(8 word) list->(8 word) list->ffi->(ffi
-  cfHeapsBase_ffi_result) option)) list) stepv [vs i] (STAR (Hs i)
-  (set_sep_one (cfHeapsBase_FFI_full (events i)))) (POSTv
-  (\(v':semanticPrimitives_v). STAR (STAR (cond (v' = vs (SUC i))) (Hs (SUC
-  i))) (set_sep_one (cfHeapsBase_FFI_full (events (SUC i)))))))
-  /\ lprefix_lub (IMAGE (fromList o events) UNIV) io /\ (Q:io_event
-  llist->bool) io) ==> app p (semanticPrimitives_Recclosure env
-  [(fname,farg,fbody)] fname) [xv] H (POSTd Q)`,
+  cfHeapsBase_ffi_result) option)) list) stepv [vs i] (Hs i * set_sep_one
+  (cfHeapsBase_FFI_full (events i))) (POSTv (\(v':semanticPrimitives_v). cond
+  (v' = vs (SUC i)) * Hs (SUC i) * set_sep_one (cfHeapsBase_FFI_full (events
+  (SUC i)))))) /\ lprefix_lub (IMAGE (fromList o events) UNIV) io
+  /\ (Q:io_event llist->bool) io) ==> app p (semanticPrimitives_Recclosure
+  env [(fname,farg,fbody)] fname) [xv] H (POSTd Q)`,
   CHEAT_TAC);;
 
 (* -- FFI_part -- *)
@@ -1581,15 +1601,14 @@ let IMP_app_POSTd_one_FFI_part = prove
   (vs:num->semanticPrimitives_v->bool) (ss:num->ffi) (u:mlstring->(8 word)
   list->(8 word) list->ffi->(ffi cfHeapsBase_ffi_result) option) (io:io_event
   llist). vs 0 (xv:semanticPrimitives_v) /\ SEP_IMP
-  (H:(heap_part->bool)->bool) (STAR (Hs 0) (set_sep_one (cfHeapsBase_FFI_part
-  (ss 0) u ns (events 0)))) /\ (!(i:num) (xv':semanticPrimitives_v). vs i xv'
-  ==> app p stepv [xv'] (STAR (Hs i) (set_sep_one (cfHeapsBase_FFI_part (ss
-  i) u ns (events i)))) (POSTv (\(v':semanticPrimitives_v). STAR (STAR (cond
-  (vs (SUC i) v')) (Hs (SUC i))) (set_sep_one (cfHeapsBase_FFI_part (ss (SUC
-  i)) u ns (events (SUC i))))))) /\ lprefix_lub (IMAGE (fromList o events)
-  UNIV) io /\ (Q:io_event llist->bool) io) ==> app p
-  (semanticPrimitives_Recclosure env [(fname,farg,fbody)] fname) [xv] H
-  (POSTd Q)`,
+  (H:(heap_part->bool)->bool) (Hs 0 * set_sep_one (cfHeapsBase_FFI_part (ss
+  0) u ns (events 0))) /\ (!(i:num) (xv':semanticPrimitives_v). vs i xv' ==>
+  app p stepv [xv'] (Hs i * set_sep_one (cfHeapsBase_FFI_part (ss i) u ns
+  (events i))) (POSTv (\(v':semanticPrimitives_v). cond (vs (SUC i) v') * Hs
+  (SUC i) * set_sep_one (cfHeapsBase_FFI_part (ss (SUC i)) u ns (events (SUC
+  i)))))) /\ lprefix_lub (IMAGE (fromList o events) UNIV) io /\ (Q:io_event
+  llist->bool) io) ==> app p (semanticPrimitives_Recclosure env
+  [(fname,farg,fbody)] fname) [xv] H (POSTd Q)`,
   CHEAT_TAC);;
 
 (* -- old repeat approach -- *)

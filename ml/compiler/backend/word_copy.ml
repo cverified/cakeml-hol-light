@@ -2,7 +2,7 @@
 (*  word_copy: ported from HOL4's
     compiler/backend/word_copyScript.sml
     A definition theory, with 14 definitions, 1 datatype and no
-    theorems.  Needed by 6 files of the port.  *)
+    theorems.  Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*

@@ -2,7 +2,8 @@
 (*  backend_enc_dec: ported from HOL4's
     compiler/backend/serialiser/backend_enc_decScript.sml
     A definition theory, with 14 definitions and 11 theorems.
-    Needed by backend_asm.ml, decodeProg.ml and replProof.ml.  *)
+    Needed by backend_asm.ml, backend_cv.ml, decodeProg.ml and
+    replProof.ml.  *)
 (* ======================================================== *)
 
 (*

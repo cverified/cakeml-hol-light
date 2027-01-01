@@ -34,9 +34,9 @@ let no_overlap_def,no_overlap_ind = define_wf
    (no_overlap (SUC n) l <=>
          (if has_var n l then F else no_overlap n l))`;;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2
-   is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2 is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 let alt_free_def,alt_free_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(alt_free [] = ([],db_vars_Empty)) /\
@@ -72,15 +72,7 @@ let alt_free_def,alt_free_ind = assume_definition_rec_clauses
     (alt_free [clos_App t loc_opt x1 xs2] =
          let (c1,l1) = alt_free [x1] in
          let (c2,l2) = alt_free xs2 in
-           ([clos_App t loc_opt (HD c1) c2],mk_Union l1 l2)) /\
-    (alt_free [clos_Handle t x1 x2] =
-         let (c1,l1) = alt_free [x1] in
-         let (c2,l2) = alt_free [x2] in
-           ([clos_Handle t (HD c1) (HD c2)],mk_Union l1 (db_vars_Shift
-               1 l2))) /\
-    (alt_free [clos_Call t ticks dest xs] =
-         let (c1,l1) = alt_free xs in
-           ([clos_Call t ticks dest c1],l1))`;
+           ([clos_App t loc_opt (HD c1) c2],mk_Union l1 l2))`;
    `alt_free [clos_Fn t loc _ num_args x1] =
          let (c1,l1) = alt_free [x1] in
          let l2 = db_vars_Shift num_args l1 in
@@ -97,12 +89,20 @@ let alt_free_def,alt_free_ind = assume_definition_rec_clauses
          let c1 = MAP FST res in
          let l1 = list_mk_Union (MAP SND res) in
            ([clos_Letrec t loc (SOME (vars_to_list l1)) c1 (HD c2)],
-            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`];;
+            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`;
+   `(alt_free [clos_Handle t x1 x2] =
+         let (c1,l1) = alt_free [x1] in
+         let (c2,l2) = alt_free [x2] in
+           ([clos_Handle t (HD c1) (HD c2)],mk_Union l1 (db_vars_Shift
+               1 l2))) /\
+    (alt_free [clos_Call t ticks dest xs] =
+         let (c1,l1) = alt_free xs in
+           ([clos_Call t ticks dest c1],l1))`];;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_)list;
-   rest is (_#_)list and (_)list; t is tra, mlstring and (mlstring list); xs
-   is (exp list) and (_)list; xs2 is (exp list) and (_)list, which one
-   quotation cannot typecheck *)
+(* the clauses in 5 quotations: fns is ((num # exp) list) and (_)list; rest
+   is (_#_)list and (_)list; t is tra, mlstring and (mlstring list); xs is
+   (exp list) and (_)list; xs2 is (exp list) and (_)list, which one quotation
+   cannot typecheck *)
 let alt_free_sing_def,alt_free_sing_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(alt_free_sing (clos_Var t v) = ((clos_Var t v:clos_exp),db_vars_Var v)) /\
@@ -131,8 +131,23 @@ let alt_free_sing_def,alt_free_sing_ind = assume_definition_rec_clauses
     (alt_free_sing (clos_App t loc_opt x1 xs2) =
          let (c1,l1) = alt_free_sing x1 in
          let (c2,l2) = alt_free_list xs2 in
-           (clos_App t loc_opt c1 c2,mk_Union l1 l2)) /\
-    (alt_free_sing (clos_Handle t x1 x2) =
+           (clos_App t loc_opt c1 c2,mk_Union l1 l2))`;
+   `alt_free_sing (clos_Fn t loc _ num_args x1) =
+         let (c1,l1) = alt_free_sing x1 in
+         let l2 = db_vars_Shift num_args l1 in
+           (clos_Fn t loc (SOME (vars_to_list l2)) num_args c1,l2)`;
+   `alt_free_sing (clos_Letrec t loc _ fns x1) =
+         let m = LENGTH fns in
+         let (c2,l2) = alt_free_sing x1 in
+         // if no_overlap m l2 then
+         // ([Let t (REPLICATE m (const_0 t)) (HD c2)], Shift m l2)
+         // else
+         let res = alt_free_letrec m fns in
+         let c1 = MAP FST res in
+         let l1 = list_mk_Union (MAP SND res) in
+           (clos_Letrec t loc (SOME (vars_to_list l1)) c1 c2,
+            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`;
+   `(alt_free_sing (clos_Handle t x1 x2) =
          let (c1,l1) = alt_free_sing x1 in
          let (c2,l2) = alt_free_sing x2 in
            (clos_Handle t c1 c2,mk_Union l1 (db_vars_Shift 1 l2))) /\
@@ -145,24 +160,9 @@ let alt_free_sing_def,alt_free_sing_ind = assume_definition_rec_clauses
          let (c2,l2) = alt_free_list xs in
            (CONS c1 c2,mk_Union l1 l2)) /\
     (alt_free_letrec m [] = [])`;
-   `(alt_free_sing (clos_Fn t loc _ num_args x1) =
-         let (c1,l1) = alt_free_sing x1 in
-         let l2 = db_vars_Shift num_args l1 in
-           (clos_Fn t loc (SOME (vars_to_list l2)) num_args c1,l2)) /\
-    (alt_free_letrec m (CONS (n,x) rest) =
+   `alt_free_letrec m (CONS (n,x) rest) =
          let (c,l) = alt_free_sing x in CONS ((n,c),db_vars_Shift (n +
-             m) l) (alt_free_letrec m rest))`;
-   `alt_free_sing (clos_Letrec t loc _ fns x1) =
-         let m = LENGTH fns in
-         let (c2,l2) = alt_free_sing x1 in
-         // if no_overlap m l2 then
-         // ([Let t (REPLICATE m (const_0 t)) (HD c2)], Shift m l2)
-         // else
-         let res = alt_free_letrec m fns in
-         let c1 = MAP FST res in
-         let l1 = list_mk_Union (MAP SND res) in
-           (clos_Letrec t loc (SOME (vars_to_list l1)) c1 c2,
-            mk_Union l1 (db_vars_Shift (LENGTH fns) l2))`];;
+             m) l) (alt_free_letrec m rest)`];;
 
 let alt_free_sing_eq = prove
  (`(!e. alt_free [e] = (\(e,dbs). [e],dbs) (alt_free_sing e)) /\
@@ -211,9 +211,9 @@ let shifted_env_def,shifted_env_ind = define_rec
    (shifted_env (n:num) (CONS x xs) = sptree_insert x (n:num) (shifted_env
     (n + 1) xs))`;;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_#_)list;
-   t is tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2
-   is (exp list) and (_)list, which one quotation cannot typecheck *)
+(* the clauses in 4 quotations: fns is ((num # exp) list) and (_#_)list; t is
+   tra, mlstring and (mlstring list); xs is (exp list) and (_)list; xs2 is
+   (exp list) and (_)list, which one quotation cannot typecheck *)
 let shift_def,shift_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(clos_annotate_shift [] (m:num) (l:num) (i:num spt) = []) /\
@@ -247,16 +247,7 @@ let shift_def,shift_ind = assume_definition_rec_clauses
     =
          let c1 = clos_annotate_shift [x1] m l i in
          let c2 = clos_annotate_shift xs2 m l i in
-           ([clos_App t loc_opt (HD c1) c2])) /\
-    (clos_annotate_shift [clos_Handle t x1 x2] (m:num) (l:num) (i:num spt) =
-         let c1 = clos_annotate_shift [x1] m l i in
-         let c2 = clos_annotate_shift [x2] m (l + 1) i in
-           ([clos_Handle t (HD c1) (HD c2)])) /\
-    (clos_annotate_shift [clos_Call t ticks dest xs] (m:num) (l:num) (i:num
-      spt)
-    =
-         let c1 = clos_annotate_shift xs m l i in
-           ([clos_Call t ticks dest c1]))`;
+           ([clos_App t loc_opt (HD c1) c2]))`;
    `clos_annotate_shift [clos_Fn t loc vs_opt num_args x1] (m:num) (l:num)
     (i:num spt) =
          let k = m + l in
@@ -278,12 +269,21 @@ let shift_def,shift_ind = assume_definition_rec_clauses
              fns_len) new_i in
                               (n,HD c)) fns in
          let c1 = clos_annotate_shift [x1] m (l + LENGTH fns) i in
-           ([clos_Letrec t loc (SOME vars) cs (HD c1)])`];;
+           ([clos_Letrec t loc (SOME vars) cs (HD c1)])`;
+   `(clos_annotate_shift [clos_Handle t x1 x2] (m:num) (l:num) (i:num spt) =
+         let c1 = clos_annotate_shift [x1] m l i in
+         let c2 = clos_annotate_shift [x2] m (l + 1) i in
+           ([clos_Handle t (HD c1) (HD c2)])) /\
+    (clos_annotate_shift [clos_Call t ticks dest xs] (m:num) (l:num) (i:num
+      spt)
+    =
+         let c1 = clos_annotate_shift xs m l i in
+           ([clos_Call t ticks dest c1]))`];;
 
-(* the clauses in three quotations: fns is ((num # exp) list) and (_)list;
-   rest is (_#_)list and (_)list; t is tra, mlstring and (mlstring list); xs
-   is (exp list) and (_)list; xs2 is (exp list) and (_)list, which one
-   quotation cannot typecheck *)
+(* the clauses in 5 quotations: fns is ((num # exp) list) and (_)list; rest
+   is (_#_)list and (_)list; t is tra, mlstring and (mlstring list); xs is
+   (exp list) and (_)list; xs2 is (exp list) and (_)list, which one quotation
+   cannot typecheck *)
 let shift_sing_def,shift_sing_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(shift_sing (clos_Var t v) (m:num) (l:num) (i:num spt) =
@@ -309,8 +309,25 @@ let shift_sing_def,shift_sing_ind = assume_definition_rec_clauses
     (shift_sing (clos_App t loc_opt x1 xs2) (m:num) (l:num) (i:num spt) =
          let c1 = shift_sing x1 m l i in
          let c2 = shift_list xs2 m l i in
-           (clos_App t loc_opt c1 c2)) /\
-    (shift_sing (clos_Handle t x1 x2) (m:num) (l:num) (i:num spt) =
+           (clos_App t loc_opt c1 c2))`;
+   `shift_sing (clos_Fn t loc vs_opt num_args x1) (m:num) (l:num) (i:num spt) =
+         let k = m + l in
+         let vs = (match vs_opt with NONE -> [] | SOME vs -> vs) in
+         let live = FILTER (\n. n < k) vs in
+         let vars = MAP (clos_annotate_get_var m l i) live in
+         let c1 = shift_sing x1 k num_args (shifted_env 0 live) in
+           (clos_Fn t loc (SOME vars) num_args c1)`;
+   `shift_sing (clos_Letrec t loc vsopt fns x1) (m:num) (l:num) (i:num spt) =
+         let vs = (match vsopt with NONE -> [] | SOME x -> x) in
+         let k = m + l in
+         let live = FILTER (\n. n < k) vs in
+         let vars = MAP (clos_annotate_get_var m l i) live in
+         let new_i = shifted_env 0 live in
+         let fns_len = LENGTH fns in
+         let cs = shift_letrec fns_len k new_i fns in
+         let c1 = shift_sing x1 m (l + LENGTH fns) i in
+           (clos_Letrec t loc (SOME vars) cs c1)`;
+   `(shift_sing (clos_Handle t x1 x2) (m:num) (l:num) (i:num spt) =
          let c1 = shift_sing x1 m l i in
          let c2 = shift_sing x2 m (l + 1) i in
            (clos_Handle t c1 c2)) /\
@@ -323,27 +340,9 @@ let shift_sing_def,shift_sing_ind = assume_definition_rec_clauses
          let c2 = shift_list xs m l i in
            (CONS c1 (c2:clos_exp list))) /\
     (shift_letrec fns_len k new_i [] = [])`;
-   `(shift_sing (clos_Fn t loc vs_opt num_args x1) (m:num) (l:num) (i:num spt)
-     =
-         let k = m + l in
-         let vs = (match vs_opt with NONE -> [] | SOME vs -> vs) in
-         let live = FILTER (\n. n < k) vs in
-         let vars = MAP (clos_annotate_get_var m l i) live in
-         let c1 = shift_sing x1 k num_args (shifted_env 0 live) in
-           (clos_Fn t loc (SOME vars) num_args c1)) /\
-    (shift_letrec fns_len k new_i (CONS (n,x) rest) =
+   `shift_letrec fns_len k new_i (CONS (n,x) rest) =
          let c = shift_sing x k (n + fns_len) new_i in CONS (n,c)
-             (shift_letrec fns_len k new_i rest))`;
-   `shift_sing (clos_Letrec t loc vsopt fns x1) (m:num) (l:num) (i:num spt) =
-         let vs = (match vsopt with NONE -> [] | SOME x -> x) in
-         let k = m + l in
-         let live = FILTER (\n. n < k) vs in
-         let vars = MAP (clos_annotate_get_var m l i) live in
-         let new_i = shifted_env 0 live in
-         let fns_len = LENGTH fns in
-         let cs = shift_letrec fns_len k new_i fns in
-         let c1 = shift_sing x1 m (l + LENGTH fns) i in
-           (clos_Letrec t loc (SOME vars) cs c1)`];;
+             (shift_letrec fns_len k new_i rest)`];;
 
 let shift_sing_eq = prove
  (`(!e m l i. clos_annotate_shift [e] m l i = [shift_sing e m l i]) /\

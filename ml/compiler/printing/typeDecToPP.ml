@@ -68,7 +68,14 @@ let id_to_str_def,id_to_str_ind = define_guess
 let pp_of_ast_t_def,pp_of_ast_t_ind = define_guess_clauses
   [`(pp_of_ast_t fixes (Atvar nm) = (ast_Var (pp_prefix (Short nm)))) /\
     (pp_of_ast_t fixes (Atfun _ _) = (ast_Fun (implode "x") (ast_Var (Short
-    (implode "pp_fun"))))) /\
+    (implode "pp_fun")))))`;
+   `(pp_of_ast_t fixes (Atapp xs nm) = (match nsLookup fixes nm with
+        NONE -> Apps (ast_Var (pp_prefix nm)) (pp_of_ast_ts fixes xs)
+      | SOME NONE -> (ast_Fun (implode "x") (ast_App ast_Opapp
+              [ast_Var (mod_pp (Short (implode "unprintable"))); ast_Lit
+                  (ast_StrLit (id_to_str nm))]))
+      | SOME (SOME nm2) -> Apps (ast_Var (pp_prefix nm2)) (pp_of_ast_ts
+          fixes xs))) /\
     (pp_of_ast_t fixes (Attup ts) = (ast_Fun (implode "x") (ast_App ast_Opapp
       [ast_Var (mod_pp (Short (implode "tuple"))); ast_Mat (ast_Var (Short
           (implode "x")))
@@ -76,14 +83,7 @@ let pp_of_ast_t_def,pp_of_ast_t_ind = define_guess_clauses
               fixes ts))]]))) /\
     (pp_of_ast_ts fixes [] = []) /\
     (pp_of_ast_ts fixes (CONS h tl) = CONS (pp_of_ast_t fixes h)
-    (pp_of_ast_ts fixes tl))`;
-   `pp_of_ast_t fixes (Atapp xs nm) = (match nsLookup fixes nm with
-        NONE -> Apps (ast_Var (pp_prefix nm)) (pp_of_ast_ts fixes xs)
-      | SOME NONE -> (ast_Fun (implode "x") (ast_App ast_Opapp
-              [ast_Var (mod_pp (Short (implode "unprintable"))); ast_Lit
-                  (ast_StrLit (id_to_str nm))]))
-      | SOME (SOME nm2) -> Apps (ast_Var (pp_prefix nm2)) (pp_of_ast_ts
-          fixes xs))`];;
+    (pp_of_ast_ts fixes tl))`];;
 
 let mk_pps_for_type_def = new_definition
   `mk_pps_for_type fixes (tvars',nm,conss) =
