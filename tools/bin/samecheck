@@ -10,9 +10,18 @@ C=/home/freek/claude/hol-light/cakeml
 PATH=/home/freek/claude/hol-light/bin:$C/tools/bin:$PATH
 cd $C || exit 1
 repl-kill abs0 > /dev/null 2>&1
-(ulimit -v 4000000
-CAKE_SAME=1 CAKE_SOFT=1 JOBS=1 CAKE_STATE=$C/tmp/state-same.pkl \
-  python3 -I tools/dryport.py tmp/same > tmp/same.out 2>&1) || exit 1
+# (a report that is there is of this run)
+rm -f tmp/same-check.out tmp/same-noread.txt tmp/absfast.out
+# (-l: only the load, of the port that is there)
+if [ "$1" != -l ]; then
+  (ulimit -v 4000000
+  CAKE_SAME=1 CAKE_SOFT=1 JOBS=1 CAKE_STATE=$C/tmp/state-same.pkl \
+    python3 -I tools/dryport.py tmp/same > tmp/same.out 2>&1)
+  # (its status says that a block could not be ported, no more)
+  if grep -q '^Traceback\|MemoryError' tmp/same.out; then
+    echo 'samecheck: the port failed (tmp/same.out)'; exit 1
+  fi
+fi
 CAKE_ML=$C/tmp/same CAKE_EXTRA=$C/tools/hol4/same.ml SHARDS=1 \
   absfast > tmp/absfast.out 2>&1
 grep -a "^HOL4SAME NO" tmp/abs-raw0.out > tmp/same-noread.txt

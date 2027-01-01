@@ -289,6 +289,18 @@ let hol4_eqterm =
                 put v1 (hd save2); put v2 (hd(tl save2)); false))
         | _ -> false in
       if ok then () else
+      (* what is split on says which variables are the same *)
+      (match a',b' with
+         Comb(Comb(Const("_MATCH",_),x),_),Comb(Comb(Const("_MATCH",_),y),_)
+         ->
+           let save = map Hashtbl.copy [tv1;tv2] in
+           let save2 = map Hashtbl.copy [v1;v2] in
+           (try struc st x y with Cake_differ _ | Failure _ ->
+              let put t c = Hashtbl.reset t;
+                            Hashtbl.iter (Hashtbl.add t) c in
+              put tv1 (hd save); put tv2 (hd(tl save));
+              put v1 (hd save2); put v2 (hd(tl save2)))
+       | _ -> ());
       let b' = sync b' in
       let _,t = if t = Same_done then b',t else whnf st b' in
       split st a' b' (if s = Same_done then t else s)

@@ -74,6 +74,7 @@ for _t, _q, _ns in (
      'word_rol #<<'),
     ('words', 650, 'word_and && word_or || word_xor ??'),
     ('words', 700, 'word_concat @@'),
+    ('set_sep', 600, 'STAR *'),
     ('finite_map', 500, 'FUPDATE |+ FUPDATE_LIST |++'),
     ('finite_map', 600, 'fdomsub \\\\'),
     ('integer', 700, 'int_exp pow'), ('real', 700, 'pow pow'),
