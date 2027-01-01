@@ -48,8 +48,19 @@ BINDER = {('bool', '!'): '!', ('bool', '?'): '?', ('bool', '?!'): '?!',
           ('min', '@'): '@'}
 
 
+def size(t):
+  """the number that a type of HOL4's fcp is, or None"""
+  if t[0] == 'v': return None
+  if t[1:3] == ('one', 'one'): return 1
+  if t[1] == 'fcp' and t[2] in ('bit0', 'bit1'):
+    n = size(t[3])
+    return None if n is None else 2 * n + (t[2] == 'bit1')
+  return None
+
+
 def typ(t, p=0):
   if t[0] == 'v': return t[1]
+  if t[1] == 'fcp' and size(t) is not None: return str(size(t))
   _, thy, n, *a = t
   if n in ('fun', 'sum', 'prod'):
     sym, q = {'fun': ('->', 1), 'sum': ('+', 2), 'prod': ('#', 3)}[n]
