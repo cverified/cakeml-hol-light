@@ -17,6 +17,6 @@ ulimit -v 4194304
   done
 } > $C/tmp/hol4/in$$.sml
 cd "$d" && $H/bin/hol --bare < $C/tmp/hol4/in$$.sml > $C/tmp/hol4/log$$ 2>&1
-grep -aiE "exception|error|cannot" $C/tmp/hol4/log$$ | head -5
+grep -aE "Uncaught|: error:|^Exception" $C/tmp/hol4/log$$ | head -5
 rm -f $C/tmp/hol4/in$$.sml $C/tmp/hol4/log$$
 wc -l $(for t in "$@"; do echo $C/tmp/hol4/$t.txt; done)

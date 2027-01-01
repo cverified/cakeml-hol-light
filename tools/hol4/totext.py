@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""turn a term that tools/hol4/dump.sml printed into the text of a
+   HOL4 quotation in which every constant that the reader could take
+   for another one is written with its theory (thy$name), so that
+   the translation of the port (tools/hterm.py) reads it as it reads
+   a statement of a source:
+
+     tools/hol4/totext.py list oEL_EQ_EL
+
+   The types are written at the variables that are bound (or free)
+   and nowhere else."""
+import os, re, sys
+
+C = os.path.dirname(os.path.abspath(__file__)) + '/../../'
+TOK = re.compile(r'\(|\)|"(?:[^"\\]|\\\d\d\d)*"|[^\s()"]+')
+
+
+def unesc(s):
+  b = re.sub(rb'\\(\d\d\d)', lambda m: bytes([int(m.group(1))]),
+             s[1:-1].encode())
+  return b.decode('utf-8', 'replace')
+
+
+def read(s):
+  """the term as nested tuples (no recursion: a term is deep)"""
+  st = [[]]
+  for t in TOK.findall(s):
+    if t == '(': st.append([])
+    elif t == ')': x = tuple(st.pop()); st[-1].append(x)
+    elif t[0] == '"': st[-1].append(unesc(t))
+    else: st[-1].append(t)
+  return st[0][0]
+
+
+INFIX = {  # constant -> (symbol, precedence, associativity)
+  ('bool', '/\\'): ('/\\', 400, 'R'), ('bool', '\\/'): ('\\/', 300, 'R'),
+  ('min', '==>'): ('==>', 200, 'R'), ('min', '='): ('=', 450, 'N'),
+  ('num', '+'): ('+', 500, 'L'), ('arithmetic', '+'): ('+', 500, 'L'),
+  ('arithmetic', '-'): ('-', 500, 'L'),
+  ('arithmetic', '*'): ('*', 600, 'L'),
+  ('prim_rec', '<'): ('<', 450, 'N'), ('arithmetic', '<='): ('<=', 450, 'N'),
+  ('arithmetic', '>'): ('>', 450, 'N'), ('arithmetic', '>='): ('>=', 450, 'N'),
+  ('pair', ','): (',', 50, 'R'), ('list', 'CONS'): ('::', 490, 'R'),
+  ('list', 'APPEND'): ('++', 480, 'L'), ('bool', 'IN'): ('IN', 425, 'N'),
+  ('combin', 'o'): ('o', 800, 'R'),
+}
+BINDER = {('bool', '!'): '!', ('bool', '?'): '?', ('bool', '?!'): '?!',
+          ('min', '@'): '@'}
+
+
+def typ(t, p=0):
+  if t[0] == 'v': return t[1]
+  _, thy, n, *a = t
+  if n in ('fun', 'sum', 'prod'):
+    sym, q = {'fun': ('->', 1), 'sum': ('+', 2), 'prod': ('#', 3)}[n]
+    s = '%s %s %s' % (typ(a[0], q + 1), sym, typ(a[1], q))
+    return '(%s)' % s if p > q else s
+  if n == 'cart': return '%s[%s]' % (typ(a[0], 9), typ(a[1]))
+  q = n if thy in ('min', 'num', 'list', 'option', 'one', 'pair') \
+      else thy + '$' + n
+  if not a: return q
+  if len(a) == 1: return '%s %s' % (typ(a[0], 9), q)
+  return '(%s) %s' % (', '.join(map(typ, a)), q)
+
+
+def strip(t):
+  a = []
+  while t[0] == 'A': a.append(t[2]); t = t[1]
+  return t, a[::-1]
+
+
+def apart(t):
+  """the term with variables that share a name and not a type given
+     names of their own, because the text says a name only"""
+  tys, st = {}, [t]
+  while st:
+    x = st.pop()
+    if x[0] == 'V':
+      l = tys.setdefault(x[1], [])
+      if x[2] not in l: l.append(x[2])
+    elif x[0] in 'AL': st += [x[1], x[2]]
+  new = {}
+  for n, l in tys.items():
+    for ty in l[1:]:
+      m = n + "'"
+      while m in tys or m in new.values(): m += "'"
+      new[n, ty] = m
+  if not new: return t
+
+  def go(x):
+    if x[0] == 'V': return ('V', new.get(x[1:], x[1]), x[2])
+    if x[0] in 'AL': return (x[0], go(x[1]), go(x[2]))
+    return x
+  return go(t)
+
+
+class Text:
+  def var(self, v, bind=False):
+    return '(%s:%s)' % (v[1], typ(v[2])) if bind else v[1]
+
+  def numeral(self, t):
+    """the value of a numeral, or None"""
+    h, a = strip(t)
+    if h[:3] == ('C', 'num', '0') and not a: return 0
+    if h[:3] != ('C', 'arithmetic', 'NUMERAL') or len(a) != 1: return None
+    n, k, t = 0, 1, a[0]
+    while True:
+      h, a = strip(t)
+      if h[2] == 'ZERO': return n
+      if h[2] not in ('BIT1', 'BIT2') or len(a) != 1: return None
+      n += k * (1 if h[2] == 'BIT1' else 2); k *= 2; t = a[0]
+
+  def char(self, t):
+    h, a = strip(t)
+    if h[:3] == ('C', 'string', 'CHR') and len(a) == 1:
+      return self.numeral(a[0])
+    return None
+
+  def listof(self, t):
+    """the elements of a closed list, or None"""
+    out = []
+    while True:
+      h, a = strip(t)
+      if h[:3] == ('C', 'list', 'NIL') and not a: return out, h[3]
+      if h[:3] != ('C', 'list', 'CONS') or len(a) != 2: return None
+      out.append(a[0]); t = a[1]
+
+  def const(self, c):
+    _, thy, n, ty = c
+    if (thy, n) in INFIX: return '$' + INFIX[thy, n][0]
+    if thy == 'bool' and n in ('T', 'F'): return n
+    if (thy, n) == ('one', '()'): return '()'
+    return '%s$%s' % (thy, n)
+
+  def abs(self, t):
+    vs = []
+    while t[0] == 'L': vs.append(t[1]); t = t[2]
+    return vs, t
+
+  def cased(self, h, a):
+    """the case split that a case constant applied to a value and
+       all its branches is, written with the patterns of its type:
+       the constructors are not in the constant, so the caller has
+       them in CONS (theory, type) -> [(theory, name)]"""
+    cs = CONS.get((h[1], h[2][:-len('_CASE')]))
+    if cs is None or len(a) < len(cs) + 1: return None
+    arms = []
+    for (thy, c), b in zip(cs, a[1:]):
+      # as many arguments as the type of the branch takes
+      ty, n = h[3], 0
+      vs, k = [], len(arms) + 1
+      for _ in range(k): ty = ty[4]
+      dom, res = ty[3], self.result(h[3], len(cs) + 1)
+      while dom != res: n += 1; dom = dom[4]
+      for _ in range(n):
+        if b[0] != 'L': return None
+        vs.append(b[1]); b = b[2]
+      ns = [v[1] for v in vs]
+      if (thy, c) == ('list', 'NIL'): pat = '[]'
+      elif (thy, c) == ('list', 'CONS'): pat = '(%s::%s)' % tuple(ns)
+      elif (thy, c) == ('pair', ','): pat = '(%s,%s)' % tuple(ns)
+      else: pat = ' '.join([self.const(('C', thy, c, None))] + ns)
+      arms.append('%s => %s' % (pat, self.tm(b, 10)))
+    s = '(case %s of %s)' % (self.tm(a[0], 10), ' | '.join(arms))
+    rest = a[len(cs) + 1:]
+    return s if not rest else '(%s)' % ' '.join(
+      [s] + [self.tm(x, 999) for x in rest])
+
+  def result(self, ty, n):
+    for _ in range(n): ty = ty[4]
+    return ty
+
+  def tm(self, t, p=0):
+    def par(q, s): return '(%s)' % s if p > q else s
+    n = self.numeral(t)
+    if n is not None: return str(n)
+    if t[0] == 'V': return self.var(t)
+    if t[0] == 'L':
+      vs, b = self.abs(t)
+      return par(5, '\\%s. %s' % (' '.join(self.var(v, True) for v in vs),
+                                  self.tm(b)))
+    c = self.char(t)
+    if c is not None: return 'CHR %d' % c if p < 900 else '(CHR %d)' % c
+    l = self.listof(t)
+    if l is not None:
+      es, ty = l
+      cs = [self.char(e) for e in es]
+      if es and None not in cs and all(31 < c < 127 and c not in (34, 92)
+                                       for c in cs):
+        return '"%s"' % ''.join(map(chr, cs))
+      if not es: return '[]'
+      return '[%s]' % '; '.join(self.tm(e, 60) for e in es)
+    h, a = strip(t)
+    if h[0] == 'C':
+      k = h[1:3]
+      if k in BINDER and len(a) == 1 and a[0][0] == 'L':
+        vs, b = [], t
+        while True:
+          h2, a2 = strip(b)
+          if h2[0] == 'C' and h2[1:3] == k and len(a2) == 1 \
+             and a2[0][0] == 'L':
+            vs.append(a2[0][1]); b = a2[0][2]
+          else: break
+        return par(5, '%s%s. %s' % (BINDER[k], ' '.join(
+          self.var(v, True) for v in vs), self.tm(b)))
+      if k in INFIX and len(a) == 2:
+        s, q, assoc = INFIX[k]
+        if s == '=' and h[3][3] == ('t', 'min', 'bool'): s, q = '<=>', 100
+        return par(q, '%s %s %s' % (
+          self.tm(a[0], q if assoc == 'L' else q + 1), s,
+          self.tm(a[1], q if assoc == 'R' else q + 1)))
+      if k == ('bool', '~') and len(a) == 1:
+        return par(900, '~%s' % self.tm(a[0], 901))
+      if k == ('bool', 'COND') and len(a) == 3:
+        return '(if %s then %s else %s)' % tuple(self.tm(x) for x in a)
+      if k == ('bool', 'LET') and len(a) == 2 and a[0][0] == 'L':
+        return '(let %s = %s in %s)' % (a[0][1][1], self.tm(a[1]),
+                                        self.tm(a[0][2]))
+      if k[1].endswith('_CASE') and a:
+        s = self.cased(h, a)
+        if s: return s
+    hd = self.var(h) if h[0] == 'V' else self.const(h) if h[0] == 'C' \
+         else '(%s)' % self.tm(h)
+    if not a: return hd
+    return par(950, ' '.join([hd] + [self.tm(x, 951) for x in a]))
+
+  def theorem(self, t):
+    """the statement, its free variables with their types at the
+       first place that each occurs, which a leading ! does"""
+    t = apart(t)
+    vs, seen, st = [], set(), [(t, ())]
+    while st:
+      x, b = st.pop()
+      if x[0] == 'V' and x not in b and x not in seen:
+        seen.add(x); vs.append(x)
+      elif x[0] == 'A': st += [(x[2], b), (x[1], b)]
+      elif x[0] == 'L': st.append((x[2], b + (x[1],)))
+    s = self.tm(t, 6 if vs else 0)
+    return ('!%s. %s' % (' '.join(self.var(v, True) for v in vs), s)
+            if vs else s)
+
+
+CONS = {
+  ('list', 'list'): [('list', 'NIL'), ('list', 'CONS')],
+  ('option', 'option'): [('option', 'NONE'), ('option', 'SOME')],
+  ('pair', 'pair'): [('pair', ',')],
+  ('sum', 'sum'): [('sum', 'INL'), ('sum', 'INR')],
+}
+
+
+def dump(thy):
+  """the theorems of a dumped theory: name -> term text"""
+  out = {}
+  for l in open(C + 'tmp/hol4/%s.txt' % thy, encoding='ascii'):
+    _, n, _, t = l.rstrip('\n').split('\t', 3)
+    out[n] = t
+  return out
+
+
+if __name__ == '__main__':
+  sys.setrecursionlimit(100000)
+  d = dump(sys.argv[1])
+  for n in sys.argv[2:] or d:
+    print('%s: %s' % (n, Text().theorem(read(d[n]))))
