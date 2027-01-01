@@ -66,14 +66,15 @@ let source_let_compile_decs_pre = prove
 
 let compile_pat_alt_def,compile_pat_alt_ind = define_guess
   `(compile_pat_alt env (ast_Pvar v) = flat_Pvar v) /\
-   (compile_pat_alt env ast_Pany = (ast_Pany:ast_pat)) /\
-   (compile_pat_alt env (ast_Plit l) = (ast_Plit l:ast_pat)) /\
+   (compile_pat_alt env ast_Pany = flat_Pany) /\
+   (compile_pat_alt env (ast_Plit l) = flat_Plit l) /\
    (compile_pat_alt env (ast_Pcon id ps) =
         flat_Pcon
-          (OPTION_JOIN (OPTION_MAP (nsLookup (sem_env_c env)) id))
+          (OPTION_JOIN (OPTION_MAP (nsLookup (source_to_flat_environment_c
+              env)) id))
           (compile_pats_alt env ps)) /\
-   (compile_pat_alt env (ast_Pref p) = ast_Pref (compile_pat_alt env p)) /\
-   (compile_pat_alt env (ast_Pas p i) = ast_Pas (compile_pat_alt env p) i) /\
+   (compile_pat_alt env (ast_Pref p) = flat_Pref (compile_pat_alt env p)) /\
+   (compile_pat_alt env (ast_Pas p i) = flat_Pas (compile_pat_alt env p) i) /\
    (compile_pat_alt env (ast_Ptannot p t) = compile_pat_alt env p) /\
    (compile_pats_alt env [] = []) /\
    (compile_pats_alt env (CONS p ps) = CONS (compile_pat_alt env p)
@@ -146,28 +147,29 @@ let nsMap_alt_thm = prove
    ((varN # varN # exp) list) and (_#_)list; lds is (dec list) and (_)list,
    which one quotation cannot typecheck *)
 let compile_decs_alt_def,compile_decs_alt_ind = define_guess_clauses
-  [`(compile_dec_alt (t:mlstring list) n next' env envs' (Dlet locs p e) =
+  [`(compile_dec_alt (t:mlstring list) n next'' env envs''' (Dlet locs p e) =
          match simple_dlet p e with SOME (pv,v) ->
              (match nsLookup (sem_env_v env) v with SOME
                  (source_to_flat_Glob t i) ->
-                     (n,next',mk_sem_env (alist_to_ns
-                         [(pv,source_to_flat_Glob t i)]) nsEmpty,envs',[])
-              | _ -> (n,next',mk_sem_env nsEmpty nsEmpty,envs',[]))
+                     (n,next'',mk_sem_env (alist_to_ns
+                         [(pv,source_to_flat_Glob t i)]) nsEmpty,envs''',[])
+              | _ -> (n,next'',mk_sem_env nsEmpty nsEmpty,envs''',[]))
          | NONE ->
              let n' = n + 4 in
              let xs = REVERSE (ast_pat_bindings p) in
              let e' = source_to_flat_compile_exp (APPEND xs t) env e in
              let l = LENGTH xs in
              let n'' = n' + l in
-               (n'',(next_indices_vidx_fupd (K (next_indices_vidx next' +
-                   l)) next'),
+               (n'',(next_indices_vidx_fupd (K (next_indices_vidx next'' +
+                   l)) next''),
                 mk_sem_env (alist_to_ns (alloc_defs n' (next_indices_vidx
-                    next') xs)) nsEmpty,
-                envs',
+                    next'') xs)) nsEmpty,
+                envs''',
                 [(flat_Mat backend_common_None e'
                   [(compile_pat env p,make_varls 0 data_to_word_None
-                      (next_indices_vidx next') xs)])])) /\
-    (compile_dec_alt (t:mlstring list) n next' env envs' (Dletrec locs funs) =
+                      (next_indices_vidx next'') xs)])])) /\
+    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dletrec locs funs)
+    =
          let fun_names = MAP FST funs in
          let new_env = nsBindList (MAP (\x. (x,source_to_flat_Local
              backend_common_None x)) fun_names) (sem_env_v env) in
@@ -175,59 +177,59 @@ let compile_decs_alt_def,compile_decs_alt_ind = define_guess_clauses
              funs in
          let n' = n + 1 in
          let env' = mk_sem_env (alist_to_ns (alloc_defs n'
-             (next_indices_vidx next') (REVERSE fun_names))) nsEmpty in
+             (next_indices_vidx next'') (REVERSE fun_names))) nsEmpty in
            (n' + LENGTH funs,(next_indices_vidx_fupd (K (next_indices_vidx
-               next' + LENGTH funs)) next'),
-            env',envs',
+               next'' + LENGTH funs)) next''),
+            env',envs''',
             [(flat_Letrec (join_all_names t) flat_funs
                (make_varls 0 data_to_word_None (next_indices_vidx
-                   next') (REVERSE fun_names)))])) /\
-    (compile_dec_alt (t:mlstring list) n next' env envs' (Dtype locs type_def)
-      =
+                   next'') (REVERSE fun_names)))])) /\
+    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dtype locs
+    type_def) =
         let new_env = MAPi (\tid (_,_,constrs). alloc_tags
-            (next_indices_tidx next' + tid) constrs) type_def in
-         (n,(next_indices_tidx_fupd (K (next_indices_tidx next' + LENGTH
-             type_def)) next'),
+            (next_indices_tidx next'' + tid) constrs) type_def in
+         (n,(next_indices_tidx_fupd (K (next_indices_tidx next'' + LENGTH
+             type_def)) next''),
           mk_sem_env nsEmpty (FOLDL (\ns (l,cids). nsAppend l ns) nsEmpty
               new_env),
-          envs',[])) /\
-    (compile_dec_alt _ n next' env envs' (Dtabbrev locs tvs tn t) =
-         (n,next',source_to_flat_empty_env,envs',[])) /\
-    (compile_dec_alt (t:mlstring list) n next' env envs' (Dexn locs cn ts) =
-         (n,(next_indices_eidx_fupd (K (next_indices_eidx next' + 1))
-             next'),
-          mk_sem_env nsEmpty (nsSing cn (next_indices_eidx next',NONE)),
-          envs',[])) /\
-    (compile_dec_alt (t:mlstring list) n next' env envs' (Dlocal lds ds) =
-         let (n',next1,new_env1,envs',lds') = compile_decs_alt t n next'
-             env envs' lds in
+          envs''',[])) /\
+    (compile_dec_alt _ n next'' env envs''' (Dtabbrev locs tvs tn t) =
+         (n,next'',source_to_flat_empty_env,envs''',[])) /\
+    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dexn locs cn ts) =
+         (n,(next_indices_eidx_fupd (K (next_indices_eidx next'' + 1))
+             next''),
+          mk_sem_env nsEmpty (nsSing cn (next_indices_eidx next'',NONE)),
+          envs''',[])) /\
+    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dlocal lds ds) =
+         let (n',next1,new_env1,envs',lds') = compile_decs_alt t n next''
+             env envs''' lds in
          let (n'',next2,new_env2,envs'',ds') = compile_decs_alt t n' next1
             (source_to_flat_extend_env new_env1 env) envs' ds in
                 (n'',next2,new_env2,envs'',APPEND lds' ds')) /\
-    (compile_dec_alt (t:mlstring list) n next' env envs' (Denv nenv) =
-         (n + 1,next_indices_vidx_fupd (K (next_indices_vidx next' + 1))
-             next',
+    (compile_dec_alt (t:mlstring list) n next'' env envs''' (Denv nenv) =
+         (n + 1,next_indices_vidx_fupd (K (next_indices_vidx next'' + 1))
+             next'',
             mk_sem_env (nsBind nenv (source_to_flat_Glob
-                backend_common_None (next_indices_vidx next')) nsEmpty)
-                nsEmpty,envs_fupd (K (sptree_insert (next envs') env (envs
-                envs'))) (next_fupd (K (next envs' + 1))
-            envs'),
+                backend_common_None (next_indices_vidx next'')) nsEmpty)
+                nsEmpty,envs_fupd (K (sptree_insert (next envs''') env (envs
+                envs'''))) (next_fupd (K (next envs''' + 1))
+            envs'''),
             [(flat_App backend_common_None (flat_GlobalVarInit
-                (next_indices_vidx next'))
-                [env_id_tuple (generation envs') (next envs')])])) /\
-    (compile_decs_alt (t:mlstring list) n next' env envs' [] =
-        (n,next',source_to_flat_empty_env,envs',[])) /\
-    (compile_decs_alt (t:mlstring list) n next' env envs' (CONS d ds) =
-         let (n',next1,new_env1,envs1,d') = compile_dec_alt t n next' env
-             envs' d in
+                (next_indices_vidx next''))
+                [env_id_tuple (generation envs''') (next envs''')])])) /\
+    (compile_decs_alt (t:mlstring list) n next'' env envs''' [] =
+        (n,next'',source_to_flat_empty_env,envs''',[])) /\
+    (compile_decs_alt (t:mlstring list) n next'' env envs''' (CONS d ds) =
+         let (n',next1,new_env1,envs1,d') = compile_dec_alt t n next'' env
+             envs''' d in
          let (n'',next2,new_env2,envs2,ds') =
            compile_decs_alt t n' next1 (source_to_flat_extend_env new_env1
                env) envs1 ds in
            (n'',next2,source_to_flat_extend_env new_env2
                new_env1,envs2,APPEND d' ds'))`;
-   `compile_dec_alt (t:mlstring list) n next' env envs' (Dmod mn ds) =
+   `compile_dec_alt (t:mlstring list) n next'' env envs''' (Dmod mn ds) =
          let (n',next',new_env,envs',ds') = compile_decs_alt (CONS mn t) n
-             next' env envs' ds in
+             next'' env envs''' ds in
            (n',next',(lift_env mn new_env),envs',ds')`];;
 
 let compile_decs_cons = prove
@@ -593,8 +595,8 @@ let is_pure_alt_pre = prove
   CHEAT_TAC);;
 
 let is_pure_alt_thm = prove
- (`(!v. is_pure_alt v = flat_elim_is_pure v) /\
-   (!v. is_pure_alts v = ALL flat_elim_is_pure v)`,
+ (`(!v. is_pure_alt v = data_live_is_pure v) /\
+   (!v. is_pure_alts v = ALL data_live_is_pure v)`,
   CHEAT_TAC);;
 
 (* HOL4 to_data_cvScript.sml:698: ML code, not ported *)
@@ -741,11 +743,10 @@ let flat_to_clos_compile_alts_pre = prove
   CHEAT_TAC);;
 
 let flat_to_clos_compile_alt_thm = prove
- (`(!m xs. flat_to_clos_compile_alts m xs = source_to_flat_compile m xs) /\
-   (!m x. flat_to_clos_compile_alt m x = HD (source_to_flat_compile m [x]))
-     /\
+ (`(!m xs. flat_to_clos_compile_alts m xs = clos_to_bvl_compile m xs) /\
+   (!m x. flat_to_clos_compile_alt m x = HD (clos_to_bvl_compile m [x])) /\
    (!m xs. flat_to_clos_compile_lets_alt m xs =
-          (MAP (\(f,v,x). (1,HD (source_to_flat_compile (CONS (SOME v) m)
+          (MAP (\(f,v,x). (1,HD (clos_to_bvl_compile (CONS (SOME v) m)
             [x]))) xs))`,
   CHEAT_TAC);;
 
@@ -1431,7 +1432,7 @@ let eq_pure_list_alt,eq_pure_list_alt_ind = define_guess
      | NONE ->
        (match dest_Op clos_op_dest_Cons x,dest_Op clos_op_dest_Cons y with
          (NONE,NONE) -> display_List [clos_Op backend_common_None (clos_BlockOp
-         clos_Equal) [x; y]]
+         ast_Equal) [x; y]]
        | (SOME (t1,xs),SOME (t2,ys)) ->
             if ~(t1 = t2) \/ ~(LENGTH xs = LENGTH ys) then display_List
               [MakeBool F]

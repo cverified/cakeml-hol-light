@@ -3,7 +3,7 @@
     src/finite_maps/sptreeScript.sml
     A HOL4 library theory, of which the port has the definitions and
     103 theorems that CakeML needs, 88 of them from LightCake.
-    Needed by 132 files of the port.  *)
+    Needed by 134 files of the port.  *)
 (* ======================================================== *)
 
 needs "lib/indexedLists.ml";;
@@ -883,7 +883,7 @@ let SPTAUX_lookup_fromList_gen = prove
 let lookup_fromList = prove
  (`sptree_lookup n (sptree_fromList l) =
    if n < LENGTH l then SOME (EL n (l:A list)) else NONE`,
-  REWRITE_TAC[sptree_fromList_def; SPTAUX_lookup_fromList_gen; ADD_CLAUSES; LT;
+  REWRITE_TAC[fromList_def; SPTAUX_lookup_fromList_gen; ADD_CLAUSES; LT;
               SUB_0; lookup_rwts]);;
 
 let domain_fromList = prove

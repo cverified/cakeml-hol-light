@@ -415,10 +415,10 @@ let alistSub_def = new_definition
   `alistSub R' e1 e2 <=> alist_rel_restr R' e1 e2 (MAP FST e1)`;;
 
 let alistSub_cong = prove
- (`!l1 l2 l1' l2' R' R'.
+ (`!l1 l2 l1' l2' R'' R'.
     l1 = l1' /\ l2 = l2' /\ (!n x y. ALOOKUP l1' n = SOME x /\ ALOOKUP l2' n
-      = SOME y ==> R' n x y = R' n x y) ==>
-    (alistSub R' l1 l2 <=> alistSub R' l1' l2')`,
+      = SOME y ==> R'' n x y = R' n x y) ==>
+    (alistSub R'' l1 l2 <=> alistSub R' l1' l2')`,
   CHEAT_TAC);;
 
 (* HOL4 namespacePropsScript.sml:785: ML code, not ported *)

@@ -114,7 +114,6 @@ bvi_tmc	line 533 is 98 characters
 bvl	Overload mk_unit
 bvl	Overload mk_elem_at
 bvl_const	ML code skipped: val tm = (SmartOp2_quotation |>    map (fn QUOTE s => Portab
-bvl_const	Theorem SmartOp2_pmatch: the ML value ^tm, which the port does not have
 bvl_const	ML code skipped: end
 bvl_handle	ML code skipped: val compile_ind = theorem"compile_ind";
 bvl_to_bvi	ML code skipped: val large_int = ``268435457:int``; (* 2**28-1 *)
@@ -233,8 +232,8 @@ word_alloc	Overload Move0
 word_alloc	Overload Move1
 word_alloc	line 138 is 103 characters
 word_alloc	line 1134 is 80 characters
-word_alloc	line 1547 is 81 characters
-word_alloc	line 1690 is 91 characters
+word_alloc	line 1546 is 81 characters
+word_alloc	line 1689 is 91 characters
 word_cse	ML code skipped: val _ = Theory.delete_const "Seqs";
 word_cse	line 583 is 81 characters
 word_inst	line 354 is 83 characters
@@ -510,7 +509,7 @@ unify	derive svwalk_result_encodable': rule INST_TYPE/1
 unify	derive tcunify_thm: rule Once/0
 unify	derive t_vwalk_ind: rule UNDISCH/3
 unify	ML code skipped: val encode_walkstar_reverse = encode_walkstar |>            
-unify	line 1523 is 91 characters
+unify	line 1521 is 91 characters
 infer	ML code skipped: val type_name_check_subst_alt =   type_name_check_subst_def 
 infer	Overload Tem
 infer	derive constrain_op_case_def: conv patternMatchesLib.PMATCH_ELIM_CONV
@@ -569,7 +568,6 @@ ml_translator	ML code skipped: val tac1 =   rw[Eval_rw,WORD_def]   \\ first_x_as
 ml_translator	ML code skipped: val tac2 =   rw[Eval_rw,CHAR_def,NUM_def,INT_def]   \\ Eval2
 ml_translator	ML code skipped: val str_cmp_tac =   Cases_on ‘s1’ \\ Cases_on ‘s2’   \\ simp
 ml_translator	ML code skipped: val two_pow_64 = EVAL ``2i**64`` |> concl |> rand
-ml_translator	Theorem v1_size: the auxiliary size function v1_size
 ml_translator	line 357 is 83 characters
 cfFFIType	derive ffi_distinct: '\\\\ fs [Num_d'
 cfFFIType	ML code skipped: val destNum_def_name = "destNum_def"; val destNum_def = new_
@@ -582,27 +580,16 @@ cfFFIType	ML code skipped: val destInner_def_name = "destInner_def"; val destInn
 cfFFIType	ML code skipped: val _ = map delete_binding ["ffi_app_def","Num_def","Str_def
 cfFFIType	ML code skipped: val _ = delete_const "ffi_app";
 cfHeapsBase	ML code skipped: val SPLIT_TAC = fs [SPLIT_def,SPLIT3_def,SUBSET_DEF,DISJOINT
-cfHeapsBase	Overload *+
-cfHeapsBase	Overload ==>>
-cfHeapsBase	Overload ==+>
-cfHeapsBase	Overload ==v>
-cfHeapsBase	Overload ==e>
-cfHeapsBase	Overload ==f>
-cfHeapsBase	Overload ==d>
-cfHeapsBase	Overload =~v>
-cfHeapsBase	Overload =~e>
 cfHeapsBase	Overload &
-cfHeapsBase	Overload ~~>>
-cfHeapsBase	Overload ~~>
 cfHeapsBase	ML code skipped: val rew_heap_thms =   [AC STAR_COMM STAR_ASSOC, SEP_CLAUSES,
 cfHeapsBase	ML code skipped: val rew_heap = full_simp_tac bool_ss rew_heap_thms
 cfHeapsBase	line 114 is 100 characters
 cfHeaps	ML code skipped: fun sing x = [x]
 cfStore	ML code skipped: val tac_store2heap_IN =   Induct THENL [all_tac, Cases] \\ f
 cfApp	ML code skipped: val dec_clock_def = evaluateTheory.dec_clock_def val evaluat
-cfApp	line 242 is 82 characters
-cfApp	line 246 is 85 characters
-cfApp	line 270 is 90 characters
+cfApp	line 243 is 82 characters
+cfApp	line 247 is 85 characters
+cfApp	line 271 is 90 characters
 cf	ML code skipped: val pat_bindings_def = astTheory.pat_bindings_def
 cf	ML code skipped: fun NETA_CONV t = let     val (params, body) = strip_abs t  
 cf	ML code skipped: val cf_defs = [   cf_def,   cf_lit_def,   cf_con_def,   cf_v
@@ -675,11 +662,6 @@ cfDiv	ML code skipped: fun append_prog tm = let   val tm = QCONV EVAL tm |> conc
 cfDiv	ML code skipped: val tailrec_clos = process_topdecs `   fun tailrec f x =    
 cfDiv	ML code skipped: val tailrec_body = tailrec_clos |> rator |> rand |> rand |> 
 cfDiv	ML code skipped: val mk_single_app_ind = fetch "-" "mk_single_app_ind"
-cfDiv	Theorem evaluate_tailrec_ind_lemma: the ML value ^tailrec_clos, which the port does not have
-cfDiv	Theorem evaluate_tailrec_lemma: the ML value ^tailrec_clos, which the port does not have
-cfDiv	Theorem evaluate_tailrec_diverge_lemma: the ML value ^tailrec_clos, which the port does not have
-cfDiv	Theorem evaluate_tailrec_div_ind_lemma: the ML value ^tailrec_clos, which the port does not have
-cfDiv	Theorem evaluate_tailrec_div_ind_lemma2: the ML value ^tailrec_clos, which the port does not have
 cfDiv	ML code skipped: fun rename_conv s tm =   let     val (v,body) = dest_abs tm 
 cfDiv	ML code skipped: val let_a = tailrec_clos |> rator |> rand |> rand |> rand |>
 cfDiv	ML code skipped: val repeat_clos = process_topdecs `   fun repeat f x = repea
@@ -687,18 +669,14 @@ cfDiv	ML code skipped: val repeat_body = repeat_clos |> rator |> rand |> rand |>
 cfDiv	ML code skipped: val make_single_app_ind = fetch "-" "make_single_app_ind"
 cfDiv	ML code skipped: val make_single_app_NONE_evaluate_exp =   make_single_app_NO
 cfDiv	ML code skipped: val make_single_app_SOME_evaluate_exp =   make_single_app_SO
-cfDiv	Theorem evaluate_repeat_diverge_lemma: the ML value ^repeat_clos, which the port does not have
-cfDiv	Theorem evaluate_repeat_div_ind_lemma: the ML value ^repeat_clos, which the port does not have
-cfDiv	Theorem evaluate_repeat_div_ind_lemma2: the ML value ^repeat_clos, which the port does not have
 cfDiv	ML code skipped: fun rename_conv s tm =   let     val (v,body) = dest_abs tm 
 cfDiv	ML code skipped: val let_a = repeat_clos |> rator |> rand |> rand |> rand |> 
 cfDiv	ML code skipped: val _ = (append_prog o process_topdecs)   `fun repeat f x = 
 cfDiv	ML code skipped: val st = ml_translatorLib.get_ml_prog_state ();
 cfDiv	ML code skipped: val repeat_v = fetch "-" "repeat_v_def"
 cfDiv	ML code skipped: val [llist_upto_eq,llist_upto_rel,llist_upto_trans,llist_upt
-cfDiv	Theorem LGENLIST_NONE_UNFOLD: parse_atom: sym:':' at 26
-cfDiv	line 1203 is 87 characters
-cfDiv	line 1204 is 85 characters
+cfDiv	line 1630 is 87 characters
+cfDiv	line 1631 is 85 characters
 RuntimeProg	ML code skipped: val _ = translation_extends "cfDiv";
 RuntimeProg	ML code skipped: val _ = ml_prog_update (open_module "Runtime");
 RuntimeProg	ML code skipped: val () = next_ml_names := ["fullGC"]; val result = translate
@@ -766,11 +744,9 @@ ListProg	ML code skipped: val _ = ml_prog_update open_local_in_block;
 ListProg	ML code skipped: val result = next_ml_names := ["genlist"]; val result = tran
 ListProg	ML code skipped: val result = next_ml_names := ["tabulate"]; val result = tra
 ListProg	ML code skipped: local   val st = get_ml_prog_state(); in
-ListProg	Theorem tabulate_aux_inv_spec: the ML expression ^(fetch_v "tabulate" st...), which the port cannot evaluate
 ListProg	ML code skipped: end
 ListProg	ML code skipped: val result = next_ml_names := ["tabulate"]; val result = tra
 ListProg	ML code skipped: local   val st = get_ml_prog_state(); in
-ListProg	Theorem tabulate_inv_spec: the ML expression ^(fetch_v "tabulate" st...), which the port cannot evaluate
 ListProg	ML code skipped: end
 ListProg	ML code skipped: val result = translate collate_def;
 ListProg	ML code skipped: val result = translate ZIP_eq;
@@ -803,7 +779,7 @@ ListProg	ML code skipped: val append_eval =   let     val th  = fetch "-" "appen
 ListProg	ML code skipped: val _ = next_ml_names := ["delete"];
 ListProg	ML code skipped: val ADEL_eval = translate ADEL_def;
 ListProg	ML code skipped: val _ =  ml_prog_update (close_module NONE);
-ListProg	line 76 is 80 characters
+ListProg	line 81 is 80 characters
 VectorProg	ML code skipped: val _ = translation_extends "ListProg";
 VectorProg	ML code skipped: val _ = ml_prog_update (open_module "Vector");
 VectorProg	ML code skipped: val () = generate_sigs := true;
@@ -870,8 +846,6 @@ mlbasicsProg	ML code skipped: val _ = trans "+" intSyntax.plus_tm; val _ = trans
 mlbasicsProg	ML code skipped: val _ = trans "=" ``\x1 x2. x1 = x2:'a``; val _ = trans "not
 mlbasicsProg	ML code skipped: val _ = append_prog   ``[mk_binop «:=» Opassign;      mk_uno
 mlbasicsProg	ML code skipped: fun prove_ref_spec op_name =   rpt strip_tac \\   xcf op_nam
-mlbasicsProg	Theorem deref_spec: the ML expression ^(fetch_v "op !" (get_ml_prog_st...), which the port cannot evaluate
-mlbasicsProg	Theorem assign_spec: the ML expression ^(fetch_v "op :=" (get_ml_prog_s...), which the port cannot evaluate
 mlbasicsProg	ML code skipped: val _ = ml_prog_update (open_module "Bool"); val _ = (next_m
 mlbasicsProg	ML code skipped: val _ = ml_prog_update (open_module "Pair"); val _ = (next_m
 mlbasicsProg	ML code skipped: Quote add_cakeml:   exception Fail string End
@@ -1246,9 +1220,7 @@ MarshallingProg	ML code skipped: val _ = ml_prog_update (open_module "Marshallin
 MarshallingProg	ML code skipped: Quote add_cakeml:   fun n2w2 n bytes off =     let val a = W
 MarshallingProg	ML code skipped: Quote add_cakeml:   fun w22n bytes off =     let val b1 = Wo
 MarshallingProg	ML code skipped: val _ = ml_prog_update (close_module NONE);
-MarshallingProg	Theorem n2w2_spec: the ML expression ^(fetch_v "Marshalling.n2w2" (ge...), which the port cannot evaluate
-MarshallingProg	Theorem w22n_spec: the ML expression ^(fetch_v "Marshalling.w22n" (ge...), which the port cannot evaluate
-MarshallingProg	line 33 is 82 characters
+MarshallingProg	line 39 is 82 characters
 TextIOProg	ML code skipped: val _ = translation_extends "MarshallingProg";
 TextIOProg	ML code skipped: val _ = ml_prog_update (open_module "TextIO");
 TextIOProg	ML code skipped: val _ = ml_prog_update open_local_block;
@@ -1377,9 +1349,7 @@ basisProg	ML code skipped: val _ = ml_prog_update open_local_in_block;
 basisProg	ML code skipped: Quote add_cakeml:   fun print_app_list ls = print_app_list_a
 basisProg	ML code skipped: val _ = ml_prog_update close_local_blocks;
 basisProg	ML code skipped: Quote add_cakeml:   fun print_int i = TextIO.print (Int.toSt
-basisProg	Theorem print_int_spec: the ML expression ^(fetch_v "print_int" (get_ml_pr...), which the port cannot evaluate
 basisProg	ML code skipped: Quote add_cakeml:   fun print_pp pp = print_app_list (Pretty
-basisProg	Theorem print_pp_spec: the ML expression ^(fetch_v "print_pp" (get_ml_pro...), which the port cannot evaluate
 basisProg	ML code skipped: val basis_st = get_ml_prog_state ();
 basisProg	ML code skipped: val basis_prog = basis_st |> remove_snocs |> ml_progLib.get_
 basisProg	derive basis_Decls_thm: no basis_st
@@ -1420,9 +1390,7 @@ panStatic	line 109 is 81 characters
 panStatic	line 275 is 83 characters
 panStatic	line 337 is 80 characters
 panStatic	line 424 is 80 characters
-crepLang	Theorem MEM_IMP_exp_size: the auxiliary size function exp1_size
 crepLang	Overload shift
-loopLang	Theorem MEM_IMP_exp_size: the auxiliary size function exp1_size
 pan_structs	line 38 is 85 characters
 crep_inline	line 62 is 91 characters
 crep_inline	line 138 is 87 characters
@@ -1447,9 +1415,9 @@ compiler	ML code skipped: val help_string_tm =   help_string |> hd |> (fn QUOTE 
 compiler	Overload add_locs
 compiler	full_compile_64_def: PENDING (the file system of the basis library, which the port does)
 compiler	full_compile_32_def: PENDING (the file system of the basis library, which the port does)
-compiler	line 402 is 85 characters
-compiler	line 959 is 88 characters
-compiler	line 961 is 99 characters
+compiler	line 401 is 85 characters
+compiler	line 958 is 88 characters
+compiler	line 960 is 99 characters
 gc_shared	derive heap_lookup_FLOOKUP: '\\\\ full_simp'
 gc_shared	ML code skipped: val _ = augment_srw_ss [rewrites [LIST_REL_def]];
 gc_shared	derive NOT_IN_heap_map: '\\\\ full_simp'
@@ -1497,8 +1465,9 @@ targetSem	line 62 is 86 characters
 targetSem	line 556 is 83 characters
 labSem	Overload read_reg
 labSem	line 51 is 205 characters
+stackSem	Theorem sh_mem_op_clock: unparsed input at 38: '.'
 stackSem	ML code skipped: val _ = map delete_binding ["evaluate_AUX_def", "evaluate_pr
-stackSem	line 952 is 86 characters
+stackSem	line 968 is 86 characters
 wordConvs	derive not_created_subprogs_P_def: '=> GEN (hd ('
 wordConvs	ML code skipped: val no_alloc_P = ``((<>) (Alloc 0 (LN,LN)))``
 wordConvs	derive no_alloc_def: no not_created_subprogs_P_def
@@ -1539,19 +1508,11 @@ ml_monad_translator	ML code skipped: val EvalM_Arrow_tac =   rw[EvalM_def,ArrowM
 ml_monad_translator	ML code skipped: val Conv_Subscript = EVAL ``sub_exn_v`` |> concl |> rand val
 ml_monad_translator	ML code skipped: val evaluate_empty_state_IMP_2 =   evaluate_empty_state_IMP 
 ml_monad_translator	ML code skipped: val evaluate_empty_state_IMP_3 =   evaluate_empty_state_IMP 
-ml_monad_translator	Theorem EvalM_R_Marray_sub_subscript: the ML value ^Stamp_Subscript, which the port does not have
-ml_monad_translator	Theorem EvalM_R_Marray_sub_handle: the ML value ^Stamp_Subscript, which the port does not have
-ml_monad_translator	Theorem EvalM_R_Marray_update_subscript: the ML value ^Stamp_Subscript, which the port does not have
-ml_monad_translator	Theorem EvalM_R_Marray_update_handle: the ML value ^Stamp_Subscript, which the port does not have
-ml_monad_translator	Theorem EvalM_F_Marray_sub_subscript: the ML value ^Stamp_Subscript, which the port does not have
-ml_monad_translator	Theorem EvalM_F_Marray_sub_handle: the ML value ^Stamp_Subscript, which the port does not have
-ml_monad_translator	Theorem EvalM_F_Marray_update_subscript: the ML value ^Stamp_Subscript, which the port does not have
-ml_monad_translator	Theorem EvalM_F_Marray_update_handle: the ML value ^Stamp_Subscript, which the port does not have
 ml_monad_translator	ML code skipped: val EVERY_CONJ_1 = GSYM EVERY_CONJ |> SPEC_ALL |> EQ_IMP_RUL
 ml_monad_translator	ML code skipped: val _ = (print_asts := true);
-ml_monad_translator	line 91 is 89 characters
-ml_monad_translator	line 96 is 89 characters
-ml_monad_translator	line 106 is 97 characters
+ml_monad_translator	line 92 is 89 characters
+ml_monad_translator	line 97 is 89 characters
+ml_monad_translator	line 107 is 97 characters
 monadic_enc32	ML code skipped: val sub_exn = ``Subscript``; val update_exn = ``Subscript``;
 monadic_enc32	ML code skipped: fun accessor_thm (a,b,c,d,e,f) = LIST_CONJ [b,c,d,e,f]
 monadic_enc32	Overload failwith
@@ -1563,11 +1524,9 @@ monadic_enc32	line 154 is 104 characters
 num_list_enc_dec	Overload CUT
 num_list_enc_dec	Overload SHIFT
 num_tree_enc_dec	derive num_tree_dec'_ind: no num_tree_dec'_ind
-num_tree_enc_dec	Theorem MEM_num_tree_size: the auxiliary size function num_tree1_size
 num_tree_enc_dec	ML code skipped: val _ = app DefnBase.export_cong ["list_enc'_cong", "list_de
 num_tree_enc_dec	ML code skipped: val _ = app DefnBase.export_cong ["pair_enc'_cong", "pair_de
 num_tree_enc_dec	ML code skipped: val _ = app DefnBase.export_cong ["option_enc'_cong", "optio
-num_tree_enc_dec	Theorem num_tree1_size_eq: the auxiliary size function num_tree1_size
 backend_enc_dec	ML code skipped: fun allowing_rebind f = Feedback.trace ("Theory.allow_rebind
 backend_enc_dec	ML code skipped: fun type_to_string ty = let   val except_thy = ["mlstring"] 
 backend_enc_dec	ML code skipped: val enc_dec_mapping =   ref ([(“:bool”, “bool_enc'”, “bool_d
@@ -1587,16 +1546,13 @@ backend_enc_dec	closLang_const_dec'_def: its body is ML that the port does not h
 backend_enc_dec	ML code skipped: val _ = reg_enc_dec closLang_const_enc'_thm;
 backend_enc_dec	ML code skipped: val res = define_enc_dec “:opw”; val res = define_enc_dec “:
 backend_enc_dec	ML code skipped: val (e,d) = enc_dec_for “:closLang$exp”
-backend_enc_dec	Theorem MEM_exp_size: the auxiliary size function exp3_size
 backend_enc_dec	closLang_exp_enc'_def: its body is ML that the port does not have
 backend_enc_dec	closLang_exp_dec'_def: its body is ML that the port does not have
-backend_enc_dec	Theorem bvl_MEM_exp_size: the auxiliary size function exp1_size
 backend_enc_dec	ML code skipped: val _ = reg_enc_dec closLang_exp_enc'_thm;
 backend_enc_dec	ML code skipped: val (e,d) = enc_dec_for “:bvl$exp”
 backend_enc_dec	bvl_exp_enc'_def: its body is ML that the port does not have
 backend_enc_dec	bvl_exp_dec'_def: its body is ML that the port does not have
 backend_enc_dec	ML code skipped: val _ = reg_enc_dec bvl_exp_enc'_thm;
-backend_enc_dec	Theorem bvi_MEM_exp_size: the auxiliary size function exp2_size
 backend_enc_dec	ML code skipped: val (e,d) = enc_dec_for “:bvi$exp”
 backend_enc_dec	bvi_exp_enc'_def: its body is ML that the port does not have
 backend_enc_dec	bvi_exp_dec'_def: its body is ML that the port does not have
@@ -1642,7 +1598,6 @@ holSyntax	Overload axsof
 holSyntax	Overload thyof
 holSyntaxExtra	ML code skipped: val cpn_distinct = TypeBase.distinct_of ``:ordering`` val cp
 holSyntaxExtra	derive type_ind: a term
-holSyntaxExtra	Theorem type1_size_append: the auxiliary size function type1_size
 holSyntaxExtra	derive subtype_Tyvar: '++boolSimps.'
 holSyntaxExtra	derive subtype_Tyapp: '++boolSimps.'
 holSyntaxExtra	derive subterm_Var: '++boolSimps.'
@@ -1651,7 +1606,6 @@ holSyntaxExtra	derive subterm_Comb: '++boolSimps.'
 holSyntaxExtra	derive subterm_Abs: '++boolSimps.'
 holSyntaxExtra	derive type_lt_thm: '>> rw[Once t'
 holSyntaxExtra	derive term_lt_thm: '>> rw[Once t'
-holSyntaxExtra	Theorem orda_thm: the ML expression ^(#3(dest_cond(rhs(concl(SPEC_AL...), which the port cannot evaluate
 holSyntaxExtra	derive hypset_ok_append: no sortingTheory.SORTED_APPEND_GEN
 holSyntaxExtra	derive hypset_ok_el_less: no sortingTheory.SORTED_EL_LESS
 holSyntaxExtra	ML code skipped: val fresh_def = new_specification("fresh_def",["fresh"],   I
@@ -1666,7 +1620,7 @@ holSyntaxExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ct
 holSyntaxExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+types_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSyntaxExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+consts_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSyntaxExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+set_of_list\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+\(\\upd\.\s+APPEND\s+\(axexts_of_upd\s+upd\)\s+\(conexts_of_upd\s+upd\)\)\s+ctxt\)\)\s+ctxt\)\)\s+thy
-holSyntaxExtra	line 1311 is 80 characters
+holSyntaxExtra	line 1330 is 80 characters
 holBoolSyntax	Overload True
 holBoolSyntax	Overload And
 holBoolSyntax	Overload Implies
@@ -1730,55 +1684,30 @@ holKernelPmatch	ML code skipped: fun rc_ss gl = srw_ss() ++ simpLib.merge_ss (st
 holKernelPmatch	ML code skipped: fun fix def name rwth =   def |> CONV_RULE(STRIP_QUANT_CONV(
 holKernelPmatch	ML code skipped: val monadtac =   simp[FUN_EQ_THM,st_ex_bind_def] >> gen_tac
 holKernelPmatch	ML code skipped: val tac =   BasicProvers.PURE_CASE_TAC >>   FULL_SIMP_TAC (r
-holKernelPmatch	Theorem codomain_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL holSyntaxTh...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix holSyntaxTheory.codomain_raw "codomain_def" co
-holKernelPmatch	Theorem rev_assocd_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL rev_assocd_...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix rev_assocd_def "rev_assocd_def" rev_assocd_PMA
-holKernelPmatch	Theorem type_of_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL type_of_def...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix type_of_def "type_of_def" type_of_PMATCH
-holKernelPmatch	Theorem raconv_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL raconv_def)...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix raconv_def "raconv_def" raconv_PMATCH
-holKernelPmatch	Theorem is_var_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL is_var_def)...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix is_var_def "is_var_def" is_var_PMATCH
-holKernelPmatch	Theorem is_const_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL is_const_de...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix is_const_def "is_const_def" is_const_PMATCH
-holKernelPmatch	Theorem is_abs_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL is_abs_def)...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix is_abs_def "is_abs_def" is_abs_PMATCH
-holKernelPmatch	Theorem is_comb_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL is_comb_def...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix is_comb_def "is_comb_def" is_comb_PMATCH
-holKernelPmatch	Theorem mk_abs_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL mk_abs_def)...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix mk_abs_def "mk_abs_def" mk_abs_PMATCH
-holKernelPmatch	Theorem mk_comb_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL mk_comb_def...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix mk_comb_def "mk_comb_def" mk_comb_PMATCH
-holKernelPmatch	Theorem dest_var_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL dest_var_de...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix dest_var_def "dest_var_def" dest_var_PMATCH
-holKernelPmatch	Theorem dest_const_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL dest_const_...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix dest_const_def "dest_const_def" dest_const_PMA
-holKernelPmatch	Theorem dest_comb_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL dest_comb_d...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix dest_comb_def "dest_comb_def" dest_comb_PMATCH
-holKernelPmatch	Theorem dest_abs_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL dest_abs_de...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix dest_abs_def "dest_abs_def" dest_abs_PMATCH
-holKernelPmatch	Theorem vfree_in_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL holSyntaxEx...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix holSyntaxExtraTheory.vfree_in_def "vfree_in_de
-holKernelPmatch	Theorem rator_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL rator_def))...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix rator_def "rator_def" rator_PMATCH
-holKernelPmatch	Theorem rand_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL rand_def))...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix rand_def "rand_def" rand_PMATCH
-holKernelPmatch	Theorem dest_eq_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL dest_eq_def...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix dest_eq_def "dest_eq_def" dest_eq_PMATCH
-holKernelPmatch	Theorem is_eq_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL is_eq_def))...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix is_eq_def "is_eq_def" is_eq_PMATCH
-holKernelPmatch	Theorem TRANS_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL TRANS_def))...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix TRANS_def "TRANS_def" TRANS_PMATCH
-holKernelPmatch	Theorem MK_COMB_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL MK_COMB_def...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix MK_COMB_def "MK_COMB_def" MK_COMB_PMATCH
-holKernelPmatch	Theorem ABS_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL ABS_def))...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix ABS_def "ABS_def" ABS_PMATCH
-holKernelPmatch	Theorem BETA_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL BETA_def))...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix BETA_def "BETA_def" BETA_PMATCH
-holKernelPmatch	Theorem EQ_MP_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL EQ_MP_def))...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix EQ_MP_def "EQ_MP_def" EQ_MP_PMATCH
-holKernelPmatch	Theorem SYM_PMATCH: the ML expression ^(rhs(concl(SPEC_ALL SYM_def))...), which the port cannot evaluate
 holKernelPmatch	ML code skipped: val res = fix SYM_def "SYM_def" SYM_PMATCH
 ml_monadStore	derive HCOND_EXTRACT: no cfLetAutoTheory.HCOND_EXTRACT
 ml_monadStore	derive SEP_EXISTS_SEPARATE: no SEP_CLAUSES
@@ -2208,7 +2137,6 @@ camlPEG	line 1109 is 80 characters
 camlPEG	line 1110 is 81 characters
 camlPtreeConversion	the overload p1size is dropped: the auxiliary size function parsetree1_size
 camlPtreeConversion	ML code skipped: val sum_monadinfo : monadinfo = {   bind = “bind”,   ignoreb
-camlPtreeConversion	unknown monad sum
 camlPtreeConversion	Overload psize
 camlPtreeConversion	Overload p1size
 camlPtreeConversion	ML code skipped: val _ = enable_monad "option";
@@ -2216,9 +2144,9 @@ camlPtreeConversion	ML code skipped: val _ = disable_monad "option";
 camlPtreeConversion	derive ptree_PPattern_ind: '++ CONJ_ss) '
 camlPtreeConversion	derive ptree_Expr_ind: '++ CONJ_ss) '
 camlPtreeConversion	Overload cmlpegexec
-camlPtreeConversion	line 1377 is 80 characters
-camlPtreeConversion	line 1498 is 82 characters
-camlPtreeConversion	line 2707 is 80 characters
+camlPtreeConversion	line 1388 is 80 characters
+camlPtreeConversion	line 1509 is 82 characters
+camlPtreeConversion	line 2772 is 80 characters
 caml_lexProg	ML code skipped: open preamble caml_lexTheory; open parserProgTheory ml_trans
 caml_lexProg	ML code skipped: val _ = translation_extends "parserProg";
 caml_lexProg	ML code skipped: val RW = REWRITE_RULE val RW1 = ONCE_REWRITE_RULE fun list_d
@@ -2239,7 +2167,6 @@ caml_lexProg	ML code skipped: val r = translate scan_float1_def; val r = transla
 caml_lexProg	ML code skipped: val r = translate (caml_lexTheory.next_sym_def |> REWRITE_RU
 caml_lexProg	ML code skipped: val r = translate caml_lexTheory.lexer_fun_def;
 caml_lexProg	ML code skipped: val () = ml_translatorLib.clean_on_exit := true;
-caml_parser	unknown monad sum
 caml_parser	Overload camlpegexec
 caml_parserProg	ML code skipped: open preamble camlPEGTheory camlPtreeConversionTheory caml_p
 caml_parserProg	ML code skipped: val _ = translation_extends "caml_lexProg";
@@ -2427,7 +2354,6 @@ inferProg	ML code skipped: val _ = translate (infer_def ``add_constraints``);
 inferProg	ML code skipped: val def = infer_def ``constrain_op``   |> SIMP_RULE bool_ss 
 inferProg	ML code skipped: val r = translate def
 inferProg	ML code skipped: val _ = translate (typeSystemTheory.build_ctor_tenv_def     
-inferProg	Theorem EVERY_INTRO: binder expected at 18: ')'
 inferProg	ML code skipped: val _ = translate (infer_def ``check_freevars``             
 inferProg	ML code skipped: val _ = translate (infer_def ``check_dup_ctors``            
 inferProg	ML code skipped: val _ = translate (infer_def ``check_ctor_tenv``)
@@ -3040,9 +2966,6 @@ basis_ffi	ML code skipped: val iobuff_loc_num =   TextIOProgTheory.iobuff_loc_de
 basis_ffi	derive IOFS_precond: '\\\\ rw[set_se'
 basis_ffi	derive STDIO_precond: '>>\n  qexists'
 basis_ffi	ML code skipped: fun mk_main_call s =   ``(Dlet unknown_loc (Pcon NONE []) (A
-basis_ffi	Theorem whole_prog_spec2_semantics_prog: the ML value ^main_call, which the port does not have
-basis_ffi	Theorem whole_prog_spec_semantics_prog: the ML value ^main_call, which the port does not have
-basis_ffi	Theorem whole_prog_spec_semantics_prog_ffidiv: the ML value ^main_call, which the port does not have
 basis_ffi	derive basis_ffi_length_thms: no ffi_write_length
 basis_ffi	ML code skipped: val _ = translation_extends "TextIOProg"; val st_f = get_ml_
 basis_ffi	ML code skipped: val ref_eq_nil_pat = “_ = [] : v store_v list”
@@ -3060,7 +2983,7 @@ basis_ffi	line 278 is 93 characters
 basis_ffi	line 279 is 89 characters
 basis_ffi	line 280 is 92 characters
 basis_ffi	line 281 is 92 characters
-basis_ffi	line 330 is 90 characters
+basis_ffi	line 375 is 90 characters
 compiler32Prog	ML code skipped: open preamble; open compilerTheory      exportTheory      ml
 compiler32Prog	ML code skipped: val _ = translation_extends "ag32Prog"; val _ = ml_translato
 compiler32Prog	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -4182,8 +4105,8 @@ to_data_cv	ML code skipped: val _ = cv_auto_trans (presLangTheory.data_prog_to_d
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_exp_to_display_def
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_prog_to_display_de
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.stack_prog_to_display_d
-to_data_cv	line 1268 is 87 characters
-to_data_cv	line 1269 is 80 characters
+to_data_cv	line 1269 is 87 characters
+to_data_cv	line 1270 is 80 characters
 backend_cv	ML code skipped: val _ = cv_memLib.use_long_names := true;
 backend_cv	ML code skipped: val pre = cv_trans_pre "" $ measure_args [1,1,1,1] collect_c
 backend_cv	ML code skipped: val pre = cv_trans_pre "" do_con_checks_def;
@@ -4579,7 +4502,6 @@ candle_prover_evaluate	the overload type_stamp_n is dropped: unparsed input at 3
 candle_prover_evaluate	the overload term_stamp_n is dropped: unparsed input at 33: ';'
 candle_prover_evaluate	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
 candle_prover_evaluate	ML code skipped: local   val ind_thm =     full_evaluate_ind     |> Q.SPECL [
-candle_prover_evaluate	Theorem evaluate_v_ok: the ML expression ^(evaluate_v_ok ()...), which the port cannot evaluate
 candle_prover_evaluate	ML code skipped: Resume evaluate_v_ok[Nil]:   rw [evaluate_def]   \\ first_as
 candle_prover_evaluate	ML code skipped: Resume evaluate_v_ok[Cons]:   rw [evaluate_def]   \\ gvs [Ca
 candle_prover_evaluate	ML code skipped: Resume evaluate_v_ok[Lit]:   rw [evaluate_def] \\ gs []   \\
@@ -4618,7 +4540,6 @@ candle_basis_evaluate	the overload thm_stamp_n is dropped: unparsed input at 32:
 candle_basis_evaluate	derive simple_exp_simps: not a name
 candle_basis_evaluate	derive simple_dec_simps: not a name
 candle_basis_evaluate	ML code skipped: local   val ind_thm =     full_evaluate_ind     |> Q.SPECL [
-candle_basis_evaluate	Theorem evaluate_basis_v_ok: the ML expression ^(evaluate_basis_v_ok ()...), which the port cannot evaluate
 candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[Nil]:   rw [evaluate_def] QED
 candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[Cons]:   rw [evaluate_def]   \\ g
 candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[Lit]:   rw [evaluate_def] \\ gs [
@@ -4636,7 +4557,6 @@ candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[decs_Dexn]:   
 candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[decs_Dmod]:   rw [evaluate_decs_d
 candle_basis_evaluate	ML code skipped: Resume evaluate_basis_v_ok[decs_Dlocal]:   rw [evaluate_decs
 candle_basis_evaluate	ML code skipped: Finalise evaluate_basis_v_ok;
-candle_basis_evaluate	derive evaluate_basis_v_ok_decs: no evaluate_basis_v_ok
 candle_prover_semantics	the overload type_stamp_n is dropped: unparsed input at 33: ';'
 candle_prover_semantics	the overload term_stamp_n is dropped: unparsed input at 33: ';'
 candle_prover_semantics	the overload thm_stamp_n is dropped: unparsed input at 32: ';'
@@ -4667,9 +4587,7 @@ cfLetAuto	line 339 is 145 characters
 cfLetAuto	line 355 is 104 characters
 cfMain	ML code skipped: fun mk_main_call s =
 cfMain	ML code skipped: ``Dlet unknown_loc (Pcon NONE []) (App Opapp [Var (Short ^s)
-cfMain	Theorem call_main_thm1: the ML value ^main_call, which the port does not have
-cfMain	Theorem call_main_thm2: the ML value ^main_call, which the port does not have
-cfMain	Theorem call_main_thm2_ffidiv: the ML value ^main_call, which the port does not have
+cfMain	line 54 is 93 characters
 cfMonad	ML code skipped: val HCOND_EXTRACT = cfLetAutoTheory.HCOND_EXTRACT;
 cfMonad	ML code skipped: val set_sep_cond_tm = ``set_sep$cond : bool -> hprop``; fun 
 cfMonad	ML code skipped: fun PURE_FACTS_FIRST_CONV H =   let       val preds = list_d
@@ -4771,7 +4689,6 @@ compute	Overload handle
 evaluate_skip	derive v_rel_def: not a name
 evaluate_skip	derive env_rel_def: rule Once/0
 evaluate_skip	ML code skipped: local   val ind_thm =     full_evaluate_ind     |> Q.SPECL [
-evaluate_skip	Theorem evaluate_update: the ML expression ^(evaluate_update ()...), which the port cannot evaluate
 evaluate_skip	ML code skipped: Resume evaluate_update[Nil]:   rw [evaluate_def]   \\ first_
 evaluate_skip	ML code skipped: Resume evaluate_update[Cons]:   rw [evaluate_def]   \\ gvs [
 evaluate_skip	ML code skipped: Resume evaluate_update[Lit]:   rw [evaluate_def] \\ gs []   
@@ -4805,9 +4722,8 @@ evaluate_skip	ML code skipped: Resume evaluate_update[decs_Dmod]:   rw [evaluate
 evaluate_skip	ML code skipped: Resume evaluate_update[decs_Dlocal]:   rw [evaluate_decs_def
 evaluate_skip	ML code skipped: Finalise evaluate_update;
 evaluate_skip	line 236 is 80 characters
-evaluate_skip	line 659 is 80 characters
+evaluate_skip	line 692 is 80 characters
 evaluate_init	ML code skipped: local   val ind_thm =     full_evaluate_ind     |> Q.SPECL [
-evaluate_init	Theorem evaluate_ok: the ML expression ^(evaluate_ok ()...), which the port cannot evaluate
 evaluate_init	ML code skipped: Resume evaluate_ok[Nil]:   rw [evaluate_def] \\ gs [] QED
 evaluate_init	ML code skipped: Resume evaluate_ok[Cons]:   rw [evaluate_def]   \\ gvs [Case
 evaluate_init	ML code skipped: Resume evaluate_ok[Lit]:   rw [evaluate_def] \\ gs []   \\ s
@@ -4883,39 +4799,20 @@ holSemantics	ML code skipped: val instance_def = new_specification("instance_def
 holSemantics	Overload termsem
 holSemantics	Overload is_interpretation
 holSemantics	Overload is_std_type_assignment
-holSemantics	Overload interprets
-holSemantics	Definition is_std_interpretation_def: unparsed input at 137: '\\'
 holSemantics	Overload is_std_interpretation
 holSemantics	Overload is_structure
 holSemantics	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+types_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSemantics	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+consts_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSemanticsExtra	the overload ≉ is dropped: tokenize: '≈ b)'
 holSemanticsExtra	ML code skipped: val mem = ``mem:'U->'U->bool``
-holSemanticsExtra	Theorem typesem_inhabited: binder expected at 36: "'d"
-holSemanticsExtra	Theorem typesem_Fun: binder expected at 5: "'d"
-holSemanticsExtra	Theorem typesem_Bool: binder expected at 5: "'d"
-holSemanticsExtra	Theorem typesem_TYPE_SUBST: binder expected at 13: "'d"
-holSemanticsExtra	Theorem typesem_tyvars: binder expected at 5: "'d"
-holSemanticsExtra	Theorem typesem_consts: binder expected at 5: "'d"
-holSemanticsExtra	Theorem termsem_typesem: binder expected at 41: "'d"
-holSemanticsExtra	Theorem termsem_typesem_matchable: binder expected at 42: "'d"
 holSemanticsExtra	ML code skipped: val Equalsem =   is_std_interpretation_def   |> SPEC_ALL |> 
-holSemanticsExtra	Theorem termsem_Equal: the ML value ^Equalsem, which the port does not have
-holSemanticsExtra	Theorem typesem_frees: binder expected at 14: "'d"
-holSemanticsExtra	Theorem is_valuation_reduce: binder expected at 18: "'d"
-holSemanticsExtra	Theorem typesem_sig: binder expected at 10: "'d"
-holSemanticsExtra	Theorem term_valuation_exists: binder expected at 36: "'d"
-holSemanticsExtra	Theorem valuation_exists: binder expected at 36: "'d"
-holSemanticsExtra	Theorem extend_valuation_exists: binder expected at 36: "'d"
 holSemanticsExtra	ML code skipped: val rwt = MATCH_MP (PROVE[]``P x ⇒ ((∀x. P x ⇒ Q) ⇔ Q)``) is
 holSemanticsExtra	derive interprets_nil: '++listSimps.'
-holSemanticsExtra	Theorem is_type_assignment_reduce: binder expected at 18: "'d"
-holSemanticsExtra	Theorem is_term_assignment_reduce: binder expected at 18: "'d"
 holSemanticsExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+types_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSemanticsExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+consts_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSemanticsExtra	FILE_PATCH matches nothing: \(\\\(ctxt:holSyntax_update\s+list\)\.\s+\(\(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+types_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+ctxt,\(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+consts_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+ctxt\)\)\s+thy
 holSemanticsExtra	FILE_PATCH matches nothing: \(\\ctxt\.\s+set_of_list\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+\(\\upd\.\s+APPEND\s+\(axexts_of_upd\s+upd\)\s+\(conexts_of_upd\s+upd\)\)\s+ctxt\)\)\s+ctxt\)\)\s+thy
-holSemanticsExtra	line 289 is 80 characters
+holSemanticsExtra	line 353 is 80 characters
 holBool	the overload ≉ is dropped: tokenize: '≈ b)'
 holBool	ML code skipped: val mem = ``mem:'U->'U->bool``
 holBool	Overload p
@@ -5192,7 +5089,6 @@ bvi_to_dataProof	ML code skipped: Resume compile_correct[Call]:    (note_tac "Ca
 bvi_to_dataProof	ML code skipped: Resume compile_correct[LetCall]:    (note_tac "LetCall"     
 bvi_to_dataProof	ML code skipped: Finalise compile_correct;
 bvi_to_dataProof	ML code skipped: val compile_exp_lemma = compile_correct   |> Q.SPECL [`[exp]
-bvi_to_dataProof	Theorem compile_exp_correct: the ML expression ^(compile_exp_lemma |> concl |> ...), which the port cannot evaluate
 bvi_letProof	ML code skipped: Resume evaluate_env_rel[CONS]:   (fs [compile_def,evaluate_d
 bvi_letProof	ML code skipped: Resume evaluate_env_rel[Var]:   (fs [evaluate_def] \\ every_
 bvi_letProof	ML code skipped: Resume evaluate_env_rel[RaiseTick]:   (rw [] \\ fs [evaluate
@@ -5482,9 +5378,7 @@ wordProps	ML code skipped: fun drulel tl = FIRST (map (drule) tl)
 wordProps	ML code skipped: val CASE_ONE = (TOP_CASE_TAC ORELSE pairarg_tac )
 wordProps	derive case_eq_thms: not a name
 wordProps	ML code skipped: val goal = “   λ(p:'a wordLang$prog,s:('a,'c,'ffi) wordSem$s
-wordProps	Theorem evaluate_clock_const: the ML expression ^(let fun sel s = first (can (fi...), which the port cannot evaluate
 wordProps	ML code skipped: val clock_goal = “   λ(p:'a wordLang$prog,s:('a,'c,'ffi) wor
-wordProps	Theorem evaluate_clock_with_const: the ML expression ^(let fun sel s = first (can (fi...), which the port cannot evaluate
 wordProps	ML code skipped: val tac = EVERY_CASE_TAC>>full_simp_tac(srw_ss())[state_comp
 wordProps	ML code skipped: Resume locals_rel_evaluate_thm[Move]:   fs[evaluate_def]>>  
 wordProps	ML code skipped: Resume locals_rel_evaluate_thm[Inst]:   fs[evaluate_def] >> 
@@ -5517,10 +5411,10 @@ wordProps	Overload PERM_STACK
 wordProps	ML code skipped: Resume permute_swap_lemma2[Loop]:   fs[evaluate_def] >>   Ca
 wordProps	ML code skipped: Finalise permute_swap_lemma2;
 wordProps	line 134 is 81 characters
-wordProps	line 1792 is 106 characters
-wordProps	line 1894 is 85 characters
-wordProps	line 1923 is 87 characters
-wordProps	line 2276 is 84 characters
+wordProps	line 1889 is 106 characters
+wordProps	line 1991 is 85 characters
+wordProps	line 2020 is 87 characters
+wordProps	line 2373 is 84 characters
 word_simpProof	ML code skipped: val s = ``s:('a,'c,'ffi) wordSem$state``
 word_simpProof	ML code skipped: Resume evaluate_sf_gc_consts[Call]:   rpt gen_tac \\ rpt DIS
 word_simpProof	ML code skipped: Resume evaluate_sf_gc_consts[Loop]:   rpt gen_tac \\ rpt DIS
@@ -5639,6 +5533,7 @@ data_to_word_gcProof	ML code skipped: val alloc_alt =   SPEC_ALL alloc_lemma   |
 data_to_word_gcProof	ML code skipped: val alloc_fail_lemma = alloc_lemma   |> Q.INST [`k`|->`dimwo
 data_to_word_gcProof	derive memory_rel_get_var_IMP: no PULL_EXISTS
 data_to_word_gcProof	derive word_ml_inv_get_var_IMP: rule Once/0
+data_to_word_gcProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
 data_to_word_gcProof	line 3222 is 81 characters
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Call]:   rpt gen_tac   \\ 
 word_depthProof	ML code skipped: \\ PairCases_on `x` \\ simp []   \\ TOP_CASE_TAC \\ simp [] 
@@ -5686,15 +5581,18 @@ data_to_word_assignProof	ML code skipped: val assign_FP_bop = SIMP_CONV (srw_ss(
 data_to_word_assignProof	ML code skipped: val assign_FP_uop = SIMP_CONV (srw_ss()) [assign_def]   ``((
 data_to_word_assignProof	ML code skipped: fun foldr1 f (x::xs) = foldr f x xs | foldr1 f [] = fail();
 data_to_word_assignProof	derive imp_assign: '"-"] “_ ==> '
+data_to_word_assignProof	FILE_PATCH matches nothing: (wordSem_state_code\s+\((?:wordSem_set_var r v s|wordSem_push_env x y s)\)\s*=\s*)dataSem_state_code
+data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
+data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_cut_env(\s+kept_names\s+s_locals)
 data_to_word_assignProof	line 949 is 80 characters
 data_to_word_assignProof	line 974 is 86 characters
-data_to_word_assignProof	line 1984 is 80 characters
-data_to_word_assignProof	line 1985 is 81 characters
-data_to_word_assignProof	line 1986 is 80 characters
-data_to_word_assignProof	line 2016 is 80 characters
-data_to_word_assignProof	line 2121 is 80 characters
-data_to_word_assignProof	line 2182 is 85 characters
-data_to_word_assignProof	line 2233 is 83 characters
+data_to_word_assignProof	line 1985 is 80 characters
+data_to_word_assignProof	line 1986 is 81 characters
+data_to_word_assignProof	line 1987 is 80 characters
+data_to_word_assignProof	line 2017 is 80 characters
+data_to_word_assignProof	line 2122 is 80 characters
+data_to_word_assignProof	line 2183 is 85 characters
+data_to_word_assignProof	line 2234 is 83 characters
 wordConvsProof	ML code skipped: fun FIRST_THEN tacs tac = FIRST (map (fn t => t \\ tac) tacs
 wordConvsProof	ML code skipped: val try_cancel_labels_rel_append =   FIRST_THEN [ALL_TAC, ir
 wordConvsProof	derive const_fp_loop_Seq: '=> total (fs'
@@ -6096,7 +5994,6 @@ flatProps	derive simple_val_rel_simps: '=> SPEC x si'
 flatProps	ML code skipped: val sv_rel_cases = semanticPrimitivesPropsTheory.sv_rel_case
 flatProps	ML code skipped: local   val tm1 = ``flatLang$Mat``   val tm2 = ``flatLang$Ha
 flatProps	derive flat_evaluate_def: no flat_evaluate_def
-flatProps	Theorem v_size_aux: the auxiliary size function v1_size
 flat_to_closProof	derive v_rel_def: not a name
 flat_to_closProof	ML code skipped: val s = ``s:('c, 'ffi) flatSem$state``; val t = ``t:('c, 'ff
 flat_to_closProof	ML code skipped: val exps_goal =   ``\env ^s es.       !m db res1 s1 ^t.     
@@ -6350,7 +6247,7 @@ source_to_flatProof	ML code skipped: rveq >>   fs [] >>   first_x_assum (drule_t
 source_to_flatProof	ML code skipped: Finalise compile_correct;
 source_to_flatProof	ML code skipped: val COUNT_LIST_ADD_SYM = COUNT_LIST_ADD   |> CONV_RULE (SIMP
 source_to_flatProof	derive compile_flat_BAG_ALL_DISTINCT: no BAG_ALL_DISTINCT_SUB_BAG
-source_to_flatProof	line 228 is 81 characters
+source_to_flatProof	line 227 is 81 characters
 source_letProof	derive evaluate_lift_start: rule Once/0
 stack_allocProof	ML code skipped: val _ = (max_print_depth := 18);
 stack_allocProof	ML code skipped: val word_shift_def = backend_commonTheory.word_shift_def val
@@ -6392,7 +6289,6 @@ word_to_stackProof	derive with_same_locals: no state_component_equality
 word_to_stackProof	ML code skipped: fs[stackSemTheory.get_var_def,stackSemTheory.set_var_def,FLO
 word_to_stackProof	ML code skipped: val goal = ``    λ(prog:'a wordLang$prog,s:('a,num # 'c,'ffi
 word_to_stackProof	ML code skipped: val ind_thm = evaluate_ind |> ISPEC goal |> GEN_BETA_RULE;
-word_to_stackProof	Theorem comp_correct: the ML expression ^(ind_thm |> concl |> rand...), which the port cannot evaluate
 word_to_stackProof	ML code skipped: Resume comp_correct[Skip]:   REPEAT STRIP_TAC \\ fs[get_labe
 word_to_stackProof	ML code skipped: Resume comp_correct[Alloc]:   REPEAT STRIP_TAC \\ fs[get_lab
 word_to_stackProof	ML code skipped: Resume comp_correct[StoreConsts]:   gvs [wordSemTheory.evalu
@@ -6464,7 +6360,11 @@ word_to_stackProof	ML code skipped: val init_state_ok_semantics =   state_rel_IM
 word_to_stackProof	ML code skipped: val init_state_ok_semantics' =   state_rel_IMP_semantics' |>
 word_to_stackProof	ML code skipped: val wconvs = [post_alloc_conventions_def,wordConvsTheory.ful
 word_to_stackProof	ML code skipped: val reg_bound_ind = stackPropsTheory.reg_bound_ind val reg_b
+word_to_stackProof	FILE_PATCH matches nothing: stackSem_set_var\s+0\s+c1\s*\(\s*stackSem_set_var\s+r\s+c\s+s\s*\)
+word_to_stackProof	FILE_PATCH matches nothing: \(\s*stackSem_set_var\s+r\s+c\s+s\s*\)
+word_to_stackProof	FILE_PATCH matches nothing: stackSem_word_exp\s+\(s:
 word_to_stackProof	FILE_PATCH matches nothing: stackSem_get_var\s+\(THE\s+\(ALOOKUP\s+moves
+word_to_stackProof	FILE_PATCH matches nothing: (\(\\r w\.\s+)word_Inst(\s+\(asm_Const r w\)\))
 word_to_stackProof	FILE_PATCH matches nothing: \bstate_clock_fupd\b
 word_to_stackProof	line 649 is 82 characters
 stack_to_labProof	ML code skipped: val get_labels_def = stackSemTheory.get_labels_def; val get_
@@ -6511,7 +6411,6 @@ backendProof	ML code skipped: val semantics_thms = [source_to_flatProofTheory.co
 backendProof	ML code skipped: val cake_orac_config_inv_f =   ``(\ (sc, cc, bc, mc). (sc.pa
 backendProof	ML code skipped: val cake_orac_config_tuple_eq_step = ISPEC cake_orac_config_
 backendProof	ML code skipped: val orac_eq_prop = let     val m = match_term ``A /\ B /\ C 
-backendProof	Theorem cake_orac_config_eqs: the ML value ^orac_eq_prop, which the port does not have
 backendProof	ML code skipped: val [source_to_flat_orac_eq, flat_to_clos_orac_eq,     clos_
 backendProof	ML code skipped: val simple_orac_eqs = LIST_CONJ [source_to_flat_orac_eq, fla
 backendProof	ML code skipped: val from_EXS = [     from_clos_conf_EX,     from_bvl_conf_EX
@@ -6628,13 +6527,6 @@ pegComplete	ML code skipped: val loseRK = loseC “NT_rank”
 Word8ArrayProof	ML code skipped: val _ = translation_extends "Word8ArrayProg";
 Word8ArrayProof	ML code skipped: val basis_st = get_ml_prog_state;
 Word8ArrayProof	ML code skipped: fun prove_array_spec op_name =   rpt strip_tac \\   xcf op_n
-Word8ArrayProof	Theorem w8array_alloc_spec: the ML expression ^(fetch_v "Word8Array.array" (ba...), which the port cannot evaluate
-Word8ArrayProof	Theorem w8array_sub_spec: the ML expression ^(fetch_v "Word8Array.sub" (basi...), which the port cannot evaluate
-Word8ArrayProof	Theorem w8array_length_spec: the ML expression ^(fetch_v "Word8Array.length" (b...), which the port cannot evaluate
-Word8ArrayProof	Theorem w8array_update_spec: the ML expression ^(fetch_v "Word8Array.update" (b...), which the port cannot evaluate
-Word8ArrayProof	Theorem w8array_copy_spec: the ML expression ^(fetch_v "Word8Array.copy" (bas...), which the port cannot evaluate
-Word8ArrayProof	Theorem w8array_copyVec_spec: the ML expression ^(fetch_v "Word8Array.copyVec" (...), which the port cannot evaluate
-Word8ArrayProof	Theorem w8array_substring_spec: the ML expression ^(fetch_v "Word8Array.substring"...), which the port cannot evaluate
 CommandLineProof	ML code skipped: val _ = translation_extends"CommandLineProg";
 CommandLineProof	ML code skipped: val set_thm =   COMMANDLINE_def   |> SIMP_RULE(srw_ss())[   
 CommandLineProof	derive COMMANDLINE_precond: not a name
@@ -6643,7 +6535,6 @@ CommandLineProof	ML code skipped: val hd_v_thm = fetch "ListProg" "hd_v_thm"; va
 CommandLineProof	ML code skipped: val tl_v_thm = fetch "ListProg" "tl_v_thm"; val mlstring_tl_
 CommandLineProof	ML code skipped: fun prove_hprop_inj_tac thm =     rw[HPROP_INJ_def, GSYM STA
 RuntimeProof	ML code skipped: val st = get_ml_prog_state();
-RuntimeProof	Theorem Runtime_abort_spec: the ML expression ^(fetch_v "Runtime.abort" st...), which the port cannot evaluate
 fsFFIProps	Overload hasFreeFD
 fsFFIProps	Overload all_lines_inode
 fsFFIProps	Overload hard_link

@@ -185,14 +185,15 @@ add_simp v_to_list_eq;;
 (* Special bijection for `data_to_bvi_v` with `dataSem$Number` + `MAP` *)
 let data_to_bvi_number_eq = prove
  (`!ns.
-     MAP data_to_bvi_v (MAP (dataSem_Number o (&) o w2n) ns) = MAP
-       (bvlSem_Number o (&) o w2n) ns`,
+     MAP data_to_bvi_v (MAP (dataSem_Number o (&) o w2n) ns) =
+     MAP (bvlSem_Number o (&) o w2n) ns`,
   CHEAT_TAC);;
 
 (* Special bijection for `data_to_bvi_v` with `dataSem$Word64` + `MAP` *)
 let data_to_bvi_word_eq = prove
  (`!ns.
-     MAP data_to_bvi_v (MAP dataSem_Word64 ns) = MAP bvlSem_Word64 ns`,
+     MAP data_to_bvi_v (MAP dataSem_Word64 ns) =
+     MAP bvlSem_Word64 ns`,
   CHEAT_TAC);;
 
 (* Bijection of `data_to_bvi_v (Number n)` over multiple maps *)
@@ -262,8 +263,7 @@ let var_corr_map = prove
 let data_to_bvi_v_eq = prove
  (`(!v n i. data_to_bvi_v v = bvlSem_Number i <=> v = dataSem_Number i) /\
    (!v n w. data_to_bvi_v v = bvlSem_Word64 w <=> v = dataSem_Word64 w) /\
-   (!v n p. data_to_bvi_v v = bvlSem_CodePtr p <=> v = dataSem_CodePtr p)
-     /\
+   (!v n p. data_to_bvi_v v = bvlSem_CodePtr p <=> v = dataSem_CodePtr p) /\
    (!v n r b. data_to_bvi_v v = bvlSem_RefPtr b r <=> v = dataSem_RefPtr b
      r) /\
    (!v n l.
@@ -566,8 +566,17 @@ let bvi_to_dataProof_compile_correct = prove
 
 (* HOL4 bvi_to_dataProofScript.sml:2894-2897: ML code, not ported *)
 
-(* HOL4 bvi_to_dataProofScript.sml:2899-2918: a theorem whose statement the
-   port cannot state yet: compile_exp_correct *)
+let compile_exp_correct = prove
+ (`(bviSem_evaluate ([exp],env,s1) = (res,s2) /\ ~(res = Rerr (Rabort
+  Rtype_error)) /\ var_corr env (list_of_seq I n) (sptree_map data_to_bvi_v
+  (dataSem_state_locals t1)) /\ (!k. n <= k ==> sptree_lookup k
+  (dataSem_state_locals t1) = NONE) /\ bvi_to_dataProof_state_rel s1 t1
+  /\ ((\x. ?v. x = Rerr (Rraise (bviSem_Exn v))) res ==> ~(dataSem_jump_exc t1
+  = NONE))) /\ (!vs. ~(res = Rerr (Rraise (bviSem_Ret vs)))) ==> (?t2 prog vs
+  next_var r.
+      dataSem_evaluate (bvi_to_data_compile_exp n exp,t1) = (SOME r,t2) /\
+      bvi_to_dataProof_state_rel s2 t2 /\ data_to_bvi_result r = res)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let state_rel_dec_clock = prove
@@ -583,8 +592,8 @@ let compile_part_evaluate = prove
   /\ ~(res = Rerr (Rabort Rtype_error)) /\ bvi_to_dataProof_state_rel s1 t1 /\
      (\t. t = LN) (dataSem_state_locals t1) /\ (!x. res = Rerr (Rraise x)
        ==> ~(dataSem_jump_exc t1 = NONE)) ==> (?r t2.
-        dataSem_evaluate ((data_Call NONE (SOME start) [] NONE),t1) = (SOME
-          r,t2) /\
+        dataSem_evaluate ((data_Call NONE (SOME start) [] NONE),t1) =
+          (SOME r,t2) /\
         bvi_to_dataProof_state_rel s2 t2 /\ data_to_bvi_result r = res)`),
   CHEAT_TAC);;
 

@@ -137,7 +137,7 @@ let basis_proj2_def = new_definition
 
 let basis_proj1_write = prove
  (`FAPPLY
-      (basis_proj1 ffi) (implode "write") = runtimeFFI_encode (SND ffi)`,
+      (basis_proj1 ffi) (implode "write") = fsFFI_encode (SND ffi)`,
   CHEAT_TAC);;
 
 (* builds the file system from a list of events *)
@@ -271,7 +271,7 @@ let append_hprop = prove
    of an ML expression: STDIO_precond *)
 
 let RUNTIME_precond = prove
- (`RUNTIME {cfHeapsBase_FFI_part (runtimeFFI_encode one) (mk_ffi_next
+ (`RUNTIME {cfHeapsBase_FFI_part (fsFFI_encode one) (mk_ffi_next
   runtime_ffi_part)
            (MAP FST (SND (SND runtime_ffi_part))) events}`,
   CHEAT_TAC);;
@@ -314,14 +314,59 @@ let whole_prog_spec2_def = new_definition
          STDIO fs' * &(post' (IO_fs_numchars_fupd (K (IO_fs_numchars fs))
            fs')))))`;;
 
-(* HOL4 basis_ffiScript.sml:567-618: a theorem whose statement the port
-   cannot state yet: whole_prog_spec2_semantics_prog *)
+let whole_prog_spec2_semantics_prog = prove
+ (`!fname fv'.
+     Decls env1 (semanticPrimitives_state_eval_state_fupd (K es)
+       (ml_prog_init_state (basis_ffi ext cl fs))) prog env2 st2 ==>
+     ml_prog_lookup_var fname env2 = SOME fv' ==>
+     whole_prog_spec2 fv' cl fs sprop Q ==>
+     (?h1 h2. SPLIT (st2heap (basis_proj1,basis_proj2) st2) (h1,h2) /\
+     (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> &T | SOME Q ->
+       Q)) h1) ==>
+   (?io_events' fs'.
+     semantics_dec_list (semanticPrimitives_state_eval_state_fupd (K es)
+       (ml_prog_init_state (basis_ffi ext cl fs))) env1
+       (SNOC ((Dlet unknown_loc (ast_Pcon NONE []) (ast_App ast_Opapp
+         [ast_Var (Short fname); ast_Con NONE []]))) prog) (ffi_Terminate
+         ffi_Success io_events') /\
+     extract_fs ext (cl,fs) io_events' = SOME fs' /\ Q fs')`,
+  CHEAT_TAC);;
 
-(* HOL4 basis_ffiScript.sml:620-646: a theorem whose statement the port
-   cannot state yet: whole_prog_spec_semantics_prog *)
+let whole_prog_spec_semantics_prog = prove
+ (`!fname fv'.
+     Decls env1 (semanticPrimitives_state_eval_state_fupd (K es)
+       (ml_prog_init_state (basis_ffi ext cl fs))) prog env2 st2 ==>
+     ml_prog_lookup_var fname env2 = SOME fv' ==>
+     whole_prog_spec fv' cl fs sprop Q ==>
+     (?h1 h2. SPLIT (st2heap (basis_proj1,basis_proj2) st2) (h1,h2) /\
+     (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> &T | SOME Q ->
+       Q)) h1) ==>
+   (?io_events' fs'.
+     semantics_dec_list (semanticPrimitives_state_eval_state_fupd (K es)
+       (ml_prog_init_state (basis_ffi ext cl fs))) env1
+       (SNOC ((Dlet unknown_loc (ast_Pcon NONE []) (ast_App ast_Opapp
+         [ast_Var (Short fname); ast_Con NONE []]))) prog) (ffi_Terminate
+         ffi_Success io_events') /\
+     extract_fs ext (cl,fs) io_events' = SOME fs' /\ Q fs')`,
+  CHEAT_TAC);;
 
-(* HOL4 basis_ffiScript.sml:648-697: a theorem whose statement the port
-   cannot state yet: whole_prog_spec_semantics_prog_ffidiv *)
+let whole_prog_spec_semantics_prog_ffidiv = prove
+ (`!fname fv'.
+     Decls env1 (semanticPrimitives_state_eval_state_fupd (K es)
+       (ml_prog_init_state (basis_ffi ext cl fs))) prog env2 st2 ==>
+     ml_prog_lookup_var fname env2 = SOME fv' ==>
+     whole_prog_ffidiv_spec fv' cl fs Q ==>
+     (?h1 h2. SPLIT (st2heap (basis_proj1,basis_proj2) st2) (h1,h2) /\
+     (COMMANDLINE cl * STDIO fs * RUNTIME) h1) ==>
+   (?io_events' fs' n c b.
+     semantics_dec_list (semanticPrimitives_state_eval_state_fupd (K es)
+       (ml_prog_init_state (basis_ffi ext cl fs))) env1
+       (SNOC ((Dlet unknown_loc (ast_Pcon NONE []) (ast_App ast_Opapp
+         [ast_Var (Short fname); ast_Con NONE []]))) prog)
+       (ffi_Terminate (ffi_FFI_outcome (Final_event (ffi_ExtCall n) c b
+         FFI_diverged)) io_events') /\
+     extract_fs ext (cl,fs) io_events' = SOME fs' /\ Q n c b fs')`,
+  CHEAT_TAC);;
 
 (* HOL4 basis_ffiScript.sml:699-704: a theorem that HOL4 states as the value
    of an ML expression: basis_ffi_length_thms *)

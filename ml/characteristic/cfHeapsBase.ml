@@ -2,7 +2,7 @@
 (*  cfHeapsBase: ported from HOL4's
     characteristic/cfHeapsBaseScript.sml
     A definition theory, with 34 definitions, 3 datatypes and 99
-    theorems.  Needed by 45 files of the port.  *)
+    theorems.  Needed by 47 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -30,7 +30,7 @@ let encode_pair_def = new_definition
   `encode_pair e1 e2 (x,y) = cfFFIType_Cons (e1 x) (e2 y)`;;
 
 let encode_list_def = new_definition
-  `encode_list e l = cfFFIType_List (MAP e l)`;;
+  `encode_list e l = misc_List (MAP e l)`;;
 
 let encode_list_11 = prove
  (`!xs ys.
@@ -40,8 +40,8 @@ let encode_list_11 = prove
   CHEAT_TAC);;
 
 let encode_option_def = define_cases
-  `(encode_option e NONE = cfFFIType_List []) /\
-   (encode_option e (SOME x) = cfFFIType_List [e x])`;;
+  `(encode_option e NONE = misc_List []) /\
+   (encode_option e (SOME x) = misc_List [e x])`;;
 
 let encode_option_11 = prove
  (`!x y. encode_option f x = encode_option f y /\ (!x y. f x = f y <=> x = y)
@@ -59,7 +59,7 @@ add_simp encode_bool_11;;
 
 let encode_int_def = new_definition
   `encode_int i = cfFFIType_Cons (encode_bool ((&0) <= i)) (cfFFIType_Num
-    (num_of_int (abs i)))`;;
+  (num_of_int (abs i)))`;;
 
 let encode_int_11 = prove
  (`!x y. encode_int x = encode_int y <=> x = y`,
@@ -260,31 +260,31 @@ let mk_proj2_def = new_definition
 (** Notations for heap predicates *)
 
 (* HOL4 cfHeapsBaseScript.sml:274-275: the overload *+, which the port
-   expands *)
+   writes as an application of STARPOST *)
 
 (* HOL4 cfHeapsBaseScript.sml:277-278: the overload ==>>, which the port
-   expands *)
+   writes as an application of SEP_IMP *)
 
 (* HOL4 cfHeapsBaseScript.sml:280-281: the overload ==+>, which the port
-   expands *)
+   writes as an application of SEP_IMPPOST *)
 
 (* HOL4 cfHeapsBaseScript.sml:283-284: the overload ==v>, which the port
-   expands *)
+   writes as an application of SEP_IMPPOSTv *)
 
 (* HOL4 cfHeapsBaseScript.sml:286-287: the overload ==e>, which the port
-   expands *)
+   writes as an application of SEP_IMPPOSTe *)
 
 (* HOL4 cfHeapsBaseScript.sml:289-290: the overload ==f>, which the port
-   expands *)
+   writes as an application of SEP_IMPPOSTf *)
 
 (* HOL4 cfHeapsBaseScript.sml:292-293: the overload ==d>, which the port
-   expands *)
+   writes as an application of SEP_IMPPOSTd *)
 
 (* HOL4 cfHeapsBaseScript.sml:295-296: the overload =~v>, which the port
-   expands *)
+   writes as an application of SEP_IMPPOSTv_inv *)
 
 (* HOL4 cfHeapsBaseScript.sml:298-299: the overload =~e>, which the port
-   expands *)
+   writes as an application of SEP_IMPPOSTe_inv *)
 
 (* HOL4 cfHeapsBaseScript.sml:301: code that the source has in a comment *)
 (*                   block_style = (AroundEachPhrase, (PP.CONSISTENT,2)), *)
@@ -299,10 +299,10 @@ let mk_proj2_def = new_definition
 (* HOL4 cfHeapsBaseScript.sml:311: the overload &, which the port expands *)
 
 (* HOL4 cfHeapsBaseScript.sml:313-314: the overload ~~>>, which the port
-   expands *)
+   writes as an application of cell *)
 
 (* HOL4 cfHeapsBaseScript.sml:316-317: the overload ~~>, which the port
-   expands *)
+   writes as an application of REF *)
 
 (*------------------------------------------------------------------*)
 (** Low level lemmas about SPLIT and SPLIT3 *)
@@ -343,139 +343,139 @@ let SPLIT_of_SPLIT3_2u3 = prove
 (** Additionnal properties of STAR *)
 
 let STARPOST_emp = prove
- (`!Q. Q STARPOST emp = Q`,
+ (`!Q. STARPOST Q emp = Q`,
   CHEAT_TAC);;
 
 let SEP_IMP_frame_single_l = prove
  (`!H' R'.
-     (emp (SEP_IMP) H') ==>
-     (R' (SEP_IMP) H' * R')`,
+     (SEP_IMP emp H') ==>
+     (SEP_IMP R' (H' * R'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_frame_single_r = prove
  (`!H R'.
-     (H (SEP_IMP) emp) ==>
-     (H * R' (SEP_IMP) R')`,
+     (SEP_IMP H emp) ==>
+     (SEP_IMP (H * R') R')`,
   CHEAT_TAC);;
 
 let SEP_IMP_cell_frame = prove
  (`!H H' l v v'.
-     (v = v') /\ (H (SEP_IMP) H') ==>
-     (H * l (cell) v (SEP_IMP) H' * l (cell) v')`,
+     (v = v') /\ (SEP_IMP H H') ==>
+     (SEP_IMP (H * cell l v) (H' * cell l v'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_cell_frame_single_l = prove
  (`!H' l v v'.
-     (v = v') /\ (emp (SEP_IMP) H') ==>
-     (l (cell) v (SEP_IMP) H' * l (cell) v')`,
+     (v = v') /\ (SEP_IMP emp H') ==>
+     (SEP_IMP (cell l v) (H' * cell l v'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_cell_frame_single_r = prove
  (`!H l v v'.
-     (v = v') /\ (H (SEP_IMP) emp) ==>
-     (H * l (cell) v (SEP_IMP) l (cell) v')`,
+     (v = v') /\ (SEP_IMP H emp) ==>
+     (SEP_IMP (H * cell l v) (cell l v'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_cell_frame_single = prove
  (`!H l v v'.
-     (v = v') /\ (emp (SEP_IMP) emp) ==>
-     (l (cell) v (SEP_IMP) l (cell) v')`,
+     (v = v') /\ (SEP_IMP emp emp) ==>
+     (SEP_IMP (cell l v) (cell l v'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_REF_frame = prove
  (`!H H' r v v'.
-     (v = v') /\ (H (SEP_IMP) H') ==>
-     (H * r (REF) v (SEP_IMP) H' * r (REF) v')`,
+     (v = v') /\ (SEP_IMP H H') ==>
+     (SEP_IMP (H * REF r v) (H' * REF r v'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_REF_frame_single_l = prove
  (`!H' r v v'.
-     (v = v') /\ (emp (SEP_IMP) H') ==>
-     (r (REF) v (SEP_IMP) H' * r (REF) v')`,
+     (v = v') /\ (SEP_IMP emp H') ==>
+     (SEP_IMP (REF r v) (H' * REF r v'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_REF_frame_single_r = prove
  (`!H r v v'.
-     (v = v') /\ (H (SEP_IMP) emp) ==>
-     (H * r (REF) v (SEP_IMP) r (REF) v')`,
+     (v = v') /\ (SEP_IMP H emp) ==>
+     (SEP_IMP (H * REF r v) (REF r v'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_REF_frame_single = prove
  (`!H r v v'.
-     (v = v') /\ (emp (SEP_IMP) emp) ==>
-     (r (REF) v (SEP_IMP) r (REF) v')`,
+     (v = v') /\ (SEP_IMP emp emp) ==>
+     (SEP_IMP (REF r v) (REF r v'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_ARRAY_frame = prove
  (`!H H' a vl vl'.
-     (vl = vl') /\ (H (SEP_IMP) H') ==>
-     (H * ARRAY a vl (SEP_IMP) H' * ARRAY a vl')`,
+     (vl = vl') /\ (SEP_IMP H H') ==>
+     (SEP_IMP (H * ARRAY a vl) (H' * ARRAY a vl'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_ARRAY_frame_single_l = prove
  (`!H' a vl vl'.
-     (vl = vl') /\ (emp (SEP_IMP) H') ==>
-     (ARRAY a vl (SEP_IMP) H' * ARRAY a vl')`,
+     (vl = vl') /\ (SEP_IMP emp H') ==>
+     (SEP_IMP (ARRAY a vl) (H' * ARRAY a vl'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_ARRAY_frame_single_r = prove
  (`!H a vl vl'.
-     (vl = vl') /\ (H (SEP_IMP) emp) ==>
-     (H * ARRAY a vl (SEP_IMP) ARRAY a vl')`,
+     (vl = vl') /\ (SEP_IMP H emp) ==>
+     (SEP_IMP (H * ARRAY a vl) (ARRAY a vl'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_ARRAY_frame_single = prove
  (`!H a vl vl'.
-     (vl = vl') /\ (emp (SEP_IMP) emp) ==>
-     (ARRAY a vl (SEP_IMP) ARRAY a vl')`,
+     (vl = vl') /\ (SEP_IMP emp emp) ==>
+     (SEP_IMP (ARRAY a vl) (ARRAY a vl'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_W8ARRAY_frame = prove
  (`!H H' a wl wl'.
-     (wl = wl') /\ (H (SEP_IMP) H') ==>
-     (H * W8ARRAY a wl (SEP_IMP) H' * W8ARRAY a wl')`,
+     (wl = wl') /\ (SEP_IMP H H') ==>
+     (SEP_IMP (H * W8ARRAY a wl) (H' * W8ARRAY a wl'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_W8ARRAY_frame_single_l = prove
  (`!H' a wl wl'.
-     (wl = wl') /\ (emp (SEP_IMP) H') ==>
-     (W8ARRAY a wl (SEP_IMP) H' * W8ARRAY a wl')`,
+     (wl = wl') /\ (SEP_IMP emp H') ==>
+     (SEP_IMP (W8ARRAY a wl) (H' * W8ARRAY a wl'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_W8ARRAY_frame_single_r = prove
  (`!H a wl wl'.
-     (wl = wl') /\ (H (SEP_IMP) emp) ==>
-     (H * W8ARRAY a wl (SEP_IMP) W8ARRAY a wl')`,
+     (wl = wl') /\ (SEP_IMP H emp) ==>
+     (SEP_IMP (H * W8ARRAY a wl) (W8ARRAY a wl'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_W8ARRAY_frame_single = prove
  (`!H a wl wl'.
-     (wl = wl') /\ (emp (SEP_IMP) emp) ==>
-     (W8ARRAY a wl (SEP_IMP) W8ARRAY a wl')`,
+     (wl = wl') /\ (SEP_IMP emp emp) ==>
+     (SEP_IMP (W8ARRAY a wl) (W8ARRAY a wl'))`,
   CHEAT_TAC);;
 
 let SEP_IMP_IO_frame = prove
  (`!H H' idx st u st' u'.
-     (st = st' /\ u = u') /\ (H (SEP_IMP) H') ==>
-     (H * IO st u idx (SEP_IMP) H' * IO st' u' idx)`,
+     (st = st' /\ u = u') /\ (SEP_IMP H H') ==>
+     (SEP_IMP (H * IO st u idx) (H' * IO st' u' idx))`,
   CHEAT_TAC);;
 
 let SEP_IMP_IO_frame_single_l = prove
  (`!H' idx st u st' u'.
-     (st = st' /\ u = u') /\ (emp (SEP_IMP) H') ==>
-     (IO st u idx (SEP_IMP) H' * IO st' u' idx)`,
+     (st = st' /\ u = u') /\ (SEP_IMP emp H') ==>
+     (SEP_IMP (IO st u idx) (H' * IO st' u' idx))`,
   CHEAT_TAC);;
 
 let SEP_IMP_IO_frame_single_r = prove
  (`!H idx st u st' u'.
-     (st = st' /\ u = u') /\ (H (SEP_IMP) emp) ==>
-     (H * IO st u idx (SEP_IMP) IO st' u' idx)`,
+     (st = st' /\ u = u') /\ (SEP_IMP H emp) ==>
+     (SEP_IMP (H * IO st u idx) (IO st' u' idx))`,
   CHEAT_TAC);;
 
 let SEP_IMP_IO_frame_single = prove
  (`!idx st u st' u'.
-     (st = st' /\ u = u') /\ (emp (SEP_IMP) emp) ==>
-     (IO st u idx (SEP_IMP) IO st' u' idx)`,
+     (st = st' /\ u = u') /\ (SEP_IMP emp emp) ==>
+     (SEP_IMP (IO st u idx) (IO st' u' idx))`,
   CHEAT_TAC);;
 
 (*------------------------------------------------------------------*)
@@ -489,7 +489,7 @@ let SEP_IMP_IO_frame_single = prove
 (* Workaround because of SEP_CLAUSES turning &F into SEP_F *)
 
 let SEP_F_to_cond = prove
- (`SEP_F = &F`,
+ (`SEP_F = cond F`,
   CHEAT_TAC);;
 
 (*------------------------------------------------------------------*)
@@ -504,12 +504,12 @@ let GC_STAR_GC = prove
 
 let SEP_IMPPOST_unfold = prove
  (`!Q1 Q2.
-      (Q1 (SEP_IMPPOST) Q2) <=>
-      (!v. Q1 (cfHeapsBase_Val v) (SEP_IMP) Q2 (cfHeapsBase_Val v)) /\
-      (!v. Q1 (cfHeapsBase_Exn v) (SEP_IMP) Q2 (cfHeapsBase_Exn v)) /\
-      (!name conf bytes. Q1 (cfHeapsBase_FFIDiv name conf bytes) (SEP_IMP)
-        Q2 (cfHeapsBase_FFIDiv name conf bytes)) /\
-      (!io. Q1 (cfHeapsBase_Div io) (SEP_IMP) Q2 (cfHeapsBase_Div io))`,
+      (SEP_IMPPOST Q1 Q2) <=>
+      (!v. SEP_IMP (Q1 (cfHeapsBase_Val v)) (Q2 (cfHeapsBase_Val v))) /\
+      (!v. SEP_IMP (Q1 (cfHeapsBase_Exn v)) (Q2 (cfHeapsBase_Exn v))) /\
+      (!name conf bytes. SEP_IMP (Q1 (cfHeapsBase_FFIDiv name conf bytes))
+        (Q2 (cfHeapsBase_FFIDiv name conf bytes))) /\
+      (!io. SEP_IMP (Q1 (cfHeapsBase_Div io)) (Q2 (cfHeapsBase_Div io)))`,
   CHEAT_TAC);;
 
 (*------------------------------------------------------------------*)
@@ -517,25 +517,25 @@ let SEP_IMPPOST_unfold = prove
 
 let hpull_prop = prove
  (`!H H' P.
-     (P ==> H (SEP_IMP) H') ==>
-     (H * cond P (SEP_IMP) H')`,
+     (P ==> SEP_IMP H H') ==>
+     (SEP_IMP (H * cond P) H')`,
   CHEAT_TAC);;
 
 let hpull_prop_single = prove
  (`!H' P.
-     (P ==> emp (SEP_IMP) H') ==>
-     (cond P (SEP_IMP) H')`,
+     (P ==> SEP_IMP emp H') ==>
+     (SEP_IMP (cond P) H')`,
   CHEAT_TAC);;
 
 let hpull_exists_single = prove
  (`!A H' J.
-     (!x. (J x) (SEP_IMP) H') ==>
-     (SEP_EXISTS J (SEP_IMP) H')`,
+     (!x. SEP_IMP (J x) H') ==>
+     (SEP_IMP (SEP_EXISTS J) H')`,
   CHEAT_TAC);;
 
 let SEP_IMP_rew = prove
- (`!H1 H2 H1' H2'. (H1 = H2) ==> (H1' = H2') ==> (H1 (SEP_IMP) H1') = (H2
-  (SEP_IMP) H2')`,
+ (`!H1 H2 H1' H2'. (H1 = H2) ==> (H1' = H2') ==> (SEP_IMP H1 H1') = (SEP_IMP
+  H2 H2')`,
   CHEAT_TAC);;
 
 (*------------------------------------------------------------------*)
@@ -545,24 +545,24 @@ let SEP_IMP_rew = prove
 
 let hsimpl_prop = prove
  (`!H' H P.
-     P /\ (H' (SEP_IMP) H) ==>
-     (H' (SEP_IMP) H * cond P)`,
+     P /\ (SEP_IMP H' H) ==>
+     (SEP_IMP H' (H * cond P))`,
   CHEAT_TAC);;
 
 let hsimpl_prop_single = prove
  (`!H' P.
-     P /\ (H' (SEP_IMP) emp) ==>
-     (H' (SEP_IMP) cond P)`,
+     P /\ (SEP_IMP H' emp) ==>
+     (SEP_IMP H' (cond P))`,
   CHEAT_TAC);;
 
 let hsimpl_exists_single = prove
  (`!x H' J.
-     (H' (SEP_IMP) J x) ==>
-     (H' (SEP_IMP) SEP_EXISTS J)`,
+     (SEP_IMP H' (J x)) ==>
+     (SEP_IMP H' (SEP_EXISTS J))`,
   CHEAT_TAC);;
 
 let hsimpl_gc = prove
- (`!H. H (SEP_IMP) GC`,
+ (`!H. SEP_IMP H GC`,
   CHEAT_TAC);;
 
 (*------------------------------------------------------------------*)
@@ -585,7 +585,7 @@ let POST_FFIDiv = prove
 add_simp POST_FFIDiv;;
 
 let POST_Div = prove
- (`!Qv Qe Qf Qd io. POST Qv Qe Qf Qd (cfHeapsBase_Div io) = &(Qd io)`,
+ (`!Qv Qe Qf Qd io. POST Qv Qe Qf Qd (cfHeapsBase_Div io) = cond (Qd io)`,
   CHEAT_TAC);;
 add_simp POST_Div;;
 
@@ -595,22 +595,23 @@ let POSTv_Val = prove
 add_simp POSTv_Val;;
 
 let POSTv_Exn = prove
- (`!Qv v. POSTv Qv (cfHeapsBase_Exn v) = &F`,
+ (`!Qv v. POSTv Qv (cfHeapsBase_Exn v) = cond F`,
   CHEAT_TAC);;
 add_simp POSTv_Exn;;
 
 let POSTv_FFIDiv = prove
- (`!Qv name conf bytes. POSTv Qv (cfHeapsBase_FFIDiv name conf bytes) = &F`,
+ (`!Qv name conf bytes. POSTv Qv (cfHeapsBase_FFIDiv name conf bytes) = cond
+  F`,
   CHEAT_TAC);;
 add_simp POSTv_FFIDiv;;
 
 let POSTv_Div = prove
- (`!Qv io. POSTv Qv (cfHeapsBase_Div io) = &F`,
+ (`!Qv io. POSTv Qv (cfHeapsBase_Div io) = cond F`,
   CHEAT_TAC);;
 add_simp POSTv_Div;;
 
 let POSTe_Val = prove
- (`!Qe v. POSTe Qe (cfHeapsBase_Val v) = &F`,
+ (`!Qe v. POSTe Qe (cfHeapsBase_Val v) = cond F`,
   CHEAT_TAC);;
 add_simp POSTe_Val;;
 
@@ -620,22 +621,23 @@ let POSTe_Exn = prove
 add_simp POSTe_Exn;;
 
 let POSTe_FFIDiv = prove
- (`!Qe name conf bytes. POSTe Qe (cfHeapsBase_FFIDiv name conf bytes) = &F`,
+ (`!Qe name conf bytes. POSTe Qe (cfHeapsBase_FFIDiv name conf bytes) = cond
+  F`,
   CHEAT_TAC);;
 add_simp POSTe_FFIDiv;;
 
 let POSTe_Div = prove
- (`!Qe io. POSTe Qe (cfHeapsBase_Div io) = &F`,
+ (`!Qe io. POSTe Qe (cfHeapsBase_Div io) = cond F`,
   CHEAT_TAC);;
 add_simp POSTe_Div;;
 
 let POSTf_Val = prove
- (`!Qf v. POSTf Qf (cfHeapsBase_Val v) = &F`,
+ (`!Qf v. POSTf Qf (cfHeapsBase_Val v) = cond F`,
   CHEAT_TAC);;
 add_simp POSTf_Val;;
 
 let POSTf_Exn = prove
- (`!Qf v. POSTf Qf (cfHeapsBase_Exn v) = &F`,
+ (`!Qf v. POSTf Qf (cfHeapsBase_Exn v) = cond F`,
   CHEAT_TAC);;
 add_simp POSTf_Exn;;
 
@@ -646,27 +648,28 @@ let POSTf_FFIDiv = prove
 add_simp POSTf_FFIDiv;;
 
 let POSTf_Div = prove
- (`!Qf io. POSTf Qf (cfHeapsBase_Div io) = &F`,
+ (`!Qf io. POSTf Qf (cfHeapsBase_Div io) = cond F`,
   CHEAT_TAC);;
 add_simp POSTf_Div;;
 
 let POSTd_Val = prove
- (`!Qd v. POSTd Qd (cfHeapsBase_Val v) = &F`,
+ (`!Qd v. POSTd Qd (cfHeapsBase_Val v) = cond F`,
   CHEAT_TAC);;
 add_simp POSTd_Val;;
 
 let POSTd_Exn = prove
- (`!Qd v. POSTd Qd (cfHeapsBase_Exn v) = &F`,
+ (`!Qd v. POSTd Qd (cfHeapsBase_Exn v) = cond F`,
   CHEAT_TAC);;
 add_simp POSTd_Exn;;
 
 let POSTd_FFIDiv = prove
- (`!Qd name conf bytes. POSTd Qd (cfHeapsBase_FFIDiv name conf bytes) = &F`,
+ (`!Qd name conf bytes. POSTd Qd (cfHeapsBase_FFIDiv name conf bytes) = cond
+  F`,
   CHEAT_TAC);;
 add_simp POSTd_FFIDiv;;
 
 let POSTd_Div = prove
- (`!Qd io. POSTd Qd (cfHeapsBase_Div io) = &(Qd io)`,
+ (`!Qd io. POSTd Qd (cfHeapsBase_Div io) = cond (Qd io)`,
   CHEAT_TAC);;
 add_simp POSTd_Div;;
 
@@ -682,12 +685,12 @@ add_simp POSTve_Exn;;
 
 let POSTve_FFIDiv = prove
  (`!Qv Qe name conf bytes. POSTve Qv Qe (cfHeapsBase_FFIDiv name conf bytes)
-  = &F`,
+  = cond F`,
   CHEAT_TAC);;
 add_simp POSTve_FFIDiv;;
 
 let POSTve_Div = prove
- (`!Qv Qe io. POSTve Qv Qe (cfHeapsBase_Div io) = &F`,
+ (`!Qv Qe io. POSTve Qv Qe (cfHeapsBase_Div io) = cond F`,
   CHEAT_TAC);;
 add_simp POSTve_Div;;
 
@@ -697,23 +700,23 @@ let POSTvd_Val = prove
 add_simp POSTvd_Val;;
 
 let POSTvd_Exn = prove
- (`!Qv Qd v. POSTvd Qv Qd (cfHeapsBase_Exn v) = &F`,
+ (`!Qv Qd v. POSTvd Qv Qd (cfHeapsBase_Exn v) = cond F`,
   CHEAT_TAC);;
 add_simp POSTvd_Exn;;
 
 let POSTvd_FFIDiv = prove
  (`!Qv Qd name conf bytes. POSTvd Qv Qd (cfHeapsBase_FFIDiv name conf bytes)
-  = &F`,
+  = cond F`,
   CHEAT_TAC);;
 add_simp POSTvd_FFIDiv;;
 
 let POSTvd_Div = prove
- (`!Qv Qd io. POSTvd Qv Qd (cfHeapsBase_Div io) = &(Qd io)`,
+ (`!Qv Qd io. POSTvd Qv Qd (cfHeapsBase_Div io) = cond (Qd io)`,
   CHEAT_TAC);;
 add_simp POSTvd_Div;;
 
 let POSTed_Val = prove
- (`!Qe Qd v. POSTed Qe Qd (cfHeapsBase_Val v) = &F`,
+ (`!Qe Qd v. POSTed Qe Qd (cfHeapsBase_Val v) = cond F`,
   CHEAT_TAC);;
 add_simp POSTed_Val;;
 
@@ -724,12 +727,12 @@ add_simp POSTed_Exn;;
 
 let POSTed_FFIDiv = prove
  (`!Qe Qd name conf bytes. POSTed Qe Qd (cfHeapsBase_FFIDiv name conf bytes)
-  = &F`,
+  = cond F`,
   CHEAT_TAC);;
 add_simp POSTed_FFIDiv;;
 
 let POSTed_Div = prove
- (`!Qe Qd io. POSTed Qe Qd (cfHeapsBase_Div io) = &(Qd io)`,
+ (`!Qe Qd io. POSTed Qe Qd (cfHeapsBase_Div io) = cond (Qd io)`,
   CHEAT_TAC);;
 add_simp POSTed_Div;;
 
@@ -743,83 +746,83 @@ let POSTv_ignore = prove
 (* Lemmas for ==v> / ==e> / ==f> / ==d> / =~v> / =~e> *)
 
 let SEP_IMPPOSTv_POSTe_left = prove
- (`!Qe Q. POSTe Qe (SEP_IMPPOSTv) Q`,
+ (`!Qe Q. SEP_IMPPOSTv (POSTe Qe) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTv_POSTf_left = prove
- (`!Qf Q. POSTf Qf (SEP_IMPPOSTv) Q`,
+ (`!Qf Q. SEP_IMPPOSTv (POSTf Qf) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTv_POSTd_left = prove
- (`!Qd Q. POSTd Qd (SEP_IMPPOSTv) Q`,
+ (`!Qd Q. SEP_IMPPOSTv (POSTd Qd) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTv_POSTed_left = prove
- (`!Qe Qd Q. POSTed Qe Qd (SEP_IMPPOSTv) Q`,
+ (`!Qe Qd Q. SEP_IMPPOSTv (POSTed Qe Qd) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTe_POSTv_left = prove
- (`!Qv Q. POSTv Qv (SEP_IMPPOSTe) Q`,
+ (`!Qv Q. SEP_IMPPOSTe (POSTv Qv) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTe_POSTf_left = prove
- (`!Qf Q. POSTf Qf (SEP_IMPPOSTe) Q`,
+ (`!Qf Q. SEP_IMPPOSTe (POSTf Qf) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTe_POSTd_left = prove
- (`!Qd Q. POSTd Qd (SEP_IMPPOSTe) Q`,
+ (`!Qd Q. SEP_IMPPOSTe (POSTd Qd) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTe_POSTvd_left = prove
- (`!Qv Qd Q. POSTvd Qv Qd (SEP_IMPPOSTe) Q`,
+ (`!Qv Qd Q. SEP_IMPPOSTe (POSTvd Qv Qd) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTf_POSTv_left = prove
- (`!Qv Q. POSTv Qv (SEP_IMPPOSTf) Q`,
+ (`!Qv Q. SEP_IMPPOSTf (POSTv Qv) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTf_POSTe_left = prove
- (`!Qe Q. POSTe Qe (SEP_IMPPOSTf) Q`,
+ (`!Qe Q. SEP_IMPPOSTf (POSTe Qe) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTf_POSTd_left = prove
- (`!Qd Q. POSTd Qd (SEP_IMPPOSTf) Q`,
+ (`!Qd Q. SEP_IMPPOSTf (POSTd Qd) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTf_POSTve_left = prove
- (`!Qv Qe Q. POSTve Qv Qe (SEP_IMPPOSTf) Q`,
+ (`!Qv Qe Q. SEP_IMPPOSTf (POSTve Qv Qe) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTf_POSTvd_left = prove
- (`!Qv Qd Q. POSTvd Qv Qd (SEP_IMPPOSTf) Q`,
+ (`!Qv Qd Q. SEP_IMPPOSTf (POSTvd Qv Qd) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTf_POSTed_left = prove
- (`!Qe Qd Q. POSTed Qe Qd (SEP_IMPPOSTf) Q`,
+ (`!Qe Qd Q. SEP_IMPPOSTf (POSTed Qe Qd) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTd_POSTv_left = prove
- (`!Qv Q. POSTv Qv (SEP_IMPPOSTd) Q`,
+ (`!Qv Q. SEP_IMPPOSTd (POSTv Qv) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTd_POSTe_left = prove
- (`!Qe Q. POSTe Qe (SEP_IMPPOSTd) Q`,
+ (`!Qe Q. SEP_IMPPOSTd (POSTe Qe) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTd_POSTf_left = prove
- (`!Qf Q. POSTf Qf (SEP_IMPPOSTd) Q`,
+ (`!Qf Q. SEP_IMPPOSTd (POSTf Qf) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTd_POSTve_left = prove
- (`!Qv Qe Q. POSTve Qv Qe (SEP_IMPPOSTd) Q`,
+ (`!Qv Qe Q. SEP_IMPPOSTd (POSTve Qv Qe) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTv_inv_POSTv_left = prove
- (`!Qv Q. POSTv Qv (SEP_IMPPOSTv_inv) Q`,
+ (`!Qv Q. SEP_IMPPOSTv_inv (POSTv Qv) Q`,
   CHEAT_TAC);;
 
 let SEP_IMPPOSTe_inv_POSTe_left = prove
- (`!Qe Q. POSTe Qe (SEP_IMPPOSTe_inv) Q`,
+ (`!Qe Q. SEP_IMPPOSTe_inv (POSTe Qe) Q`,
   CHEAT_TAC);;
 
 (* and the interface *)

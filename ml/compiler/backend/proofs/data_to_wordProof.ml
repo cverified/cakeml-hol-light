@@ -213,8 +213,8 @@ let data_compile_correct = prove
                (~(wordSem_jump_exc t = NONE) ==>
                 LASTN (LENGTH (dataSem_state_stack s1) + 1) locs = CONS
                   (l5,l6) ll /\
-                (!i. data_to_word_gcProof_state_rel c l5 l6 (dataSem_set_var i
-                  v s1)
+                (!i. data_to_word_gcProof_state_rel c l5 l6 (dataSem_set_var
+                  i v s1)
                        (wordSem_set_var (adjust_var i) w t1) NONE ll)))
          | SOME (Rerr (Rabort (Rffi_error f))) -> (res1 = SOME
            (wordSem_FinalFFI f) /\ wordSem_state_ffi t1 = dataSem_state_ffi s1)

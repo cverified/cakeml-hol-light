@@ -2,7 +2,7 @@
 (*  cfFFIType: ported from HOL4's
     characteristic/cfFFITypeScript.sml
     A definition theory, with 9 definitions, 2 datatypes and 16
-    theorems.  Needed by 83 files of the port.  *)
+    theorems.  Needed by 86 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -114,7 +114,7 @@ add_simp cons_11;;
 
 (* List_11 *)
 let list_11 = prove
- (`!xs ys. cfFFIType_List xs = cfFFIType_List ys <=> xs = ys`,
+ (`!xs ys. misc_List xs = misc_List ys <=> xs = ys`,
   CHEAT_TAC);;
 add_simp list_11;;
 

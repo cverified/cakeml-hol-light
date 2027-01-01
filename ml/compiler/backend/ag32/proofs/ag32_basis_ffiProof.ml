@@ -224,7 +224,7 @@ let machine_sem_Terminate_FUNPOW_next = prove
      ag32_io_events) ==>
    (?k st'.
      ffi_rel (ITER k (target_next (machine_config_target mc)) ms) st'
-       /\ (ag32_io_events = io_events st') /\
+       /\ (ag32_io_events = ffi_state_io_events st') /\
        (!x. ~(x IN md UNION machine_config_prog_addresses mc) ==>
          (target_get_byte (machine_config_target mc) (ITER k (target_next
          (machine_config_target mc)) ms) x = target_get_byte

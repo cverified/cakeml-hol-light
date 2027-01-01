@@ -400,7 +400,7 @@ let semantics_compiler64_prog = prove
      semantics_dec_list
        (semanticPrimitives_state_eval_state_fupd (K (SOME (EvalDecs
          (eval_decs_state_env_id_counter_fupd (K (0,0,1)) eval_state_var))))
-         (ml_prog_init_state
+         (infer_init_state
          (basis_ffi ext cl fs)))
        init_env compiler64_prog (ffi_Terminate ffi_Success io_events') /\
      extract_fs ext (cl,fs) io_events' =

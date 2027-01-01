@@ -14,6 +14,7 @@ needs "basis/CommandLineProg.ml";;
 needs "basis/Marshalling.ml";;
 needs "basis/MarshallingProg.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -47,9 +48,11 @@ let get_in_def = new_definition
 (* HOL4 TextIOProgScript.sml:47-49: the ML values that the definitions below
    antiquote *)
 
-let instreambuffered_con_stamp_def,instreambuffered_con_stamp_ind =
-  define_guess
-  `instreambuffered_con_stamp = OPTION_MAP SND instreambuffered_con_stamp`;;
+cake_declare "instreambuffered_type_num" `:num`;;
+
+let instreambuffered_con_stamp_def = new_definition
+  `instreambuffered_con_stamp = OPTION_MAP SND (SOME (4,TypeStamp (implode
+  "InstreamBuffered") instreambuffered_type_num))`;;
 add_simp instreambuffered_con_stamp_def;;
 
 (* HOL4 TextIOProgScript.sml:55-58: ML code, not ported *)
@@ -66,20 +69,17 @@ add_simp instreambuffered_con_stamp_def;;
    antiquote *)
 
 let BadFileName_exn_def = new_definition
-  `BadFileName_exn v = (v = semanticPrimitives_Conv (SOME ((implode
-  "BadFileName"))) [])`;;
+  `BadFileName_exn v = (v = semanticPrimitives_Conv (SOME (ExnStamp 5)) [])`;;
 
 let InvalidFD_exn_def = new_definition
-  `InvalidFD_exn v = (v = semanticPrimitives_Conv (SOME ((implode
-  "InvalidFD"))) [])`;;
+  `InvalidFD_exn v = (v = semanticPrimitives_Conv (SOME (ExnStamp 6)) [])`;;
 
 let EndOfFile_exn_def = new_definition
-  `EndOfFile_exn v = (v = semanticPrimitives_Conv (SOME ((implode
-  "EndOfFile"))) [])`;;
+  `EndOfFile_exn v = (v = semanticPrimitives_Conv (SOME (ExnStamp 7)) [])`;;
 
 let IllegalArgument_exn_def = new_definition
-  `IllegalArgument_exn v = (v = semanticPrimitives_Conv (SOME ((implode
-  "IllegalArgument"))) [])`;;
+  `IllegalArgument_exn v = (v = semanticPrimitives_Conv (SOME (ExnStamp 8))
+  [])`;;
 
 (* HOL4 TextIOProgScript.sml:99-113: the ML values that the definitions
    below antiquote *)

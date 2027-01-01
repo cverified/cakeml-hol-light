@@ -157,9 +157,9 @@ let EvalM_from_app_gen = prove
      app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) fun_v
        [xv] (H s)
-       (POSTv (\rv. &(RET_TYPE ret rv) * (H new_s)))) ==>
+       (POSTv (\rv. cond (RET_TYPE ret rv) * (H new_s)))) ==>
    P st /\
-   ast_Eval env fun_exp (ARG_TYPE x) /\
+   ml_translator_Eval env fun_exp (ARG_TYPE x) /\
    (nsLookup (sem_env_v env) fun_name = SOME fun_v) ==>
    EvalM F env st (ast_App ast_Opapp [ast_Var fun_name; fun_exp])
     (MONAD RET_TYPE EXC_TYPE (f x))
@@ -175,8 +175,8 @@ let EvalM_from_app = prove
      app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) fun_v
        [xv] (H s)
-       (POSTv (\rv. &(RET_TYPE ret rv) * (H new_s)))) ==>
-   ast_Eval env fun_exp (ARG_TYPE x) /\
+       (POSTv (\rv. cond (RET_TYPE ret rv) * (H new_s)))) ==>
+   ml_translator_Eval env fun_exp (ARG_TYPE x) /\
    (nsLookup (sem_env_v env) fun_name = SOME fun_v) ==>
    EvalM F env st (ast_App ast_Opapp [ast_Var fun_name; fun_exp])
     (MONAD RET_TYPE EXC_TYPE (f x))
@@ -193,9 +193,9 @@ let EvalM_from_app_unit_gen = prove
      app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) fun_v
        [xv] (H s)
-       (POSTv (\rv. &(RET_TYPE ret rv) * (H new_s)))) ==>
+       (POSTv (\rv. cond (RET_TYPE ret rv) * (H new_s)))) ==>
    P st /\
-   ast_Eval env fun_exp (UNIT_TYPE one) /\
+   ml_translator_Eval env fun_exp (UNIT_TYPE one) /\
    (nsLookup (sem_env_v env) fun_name = SOME fun_v) ==>
    EvalM F env st (ast_App ast_Opapp [ast_Var fun_name; fun_exp])
     (MONAD RET_TYPE EXC_TYPE f)
@@ -211,8 +211,8 @@ let EvalM_from_app_unit = prove
      app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) fun_v
        [xv] (H s)
-       (POSTv (\rv. &(RET_TYPE ret rv) * (H new_s)))) ==>
-   ast_Eval env fun_exp (UNIT_TYPE one) /\
+       (POSTv (\rv. cond (RET_TYPE ret rv) * (H new_s)))) ==>
+   ml_translator_Eval env fun_exp (UNIT_TYPE one) /\
    (nsLookup (sem_env_v env) fun_name = SOME fun_v) ==>
    EvalM F env st (ast_App ast_Opapp [ast_Var fun_name; fun_exp])
     (MONAD RET_TYPE EXC_TYPE f)

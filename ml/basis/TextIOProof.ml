@@ -54,11 +54,11 @@ let IOFS_iobuff_def = new_definition
      SEP_EXISTS (\v. W8ARRAY iobuff_loc v * cond (LENGTH v >= 2052))`;;
 
 let IOFS_def = new_definition
-  `IOFS fs = IOx (fs_ffi_part) fs * IOFS_iobuff * &(wfFS fs)`;;
+  `IOFS fs = IOx (fs_ffi_part) fs * IOFS_iobuff * cond (wfFS fs)`;;
 
 (*Used for read_into where the target buffer is specified*)
 let IOFS_WO_iobuff_def = new_definition
-  `IOFS_WO_iobuff fs = IOx (fs_ffi_part) fs * &(wfFS fs)`;;
+  `IOFS_WO_iobuff fs = IOx (fs_ffi_part) fs * cond (wfFS fs)`;;
 
 let UNIQUE_IOFS = prove
  (`!s. VALID_HEAP s ==> (!fs1 fs2 H1 H2. (IOFS fs1 * H1) s /\
@@ -80,20 +80,20 @@ let IOFS_iobuff_HPROP_INJ = prove
 
 let STDIO_def = new_definition
   `STDIO fs = (SEP_EXISTS (\ll. IOFS (IO_fs_numchars_fupd (K ll) fs))) *
-     &(STD_streams fs)`;;
+     cond (STD_streams fs)`;;
 
 let STDIO_STD_streams = prove
- (`STDIO fs = STDIO fs * &(STD_streams fs)`,
+ (`STDIO fs = STDIO fs * cond (STD_streams fs)`,
   CHEAT_TAC);;
 
 let STDIO_consistentFS = prove
- (`STDIO fs = STDIO fs * &(consistentFS fs)`,
+ (`STDIO fs = STDIO fs * cond (consistentFS fs)`,
   CHEAT_TAC);;
 
 (* Used by the monadic translator *)
 let MONAD_IO_def = new_definition
-  `MONAD_IO fs = STDIO fs * &((\fs. CARD (set_of_list (MAP FST (IO_fs_infds
-  fs))) < MIN (IO_fs_maxFD fs) (256 EXP 8)) fs)`;;
+  `MONAD_IO fs = STDIO fs * cond ((\fs. CARD (set_of_list (MAP FST
+  (IO_fs_infds fs))) < MIN (IO_fs_maxFD fs) (256 EXP 8)) fs)`;;
 
 let STDIO_numchars = prove
  (`STDIO (IO_fs_numchars_fupd (K x) fs) = STDIO fs`,
@@ -132,7 +132,7 @@ let FILENAME_def = new_definition
 
 (* [xlet_auto_match] *)
 let FILENAME_UNICITY_R = prove
- (`!f fv' fv'. FILENAME f fv' ==> (FILENAME f fv' <=> fv' = fv')`,
+ (`!f fv'' fv'. FILENAME f fv'' ==> (FILENAME f fv' <=> fv' = fv'')`,
   CHEAT_TAC);;
 
 (* [xlet_auto_match] *)
@@ -142,7 +142,7 @@ let FILENAME_UNICITY_L = prove
 
 (* [xlet_auto_match] *)
 let FILENAME_STRING_UNICITY_R = prove
- (`!f fv' fv'. FILENAME f fv' ==> (STRING_TYPE f fv' <=> fv' = fv')`,
+ (`!f fv'' fv'. FILENAME f fv'' ==> (STRING_TYPE f fv' <=> fv' = fv'')`,
   CHEAT_TAC);;
 
 (* [xlet_auto_match] *)
@@ -152,8 +152,8 @@ let FILENAME_STRING_UNICITY_L = prove
 
 (* [xlet_auto_match] *)
 let STRING_FILENAME_UNICITY_R = prove
- (`!f fv' fv'. STRING_TYPE f fv' ==>
-     (FILENAME f fv' <=> fv' = fv' /\ ~(MEM (CHR 94) (explode f))
+ (`!f fv'' fv'. STRING_TYPE f fv'' ==>
+     (FILENAME f fv' <=> fv' = fv'' /\ ~(MEM (CHR 94) (explode f))
        /\ strlen f < 256 * 256)`,
   CHEAT_TAC);;
 
@@ -485,8 +485,8 @@ let add_stdo_forwardFD = prove
 
 let add_stdout_lineForwardFD = prove
  (`STD_streams fs /\ ~(fd = 1) ==>
-   (add_stdo 1 "stdout") (TextIOProof_lineForwardFD fs fd) out =
-     TextIOProof_lineForwardFD ((add_stdo 1 "stdout") fs out) fd`,
+   (add_stdo 1 "stdout") (fsFFIProps_lineForwardFD fs fd) out =
+     fsFFIProps_lineForwardFD ((add_stdo 1 "stdout") fs out) fd`,
   CHEAT_TAC);;
 
 let add_stdout_fastForwardFD = prove
@@ -497,8 +497,8 @@ let add_stdout_fastForwardFD = prove
 
 let add_stderr_lineForwardFD = prove
  (`STD_streams fs /\ ~(fd = 2) ==>
-   (add_stdo 2 "stderr") (TextIOProof_lineForwardFD fs fd) out =
-     TextIOProof_lineForwardFD ((add_stdo 2 "stderr") fs out) fd`,
+   (add_stdo 2 "stderr") (fsFFIProps_lineForwardFD fs fd) out =
+     fsFFIProps_lineForwardFD ((add_stdo 2 "stderr") fs out) fd`,
   CHEAT_TAC);;
 
 let add_stderr_fastForwardFD = prove
@@ -625,7 +625,7 @@ let OUTSTREAM_stderr = prove
 
 let REF_NUM_def = new_definition
   `REF_NUM loc n =
-     SEP_EXISTS (\v. REF loc v * &(NUM n v))`;;
+     SEP_EXISTS (\v. REF loc v * cond (NUM n v))`;;
 
 let instream_buffered_inv_def = new_definition
   `instream_buffered_inv r w bcontent bactive =

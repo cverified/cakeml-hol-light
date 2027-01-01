@@ -190,9 +190,9 @@ add_simp monadic_enc64_Msub_eqn;;
 
 let hash_tab_64_sub_eqn = prove
  (`hash_tab_64_sub n s =
-   (if n < LENGTH (enc_state_64_hash_tab_64 s) then
+   if n < LENGTH (enc_state_64_hash_tab_64 s) then
    (M_success (EL n (enc_state_64_hash_tab_64 s)),s)
-   else (M_failure (monadic_enc64_Subscript),s))`,
+   else (M_failure (monadic_enc64_Subscript),s)`,
   CHEAT_TAC);;
 add_simp hash_tab_64_sub_eqn;;
 
@@ -208,10 +208,10 @@ add_simp monadic_enc64_Mupdate_eqn;;
 
 let update_hash_tab_64_eqn = prove
  (`update_hash_tab_64 n t s =
-   (if n < LENGTH (enc_state_64_hash_tab_64 s) then
+   if n < LENGTH (enc_state_64_hash_tab_64 s) then
     (M_success one,enc_state_64_hash_tab_64_fupd (K (LUPDATE t n
       (enc_state_64_hash_tab_64 s))) s)
-   else (M_failure (monadic_enc64_Subscript),s))`,
+   else (M_failure (monadic_enc64_Subscript),s)`,
   CHEAT_TAC);;
 add_simp update_hash_tab_64_eqn;;
 

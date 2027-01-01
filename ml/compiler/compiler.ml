@@ -49,7 +49,6 @@ needs "pancake/panStatic.ml";;
 needs "pancake/pan_passes.ml";;
 needs "pancake/pan_to_target.ml";;
 needs "pancake/parser/panPtreeConversion.ml";;
-needs "semantics/ast.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
@@ -962,8 +961,6 @@ let add_tap_output_def = new_definition
 (* The top-level compiler with everything instantiated except it doesn't do exporting *)
 
 (* The top-level compiler with almost everything instantiated except the top-level configuration *)
-cake_declare "basis" `:dec list`;;
-
 let compile_64_def = new_definition
   `compile_64 cl input =
    (let confexp = parse_target_64 cl in

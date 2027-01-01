@@ -1394,8 +1394,8 @@ let evaluate_zero_limits_ffi = prove
 let stack_frame_size_rel_def = new_definition
   `stack_frame_size_rel x1' x2' =
      match (x1',x2') with
-       (dataSem_Exc opt spt num',dataSem_Exc opt' spt' num') ->
-       spt = spt' /\ num' = num'
+       (dataSem_Exc opt spt num'',dataSem_Exc opt' spt' num') ->
+       spt = spt' /\ num'' = num'
      | (dataSem_Env opt spt,dataSem_Env opt' spt') ->
        spt = spt'
      | (_,_) -> F`;;

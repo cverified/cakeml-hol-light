@@ -144,7 +144,7 @@ let Word8Prog_var_word_ror_side = prove
 
 (* [xlet_auto_match] *)
 let WORD_UNICITY_R = prove
- (`!f fv' fv'. WORD (f:word8) fv' ==> (WORD f fv' <=> fv' = fv')`,
+ (`!f fv'' fv'. WORD (f:word8) fv'' ==> (WORD f fv' <=> fv' = fv'')`,
   CHEAT_TAC);;
 
 (* [xlet_auto_match] *)

@@ -61,8 +61,9 @@ let x64BootstrapProof_with_clos_conf_simp = prove
                      (backend_config_clos_conf_fupd (K z) x64_backend_config))
                      =
     mc_init_ok x64_config x64_backend_config) /\
-   (~(closSem_state_max_app x = 0) /\ (match clos_to_bvl_config_known_conf x
-     with NONE -> T | SOME k -> clos_known_config_val_approx_spt k = LN) ==>
+   (~(clos_to_bvl_config_max_app x = 0) /\ (match
+     clos_to_bvl_config_known_conf x with NONE -> T | SOME k ->
+     clos_known_config_val_approx_spt k = LN) ==>
     (backend_config_ok x64_config (backend_config_clos_conf_fupd (K x)
       x64_backend_config) =
      backend_config_ok x64_config x64_backend_config))`,
@@ -217,8 +218,8 @@ let safe_dec_thm = prove
 let safe_exp'_def = new_definition
   `safe_exp' x1' =
      match x1' with
-       clos_Con (SOME i) _ -> (~(id_to_n i IN kernel_ctors))
-     | ast_App (clos_FFI n) _ -> (~(n = kernel_ffi))
+       ast_Con (SOME i) _ -> (~(id_to_n i IN kernel_ctors))
+     | ast_App (ast_FFI n) _ -> (~(n = kernel_ffi))
      | _ -> T`;;
 
 let safe_exp_thm = prove

@@ -260,8 +260,10 @@ let lemma = prove
 
 (* HOL4 inferProgScript.sml:471-473: ML code, not ported *)
 
-(* HOL4 inferProgScript.sml:475-479: a theorem whose statement the port
-   cannot state yet: EVERY_INTRO *)
+(* [local] *)
+let EVERY_INTRO = prove
+ (`(RES_FORALL (set_of_list s) (\x. P x)) = ALL P s`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let EVERY_EQ_EVERY = prove

@@ -987,8 +987,8 @@ let evaluate_wLive = prove
 (* [local] *)
 let state_rel_set_store_0 = prove
  (`word_to_stackProof_state_rel ac k 0 0 s5 t5 len extra ==>
-   word_to_stackProof_state_rel ac k 0 0 (wordSem_set_store AllocSize w s5)
-     (stackSem_set_store AllocSize w t5) len extra`,
+   word_to_stackProof_state_rel ac k 0 0 (wordSem_set_store AllocSize w
+     s5) (stackSem_set_store AllocSize w t5) len extra`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -1219,8 +1219,8 @@ let alloc_alt = prove
 
 (* s_key_eq_stack_size *)
 let word_to_stackProof_s_key_eq_stack_size = prove
- (`!stack' stack'. s_key_eq stack' stack' ==> stack_size stack' = stack_size
-  stack'`,
+ (`!stack'' stack'. s_key_eq stack'' stack' ==> stack_size stack'' =
+  stack_size stack'`,
   CHEAT_TAC);;
 
 let s_key_eq_push_env_locals_size = prove
@@ -1790,8 +1790,8 @@ let wRegWrite1_thm1_weak = prove
      stackSem_evaluate (kont n,t) = (NONE,stackSem_set_var n v t)) ==>
    (?t'.
    stackSem_evaluate (wRegWrite1 kont (2 * m) (k,f,f'),t) = (NONE,t') /\
-   word_to_stackProof_state_rel ac k f f' (wordSem_set_var (2 * m) v s)
-     t' lens 0)`,
+   word_to_stackProof_state_rel ac k f f' (wordSem_set_var (2 * m) v s) t'
+     lens 0)`,
   CHEAT_TAC);;
 
 let wRegWrite1_thm2 = prove
@@ -1835,8 +1835,8 @@ let wRegWrite2_thm1 = prove
      stackSem_evaluate (kont n,t) = (NONE,stackSem_set_var n v t)) ==>
    (?t'.
    stackSem_evaluate (wRegWrite2 kont (2 * m) (k,f,f'),t) = (NONE,t') /\
-   word_to_stackProof_state_rel ac k f f' (wordSem_set_var (2 * m) v s)
-     t' lens 0)`,
+   word_to_stackProof_state_rel ac k f f' (wordSem_set_var (2 * m) v s) t'
+     lens 0)`,
   CHEAT_TAC);;
 
 (* state_rel_mem_store *)
@@ -2207,10 +2207,10 @@ let evaluate_stack_move = prove
    DROP (stackSem_state_stack_space t + tar + n) (stackSem_state_stack t) /\
    // Copying the first frame
    (let stack' = DROP (stackSem_state_stack_space t' + tar) t'_stack in
-   let stack' = DROP (stackSem_state_stack_space t + tar)
+   let stack'' = DROP (stackSem_state_stack_space t + tar)
      (stackSem_state_stack t) in
    !x. x < n ==>
-    EL (x + offset) stack' = EL (x) stack')))`,
+    EL (x + offset) stack'' = EL (x) stack')))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -2446,8 +2446,55 @@ let compile_word_to_stack_IMP_ALOOKUP = prove
 
 (* HOL4 word_to_stackProofScript.sml:5754: ML code, not ported *)
 
-(* HOL4 word_to_stackProofScript.sml:5756-5787: a theorem whose statement
-   the port cannot state yet: comp_correct *)
+(* comp_correct *)
+let word_to_stackProof_comp_correct = prove
+ (`(!(prog:'a word_prog) (s:('a,num#'c,'ffi)wordSem_state).
+      !k f f' res s1 t bs n bs' n' sprog lens.
+      (wordSem_evaluate (prog,s) = (res,s1)) /\ ~(res = SOME wordSem_Error)
+        /\
+      word_to_stackProof_state_rel ac k f f' s t lens 0 /\
+      post_alloc_conventions k prog /\
+      flat_exp_conventions prog /\
+      word_to_stack_comp ac F prog (bs,n) (k,f,f') = (sprog,(bs',n')) /\
+      LENGTH (append bs) <= n /\ n - LENGTH (append bs) <= LENGTH
+        (stackSem_state_bitmaps t) /\
+      isPREFIX (append bs') (DROP (n - LENGTH (append bs))
+        (stackSem_state_bitmaps t)) /\
+      stackSem_get_labels sprog SUBSET loc_check (stackSem_state_code t) /\
+      max_var prog < 2 * f' + 2 * k ==>
+      (?ck (t1:('a,'c,'ffi)stackSem_state) res1.
+        (stackSem_evaluate (sprog,stackSem_state_clock_fupd (K
+          (stackSem_state_clock t + ck)) t) = (res1,t1)) /\
+        (if ~(OPTION_MAP compile_result res = res1) then res1 = SOME
+          (stackSem_Halt (word_Word (n2w 2))) /\ ffi_state_io_events
+          (stackSem_state_ffi
+             t1) <<= ffi_state_io_events (wordSem_state_ffi s1) /\
+             the (wordSem_state_stack_limit s1 + 1) (wordSem_state_stack_max
+               s1) > wordSem_state_stack_limit s1
+        else match res with NONE -> word_to_stackProof_state_rel ac k f f'
+          s1 t1 lens 0
+          | SOME (wordSem_Result _ ys) ->
+             word_to_stackProof_state_rel ac k 0 0 s1 t1 lens (LENGTH ys -
+               (k - 1)) /\
+             (!i. i < LENGTH ys ==> (if i + 1 < k then
+               (FLOOKUP (stackSem_state_regs t1) (i + 1) = SOME (EL i ys))
+                 else ((\l n. oEL n l) (DROP (stackSem_state_stack_space t1)
+                 (stackSem_state_stack t1)) (LENGTH ys - (i + 1)) = SOME (EL i
+                 ys))))
+          | SOME (wordSem_Exception _ y) ->
+            (?l0 l.
+            word_to_stackProof_state_rel ac k 0 0 (push_locals l0 l s1) t1
+              (LASTN (wordSem_state_handler s + 1) lens) 0
+              /\ wordSem_state_locals
+            s1 = sptree_union (fromAList l) (fromAList l0) /\
+            FLOOKUP (stackSem_state_regs t1) 1 = SOME y)
+          | SOME (wordSem_Break _) -> word_to_stackProof_state_rel ac k f f'
+            s1 t1 lens 0
+          | SOME (wordSem_Continue _) -> word_to_stackProof_state_rel ac k f
+            f' s1 t1 lens 0
+          | SOME _ -> wordSem_state_ffi s1 = stackSem_state_ffi t1
+            /\ wordSem_state_clock s1 = stackSem_state_clock t1)))`,
+  CHEAT_TAC);;
 
 
 (* HOL4 word_to_stackProofScript.sml:5790-5796: a proof *)
@@ -2599,10 +2646,10 @@ let evaluate_const_inst = prove
 
 (* [local] *)
 let evaluate_const_inst_clock = prove
- (`stackSem_evaluate ((\r w. stack_Inst (asm_Const r w)) k
-  i,stackSem_state_clock_fupd (K clk) t) =
-   (I ## (\t. stackSem_state_clock_fupd (K clk) t)) (stackSem_evaluate
-     ((\r w. stack_Inst (asm_Const r w)) k i,t))`,
+ (`wordSem_evaluate ((\r w. stack_Inst (asm_Const r w)) k
+  i,wordSem_state_clock_fupd (K clk) t) =
+   (I ## (\t. wordSem_state_clock_fupd (K clk) t)) (wordSem_evaluate ((\r
+     w. stack_Inst (asm_Const r w)) k i,t))`,
   CHEAT_TAC);;
 
 (* HOL4 word_to_stackProofScript.sml:6767-6773: a proof *)
@@ -2743,8 +2790,8 @@ let evaluate_ShareInst_Load = prove
          (k,f,f'),stackSem_state_clock_fupd (K (ck + stackSem_state_clock t))
          t) =
          (OPTION_MAP compile_result res,t1) /\
-     ((?fv'. res = SOME (wordSem_FinalFFI fv') /\ wordSem_state_ffi s1 =
-       stackSem_state_ffi t1 /\ wordSem_state_clock s1 =
+     ((?fv'. res = SOME (wordSem_FinalFFI fv') /\ wordSem_state_ffi
+         s1 = stackSem_state_ffi t1 /\ wordSem_state_clock s1 =
            stackSem_state_clock t1) \/
      (res = NONE /\ word_to_stackProof_state_rel ac k f f' s1 t1 lens 0)))`,
   CHEAT_TAC);;
@@ -2764,8 +2811,8 @@ let evaluate_ShareInst_Store = prove
          (k,f,f'),stackSem_state_clock_fupd (K (ck + stackSem_state_clock t))
          t) =
          (OPTION_MAP compile_result res,t1) /\
-     ((?fv'. res = SOME (wordSem_FinalFFI fv') /\ wordSem_state_ffi s1 =
-       stackSem_state_ffi t1 /\ wordSem_state_clock s1 =
+     ((?fv'. res = SOME (wordSem_FinalFFI fv') /\ wordSem_state_ffi
+         s1 = stackSem_state_ffi t1 /\ wordSem_state_clock s1 =
            stackSem_state_clock t1) \/
      (res = NONE /\ word_to_stackProof_state_rel ac k f f' s1 t1 lens 0)))`,
   CHEAT_TAC);;
@@ -2784,8 +2831,8 @@ let evaluate_ShareInst_correct_lemma = prove
          t) =
        (OPTION_MAP compile_result res,t1) /\
      ((res = NONE /\ word_to_stackProof_state_rel ac k f f' s1 t1 lens 0) \/
-       (?fv'. res = SOME (wordSem_FinalFFI fv') /\ wordSem_state_ffi s1 =
-         stackSem_state_ffi t1 /\ wordSem_state_clock s1 =
+       (?fv'. res = SOME (wordSem_FinalFFI fv') /\ wordSem_state_ffi
+         s1 = stackSem_state_ffi t1 /\ wordSem_state_clock s1 =
            stackSem_state_clock t1)))`,
   CHEAT_TAC);;
 
@@ -2857,9 +2904,9 @@ let evaluate_copy_ret_aux = prove
       /\
     (let
       stack' = DROP (stackSem_state_stack_space t') t'_stack in let
-      stack' = DROP (stackSem_state_stack_space t) (stackSem_state_stack t)
+      stack'' = DROP (stackSem_state_stack_space t) (stackSem_state_stack t)
         in
-      !x. x < n ==> EL (x + f) stack' = EL x stack')))`,
+      !x. x < n ==> EL (x + f) stack' = EL x stack'')))`,
   CHEAT_TAC);;
 
 let evaluate_copy_ret_aux_clock = prove
@@ -2987,17 +3034,17 @@ let word_to_stackProof_evaluate_Seq_Skip = prove
 (* [local] *)
 let comp_Call = prove
  (`!start' (s:('a,num#'c,'ffi)wordSem_state) k res s1 t lens.
-       wordSem_evaluate (word_Call NONE (SOME start') [0] NONE,s) =
-         (res,s1) /\ ~(res = SOME wordSem_Error)
-         /\ word_to_stackProof_state_rel ac k 0 0 s t lens 0 ==>
+       wordSem_evaluate (word_Call NONE (SOME start') [0] NONE,s) = (res,s1)
+         /\ ~(res = SOME wordSem_Error) /\ word_to_stackProof_state_rel ac k 0
+         0 s t lens 0 ==>
        (?ck (t1:('a,'c,'ffi)stackSem_state) res1.
          stackSem_evaluate (stack_Call NONE (INL start')
            NONE,stackSem_state_clock_fupd (K (stackSem_state_clock t + ck)) t)
            =
          (res1,t1) /\ ~((n2w 1) = ((n2w 0):'a word)) /\ ~((n2w 2) = ((n2w
            0):'a word)) /\
-         (if OPTION_MAP compile_result res = res1 then wordSem_state_ffi s1 =
-           stackSem_state_ffi t1 /\ wordSem_state_clock s1 =
+         (if OPTION_MAP compile_result res = res1 then wordSem_state_ffi
+           s1 = stackSem_state_ffi t1 /\ wordSem_state_clock s1 =
              stackSem_state_clock t1
          else res1 = SOME (stackSem_Halt (word_Word (n2w 2)))
            /\ ffi_state_io_events (stackSem_state_ffi
@@ -3035,7 +3082,7 @@ let stack_Call_NONE_not_Break_Continue = prove
 let state_rel_IMP_semantics = prove
  (`word_to_stackProof_state_rel ac k 0 0 ((s:('a,num#'c,'ffi)wordSem_state))
   ((t:('a,'c,'ffi)stackSem_state)) lens 0 /\ ~(wordSem_semantics s (start:num)
-    = ffi_Fail) ==>
+  = ffi_Fail) ==>
    stackSem_semantics start t IN extend_with_resource_limit
      {wordSem_semantics s start}`,
   CHEAT_TAC);;
@@ -3121,7 +3168,7 @@ let init_state_ok_IMP_state_rel = prove
 let state_rel_IMP_semantics' = prove
  (`word_to_stackProof_state_rel ac k 0 0 ((s:('a,num#'c,'ffi)wordSem_state))
   ((t:('a,'c,'ffi)stackSem_state)) lens 0 /\ ~(wordSem_semantics s (start:num)
-    = ffi_Fail) /\
+  = ffi_Fail) /\
    word_lang_safe_for_space ((s:('a,num#'c,'ffi)wordSem_state)) start ==>
    stackSem_semantics start t = wordSem_semantics s start`,
   CHEAT_TAC);;
@@ -3140,20 +3187,20 @@ let word_to_stackProof_compile_semantics = prove
            (asm_config_avoid_regs asm_conf))) /\
          init_state_ok asm_conf k t coracle /\
          (ALOOKUP code raise_stub_location = NONE) /\
-         (ALOOKUP code word_store_consts_stub_location = NONE) /\
+         (ALOOKUP code stack_store_consts_stub_location = NONE) /\
          FST (word_to_stack_compile asm_conf F code) <<=
            stackSem_state_bitmaps t /\
          ALL (\(n,m,prog). flat_exp_conventions prog /\
          post_alloc_conventions (asm_config_reg_count asm_conf - (5 +
            LENGTH (asm_config_avoid_regs asm_conf))) prog) code
            /\ ~(wordSem_semantics (word_to_stackProof_make_init asm_conf k t
-             (fromAList code) coracle) start = ffi_Fail) ==>
+           (fromAList code) coracle) start = ffi_Fail) ==>
          stackSem_semantics start t IN
          extend_with_resource_limit' (word_lang_safe_for_space
                         (word_to_stackProof_make_init asm_conf k t
                           (fromAList code) coracle) start)
-             {wordSem_semantics (word_to_stackProof_make_init asm_conf k t
-               (fromAList code) coracle) start}`),
+             {wordSem_semantics (word_to_stackProof_make_init asm_conf k
+               t (fromAList code) coracle) start}`),
   CHEAT_TAC);;
 
 (* [local] *)
@@ -3206,7 +3253,7 @@ let word_to_stack_compile_lab_pres = prove
      MAP FST p = (CONS raise_stub_location (CONS
        word_store_consts_stub_location (MAP FST prog))) /\
      ALL (\(n,p).
-       let labs = stackProps_extract_labels p in
+       let labs = wordConvs_extract_labels p in
        ALL (\(l1,l2). l1 = n /\ ~(l2 = 0) /\ ~(l2 = 1)) labs /\
        ALL_DISTINCT labs) p)`,
   CHEAT_TAC);;
@@ -3214,9 +3261,10 @@ let word_to_stack_compile_lab_pres = prove
 let compile_word_to_stack_lab_pres = prove
  (`!p perf b q r.
    compile_word_to_stack ac perf k p b = (q,r) /\
-   ALL (\(l,m,e). ALL (\(l1,l2). (l1 = l) /\ (~(l2 = 0)) /\ (~(l2 = 1)))
-     (wordConvs_extract_labels e) /\ ALL_DISTINCT (wordConvs_extract_labels e))
-     p ==>
+   ALL (\(l,m,e).
+     ALL (\(l1,l2). (l1 = l) /\ (~(l2 = 0)) /\ (~(l2 = 1)))
+       (wordConvs_extract_labels e) /\
+     ALL_DISTINCT (wordConvs_extract_labels e)) p ==>
    ALL (\(l,e).
      ALL (\(l1,l2). (l1 = l) /\ (~(l2 = 0)) /\ (~(l2 = 1)))
        (stackProps_extract_labels e) /\

@@ -407,8 +407,68 @@ let source_compile_pattern_cfg = prove
 (* HOL4 backendProofScript.sml:414-417: the ML values that the definitions
    below antiquote *)
 
-(* HOL4 backendProofScript.sml:419-442: a theorem whose statement the port
-   cannot state yet: cake_orac_config_eqs *)
+let cake_orac_config_eqs = prove
+ (`(backend_compile asm_conf c prog = SOME (b,bm,c') ==>
+  source_to_flat_config_pattern_cfg (backend_config_source_conf c') =
+  source_to_flat_config_pattern_cfg (backend_config_source_conf c)
+  /\ clos_to_bvl_config_max_app (backend_config_clos_conf c') =
+  clos_to_bvl_config_max_app (backend_config_clos_conf c)
+  /\ clos_to_bvl_config_do_call (backend_config_clos_conf c') =
+  clos_to_bvl_config_do_call (backend_config_clos_conf c) /\ IS_SOME
+  (clos_to_bvl_config_known_conf (backend_config_clos_conf c')) = IS_SOME
+  (clos_to_bvl_config_known_conf (backend_config_clos_conf c))
+  /\ known_static_conf (clos_to_bvl_config_known_conf
+  (backend_config_clos_conf c')) = known_static_conf
+  (clos_to_bvl_config_known_conf (backend_config_clos_conf c))
+  /\ clos_to_bvl_config_do_mti (backend_config_clos_conf c') =
+  clos_to_bvl_config_do_mti (backend_config_clos_conf c)
+  /\ bvl_to_bvi_config_inline_size_limit (backend_config_bvl_conf c') =
+  bvl_to_bvi_config_inline_size_limit (backend_config_bvl_conf c)
+  /\ bvl_to_bvi_config_split_main_at_seq (backend_config_bvl_conf c') =
+  bvl_to_bvi_config_split_main_at_seq (backend_config_bvl_conf c)
+  /\ bvl_to_bvi_config_exp_cut (backend_config_bvl_conf c') =
+  bvl_to_bvi_config_exp_cut (backend_config_bvl_conf c)
+  /\ bvl_to_bvi_config_do_tailrec (backend_config_bvl_conf c') =
+  bvl_to_bvi_config_do_tailrec (backend_config_bvl_conf c)
+  /\ bvl_to_bvi_config_do_tmc (backend_config_bvl_conf c') =
+  bvl_to_bvi_config_do_tmc (backend_config_bvl_conf c)
+  /\ backend_config_data_conf c' = backend_config_data_conf c
+  /\ word_to_word_config_reg_alg (backend_config_word_to_word_conf c') =
+  word_to_word_config_reg_alg (backend_config_word_to_word_conf c)
+  /\ backend_config_stack_conf c' = backend_config_stack_conf c
+  /\ source_to_flat_config_pattern_cfg (backend_config_source_conf
+  (cake_configs asm_conf c' src x)) = source_to_flat_config_pattern_cfg
+  (backend_config_source_conf c) /\ clos_to_bvl_config_max_app
+  (backend_config_clos_conf (cake_configs asm_conf c' src x)) =
+  clos_to_bvl_config_max_app (backend_config_clos_conf c)
+  /\ clos_to_bvl_config_do_call (backend_config_clos_conf (cake_configs
+  asm_conf c' src x)) = clos_to_bvl_config_do_call (backend_config_clos_conf
+  c) /\ IS_SOME (clos_to_bvl_config_known_conf (backend_config_clos_conf
+  (cake_configs asm_conf c' src x))) = IS_SOME (clos_to_bvl_config_known_conf
+  (backend_config_clos_conf c)) /\ known_static_conf
+  (clos_to_bvl_config_known_conf (backend_config_clos_conf (cake_configs
+  asm_conf c' src x))) = known_static_conf (clos_to_bvl_config_known_conf
+  (backend_config_clos_conf c)) /\ clos_to_bvl_config_do_mti
+  (backend_config_clos_conf (cake_configs asm_conf c' src x)) =
+  clos_to_bvl_config_do_mti (backend_config_clos_conf c)
+  /\ bvl_to_bvi_config_inline_size_limit (backend_config_bvl_conf
+  (cake_configs asm_conf c' src x)) = bvl_to_bvi_config_inline_size_limit
+  (backend_config_bvl_conf c) /\ bvl_to_bvi_config_split_main_at_seq
+  (backend_config_bvl_conf (cake_configs asm_conf c' src x)) =
+  bvl_to_bvi_config_split_main_at_seq (backend_config_bvl_conf c)
+  /\ bvl_to_bvi_config_exp_cut (backend_config_bvl_conf (cake_configs
+  asm_conf c' src x)) = bvl_to_bvi_config_exp_cut (backend_config_bvl_conf c)
+  /\ bvl_to_bvi_config_do_tailrec (backend_config_bvl_conf (cake_configs
+  asm_conf c' src x)) = bvl_to_bvi_config_do_tailrec (backend_config_bvl_conf
+  c) /\ bvl_to_bvi_config_do_tmc (backend_config_bvl_conf (cake_configs
+  asm_conf c' src x)) = bvl_to_bvi_config_do_tmc (backend_config_bvl_conf c)
+  /\ backend_config_data_conf (cake_configs asm_conf c' src x) =
+  backend_config_data_conf c /\ word_to_word_config_reg_alg
+  (backend_config_word_to_word_conf (cake_configs asm_conf c' src x)) =
+  word_to_word_config_reg_alg (backend_config_word_to_word_conf c)
+  /\ backend_config_stack_conf (cake_configs asm_conf c' src x) =
+  backend_config_stack_conf c)`,
+  CHEAT_TAC);;
 
 let decide_inline_reset_spt = prove
  (`decide_inline (clos_known_config_val_approx_spt_fupd f kc) = decide_inline
@@ -822,7 +882,7 @@ add_simp BAG_ALL_DISTINCT_BAG_IMAGE_SUC';;
 
 let cake_orac_clos_syntax_oracle_ok = prove
  (`backend_compile asm_conf (c:backend_config) prog = SOME (b,bm,c') /\
-   stack_alloc_compile c2 clos_prog = (clos_c',clos_prog') /\
+   clos_to_bvl_compile c2 clos_prog = (clos_c',clos_prog') /\
    (?st. backend_config_clos_conf c' = clos_to_bvl_config_start_fupd (K st)
      clos_c') /\
    c2 = backend_config_clos_conf c /\ clos_prog = SND (to_clos c prog) /\
@@ -998,7 +1058,8 @@ let oracle_monotonic_slice = prove
   CHEAT_TAC);;
 
 let oracle_monotonic_rel_mono = prove
- (`!R' R'. (!x y. R' x y ==> R' x y) /\ oracle_monotonic f R' init_s orac ==>
+ (`!R'' R'. (!x y. R'' x y ==> R' x y) /\ oracle_monotonic f R'' init_s orac
+  ==>
    oracle_monotonic f R' init_s orac`,
   CHEAT_TAC);;
 
@@ -1390,8 +1451,8 @@ let add_eval_state_def = define_cases
       s0)`;;
 
 let add_eval_state_ffi = prove
- (`semanticPrimitives_state_ffi (add_eval_state opt_ev s0) =
-  semanticPrimitives_state_ffi s0`,
+ (`semanticPrimitives_state_ffi
+     (add_eval_state opt_ev s0) = semanticPrimitives_state_ffi s0`,
   CHEAT_TAC);;
 
 
@@ -1679,16 +1740,18 @@ let remove_labels_loop_no_share_mem_inst = prove
 
 let compile_lab_IMP_mmio_pcs_min_index = prove
  (`lab_to_target_compile_lab asm_conf c sec_list = SOME (bytes,c') /\
-   OPTION_ALL (ALL (\x. ?s. x = ffi_ExtCall s)) (ffi_names c) ==>
-   (?ffi_names'. ffi_names c' = SOME ffi_names' /\
+   OPTION_ALL (ALL (\x. ?s. x = ffi_ExtCall s))
+     (lab_to_target_config_ffi_names c) ==>
+   (?ffi_names'. lab_to_target_config_ffi_names c' = SOME ffi_names' /\
      (?x. mmio_pcs_min_index ffi_names' = SOME x))`,
   CHEAT_TAC);;
 
 let compile_lab_no_share_mem_IMP_mmio_pcs_min_index = prove
  (`lab_to_target_compile_lab asm_conf c sec_list = SOME (bytes,c') /\
    no_share_mem_inst sec_list /\
-   OPTION_ALL (ALL (\x. ?s. x = ffi_ExtCall s)) (ffi_names c) ==>
-   (?ffi_names'. ffi_names c' = SOME ffi_names' /\
+   OPTION_ALL (ALL (\x. ?s. x = ffi_ExtCall s))
+     (lab_to_target_config_ffi_names c) ==>
+   (?ffi_names'. lab_to_target_config_ffi_names c' = SOME ffi_names' /\
    mmio_pcs_min_index ffi_names' = SOME (LENGTH ffi_names'))`,
   CHEAT_TAC);;
 

@@ -61,7 +61,7 @@ let pan_to_target_all_def = new_definition
                | (xs,[]) ->
                              CONS (Function
                              (mk_fun_decl (implode "main") F F []
-                               (stack_Return (pan_Const (n2w 0))) pan_One)) xs
+                               (pan_Return (pan_Const (n2w 0))) pan_One)) xs
                | (xs,CONS y ys) -> APPEND (CONS y xs) ys) in
        let
          ps = [((implode "initial pancake program"),pan_passes_Pan prog1)]
@@ -86,9 +86,9 @@ let pan_to_target_all_def = new_definition
          ps = APPEND ps [((implode "after crep_arith"),pan_passes_Crep
            prog_b)] in let
          fnums = list_of_seq (\n. n + first_name) (LENGTH prog_b) in let
-         funcs = pan_to_crep_make_funcs prog_b in let
+         funcs = crep_to_loop_make_funcs prog_b in let
          target = asm_config_ISA asm_conf in let
-         comp' = pan_to_crep_comp_func target funcs in let
+         comp' = crep_to_loop_comp_func target funcs in let
          prog_b1 = MAP2 (\n (name,params',body).
                      (n,(list_of_seq I o LENGTH) params',comp' params'
                        body)) fnums prog_b in let
@@ -123,7 +123,7 @@ let MAP_MAP2 = prove
 
 (* [local] *)
 let make_funcs_MAP = prove
- (`!xs. pan_to_crep_make_funcs (MAP (\(n,ps,e). (n,ps,f e)) xs) =
+ (`!xs. crep_to_loop_make_funcs (MAP (\(n,ps,e). (n,ps,f e)) xs) =
   crep_to_loop_make_funcs xs`,
   CHEAT_TAC);;
 
@@ -210,9 +210,9 @@ let dest_annot_def = new_definition
 let pan_seqs_def,pan_seqs_ind = define_guess
   `pan_seqs z =
      match z with pan_Seq x y -> (match dest_annot x with SOME _ ->
-       display_List [z]
+       misc_List [z]
          | _ -> misc_Append (pan_seqs x) (pan_seqs y))
-     | _ -> display_List [z]`;;
+     | _ -> misc_List [z]`;;
 
 (* [local] *)
 let MEM_append_pan_seqs = prove

@@ -536,9 +536,9 @@ let stackProps_evaluate_mono = prove
 (* evaluate_io_events_mono *)
 let stackProps_evaluate_io_events_mono = prove
  (`!exps s1 res s2.
-    stackSem_evaluate (exps,s1) = (res,s2) ==> ffi_state_io_events
-      (stackSem_state_ffi
-    s1) <<= ffi_state_io_events (stackSem_state_ffi s2)`,
+    wordSem_evaluate (exps,s1) = (res,s2) ==> ffi_state_io_events
+      (wordSem_state_ffi
+    s1) <<= ffi_state_io_events (wordSem_state_ffi s2)`,
   CHEAT_TAC);;
 
 let pair_map_eq = prove
@@ -565,8 +565,8 @@ let stackProps_evaluate_add_clock = prove
 
 (* with_clock_ffi *)
 let stackProps_with_clock_ffi = prove
- (`stackSem_state_ffi
-      (stackSem_state_clock_fupd (K k) s) = stackSem_state_ffi s`,
+ (`state_ffi
+      (state_clock_fupd (K k) s) = state_ffi s`,
   CHEAT_TAC);;
 
 (* evaluate_add_clock_io_events_mono *)

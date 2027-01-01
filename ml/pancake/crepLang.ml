@@ -92,8 +92,11 @@ let crep_prog_INDUCT,crep_prog_RECURSION = define_datatype
 (* we can make return varaiable an option, but then might not be able to
    compile to loopLang *)
 
-(* HOL4 crepLangScript.sml:74-80: a theorem whose statement the port cannot
-   state yet: MEM_IMP_exp_size *)
+make_size "crep_exp";;
+(* MEM_IMP_exp_size *)
+let crep_MEM_IMP_exp_size = prove
+ (`!xs a. MEM a xs ==> (crep_exp_size l a < (list_size o crep_exp_size) l xs)`,
+  CHEAT_TAC);;
 
 let load_shape_def,load_shape_ind = define_guess
   `(load_shape a 0 e = []) /\

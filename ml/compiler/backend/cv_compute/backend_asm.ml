@@ -315,7 +315,7 @@ let backend_asm_from_stack_thm = prove
 let word_to_word_inlogic_thm = prove
  (`word_to_word_inlogic asm_conf (backend_config_word_to_word_conf c) p = SOME
   (col,prog) ==>
-   backend_compile (backend_config_word_to_word_conf c) asm_conf p =
+   word_to_word_compile (backend_config_word_to_word_conf c) asm_conf p =
      (col,prog)`,
   CHEAT_TAC);;
 
@@ -368,7 +368,7 @@ let backend_asm_to_word_all_def = new_definition
                    asm_config_fp_reg_count asm_conf))
              data_conf) in
      let p = APPEND (data_to_word_stubs (:'a) data_conf) (MAP
-       (bvi_to_data_compile_part data_conf) p) in
+       (data_to_word_compile_part data_conf) p) in
      let ps = APPEND ps [((implode "after data_to_word"),backend_passes_Word
        p names)] in
      let (p,ps) = word_internal_all asm_conf ps names p in
@@ -436,7 +436,7 @@ let compile_cake_explore_def = new_definition
      let p = filter_skip p in
      let ps = APPEND ps [((implode "after filter_skip"),backend_passes_Lab p
        names)] in
-       mlvector_concat (append (ITLIST (pp_with_title any_prog_pp) ps
+       mlstring_concat (append (ITLIST (pp_with_title any_prog_pp) ps
          misc_Nil))`;;
 
 (*----------------------------------------------------------------*

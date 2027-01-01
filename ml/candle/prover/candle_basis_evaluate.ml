@@ -20,6 +20,7 @@ needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
+needs "semantics/namespace.ml";;
 needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/namespaceProps.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
@@ -100,8 +101,36 @@ let evaluate_decs_post_state_mono = prove
 
 (* HOL4 candle_basis_evaluateScript.sml:128-167: ML code, not ported *)
 
-(* HOL4 candle_basis_evaluateScript.sml:169-191: a theorem whose statement
-   the port cannot state yet: evaluate_basis_v_ok *)
+let evaluate_basis_v_ok = prove
+ (`((!s env xs. !res s' ctxt.
+         evaluate s env xs = (s',res) /\
+         post_state_ok s' /\
+         (!id len tag tn.
+            nsLookup (sem_env_c env) id = SOME (len,TypeStamp tag tn) ==>
+              ~(tn IN kernel_types)) /\
+         candle_prover_inv_env_ok ctxt env /\
+         ALL candle_basis_evaluate_simple_exp xs ==>
+           (match res with
+             Rval vs -> ALL (candle_prover_inv_v_ok ctxt) vs
+           | Rerr (Rraise v) -> candle_prover_inv_v_ok ctxt v
+           | _ -> T)) /\ (!s env v ps errv. T) /\ (!s env ds. !res s' ctxt.
+         evaluate_evaluate_decs s env ds = (s',res) /\
+         post_state_ok s' /\
+         (!id len tag tn.
+            nsLookup (sem_env_c env) id = SOME (len,TypeStamp tag tn) ==>
+              ~(tn IN kernel_types)) /\
+         candle_prover_inv_env_ok ctxt env /\
+         ALL simple_dec ds /\
+         ALL safe_dec ds ==>
+             (match res with
+               Rval env1 ->
+                 candle_prover_inv_env_ok ctxt (extend_dec_env env1 env) /\
+                 (!id len tag tn.
+                    nsLookup (sem_env_c (extend_dec_env env1 env)) id =
+                    SOME (len,TypeStamp tag tn) ==> ~(tn IN kernel_types))
+             | Rerr (Rraise v) -> candle_prover_inv_v_ok ctxt v
+             | _ -> T)))`,
+  CHEAT_TAC);;
 
 (* HOL4 candle_basis_evaluateScript.sml:193-195: a proof *)
 
@@ -137,8 +166,7 @@ let evaluate_decs_post_state_mono = prove
 
 (* HOL4 candle_basis_evaluateScript.sml:379: a proof *)
 
-(* HOL4 candle_basis_evaluateScript.sml:381: a theorem that HOL4 states as
-   the value of an ML expression: evaluate_basis_v_ok_decs *)
+let evaluate_basis_v_ok_decs = el 2 (CONJUNCTS evaluate_basis_v_ok);;
 
 let post_state_ok_with_clock = prove
  (`post_state_ok (semanticPrimitives_state_clock_fupd (K ck) s) =

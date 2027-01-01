@@ -190,9 +190,9 @@ add_simp msub_eqn;;
 
 let hash_tab_32_sub_eqn = prove
  (`hash_tab_32_sub n s =
-   (if n < LENGTH (enc_state_32_hash_tab_32 s) then
+   if n < LENGTH (enc_state_32_hash_tab_32 s) then
    (M_success (EL n (enc_state_32_hash_tab_32 s)),s)
-   else (M_failure (monadic_enc32_Subscript),s))`,
+   else (M_failure (monadic_enc32_Subscript),s)`,
   CHEAT_TAC);;
 add_simp hash_tab_32_sub_eqn;;
 
@@ -208,10 +208,10 @@ add_simp mupdate_eqn;;
 
 let update_hash_tab_32_eqn = prove
  (`update_hash_tab_32 n t s =
-   (if n < LENGTH (enc_state_32_hash_tab_32 s) then
+   if n < LENGTH (enc_state_32_hash_tab_32 s) then
     (M_success one,enc_state_32_hash_tab_32_fupd (K (LUPDATE t n
       (enc_state_32_hash_tab_32 s))) s)
-   else (M_failure (monadic_enc32_Subscript),s))`,
+   else (M_failure (monadic_enc32_Subscript),s)`,
   CHEAT_TAC);;
 add_simp update_hash_tab_32_eqn;;
 

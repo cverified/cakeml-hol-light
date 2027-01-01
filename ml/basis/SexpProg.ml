@@ -136,12 +136,12 @@ let read_string_aux_imp_post_def = new_definition
      (match read_string_aux s acc with INL (msg,rest) ->
           POSTe (\exn. SEP_EXISTS (\k.
             INSTREAM_STR fd is rest (forwardFD fs fd k) *
-            &(Fail_exn msg exn)))
+            cond (Fail_exn msg exn)))
       | INR (slit,rest) ->
           POSTv (\slitv. SEP_EXISTS (\k.
             STDIO (forwardFD fs fd k) *
             INSTREAM_STR fd is rest (forwardFD fs fd k) *
-            &(STRING_TYPE slit slitv))))`;;
+            cond (STRING_TYPE slit slitv))))`;;
 
 (* Can be used in read_string_aux_imp_spec to finish proofs about base cases.
  * k indicates how much we moved forward (passed to forwardFD) *)
@@ -170,12 +170,12 @@ let read_string_imp_spec = prove
      (match mlsexp_read_string s with INL (msg,rest) ->
           POSTe (\exn. SEP_EXISTS (\k.
             INSTREAM_STR fd is rest (forwardFD fs fd k) *
-            &(Fail_exn msg exn)))
+            cond (Fail_exn msg exn)))
       | INR (slit,rest) ->
           POSTv (\slitv. SEP_EXISTS (\k.
             STDIO (forwardFD fs fd k) *
             INSTREAM_STR fd is rest (forwardFD fs fd k) *
-            &(STRING_TYPE slit slitv))))`,
+            cond (STRING_TYPE slit slitv))))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -190,7 +190,7 @@ let read_symbol_imp_spec = prove
             POSTv (\slitv. SEP_EXISTS (\k.
               STDIO (forwardFD fs fd k) *
               INSTREAM_STR fd is rest (forwardFD fs fd k) *
-              &(STRING_TYPE slit slitv))))`,
+              cond (STRING_TYPE slit slitv))))`,
   CHEAT_TAC);;
 
 let lex_aux_imp_post_def = new_definition
@@ -198,12 +198,12 @@ let lex_aux_imp_post_def = new_definition
      (match mlsexp_lex_aux depth s acc with INL (msg,rest) ->
           POSTe (\exn. SEP_EXISTS (\k.
             INSTREAM_STR fd is rest (forwardFD fs fd k) *
-            &(Fail_exn msg exn)))
+            cond (Fail_exn msg exn)))
       | INR (toks,rest) ->
           POSTv (\tokvs. SEP_EXISTS (\k.
             STDIO (forwardFD fs fd k) *
             INSTREAM_STR fd is rest (forwardFD fs fd k) *
-            &(LIST_TYPE MLSEXP_TOKEN_TYPE toks tokvs))))`;;
+            cond (LIST_TYPE MLSEXP_TOKEN_TYPE toks tokvs))))`;;
 
 (* HOL4 SexpProgScript.sml:440: ML code, not ported *)
 
@@ -228,12 +228,12 @@ let lex_imp_spec = prove
      (match lex s with INL (msg,rest) ->
         POSTe (\exn. SEP_EXISTS (\k.
           INSTREAM_STR fd is rest (forwardFD fs fd k) *
-          &(Fail_exn msg exn)))
+          cond (Fail_exn msg exn)))
       | INR (toks,rest) ->
         POSTv (\tokvs. SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_STR fd is rest (forwardFD fs fd k) *
-          &(LIST_TYPE MLSEXP_TOKEN_TYPE toks tokvs))))`,
+          cond (LIST_TYPE MLSEXP_TOKEN_TYPE toks tokvs))))`,
   CHEAT_TAC);;
 
 let inputSexp_spec = prove
@@ -244,12 +244,12 @@ let inputSexp_spec = prove
      (match mlsexp_parse s with INL (msg,rest) ->
         POSTe (\exn. SEP_EXISTS (\k.
           INSTREAM_STR fd is rest (forwardFD fs fd k) *
-          &(Fail_exn msg exn)))
+          cond (Fail_exn msg exn)))
       | INR (se,rest) ->
         POSTv (\sev. SEP_EXISTS (\k.
           STDIO (forwardFD fs fd k) *
           INSTREAM_STR fd is rest (forwardFD fs fd k) *
-          &(SEXP_TYPE se sev))))`,
+          cond (SEXP_TYPE se sev))))`,
   CHEAT_TAC);;
 
 (* and the interface *)

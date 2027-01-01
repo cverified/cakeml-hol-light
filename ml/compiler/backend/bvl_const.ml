@@ -212,8 +212,138 @@ let SmartOp2_def = new_definition
 (* NOTE: the space after case and pmatch is important *)
 (* HOL4 bvl_constScript.sml:196-198: ML code, not ported *)
 
-(* HOL4 bvl_constScript.sml:200-205: a theorem whose statement the port
-   cannot state yet: SmartOp2_pmatch *)
+let SmartOp2_pmatch = prove
+ (`(SmartOp2 (op,(x1:bvl_exp),(x2:bvl_exp)) =
+     let mk_add_const' = (\x1 c2.
+       if c2 = (&0) then x1
+       else bvl_Op (clos_IntOp clos_Add) [x1; bvl_Op (clos_IntOp (clos_Const
+         c2)) []]) in
+     let mk_add' = (\x1 x2.
+       let default = bvl_Op (clos_IntOp clos_Add) [x1; x2] in
+         match (dest_simple x2) with (SOME n2) -> (
+             match (case_op_const x1) with SOME (op,x11,n12) ->
+                 if op = clos_IntOp clos_Add then mk_add_const' x11 (n2 +
+                   n12)
+                 else if op = clos_IntOp clos_Sub then bvl_Op (clos_IntOp
+                   clos_Sub) [x11; bvl_Op (clos_IntOp (clos_Const (n2 + n12)))
+                   []]
+                 else default
+             | _ ->
+                 (match (dest_simple x1) with SOME n1 -> bvl_Op (clos_IntOp
+                   (clos_Const (n2 + n1))) []
+                 | _ -> mk_add_const' x1 n2))
+         | _ ->
+             (match (case_op_const x1,case_op_const x2) with (SOME
+               (op1,x11,n12),SOME (op2,x21,n22)) ->
+                 if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp clos_Add
+                   then
+                   mk_add_const' (bvl_Op (clos_IntOp clos_Add) [x11; x21])
+                     (n22 + n12)
+                 else if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp
+                   clos_Sub then
+                   bvl_Op (clos_IntOp clos_Sub) [bvl_Op (clos_IntOp
+                     clos_Sub) [x11; x21]; bvl_Op (clos_IntOp (clos_Const (n22
+                     + n12))) []]
+                 else if op1 = clos_IntOp clos_Sub /\ op2 = clos_IntOp
+                   clos_Add then
+                   mk_add_const' (bvl_Op (clos_IntOp clos_Sub) [x11; x21])
+                     (n22 + n12)
+                 else default
+             | _ -> default)) in
+     let mk_sub' = (\x1 x2.
+       let default = bvl_Op (clos_IntOp clos_Sub) [x1; x2] in
+         match (dest_simple x2) with (SOME n2) -> (
+             match (case_op_const x1) with SOME (op,x11,n12) ->
+                 if op = clos_IntOp clos_Add then bvl_Op (clos_IntOp
+                   clos_Sub) [x11; bvl_Op (clos_IntOp (clos_Const (n2 - n12)))
+                   []]
+                 else if op = clos_IntOp clos_Sub then mk_add_const' x11 (n2
+                   - n12)
+                 else default
+             | _ ->
+                 (match (dest_simple x1) with SOME n1 -> bvl_Op (clos_IntOp
+                   (clos_Const (n2 - n1))) []
+                 | _ -> default))
+         | _ ->
+             (match (case_op_const x1,case_op_const x2) with (SOME
+               (op1,x11,n12),SOME (op2,x21,n22)) ->
+                 if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp clos_Add
+                   then
+                   bvl_Op (clos_IntOp clos_Add) [bvl_Op (clos_IntOp
+                     clos_Sub) [x11; x21]; bvl_Op (clos_IntOp (clos_Const (n22
+                     - n12))) []]
+                 else if op1 = clos_IntOp clos_Add /\ op2 = clos_IntOp
+                   clos_Sub then
+                   bvl_Op (clos_IntOp clos_Sub) [bvl_Op (clos_IntOp
+                     clos_Add) [x11; x21]; bvl_Op (clos_IntOp (clos_Const (n22
+                     - n12))) []]
+                 else if op1 = clos_IntOp clos_Sub /\ op2 = clos_IntOp
+                   clos_Add then
+                   mk_add_const' (bvl_Op (clos_IntOp clos_Add) [x11; x21])
+                     (n22 - n12)
+                 else default
+             | _ -> default)) in
+     let mk_mul' = (\x1 x2.
+       let default = bvl_Op (clos_IntOp clos_Mult) [x1; x2] in
+         match (dest_simple x2) with (SOME n2) -> (
+             match (case_op_const x1) with SOME (op,x11,n12) ->
+                 if op = clos_IntOp clos_Mult then bvl_Op (clos_IntOp
+                   clos_Mult) [x11; bvl_Op (clos_IntOp (clos_Const (n2 * n12)))
+                   []]
+                 else default
+             | _ ->
+                 (match (dest_simple x1) with SOME n1 -> bvl_Op (clos_IntOp
+                   (clos_Const (n2 * n1))) []
+                 | _ ->
+                     if n2 = 1 then x1
+                     else if n2 = --1 then mk_sub' x1 (bvl_Op (clos_IntOp
+                       (clos_Const (&0))) [])
+                     else default))
+         | _ ->
+             (match (case_op_const x1,case_op_const x2) with (SOME
+               (op1,x11,n12),SOME (op2,x21,n22)) ->
+                 if op1 = clos_IntOp clos_Mult /\ op2 = clos_IntOp clos_Mult
+                   then
+                   bvl_Op (clos_IntOp clos_Mult) [bvl_Op (clos_IntOp
+                     (clos_Const (n22 * n12))) []; bvl_Op (clos_IntOp
+                     clos_Mult) [x11; x21]]
+                 else default
+             | _ -> default)) in
+     let default = bvl_Op op [x1; x2] in
+     if op = clos_IntOp clos_Add then
+       mk_add' x1 x2
+     else if op = clos_IntOp clos_Sub then
+       mk_sub' x1 x2
+     else if op = clos_IntOp clos_Mult then
+       mk_mul' x1 x2
+     else if MEM op [clos_IntOp clos_Div; clos_IntOp clos_Mod; clos_IntOp
+       clos_Less; clos_IntOp clos_LessEq; clos_IntOp clos_Greater; clos_IntOp
+       clos_GreaterEq] then
+       match (dest_simple x1,dest_simple x2) with (SOME x1,SOME (x2:int)) ->
+           (match op with clos_IntOp clos_Div -> if x1 = 0 then default else
+             bvl_Op (clos_IntOp (clos_Const (x2 / x1))) []
+            | clos_IntOp clos_Mod -> if x1 = 0 then default else bvl_Op
+              (clos_IntOp (clos_Const (x2 % x1))) []
+            | clos_IntOp clos_Less -> bvl_Bool (x2 < x1)
+            | clos_IntOp clos_LessEq -> bvl_Bool (x2 <= x1)
+            | clos_IntOp clos_Greater -> bvl_Bool (x2 > x1)
+            | clos_IntOp clos_GreaterEq -> bvl_Bool (x2 >= x1)
+            | _ -> default)
+       | _ -> default
+     else if op = clos_BlockOp clos_Equal then
+       match (dest_simple x1,dest_simple x2) with (SOME i,SOME j) ->
+         bvl_Bool (j = i)
+       | (SOME i,_) -> bvl_Op (clos_BlockOp (clos_EqualConst (clos_Int i)))
+         [x2]
+       | (_,SOME i) -> bvl_Op (clos_BlockOp (clos_EqualConst (clos_Int i)))
+         [x1]
+       | _ -> default
+     else if op = clos_MemOp clos_El then
+       match dest_simple x1 with SOME i -> if i < (&0) then default else
+         bvl_Op (clos_BlockOp (clos_ElemAt (num_of_int i))) [x2]
+       | _ -> default
+     else default)`,
+  CHEAT_TAC);;
 (* HOL4 bvl_constScript.sml:206: ML code, not ported *)
 
 

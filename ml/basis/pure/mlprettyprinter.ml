@@ -2,8 +2,7 @@
 (*  mlprettyprinter: ported from HOL4's
     basis/pure/mlprettyprinterScript.sml
     A definition theory, with 33 definitions, 2 datatypes and 4
-    theorems.  Needed by PrettyPrinterProg.ml, RatProg.ml,
-    addPrintVals.ml, camlPtreeConversion.ml and typeDecToPP.ml.  *)
+    theorems.  Needed by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*

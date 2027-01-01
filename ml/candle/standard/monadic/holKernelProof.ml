@@ -767,7 +767,7 @@ let inst_aux_thm = prove
       (match res with M_success t -> (INST_CORE env theta tm =
         holSyntaxLib_Result t)
       | M_failure (holKernel_Clash v) -> (INST_CORE env theta tm =
-        holKernel_Clash v)
+        holSyntaxLib_Clash v)
       | _ -> F)`,
   CHEAT_TAC);;
 

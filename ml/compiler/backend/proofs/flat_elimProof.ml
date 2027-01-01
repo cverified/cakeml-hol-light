@@ -327,7 +327,7 @@ let flat_state_rel_def = new_definition
        s) (flatSem_state_globals t) /\
      sptree_domain (find_refs_globals (flatSem_state_refs s)) SUBSET
        sptree_domain reachable /\
-     ALL (ALL ((~) o v_has_Eval) o flatProps_store_v_vs)
+     ALL (ALL ((~) o v_has_Eval) o semanticPrimitivesProps_store_v_vs)
        (flatSem_state_refs s)`;;
 
 let flat_state_rel_trans = prove
@@ -487,15 +487,15 @@ let pmatch_not_has_Eval = prove
  (`(
    !(s:('c,'ffi)flatSem_state) p v bindings env.
    flatSem_pmatch s p v bindings = Match env /\ ~(v_has_Eval v) /\
-   ALL (ALL ((~) o v_has_Eval) o flatProps_store_v_vs) (flatSem_state_refs
-     s) /\
+   ALL (ALL ((~) o v_has_Eval) o semanticPrimitivesProps_store_v_vs)
+     (flatSem_state_refs s) /\
    ALL ((~) o v_has_Eval o SND) bindings ==>
    ALL ((~) o v_has_Eval o SND) env) /\ (
    !(s:('c,'ffi)flatSem_state) ps vs bindings env.
    flatSem_pmatch_list s ps vs bindings = Match env /\
    ALL ((~) o v_has_Eval) vs /\
-   ALL (ALL ((~) o v_has_Eval) o flatProps_store_v_vs) (flatSem_state_refs
-     s) /\
+   ALL (ALL ((~) o v_has_Eval) o semanticPrimitivesProps_store_v_vs)
+     (flatSem_state_refs s) /\
    ALL ((~) o v_has_Eval o SND) bindings ==>
    ALL ((~) o v_has_Eval o SND) env)`,
   CHEAT_TAC);;

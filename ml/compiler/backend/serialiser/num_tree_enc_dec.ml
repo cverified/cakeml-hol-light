@@ -100,8 +100,10 @@ let num_tree_enc_dec_nth_def,num_tree_enc_dec_nth_ind = define_guess
     num_tree_enc_dec_nth (n - 1) xs)`;;
 add_simp num_tree_enc_dec_nth_def;;
 
-(* HOL4 num_tree_enc_decScript.sml:116-120: a theorem whose statement the
-   port cannot state yet: MEM_num_tree_size *)
+make_size "num_tree";;
+let MEM_num_tree_size = prove
+ (`!xs x. MEM x xs ==> num_tree_size x <= list_size num_tree_size xs`,
+  CHEAT_TAC);;
 
 (* num *)
 
@@ -294,10 +296,10 @@ let option_dec'_cong = prove
    recursive call at [nth 0 (list_dec' I t)], one level deeper than the plain
    [nth] the list case produces. *)
 
-(* HOL4 num_tree_enc_decScript.sml:349-353: a theorem whose statement the
-   port cannot state yet: num_tree1_size_eq *)
+let num_tree1_size_eq = prove
+ (`!l. list_size num_tree_size l = list_size num_tree_size l`,
+  CHEAT_TAC);;
 
-make_size "num_tree";;
 let num_tree_size_nth = prove
  (`!xs i. num_tree_size (num_tree_enc_dec_nth i xs) <= list_size
   num_tree_size xs + 1`,

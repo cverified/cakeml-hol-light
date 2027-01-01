@@ -1437,8 +1437,8 @@ let compile_get_code_labels = prove
      bvl_num_stubs + start' * bvl_to_bvi_namespaces) INSERT (
      set_of_list (MAP FST code) UNION
      IMAGE (\k. bvl_num_stubs + (k * bvl_to_bvi_namespaces))
-       (UNIONS (set_of_list (MAP (bvlProps_get_code_labels o SND o SND) prog)))
-         UNION
+       (UNIONS (set_of_list (MAP (bvlProps_get_code_labels o SND o SND)
+         prog))) UNION
      {bvl_num_stubs + 2 + k * bvl_to_bvi_namespaces | k | bvl_num_stubs + 2
        + k * bvl_to_bvi_namespaces < n2} UNION
      {bvl_num_stubs + 3 + k * bvl_to_bvi_namespaces | k | bvl_num_stubs +

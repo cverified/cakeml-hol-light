@@ -25,7 +25,7 @@ let _ = cake_theory "RuntimeProg"
 (* HOL4 RuntimeProgScript.sml:13: ML code, not ported *)
 
 let fullGC_def = new_definition
-  `fullGC (u:1) = force_unit_type u (force_gc_to_run 0 0)`;;
+  `fullGC (u:1) = force_unit_type u (force_gc_to_run (&0) (&0))`;;
 
 (* HOL4 RuntimeProgScript.sml:19-20: ML code, not ported *)
 

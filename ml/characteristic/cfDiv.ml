@@ -21,6 +21,7 @@ needs "characteristic/cfStore.ml";;
 needs "lib/balanced_map.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/set_sep.ml";;
+needs "lib/sptree.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/semanticPrimitives.ml";;
@@ -233,13 +234,11 @@ let mk_single_app_def,mk_single_app_ind = define_guess_clauses
 
 let mk_stepfun_closure_def = new_definition
   `mk_stepfun_closure env fname farg fbody =
-     match  with
-        ->
        OPTION_BIND (mk_single_app (SOME fname) T fbody) (\gbody.
         SOME (let benv = semanticPrimitives_build_rec_env
           [(fname,farg,fbody)] env (sem_env_v env) in
-          semanticPrimitives_Closure (sem_env_v_fupd (K benv) env) farg gbody))
-     |  -> NONE`;;
+          semanticPrimitives_Closure (sem_env_v_fupd (K benv) env) farg
+          gbody))`;;
 
 let mk_tailrec_closure_def = new_definition
   `mk_tailrec_closure x1 =
@@ -250,7 +249,17 @@ let mk_tailrec_closure_def = new_definition
                (nsBind fname gclosure (sem_env_v env))) env) farg
              (ast_App ast_Opapp
                   [ast_App ast_Opapp
-                     [ast_Letrec tailrec_clos (ast_Var (Short (implode
+                     [ast_Letrec ([((implode "tailrec"),(implode
+                       "f"),ast_Fun (implode "x") (ast_Let (SOME (implode
+                       " v0")) (ast_App ast_Opapp [ast_Var (Short (implode
+                       "f")); ast_Var (Short (implode "x"))]) (ast_Mat (ast_Var
+                       (Short (implode " v0"))) [(ast_Pcon (SOME (Short
+                       (implode "Inl"))) [ast_Pvar (implode "x")],ast_App
+                       ast_Opapp [ast_App ast_Opapp [ast_Var (Short (implode
+                       "tailrec")); ast_Var (Short (implode "f"))]; ast_Var
+                       (Short (implode "x"))]); (ast_Pcon (SOME (Short (implode
+                       "Inr"))) [ast_Pvar (implode "y")],ast_Var (Short
+                       (implode "y")))])))]) (ast_Var (Short (implode
                        "tailrec")));
                       ast_Var (Short fname)];
                    ast_Var (Short farg)])))
@@ -483,11 +492,111 @@ let mk_single_app_evaluate_single = prove
               ==> partially_evaluates_to fv' env st [(e',e)]`,
   CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:969-1123: a theorem whose statement the port cannot
-   state yet: evaluate_tailrec_ind_lemma *)
+(* [local] *)
+let evaluate_tailrec_ind_lemma = prove
+ (`!ck fbody gbody env env' (st:'ffi semanticPrimitives_state) farg x v fname
+  st' res.
+    mk_single_app (SOME fname) T fbody = SOME gbody /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inr"))) 1 /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inr"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inr") 4))
+           [v])) /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inl"))) 1 /\ ~(res =
+      Rerr (Rabort (Rtimeout_error))) /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inl"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inl") 4))
+           [v])) /\ ~(fname = farg) /\
+    evaluate_ck ck (st:'ffi semanticPrimitives_state)
+      (sem_env_v_fupd (K
+         (nsBind (implode "x") v
+           (nsBind (implode "f")
+              (semanticPrimitives_Closure
+                 (sem_env_v_fupd (K
+                    (nsBind fname (semanticPrimitives_Recclosure env
+                      [(fname,farg,fbody)] fname) (sem_env_v
+                      env))) env) farg gbody)
+              (semanticPrimitives_build_rec_env
+                 ([((implode "tailrec"),(implode "f"),ast_Fun (implode "x")
+                   (ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var
+                   (Short (implode "f")); ast_Var (Short (implode "x"))])
+                   (ast_Mat (ast_Var (Short (implode " v0"))) [(ast_Pcon (SOME
+                   (Short (implode "Inl"))) [ast_Pvar (implode "x")],ast_App
+                   ast_Opapp [ast_App ast_Opapp [ast_Var (Short (implode
+                   "tailrec")); ast_Var (Short (implode "f"))]; ast_Var (Short
+                   (implode "x"))]); (ast_Pcon (SOME (Short (implode "Inr")))
+                   [ast_Pvar (implode "y")],ast_Var (Short (implode
+                   "y")))])))])
+                 (sem_env_v_fupd (K
+                    (nsBind farg x
+                      (nsBind fname
+                         (semanticPrimitives_Closure
+                            (sem_env_v_fupd (K
+                              (nsBind fname
+                              (semanticPrimitives_Recclosure env
+                                [(fname,farg,fbody)] fname) (sem_env_v
+                              env))) env) farg gbody) (sem_env_v env))))
+                                env)
+                 env')))) env)
+      [((ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var (Short
+        (implode "f")); ast_Var (Short (implode "x"))]) (ast_Mat (ast_Var
+        (Short (implode " v0"))) [(ast_Pcon (SOME (Short (implode "Inl")))
+        [ast_Pvar (implode "x")],ast_App ast_Opapp [ast_App ast_Opapp [ast_Var
+        (Short (implode "tailrec")); ast_Var (Short (implode "f"))]; ast_Var
+        (Short (implode "x"))]); (ast_Pcon (SOME (Short (implode "Inr")))
+        [ast_Pvar (implode "y")],ast_Var (Short (implode "y")))])))] =
+        (st',res) ==>
+    (?ck'.
+        evaluate_ck ck (st:'ffi semanticPrimitives_state)
+          (sem_env_v_fupd (K (nsBind farg v
+            (semanticPrimitives_build_rec_env [(fname,farg,fbody)] env
+            (sem_env_v env)))) env)
+          [fbody] = (semanticPrimitives_state_clock_fupd (K ck') st',res))`,
+  CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:1125-1176: a theorem whose statement the port cannot
-   state yet: evaluate_tailrec_lemma *)
+(* [local] *)
+let evaluate_tailrec_lemma = prove
+ (`!ck fbody gbody env (st:'ffi semanticPrimitives_state) farg x fname st' res.
+    mk_single_app (SOME fname) T fbody = SOME gbody /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inr"))) 1 /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inr"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inr") 4))
+           [v])) /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inl"))) 1 /\ ~(res =
+      Rerr (Rabort (Rtimeout_error))) /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inl"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inl") 4))
+           [v])) /\ ~(fname = farg) /\
+    evaluate_ck ck (st:'ffi semanticPrimitives_state)
+       (sem_env_v_fupd (K
+               (nsBind farg x
+                 (nsBind fname
+                    (semanticPrimitives_Closure
+                       (sem_env_v_fupd (K (semanticPrimitives_build_rec_env
+                         [(fname,farg,fbody)] env (sem_env_v env))) env)
+                       farg gbody) (sem_env_v env)))) env)
+     [ast_App ast_Opapp
+         [ast_App ast_Opapp
+            [ast_Letrec ([((implode "tailrec"),(implode "f"),ast_Fun
+              (implode "x") (ast_Let (SOME (implode " v0")) (ast_App ast_Opapp
+              [ast_Var (Short (implode "f")); ast_Var (Short (implode "x"))])
+              (ast_Mat (ast_Var (Short (implode " v0"))) [(ast_Pcon (SOME
+              (Short (implode "Inl"))) [ast_Pvar (implode "x")],ast_App
+              ast_Opapp [ast_App ast_Opapp [ast_Var (Short (implode
+              "tailrec")); ast_Var (Short (implode "f"))]; ast_Var (Short
+              (implode "x"))]); (ast_Pcon (SOME (Short (implode "Inr")))
+              [ast_Pvar (implode "y")],ast_Var (Short (implode "y")))])))])
+              (ast_Var (Short (implode "tailrec")));
+             ast_Var (Short fname)]; ast_Var (Short farg)]] = (st',res) ==>
+     (?ck'. evaluate_ck ck (st:'ffi semanticPrimitives_state)
+          (sem_env_v_fupd (K (nsBind farg x
+            (semanticPrimitives_build_rec_env [(fname,farg,fbody)] env
+            (sem_env_v env)))) env)
+          [fbody] = (semanticPrimitives_state_clock_fupd (K ck') st',res))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let mk_single_app_unroll_lemma = prove
@@ -528,14 +637,190 @@ let mk_single_app_unroll_lemma = prove
              [fbody]`,
   CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:1226-1393: a theorem whose statement the port cannot
-   state yet: evaluate_tailrec_diverge_lemma *)
+(* [local] *)
+let evaluate_tailrec_diverge_lemma = prove
+ (`!ck fbody gbody env env' (st:'ffi semanticPrimitives_state) farg x v fname.
+    mk_single_app (SOME fname) T fbody = SOME gbody /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inr"))) 1 /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inr"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inr") 4))
+           [v])) /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inl"))) 1 /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inl"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inl") 4))
+           [v])) /\ ~(fname = farg) /\
+    (!ck. ?st'. evaluate_ck ck (st:'ffi semanticPrimitives_state)
+      (sem_env_v_fupd (K
+         (nsBind (implode "x") v
+           (nsBind (implode "f")
+              (semanticPrimitives_Closure
+                 (sem_env_v_fupd (K
+                    (nsBind fname (semanticPrimitives_Recclosure env
+                      [(fname,farg,fbody)] fname) (sem_env_v
+                      env))) env) farg gbody)
+              (semanticPrimitives_build_rec_env
+                 ([((implode "tailrec"),(implode "f"),ast_Fun (implode "x")
+                   (ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var
+                   (Short (implode "f")); ast_Var (Short (implode "x"))])
+                   (ast_Mat (ast_Var (Short (implode " v0"))) [(ast_Pcon (SOME
+                   (Short (implode "Inl"))) [ast_Pvar (implode "x")],ast_App
+                   ast_Opapp [ast_App ast_Opapp [ast_Var (Short (implode
+                   "tailrec")); ast_Var (Short (implode "f"))]; ast_Var (Short
+                   (implode "x"))]); (ast_Pcon (SOME (Short (implode "Inr")))
+                   [ast_Pvar (implode "y")],ast_Var (Short (implode
+                   "y")))])))])
+                 (sem_env_v_fupd (K
+                    (nsBind farg x
+                      (nsBind fname
+                         (semanticPrimitives_Closure
+                            (sem_env_v_fupd (K
+                              (nsBind fname
+                              (semanticPrimitives_Recclosure env
+                                [(fname,farg,fbody)] fname) (sem_env_v
+                              env))) env) farg gbody) (sem_env_v env))))
+                                env)
+                 env')))) env)
+      [((ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var (Short
+        (implode "f")); ast_Var (Short (implode "x"))]) (ast_Mat (ast_Var
+        (Short (implode " v0"))) [(ast_Pcon (SOME (Short (implode "Inl")))
+        [ast_Pvar (implode "x")],ast_App ast_Opapp [ast_App ast_Opapp [ast_Var
+        (Short (implode "tailrec")); ast_Var (Short (implode "f"))]; ast_Var
+        (Short (implode "x"))]); (ast_Pcon (SOME (Short (implode "Inr")))
+        [ast_Pvar (implode "y")],ast_Var (Short (implode "y")))])))] =
+        (st',Rerr (Rabort (Rtimeout_error)))) ==>
+    (?st'.
+        evaluate_ck ck (st:'ffi semanticPrimitives_state)
+          (sem_env_v_fupd (K (nsBind farg v
+            (semanticPrimitives_build_rec_env [(fname,farg,fbody)] env
+            (sem_env_v env)))) env)
+          [fbody] = (st',Rerr (Rabort (Rtimeout_error))))`,
+  CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:1395-1535: a theorem whose statement the port cannot
-   state yet: evaluate_tailrec_div_ind_lemma *)
+(* [local] *)
+let evaluate_tailrec_div_ind_lemma = prove
+ (`!ck fbody gbody env env' (st:'ffi semanticPrimitives_state) farg x v fname
+  st' res.
+    mk_single_app (SOME fname) T fbody = SOME gbody /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inr"))) 1 /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inr"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inr") 4))
+           [v])) /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inl"))) 1 /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inl"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inl") 4))
+           [v])) /\ ~(fname = farg) /\
+    ck > 0 /\
+    evaluate_ck ck (st:'ffi semanticPrimitives_state)
+      (sem_env_v_fupd (K
+         (nsBind (implode "x") v
+           (nsBind (implode "f")
+              (semanticPrimitives_Closure
+                 (sem_env_v_fupd (K
+                    (nsBind fname (semanticPrimitives_Recclosure env
+                      [(fname,farg,fbody)] fname) (sem_env_v
+                      env))) env) farg gbody)
+              (semanticPrimitives_build_rec_env
+                 ([((implode "tailrec"),(implode "f"),ast_Fun (implode "x")
+                   (ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var
+                   (Short (implode "f")); ast_Var (Short (implode "x"))])
+                   (ast_Mat (ast_Var (Short (implode " v0"))) [(ast_Pcon (SOME
+                   (Short (implode "Inl"))) [ast_Pvar (implode "x")],ast_App
+                   ast_Opapp [ast_App ast_Opapp [ast_Var (Short (implode
+                   "tailrec")); ast_Var (Short (implode "f"))]; ast_Var (Short
+                   (implode "x"))]); (ast_Pcon (SOME (Short (implode "Inr")))
+                   [ast_Pvar (implode "y")],ast_Var (Short (implode
+                   "y")))])))])
+                 (sem_env_v_fupd (K
+                    (nsBind farg x
+                      (nsBind fname
+                         (semanticPrimitives_Closure
+                            (sem_env_v_fupd (K
+                              (nsBind fname
+                              (semanticPrimitives_Recclosure env
+                                [(fname,farg,fbody)] fname) (sem_env_v
+                              env))) env) farg gbody) (sem_env_v env))))
+                                env)
+                 env')))) env)
+      [((ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var (Short
+        (implode "f")); ast_Var (Short (implode "x"))]) (ast_Mat (ast_Var
+        (Short (implode " v0"))) [(ast_Pcon (SOME (Short (implode "Inl")))
+        [ast_Pvar (implode "x")],ast_App ast_Opapp [ast_App ast_Opapp [ast_Var
+        (Short (implode "tailrec")); ast_Var (Short (implode "f"))]; ast_Var
+        (Short (implode "x"))]); (ast_Pcon (SOME (Short (implode "Inr")))
+        [ast_Pvar (implode "y")],ast_Var (Short (implode "y")))])))] =
+        (st',Rerr (Rabort (Rtimeout_error))) ==>
+    (?ck'.
+        evaluate_ck ck' (st:'ffi semanticPrimitives_state)
+          (sem_env_v_fupd (K (nsBind farg v
+            (semanticPrimitives_build_rec_env [(fname,farg,fbody)] env
+            (sem_env_v env)))) env)
+          [fbody] = (st',Rerr (Rabort (Rtimeout_error))))`,
+  CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:1537-1644: a theorem whose statement the port cannot
-   state yet: evaluate_tailrec_div_ind_lemma2 *)
+(* [local] *)
+let evaluate_tailrec_div_ind_lemma2 = prove
+ (`!ck fbody gbody env env' (st:'ffi semanticPrimitives_state) farg x v fname
+  st' res.
+    mk_single_app (SOME fname) T fbody = SOME gbody /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inr"))) 1 /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inr"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inr") 4))
+           [v])) /\
+    do_con_check (sem_env_c env) (SOME (Short (implode "Inl"))) 1 /\
+    (!v.
+         build_conv (sem_env_c env) (SOME (Short (implode "Inl"))) [v] =
+         SOME (semanticPrimitives_Conv (SOME (TypeStamp (implode "Inl") 4))
+           [v])) /\ ~(fname = farg) /\
+    evaluate_ck ck (st:'ffi semanticPrimitives_state)
+          (sem_env_v_fupd (K (nsBind farg v
+            (semanticPrimitives_build_rec_env [(fname,farg,fbody)] env
+            (sem_env_v env)))) env)
+          [fbody] = (st',Rerr (Rabort (Rtimeout_error))) ==>
+    (?ck. evaluate_ck ck (st:'ffi semanticPrimitives_state)
+      (sem_env_v_fupd (K
+         (nsBind (implode "x") v
+           (nsBind (implode "f")
+              (semanticPrimitives_Closure
+                 (sem_env_v_fupd (K
+                    (nsBind fname (semanticPrimitives_Recclosure env
+                      [(fname,farg,fbody)] fname) (sem_env_v
+                      env))) env) farg gbody)
+              (semanticPrimitives_build_rec_env
+                 ([((implode "tailrec"),(implode "f"),ast_Fun (implode "x")
+                   (ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var
+                   (Short (implode "f")); ast_Var (Short (implode "x"))])
+                   (ast_Mat (ast_Var (Short (implode " v0"))) [(ast_Pcon (SOME
+                   (Short (implode "Inl"))) [ast_Pvar (implode "x")],ast_App
+                   ast_Opapp [ast_App ast_Opapp [ast_Var (Short (implode
+                   "tailrec")); ast_Var (Short (implode "f"))]; ast_Var (Short
+                   (implode "x"))]); (ast_Pcon (SOME (Short (implode "Inr")))
+                   [ast_Pvar (implode "y")],ast_Var (Short (implode
+                   "y")))])))])
+                 (sem_env_v_fupd (K
+                    (nsBind farg x
+                      (nsBind fname
+                         (semanticPrimitives_Closure
+                            (sem_env_v_fupd (K
+                              (nsBind fname
+                              (semanticPrimitives_Recclosure env
+                                [(fname,farg,fbody)] fname) (sem_env_v
+                              env))) env) farg gbody) (sem_env_v env))))
+                                env)
+                 env')))) env)
+      [((ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var (Short
+        (implode "f")); ast_Var (Short (implode "x"))]) (ast_Mat (ast_Var
+        (Short (implode " v0"))) [(ast_Pcon (SOME (Short (implode "Inl")))
+        [ast_Pvar (implode "x")],ast_App ast_Opapp [ast_App ast_Opapp
+        [ast_Var (Short (implode "tailrec")); ast_Var (Short (implode "f"))];
+        ast_Var (Short (implode "x"))]); (ast_Pcon (SOME (Short (implode
+        "Inr"))) [ast_Pvar (implode "y")],ast_Var (Short (implode "y")))])))]
+        = (st',Rerr (Rabort (Rtimeout_error))))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let lprefix_mono_lprefix = prove
@@ -591,8 +876,15 @@ let mk_tailrec_closure_sound = prove
   CHEAT_TAC);;
 
 let some_tailrec_clos_def = new_definition
-  `some_tailrec_clos env = semanticPrimitives_Recclosure env tailrec_clos
-  (implode "tailrec")`;;
+  `some_tailrec_clos env = semanticPrimitives_Recclosure env ([((implode
+  "tailrec"),(implode "f"),ast_Fun (implode "x") (ast_Let (SOME (implode
+  " v0")) (ast_App ast_Opapp [ast_Var (Short (implode "f")); ast_Var (Short
+  (implode "x"))]) (ast_Mat (ast_Var (Short (implode " v0"))) [(ast_Pcon
+  (SOME (Short (implode "Inl"))) [ast_Pvar (implode "x")],ast_App ast_Opapp
+  [ast_App ast_Opapp [ast_Var (Short (implode "tailrec")); ast_Var (Short
+  (implode "f"))]; ast_Var (Short (implode "x"))]); (ast_Pcon (SOME (Short
+  (implode "Inr"))) [ast_Pvar (implode "y")],ast_Var (Short (implode
+  "y")))])))]) (implode "tailrec")`;;
 
 let POSTv_eq = prove
  (`POSTv Q r h <=> (?v. r = cfHeapsBase_Val v /\ Q v h)`,
@@ -657,10 +949,10 @@ let tailrec_POSTd = prove
           /\
         (!i.
            (app p fv' [vs i] (Hs i)
-              (POSTv (\v'. &(v' = semanticPrimitives_Conv (SOME inl) [vs
+              (POSTv (\v'. cond (v' = semanticPrimitives_Conv (SOME inl) [vs
                 (SUC i)]) *
                          Hs (SUC i))))) /\
-        lprefix_lub (IMAGE (sptree_fromList o events) UNIV) io /\
+        lprefix_lub (IMAGE (fromList o events) UNIV) io /\
         Q io) ==>
      app p (some_tailrec_clos env) [fv'; xv] H (POSTd Q)`,
   CHEAT_TAC);;
@@ -887,8 +1179,13 @@ let make_repeat_closure_def = new_definition
                (nsBind fname gclosure (sem_env_v env))) env) farg
              (ast_App ast_Opapp
                   [ast_App ast_Opapp
-                     [ast_Letrec repeat_clos (ast_Var (Short (implode
-                       "repeat")));
+                     [ast_Letrec ([((implode "repeat"),(implode "f"),ast_Fun
+                       (implode "x") (ast_Let (SOME (implode " v0")) (ast_App
+                       ast_Opapp [ast_Var (Short (implode "f")); ast_Var (Short
+                       (implode "x"))]) (ast_App ast_Opapp [ast_App ast_Opapp
+                       [ast_Var (Short (implode "repeat")); ast_Var (Short
+                       (implode "f"))]; ast_Var (Short (implode " v0"))])))])
+                       (ast_Var (Short (implode "repeat")));
                       ast_Var (Short fname)];
                    ast_Var (Short farg)])))
      | _ -> NONE`;;
@@ -1036,14 +1333,140 @@ let make_single_app_unroll_lemma = prove
              [fbody]`,
   CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:3005-3151: a theorem whose statement the port cannot
-   state yet: evaluate_repeat_diverge_lemma *)
+(* [local] *)
+let evaluate_repeat_diverge_lemma = prove
+ (`!ck fbody gbody env env' (st:'ffi semanticPrimitives_state) farg x v fname.
+    make_single_app (SOME fname) T fbody = SOME gbody /\ ~(fname = farg) /\
+    (!ck. ?st'. evaluate_ck ck (st:'ffi semanticPrimitives_state)
+      (sem_env_v_fupd (K
+         (nsBind (implode "x") v
+           (nsBind (implode "f")
+              (semanticPrimitives_Closure
+                 (sem_env_v_fupd (K
+                    (nsBind fname (semanticPrimitives_Recclosure env
+                      [(fname,farg,fbody)] fname) (sem_env_v
+                      env))) env) farg gbody)
+              (semanticPrimitives_build_rec_env
+                 ([((implode "repeat"),(implode "f"),ast_Fun (implode "x")
+                   (ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var
+                   (Short (implode "f")); ast_Var (Short (implode "x"))])
+                   (ast_App ast_Opapp [ast_App ast_Opapp [ast_Var (Short
+                   (implode "repeat")); ast_Var (Short (implode "f"))]; ast_Var
+                   (Short (implode " v0"))])))])
+                 (sem_env_v_fupd (K
+                    (nsBind farg x
+                      (nsBind fname
+                         (semanticPrimitives_Closure
+                            (sem_env_v_fupd (K
+                              (nsBind fname
+                              (semanticPrimitives_Recclosure env
+                                [(fname,farg,fbody)] fname) (sem_env_v
+                              env))) env) farg gbody) (sem_env_v env))))
+                                env)
+                 env')))) env)
+      [((ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var (Short
+        (implode "f")); ast_Var (Short (implode "x"))]) (ast_App ast_Opapp
+        [ast_App ast_Opapp [ast_Var (Short (implode "repeat")); ast_Var (Short
+        (implode "f"))]; ast_Var (Short (implode " v0"))])))] = (st',Rerr
+        (Rabort Rtimeout_error))) ==>
+    (?st' res2.
+        evaluate_ck ck (st:'ffi semanticPrimitives_state)
+          (sem_env_v_fupd (K (nsBind farg v
+            (semanticPrimitives_build_rec_env [(fname,farg,fbody)] env
+            (sem_env_v env)))) env)
+          [fbody] = (st',Rerr (Rabort Rtimeout_error)))`,
+  CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:3153-3264: a theorem whose statement the port cannot
-   state yet: evaluate_repeat_div_ind_lemma *)
+(* [local] *)
+let evaluate_repeat_div_ind_lemma = prove
+ (`!ck fbody gbody env env' (st:'ffi semanticPrimitives_state) farg x v fname
+  st' res.
+    make_single_app (SOME fname) T fbody = SOME gbody /\ ~(fname = farg) /\
+    ck > 0 /\
+    evaluate_ck ck (st:'ffi semanticPrimitives_state)
+      (sem_env_v_fupd (K
+         (nsBind (implode "x") v
+           (nsBind (implode "f")
+              (semanticPrimitives_Closure
+                 (sem_env_v_fupd (K
+                    (nsBind fname (semanticPrimitives_Recclosure env
+                      [(fname,farg,fbody)] fname) (sem_env_v
+                      env))) env) farg gbody)
+              (semanticPrimitives_build_rec_env
+                 ([((implode "repeat"),(implode "f"),ast_Fun (implode "x")
+                   (ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var
+                   (Short (implode "f")); ast_Var (Short (implode "x"))])
+                   (ast_App ast_Opapp [ast_App ast_Opapp [ast_Var (Short
+                   (implode "repeat")); ast_Var (Short (implode "f"))]; ast_Var
+                   (Short (implode " v0"))])))])
+                 (sem_env_v_fupd (K
+                    (nsBind farg x
+                      (nsBind fname
+                         (semanticPrimitives_Closure
+                            (sem_env_v_fupd (K
+                              (nsBind fname
+                              (semanticPrimitives_Recclosure env
+                                [(fname,farg,fbody)] fname) (sem_env_v
+                              env))) env) farg gbody) (sem_env_v env))))
+                                env)
+                 env')))) env)
+      [((ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var (Short
+        (implode "f")); ast_Var (Short (implode "x"))]) (ast_App ast_Opapp
+        [ast_App ast_Opapp [ast_Var (Short (implode "repeat")); ast_Var (Short
+        (implode "f"))]; ast_Var (Short (implode " v0"))])))] = (st',Rerr
+        (Rabort (Rtimeout_error))) ==>
+    (?ck'.
+        evaluate_ck ck' (st:'ffi semanticPrimitives_state)
+          (sem_env_v_fupd (K (nsBind farg v
+            (semanticPrimitives_build_rec_env [(fname,farg,fbody)] env
+            (sem_env_v env)))) env)
+          [fbody] = (st',Rerr (Rabort Rtimeout_error)))`,
+  CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:3266-3354: a theorem whose statement the port cannot
-   state yet: evaluate_repeat_div_ind_lemma2 *)
+(* [local] *)
+let evaluate_repeat_div_ind_lemma2 = prove
+ (`!ck fbody gbody env env' (st:'ffi semanticPrimitives_state) farg x v fname
+  st' res.
+    make_single_app (SOME fname) T fbody = SOME gbody /\ ~(fname = farg) /\
+    evaluate_ck ck (st:'ffi semanticPrimitives_state)
+          (sem_env_v_fupd (K (nsBind farg v
+            (semanticPrimitives_build_rec_env [(fname,farg,fbody)] env
+            (sem_env_v env)))) env)
+          [fbody] = (st',Rerr (Rabort (Rtimeout_error))) ==>
+    (?ck res2. evaluate_ck ck (st:'ffi semanticPrimitives_state)
+      (sem_env_v_fupd (K
+         (nsBind (implode "x") v
+           (nsBind (implode "f")
+              (semanticPrimitives_Closure
+                 (sem_env_v_fupd (K
+                    (nsBind fname (semanticPrimitives_Recclosure env
+                      [(fname,farg,fbody)] fname) (sem_env_v
+                      env))) env) farg gbody)
+              (semanticPrimitives_build_rec_env
+                 ([((implode "repeat"),(implode "f"),ast_Fun (implode "x")
+                   (ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var
+                   (Short (implode "f")); ast_Var (Short (implode "x"))])
+                   (ast_App ast_Opapp [ast_App ast_Opapp [ast_Var (Short
+                   (implode "repeat")); ast_Var (Short (implode "f"))]; ast_Var
+                   (Short (implode " v0"))])))])
+                 (sem_env_v_fupd (K
+                    (nsBind farg x
+                      (nsBind fname
+                         (semanticPrimitives_Closure
+                            (sem_env_v_fupd (K
+                              (nsBind fname
+                              (semanticPrimitives_Recclosure env
+                                [(fname,farg,fbody)] fname) (sem_env_v
+                              env))) env) farg gbody) (sem_env_v env))))
+                                env)
+                 env')))) env)
+      [((ast_Let (SOME (implode " v0")) (ast_App ast_Opapp [ast_Var (Short
+        (implode "f")); ast_Var (Short (implode "x"))]) (ast_App ast_Opapp
+        [ast_App ast_Opapp [ast_Var (Short (implode "repeat")); ast_Var (Short
+        (implode "f"))]; ast_Var (Short (implode " v0"))])))] = (st',Rerr
+        (Rabort res2)) /\
+      (~(res2 = Rtimeout_error) ==> res2 = Rtype_error))`,
+  CHEAT_TAC);;
 
 let make_repeat_closure_sound_basic = prove
  (`!fv' env.
@@ -1066,8 +1489,12 @@ let make_repeat_closure_sound = prove
   CHEAT_TAC);;
 
 let some_repeat_clos_def = new_definition
-  `some_repeat_clos env = semanticPrimitives_Recclosure env repeat_clos
-  (implode "repeat")`;;
+  `some_repeat_clos env = semanticPrimitives_Recclosure env ([((implode
+  "repeat"),(implode "f"),ast_Fun (implode "x") (ast_Let (SOME (implode
+  " v0")) (ast_App ast_Opapp [ast_Var (Short (implode "f")); ast_Var (Short
+  (implode "x"))]) (ast_App ast_Opapp [ast_App ast_Opapp [ast_Var (Short
+  (implode "repeat")); ast_Var (Short (implode "f"))]; ast_Var (Short
+  (implode " v0"))])))]) (implode "repeat")`;;
 
 (* HOL4 cfDivScript.sml:3478-3481: ML code, not ported *)
 
@@ -1081,9 +1508,9 @@ let repeat_POSTd0 = prove
           /\
         (!i.
            (app p fv' [vs i] (Hs i)
-                            (POSTv (\v'. &(v' = vs (SUC i)) * Hs (SUC i)))))
-                              /\
-        lprefix_lub (IMAGE (sptree_fromList o events) UNIV) io /\
+                            (POSTv (\v'. cond (v' = vs (SUC i)) * Hs (SUC
+                              i))))) /\
+        lprefix_lub (IMAGE (fromList o events) UNIV) io /\
         Q io) ==>
      app p (some_repeat_clos env) [fv'; xv] H (POSTd Q)`,
   CHEAT_TAC);;
@@ -1135,9 +1562,9 @@ let repeat_POSTd_one_FFI_part = prove
           (events i))) /\
         (!i xv. vs i xv ==>
            (app p fv' [xv] (Hs i)
-                            (POSTv (\v'. &(vs (SUC i) v') * Hs (SUC i)))))
-                              /\
-        lprefix_lub (IMAGE (sptree_fromList o events) UNIV) io /\
+                            (POSTv (\v'. cond (vs (SUC i) v') * Hs (SUC
+                              i))))) /\
+        lprefix_lub (IMAGE (fromList o events) UNIV) io /\
         Q io) ==>
      app p (some_repeat_clos env) [fv'; xv] H (POSTd Q)`,
   CHEAT_TAC);;
@@ -1183,9 +1610,9 @@ let repeat_POSTd = prove
           /\
         (!i.
            (app p fv' [vs i] (Hs i)
-                            (POSTv (\v'. &(v' = vs (SUC i)) * Hs (SUC i)))))
-                              /\
-        lprefix_lub (IMAGE (sptree_fromList o events) UNIV) io /\
+                            (POSTv (\v'. cond (v' = vs (SUC i)) * Hs (SUC
+                              i))))) /\
+        lprefix_lub (IMAGE (fromList o events) UNIV) io /\
         Q io) ==>
      app p repeat_v [fv'; xv] H (POSTd Q)`,
   CHEAT_TAC);;
@@ -1196,8 +1623,8 @@ let repeat_POSTe = prove
      (?Hs vs j.
          vs 0 = xv /\ SEP_IMP H (Hs 0) /\
          (!i. i < j ==>
-           app p fv' [vs i] (Hs i) (POSTv (\v. &(v = vs (SUC i)) * Hs (SUC
-             i)))) /\
+           app p fv' [vs i] (Hs i) (POSTv (\v. cond (v = vs (SUC i)) * Hs
+             (SUC i)))) /\
          app p fv' [vs j] (Hs j) (POSTe Q)) ==>
            app p repeat_v [fv'; xv] H (POSTe Q)`,
   CHEAT_TAC);;
@@ -1297,17 +1724,17 @@ let every_LGENLIST = prove
 
 let LFLATTEN_LAPPEND_fromList = prove
  (`!l1 ll2.
-   LFLATTEN (LAPPEND (sptree_fromList l1) ll2) = LAPPEND (LFLATTEN
-     (sptree_fromList l1)) (LFLATTEN ll2)`,
+   LFLATTEN (LAPPEND (fromList l1) ll2) = LAPPEND (LFLATTEN (fromList l1))
+     (LFLATTEN ll2)`,
   CHEAT_TAC);;
 
-(* HOL4 cfDivScript.sml:4387-4393: a theorem whose statement the port cannot
-   state yet: LGENLIST_NONE_UNFOLD *)
+let LGENLIST_NONE_UNFOLD = prove
+ (`LGENLIST f NONE = LCONS (f 0) (LGENLIST (f o (+) 1) NONE)`,
+  CHEAT_TAC);;
 
 let LAPPEND_fromList_EQ = prove
  (`!l ll ll'.
-     LAPPEND (sptree_fromList l) ll = LAPPEND (sptree_fromList l) ll' ==>
-       ll = ll'`,
+     LAPPEND (fromList l) ll = LAPPEND (fromList l) ll' ==> ll = ll'`,
   CHEAT_TAC);;
 
 let LFLATTEN_NOT_NIL_IMP = prove
@@ -1382,7 +1809,7 @@ let repeat_POSTd_one_FFI_part_FLATTEN = prove
            (app p fv' [xv] (Hs i * set_sep_one (cfHeapsBase_FFI_part (ss i)
              u ns []))
                             (POSTv (\v'.
-                             &(vs (SUC i) v') * Hs (SUC i) * set_sep_one
+                             cond (vs (SUC i) v') * Hs (SUC i) * set_sep_one
                                (cfHeapsBase_FFI_part (ss (SUC i)) u ns (events
                                (SUC i))))))) /\
         Q (LFLATTEN (LGENLIST (sptree_fromList o events) NONE))) ==>
@@ -1403,7 +1830,7 @@ let IMP_app_POSTd_one_FFI_part_FLATTEN = prove
          (app p stepv [xv] (Hs i * set_sep_one (cfHeapsBase_FFI_part (ss i)
            u ns []))
                           (POSTv (\v'.
-                           &(vs (SUC i) v') * Hs (SUC i) * set_sep_one
+                           cond (vs (SUC i) v') * Hs (SUC i) * set_sep_one
                              (cfHeapsBase_FFI_part (ss (SUC i)) u ns (events
                              (SUC i))))))) /\
       Q (LFLATTEN (LGENLIST (sptree_fromList o events) NONE))) ==>

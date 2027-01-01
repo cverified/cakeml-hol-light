@@ -609,7 +609,8 @@ let stack_to_lab_lab_pres_T = prove
    ALL_DISTINCT (stackProps_extract_labels p) /\ t /\
    next_lab p 2 <= nl ==>
    (let (cp,nr,nl') = stack_to_lab_flatten t p n nl cs bs in
-   ALL (\(l1,l2). l1 = n /\ ~(l2 = 0)) (labProps_extract_labels (append cp)) /\
+   ALL (\(l1,l2). l1 = n /\ ~(l2 = 0)) (labProps_extract_labels (append cp))
+     /\
    ALL_DISTINCT (labProps_extract_labels (append cp)) /\
    (!lab. MEM lab (labProps_extract_labels (append cp)) ==>
         MEM lab (stackProps_extract_labels p) \/ SND lab < nl') /\
@@ -659,14 +660,14 @@ let flatten_correct = prove
        (APPEND cs bs) [0]) ==>
      (?ck t2.
      match halt_view r with SOME res ->
-       labSem_evaluate (labSem_state_clock_fupd (K (labSem_state_clock t1
-         + ck)) t1) =
+       labSem_evaluate (labSem_state_clock_fupd (K (labSem_state_clock t1 +
+         ck)) t1) =
          (res,t2) /\ labSem_state_ffi t2 = stackSem_state_ffi s2
      | NONE ->
        (!ck1. labSem_evaluate (labSem_state_clock_fupd (K
          (labSem_state_clock t1 + ck + ck1)) t1) =
-         labSem_evaluate (labSem_state_clock_fupd (K (labSem_state_clock
-           t2 + ck1)) t2)) /\ labSem_state_len_reg
+         labSem_evaluate (labSem_state_clock_fupd (K (labSem_state_clock t2
+           + ck1)) t2)) /\ labSem_state_len_reg
        t2 = labSem_state_len_reg t1 /\ labSem_state_ptr_reg
        t2 = labSem_state_ptr_reg t1 /\ labSem_state_len2_reg
        t2 = labSem_state_len2_reg t1 /\ labSem_state_ptr2_reg
@@ -707,13 +708,12 @@ let flatten_call_correct = prove
        (!(s:('a,'c,'ffi)stackSem_state). subspt (stackSem_state_code s1)
          (stackSem_state_code s) /\ ~(stackSem_state_clock s = 0) ==>
            (?t. stackSem_evaluate (stack_Call NONE (sum_INL n) NONE,s) =
-             (SOME (stackSem_Halt (word_Word (n2w 0))),t)
-             /\ stackSem_state_ffi
+             (SOME (stackSem_Halt (word_Word (n2w 0))),t) /\ stackSem_state_ffi
                t = stackSem_state_ffi s /\ stackSem_state_clock t =
                  stackSem_state_clock s - 1)))) ==>
    (?ck r2 t2.
-     labSem_evaluate (labSem_state_clock_fupd (K (labSem_state_clock t1 -
-       1 + ck)) (t1:('a,'c,'ffi)labSem_state)) = (r2,t2) /\
+     labSem_evaluate (labSem_state_clock_fupd (K (labSem_state_clock t1 - 1
+       + ck)) (t1:('a,'c,'ffi)labSem_state)) = (r2,t2) /\
      (!f. res = SOME (stackSem_FinalFFI f) ==> r2 = targetSem_Halt
        (ffi_FFI_outcome f)) /\
      (!w. res = SOME (stackSem_Halt w) ==> r2 =
@@ -796,22 +796,23 @@ let full_make_init_def = new_definition
         (fromAList code1) s2))`;;
 
 let full_make_init_buffer = prove
- (`buffer_buffer (state_code_buffer
+ (`buffer_buffer (stackSem_state_code_buffer
        (FST (full_make_init a b c d e f g h i j k))) = [] /\ buffer_buffer
          (stackSem_state_data_buffer
      (FST (full_make_init a b c d e f g h i j k))) = []`,
   CHEAT_TAC);;
 
 let full_make_init_ffi = prove
- (`stackSem_state_ffi (FST (full_make_init a b c d e f g h i j k)) =
-  labSem_state_ffi h`,
+ (`stackSem_state_ffi
+       (FST (full_make_init a b c d e f g h i j k)) = labSem_state_ffi h`,
   CHEAT_TAC);;
 
 let full_make_init_compile = prove
- (`stackSem_state_compile (FST (full_make_init a b c d e f g h i j k)) =
+ (`stackSem_state_compile
+      (FST (full_make_init a b c d e f g h i j k)) =
       (\c. (\p. labSem_state_compile h c (MAP prog_to_section (MAP
-        (stack_alloc_prog_comp (stack_to_lab_config_reg_names a)) (MAP
-        (stack_alloc_prog_comp (stack_to_lab_config_jump a) e d) p)))) o MAP
+        (stack_names_prog_comp (stack_to_lab_config_reg_names a)) (MAP
+        (stack_remove_prog_comp (stack_to_lab_config_jump a) e d) p)))) o MAP
         stack_alloc_prog_comp)`,
   CHEAT_TAC);;
 
@@ -1071,7 +1072,7 @@ let IMP_init_store_ok = prove
     init_store_ok c1
       (stackSem_state_store fmis \\ Handler) (stackSem_state_memory
        fmis) (stackSem_state_mdomain
-       fmis) (state_code_buffer
+       fmis) (stackSem_state_code_buffer
       fmis) (stackSem_state_data_buffer
       fmis)`,
   CHEAT_TAC);;
@@ -1162,7 +1163,7 @@ let flatten_labels = prove
 let get_labels_MAP_prog_to_section_SUBSET_code_labels_lemma = prove
  (`!p. ALL sec_labels_ok (MAP prog_to_section p) ==>
     labProps_get_labels (MAP prog_to_section p) SUBSET
-    stackProps_get_code_labels (MAP prog_to_section p) UNION
+    labProps_get_code_labels (MAP prog_to_section p) UNION
     UNIONS (IMAGE stackProps_get_code_labels (set_of_list (MAP SND p)))`,
   CHEAT_TAC);;
 
@@ -1228,7 +1229,7 @@ let stack_names_get_code_labels = prove
 (* stack_remove *)
 (* get_code_labels_comp[local] *)
 let stack_to_labProof_get_code_labels_comp = prove
- (`!a b c p. stackProps_get_code_labels (stack_remove_comp a b c p) SUBSET
+ (`!a b c p. stackProps_get_code_labels (data_to_word_comp a b c p) SUBSET
   (stack_err_lab,0) INSERT stackProps_get_code_labels p`,
   CHEAT_TAC);;
 
@@ -1691,7 +1692,7 @@ let asm_fetch_aux_no_install_CONS = prove
 
 let prog_to_section_no_install = prove
  (`!prog. ALL (\(a,p). stackProps_no_install p) prog ==>
-          stackProps_no_install (MAP prog_to_section prog)`,
+          labProps_no_install (MAP prog_to_section prog)`,
   CHEAT_TAC);;
 
 let stack_to_lab_compile_no_install = prove

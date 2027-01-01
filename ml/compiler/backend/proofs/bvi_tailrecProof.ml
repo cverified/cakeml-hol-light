@@ -816,13 +816,13 @@ let compile_each_labels = prove
   CHEAT_TAC);;
 
 let compile_each_keeps_names = prove
- (`!next' xs next' ys. bvi_tailrec_compile_each next' xs = (next',ys) /\ MEM
-  x (MAP FST xs) ==> MEM x (MAP FST ys)`,
+ (`!next'' xs next' ys. bvi_tailrec_compile_each next'' xs = (next',ys)
+  /\ MEM x (MAP FST xs) ==> MEM x (MAP FST ys)`,
   CHEAT_TAC);;
 
 let compile_prog_keeps_names = prove
- (`!b next' xs next' ys.
-     bvi_tailrec_compile_prog b next' xs = (next',ys) /\ MEM x (MAP FST
+ (`!b next'' xs next' ys.
+     bvi_tailrec_compile_prog b next'' xs = (next',ys) /\ MEM x (MAP FST
        xs) ==> MEM x (MAP FST ys)`,
   CHEAT_TAC);;
 

@@ -17,7 +17,6 @@ needs "candle/prover/candle_prover_inv.ml";;
 needs "candle/prover/perms.ml";;
 needs "candle/standard/ml_kernel/ml_hol_kernel_funsProg.ml";;
 needs "characteristic/cfFFIType.ml";;
-needs "characteristic/cfHeapsBase.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/evaluate.ml";;
@@ -61,8 +60,61 @@ let pmatch_v_ok = prove
 
 (* HOL4 candle_prover_evaluateScript.sml:61-116: ML code, not ported *)
 
-(* HOL4 candle_prover_evaluateScript.sml:118-152: a theorem whose statement
-   the port cannot state yet: evaluate_v_ok *)
+let evaluate_v_ok = prove
+ (`((!s env xs. !res s' ctxt.
+         evaluate s env xs = (s',res) /\
+         candle_prover_inv_state_ok ctxt s /\
+         candle_prover_inv_env_ok ctxt env /\
+         ALL safe_exp xs ==>
+           (?ctxt'.
+             (!v. candle_prover_inv_v_ok ctxt v ==> candle_prover_inv_v_ok
+               ctxt' v) /\
+             (match res with
+               Rval vs ->
+                 candle_prover_inv_state_ok ctxt' s' /\
+                 ALL (candle_prover_inv_v_ok ctxt') vs
+             | Rerr (Rraise v) ->
+                 candle_prover_inv_state_ok ctxt' s' /\
+                 candle_prover_inv_v_ok ctxt' v
+             | _ -> ALL ok_event (ffi_state_io_events
+               (semanticPrimitives_state_ffi s'))))) /\ (!s env v ps errv. !res
+               s' ctxt.
+         evaluate_evaluate_match s env v ps errv = (s',res) /\
+         candle_prover_inv_state_ok ctxt s /\
+         candle_prover_inv_env_ok ctxt env /\
+         candle_prover_inv_v_ok ctxt v /\
+         candle_prover_inv_v_ok ctxt errv /\
+         ALL safe_exp (MAP SND ps) ==>
+           (?ctxt'.
+             (!v. candle_prover_inv_v_ok ctxt v ==> candle_prover_inv_v_ok
+               ctxt' v) /\
+             (match res with
+               Rval vs ->
+                 candle_prover_inv_state_ok ctxt' s' /\
+                 ALL (candle_prover_inv_v_ok ctxt') vs
+             | Rerr (Rraise v) ->
+                 candle_prover_inv_state_ok ctxt' s' /\
+                 candle_prover_inv_v_ok ctxt' v
+             | _ -> ALL ok_event (ffi_state_io_events
+               (semanticPrimitives_state_ffi s'))))) /\ (!s env ds. !res s'
+               ctxt.
+         evaluate_evaluate_decs s env ds = (s',res) /\
+         candle_prover_inv_state_ok ctxt s /\
+         candle_prover_inv_env_ok ctxt env /\
+         ALL safe_dec ds ==>
+           (?ctxt'.
+             (!v. candle_prover_inv_v_ok ctxt v ==> candle_prover_inv_v_ok
+               ctxt' v) /\
+             (match res with
+               Rval env1 ->
+                 candle_prover_inv_state_ok ctxt' s' /\
+                 candle_prover_inv_env_ok ctxt' (extend_dec_env env1 env)
+             | Rerr (Rraise v) ->
+                 candle_prover_inv_state_ok ctxt' s' /\
+                 candle_prover_inv_v_ok ctxt' v
+             | _ -> ALL ok_event (ffi_state_io_events
+               (semanticPrimitives_state_ffi s'))))))`,
+  CHEAT_TAC);;
 
 (* HOL4 candle_prover_evaluateScript.sml:154-157: a proof *)
 

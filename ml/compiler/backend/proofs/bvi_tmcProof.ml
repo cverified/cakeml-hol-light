@@ -1279,11 +1279,11 @@ let evaluate_var_list_binders = prove
   CHEAT_TAC);;
 
 let evaluate_binders = prove
- (`!args env s t vs as next' next'.
+ (`!args env s t vs as next'' next'.
      bviSem_evaluate (args,env,s) = (Rval as,t) /\
-     bvi_tmc_bind next' args = (vs,next') ==>
+     bvi_tmc_bind next'' args = (vs,next') ==>
      (!ys.
-       LENGTH ys = next' ==>
+       LENGTH ys = next'' ==>
        bviSem_evaluate (MAP (\n. bvi_Var n) vs,APPEND ys as,t) = (Rval
          as,t))`,
   CHEAT_TAC);;
@@ -2067,15 +2067,15 @@ let bvi_tmcProof_compile_prog_good_code_labels = prove
 
 (* compile_each_keeps_names *)
 let bvi_tmcProof_compile_each_keeps_names = prove
- (`!next' xs next' ys.
-     bvi_tmc_compile_each next' xs = (next',ys) /\ MEM x (MAP FST xs) ==>
+ (`!next'' xs next' ys.
+     bvi_tmc_compile_each next'' xs = (next',ys) /\ MEM x (MAP FST xs) ==>
      MEM x (MAP FST ys)`,
   CHEAT_TAC);;
 
 (* compile_prog_keeps_names *)
 let bvi_tmcProof_compile_prog_keeps_names = prove
- (`!b next' xs next' ys.
-     bvi_tmc_compile_prog b next' xs = (next',ys) /\ MEM x (MAP FST xs) ==>
+ (`!b next'' xs next' ys.
+     bvi_tmc_compile_prog b next'' xs = (next',ys) /\ MEM x (MAP FST xs) ==>
      MEM x (MAP FST ys)`,
   CHEAT_TAC);;
 

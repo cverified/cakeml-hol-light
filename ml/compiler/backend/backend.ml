@@ -231,11 +231,11 @@ let compile_eq_to_target = prove
 
 let prim_src_config_def = new_definition
   `prim_src_config =
-     (let (_,next',env,_,_) = source_to_flat_compile_decs [] 1
+     let (_,next',env,_,_) = source_to_flat_compile_decs [] 1
        (source_to_flat_config_next empty_config) source_to_flat_empty_env
          ARB prim_types_program in
      (source_to_flat_config_mod_env_fupd (K env)
-       (source_to_flat_config_next_fupd (K next') empty_config)))`;;
+       (source_to_flat_config_next_fupd (K next') empty_config))`;;
 
 let prim_src_config_eq =
   CAKE_EVAL [prim_src_config_def; empty_config_def; empty_env_def;

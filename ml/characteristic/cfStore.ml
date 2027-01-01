@@ -2,7 +2,7 @@
 (*  cfStore: ported from HOL4's
     characteristic/cfStoreScript.sml
     A definition theory, with 6 definitions and 15 theorems.  Needed
-    by 14 files of the port.  *)
+    by 15 files of the port.  *)
 (* ======================================================== *)
 
 (*

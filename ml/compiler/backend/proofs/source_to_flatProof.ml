@@ -192,8 +192,7 @@ let source_to_flatProof_v_rel = cake_inductive
      LENGTH ts = LENGTH (flatSem_environment_v env_v_local') + 1 ==>
      source_to_flatProof_v_rel genv
        (semanticPrimitives_Closure (sem_env_v_fupd (K (nsAppend env_v_local
-         (sem_env_v
-         env))) env) x e)
+         (sem_env_v env))) env) x e)
        (flatSem_Closure env_v_local' x
          (source_to_flat_compile_exp t
            (source_to_flat_environment_v_fupd (K (bind_locals ts (CONS x
@@ -210,8 +209,8 @@ let source_to_flatProof_v_rel = cake_inductive
      LENGTH ts = LENGTH funs + LENGTH (flatSem_environment_v env_v_local')
        ==>
      source_to_flatProof_v_rel genv
-       (semanticPrimitives_Recclosure (sem_env_v_fupd (K (nsAppend env_v_local
-         (sem_env_v env))) env) funs x)
+       (semanticPrimitives_Recclosure (sem_env_v_fupd (K (nsAppend
+         env_v_local (sem_env_v env))) env) funs x)
        (flatSem_Recclosure env_v_local'
          (compile_funs t
            (source_to_flat_environment_v_fupd (K (bind_locals ts (APPEND
@@ -250,8 +249,8 @@ let source_to_flatProof_v_rel = cake_inductive
              (source_to_flat_environment_v comp_map))) comp_map)
            e))) /\
    (!genv loc b.
-     source_to_flatProof_v_rel genv (semanticPrimitives_Loc b loc) (flatSem_Loc
-       b (loc + 1))) /\
+     source_to_flatProof_v_rel genv (semanticPrimitives_Loc b loc)
+       (flatSem_Loc b (loc + 1))) /\
    (!genv vs vs'.
      ALL2 (source_to_flatProof_v_rel genv) vs vs' ==>
      source_to_flatProof_v_rel genv (semanticPrimitives_Vectorv vs)
@@ -500,8 +499,9 @@ let sv_rel_weak = prove
 let s_rel = cake_inductive
   `(!genv s s'.
      ~(NULL (flatSem_state_refs s')) /\
-     ALL2 (source_to_flatProof_sv_rel genv) (semanticPrimitives_state_refs
-       s) (TL (flatSem_state_refs s')) /\ semanticPrimitives_state_clock
+     ALL2 (semanticPrimitivesProps_sv_rel genv)
+       (semanticPrimitives_state_refs s) (TL (flatSem_state_refs s'))
+       /\ semanticPrimitives_state_clock
      s = flatSem_state_clock s' /\ semanticPrimitives_state_ffi
      s = flatSem_state_ffi s' ==>
      source_to_flatProof_s_rel genv s s')`;;
@@ -772,8 +772,8 @@ let do_app_rec_help = prove
            (MAP
               (\(f,n,e).
                  (f,
-                  semanticPrimitives_Recclosure (sem_env_v_fupd (K (nsAppend
-                    env_v_local (sem_env_v
+                  semanticPrimitives_Recclosure
+                    (sem_env_v_fupd (K (nsAppend env_v_local (sem_env_v
                       env'))) env')
                     funs' f)) funs))
         (MAP
@@ -1373,10 +1373,10 @@ let bind_locals_fold_nsBind = prove
   CHEAT_TAC);;
 
 let compile_decs_idx_prev = prove
- (`!t n next' env envs' ds n' next' env' envs' ds_i1.
-     source_to_flat_compile_decs t n next' env envs' ds =
+ (`!t n next'' env envs'' ds n' next' env' envs' ds_i1.
+     source_to_flat_compile_decs t n next'' env envs'' ds =
        (n',next',env',envs',ds_i1) ==>
-     idx_prev next' next'`,
+     idx_prev next'' next'`,
   CHEAT_TAC);;
 
 let inc_compile_prog_idx_prev = prove
@@ -1386,19 +1386,19 @@ let inc_compile_prog_idx_prev = prove
   CHEAT_TAC);;
 
 let compile_decs_generation = prove
- (`!t n next' env envs' ds n' next' env' envs' ds_i1.
-     source_to_flat_compile_decs t n next' env envs' ds =
+ (`!t n next'' env envs'' ds n' next' env' envs' ds_i1.
+     source_to_flat_compile_decs t n next'' env envs'' ds =
        (n',next',env',envs',ds_i1) ==> environment_generation_store_generation
-     envs' = environment_generation_store_generation envs'`,
+     envs' = environment_generation_store_generation envs''`,
   CHEAT_TAC);;
 
 let compile_decs_env_gen_inv = prove
- (`!t n next' env envs' ds n' next' env' envs' ds_i1.
-     source_to_flat_compile_decs t n next' env envs' ds =
+ (`!t n next'' env envs'' ds n' next' env' envs' ds_i1.
+     source_to_flat_compile_decs t n next'' env envs'' ds =
        (n',next',env',envs',ds_i1) /\
-     env_gen_inv envs' ==>
+     env_gen_inv envs'' ==>
      env_gen_inv envs' /\
-     subspt (environment_generation_store_envs envs')
+     subspt (environment_generation_store_envs envs'')
        (environment_generation_store_envs envs')`,
   CHEAT_TAC);;
 
@@ -2239,17 +2239,17 @@ let source_to_flatProof_compile_prog_semantics = prove
     `precondition1 interp g s1 env1 conf eval_conf prog ==>
       ~(semantics_prog s1 env1 prog ffi_Fail) ==>
       semantics_prog s1 env1 prog
-         (flatSem_semantics eval_conf (semanticPrimitives_state_ffi s1)
+         (semantics_semantics eval_conf (semanticPrimitives_state_ffi s1)
              (SND (source_to_flat_compile_prog conf prog)))`),
   CHEAT_TAC);;
 
 (* - connect semantics theorems of flat-to-flat passes --------------------- *)
 
 let compile_flat_correct = prove
- (`install_conf_rel cfg ec1 ec2 /\ ~(flatSem_semantics ec1 ffi prog = ffi_Fail)
-  ==>
-   flatSem_semantics ec1 ffi prog =
-   flatSem_semantics ec2 ffi (compile_flat cfg prog)`,
+ (`install_conf_rel cfg ec1 ec2 /\ ~(semantics_semantics ec1 ffi prog =
+  ffi_Fail) ==>
+   semantics_semantics ec1 ffi prog =
+   semantics_semantics ec2 ffi (compile_flat cfg prog)`,
   CHEAT_TAC);;
 
 let precondition_def = new_definition
@@ -2265,7 +2265,7 @@ let source_to_flatProof_compile_semantics = prove
     `precondition interp s env cfg ec prog ==>
      ~(semantics_prog s env prog ffi_Fail) ==>
      semantics_prog s env prog
-        (flatSem_semantics ec (semanticPrimitives_state_ffi s) (SND
+        (semantics_semantics ec (semanticPrimitives_state_ffi s) (SND
           (source_to_flat_compile cfg prog)))`),
   CHEAT_TAC);;
 
@@ -2316,8 +2316,8 @@ let nsAll_extend_env = prove
 
 (* compile_decs_esgc_free *)
 let source_to_flatProof_compile_decs_esgc_free = prove
- (`!t n next' env envs' decs n' next' env' envs' decs'.
-     source_to_flat_compile_decs t n next' env envs' decs =
+ (`!t n next'' env envs'' decs n' next' env' envs' decs'.
+     source_to_flat_compile_decs t n next'' env envs'' decs =
        (n',next',env',envs',decs') ==>
       ALL flatProps_esgc_free decs'`,
   CHEAT_TAC);;
@@ -2380,12 +2380,12 @@ let num_bindings_def,num_bindings_ind = define_wf
 add_simp num_bindings_def;;
 
 let compile_decs_num_bindings = prove
- (`!t n next' env envs' decs n' next' env' envs' decs'.
-     source_to_flat_compile_decs t n next' env envs' decs =
+ (`!t n next'' env envs'' decs n' next' env' envs' decs'.
+     source_to_flat_compile_decs t n next'' env envs'' decs =
        (n',next',env',envs',decs') ==> next_indices_vidx
-      next' <= next_indices_vidx next' /\
+      next'' <= next_indices_vidx next' /\
       SUM (MAP num_bindings decs) = next_indices_vidx next' -
-        next_indices_vidx next'`,
+        next_indices_vidx next''`,
   CHEAT_TAC);;
 
 (* HOL4 source_to_flatProofScript.sml:5824-5825: ML code, not ported *)
@@ -2397,11 +2397,11 @@ let MAPi_SNOC = prove
 
 (* compile_decs_elist_globals *)
 let source_to_flatProof_compile_decs_elist_globals = prove
- (`!t n next' env envs' decs n' next' env' envs' decs'.
-     source_to_flat_compile_decs t n next' env envs' decs =
+ (`!t n next'' env envs'' decs n' next' env' envs' decs'.
+     source_to_flat_compile_decs t n next'' env envs'' decs =
        (n',next',env',envs',decs') ==>
      flatProps_elist_globals decs' =
-       LIST_TO_BAG (MAP ((+) (next_indices_vidx next')) (COUNT_LIST (SUM
+       LIST_TO_BAG (MAP ((+) (next_indices_vidx next'')) (COUNT_LIST (SUM
          (MAP num_bindings decs))))`,
   CHEAT_TAC);;
 

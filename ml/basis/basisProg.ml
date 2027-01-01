@@ -15,11 +15,14 @@ needs "basis/PrettyPrinterProg.ml";;
 needs "basis/RuntimeProof.ml";;
 needs "basis/SexpProg.ml";;
 needs "basis/TextIOProof.ml";;
+needs "basis/pure/mlprettyprinter.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
+needs "lib/set_sep.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
 
@@ -51,8 +54,8 @@ let print_app_list_aux_spec = prove
    app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      print_app_list_aux_v [lv]
-     (STDIO fs) (POSTv (\v. &(UNIT_TYPE one v) * STDIO ((add_stdo 1
-       "stdout") fs (mlvector_concat (append ls)))))`,
+     (STDIO fs) (POSTv (\v. cond (UNIT_TYPE one v) * STDIO ((add_stdo 1
+       "stdout") fs (mlstring_concat (append ls)))))`,
   CHEAT_TAC);;
 
 let print_app_list_spec = prove
@@ -60,19 +63,35 @@ let print_app_list_spec = prove
    app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      print_app_list_v [lv]
-     (STDIO fs) (POSTv (\v. &(UNIT_TYPE one v) * STDIO ((add_stdo 1
-       "stdout") fs (mlvector_concat (append ls)))))`,
+     (STDIO fs) (POSTv (\v. cond (UNIT_TYPE one v) * STDIO ((add_stdo 1
+       "stdout") fs (mlstring_concat (append ls)))))`,
   CHEAT_TAC);;
 
 (* HOL4 basisProgScript.sml:96-98: ML code, not ported *)
 
-(* HOL4 basisProgScript.sml:100-109: a theorem whose statement the port
-   cannot state yet: print_int_spec *)
+cake_declare "print_int_v" `:semanticPrimitives_v`;;
+
+let print_int_spec = prove
+ (`INT i iv ==>
+   app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+     (print_int_v) [iv]
+     (STDIO fs) (POSTv (\v. cond (UNIT_TYPE one v) * STDIO ((add_stdo 1
+       "stdout") fs (mlint_toString i))))`,
+  CHEAT_TAC);;
 
 (* HOL4 basisProgScript.sml:111-113: ML code, not ported *)
 
-(* HOL4 basisProgScript.sml:115-125: a theorem whose statement the port
-   cannot state yet: print_pp_spec *)
+cake_declare "print_pp_v" `:semanticPrimitives_v`;;
+
+let print_pp_spec = prove
+ (`!pp lv out. PP_DATA_TYPE pp lv ==>
+   app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+     (print_pp_v) [lv]
+     (STDIO fs) (POSTv (\v. cond (UNIT_TYPE one v) * STDIO ((add_stdo 1
+       "stdout") fs (mlstring_concat (append (pp_contents pp))))))`,
+  CHEAT_TAC);;
 
 (* HOL4 basisProgScript.sml:127: ML code, not ported *)
 
@@ -80,7 +99,7 @@ let print_app_list_spec = prove
 
 let basis_def = assume_definition
   "declared (no value)"
-  `basis = basis_prog`;;
+  `basis = (basis_prog:dec list)`;;
 
 (* HOL4 basisProgScript.sml:135-137: a theorem that HOL4 states as the value
    of an ML expression: basis_Decls_thm *)

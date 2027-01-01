@@ -269,20 +269,20 @@ let dec_shapes_def,dec_shapes_ind = define_guess
    (dec_shapes [] = [])`;;
 
 let compile_top_def = new_definition
-  `pan_globals_compile_top decs start' =
-   match ALOOKUP (functions decs) start' with
+  `pan_globals_compile_top decs start'' =
+   match ALOOKUP (functions decs) start'' with
      NONE -> []
    | SOME (args,body,rshape) ->
        let nds = resort_decls decs in let
            start' = new_main_name decs in let
-           nds' = fperm_decs start' start' nds in let
+           nds' = fperm_decs start'' start' nds in let
            (decls,funs,exns,ctxt) = pan_globals_compile_decs
                               (mk_pan_globals_context FEMPTY (n2w 0)
                                 (bytes_in_word * n2w (SUM (MAP size_of_shape
                                 (dec_shapes nds'))))) nds' in let
            params' = MAP (pan_Var pan_Local o FST) args in let
-           new_main = Function (mk_fun_decl start' F F args (pan_Seq
-             (pan_nested_seq decls) ((asm_Call NONE) start' params'))
+           new_main = Function (mk_fun_decl start'' F F args (pan_Seq
+             (pan_nested_seq decls) ((pan_Call NONE) start' params'))
              rshape) in APPEND exns (CONS new_main funs)`;;
 
 (* and the interface *)

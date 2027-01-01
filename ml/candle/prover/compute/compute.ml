@@ -1406,17 +1406,17 @@ let compute_add_def,compute_add_ind = define_guess
      if ~(compute_init ths) then
        failwith (implode (APPEND
          "compute_add: wrong theorems provided for initializ" "ation"))
-     else APPEND (st_ex_bind (dest_binary (holSyntax_Const (implode "+")
+     else otherwise (st_ex_bind (dest_binary (holSyntax_Const (implode "+")
        ((\s t. holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp
        (implode "num") []) ((\s t. holSyntax_Tyapp (implode "fun") [s; t])
        (holSyntax_Tyapp (implode "num") []) (holSyntax_Tyapp (implode "num")
        [])))) tm) (\(l,r). st_ex_bind (dest_numeral l) (\x. st_ex_bind
-       (dest_numeral r) (\y. st_ex_ignore_bind (
-        res << --(num2bit (x + y))) (st_ex_bind (mk_eq (tm,(\tm.
-          holSyntax_Comb (holSyntax_Const (implode "NUMERAL") ((\s t.
-          holSyntax_Tyapp (implode "fun") [s; t]) (holSyntax_Tyapp (implode
-          "num") []) (holSyntax_Tyapp (implode "num") []))) tm) res)) (\c.
-        st_ex_return (holKernel_Sequent [] c))))))) (failwith (implode
+       (dest_numeral r) (\y. let
+        res = num2bit (x + y) in st_ex_bind (mk_eq (tm,(\tm. holSyntax_Comb
+          (holSyntax_Const (implode "NUMERAL") ((\s t. holSyntax_Tyapp (implode
+          "fun") [s; t]) (holSyntax_Tyapp (implode "num") []) (holSyntax_Tyapp
+          (implode "num") []))) tm) res)) (\c.
+        st_ex_return (holKernel_Sequent [] c)))))) (failwith (implode
           "compute_add"))`;;
 
 (* -------------------------------------------------------------------------
@@ -1554,15 +1554,15 @@ let compute_def,compute_ind = define_guess
            st_ex_ignore_bind (if ALL_DISTINCT (MAP FST ceqs) then
              st_ex_return one else failwith (implode (APPEND
              "Kernel.compute: non-distinct function names in equ" "ations")))
-             (st_ex_ignore_bind (
-           ars << --(MAP (\(f,(n,r)). (f,LENGTH n)) ceqs)) (
+             (let
+           ars = MAP (\(f,(n,r)). (f,LENGTH n)) ceqs in
            st_ex_ignore_bind (check_consts ars (implode "starting cexpr")
              cexp) (
            st_ex_ignore_bind (compute_eval_map (\(f,(n,r)). check_consts ars
              f r) ceqs) (st_ex_bind (exec (build_funs ceqs) []
              compute_default_clock (to_ce ceqs [] cexp)) (\res. st_ex_bind
              (mk_eq (tm,cv2term res)) (\c.
-           st_ex_return (holKernel_Sequent [] c))))))))))`;;
+           st_ex_return (holKernel_Sequent [] c)))))))))`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -94,42 +94,42 @@ let read_ffi_bytearrays_def = new_definition
         (machine_config_len2_reg mc) ms)`;;
 
 let is_valid_mapped_read_def = new_definition
-  `is_valid_mapped_read pc' (nb:word8) (ad:'a asm_addr) r pc' t ms md =
+  `is_valid_mapped_read pc'' (nb:word8) (ad:'a asm_addr) r pc' t ms md =
      if nb = (n2w 1) then
-       (bytes_in_memory pc' (asm_config_encode (target_config t) (asm_Inst
+       (bytes_in_memory pc'' (asm_config_encode (target_config t) (asm_Inst
          (asm_Mem asm_Load8 r ad)))
          (target_get_byte t ms) md)
      else if nb = (n2w 0) then
-       (bytes_in_memory pc' (asm_config_encode (target_config t) (asm_Inst
+       (bytes_in_memory pc'' (asm_config_encode (target_config t) (asm_Inst
          (asm_Mem asm_Load r ad)))
          (target_get_byte t ms) md)
      else if nb = (n2w 2) then
-       (bytes_in_memory pc' (asm_config_encode (target_config t) (asm_Inst
+       (bytes_in_memory pc'' (asm_config_encode (target_config t) (asm_Inst
          (asm_Mem asm_Load16 r ad)))
          (target_get_byte t ms) md)
      else if nb = (n2w 4) then
-       (bytes_in_memory pc' (asm_config_encode (target_config t) (asm_Inst
+       (bytes_in_memory pc'' (asm_config_encode (target_config t) (asm_Inst
          (asm_Mem asm_Load32 r ad)))
          (target_get_byte t ms) md)
      else F`;;
 
 let is_valid_mapped_write_def = new_definition
-  `is_valid_mapped_write pc' (nb:word8) (ad:'a asm_addr) r pc' t ms md =
+  `is_valid_mapped_write pc'' (nb:word8) (ad:'a asm_addr) r pc' t ms md =
      if nb = (n2w 1) then
-         (bytes_in_memory pc' (asm_config_encode (target_config t) (asm_Inst
-           (asm_Mem asm_Store8 r ad)))
+         (bytes_in_memory pc'' (asm_config_encode (target_config t)
+           (asm_Inst (asm_Mem asm_Store8 r ad)))
            (target_get_byte t ms) md)
      else if nb = (n2w 0) then
-         (bytes_in_memory pc' (asm_config_encode (target_config t) (asm_Inst
-           (asm_Mem asm_Store r ad)))
+         (bytes_in_memory pc'' (asm_config_encode (target_config t)
+           (asm_Inst (asm_Mem asm_Store r ad)))
            (target_get_byte t ms) md)
      else if nb = (n2w 2) then
-         (bytes_in_memory pc' (asm_config_encode (target_config t) (asm_Inst
-           (asm_Mem asm_Store16 r ad)))
+         (bytes_in_memory pc'' (asm_config_encode (target_config t)
+           (asm_Inst (asm_Mem asm_Store16 r ad)))
            (target_get_byte t ms) md)
      else if nb = (n2w 4) then
-         (bytes_in_memory pc' (asm_config_encode (target_config t) (asm_Inst
-           (asm_Mem asm_Store32 r ad)))
+         (bytes_in_memory pc'' (asm_config_encode (target_config t)
+           (asm_Inst (asm_Mem asm_Store32 r ad)))
            (target_get_byte t ms) md)
      else F`;;
 

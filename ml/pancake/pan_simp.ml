@@ -52,10 +52,10 @@ let pan_simp_seq_assoc_def,pan_simp_seq_assoc_ind = define_guess
 
 let seq_call_ret_def = new_definition
   `seq_call_ret prog =
-    match prog with pan_Seq ((\s h. asm_Call (SOME (SOME s,h)))
+    match prog with pan_Seq ((\s h. pan_Call (SOME (SOME s,h)))
       (pan_Local,rv1) NONE trgt args) (pan_Return (pan_Var pan_Local
       (rv2:mlstring))) ->
-       if rv1 = rv2 then ((asm_Call NONE) trgt args) else prog
+       if rv1 = rv2 then ((pan_Call NONE) trgt args) else prog
      | other -> other`;;
 
 let ret_to_tail_def,ret_to_tail_ind = define_guess

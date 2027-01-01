@@ -287,8 +287,41 @@ let pmatch_update = prove
 
 (* HOL4 evaluate_skipScript.sml:374-417: ML code, not ported *)
 
-(* HOL4 evaluate_skipScript.sml:419-453: a theorem whose statement the port
-   cannot state yet: evaluate_update *)
+let evaluate_update = prove
+ (`((!s env xs. !res s1 l fr ft fe t env1.
+         evaluate s env xs = (s1,res) /\
+         evaluate_skip_state_rel l fr ft fe s t /\
+         evaluate_skip_env_rel fr ft fe env env1 ==>
+           (?fr1 ft1 fe1 t1 res1.
+             fr SUBMAP fr1 /\ ft SUBMAP ft1 /\ fe SUBMAP fe1 /\
+             evaluate_skip_state_rel l fr1 ft1 fe1 s1 t1 /\
+             evaluate t env1 xs = (t1,res1) /\
+             res_rel (ALL2 (evaluate_skip_v_rel fr1 ft1 fe1))
+                     (evaluate_skip_v_rel fr1 ft1 fe1) res res1)) /\ (!s env
+                       v ps errv. !res s1 l fr ft fe t env1 w errw.
+         evaluate_evaluate_match s env v ps errv = (s1,res) /\
+         evaluate_skip_state_rel l fr ft fe s t /\
+         evaluate_skip_env_rel fr ft fe env env1 /\
+         evaluate_skip_v_rel fr ft fe v w /\
+         evaluate_skip_v_rel fr ft fe errv errw ==>
+           (?fr1 ft1 fe1 t1 res1.
+             fr SUBMAP fr1 /\ ft SUBMAP ft1 /\ fe SUBMAP fe1 /\
+             evaluate_skip_state_rel l fr1 ft1 fe1 s1 t1 /\
+             evaluate_evaluate_match t env1 w ps errw = (t1,res1) /\
+             res_rel (ALL2 (evaluate_skip_v_rel fr1 ft1 fe1))
+                     (evaluate_skip_v_rel fr1 ft1 fe1) res res1)) /\ (!s env
+                       ds. !res s1 l fr ft fe t env1.
+         evaluate_evaluate_decs s env ds = (s1,res) /\
+         evaluate_skip_state_rel l fr ft fe s t /\
+         evaluate_skip_env_rel fr ft fe env env1 ==>
+           (?fr1 ft1 fe1 t1 res1.
+             fr SUBMAP fr1 /\ ft SUBMAP ft1 /\ fe SUBMAP fe1 /\
+             evaluate_skip_state_rel l fr1 ft1 fe1 s1 t1 /\
+             evaluate_evaluate_decs t env1 ds = (t1,res1) /\
+             res_rel (\env' env1'.
+                        evaluate_skip_env_rel fr1 ft1 fe1 env' env1')
+                     (evaluate_skip_v_rel fr1 ft1 fe1) res res1)))`,
+  CHEAT_TAC);;
 
 (* HOL4 evaluate_skipScript.sml:455-458: a proof *)
 

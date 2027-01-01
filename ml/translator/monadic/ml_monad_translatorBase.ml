@@ -59,7 +59,7 @@ let with_same_clock = prove
 
 (* REF_REL *)
 let REF_REL_def = new_definition
-  `REF_REL TYPE' r x = SEP_EXISTS (\v. REF r v * &(TYPE' x v))`;;
+  `REF_REL TYPE' r x = SEP_EXISTS (\v. REF r v * cond (TYPE' x v))`;;
 
 (* HOL4 ml_monad_translatorBaseScript.sml:48: the ML values that the
    definitions below antiquote *)
@@ -403,15 +403,16 @@ let STATE_UPDATE_HPROP_ARRAY = prove
 
 (* Fixed-size arrays *)
 let ARRAY_REL_def = new_definition
-  `ARRAY_REL TYPE' rv l = SEP_EXISTS (\av. ARRAY rv av * &(ALL2 TYPE' l av))`;;
+  `ARRAY_REL TYPE' rv l = SEP_EXISTS (\av. ARRAY rv av * cond (ALL2 TYPE' l
+  av))`;;
 
 (* Resizable arrays *)
 let RARRAY_def = new_definition
   `RARRAY rv av = SEP_EXISTS (\arv. REF rv arv * ARRAY arv av)`;;
 
 let RARRAY_REL_def = new_definition
-  `RARRAY_REL TYPE' rv l = SEP_EXISTS (\av. RARRAY rv av * &(ALL2 TYPE' l
-  av))`;;
+  `RARRAY_REL TYPE' rv l = SEP_EXISTS (\av. RARRAY rv av * cond (ALL2 TYPE'
+  l av))`;;
 
 let RARRAY_HPROP_SAT_EQ = prove
  (`RARRAY (semanticPrimitives_Loc T l) av s <=>

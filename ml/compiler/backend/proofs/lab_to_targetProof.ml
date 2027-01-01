@@ -1762,7 +1762,7 @@ let word_cmp_lemma = prove
  (`lab_to_targetProof_state_rel (mc_conf,code2,labs,p) s1 t1 ms1 /\
      (wordSem_word_cmp cmp (labSem_state_regs s1 rr) (labSem_reg_imm ri s1)
        = SOME x) ==>
-     (x = asm_word_cmp cmp (asmSem_read_reg rr t1) (asmSem_reg_imm ri t1))`,
+     (x = asm_word_cmp cmp (asm_state_regs t1 rr) (asmSem_reg_imm ri t1))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -3484,13 +3484,13 @@ let compute_labels_alt_domain_labs = prove
 
 let remove_labels_loop_domain_labs = prove
  (`!a b c d e f g h. remove_labels_loop a b c d e f = SOME (g,h) ==>
-   sptree_domain h = IMAGE FST (stackProps_get_code_labels f) UNION
+   sptree_domain h = IMAGE FST (labProps_get_code_labels f) UNION
      sptree_domain d`,
   CHEAT_TAC);;
 
 let remove_labels_domain_labs = prove
  (`remove_labels c t k init_labs f p = SOME (q,labs) ==>
-   sptree_domain labs = IMAGE FST (stackProps_get_code_labels p) UNION
+   sptree_domain labs = IMAGE FST (labProps_get_code_labels p) UNION
      sptree_domain init_labs`,
   CHEAT_TAC);;
 

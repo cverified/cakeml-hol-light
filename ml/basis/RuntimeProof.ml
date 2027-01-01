@@ -18,6 +18,7 @@ needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfLetAuto.ml";;
 needs "characteristic/cfMain.ml";;
 needs "lib/integer_word.ml";;
+needs "lib/set_sep.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -46,12 +47,22 @@ let runtime_exit_spec = prove
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
      Runtime_exit_v [iv]
      (RUNTIME)
-     (POSTf (\n. \c b. RUNTIME * &(n = (implode "exit") /\ c = [] /\ b =
-       [i2w i])))`,
+     (POSTf (\n. \c b. RUNTIME * cond (n = (implode "exit") /\ c = [] /\ b
+       = [i2w i])))`,
   CHEAT_TAC);;
 
-(* HOL4 RuntimeProofScript.sml:78-90: a theorem whose statement the port
-   cannot state yet: Runtime_abort_spec *)
+cake_declare "Runtime_abort_v" `:semanticPrimitives_v`;;
+
+(* Runtime_abort_spec *)
+let runtime_abort_spec = prove
+ (`UNIT_TYPE u uv ==>
+   app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+     (Runtime_abort_v) [uv]
+     (RUNTIME)
+     (POSTf (\n. \c b. RUNTIME * cond (n = (implode "exit") /\ c = [] /\ b
+       = [(n2w 1)])))`,
+  CHEAT_TAC);;
 
 (* [hprop_inj] *)
 let RUNTIME_HPROP_INJ = prove

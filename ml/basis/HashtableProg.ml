@@ -10,6 +10,8 @@
 *)
 
 needs "basis/SetProg.ml";;
+needs "basis/pure/mlstring.ml";;
+needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "HashtableProg"
@@ -55,8 +57,11 @@ let _ = cake_theory "HashtableProg"
 (* HOL4 HashtableProgScript.sml:54-56: the ML values that the definitions
    below antiquote *)
 
-let hashtable_con_stamp_def,hashtable_con_stamp_ind = define_guess
-  `hashtable_con_stamp = OPTION_MAP SND hashtable_con_stamp`;;
+cake_declare "hashtable_type_num" `:num`;;
+
+let hashtable_con_stamp_def = new_definition
+  `hashtable_con_stamp = OPTION_MAP SND (SOME (4,TypeStamp (implode
+  "Hashtable") hashtable_type_num))`;;
 
 (* HOL4 HashtableProgScript.sml:62: ML code, not ported *)
 

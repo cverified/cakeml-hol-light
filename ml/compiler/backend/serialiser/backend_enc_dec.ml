@@ -102,8 +102,14 @@ add_simp closLang_const_enc'_thm;;
 
 (* HOL4 backend_enc_decScript.sml:226: ML code, not ported *)
 
-(* HOL4 backend_enc_decScript.sml:228-235: a theorem whose statement the
-   port cannot state yet: MEM_exp_size *)
+make_size "clos_exp";;
+make_size "flat_exp";;
+(* [local] *)
+let MEM_exp_size = prove
+ (`(!xs x. MEM x xs ==> flat_exp_size x <= list_size clos_exp_size xs) /\
+   (!xs x y. MEM (x,y) xs ==> flat_exp_size y <= list_size (pair_size (\x.
+     x) clos_exp_size) xs)`,
+  CHEAT_TAC);;
 
 cake_declare "closLang_exp_enc'" `:clos_exp->num_tree`;;
 
@@ -113,8 +119,11 @@ cake_declare "closLang_exp_dec'" `:num_tree->clos_exp`;;
 
 (* HOL4 backend_enc_decScript.sml:244-258: the definition *)
 
-(* HOL4 backend_enc_decScript.sml:260-265: a theorem whose statement the
-   port cannot state yet: bvl_MEM_exp_size *)
+make_size "bvl_exp";;
+(* [local] *)
+let bvl_MEM_exp_size = prove
+ (`(!xs x. MEM x xs ==> flat_exp_size x <= list_size bvl_exp_size xs)`,
+  CHEAT_TAC);;
 
 let closLang_exp_enc'_thm = prove
  (`!x. closLang_exp_dec' (closLang_exp_enc' x) = x`,
@@ -144,8 +153,11 @@ add_simp bvl_exp_enc'_thm;;
 
 (* BVI's exp *)
 
-(* HOL4 backend_enc_decScript.sml:320-325: a theorem whose statement the
-   port cannot state yet: bvi_MEM_exp_size *)
+make_size "bvi_exp";;
+(* [local] *)
+let bvi_MEM_exp_size = prove
+ (`(!xs x. MEM x xs ==> bvi_exp_size x <= list_size bvi_exp_size xs)`,
+  CHEAT_TAC);;
 
 (* HOL4 backend_enc_decScript.sml:327: ML code, not ported *)
 

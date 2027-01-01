@@ -54,8 +54,9 @@ let flat_to_closProof_v_rel = cake_inductive
      (closSem_ByteVector (MAP (n2w o ORD) (explode s)))) /\
    (!b. flat_to_closProof_v_rel (flatSem_Litv (ast_Word8 b)) (closSem_Number
      (&(w2n b)))) /\
-   (!w. flat_to_closProof_v_rel (flatSem_Litv (ast_Word64 w)) (closSem_Word64
-     w)) /\ (!f. flat_to_closProof_v_rel (flatSem_Litv (ast_Float64 f))
+   (!w. flat_to_closProof_v_rel (flatSem_Litv (ast_Word64 w))
+     (closSem_Word64 w)) /\
+   (!f. flat_to_closProof_v_rel (flatSem_Litv (ast_Float64 f))
      (closSem_Word64 f)) /\
    (!vs ws. ALL2 flat_to_closProof_v_rel vs ws ==> flat_to_closProof_v_rel
      (flatSem_Conv NONE vs) (closSem_Block 0 ws)) /\
@@ -223,7 +224,7 @@ let state_rel_initial_state = prove
 
 (* [local] *)
 let state_rel_IMP_clock = prove
- (`clos_interpProof_state_rel s t ==> closSem_state_clock s =
+ (`flat_to_closProof_state_rel s t ==> flatSem_state_clock s =
   closSem_state_clock t`,
   CHEAT_TAC);;
 

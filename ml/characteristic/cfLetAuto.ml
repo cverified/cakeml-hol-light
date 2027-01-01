@@ -76,15 +76,15 @@ let VALID_HEAP_SUBSET = prove
 
 (* A theorem to remove the pure facts from the heap predicates *)
 let HCOND_EXTRACT = prove
- (`((&A * H) s <=> A /\ H s) /\ ((H * &A) s <=> H s /\ A) /\ ((H * &A * H') s
-  <=> (H * H') s /\ A)`,
+ (`((cond A * H) s <=> A /\ H s) /\ ((H * cond A) s <=> H s /\ A) /\ ((H *
+  cond A * H') s <=> (H * H') s /\ A)`,
   CHEAT_TAC);;
 
 (* Definitions and theorems used to compare two heap conditions *)
 let HPROP_INJ_def = new_definition
   `HPROP_INJ H1 H2 PF <=>
-   (!s. VALID_HEAP s ==> (!G1 G2. (H1 * G1) s ==> ((H2 * G2) s <=> (&PF *
-     H1 * G2) s)))`;;
+   (!s. VALID_HEAP s ==> (!G1 G2. (H1 * G1) s ==> ((H2 * G2) s <=> (cond
+     PF * H1 * G2) s)))`;;
 
 (* TODO: use that *)
 (* HOL4 cfLetAutoScript.sml:96-106: code that the source has in a comment *)

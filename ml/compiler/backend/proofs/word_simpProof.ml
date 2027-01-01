@@ -368,9 +368,9 @@ let enc_stack_dec_stack_is_gc_word_const = prove
   CHEAT_TAC);;
 
 let gc_fun_sf_gc_consts = prove
- (`!s s'l s' gc_fun memory' memory' mdomain store store'.
+ (`!s s'l s' gc_fun memory'' memory' mdomain store store'.
    gc_fun_const_ok gc_fun /\
-   gc_fun (wordSem_enc_stack s,memory',mdomain,store) = SOME
+   gc_fun (wordSem_enc_stack s,memory'',mdomain,store) = SOME
      (s'l,memory',store') /\
    wordSem_dec_stack s'l s = SOME s' ==>
    ALL2 sf_gc_consts s s'`,

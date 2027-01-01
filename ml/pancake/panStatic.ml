@@ -670,17 +670,16 @@ let check_operands_def,check_operands_ind = define_guess
 (* Check args for primitives and return result shaped basedness *)
 let check_primitive_args_def = new_definition
   `check_primitive_args ctxt pan_AddCarry sh_bds =
-     errorLogMonad_bind (
-       op_str << --(primop_to_str (pan_AddCarry:primop))) (\_.
-         errorLogMonad_bind (
-       nargs << --(LENGTH sh_bds)) (\_.
-       errorLogMonad_bind (if ~(nargs = 3) then errorMonad_error (GenErr
+     (let
+       op_str = primop_to_str (pan_AddCarry:primop) in let
+       nargs = LENGTH sh_bds in
+       errorLogMonad_bind (if ~(nargs = 3) then errorLogMonad_error (GenErr
          (get_oparg_msg T (implode "3")
            (num_to_str nargs) (panStatic_context_loc ctxt) op_str
              (panStatic_context_scope ctxt)))
        else errorLogMonad_return one) (\_. errorLogMonad_bind
          (check_operands ctxt op_str sh_bds) (\b.
-       errorLogMonad_return (StructB [WordB b; WordB NotBased])))))`;;
+       errorLogMonad_return (StructB [WordB b; WordB NotBased]))))`;;
 
 (* Check for arg number and shape *)
 let check_func_args_def,check_func_args_ind = define_guess
@@ -689,8 +688,8 @@ let check_func_args_def,check_func_args_ind = define_guess
          // check declared vs provided
          p,s) ps,CONS sb sbs) ->
        if ~(sh_bd_has_shape s sb) then
-         errorMonad_error (ShapeErr (get_shape_mismatch_msg (mlstring_concat
-           [
+         errorLogMonad_error (ShapeErr (get_shape_mismatch_msg
+           (mlstring_concat [
              (implode "value for argument "); p;
              (implode " given to function "); fname]) (sh_bd_to_str sb)
                (shape_to_str s) (panStatic_context_loc ctxt)
@@ -698,7 +697,7 @@ let check_func_args_def,check_func_args_ind = define_guess
        else check_func_args ctxt fname ps sbs
      | (CONS (
          // no more provided args
-         p,s) ps,[]) -> errorMonad_error (GenErr (mlstring_concat
+         p,s) ps,[]) -> errorLogMonad_error (GenErr (mlstring_concat
            [panStatic_context_loc
          ctxt; implode "argument "; p;
          implode " for call to function "; fname;
@@ -706,7 +705,7 @@ let check_func_args_def,check_func_args_ind = define_guess
          get_scope_desc (panStatic_context_scope ctxt); implode "\n"]))
      | ([],CONS
             // no more declared params
-            sb sbs) -> errorMonad_error (GenErr (mlstring_concat
+            sb sbs) -> errorLogMonad_error (GenErr (mlstring_concat
               [panStatic_context_loc
          ctxt; implode "extra arguments given to function "; fname;
          implode " in ";
@@ -727,7 +726,7 @@ let check_struct_fields_def,check_struct_fields_ind = define_guess
                fld,sb)] -> errorLogMonad_return sb
            | [] ->
                    // zero
-                   errorMonad_error (ShapeErr (mlstring_concat
+                   errorLogMonad_error (ShapeErr (mlstring_concat
                      [panStatic_context_loc
                ctxt; implode "missing field "; fld;
                implode " in named struct "; sname;
@@ -736,7 +735,7 @@ let check_struct_fields_def,check_struct_fields_ind = define_guess
                  "\n"]))
            |
              // more than one
-             _ -> errorMonad_error (ShapeErr (mlstring_concat
+             _ -> errorLogMonad_error (ShapeErr (mlstring_concat
                [panStatic_context_loc
                ctxt; implode "multiple values for field "; fld;
                implode " in named struct "; sname;
@@ -747,7 +746,7 @@ let check_struct_fields_def,check_struct_fields_ind = define_guess
          sb.
          // check shape of provided value
          if ~(sh_bd_has_shape sh sb) then
-           errorMonad_error (ShapeErr (get_shape_mismatch_msg
+           errorLogMonad_error (ShapeErr (get_shape_mismatch_msg
              (mlstring_concat [
                implode "value for field "; fld;
                implode " given to named struct "; sname]) (sh_bd_to_str sb)
@@ -756,7 +755,7 @@ let check_struct_fields_def,check_struct_fields_ind = define_guess
          else check_struct_fields ctxt sname fss (ADELKEY fld fsbs))
      | ([],CONS
             // no more declared fields
-            fsb fsbs) -> errorMonad_error (GenErr (mlstring_concat
+            fsb fsbs) -> errorLogMonad_error (GenErr (mlstring_concat
               [panStatic_context_loc
          ctxt; implode "unexpected field "; FST fsb;
          implode " given to named struct "; sname;
@@ -773,8 +772,8 @@ let check_shape_def,check_shape_ind = define_guess
       check_shapes sctxt loc scope shs) /\
    (check_shape sctxt loc scope (pan_Named nm) =
       (match ALOOKUP sctxt nm with SOME flds -> errorLogMonad_return one
-      | NONE -> errorMonad_error (ScopeErr (get_scope_msg panStatic_Stc
-          loc nm scope)))) /\
+      | NONE -> errorLogMonad_error (ScopeErr (get_scope_msg
+          panStatic_Stc loc nm scope)))) /\
    (check_shapes sctxt loc scope [] = errorLogMonad_return one) /\
    (check_shapes sctxt loc scope (CONS sh shs) =
         errorLogMonad_bind (check_shape sctxt loc scope sh) (\_.
@@ -867,18 +866,16 @@ let static_check_exp_def,static_check_exp_ind = define_guess
               ctxt) name with SOME info -> errorLogMonad_return info
           | NONE -> errorMonad_error (ScopeErr (get_scope_msg panStatic_Stc
               (panStatic_context_loc ctxt) name (panStatic_context_scope
-              ctxt)))) (\sinfo. errorLogMonad_bind (
+              ctxt)))) (\sinfo. let
         (
          // check struct field exps
-         field_names,field_exps) << --(UNZIP eflds)) (\_.
-             errorLogMonad_bind (static_check_exps ctxt field_exps) (\esret.
-             errorLogMonad_bind (
-        field_sbs << --(ZIP field_names (exps_return_sh_bds esret))) (\_.
+         field_names,field_exps) = UNZIP eflds in errorLogMonad_bind
+             (static_check_exps ctxt field_exps) (\esret. let
+        field_sbs = ZIP field_names (exps_return_sh_bds esret) in
         errorLogMonad_bind (check_struct_fields ctxt name
             (struct_info_fields sinfo) field_sbs) (\_.
         // return exp info with found shape
-        errorLogMonad_return (mk_exp_return (NamedB name
-            field_sbs)))))))) /\
+        errorLogMonad_return (mk_exp_return (NamedB name field_sbs)))))) /\
    (static_check_exp ctxt (pan_NField field' exp) =
       errorLogMonad_bind (static_check_exp ctxt exp) (\
         // check struct exp
@@ -971,10 +968,10 @@ let static_check_exp_def,static_check_exp_ind = define_guess
         // return exp info
         errorLogMonad_return (mk_exp_return (WordB Trusted))))) /\
    (static_check_exp ctxt (pan_Op bop exps) =
-      errorLogMonad_bind (
-        op_str << --(binop_to_str bop)) (\_. errorLogMonad_bind (
+      (let
+        op_str = binop_to_str bop in let
         // check num of op args
-        nargs << --(LENGTH exps)) (\_.
+        nargs = LENGTH exps in
         errorLogMonad_bind (match bop with asm_Sub ->
           if ~(nargs = 2) then
             errorMonad_error (GenErr (get_oparg_msg T (implode "2")
@@ -993,12 +990,12 @@ let static_check_exp_def,static_check_exp_ind = define_guess
             (exps_return_sh_bds esret)) (\
         // check arg shapes
         b.
-        errorLogMonad_return (mk_exp_return (WordB b)))))))) /\
+        errorLogMonad_return (mk_exp_return (WordB b))))))) /\
    (static_check_exp ctxt (pan_Panop pop exps) =
-      errorLogMonad_bind (
-        op_str << --(panop_to_str pop)) (\_. errorLogMonad_bind (
+      (let
+        op_str = panop_to_str pop in let
         // check num of op args
-        nargs << --(LENGTH exps)) (\_.
+        nargs = LENGTH exps in
         errorLogMonad_bind (match pop with pan_Mul ->
           if ~(nargs = 2) then
             errorMonad_error (GenErr (get_oparg_msg T (implode "2")
@@ -1011,7 +1008,7 @@ let static_check_exp_def,static_check_exp_ind = define_guess
             (exps_return_sh_bds esret)) (\
         // check arg shapes
         b.
-        errorLogMonad_return (mk_exp_return (WordB b)))))))) /\
+        errorLogMonad_return (mk_exp_return (WordB b))))))) /\
    (static_check_exp ctxt (pan_Cmp cop exp1 exp2) =
       errorLogMonad_bind (static_check_exp ctxt exp1) (\
         // check cmp arg exps
@@ -1095,18 +1092,18 @@ let static_check_prog_def,static_check_prog_ind = define_guess
                   (sh_bd_to_str (exp_return_sh_bd eret)) (shape_to_str shape)
                   (panStatic_context_loc
             ctxt) (panStatic_context_scope ctxt)))
-        else errorLogMonad_return one) (\_. errorLogMonad_bind (
+        else errorLogMonad_return one) (\_. let
         // check prog with declared var
-        ctxt' << --(prog_return_last_fupd (K OtherLast)
+        ctxt' = prog_return_last_fupd (K OtherLast)
             (panStatic_context_locals_fupd (K (mlmap_insert
             (panStatic_context_locals ctxt) vname (mk_local_info
-            (exp_return_sh_bd eret)))) ctxt))) (\_. errorLogMonad_bind
+            (exp_return_sh_bd eret)))) ctxt) in errorLogMonad_bind
             (static_check_prog ctxt' prog) (\pret.
         // return prog info without declared var
         errorLogMonad_return (mk_prog_return (prog_return_exits_fun
             pret) (prog_return_exits_loop pret) (prog_return_last pret)
             (mlmap_delete (prog_return_var_delta pret) vname)
-            (prog_return_curr_loc pret))))))))) /\
+            (prog_return_curr_loc pret)))))))) /\
    (static_check_prog ctxt (pan_DecCall vname shape fname args prog) =
       errorLogMonad_bind
         // check for redeclaration
@@ -1142,16 +1139,16 @@ let static_check_prog_def,static_check_prog_ind = define_guess
                 (panStatic_context_loc
             ctxt) (panStatic_context_scope ctxt)))) (\
         // check prog with declared var
-        sb. errorLogMonad_bind (
-        ctxt' << --(prog_return_last_fupd (K OtherLast)
+        sb. let
+        ctxt' = prog_return_last_fupd (K OtherLast)
             (panStatic_context_locals_fupd (K (mlmap_insert
-            (panStatic_context_locals ctxt) vname (mk_local_info sb))) ctxt)))
-            (\_. errorLogMonad_bind (static_check_prog ctxt' prog) (\pret.
+            (panStatic_context_locals ctxt) vname (mk_local_info sb))) ctxt) in
+            errorLogMonad_bind (static_check_prog ctxt' prog) (\pret.
         // return prog info without declared var
         errorLogMonad_return (mk_prog_return (prog_return_exits_fun
             pret) (prog_return_exits_loop pret) (prog_return_last pret)
             (mlmap_delete (prog_return_var_delta pret) vname)
-            (prog_return_curr_loc pret)))))))))))) /\
+            (prog_return_curr_loc pret))))))))))) /\
    (static_check_prog ctxt (pan_Assign pan_Local vname exp) =
       errorLogMonad_bind (check_local_var ctxt vname) (\
         // check for out of scope assignment
@@ -1445,10 +1442,10 @@ let static_check_prog_def,static_check_prog_ind = define_guess
         errorLogMonad_return (mk_prog_return F F OtherLast (mlmap_empty
             mlstring_compare) (panStatic_context_loc ctxt))))) /\
    (static_check_prog ctxt (pan_Seq prog1 prog2) =
-      errorLogMonad_bind (
+      (let
         (
          // check for prior warnable unreachability
-         warn_p1,ctxt1) << --(reached_warnable prog1 ctxt)) (\_.
+         warn_p1,ctxt1) = reached_warnable prog1 ctxt in
         errorLogMonad_bind (match warn_p1 with SOME ls ->
           errorLogMonad_log (WarningErr (get_unreach_msg
               (panStatic_context_loc ctxt1) (last_to_str ls)
@@ -1456,22 +1453,22 @@ let static_check_prog_def,static_check_prog_ind = define_guess
         | NONE -> errorLogMonad_return one) (\_. errorLogMonad_bind
             (static_check_prog ctxt1 prog1) (\
         // check first prog
-        pret1. errorLogMonad_bind (
+        pret1. let
         // update unreachability after first prog
-        next_r << --(next_is_reachable (panStatic_context_is_reachable
-            ctxt1) (prog_return_last pret1))) (\_. errorLogMonad_bind (
-        ctxt2 << --(panStatic_context_loc_fupd (K (prog_return_curr_loc
-            pret1)) (prog_return_last_fupd (K
+        next_r = next_is_reachable (panStatic_context_is_reachable ctxt1)
+            (prog_return_last pret1) in let
+        ctxt2 = panStatic_context_loc_fupd (K (prog_return_curr_loc pret1))
+            (prog_return_last_fupd (K
             (if next_now_unreachable (panStatic_context_is_reachable ctxt1)
                 next_r then prog_return_last pret1
             else prog_return_last ctxt1))
                 (panStatic_context_is_reachable_fupd (K next_r)
                 (panStatic_context_locals_fupd (K (seq_loc_inf
                 (panStatic_context_locals ctxt1) (prog_return_var_delta
-                pret1))) ctxt1))))) (\_. errorLogMonad_bind (
+                pret1))) ctxt1))) in let
         (
          // check for warnable unreachability after first prog
-         warn_p2,ctxt3) << --(reached_warnable prog2 ctxt2)) (\_.
+         warn_p2,ctxt3) = reached_warnable prog2 ctxt2 in
         errorLogMonad_bind (match warn_p2 with SOME ls ->
           errorLogMonad_log (WarningErr (get_unreach_msg
               (panStatic_context_loc ctxt3) (last_to_str ls)
@@ -1486,7 +1483,7 @@ let static_check_prog_def,static_check_prog_ind = define_guess
             pret1 \/ prog_return_exits_loop pret2) (seq_last_stmt
             (prog_return_last pret1) (prog_return_last pret2)) (seq_loc_inf
             (prog_return_var_delta pret1) (prog_return_var_delta pret2))
-            (prog_return_curr_loc pret2))))))))))) /\
+            (prog_return_curr_loc pret2)))))))) /\
    (static_check_prog ctxt (pan_If exp prog1 prog2) =
       errorLogMonad_bind (static_check_exp ctxt exp) (\
         // check condition exp
@@ -1501,17 +1498,17 @@ let static_check_prog_def,static_check_prog_ind = define_guess
         // check branches
         pret1. errorLogMonad_bind (static_check_prog
             (panStatic_context_loc_fupd (K (prog_return_curr_loc pret1)) ctxt)
-            prog2) (\pret2. errorLogMonad_bind (
+            prog2) (\pret2. let
         // return prog info by combining both appropriately
-        double_ret << --(prog_return_exits_fun pret1
-            /\ prog_return_exits_fun pret2)) (\_. errorLogMonad_bind (
-        double_loop_exit << --(prog_return_exits_loop pret1
-            /\ prog_return_exits_loop pret2)) (\_.
+        double_ret = (prog_return_exits_fun pret1 /\ prog_return_exits_fun
+            pret2) in let
+        double_loop_exit = (prog_return_exits_loop pret1
+            /\ prog_return_exits_loop pret2) in
         errorLogMonad_return (mk_prog_return double_ret
             double_loop_exit (branch_last_stmt double_ret double_loop_exit)
             (branch_loc_inf (panStatic_context_locals ctxt)
             (prog_return_var_delta pret1) (prog_return_var_delta pret2))
-            (prog_return_curr_loc pret2))))))))) /\
+            (prog_return_curr_loc pret2))))))) /\
    (static_check_prog ctxt (pan_While exp prog) =
       errorLogMonad_bind (static_check_exp ctxt exp) (\
         // check condition exp
@@ -1792,8 +1789,8 @@ let static_check_progs_def,static_check_progs_ind = define_guess
       // not a function
       static_check_progs fctxt gctxt sctxt ectxt decls) /\
    (static_check_progs fctxt gctxt sctxt ectxt (CONS (Function fi) decls) =
-      errorLogMonad_bind (
-        (param_names,param_shapes) << --(UNZIP (func_info_params fi))) (\_.
+      (let
+        (param_names,param_shapes) = UNZIP (func_info_params fi) in
           errorLogMonad_bind (match OPT_MMAP (sh_bd_from_sh sctxt Trusted)
               param_shapes with
             // return exp info with stored shape
@@ -1803,13 +1800,13 @@ let static_check_progs_def,static_check_progs_ind = define_guess
             NONE -> errorMonad_error (ScopeErr (get_implementation_err_msg
             (implode "static analysis failed to convert in-scope shape")
             (implode "") (FunScope (fun_decl_name fi) (implode "")))))
-                (\param_sbs. errorLogMonad_bind (
+                (\param_sbs. let
         // setup initial checking context
-        ctxt << --(mk_panStatic_context
+        ctxt = mk_panStatic_context
                     (FOLDL (\m (v,sb). mlmap_insert m v (mk_local_info sb))
                       (mlmap_empty mlstring_compare) param_sbs) gctxt fctxt
                           ectxt sctxt (FunScope (fun_decl_name fi) (implode
-                          "")) F IsReach InvisLast (implode ""))) (\_.
+                          "")) F IsReach InvisLast (implode "") in
                           errorLogMonad_bind (static_check_prog ctxt
                           (fun_decl_body fi)) (\
         // check function body
@@ -1822,7 +1819,7 @@ let static_check_progs_def,static_check_progs_ind = define_guess
                   implode "\n"]))
         else errorLogMonad_return one) (\_.
         // check remaining functions
-        static_check_progs fctxt gctxt sctxt ectxt decls))))))`;;
+        static_check_progs fctxt gctxt sctxt ectxt decls)))))`;;
 
 (*
   static_check_decls returns:
@@ -1837,11 +1834,11 @@ let static_check_decls_def,static_check_decls_ind = define_guess
       static_check_decls fctxt gctxt sctxt ectxt decls) /\
    (static_check_decls fctxt gctxt sctxt ectxt (CONS (Decl shape vname exp)
     decls) =
-      errorLogMonad_bind (
+      (let
         // setup initial checking context
-        ctxt << --(mk_panStatic_context (mlmap_empty mlstring_compare)
-            gctxt (mlmap_empty mlstring_compare) ectxt sctxt (DeclScope vname)
-            F IsReach InvisLast (implode ""))) (\_. errorLogMonad_bind
+        ctxt = mk_panStatic_context (mlmap_empty mlstring_compare) gctxt
+            (mlmap_empty mlstring_compare) ectxt sctxt (DeclScope vname) F
+            IsReach InvisLast (implode "") in errorLogMonad_bind
         // check for redeclaration
         (check_redec_var (panStatic_context_scope_fupd (K TopLevel) ctxt)
             vname) (\_. errorLogMonad_bind
@@ -1978,12 +1975,12 @@ let static_check_names_def,static_check_names_ind = define_guess
        // check field shapes
        // TODO: decl locs
        (check_id_shapes sctxt (implode "") (StcScope name (implode ""))
-         flds) (\_. errorLogMonad_bind (
+         flds) (\_. let
        // setup struct info
-       info << --(mk_struct_info flds (size_of_sh_with_ctxt sctxt (pan_Comb
-         (MAP SND flds))))) (\_.
+       info = mk_struct_info flds (size_of_sh_with_ctxt sctxt (pan_Comb (MAP
+         SND flds))) in
        // check remaining names
-       static_check_names (CONS (name,info) sctxt) decls))))
+       static_check_names (CONS (name,info) sctxt) decls)))
    | CONS _ decls ->
      // not a struct name
      static_check_names sctxt decls`;;

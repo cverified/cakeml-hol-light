@@ -835,8 +835,8 @@ if concl stackSem_fix_clock_IMP <> `T` then
   cake_term_facts := stackSem_fix_clock_IMP :: (!cake_term_facts);;
 
 (* the clauses in two quotations: dest is num and (num + num); ret is num and
-   ((stackLang$prog # num # num # num) option); v is ('w word_loc) and num,
-   which one quotation cannot typecheck *)
+   ((stackLang$prog # num # num # num) option), which one quotation cannot
+   typecheck *)
 let stackSem_evaluate_def,stackSem_evaluate_ind = assume_definition_rec_clauses
   "termination (CHEAT_TAC)"
   [`(stackSem_evaluate ((stack_Skip:'a stack_prog),s) =
@@ -859,6 +859,22 @@ let stackSem_evaluate_def,stackSem_evaluate_ind = assume_definition_rec_clauses
     (stackSem_evaluate (stack_Inst i,s) =
          match stackSem_inst i s with SOME s1 -> (NONE,s1)
          | NONE -> (SOME stackSem_Error,s)) /\
+    (stackSem_evaluate (stack_Get v name,s) =
+         if ~(stackSem_state_use_store s) then (SOME stackSem_Error,s) else
+             match FLOOKUP (stackSem_state_store s) name with SOME x ->
+             (NONE,stackSem_set_var v x s)
+         | NONE -> (SOME stackSem_Error,s)) /\
+    (stackSem_evaluate (stack_Set name v,s) =
+         if ~(stackSem_state_use_store s) then (SOME stackSem_Error,s) else
+             match stackSem_get_var v s with SOME w -> (NONE,stackSem_set_store
+             name w s)
+         | NONE -> (SOME stackSem_Error,s)) /\
+    (stackSem_evaluate (stack_OpCurrHeap binop v src,s) =
+         if ~(stackSem_state_use_store s) then (SOME stackSem_Error,s) else
+             match stackSem_word_exp s (word_Op binop [word_Var src;
+             word_Lookup CurrHeap]) with SOME w -> (NONE,stackSem_set_var v
+             (word_Word w) s)
+         | _ -> (SOME stackSem_Error,s)) /\
     (stackSem_evaluate (stack_Tick,s) =
          if stackSem_state_clock s = 0 then (SOME
              stackSem_TimeOut,stackSem_empty_env s)
@@ -1073,24 +1089,17 @@ let stackSem_evaluate_def,stackSem_evaluate_ind = assume_definition_rec_clauses
              else (NONE,stackSem_set_var r (word_Word (w <<
                  backend_common_word_shift (:'a)))
                            (stackSem_state_stack_space_fupd (K (w2n w)) s))
-         | _ -> (SOME stackSem_Error,s))`;
-   `(stackSem_evaluate (stack_Get v name,s) =
-         if ~(stackSem_state_use_store s) then (SOME stackSem_Error,s) else
-             match FLOOKUP (stackSem_state_store s) name with SOME x ->
-             (NONE,stackSem_set_var v x s)
-         | NONE -> (SOME stackSem_Error,s)) /\
-    (stackSem_evaluate (stack_Set name v,s) =
-         if ~(stackSem_state_use_store s) then (SOME stackSem_Error,s) else
-             match stackSem_get_var v s with SOME w -> (NONE,stackSem_set_store
-             name w s)
-         | NONE -> (SOME stackSem_Error,s)) /\
-    (stackSem_evaluate (stack_OpCurrHeap binop v src,s) =
-         if ~(stackSem_state_use_store s) then (SOME stackSem_Error,s) else
-             match stackSem_word_exp s (word_Op binop [word_Var src;
-             word_Lookup CurrHeap]) with SOME w -> (NONE,stackSem_set_var v
-             (word_Word w) s)
          | _ -> (SOME stackSem_Error,s)) /\
-    (stackSem_evaluate (stack_Call ret dest handler,s) =
+    (stackSem_evaluate (stack_BitmapLoad r v,s) =
+         if ~(stackSem_state_use_stack s) \/ r = v then (SOME
+             stackSem_Error,s) else match stackSem_get_var v s with SOME
+             (word_Word w) ->
+             if LENGTH (stackSem_state_bitmaps s) <= w2n w then (SOME
+                 stackSem_Error,s)
+             else (NONE,stackSem_set_var r (word_Word (EL (w2n w)
+                 (stackSem_state_bitmaps s))) s)
+         | _ -> (SOME stackSem_Error,s))`;
+   `stackSem_evaluate (stack_Call ret dest handler,s) =
          match ret with
            // tail call
            NONE ->
@@ -1131,16 +1140,7 @@ let stackSem_evaluate_def,stackSem_evaluate_ind = assume_definition_rec_clauses
                   | (NONE,s) -> (SOME stackSem_Error,s)
                   | (SOME (stackSem_Break _),s) -> (SOME stackSem_Error,s)
                   | (SOME (stackSem_Continue _),s) -> (SOME stackSem_Error,s)
-                  | (res,s) -> (res,s))))) /\
-    (stackSem_evaluate (stack_BitmapLoad r v,s) =
-         if ~(stackSem_state_use_stack s) \/ r = v then (SOME
-             stackSem_Error,s) else match stackSem_get_var v s with SOME
-             (word_Word w) ->
-             if LENGTH (stackSem_state_bitmaps s) <= w2n w then (SOME
-                 stackSem_Error,s)
-             else (NONE,stackSem_set_var r (word_Word (EL (w2n w)
-                 (stackSem_state_bitmaps s))) s)
-         | _ -> (SOME stackSem_Error,s))`];;
+                  | (res,s) -> (res,s))))`];;
 
 (* We prove that the clock never increases. *)
 
@@ -1167,11 +1167,8 @@ let stackSem_inst_clock = prove
   stackSem_state_clock s`,
   CHEAT_TAC);;
 
-(* [local] *)
-let sh_mem_op_clock = prove
- (`sh_mem_op op r a s = (res,s') ==> stackSem_state_clock s' <=
-  stackSem_state_clock s`,
-  CHEAT_TAC);;
+(* HOL4 stackSemScript.sml:1069-1077: a theorem whose statement the port
+   cannot state yet: sh_mem_op_clock *)
 
 (* evaluate_clock *)
 let stackSem_evaluate_clock = prove

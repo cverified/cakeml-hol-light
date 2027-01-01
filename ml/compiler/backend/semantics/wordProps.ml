@@ -1737,14 +1737,111 @@ let cut_state_const = prove
 (* HOL4 wordPropsScript.sml:1303-1309: the ML values that the definitions
    below antiquote *)
 
-(* HOL4 wordPropsScript.sml:1311-1325: a theorem whose statement the port
-   cannot state yet: evaluate_clock_const *)
+(* [local] *)
+let evaluate_clock_const = prove
+ (`((!s r s'. wordSem_evaluate ((word_Skip),s) = (r,s') ==>
+  wordSem_state_clock s' = wordSem_state_clock s) /\ (!n names s r s'.
+  wordSem_evaluate ((word_Alloc n names),s) = (r,s') ==> wordSem_state_clock
+  s' = wordSem_state_clock s) /\ (!t1 t2 addr offset words s r s'.
+  wordSem_evaluate ((word_StoreConsts t1 t2 addr offset words),s) = (r,s')
+  ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!pri moves s r s'.
+  wordSem_evaluate ((word_Move pri moves),s) = (r,s') ==> wordSem_state_clock
+  s' = wordSem_state_clock s) /\ (!i s r s'. wordSem_evaluate ((word_Inst
+  i),s) = (r,s') ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!v
+  exp s r s'. wordSem_evaluate ((word_Assign v exp),s) = (r,s') ==>
+  wordSem_state_clock s' = wordSem_state_clock s) /\ (!v name s r s'.
+  wordSem_evaluate ((word_Get v name),s) = (r,s') ==> wordSem_state_clock s'
+  = wordSem_state_clock s) /\ (!v exp s r s'. wordSem_evaluate ((word_Set v
+  exp),s) = (r,s') ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!b
+  dst src s r s'. wordSem_evaluate ((word_OpCurrHeap b dst src),s) = (r,s')
+  ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!exp v s r s'.
+  wordSem_evaluate ((word_Store exp v),s) = (r,s') ==> wordSem_state_clock s'
+  = wordSem_state_clock s) /\ (!n ms s r s'. wordSem_evaluate ((word_Return n
+  ms),s) = (r,s') ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!n
+  s r s'. wordSem_evaluate ((word_Raise n),s) = (r,s') ==>
+  wordSem_state_clock s' = wordSem_state_clock s) /\ (!k s r s'.
+  wordSem_evaluate ((word_Break k),s) = (r,s') ==> wordSem_state_clock s' =
+  wordSem_state_clock s) /\ (!k s r s'. wordSem_evaluate ((word_Continue
+  k),s) = (r,s') ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!r
+  l1 s r s'. wordSem_evaluate ((word_LocValue r l1),s) = (r,s') ==>
+  wordSem_state_clock s' = wordSem_state_clock s) /\ (!ptr len dptr dlen
+  names s r s'. wordSem_evaluate ((word_Install ptr len dptr dlen names),s) =
+  (r,s') ==> wordSem_state_clock s' = wordSem_state_clock s) /\ (!r1 r2 s r
+  s'. wordSem_evaluate ((word_CodeBufferWrite r1 r2),s) = (r,s') ==>
+  wordSem_state_clock s' = wordSem_state_clock s) /\ (!r1 r2 s r s'.
+  wordSem_evaluate ((word_DataBufferWrite r1 r2),s) = (r,s') ==>
+  wordSem_state_clock s' = wordSem_state_clock s) /\ (!ffi_index ptr1 len1
+  ptr2 len2 names s r s'. wordSem_evaluate ((word_FFI ffi_index ptr1 len1
+  ptr2 len2 names),s) = (r,s') ==> wordSem_state_clock s' =
+  wordSem_state_clock s) /\ (!op v exp s r s'. wordSem_evaluate
+  ((word_ShareInst op v exp),s) = (r,s') ==> wordSem_state_clock s' =
+  wordSem_state_clock s))`,
+  CHEAT_TAC);;
 
 (* HOL4 wordPropsScript.sml:1327-1332: the ML values that the definitions
    below antiquote *)
 
-(* HOL4 wordPropsScript.sml:1334-1345: a theorem whose statement the port
-   cannot state yet: evaluate_clock_with_const *)
+(* [local] *)
+let evaluate_clock_with_const = prove
+ (`((!s k. wordSem_evaluate (word_Skip,wordSem_state_clock_fupd (K k) s) =
+  (\(r,s). (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_Skip),s))) /\ (!n names s k. wordSem_evaluate ((word_Alloc n
+  names),wordSem_state_clock_fupd (K k) s) = (\(r,s).
+  (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate ((word_Alloc n
+  names),s))) /\ (!t1 t2 addr offset words s k. wordSem_evaluate
+  ((word_StoreConsts t1 t2 addr offset words),wordSem_state_clock_fupd (K k)
+  s) = (\(r,s). (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_StoreConsts t1 t2 addr offset words),s))) /\ (!pri moves s k.
+  wordSem_evaluate ((word_Move pri moves),wordSem_state_clock_fupd (K k) s) =
+  (\(r,s). (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_Move pri moves),s))) /\ (!i s k. wordSem_evaluate ((word_Inst
+  i),wordSem_state_clock_fupd (K k) s) = (\(r,s). (r,wordSem_state_clock_fupd
+  (K k) s)) (wordSem_evaluate ((word_Inst i),s))) /\ (!v exp s k.
+  wordSem_evaluate ((word_Assign v exp),wordSem_state_clock_fupd (K k) s) =
+  (\(r,s). (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_Assign v exp),s))) /\ (!v name s k. wordSem_evaluate ((word_Get v
+  name),wordSem_state_clock_fupd (K k) s) = (\(r,s).
+  (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate ((word_Get v
+  name),s))) /\ (!v exp s k. wordSem_evaluate ((word_Set v
+  exp),wordSem_state_clock_fupd (K k) s) = (\(r,s).
+  (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate ((word_Set v
+  exp),s))) /\ (!b dst src s k. wordSem_evaluate ((word_OpCurrHeap b dst
+  src),wordSem_state_clock_fupd (K k) s) = (\(r,s).
+  (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate ((word_OpCurrHeap b
+  dst src),s))) /\ (!exp v s k. wordSem_evaluate ((word_Store exp
+  v),wordSem_state_clock_fupd (K k) s) = (\(r,s). (r,wordSem_state_clock_fupd
+  (K k) s)) (wordSem_evaluate ((word_Store exp v),s))) /\ (!n ms s k.
+  wordSem_evaluate ((word_Return n ms),wordSem_state_clock_fupd (K k) s) =
+  (\(r,s). (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_Return n ms),s))) /\ (!n s k. wordSem_evaluate ((word_Raise
+  n),wordSem_state_clock_fupd (K k) s) = (\(r,s). (r,wordSem_state_clock_fupd
+  (K k) s)) (wordSem_evaluate ((word_Raise n),s))) /\ (!k s k.
+  wordSem_evaluate ((word_Break k),wordSem_state_clock_fupd (K k) s) =
+  (\(r,s). (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_Break k),s))) /\ (!k s k. wordSem_evaluate ((word_Continue
+  k),wordSem_state_clock_fupd (K k) s) = (\(r,s). (r,wordSem_state_clock_fupd
+  (K k) s)) (wordSem_evaluate ((word_Continue k),s))) /\ (!r l1 s k.
+  wordSem_evaluate ((word_LocValue r l1),wordSem_state_clock_fupd (K k) s) =
+  (\(r,s). (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_LocValue r l1),s))) /\ (!ptr len dptr dlen names s k.
+  wordSem_evaluate ((word_Install ptr len dptr dlen
+  names),wordSem_state_clock_fupd (K k) s) = (\(r,s).
+  (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate ((word_Install ptr
+  len dptr dlen names),s))) /\ (!r1 r2 s k. wordSem_evaluate
+  ((word_CodeBufferWrite r1 r2),wordSem_state_clock_fupd (K k) s) = (\(r,s).
+  (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_CodeBufferWrite r1 r2),s))) /\ (!r1 r2 s k. wordSem_evaluate
+  ((word_DataBufferWrite r1 r2),wordSem_state_clock_fupd (K k) s) = (\(r,s).
+  (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_DataBufferWrite r1 r2),s))) /\ (!ffi_index ptr1 len1 ptr2 len2 names
+  s k. wordSem_evaluate ((word_FFI ffi_index ptr1 len1 ptr2 len2
+  names),wordSem_state_clock_fupd (K k) s) = (\(r,s).
+  (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate ((word_FFI
+  ffi_index ptr1 len1 ptr2 len2 names),s))) /\ (!op v exp s k.
+  wordSem_evaluate ((word_ShareInst op v exp),wordSem_state_clock_fupd (K k)
+  s) = (\(r,s). (r,wordSem_state_clock_fupd (K k) s)) (wordSem_evaluate
+  ((word_ShareInst op v exp),s))))`,
+  CHEAT_TAC);;
 
 (******CONST LEMMAS END *****)
 
@@ -2584,9 +2681,9 @@ let flush_state_option_le_stack_max_preserved = prove
 
 
 let LASTN_stack_size_SOME = prove
- (`!n stack' stack' x.
-   LASTN n stack' = stack' /\
-   stack_size stack' = SOME x /\ n <= LENGTH stack' ==>
+ (`!n stack'' stack' x.
+   LASTN n stack'' = stack' /\
+   stack_size stack'' = SOME x /\ n <= LENGTH stack'' ==>
    (?y. stack_size stack' = SOME y /\ y <= x)`,
   CHEAT_TAC);;
 
@@ -2804,7 +2901,7 @@ let env_to_list_PERM = prove
   CHEAT_TAC);;
 
 let permute_swap_lemma2 = prove
- (`!prog st perm stack'.
+ (`!prog st perm stack''.
    let (res,rst) = wordSem_evaluate (prog,st) in
      ~(res = SOME wordSem_Error) /\ no_alloc_code (wordSem_state_code st)
        /\ no_alloc prog /\
@@ -2813,10 +2910,10 @@ let permute_swap_lemma2 = prove
                               (StackFrame ss l env h,StackFrame ss' l' env'
                                 h') ->
                               ss = ss' /\ h = h' /\ l = l' /\ PERM env env'
-                                /\ ALL_DISTINCT (MAP FST env)) stack'
+                                /\ ALL_DISTINCT (MAP FST env)) stack''
                                 (wordSem_state_stack st) ==>
      (?perm' stack'.
-       wordSem_evaluate (prog,wordSem_state_stack_fupd (K stack')
+       wordSem_evaluate (prog,wordSem_state_stack_fupd (K stack'')
          (wordSem_state_permute_fupd (K perm) st)) =
          (res,wordSem_state_stack_fupd (K stack') (wordSem_state_permute_fupd
          (K perm') rst)) /\
@@ -2833,7 +2930,7 @@ let permute_swap_lemma2 = prove
 (* HOL4 wordPropsScript.sml:5168: a proof *)
 
 let permute_swap_lemma3 = prove
- (`!prog st perm stack'.
+ (`!prog st perm stack''.
    let (res,rst) = wordSem_evaluate (prog,st) in
      ~(res = SOME wordSem_Error) /\ no_alloc_code (wordSem_state_code st)
        /\ no_alloc prog /\
@@ -2853,8 +2950,8 @@ let permute_swap_lemma3 = prove
   CHEAT_TAC);;
 
 let word_cmp_Word_Word = prove
- (`wordSem_word_cmp cmp (word_Word c) (word_Word c') = SOME (asm_word_cmp cmp c
-  c')`,
+ (`wordSem_word_cmp cmp (word_Word c) (word_Word c') = SOME (asm_word_cmp cmp
+  c c')`,
   CHEAT_TAC);;
 add_simp word_cmp_Word_Word;;
 

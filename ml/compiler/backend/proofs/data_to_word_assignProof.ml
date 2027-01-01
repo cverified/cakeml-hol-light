@@ -521,7 +521,7 @@ let state_rel_IMP_test_zero = prove
  (`data_to_word_gcProof_state_rel c l1 l2 s (t:('a,'c,'ffi)wordSem_state) vs
   locs /\
     dataSem_get_var i (dataSem_state_locals s) = SOME (dataSem_Number n) ==>
-    (?w. wordSem_get_var (adjust_var i) t = SOME (word_Word w) /\ (w =
+    (?w. dataSem_get_var (adjust_var i) t = SOME (word_Word w) /\ (w =
       (n2w 0) <=> (n = (&0))))`,
   CHEAT_TAC);;
 
@@ -1432,16 +1432,17 @@ let evaluate_AssignCmp = prove
 let evaluate_StringCmpMin = prove
  (`wordSem_evaluate (word_Seq (word_Assign 9 (word_Var 5))
                  (word_Seq (word_If asm_Lower 7 (asm_Reg 5) (word_Assign 9
-                   (word_Var 7)) word_Skip) p),state_locals_fupd (K l)
+                   (word_Var 7)) word_Skip) p),wordSem_state_locals_fupd (K l)
              t1) =
    match (sptree_lookup 5 l,sptree_lookup 7 l) with (SOME (word_Word
      w1),SOME (word_Word w2)) ->
-       wordSem_evaluate (p,state_locals_fupd (K (sptree_insert 9 (word_Word
-         (n2w (MIN (w2n w1) (w2n w2)))) l)) t1)
+       wordSem_evaluate (p,wordSem_state_locals_fupd (K (sptree_insert 9
+         (word_Word (n2w (MIN (w2n w1) (w2n w2)))) l)) t1)
    | _ ->
        wordSem_evaluate (word_Seq (word_Assign 9 (word_Var 5))
                      (word_Seq (word_If asm_Lower 7 (asm_Reg 5) (word_Assign
-                       9 (word_Var 7)) word_Skip) p),state_locals_fupd (K l)
+                       9 (word_Var 7)) word_Skip) p),wordSem_state_locals_fupd
+                       (K l)
                  t1)`,
   CHEAT_TAC);;
 
@@ -2058,8 +2059,8 @@ let call_env_push_env_dec_clock_lift_locals = prove
 (* [local] *)
 let call_env_push_env_dec_clock_stack_max = prove
  (`dataSem_state_stack_max
-     (dataSem_call_env args ls (dataSem_push_env env F
-       (dataSem_dec_clock (s:('c,'ffi)dataSem_state)))) =
+     (dataSem_call_env args ls (dataSem_push_env env F (dataSem_dec_clock
+       (s:('c,'ffi)dataSem_state)))) =
        OPTION_MAP2 MAX
          (OPTION_MAP2 MAX (dataSem_state_stack_max s)
             (OPTION_MAP2 (((+)):num->num->num) (dataSem_state_locals_size s)
@@ -3795,7 +3796,7 @@ let assign_Label = prove
 (* do_app_Ref *)
 let data_to_word_assignProof_do_app_Ref = prove
  (`dataSem_do_app (clos_MemOp clos_Ref) vals x =
-    (match consume_space (LENGTH vals + 1) x with
+    match consume_space (LENGTH vals + 1) x with
       NONE -> Rerr (Rabort Rtype_error)
     | SOME s1 ->
       Rval
@@ -3810,7 +3811,7 @@ let data_to_word_assignProof_do_app_Ref = prove
                (dataSem_state_refs_fupd (K (sptree_insert (minimal ptr. ~(ptr
                IN sptree_domain (dataSem_state_refs s1))) (bvlSem_ValueArray
                vals) (dataSem_state_refs s1)))
-         s1))))`,
+         s1)))`,
   CHEAT_TAC);;
 
 let assign_Ref = prove

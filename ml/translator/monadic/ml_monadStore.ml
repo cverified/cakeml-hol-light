@@ -157,7 +157,7 @@ let H_STAR_empty = prove
 
 (* H_STAR_TRUE *)
 let ml_monadStore_H_STAR_TRUE = prove
- (`(H * &T = H) /\ (&T * H = H)`,
+ (`(H * cond T = H) /\ (cond T * H = H)`,
   CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)

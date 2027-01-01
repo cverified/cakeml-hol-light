@@ -62,8 +62,8 @@ let lsl_lem4 = prove
 (* [local] *)
 let lsl_lem5 = prove
  (`!n. n < 64 ==>
-         ((v2w (PAD_LEFT F 64 (PAD_LEFT T n [])):word64) = (FCP (?_i i) <
-           n))`,
+         ((v2w (PAD_LEFT F 64 (PAD_LEFT T n [])):word64) = (word_of_bits
+           (\i. i < n)))`,
   CHEAT_TAC);;
 
 (* HOL4 arm8_targetProofScript.sml:101: the ML values that the definitions

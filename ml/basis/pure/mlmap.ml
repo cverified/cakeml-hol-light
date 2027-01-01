@@ -163,7 +163,8 @@ add_simp TotOrd_key_set;;
 let to_fmap_thm = prove
  (`!t cmp.
      TotOrd cmp ==>
-     mlmap_to_fmap cmp t = MAP_KEYS (\x. {x}) (mlmap_to_fmap (Map cmp t))`,
+     balanced_map_to_fmap cmp t = MAP_KEYS (\x. {x}) (mlmap_to_fmap (Map
+       cmp t))`,
   CHEAT_TAC);;
 
 let empty_thm = prove

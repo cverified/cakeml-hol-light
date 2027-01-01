@@ -87,8 +87,8 @@ let mk_Loop (b,ns,p) =
   at_A (list_mk_icomb "word_bignum_Loop" [b; ns; p]);;
 let mk_Load (n,i,a) =
   at_A (list_mk_icomb "word_bignum_Load" [n; i; a]);;
-let mk_Imm w = at_A (list_mk_icomb "Imm" [w]);;
-let mk_Reg n = at_A (list_mk_icomb "Reg" [n]);;
+let mk_Imm w = at_A (list_mk_icomb "asm_Imm" [w]);;
+let mk_Reg n = at_A (list_mk_icomb "asm_Reg" [n]);;
 
 let is_Rec tm =
   try fst(dest_const(fst(strip_comb tm))) = "word_bignum_Rec"

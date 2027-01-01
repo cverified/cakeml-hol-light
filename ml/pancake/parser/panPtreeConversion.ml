@@ -407,7 +407,8 @@ let conv_Exp_def,conv_Exp_ind = define_guess_clauses
                            then SOME (pan_Const (n2w 1))
                        else if panPtreeConversion_tokcheck leaf (kw FalseK)
                            then SOME (pan_Const (n2w 0))
-                       else APPEND (conv_const leaf) (conv_var leaf)) /\
+                       else OPTION_CHOICE (conv_const leaf) (conv_var
+                           leaf)) /\
     (conv_binaryExps [] e = SOME e) /\
     (conv_binaryExps _ _ = NONE) /\
     // Impossible: ruled out by grammar.

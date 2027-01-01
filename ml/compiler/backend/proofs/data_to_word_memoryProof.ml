@@ -2808,8 +2808,8 @@ let num_less_thm = prove
 (* permute stack *)
 
 let all_ts_permute = prove
- (`!(refs:(dataSem_v bvlSem_ref) spt) stack' stack'.
-     PERM stack' stack' ==> all_ts refs stack' = all_ts refs stack'`,
+ (`!(refs:(dataSem_v bvlSem_ref) spt) stack'' stack'.
+     PERM stack'' stack' ==> all_ts refs stack'' = all_ts refs stack'`,
   CHEAT_TAC);;
 
 let reachable_refs_stack_subset = prove

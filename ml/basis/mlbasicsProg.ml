@@ -15,10 +15,13 @@
 
 needs "basis/StringProg.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "characteristic/cfApp.ml";;
+needs "characteristic/cfFFIType.ml";;
+needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "lib/location.ml";;
+needs "lib/set_sep.ml";;
 needs "semantics/ast.ml";;
-needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
@@ -69,11 +72,24 @@ val _ = append_prog
 
 (* HOL4 mlbasicsProgScript.sml:73-80: code that the source has in a comment *)
 
-(* HOL4 mlbasicsProgScript.sml:82-87: a theorem whose statement the port
-   cannot state yet: deref_spec *)
+cake_declare "deref_v" `:semanticPrimitives_v`;;
 
-(* HOL4 mlbasicsProgScript.sml:89-95: a theorem whose statement the port
-   cannot state yet: assign_spec *)
+let deref_spec = prove
+ (`!xv. app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+  list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list) (deref_v)
+  [rv]
+          (REF rv xv) (POSTv (\yv. cond (xv = yv) * REF rv xv))`,
+  CHEAT_TAC);;
+
+cake_declare "assign_v" `:semanticPrimitives_v`;;
+
+let assign_spec = prove
+ (`!rv xv yv.
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (assign_v) [rv; yv]
+       (REF rv xv) (POSTv (\v. cond (UNIT_TYPE one v) * REF rv yv))`,
+  CHEAT_TAC);;
 
 let bool_toString_def = new_definition
   `bool_toString b = if b then (implode "True") else (implode "False")`;;
@@ -102,8 +118,8 @@ let pair_toString_def = new_definition
    antiquote *)
 
 let fail_exn_def = new_definition
-  `Fail_exn s v = (?sv. v = semanticPrimitives_Conv (SOME ((implode
-  "Fail"))) [sv] /\ STRING_TYPE s sv)`;;
+  `Fail_exn s v = (?sv. v = semanticPrimitives_Conv (SOME (ExnStamp 4)) [sv]
+  /\ STRING_TYPE s sv)`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

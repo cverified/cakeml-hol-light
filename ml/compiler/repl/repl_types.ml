@@ -395,7 +395,7 @@ let repl_types_T_F = prove
      (?s env fr ft fe l.
        repl_types F (ffi,rs) (types',s,env) /\
        evaluate_skip_state_rel l fr ft fe s t /\
-       envRel_env_rel fr ft fe env env1 /\
+       evaluate_skip_env_rel fr ft fe env env1 /\
        ALL (\(a,b,loc). loc < l) rs)`,
   CHEAT_TAC);;
 

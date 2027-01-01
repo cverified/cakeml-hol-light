@@ -1185,9 +1185,8 @@ let ns_nub_def,ns_nub_ind = define_shaped_rec_clauses
    replacing the CHEAT_TAC is all that is left *)
 let ns_to_alist_def,ns_to_alist_ind = define_guess_cheat_clauses
   [`ns_to_alist (Bind [] []) = []`;
-   `ns_to_alist (Bind [] (CONS (n,x) ms)) = APPEND
-        (MAP (\(x,y). (strcat (strcat n (implode ".")) x,y)) (ns_to_alist
-            x))
+   `ns_to_alist (Bind [] (CONS (n,x) ms)) = APPEND (MAP (\(x,y). (strcat
+    (strcat n (implode ".")) x,y)) (ns_to_alist x))
         (ns_to_alist (Bind [] ms))`;
    `ns_to_alist (Bind (CONS (s,x) xs) m) = CONS (s,x) (ns_to_alist (Bind
     xs m))`];;

@@ -15,6 +15,7 @@ needs "characteristic/cf.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfStore.ml";;
+needs "compiler/backend/reg_alloc/reg_alloc.ml";;
 needs "lib/patternMatches.ml";;
 needs "lib/set_sep.ml";;
 needs "semantics/ast.ml";;
@@ -778,10 +779,10 @@ let EvalM_write_heap = prove
    (!refs x. H (set_var x refs) = H refs) ==>
    nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
    CONTAINER (PINV st ==> PINV (set_var x st)) ==>
-   ast_Eval env exp (TYPE' x) ==>
+   ml_translator_Eval env exp (TYPE' x) ==>
    EvalM ro env st (ast_App ast_Opassign [ast_Var (Short vname); exp])
    ((MONAD UNIT_TYPE EXC_TYPE) (\refs. (M_success one,set_var x refs)))
-   ((\refs. REF_REL TYPE' loc (get_var refs) * H refs * &(PINV
+   ((\refs. REF_REL TYPE' loc (get_var refs) * H refs * cond (PINV
      refs)),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
      list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
   CHEAT_TAC);;
@@ -789,14 +790,14 @@ let EvalM_write_heap = prove
 (* Dynamic allocation of references *)
 
 let STATE_REF_def = new_definition
-  `STATE_REF A r x = SEP_EXISTS (\v. REF r v * &(A x v))`;;
+  `STATE_REF A r x = SEP_EXISTS (\v. REF r v * cond (A x v))`;;
 
 let STATE_REFS_def,STATE_REFS_ind = define_guess
   `(STATE_REFS A [] [] = emp) /\
    (STATE_REFS A (CONS r refs) (CONS x state) = STATE_REF A r x *
     STATE_REFS A refs state) /\
-   (STATE_REFS A [] (CONS x state) = &F) /\
-   (STATE_REFS A (CONS r refs) [] = &F)`;;
+   (STATE_REFS A [] (CONS x state) = cond F) /\
+   (STATE_REFS A (CONS r refs) [] = cond F)`;;
 
 let RES_MONAD = new_definition
   `RES_MONAD A = MONAD A (\x v. F)`;;
@@ -846,7 +847,7 @@ let valid_state_refs_reduction = prove
 (* Validity of ref_bind *)
 
 let EvalM_ref_bind = prove
- (`ast_Eval env xexpr (A (cons x)) ==>
+ (`ml_translator_Eval env xexpr (A (cons x)) ==>
    (!rv r.
       EvalM ro (ml_prog_write rname rv env) (CONS (cons x) st) exp
         (MONAD TYPE MON_EXN_TYPE (f r))
@@ -994,7 +995,7 @@ let UPDATE_STATE_REFS = prove
 let EvalM_Mref_assign = prove
  (`nsLookup (sem_env_v env) (Short rname) = SOME rv ==>
    r = LENGTH ptrs2 ==>
-   ast_Eval env xexpr (TYPE x) ==>
+   ml_translator_Eval env xexpr (TYPE x) ==>
    EvalM ro env st (ast_App ast_Opassign [ast_Var (Short rname); xexpr])
    (MONAD UNIT_TYPE (\x v. F) (Mref_assign e (StoreRef r) x)) (STATE_REFS
      TYPE (APPEND (APPEND ptrs1 [rv])
@@ -1017,7 +1018,7 @@ let STATE_REFS_EXTEND = prove
 (* Resizable arrays *)
 (* [local] *)
 let ABS_NUM_EQ = prove
- (`cfFFIType_Num (abs (&n)) = n`,
+ (`num_of_int (abs (&n)) = n`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -1075,17 +1076,74 @@ let do_app_Asub_ARRAY = prove
 
 (* HOL4 ml_monad_translatorScript.sml:2015-2018: ML code, not ported *)
 
-(* HOL4 ml_monad_translatorScript.sml:2020-2070: a theorem whose statement
-   the port cannot state yet: EvalM_R_Marray_sub_subscript *)
+let EvalM_R_Marray_sub_subscript = prove
+ (`!vname loc TYPE' EXC_TYPE H get_arr e env n nexp.
+     EXC_TYPE e (sub_exn_v) ==>
+     nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
+     lookup_cons (Short (implode "Subscript")) env = SOME (0,(ExnStamp 3))
+       ==>
+     ml_translator_Eval env nexp (NUM n) ==>
+     EvalM ro env st (ast_App ast_Asub [ast_App ast_Opderef [ast_Var (Short
+       vname)]; nexp])
+     ((MONAD TYPE' EXC_TYPE) (Marray_sub get_arr e n))
+     ((\refs. RARRAY_REL TYPE' loc (get_arr refs) * H
+       refs),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_monad_translatorScript.sml:2072-2134: a theorem whose statement
-   the port cannot state yet: EvalM_R_Marray_sub_handle *)
+let EvalM_R_Marray_sub_handle = prove
+ (`!vname loc TYPE' EXC_TYPE H get_arr e rexp env n nexp.
+     nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
+     lookup_cons (Short (implode "Subscript")) env = SOME (0,(ExnStamp 3))
+       ==>
+     ml_translator_Eval env nexp (NUM n) ==>
+     ml_translator_Eval env rexp (EXC_TYPE e) ==>
+     EvalM ro env st (ast_Handle (ast_App ast_Asub [ast_App ast_Opderef
+       [ast_Var (Short vname)]; nexp])
+                [(ast_Pcon (SOME (Short ((implode "Subscript"))))
+                  [],ast_Raise rexp)])
+     ((MONAD TYPE' EXC_TYPE) (Marray_sub get_arr e n))
+     ((\refs. RARRAY_REL TYPE' loc (get_arr refs) * H
+       refs),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_monad_translatorScript.sml:2136-2242: a theorem whose statement
-   the port cannot state yet: EvalM_R_Marray_update_subscript *)
+let EvalM_R_Marray_update_subscript = prove
+ (`!vname loc TYPE' EXC_TYPE H get_arr set_arr e env n x xexp nexp.
+     nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
+     lookup_cons (Short (implode "Subscript")) env = SOME (0,(ExnStamp 3))
+       ==>
+     EXC_TYPE e (sub_exn_v) ==>
+     (!refs x. get_arr (set_arr x refs) = x) ==>
+     (!refs x. H (set_arr x refs) = H refs) ==>
+     ml_translator_Eval env nexp (NUM n) ==>
+     ml_translator_Eval env xexp (TYPE' x) ==>
+     EvalM ro env st (ast_App ast_Aupdate [ast_App ast_Opderef [ast_Var
+       (Short vname)]; nexp; xexp])
+     ((MONAD UNIT_TYPE EXC_TYPE) (Marray_update get_arr set_arr e n x))
+     ((\refs. RARRAY_REL TYPE' loc (get_arr refs) * H
+       refs),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_monad_translatorScript.sml:2244-2366: a theorem whose statement
-   the port cannot state yet: EvalM_R_Marray_update_handle *)
+let EvalM_R_Marray_update_handle = prove
+ (`!vname loc TYPE' EXC_TYPE H get_arr set_arr e rexp env n x xexp nexp.
+   nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
+   lookup_cons (Short (implode "Subscript")) env = SOME (0,(ExnStamp 3)) ==>
+   (!refs x. get_arr (set_arr x refs) = x) ==>
+   (!refs x. H (set_arr x refs) = H refs) ==>
+   ml_translator_Eval env nexp (NUM n) ==>
+   ml_translator_Eval env rexp (EXC_TYPE e) ==>
+   ml_translator_Eval env xexp (TYPE' x) ==>
+   EvalM ro env st (ast_Handle (ast_App ast_Aupdate [ast_App ast_Opderef
+     [ast_Var (Short vname)]; nexp; xexp])
+              [(ast_Pcon (SOME (Short ((implode "Subscript")))) [],ast_Raise
+                rexp)])
+   ((MONAD UNIT_TYPE EXC_TYPE) (Marray_update get_arr set_arr e n x))
+   ((\refs. RARRAY_REL TYPE' loc (get_arr refs) * H
+     refs),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let HPROP_TO_GC_R = prove
@@ -1102,8 +1160,8 @@ let EvalM_R_Marray_alloc = prove
    nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
    (!refs x. get_arr (set_arr x refs) = x) ==>
    (!refs x. H (set_arr x refs) = H refs) ==>
-   ast_Eval env nexp (NUM n) ==>
-   ast_Eval env xexp (TYPE' x) ==>
+   ml_translator_Eval env nexp (NUM n) ==>
+   ml_translator_Eval env xexp (TYPE' x) ==>
    EvalM ro env st (ast_App ast_Opassign [ast_Var (Short vname); ast_App
      ast_Aalloc [nexp; xexp]])
    ((MONAD UNIT_TYPE EXC_TYPE) (Marray_alloc set_arr n x))
@@ -1123,21 +1181,73 @@ let EvalM_F_Marray_length = prove
       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
   CHEAT_TAC);;
 
-(* HOL4 ml_monad_translatorScript.sml:2495-2534: a theorem whose statement
-   the port cannot state yet: EvalM_F_Marray_sub_subscript *)
+let EvalM_F_Marray_sub_subscript = prove
+ (`!vname loc TYPE' EXC_TYPE H get_arr e env n nexp.
+   EXC_TYPE e (sub_exn_v) ==>
+   nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
+   lookup_cons (Short (implode "Subscript")) env = SOME (0,(ExnStamp 3)) ==>
+   ml_translator_Eval env nexp (NUM n) ==>
+   EvalM ro env st (ast_App ast_Asub [ast_Var (Short vname); nexp])
+   ((MONAD TYPE' EXC_TYPE) (Marray_sub get_arr e n))
+   ((\refs. ARRAY_REL TYPE' loc (get_arr refs) * H
+     refs),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_monad_translatorScript.sml:2536-2595: a theorem whose statement
-   the port cannot state yet: EvalM_F_Marray_sub_handle *)
+let EvalM_F_Marray_sub_handle = prove
+ (`!vname loc TYPE' EXC_TYPE H get_arr e rexp env n nexp.
+   nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
+   lookup_cons (Short (implode "Subscript")) env = SOME (0,(ExnStamp 3)) ==>
+   ml_translator_Eval env nexp (NUM n) ==>
+   ml_translator_Eval env rexp (EXC_TYPE e) ==>
+   EvalM ro env st (ast_Handle (ast_App ast_Asub [ast_Var (Short vname);
+     nexp])
+              [(ast_Pcon (SOME (Short ((implode "Subscript")))) [],ast_Raise
+                rexp)])
+   ((MONAD TYPE' EXC_TYPE) (Marray_sub get_arr e n))
+   ((\refs. ARRAY_REL TYPE' loc (get_arr refs) * H
+     refs),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_monad_translatorScript.sml:2597-2678: a theorem whose statement
-   the port cannot state yet: EvalM_F_Marray_update_subscript *)
+let EvalM_F_Marray_update_subscript = prove
+ (`!vname loc TYPE' EXC_TYPE H get_arr set_arr e env n x xexp nexp.
+   nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
+   lookup_cons (Short (implode "Subscript")) env = SOME (0,(ExnStamp 3)) ==>
+   EXC_TYPE e (sub_exn_v) ==>
+   (!refs x. get_arr (set_arr x refs) = x) ==>
+   (!refs x. H (set_arr x refs) = H refs) ==>
+   ml_translator_Eval env nexp (NUM n) ==>
+   ml_translator_Eval env xexp (TYPE' x) ==>
+   EvalM ro env st (ast_App ast_Aupdate [ast_Var (Short vname); nexp; xexp])
+   ((MONAD UNIT_TYPE EXC_TYPE) (Marray_update get_arr set_arr e n x))
+   ((\refs. ARRAY_REL TYPE' loc (get_arr refs) * H
+     refs),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
+  CHEAT_TAC);;
 
-(* HOL4 ml_monad_translatorScript.sml:2680-2769: a theorem whose statement
-   the port cannot state yet: EvalM_F_Marray_update_handle *)
+let EvalM_F_Marray_update_handle = prove
+ (`!vname loc TYPE' EXC_TYPE H get_arr set_arr e rexp env n x xexp nexp.
+   nsLookup (sem_env_v env) (Short vname) = SOME loc ==>
+   lookup_cons (Short (implode "Subscript")) env = SOME (0,(ExnStamp 3)) ==>
+   (!refs x. get_arr (set_arr x refs) = x) ==>
+   (!refs x. H (set_arr x refs) = H refs) ==>
+   ml_translator_Eval env nexp (NUM n) ==>
+   ml_translator_Eval env rexp (EXC_TYPE e) ==>
+   ml_translator_Eval env xexp (TYPE' x) ==>
+   EvalM ro env st (ast_Handle (ast_App ast_Aupdate [ast_Var (Short vname);
+     nexp; xexp])
+              [(ast_Pcon (SOME (Short ((implode "Subscript")))) [],ast_Raise
+                rexp)])
+   ((MONAD UNIT_TYPE EXC_TYPE) (Marray_update get_arr set_arr e n x))
+   ((\refs. ARRAY_REL TYPE' loc (get_arr refs) * H
+     refs),(p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+     list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list))`,
+  CHEAT_TAC);;
 
 (* TODO: implement support for 2d arrays *)
 let ARRAY2D_def = new_definition
-  `ARRAY2D av l = SEP_EXISTS (\fl. ARRAY av fl * &(fl = FLAT l))`;;
+  `ARRAY2D av l = SEP_EXISTS (\fl. ARRAY av fl * cond (fl = FLAT l))`;;
 
 let RARRAY2D_def = new_definition
   `RARRAY2D rv l = SEP_EXISTS (\av. REF rv av * ARRAY2D av l)`;;
@@ -1200,7 +1310,7 @@ let REFS_PRED_FRAME_partial_frame_rule = prove
   CHEAT_TAC);;
 
 let EvalSt_to_Eval = prove
- (`EvalSt env st exp P ((\s. emp),p) ==> ast_Eval env exp P`,
+ (`EvalSt env st exp P ((\s. emp),p) ==> ml_translator_Eval env exp P`,
   CHEAT_TAC);;
 
 let handle_mult_def = new_definition
@@ -1363,7 +1473,7 @@ let evaluate_Var_same_state = prove
 
 let EvalSt_Opref = prove
  (`!exp get_ref_exp get_ref loc_name TYPE' st_name env H P st.
-    ast_Eval env get_ref_exp (TYPE' (get_ref st)) ==>
+    ml_translator_Eval env get_ref_exp (TYPE' (get_ref st)) ==>
     (!loc. EvalSt (ml_prog_write loc_name loc env) st exp P
       ((\st. REF_REL TYPE' loc (get_ref st) * H st),p)) ==>
     EvalSt env st
@@ -1376,7 +1486,7 @@ let EQ_def = new_definition
 
 let EvalSt_AllocEmpty = prove
  (`!exp get_ref loc_name TYPE' st_name env H P st.
-     binary_ieee_EQ (get_ref st) [] ==>
+     ml_monad_translator_EQ (get_ref st) [] ==>
      (!loc.
        EvalSt (ml_prog_write loc_name loc env) st exp P
          ((\st. RARRAY_REL TYPE' loc (get_ref st) * H st),p)) ==>
@@ -1388,10 +1498,10 @@ let EvalSt_AllocEmpty = prove
 
 let EvalSt_Alloc = prove
  (`!exp nexp n xexp x get_farray loc_name TYPE' env H P st.
-     binary_ieee_EQ (get_farray st) (REPLICATE n x) ==>
-     ast_Eval env nexp (\v. v = semanticPrimitives_Litv (ast_IntLit (&n)))
-       ==>
-     ast_Eval env xexp (TYPE' x) ==>
+     ml_monad_translator_EQ (get_farray st) (REPLICATE n x) ==>
+     ml_translator_Eval env nexp (\v. v = semanticPrimitives_Litv
+       (ast_IntLit (&n))) ==>
+     ml_translator_Eval env xexp (TYPE' x) ==>
      (!loc.
         EvalSt (ml_prog_write loc_name loc env) st exp P
           ((\st. ARRAY_REL TYPE' loc (get_farray st) * H st),p)) ==>
@@ -1402,7 +1512,8 @@ let EvalSt_Alloc = prove
 (* Eval_lookup_var *)
 let eval_lookup_var = prove
  (`!env vname xv x TYPE'. nsLookup (sem_env_v env) (Short vname) = SOME xv ==>
-   (ast_Eval env (ast_Var (Short vname)) (TYPE' x) <=> TYPE' x xv)`,
+   (ml_translator_Eval env (ast_Var (Short vname)) (TYPE' x) <=> TYPE' x
+     xv)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -1414,8 +1525,8 @@ let nsBind_to_write = prove
 (* [local] *)
 let nsLookup_write_simp = prove
  (`nsLookup (sem_env_v (ml_prog_write name1 exp env)) (Short name2) =
-    (if name1 = name2 then SOME exp
-    else nsLookup (sem_env_v env) (Short name2))`,
+    if name1 = name2 then SOME exp
+    else nsLookup (sem_env_v env) (Short name2)`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -1453,7 +1564,7 @@ let H_STAR_emp = prove
   CHEAT_TAC);;
 
 let H_STAR_TRUE = prove
- (`(H * &T = H) /\ (&T * H = H)`,
+ (`(H * cond T = H) /\ (cond T * H = H)`,
   CHEAT_TAC);;
 
 let PreImp_PRECONDITION_T_SIMP = prove

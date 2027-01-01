@@ -626,7 +626,7 @@ let get_num_args_def = new_definition
 
 let clos_to_bvlProof_v_rel = cake_inductive
   `(clos_to_bvlProof_v_rel max_app f refs code (closSem_Number n)
-    (bvlSem_Number n)) /\
+  (bvlSem_Number n)) /\
    (clos_to_bvlProof_v_rel max_app f refs code (closSem_Word64 w)
      (bvlSem_Word64 w)) /\
    (ALL2 (clos_to_bvlProof_v_rel max_app f refs code) xs (ys:bvlSem_v list)
@@ -641,8 +641,8 @@ let clos_to_bvlProof_v_rel = cake_inductive
       (bvlSem_RefPtr b r2)) /\
    (
     ALL2 (clos_to_bvlProof_v_rel max_app f refs code) env fvs /\
-    cl_rel max_app (FRANGE f) refs code (env,fvs) cl (bvlSem_Block closure_tag
-      (CONS (bvlSem_CodePtr p) (CONS (bvlSem_Number n) ys))) ==>
+    cl_rel max_app (FRANGE f) refs code (env,fvs) cl (bvlSem_Block
+      closure_tag (CONS (bvlSem_CodePtr p) (CONS (bvlSem_Number n) ys))) ==>
     clos_to_bvlProof_v_rel max_app f refs code cl (bvlSem_Block closure_tag
       (CONS (bvlSem_CodePtr p) (CONS (bvlSem_Number n) ys)))) /\
    (
@@ -662,7 +662,7 @@ let clos_to_bvlProof_v_rel = cake_inductive
                               (CONS (bvlSem_CodePtr
                                 (partial_app_fn_location max_app (num_args -
                                 1) (LENGTH ys - 1))) (CONS (bvlSem_Number
-                                  (&(num_args - 1 - LENGTH arg_env))) (CONS
+                                (&(num_args - 1 - LENGTH arg_env))) (CONS
                                 cl' ys)))))`;;
 
 (* [local] *)
@@ -795,8 +795,8 @@ add_simp clos_to_bvlProof_ref_rel_def;;
 let clos_to_bvlProof_ref_rel_simp = prove
  (`(clos_to_bvlProof_ref_rel R (closSem_ValueArray vs) y <=> (?ws. y =
   bvlSem_ValueArray ws /\ ALL2 R vs ws)) /\
-   (clos_to_bvlProof_ref_rel R (closSem_Thunk m v) y <=> (?w. y = bvlSem_Thunk
-     m w /\ R v w)) /\
+   (clos_to_bvlProof_ref_rel R (closSem_Thunk m v) y <=> (?w. y =
+     bvlSem_Thunk m w /\ R v w)) /\
    (clos_to_bvlProof_ref_rel R (closSem_ByteArray bs) y <=> y =
      bvlSem_ByteArray F bs)`,
   CHEAT_TAC);;
@@ -1466,10 +1466,10 @@ let cl_rel_run = prove
          /\ clos_to_bvlProof_code_installed aux2 code /\
        clos_to_bvlProof_env_rel max_app f1 refs code new_env new_env' /\
        (!t1. bvlSem_evaluate ([exp'],APPEND (DROP (LENGTH args' - (n + 1))
-         args') [func'],state_code_fupd (K code) (state_refs_fupd (K refs) t1))
-         =
-            bvlSem_evaluate ([body'],new_env',state_code_fupd (K code)
-              (state_refs_fupd (K refs) t1))))`,
+         args') [func'],bvlSem_state_code_fupd (K code) (bvlSem_state_refs_fupd
+         (K refs) t1)) =
+            bvlSem_evaluate ([body'],new_env',bvlSem_state_code_fupd (K
+              code) (bvlSem_state_refs_fupd (K refs) t1))))`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -1509,10 +1509,10 @@ let v_rel_run = prove
          clos_to_bvlProof_env_rel max_app f1 refs code newenv newenv' /\
          (!t1.
            bvlSem_evaluate ([exp'],APPEND (DROP (LENGTH args' - (n + 1))
-             args') [func'],bvlProps_inc_clock ck' (state_code_fupd (K code)
-             (state_refs_fupd (K refs) t1))) =
-           bvlSem_evaluate ([body'],newenv',(state_code_fupd (K code)
-             (state_refs_fupd (K refs) t1)))))`,
+             args') [func'],bvlProps_inc_clock ck' (bvlSem_state_code_fupd (K
+             code) (bvlSem_state_refs_fupd (K refs) t1))) =
+           bvlSem_evaluate ([body'],newenv',(bvlSem_state_code_fupd (K
+             code) (bvlSem_state_refs_fupd (K refs) t1)))))`,
   CHEAT_TAC);;
 (* HOL4 clos_to_bvlProofScript.sml:2691: code that the source has in a
    comment *)
@@ -1804,7 +1804,8 @@ let clos_to_bvlProof_compile_exps_correct = prove
           (bvlSem_state_refs t2) (FRANGE f2)) /\
         FEVERY (\p. every_Fn_SOME [SND (SND p)]) (closSem_state_code s2) /\
         FEVERY (\p. every_Fn_vs_SOME [SND (SND p)]) (closSem_state_code s2)
-          /\ closSem_state_clock s2 = bvlSem_state_clock t2)) /\
+          /\ closSem_state_clock
+        s2 = bvlSem_state_clock t2)) /\
    (!loc_opt func args (s1:('c,'ffi)closSem_state) res s2 env
      (t1:('c,'ffi)bvlSem_state) args' func' f1.
      evaluate_app loc_opt func args s1 = (res,s2) /\ ~(res = Rerr (Rabort
@@ -1850,7 +1851,8 @@ let clos_to_bvlProof_compile_exps_correct = prove
          (bvlSem_state_refs t2) (FRANGE f2) /\
        FEVERY (\p. every_Fn_SOME [SND (SND p)]) (closSem_state_code s2) /\
        FEVERY (\p. every_Fn_vs_SOME [SND (SND p)]) (closSem_state_code s2)
-         /\ closSem_state_clock s2 = bvlSem_state_clock t2))`,
+         /\ closSem_state_clock
+       s2 = bvlSem_state_clock t2))`,
   CHEAT_TAC);;
 
 (* more correctness properties *)
@@ -3292,7 +3294,7 @@ let compile_exps_code_labels = prove
        SUBSET
      IMAGE (((+) (num_stubs app'))) (UNIONS (set_of_list (MAP
        closProps_get_code_labels es1))) UNION
-     UNIONS (set_of_list (MAP (closProps_get_code_labels o SND o SND) aux1))
+     UNIONS (set_of_list (MAP (bvlProps_get_code_labels o SND o SND) aux1))
        UNION
      sptree_domain (clos_to_bvl_init_code app') UNION {num_stubs app' - 2}`,
   CHEAT_TAC);;
@@ -3304,7 +3306,7 @@ let clos_to_bvlProof_compile_prog_code_labels = prove
    ALL (obeys_max_app max_app) (MAP (SND o SND) prog) /\
    every_Fn_SOME (MAP (SND o SND) prog) ==>
    UNIONS (set_of_list (MAP (bvlProps_get_code_labels o SND o SND)
-     (clos_to_bvl_compile_prog max_app prog))) SUBSET
+                   (clos_to_bvl_compile_prog max_app prog))) SUBSET
    IMAGE (((+) (num_stubs max_app))) (UNIONS (set_of_list (MAP
      closProps_get_code_labels (MAP (SND o SND) prog)))) UNION
    sptree_domain (clos_to_bvl_init_code max_app) UNION {num_stubs max_app

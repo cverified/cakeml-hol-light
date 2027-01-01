@@ -91,10 +91,11 @@ let cmlpeg_side = prove
 (* HOL4 parserProgScript.sml:117: ML code, not ported *)
 
 let INTRO_FLOOKUP = prove
- (`(if n IN FDOM (rules G) then
-      pegexec_EV (FAPPLY (rules G) n) i r eo errs (pegexec_appf1 tf3 k) fk
+ (`(if n IN FDOM (peg_rules G) then
+      pegexec_EV (FAPPLY (peg_rules G) n) i r eo errs (pegexec_appf1 tf3 k)
+        fk
     else pegexec_Looped) =
-   (match FLOOKUP (rules G) n with
+   (match FLOOKUP (peg_rules G) n with
       NONE -> pegexec_Looped
     | SOME x -> pegexec_EV x i r eo errs (pegexec_appf1 tf3 k) fk)`,
   CHEAT_TAC);;

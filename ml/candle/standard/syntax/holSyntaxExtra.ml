@@ -2,7 +2,7 @@
 (*  holSyntaxExtra: ported from HOL4's
     candle/standard/syntax/holSyntaxExtraScript.sml
     A definition theory, with 24 definitions, 1 datatype and 239
-    theorems.  Needed by 24 files of the port.  *)
+    theorems.  Needed by 25 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -29,8 +29,10 @@ let _ = do_list hide_constant ["Bool"; "Equal"; "Fun"; "concl"; "const_list";
 (* HOL4 holSyntaxExtraScript.sml:19-26: a theorem that HOL4 states as the
    value of an ML expression: type_ind *)
 
-(* HOL4 holSyntaxExtraScript.sml:28-32: a theorem whose statement the port
-   cannot state yet: type1_size_append *)
+let type1_size_append = prove
+ (`!l1 l2. list_size holSyntax_type_size (APPEND l1 l2) = list_size
+  holSyntax_type_size l1 + list_size holSyntax_type_size l2`,
+  CHEAT_TAC);;
 
 let extends_ind = prove
  (`!P. (!upd ctxt. updates upd ctxt /\ P ctxt ==> P (CONS upd ctxt)) ==>
@@ -425,8 +427,25 @@ let antisymmetric_alpha_lt = prove
  (`antisymmetric alpha_lt`,
   CHEAT_TAC);;
 
-(* HOL4 holSyntaxExtraScript.sml:802-810: a theorem whose statement the port
-   cannot state yet: orda_thm *)
+(* [local] *)
+let orda_thm = prove
+ (`!env t1 t2. orda env t1 t2 = (
+       match (t1,t2) with (holSyntax_Var _ _,holSyntax_Var _ _) -> ordav env
+         t1 t2
+       | (holSyntax_Const _ _,holSyntax_Const _ _) -> term_cmp t1 t2
+       | (holSyntax_Comb s1 t1,holSyntax_Comb s2 t2) ->
+         (let c = orda env s1 s2 in
+            if ~(c = EQUAL) then c else orda env t1 t2)
+       | (holSyntax_Abs s1 t1,holSyntax_Abs s2 t2) ->
+         (let c = type_cmp (typeof s1) (typeof s2) in
+            if ~(c = EQUAL) then c else orda (CONS (s1,s2) env) t1 t2)
+       | (holSyntax_Var _ _,_) -> LESS
+       | (_,holSyntax_Var _ _) -> GREATER
+       | (holSyntax_Const _ _,_) -> LESS
+       | (_,holSyntax_Const _ _) -> GREATER
+       | (holSyntax_Comb _ _,_) -> LESS
+       | (_,holSyntax_Comb _ _) -> GREATER)`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let ordav_lx_trans = prove

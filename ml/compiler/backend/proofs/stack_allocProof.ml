@@ -807,14 +807,14 @@ let alloc_correct_lemma_Simple = prove
     (?ck l2.
       stackSem_evaluate
         (word_gc_code conf,stackSem_state_code_fupd (K (fromAList
-          (stack_names_compile c (toAList (stackSem_state_code s)))))
+          (stack_alloc_compile c (toAList (stackSem_state_code s)))))
           (stackSem_state_gc_fun_fupd (K anything) (stackSem_state_regs_fupd (K
           l) (stackSem_state_clock_fupd (K (stackSem_state_clock s + ck))
           (stackSem_state_use_alloc_fupd (K F) (stackSem_state_use_stack_fupd
           (K T) (stackSem_state_use_store_fupd (K T)
          s))))))) =
         (r,stackSem_state_gc_fun_fupd (K anything) (stackSem_state_regs_fupd
-          (K l2) (stackSem_state_code_fupd (K (fromAList (stack_names_compile c
+          (K l2) (stackSem_state_code_fupd (K (fromAList (stack_alloc_compile c
           (toAList (stackSem_state_code s))))) (stackSem_state_use_alloc_fupd
           (K F) (stackSem_state_use_stack_fupd (K T)
           (stackSem_state_use_store_fupd (K T)
@@ -2186,14 +2186,14 @@ let alloc_correct_lemma_Generational = prove
     (?ck l2.
       stackSem_evaluate
         (word_gc_code conf,stackSem_state_code_fupd (K (fromAList
-          (stack_names_compile c (toAList (stackSem_state_code s)))))
+          (stack_alloc_compile c (toAList (stackSem_state_code s)))))
           (stackSem_state_gc_fun_fupd (K anything) (stackSem_state_regs_fupd (K
           l) (stackSem_state_clock_fupd (K (stackSem_state_clock s + ck))
           (stackSem_state_use_alloc_fupd (K F) (stackSem_state_use_stack_fupd
           (K T) (stackSem_state_use_store_fupd (K T)
          s))))))) =
         (r,stackSem_state_gc_fun_fupd (K anything) (stackSem_state_regs_fupd
-          (K l2) (stackSem_state_code_fupd (K (fromAList (stack_names_compile c
+          (K l2) (stackSem_state_code_fupd (K (fromAList (stack_alloc_compile c
           (toAList (stackSem_state_code s))))) (stackSem_state_use_alloc_fupd
           (K F) (stackSem_state_use_stack_fupd (K T)
           (stackSem_state_use_store_fupd (K T)
@@ -2235,14 +2235,14 @@ let alloc_correct_lemma_None = prove
     (?ck l2.
       stackSem_evaluate
         (word_gc_code conf,stackSem_state_code_fupd (K (fromAList
-          (stack_names_compile c (toAList (stackSem_state_code s)))))
+          (stack_alloc_compile c (toAList (stackSem_state_code s)))))
           (stackSem_state_gc_fun_fupd (K anything) (stackSem_state_regs_fupd (K
           l) (stackSem_state_clock_fupd (K (stackSem_state_clock s + ck))
           (stackSem_state_use_alloc_fupd (K F) (stackSem_state_use_stack_fupd
           (K T) (stackSem_state_use_store_fupd (K T)
          s))))))) =
         (r,stackSem_state_gc_fun_fupd (K anything) (stackSem_state_regs_fupd
-          (K l2) (stackSem_state_code_fupd (K (fromAList (stack_names_compile c
+          (K l2) (stackSem_state_code_fupd (K (fromAList (stack_alloc_compile c
           (toAList (stackSem_state_code s))))) (stackSem_state_use_alloc_fupd
           (K F) (stackSem_state_use_stack_fupd (K T)
           (stackSem_state_use_store_fupd (K T)
@@ -2267,14 +2267,14 @@ let alloc_correct_lemma = prove
     (?ck l2.
       stackSem_evaluate
         (word_gc_code conf,stackSem_state_code_fupd (K (fromAList
-          (stack_names_compile c (toAList (stackSem_state_code s)))))
+          (stack_alloc_compile c (toAList (stackSem_state_code s)))))
           (stackSem_state_gc_fun_fupd (K anything) (stackSem_state_regs_fupd (K
           l) (stackSem_state_clock_fupd (K (stackSem_state_clock s + ck))
           (stackSem_state_use_alloc_fupd (K F) (stackSem_state_use_stack_fupd
           (K T) (stackSem_state_use_store_fupd (K T)
          s))))))) =
         (r,stackSem_state_gc_fun_fupd (K anything) (stackSem_state_regs_fupd
-          (K l2) (stackSem_state_code_fupd (K (fromAList (stack_names_compile c
+          (K l2) (stackSem_state_code_fupd (K (fromAList (stack_alloc_compile c
           (toAList (stackSem_state_code s))))) (stackSem_state_use_alloc_fupd
           (K F) (stackSem_state_use_stack_fupd (K T)
           (stackSem_state_use_store_fupd (K T)

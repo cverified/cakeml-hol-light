@@ -11,7 +11,6 @@
 *)
 
 needs "characteristic/cfFFIType.ml";;
-needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/repl/evaluate_skip.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
@@ -129,8 +128,36 @@ let v_ok_thm = prove
 
 (* HOL4 evaluate_initScript.sml:125-162: ML code, not ported *)
 
-(* HOL4 evaluate_initScript.sml:164-198: a theorem whose statement the port
-   cannot state yet: evaluate_ok *)
+let evaluate_ok = prove
+ (`((!s env xs. !t res.
+         evaluate s env xs = (t,res) /\
+         evaluate_init_state_ok s /\
+         evaluate_init_env_ok s env /\ ~(res = Rerr (Rabort Rtype_error))
+           ==>
+           evaluate_init_state_ok t /\
+           evaluate_init_env_ok t env /\
+           (!vs. res = Rval vs ==> ALL (evaluate_init_v_ok t) vs) /\
+           (!v. res = Rerr (Rraise v) ==> evaluate_init_v_ok t v)) /\ (!s
+             env v ps errv. !t res.
+         evaluate_evaluate_match s env v ps errv = (t,res) /\
+         evaluate_init_state_ok s /\
+         evaluate_init_env_ok s env /\
+         evaluate_init_v_ok s v /\
+         evaluate_init_v_ok s errv /\ ~(res = Rerr (Rabort Rtype_error)) ==>
+           evaluate_init_state_ok t /\
+           evaluate_init_env_ok t env /\
+           (!vs. res = Rval vs ==> ALL (evaluate_init_v_ok t) vs) /\
+           (!v. res = Rerr (Rraise v) ==> evaluate_init_v_ok t v)) /\ (!s
+             env ds. !t res.
+         evaluate_evaluate_decs s env ds = (t,res) /\
+         evaluate_init_state_ok s /\
+         evaluate_init_env_ok s env /\ ~(res = Rerr (Rabort Rtype_error))
+           ==>
+           evaluate_init_state_ok t /\
+           evaluate_init_env_ok t env /\
+           (!env. res = Rval env ==> evaluate_init_env_ok t env) /\
+           (!v. res = Rerr (Rraise v) ==> evaluate_init_v_ok t v)))`,
+  CHEAT_TAC);;
 
 (* HOL4 evaluate_initScript.sml:200-202: a proof *)
 

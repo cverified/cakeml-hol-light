@@ -180,8 +180,8 @@ let bvl_handle_compile_def,bvl_handle_compile_ind = define_wf
          let (dx,lx,s1,nr1) = bvl_handle_compile l n [x] in
          let (dy,ly,s2,nr2) = bvl_handle_compile l n (CONS y xs) in
            (APPEND dx dy,mk_Union lx ly,s1 + s2,(nr1 /\ nr2))) /\
-   (bvl_handle_compile l n [bvl_Var v] = if v < n then ([bvl_Var v],db_vars_Var
-     v,1,T)
+   (bvl_handle_compile l n [bvl_Var v] = if v < n then ([(bvl_Var
+    v:bvl_exp)],db_vars_Var v,1,T)
                              else ([bvl_Op (clos_IntOp (clos_Const
                                  (&0))) []],db_vars_Empty,1,T)) /\
    (bvl_handle_compile l n [bvl_If x1 x2 x3] =
@@ -222,7 +222,7 @@ let bvl_handle_compile_def,bvl_handle_compile_ind = define_wf
          let (y,lx,s1,nr1) = bvl_handle_compile l n [x] in
            ([bvl_Tick (HD y)],lx,s1,nr1)) /\
    (bvl_handle_compile l n [bvl_Force m v] = if v < n then ([(bvl_Force m
-     v:bvl_exp)],db_vars_Var v,1,F)
+    v:bvl_exp)],db_vars_Var v,1,F)
                               else ([bvl_Op (clos_IntOp (clos_Const
                                   (&0))) []],db_vars_Empty,1,T)) /\
    (bvl_handle_compile l n [bvl_Call t dest xs] =
@@ -232,8 +232,8 @@ let bvl_handle_compile_def,bvl_handle_compile_ind = define_wf
 (* HOL4 bvl_handleScript.sml:214: ML code, not ported *)
 
 let bvl_handle_compile_sing_def,bvl_handle_compile_sing_ind = define_rec
-  `(bvl_handle_compile_sing l n (bvl_Var v) = if v < n then (bvl_Var
-    v,db_vars_Var v,1,T)
+  `(bvl_handle_compile_sing l n (bvl_Var v) = if v < n then ((bvl_Var
+    v:bvl_exp),db_vars_Var v,1,T)
                              else (bvl_Op (clos_IntOp (clos_Const
                                  (&0))) [],db_vars_Empty,1,T)) /\
    (bvl_handle_compile_sing l n (bvl_If x1 x2 x3) =
@@ -274,7 +274,7 @@ let bvl_handle_compile_sing_def,bvl_handle_compile_sing_ind = define_rec
          let (y,lx,s1,nr1) = bvl_handle_compile_sing l n x in
            (bvl_Tick y,lx,s1,nr1)) /\
    (bvl_handle_compile_sing l n (bvl_Force m v) = if v < n then ((bvl_Force m
-     v:bvl_exp),db_vars_Var v,1,F)
+    v:bvl_exp),db_vars_Var v,1,F)
                               else (bvl_Op (clos_IntOp (clos_Const
                                   (&0))) [],db_vars_Empty,1,T)) /\
    (bvl_handle_compile_sing l n (bvl_Call t dest xs) =

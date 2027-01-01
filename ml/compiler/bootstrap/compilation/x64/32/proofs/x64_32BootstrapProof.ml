@@ -34,8 +34,9 @@ let x64_32BootstrapProof_with_clos_conf_simp = prove
                      (backend_config_clos_conf_fupd (K z) x64_backend_config))
                      =
     mc_init_ok x64_config x64_backend_config) /\
-   (~(closSem_state_max_app x = 0) /\ (match clos_to_bvl_config_known_conf x
-     with NONE -> T | SOME k -> clos_known_config_val_approx_spt k = LN) ==>
+   (~(clos_to_bvl_config_max_app x = 0) /\ (match
+     clos_to_bvl_config_known_conf x with NONE -> T | SOME k ->
+     clos_known_config_val_approx_spt k = LN) ==>
     (backend_config_ok x64_config (backend_config_clos_conf_fupd (K x)
       x64_backend_config) =
      backend_config_ok x64_config x64_backend_config))`,

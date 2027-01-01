@@ -85,8 +85,11 @@ let loop_prog_INDUCT,loop_prog_RECURSION = define_datatype
      // FFI name, conf_ptr, conf_len, array_ptr, array_len, cut-set
   ";;
 
-(* HOL4 loopLangScript.sml:64-70: a theorem whose statement the port cannot
-   state yet: MEM_IMP_exp_size *)
+make_size "loop_exp";;
+(* MEM_IMP_exp_size *)
+let loop_MEM_IMP_exp_size = prove
+ (`!xs a. MEM a xs ==> (loop_exp_size l a < (list_size o loop_exp_size) l xs)`,
+  CHEAT_TAC);;
 
 let loop_nested_seq_def,loop_nested_seq_ind = define_guess
   `(loop_nested_seq [] = loop_Skip) /\

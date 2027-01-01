@@ -389,19 +389,19 @@ let ssa_cc_trans_def,ssa_cc_trans_ind = assume_definition_rec_clauses
     (ssa_cc_trans (word_Inst i) ssa na lt =
         let (i',ssa',na') = ssa_cc_trans_inst i ssa na in
           (i',ssa',na')) /\
-    (ssa_cc_trans (word_Assign num' exp) ssa na lt =
+    (ssa_cc_trans (word_Assign num'' exp) ssa na lt =
         let exp' = ssa_cc_trans_exp ssa exp in
-        let (num',ssa',na') = next_var_rename num' ssa na in
+        let (num',ssa',na') = next_var_rename num'' ssa na in
           (word_Assign num' exp',ssa',na')) /\
-    (ssa_cc_trans (word_Get num' store) ssa na lt =
-        let (num',ssa',na') = next_var_rename num' ssa na in
+    (ssa_cc_trans (word_Get num'' store) ssa na lt =
+        let (num',ssa',na') = next_var_rename num'' ssa na in
           (word_Get num' store,ssa',na')) /\
-    (ssa_cc_trans (word_Store exp num') ssa na lt =
+    (ssa_cc_trans (word_Store exp num'') ssa na lt =
         let exp' = ssa_cc_trans_exp ssa exp in
-        let num' = option_lookup ssa num' in
+        let num' = option_lookup ssa num'' in
           (word_Store exp' num',ssa,na)) /\
     // For cutsets, we must restart the ssa mapping to maintain consistency
-    (ssa_cc_trans (word_Alloc num' numset) ssa na lt =
+    (ssa_cc_trans (word_Alloc num'' numset) ssa na lt =
      let all_names' = sptree_union (FST numset) (SND numset) in
      let ls = MAP FST (toAList all_names') in
      // This trick allows us to not keep the "next stack" variable by
@@ -409,7 +409,7 @@ let ssa_cc_trans_def,ssa_cc_trans_ind = assume_definition_rec_clauses
      // Assuming na is an alloc var of course..
      let (stack_mov,ssa',na') = list_next_var_rename_move ssa (na + 2) ls
          in
-     let num' = option_lookup ssa' num' in
+     let num' = option_lookup ssa' num'' in
      let stack_set = apply_nummaps_key (option_lookup ssa') numset in
      // Restart the ssa map
      let ssa_cut = inter ssa' all_names' in
@@ -419,12 +419,12 @@ let ssa_cc_trans_def,ssa_cc_trans_ind = assume_definition_rec_clauses
                 (word_Seq ((word_Move 1) [(2,num')])
                 (word_Seq (word_Alloc 2 stack_set) (ret_mov)))) in
      (prog,ssa'',na'')) /\
-    (ssa_cc_trans (word_Raise num') ssa na lt =
-        let num' = option_lookup ssa num' in
+    (ssa_cc_trans (word_Raise num'') ssa na lt =
+        let num' = option_lookup ssa num'' in
         let mov = (word_Move 1) [(2,num')] in
         (word_Seq mov (word_Raise 2),ssa,na)) /\
-    (ssa_cc_trans (word_Return num' nums) ssa na lt =
-        let num' = option_lookup ssa num' in
+    (ssa_cc_trans (word_Return num'' nums) ssa na lt =
+        let num' = option_lookup ssa num'' in
         let nums' = MAP (option_lookup ssa) nums in
         let rets = list_of_seq (\x. 2 * (x + 1)) (LENGTH nums') in
         let mov = word_Move 0 (ZIP rets nums') in
@@ -1228,8 +1228,7 @@ let get_clash_tree_def,get_clash_tree_ind = assume_definition_rec_clauses
     (get_clash_tree (word_OpCurrHeap b dst src) lt = reg_alloc_Delta [dst]
     [src]) /\
     (get_clash_tree (word_ShareInst op v exp) lt = if op = asm_Store \/ op =
-      asm_Store8 \/ op = asm_Store16 \/ op = asm_Store32 then reg_alloc_Delta
-      []
+    asm_Store8 \/ op = asm_Store16 \/ op = asm_Store32 then reg_alloc_Delta []
     (CONS v (get_reads_exp exp))
         else reg_alloc_Delta [v] (get_reads_exp exp)) /\
     (get_clash_tree (word_Call ret dest args h) lt =

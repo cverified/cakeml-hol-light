@@ -225,9 +225,17 @@ let interprets_def = new_definition
 (* HOL4 holSemanticsScript.sml:195: the overload interprets, which the port
    expands *)
 
-(* PORT FAILED: Definition is_std_interpretation_def: unparsed input at 137:
-   '\\' *)
-(* HOL4 holSemanticsScript.sml:197-203: the definition *)
+let is_std_interpretation_def = new_definition
+  `is_std_interpretation0 (mem':'U->'U->bool) (i:(mlstring->'U
+  list->'U)#(mlstring->'U list->'U)) <=>
+     (is_std_type_assignment0 mem') ((FST:(mlstring->'U
+       list->'U)#(mlstring->'U list->'U)->mlstring->'U list->'U) i)
+       /\ (interprets0 mem')
+     ((SND:(mlstring->'U list->'U)#(mlstring->'U list->'U)->mlstring->'U
+       list->'U) i) (implode "=") [(implode "A")]
+     (\l. ((abstract mem') (HD l) ((funspace mem') (HD l) ((two mem')))
+           (\x. (abstract mem') (HD l) ((two mem')) (\y. (boolean mem')
+             (x = y)))))`;;
 
 (* HOL4 holSemanticsScript.sml:205: the overload is_std_interpretation,
    which the port expands *)

@@ -173,11 +173,11 @@ let loc_to_pc_eq_NONE = prove
 
 (* [local] *)
 let loc_to_pc_eq_SOME = prove
- (`!n1 n2 code pc'.
-   loc_to_pc n1 n2 (filter_skip code) = SOME pc' ==>
+ (`!n1 n2 code pc''.
+   loc_to_pc n1 n2 (filter_skip code) = SOME pc'' ==>
    (?pc'.
    loc_to_pc n1 n2 code = SOME pc' /\
-   adjust_pc pc' code = pc')`,
+   adjust_pc pc' code = pc'')`,
   CHEAT_TAC);;
 
 (* [local] *)

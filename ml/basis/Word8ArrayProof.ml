@@ -29,26 +29,104 @@ let _ = do_list hide_constant ["fv"];;
 
 (* HOL4 Word8ArrayProofScript.sml:14-29: a proof *)
 
-(* HOL4 Word8ArrayProofScript.sml:31-38: a theorem whose statement the port
-   cannot state yet: w8array_alloc_spec *)
+cake_declare "Word8Array_array_v" `:semanticPrimitives_v`;;
 
-(* HOL4 Word8ArrayProofScript.sml:40-47: a theorem whose statement the port
-   cannot state yet: w8array_sub_spec *)
+let w8array_alloc_spec = prove
+ (`!n nv w wv.
+     NUM n nv /\ WORD w wv ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Word8Array_array_v) [nv; wv]
+       emp (POSTv (\v. W8ARRAY v (REPLICATE n w)))`,
+  CHEAT_TAC);;
 
-(* HOL4 Word8ArrayProofScript.sml:49-55: a theorem whose statement the port
-   cannot state yet: w8array_length_spec *)
+cake_declare "Word8Array_sub_v" `:semanticPrimitives_v`;;
 
-(* HOL4 Word8ArrayProofScript.sml:57-66: a theorem whose statement the port
-   cannot state yet: w8array_update_spec *)
+let w8array_sub_spec = prove
+ (`!a av n nv.
+     NUM n nv /\ n < LENGTH a ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Word8Array_sub_v) [av; nv]
+       (W8ARRAY av a) (POSTv (\v. cond (WORD (EL n a) v) * W8ARRAY av a))`,
+  CHEAT_TAC);;
 
-(* HOL4 Word8ArrayProofScript.sml:68-82: a theorem whose statement the port
-   cannot state yet: w8array_copy_spec *)
+cake_declare "Word8Array_length_v" `:semanticPrimitives_v`;;
 
-(* HOL4 Word8ArrayProofScript.sml:84-98: a theorem whose statement the port
-   cannot state yet: w8array_copyVec_spec *)
+let w8array_length_spec = prove
+ (`!a av.
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Word8Array_length_v) [av]
+       (W8ARRAY av a) (POSTv (\v. cond (NUM (LENGTH a) v) * W8ARRAY av a))`,
+  CHEAT_TAC);;
 
-(* HOL4 Word8ArrayProofScript.sml:100-111: a theorem whose statement the
-   port cannot state yet: w8array_substring_spec *)
+cake_declare "Word8Array_update_v" `:semanticPrimitives_v`;;
+
+let w8array_update_spec = prove
+ (`!a av n nv w wv.
+     NUM n nv /\ n < LENGTH a /\ WORD w wv ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Word8Array_update_v)
+       [av; nv; wv]
+       (W8ARRAY av a)
+       (POSTv (\v. cond (UNIT_TYPE one v) * W8ARRAY av (LUPDATE w n a)))`,
+  CHEAT_TAC);;
+
+cake_declare "Word8Array_copy_v" `:semanticPrimitives_v`;;
+
+let w8array_copy_spec = prove
+ (`!src srcv srcoff srcoffv len lenv dst dstv dstoff dstoffv.
+     NUM srcoff srcoffv /\ NUM dstoff dstoffv /\ NUM len lenv /\
+     srcoff + len <= LENGTH src /\
+     dstoff + len <= LENGTH dst ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Word8Array_copy_v)
+       [srcv; srcoffv; lenv; dstv; dstoffv]
+       (W8ARRAY srcv src * W8ARRAY dstv dst)
+       (POSTv (\v. cond (UNIT_TYPE one v) * W8ARRAY srcv src *
+                 W8ARRAY dstv (APPEND (APPEND (TAKE dstoff dst)
+                              (TAKE len (DROP srcoff src)))
+                              (DROP (dstoff + len) dst))))`,
+  CHEAT_TAC);;
+
+cake_declare "Word8Array_copyVec_v" `:semanticPrimitives_v`;;
+
+let w8array_copyVec_spec = prove
+ (`!src srcv srcoff srcoffv len lenv dst dstv dstoff dstoffv.
+     NUM srcoff srcoffv /\ NUM dstoff dstoffv /\ NUM len lenv /\ STRING_TYPE
+       src srcv /\
+     srcoff + len <= strlen src /\
+     dstoff + len <= LENGTH dst ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Word8Array_copyVec_v)
+       [srcv; srcoffv; lenv; dstv; dstoffv]
+       (W8ARRAY dstv dst)
+       (POSTv (\v. cond (UNIT_TYPE one v) *
+                 W8ARRAY dstv (APPEND (APPEND (TAKE dstoff dst)
+                              (MAP (n2w o ORD) (explode (substring src
+                                srcoff len))))
+                              (DROP (dstoff + len) dst))))`,
+  CHEAT_TAC);;
+
+cake_declare "Word8Array_substring_v" `:semanticPrimitives_v`;;
+
+let w8array_substring_spec = prove
+ (`!src srcv srcoff srcoffv len lenv.
+     NUM srcoff srcoffv /\ NUM len lenv /\
+     srcoff + len <= LENGTH src ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Word8Array_substring_v)
+       [srcv; srcoffv; lenv]
+       (W8ARRAY srcv src)
+       (POSTv (\v. cond (STRING_TYPE (implode (MAP (CHR o w2n) (TAKE len
+         (DROP srcoff src)))) v) *
+                 W8ARRAY srcv src))`,
+  CHEAT_TAC);;
 
 let Word8ArrayProof_findi_def,Word8ArrayProof_findi_ind = define_guess
   `(Word8ArrayProof_findi f [] = NONE) /\

@@ -11,7 +11,12 @@
 
 needs "basis/OptionProg.ml";;
 needs "basis/pure/mllist.ml";;
+needs "basis/pure/mlstring.ml";;
+needs "characteristic/cfApp.ml";;
+needs "characteristic/cfFFIType.ml";;
+needs "characteristic/cfHeapsBase.ml";;
 needs "lib/mergesort.ml";;
+needs "lib/set_sep.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
 
@@ -131,15 +136,35 @@ let MAP_ind = prove
 (* HOL4 ListProgScript.sml:167-168: ML code, not ported *)
 
 (* HOL4 ListProgScript.sml:170-172: ML code, not ported *)
-(* HOL4 ListProgScript.sml:173-217: a theorem whose statement the port
-   cannot state yet: tabulate_aux_inv_spec *)
+cake_declare "List_tabulate_v" `:semanticPrimitives_v`;;
+
+let tabulate_aux_inv_spec = prove
+ (`!f fv' A heap_inv n m nv mv acc accv ls.
+     NUM n nv /\ NUM m mv /\ LIST_TYPE A acc accv /\
+     ls = APPEND (REVERSE acc) (list_of_seq (f o ITER n SUC) (m - n)) /\
+     (!i iv. NUM i iv /\ n <= i /\ i < m ==>
+             app p fv' [iv] heap_inv (POSTv (\v. cond (A (f i) v) *
+               heap_inv))) ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (List_tabulate_v) [nv; mv; fv'; accv] heap_inv
+       (POSTv (\lv. cond (LIST_TYPE A ls lv) * heap_inv))`,
+  CHEAT_TAC);;
 (* HOL4 ListProgScript.sml:218: ML code, not ported *)
 
 (* HOL4 ListProgScript.sml:220-221: ML code, not ported *)
 
 (* HOL4 ListProgScript.sml:223-225: ML code, not ported *)
-(* HOL4 ListProgScript.sml:226-241: a theorem whose statement the port
-   cannot state yet: tabulate_inv_spec *)
+let tabulate_inv_spec = prove
+ (`!f fv' A heap_inv n nv ls.
+     NUM n nv /\ ls = list_of_seq f n /\
+     (!i iv. NUM i iv /\ i < n ==> app p fv' [iv] heap_inv (POSTv (\v. cond
+       (A (f i) v) * heap_inv))) ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (List_tabulate_v) [nv; fv'] heap_inv (POSTv (\lv. cond (LIST_TYPE A ls
+       lv) * heap_inv))`,
+  CHEAT_TAC);;
 (* HOL4 ListProgScript.sml:242: ML code, not ported *)
 
 (* HOL4 ListProgScript.sml:244: ML code, not ported *)

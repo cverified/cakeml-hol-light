@@ -16,9 +16,16 @@
 *)
 
 needs "characteristic/cf.ml";;
+needs "characteristic/cfApp.ml";;
 needs "characteristic/cfHeaps.ml";;
+needs "characteristic/cfHeapsBase.ml";;
+needs "characteristic/cfStore.ml";;
+needs "lib/location.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
+needs "semantics/ffi/ffi.ml";;
+needs "semantics/namespace.ml";;
 needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/evaluate_dec.ml";;
@@ -37,8 +44,22 @@ let _ = do_list hide_constant ["fv"];;
 (* HOL4 cfMainScript.sml:20-22: the ML values that the definitions below
    antiquote *)
 
-(* HOL4 cfMainScript.sml:24-66: a theorem whose statement the port cannot
-   state yet: call_main_thm1 *)
+let call_main_thm1 = prove
+ (`Decls env1 st1 prog env2 st2 ==>
+    // get this from the current ML prog state
+    ml_prog_lookup_var fname env2 = SOME fv ==>
+    // get this by EVAL
+    app p fv [semanticPrimitives_Conv NONE []] P (POSTv (\uv. cond
+      (UNIT_TYPE one uv) * Q)) ==>
+      // this should be the CF spec you prove for the "main" function
+      SPLIT (st2heap p st2) (h1,h2) /\ P h1 ==>
+      // this might need simplification, but some of it may need to stay on the final theorem
+      (?st3.
+        Decls env1 st1 (SNOC (Dlet unknown_loc (ast_Pcon NONE []) (ast_App
+          ast_Opapp [ast_Var (Short fname); ast_Con NONE []])) prog) env2 st3
+          /\
+        (?h3 h4. SPLIT3 (st2heap p st3) (h3,h2,h4) /\ Q h3))`,
+  CHEAT_TAC);;
 
 (* [local] *)
 let prog_to_semantics_dec_list = prove
@@ -85,11 +106,40 @@ let FFI_part_hprop_SEP_EXISTS = prove
  (`(!x. FFI_part_hprop (P x)) ==> FFI_part_hprop (SEP_EXISTS (\x. P x))`,
   CHEAT_TAC);;
 
-(* HOL4 cfMainScript.sml:135-161: a theorem whose statement the port cannot
-   state yet: call_main_thm2 *)
+let call_main_thm2 = prove
+ (`Decls env1 st1 prog env2 st2 ==>
+   ml_prog_lookup_var fname env2 = SOME fv ==>
+   app (proj1,proj2) fv [semanticPrimitives_Conv NONE []] P (POSTv (\uv.
+     cond (UNIT_TYPE one uv) * Q)) ==>
+   FFI_part_hprop Q ==>
+   SPLIT (st2heap (proj1,proj2) st2) (h1,h2) /\ P h1 ==>
+    (?st3.
+    semantics_dec_list st1 env1 (SNOC (Dlet unknown_loc (ast_Pcon NONE [])
+      (ast_App ast_Opapp [ast_Var (Short fname); ast_Con NONE []])) prog)
+      (ffi_Terminate ffi_Success (ffi_state_io_events
+      (semanticPrimitives_state_ffi st3))) /\
+    (?h3 h4. SPLIT3 (st2heap (proj1,proj2) st3) (h3,h2,h4) /\ Q h3) /\ RTC
+    call_FFI_rel (semanticPrimitives_state_ffi st1)
+      (semanticPrimitives_state_ffi st3))`,
+  CHEAT_TAC);;
 
-(* HOL4 cfMainScript.sml:163-219: a theorem whose statement the port cannot
-   state yet: call_main_thm2_ffidiv *)
+let call_main_thm2_ffidiv = prove
+ (`Decls env1 st1 prog env2 st2 ==>
+   ml_prog_lookup_var fname env2 = SOME fv ==>
+   app (proj1,proj2) fv [semanticPrimitives_Conv NONE []] P (POSTf (\n. \c
+     b. Q n c b)) ==>
+   SPLIT (st2heap (proj1,proj2) st2) (h1,h2) /\ P h1 ==>
+    (?st3 n c b.
+    semantics_dec_list st1 env1 (SNOC (Dlet unknown_loc (ast_Pcon NONE [])
+      (ast_App ast_Opapp [ast_Var (Short fname); ast_Con NONE []])) prog)
+                   (ffi_Terminate (ffi_FFI_outcome (Final_event (ffi_ExtCall
+                     n) c b FFI_diverged)) (ffi_state_io_events
+                     (semanticPrimitives_state_ffi st3))) /\
+    (?h3 h4. SPLIT3 (st2heap (proj1,proj2) st3) (h3,h2,h4) /\ Q n c b h3)
+      /\ RTC
+    call_FFI_rel (semanticPrimitives_state_ffi st1)
+      (semanticPrimitives_state_ffi st3))`,
+  CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

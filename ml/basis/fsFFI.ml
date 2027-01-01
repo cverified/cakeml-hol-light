@@ -184,7 +184,7 @@ let getNullTermStr_def = new_definition
 *  return result code in first byte
 *  write its file descriptor index in the second byte *)
 let ffi_open_in_def = new_definition
-  `ffi_open_in (conf:word8 list) bytes fs = APPEND (
+  `ffi_open_in (conf:word8 list) bytes fs = OPTION_CHOICE (
        OPTION_IGNORE_BIND (assert (9 <= LENGTH bytes)) (OPTION_BIND
          (getNullTermStr conf) (\fname. OPTION_BIND (openFile (implode fname)
          fs ReadMode 0) (\(fd,fs').
@@ -201,7 +201,7 @@ let ffi_open_in_def = new_definition
 * The file is truncated to zero length if it already exists.
 * TODO: It is created if it does not already exists.*)
 let ffi_open_out_def = new_definition
-  `ffi_open_out (conf:word8 list) bytes fs = APPEND (
+  `ffi_open_out (conf:word8 list) bytes fs = OPTION_CHOICE (
        OPTION_IGNORE_BIND (assert (9 <= LENGTH bytes)) (OPTION_BIND
          (getNullTermStr conf) (\fname. OPTION_BIND (openFile_truncate (implode
          fname) fs WriteMode) (\(fd,fs').
@@ -221,7 +221,7 @@ let ffi_read_def = new_definition
   `ffi_read (conf:word8 list) bytes fs =
      // the buffer contains at least the number of requested bytes
      match bytes with (CONS n1 (CONS n0 (CONS pad1 (CONS pad2 tll)))) ->
-       APPEND (
+       OPTION_CHOICE (
               OPTION_IGNORE_BIND (assert (LENGTH conf = 8)) (
               OPTION_IGNORE_BIND (assert (LENGTH tll >= w22n [n1; n0]))
                 (OPTION_BIND (fsFFI_read (w82n conf) fs (w22n [n1; n0]))
@@ -247,7 +247,7 @@ let ffi_read_def = new_definition
 let ffi_write_def = new_definition
   `ffi_write (conf:word8 list) bytes fs =
      match bytes with (CONS n1 (CONS n0 (CONS off1 (CONS off0 tll)))) ->
-       APPEND (OPTION_IGNORE_BIND
+       OPTION_CHOICE (OPTION_IGNORE_BIND
              // the buffer contains at least the number of requested bytes
              (assert (LENGTH conf = 8)) (
              OPTION_IGNORE_BIND (assert (LENGTH tll >= w22n [off1; off0]))
@@ -264,8 +264,8 @@ let ffi_write_def = new_definition
 let ffi_close_def = new_definition
   `ffi_close (conf:word8 list) (bytes:word8 list) fs =
        OPTION_IGNORE_BIND (assert (LENGTH bytes >= 1)) (
-       OPTION_IGNORE_BIND (assert (LENGTH conf = 8)) (APPEND (OPTION_BIND
-         (closeFD (w82n conf) fs) (\(_,fs').
+       OPTION_IGNORE_BIND (assert (LENGTH conf = 8)) (OPTION_CHOICE
+         (OPTION_BIND (closeFD (w82n conf) fs) (\(_,fs').
          SOME (FFIreturn (LUPDATE (n2w 0) 0 bytes) fs')))
        (SOME (FFIreturn (LUPDATE (n2w 1) 0 bytes) fs))))`;;
 

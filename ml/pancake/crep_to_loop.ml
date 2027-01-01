@@ -63,47 +63,47 @@ let compile_crepop_def = new_definition
 (* HOL4 crep_to_loopScript.sml:89-99: the tactic that proves the termination *)
 let crep_to_loop_compile_exp_def,crep_to_loop_compile_exp_ind = define_guess
   `(crep_to_loop_compile_exp ctxt tmp l ((crep_BaseAddr):'a crep_exp) =
-    ([],crep_BaseAddr,tmp,l)) /\
+    ([],loop_BaseAddr,tmp,l)) /\
    (crep_to_loop_compile_exp ctxt tmp l ((crep_TopAddr):'a crep_exp) =
-    ([],crep_TopAddr,tmp,l)) /\
+    ([],loop_TopAddr,tmp,l)) /\
    (crep_to_loop_compile_exp ctxt tmp l ((crep_Const c):'a crep_exp) =
-    ([],crep_Const c,tmp,l)) /\
-   (crep_to_loop_compile_exp ctxt tmp l (loop_Var v) = ([],crep_Var
+    ([],loop_Const c,tmp,l)) /\
+   (crep_to_loop_compile_exp ctxt tmp l (crep_Var v) = ([],loop_Var
     (crep_to_loop_find_var ctxt v),tmp,l)) /\
-   (crep_to_loop_compile_exp ctxt tmp l (loop_Load ad) =
+   (crep_to_loop_compile_exp ctxt tmp l (crep_Load ad) =
        let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt tmp l ad in
-           (p,crep_Load le,tmp,l)) /\
+           (p,loop_Load le,tmp,l)) /\
    (crep_to_loop_compile_exp ctxt tmp l (crep_Load32 ad) =
        let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt tmp l ad in
-        (APPEND p [crep_Assign tmp le; loop_Load32 tmp tmp],crep_Var
+        (APPEND p [loop_Assign tmp le; loop_Load32 tmp tmp],loop_Var
             tmp,tmp + 1,sptree_insert tmp one l)) /\
    (crep_to_loop_compile_exp ctxt tmp l (crep_LoadByte ad) =
        let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt tmp l ad in
-        (APPEND p [crep_Assign tmp le; loop_LoadByte tmp tmp],crep_Var
+        (APPEND p [loop_Assign tmp le; loop_LoadByte tmp tmp],loop_Var
             tmp,tmp + 1,sptree_insert tmp one l)) /\
    (crep_to_loop_compile_exp ctxt tmp l (crep_LoadGlob gadr) =
     ([],loop_Lookup gadr,tmp,l)) /\
-   (crep_to_loop_compile_exp ctxt tmp l (loop_Op bop es) =
+   (crep_to_loop_compile_exp ctxt tmp l (crep_Op bop es) =
        let (p,les,tmp,l) = crep_to_loop_compile_exps ctxt tmp l es in
-       (p,crep_Op bop les,tmp,l)) /\
+       (p,loop_Op bop les,tmp,l)) /\
    (crep_to_loop_compile_exp ctxt tmp'' l (crep_Crepop cop es) =
        let (p,les,tmp,l) = crep_to_loop_compile_exps ctxt tmp'' l es in let
            (p',tmp') = compile_crepop cop (crep_to_loop_context_target
                ctxt) (tmp) (tmp + 1) (tmp + LENGTH les) (list_insert
                (list_of_seq ((+) tmp) (LENGTH les)) l) in
-       (APPEND (APPEND p (MAPi (\n. crep_Assign (tmp + n)) les)) p',
-        crep_Var tmp',tmp' + 1,sptree_insert tmp' one (list_insert
+       (APPEND (APPEND p (MAPi (\n. loop_Assign (tmp + n)) les)) p',
+        loop_Var tmp',tmp' + 1,sptree_insert tmp' one (list_insert
             (list_of_seq ((+) tmp) (tmp' - tmp)) l))) /\
    (crep_to_loop_compile_exp ctxt tmp l (crep_Cmp cmp e e') =
        let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt tmp l e in
        let (p',le',tmp',l) = crep_to_loop_compile_exp ctxt tmp l e' in
-         (prog_if cmp p p' le le' (tmp' + 1) (tmp' + 2) l,crep_Var (tmp' +
+         (prog_if cmp p p' le le' (tmp' + 1) (tmp' + 2) l,loop_Var (tmp' +
              1),tmp' + 3,
           list_insert [tmp' + 1; tmp' + 2] l)) /\
-   (crep_to_loop_compile_exp ctxt tmp l (loop_Shift sh e e') =
+   (crep_to_loop_compile_exp ctxt tmp l (crep_Shift sh e e') =
        let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt tmp l e in
        let (p',le',tmp',l) = crep_to_loop_compile_exp ctxt tmp l e' in
-         (APPEND p p',crep_Shift sh le le',tmp',l)) /\
+         (APPEND p p',loop_Shift sh le le',tmp',l)) /\
    (crep_to_loop_compile_exps ctxt tmp l cps =
        // to generate ind thm
        match cps with [] -> ([],[],tmp,l)
@@ -135,41 +135,41 @@ let rt_vars_def = new_definition
 let crep_to_loop_compile_def,crep_to_loop_compile_ind = define_guess_clauses
   [`(crep_to_loop_compile _ _ (crep_Skip:'a crep_prog) = (loop_Skip:'a
     loop_prog)) /\
-    (crep_to_loop_compile _ _ (loop_Break n) = (((loop_Break n)):'a
+    (crep_to_loop_compile _ _ (crep_Break n) = (((loop_Break n)):'a
     loop_prog)) /\
-    (crep_to_loop_compile _ _ (loop_Continue n) = (((loop_Continue n)):'a
+    (crep_to_loop_compile _ _ (crep_Continue n) = (((loop_Continue n)):'a
     loop_prog)) /\
-    (crep_to_loop_compile _ _ loop_Tick = ((loop_Tick):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_Return es) =
+    (crep_to_loop_compile _ _ crep_Tick = ((loop_Tick):'a loop_prog)) /\
+    (crep_to_loop_compile ctxt l (crep_Return es) =
         ((let (p,les,ntmp,nl) = crep_to_loop_compile_exps ctxt
             (crep_to_loop_context_vmax ctxt + 1) l es in let
                 ntmps = gen_temps ntmp (LENGTH les) in
           loop_nested_seq (APPEND (APPEND p (MAP2 loop_Assign ntmps
               les)) [loop_Return ntmps])):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_Raise eid) =
+    (crep_to_loop_compile ctxt l (crep_Raise eid) =
         ((loop_Seq (loop_Assign (crep_to_loop_context_vmax ctxt + 1)
             (loop_Const eid)) (loop_Raise (crep_to_loop_context_vmax ctxt +
             1))):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_ShMem op r ad) =
+    (crep_to_loop_compile ctxt l (crep_ShMem op r ad) =
         ((match FLOOKUP (crep_to_loop_context_vars ctxt) r with SOME n ->
            let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt
                (crep_to_loop_context_vmax ctxt + 1) l ad in
             loop_nested_seq (APPEND p [loop_ShMem op n le])
          | NONE -> loop_Skip):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_Store dst src) =
+    (crep_to_loop_compile ctxt l (crep_Store dst src) =
         ((let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt
             (crep_to_loop_context_vmax ctxt + 1) l dst in
           let (p',le',tmp,l) = crep_to_loop_compile_exp ctxt tmp l src in
             loop_nested_seq (APPEND (APPEND p p') [loop_Assign tmp le';
                 loop_Store le tmp])):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_Store32 dst src) =
+    (crep_to_loop_compile ctxt l (crep_Store32 dst src) =
         ((let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt
             (crep_to_loop_context_vmax ctxt + 1) l dst in
           let (p',le',tmp,l) = crep_to_loop_compile_exp ctxt tmp l src in
             loop_nested_seq (APPEND (APPEND p p')
                          [loop_Assign tmp le; loop_Assign (tmp + 1) le';
                           loop_Store32 tmp (tmp + 1)])):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_StoreByte dst src) =
+    (crep_to_loop_compile ctxt l (crep_StoreByte dst src) =
         ((let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt
             (crep_to_loop_context_vmax ctxt + 1) l dst in
           let (p',le',tmp,l) = crep_to_loop_compile_exp ctxt tmp l src in
@@ -181,16 +181,16 @@ let crep_to_loop_compile_def,crep_to_loop_compile_ind = define_guess_clauses
             (crep_to_loop_context_vmax ctxt + 1) l e in
             loop_nested_seq (APPEND p [loop_SetGlobal adr le])):'a
                 loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_Seq p q) =
+    (crep_to_loop_compile ctxt l (crep_Seq p q) =
         ((loop_Seq (crep_to_loop_compile ctxt l p)
             (crep_to_loop_compile ctxt l q)):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_Assign v e) =
+    (crep_to_loop_compile ctxt l (crep_Assign v e) =
         ((match FLOOKUP (crep_to_loop_context_vars ctxt) v with SOME n ->
            let (p,le,tmp,l) = crep_to_loop_compile_exp ctxt
                (crep_to_loop_context_vmax ctxt + 1) l e in
             loop_nested_seq (APPEND p [loop_Assign n le])
          | NONE -> loop_Skip):'a loop_prog)) /\
-    (crep_to_loop_compile ctxt l (loop_Primitive lhss pop rhss) =
+    (crep_to_loop_compile ctxt l (crep_Primitive lhss pop rhss) =
         ((match (OPT_MMAP (FLOOKUP (crep_to_loop_context_vars ctxt)) lhss,
               OPT_MMAP (FLOOKUP (crep_to_loop_context_vars ctxt)) rhss)
                   with (SOME nlhss,SOME nrhss) -> loop_Primitive nlhss pop
@@ -227,9 +227,9 @@ let crep_to_loop_compile_def,crep_to_loop_compile_ind = define_guess_clauses
         ((match (FLOOKUP (crep_to_loop_context_vars ctxt) ptr1,FLOOKUP
             (crep_to_loop_context_vars ctxt) len1,
               FLOOKUP (crep_to_loop_context_vars ctxt) ptr2,FLOOKUP
-                  (crep_to_loop_context_vars ctxt) len2) with (SOME pc',SOME
+                  (crep_to_loop_context_vars ctxt) len2) with (SOME pc'',SOME
                   lc,SOME pc',SOME lc') ->
-             loop_FFI f pc' lc pc' lc' l
+             loop_FFI f pc'' lc pc' lc' l
          | _ -> loop_Skip):'a loop_prog))`;
    `crep_to_loop_compile ctxt l (crep_Call call_type e es) =
        ((let dest = crep_to_loop_find_lab ctxt e in let

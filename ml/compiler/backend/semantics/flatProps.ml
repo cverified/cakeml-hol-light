@@ -796,8 +796,17 @@ let result_vs_def = new_definition
    | Rerr (Rabort y) -> []`;;
 add_simp result_vs_def;;
 
-(* HOL4 flatPropsScript.sml:1463-1469: a theorem whose statement the port
-   cannot state yet: v_size_aux *)
+make_size "flatSem_environment";;
+make_size "flatSem_v";;
+make_size "mlstring";;
+let v_size_aux = prove
+ (`(!env. flatSem_environment_size env = 1 + list_size (pair_size mlstring_size
+  flatSem_v_size) (flatSem_environment_v env)) /\
+   (!xs. list_size (pair_size mlstring_size flatSem_v_size) xs = LENGTH xs +
+     SUM (MAP (pair_size mlstring_size flatSem_v_size) xs)) /\
+   (!xs. list_size flatSem_v_size xs = LENGTH xs + SUM (MAP flatSem_v_size
+     xs))`,
+  CHEAT_TAC);;
 
 (* the clauses in two quotations: funs is ((varN # varN # exp) list) and
    (_#_)list; pes is ((pat # exp) list) and (_#_)list; t is tra and varN,

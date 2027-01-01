@@ -59,9 +59,9 @@ let caml_parser_peg_def = define_cases
 
 let run_parser_def,run_parser_ind = define_guess
   `run_parser toks =
-     (OPTION_BIND) (caml_parser_peg (caml_parser_destResult ((\n t. peg_exec
-       camlPEG (camlPEG_pnt n) t [] NONE [] pegexec_done pegexec_failed)
-       camlPEG_nStart toks))) (\pt.
+     camlPtreeConversion_bind (caml_parser_peg (caml_parser_destResult ((\n
+       t. peg_exec camlPEG (camlPEG_pnt n) t [] NONE [] pegexec_done
+       pegexec_failed) camlPEG_nStart toks))) (\pt.
        match pt with
          [ptree] ->
            (match ptree_Start ptree with

@@ -13,6 +13,12 @@
 needs "basis/DoubleProg.ml";;
 needs "basis/Marshalling.ml";;
 needs "basis/Word8ArrayProof.ml";;
+needs "basis/pure/mlstring.ml";;
+needs "characteristic/cfApp.ml";;
+needs "characteristic/cfFFIType.ml";;
+needs "characteristic/cfHeapsBase.ml";;
+needs "lib/set_sep.ml";;
+needs "misc/misc.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -59,11 +65,29 @@ let WORD_n2w8_UNICITY_L = prove
     (LIST_TYPE WORD (n2w8 n2) f /\ n2 < 256 EXP 8 <=> n1 = n2)`,
   CHEAT_TAC);;
 
-(* HOL4 MarshallingProgScript.sml:94-107: a theorem whose statement the port
-   cannot state yet: n2w2_spec *)
+cake_declare "Marshalling_n2w2_v" `:semanticPrimitives_v`;;
 
-(* HOL4 MarshallingProgScript.sml:109-119: a theorem whose statement the
-   port cannot state yet: w22n_spec *)
+let n2w2_spec = prove
+ (`!n off b nv offv bl. NUM n nv /\ NUM off offv /\ off + 2 <= LENGTH b ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Marshalling_n2w2_v) [nv; bl; offv]
+        (W8ARRAY bl b)
+        (POSTv (\u. cond (UNIT_TYPE one u) * W8ARRAY bl (insert_atI (n2w2
+          n) off b)))`,
+  CHEAT_TAC);;
+
+cake_declare "Marshalling_w22n_v" `:semanticPrimitives_v`;;
+
+let w22n_spec = prove
+ (`!off b offv bl. NUM off offv /\ off + 2 <= LENGTH b ==>
+     app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
+       list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
+       (Marshalling_w22n_v) [bl; offv]
+        (W8ARRAY bl b)
+        (POSTv (\nv. cond (NUM (w22n [EL off b; EL (off + 1) b]) nv) *
+          W8ARRAY bl b))`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

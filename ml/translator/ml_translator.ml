@@ -2003,8 +2003,11 @@ let ALL_DISTINCT_MAP_FST_ASHADOW = prove
 
 (* size lemmas *)
 
-(* HOL4 ml_translatorScript.sml:3049-3054: a theorem whose statement the
-   port cannot state yet: v1_size *)
+(* [local] *)
+let v1_size = prove
+ (`!vs v. (MEM v vs ==> semanticPrimitives_v_size v < list_size
+  semanticPrimitives_v_size vs)`,
+  CHEAT_TAC);;
 
 (* introducing a module (Tmod) *)
 

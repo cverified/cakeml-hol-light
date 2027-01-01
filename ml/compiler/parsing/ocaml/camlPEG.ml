@@ -1155,7 +1155,7 @@ let camlPEG_frange_image = prove
 (* HOL4 camlPEGScript.sml:896-899: ML code, not ported *)
 
 (* [local] *)
-let peg_start = SIMP_CONV [camlPEG_def] `start camlPEG`;;
+let peg_start = SIMP_CONV [camlPEG_def] `peg_start camlPEG`;;
 
 (* HOL4 camlPEGScript.sml:903-914: ML code, not ported *)
 

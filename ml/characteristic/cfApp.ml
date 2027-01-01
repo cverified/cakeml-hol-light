@@ -2,7 +2,7 @@
 (*  cfApp: ported from HOL4's
     characteristic/cfAppScript.sml
     A definition theory, with 7 definitions and 37 theorems.  Needed
-    by 17 files of the port.  *)
+    by 21 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -20,6 +20,7 @@ needs "characteristic/cfStore.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/set_sep.ml";;
+needs "lib/sptree.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/proofs/evaluateProps.ml";;
@@ -37,7 +38,7 @@ let _ = do_list hide_constant ["fv"];;
    expands *)
 
 let evaluate_ck_def = new_definition
-  `evaluate_ck ck (st:'ffi cfApp_state) = evaluate
+  `evaluate_ck ck (st:'ffi semanticPrimitives_state) = evaluate
   (semanticPrimitives_state_clock_fupd (K ck) st)`;;
 
 let io_prefix_def = new_definition
@@ -77,9 +78,9 @@ let evaluate_to_heap_def = new_definition
                   !ck. ?st'. evaluate_ck ck st env [exp] =
                        (st',Rerr (Rabort Rtimeout_error))) /\
                  // io is the limit of the io_events of all states
-                 lprefix_lub (IMAGE (\ck. sptree_fromList
-                   (ffi_state_io_events (semanticPrimitives_state_ffi (FST
-                   (evaluate_ck ck st env [exp])))))
+                 lprefix_lub (IMAGE (\ck. fromList (ffi_state_io_events
+                   (semanticPrimitives_state_ffi (FST (evaluate_ck ck st env
+                   [exp])))))
                               UNIV)
                               io)`;;
 
@@ -331,7 +332,8 @@ let st2heap_with_refs_append = prove
   CHEAT_TAC);;
 
 let POSTv_cond = prove
- (`(POSTv (\v. &(f v))) r h <=> (?v. r = cfHeapsBase_Val v /\ f v /\ h = {})`,
+ (`(POSTv (\v. cond (f v))) r h <=> (?v. r = cfHeapsBase_Val v /\ f v /\ h =
+  {})`,
   CHEAT_TAC);;
 
 (* HOL4 cfAppScript.sml:363-364: ML code, not ported *)
@@ -422,8 +424,8 @@ let Arrow_IMP_app_basic = prove
        a x v1 ==>
        app_basic (p:('ffi->(mlstring,ffi)fmap)#(mlstring
          list#(mlstring->word8 list->word8 list->ffi->(ffi
-         cfHeapsBase_ffi_result) option)) list) v v1 emp (POSTv (\v. &(b (f
-         x) v))))`,
+         cfHeapsBase_ffi_result) option)) list) v v1 emp (POSTv (\v. cond (b
+         (f x) v))))`,
   CHEAT_TAC);;
 
 let do_app_io_events_ExtCall = prove
@@ -469,7 +471,7 @@ let app_basic_IMP_Arrow = prove
 (* Arrow_eq_app_basic *)
 let arrow_eq_app_basic = prove
  (`Arrow a b f fv <=> (!x xv. a x xv ==> app_basic p fv xv emp (POSTv (\v'.
-  &(b (f x) v'))))`,
+  cond (b (f x) v'))))`,
   CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)

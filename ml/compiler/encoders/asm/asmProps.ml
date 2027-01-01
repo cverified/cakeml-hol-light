@@ -194,12 +194,12 @@ let asserts_IMP_FOLDR_COUNT_LIST_LESS = prove
   CHEAT_TAC);;
 
 let asserts_WEAKEN = prove
- (`!n next' s P Q.
+ (`!n next'' s P Q.
       (!k. k <= n ==>
-        (next' k = next' k) /\
-        (P (ITLIST next' (REVERSE (list_of_seq ((-) n) (SUC k))) s) ==>
-         P' (ITLIST next' (REVERSE (list_of_seq ((-) n) (SUC k))) s))) ==>
-      asserts n next' s P Q ==>
+        (next'' k = next' k) /\
+        (P (ITLIST next'' (REVERSE (list_of_seq ((-) n) (SUC k))) s) ==>
+         P' (ITLIST next'' (REVERSE (list_of_seq ((-) n) (SUC k))) s))) ==>
+      asserts n next'' s P Q ==>
       asserts n next' s P' Q`,
   CHEAT_TAC);;
 

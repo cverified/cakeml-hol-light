@@ -49,8 +49,9 @@ let with_clos_conf_simp = prove
                      (backend_config_clos_conf_fupd (K z) ag32_backend_config))
                      =
     mc_init_ok ag32_config ag32_backend_config) /\
-   (~(closSem_state_max_app x = 0) /\ (match clos_to_bvl_config_known_conf x
-     with NONE -> T | SOME k -> clos_known_config_val_approx_spt k = LN) ==>
+   (~(clos_to_bvl_config_max_app x = 0) /\ (match
+     clos_to_bvl_config_known_conf x with NONE -> T | SOME k ->
+     clos_known_config_val_approx_spt k = LN) ==>
     (backend_config_ok ag32_config (backend_config_clos_conf_fupd (K x)
       ag32_backend_config) =
      backend_config_ok ag32_config ag32_backend_config))`,
