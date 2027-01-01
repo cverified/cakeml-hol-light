@@ -356,3 +356,22 @@ loads (2026-10-28, `hol-s1` gone from `tmux ls` before its first
 step), so a round either has `hol-vq` to itself between two
 verifies, or it runs in a session cut from `hol-pfbase` with the
 few definitions of the file it needs made by hand.
+
+## What fits in memory
+
+The sessions, the tools and the HOL4 build run in one control group,
+and the kernel slows every process of it down when the group goes
+over its memory limit, which seems to be at about 6 GB (the processes
+wait in `mem_cgroup_handle_over_high`, and a shell command takes a
+minute).  A session that loads the whole port grows to 2.4 GB, so:
+
+- two such sessions (`SHARDS=2`), and no HOL4 next to them;
+- or one (`SHARDS=1`) next to the HOL4 build.
+
+A clone is a child of the session it was cloned from: closing a
+template closes what was cloned from it, a round that is going
+included (2027-01-01).
+
+`hol-template-abs` is `hol-template-cakeml` with `ml/lib/fast.ml` and
+the fast parser loaded; `tools/bin/absfast` makes it, and again when
+one of those is newer.
