@@ -3254,6 +3254,17 @@ ML_PORTED = {
 # definitions that are ported by hand (the text replaces the whole
 # translation of the Definition block)
 REPLACE = {
+  # the state and the environment after the program of the REPL, which
+  # HOL4 reads off the theorem that ML code of it makes
+  ('repl_init', 'repl_prog_st_def'): r"""
+(* repl_prog_st: HOL4 takes the state after the whole program of the REPL
+   from a theorem that ML code of the source makes; its value is a program
+   that the port leaves out *)
+cake_declare "repl_prog_st"
+  (let args,res = splitlist dest_fun_ty (type_of `basis_ffi`) in
+   itlist mk_fun_ty args
+     (mk_type("semanticPrimitives_state",snd(dest_type res))));;
+""",
   # a value of semanticPrimitives and a value of flatSem have the
   # same constructor names, and one clause of these uses both: the
   # comparison is of the value it reads and the result is of the
@@ -3799,6 +3810,8 @@ TYPE_TEXT = {
 # are put just after the needs of the file
 # EXTRA_BEFORE: text that the port writes before a definition
 EXTRA_BEFORE = {
+  ('repl_init', 'repl_rs_thm'):
+    'cake_declare "repl_init_env" `:(semanticPrimitives_v)sem_env`;;',
   # the side conditions that the translator leaves to the user
   ('caml_parserProg', 'camlptreeconversion_partition_types_side'):
     'cake_declare "camlptreeconversion_partition_types_side"\n'

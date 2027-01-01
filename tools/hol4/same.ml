@@ -14,3 +14,13 @@ let hol4_same nm th mk =
              ("HOL4SAME NOREAD " ^ nm ^ " | exception\n"); None) with
     None -> ()
   | Some tm -> hol4_pairs := (nm,concl th,tm) :: !hol4_pairs;;
+
+(* a name that no constant has is read as a variable, and nothing says
+   so: every free variable of a statement is reported, and
+   tools/freenames.py picks out those that a source defines *)
+let prove (tm,tac) =
+  (match frees tm with
+     [] -> ()
+   | l -> print_string ("\nFREE " ^
+            String.concat " " (map (fst o dest_var) l) ^ "\n"));
+  prove (tm,tac);;

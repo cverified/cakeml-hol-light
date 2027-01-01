@@ -43,19 +43,26 @@ def bound(text, thy, name):
      the name of the source, or that name with the theory in front
      of it where another file of the port has the name already
      (tools/port.py's bindname)"""
-  for nm in (portmod.ocaml_name(name),
-             portmod.ocaml_name(thy + '_' + name),
-             # the prefix that the port puts in front of a name of
-             # this theory, which is not always the theory itself
-             # (wordLang's is word, so wordLang's
-             # store_consts_stub_location_eq is bound as
-             # word_store_consts_stub_location_eq)
-             portmod.ocaml_name(dbmod.short_thy(thy) + '_' + name)):
-    if re.search(r'^let %s = prove$' % re.escape(nm), text, re.M) or \
-       re.search(r'^let %s = [A-Za-z_]' % re.escape(nm), text, re.M) or \
-       re.search(r'^let %s =$' % re.escape(nm), text, re.M):
-      return True
-  return False
+  # the prefix that the port puts in front of a name of a theory is
+  # not always the theory itself (wordLang's is word, so wordLang's
+  # store_consts_stub_location_eq is bound as
+  # word_store_consts_stub_location_eq)
+  return not bindings(text).isdisjoint(
+    portmod.ocaml_name(n) for n in
+    (name, thy + '_' + name, dbmod.short_thy(thy) + '_' + name))
+
+
+BINDS = {}
+
+
+def bindings(text):
+  """the names that a file of the port binds, found once a file"""
+  k = id(text)
+  if k not in BINDS:
+    BINDS.clear()
+    BINDS[k] = (text, set(re.findall(
+      r"^let ([\w']+) =(?: prove$|$| [A-Za-z_])", text, re.M)))
+  return BINDS[k][1]
 
 
 def pointed(flat, name):

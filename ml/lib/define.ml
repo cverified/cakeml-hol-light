@@ -3870,3 +3870,27 @@ let cake_inductive tm =
 
 let cake_cheat tm =
   let th = cake_cheat tm in cake_note_def th; th;;
+
+(* ------------------------------------------------------------------ *)
+(* The constant that HOL4's translator makes for an induction theorem *)
+(* that it leaves to the user (translate_no_ind): it stands for the   *)
+(* statement of the theorem, of words of a width where one is given.  *)
+(* The type variables that are left are arguments of it, as HOL4's    *)
+(* (:'a) is.                                                          *)
+(* ------------------------------------------------------------------ *)
+
+let translator_ind name width th =
+  let rec widths ty =
+    if is_vartype ty then [] else
+    match dest_type ty with
+      "word",[n] when is_vartype n -> [n]
+    | _,l -> unions (map widths l) in
+  let tm = concl th in
+  let tys = unions (map type_of (find_terms (fun t -> is_var t || is_const t)
+                      tm) |> map widths) in
+  let tm = inst (flat (map (fun v -> map (fun w -> w,v) width) tys)) tm in
+  let vs = map (fun v -> mk_var("t" ^ dest_vartype v,
+                                mk_fun_ty v bool_ty))
+               (sort (<) (type_vars_in_term tm)) in
+  let f = mk_var(name,itlist (mk_fun_ty o type_of) vs bool_ty) in
+  new_definition (mk_eq(list_mk_comb(f,vs),tm));;

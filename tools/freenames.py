@@ -1,72 +1,32 @@
-"""a name that the port writes and has no constant of
+#!/usr/bin/env python3
+"""the free variables of the statements of a comparing load that are
+   names of constants in the source of the theorem or in a theory it
+   stands on: a name that HOL Light did not know and read as a variable
 
-  python3 -I tools/freenames.py
-
-Every identifier of every quotation of `ml/` that is no constant
-of the port is a variable of the term, and HOL4 generalises the
-free variables of a theorem, so most of them are right.  What is
-not right is a name that the port *means* as a constant: an
-accessor of a record that has no field of that name
-(`wordSem_state_ok`), or a name that a theory of HOL4 defines and
-the port has lost.  This says which those are.
-
-It needs `tools/constants.txt`, the name of every constant of the
-port, which `tools/bin/intargs` dumps out of a session.
-"""
-import sys, os, re, collections
+     tools/freenames.py tmp/abs-raw0.out"""
+import os, re, sys
 
 T = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.insert(0, T)
-import db as dbmod, nohol4
+import db as dbmod
 
-ML = T + '../ml/'
-
-
-def main():
-  try:
-    consts = set(l.strip() for l in open(T + 'constants.txt')
-                 if l.strip())
-  except OSError:
-    print('no tools/constants.txt: run tools/bin/intargs first')
-    return 0
-  db = dbmod.Db()
-  # the names of the types of the port, which a statement writes
-  # in an annotation and which are no accessors (cmlPEG writes
-  # (tokens_token,MMLnonT)grammar_symbol, the type of a symbol of
-  # a grammar, and grammar is a record of the port)
-  tys = set()
-  for (thy, nm), new in db.rename.items():
-    if any(k in ('type', 'tyabbrev')
-           for t, k in db.defs.get(nm, []) if t == thy):
-      tys.add(new)
-  # the accessors that the records of the port can have
-  recs = {}
-  for (thy, ty), flds in db.recs.items():
-    recs.setdefault(db.rename.get((thy, ty), ty), set()).update(flds)
-  bad = collections.Counter()
-  where = {}
-  for dp, _, fs in os.walk(ML):
-    for f in sorted(fs):
-      if not f.endswith('.ml'): continue
-      p = os.path.join(dp, f)
-      code = nohol4.code_free(open(p, encoding='utf-8').read())
-      for m in re.finditer(r'`([^`]*)`', code):
-        for i in set(re.findall(r"[A-Za-z][A-Za-z0-9_']*",
-                                m.group(1))):
-          if i in consts or i in tys: continue
-          # a name of the shape of an accessor of a record of the
-          # port, which the port means as one
-          rec = next((r for r in recs if i.startswith(r + '_')), None)
-          if rec is None: continue
-          bad[i] += 1
-          where.setdefault(i, (os.path.relpath(p, ML),
-                               code[:m.start()].count('\n') + 1))
-  print('%d names of the shape of an accessor that the port has no '
-        'constant of' % len(bad))
-  for i, k in bad.most_common(20):
-    print('%6d  %-36s %s:%d' % (k, i, where[i][0], where[i][1]))
-  return len(bad)
-
-
-if __name__ == '__main__':
-  sys.exit(1 if main() else 0)
+db = dbmod.Db()
+defs = {}
+for n, l in db.defs.items():
+  t = {x for x, k in l if k not in ('type', 'tyabbrev')}
+  if t: defs.setdefault(n, set()).update(t)
+for (t, n), m in db.rename.items(): defs.setdefault(m, set()).add(t)
+free, out = None, {}
+for l in open(sys.argv[1], errors='replace'):
+  l = re.sub(r'\x1b\[[0-9;?]*[a-zA-Z]|\r', '', l.rstrip('\n'))
+  if l.startswith('FREE '): free = l.split()[1:]
+  m = re.match(r'val (\S+) :', l)
+  if m and free:
+    for n in free:
+      if n in defs: out.setdefault(n, []).append(m.group(1))
+    free = None
+for n, l in sorted(out.items(), key=lambda x: (len(x[1]), x[0])):
+  # (a variable of one letter or two is a variable)
+  if len(n) < 3: continue
+  print('%s (%s): %d: %s' % (n, ' '.join(sorted(defs[n])[:3]), len(l),
+                            ' '.join(l[:4])))
