@@ -6,11 +6,11 @@
     Needed by prog.ml, unify.ml and word_bignumProof.ml.  *)
 (* ======================================================== *)
 
-needs "lib/sum.ml";;
+(* this file needs nothing of the port *)
 
 (* of no theory of the port: what it registers is in the scope of every file *)
 let _ = cake_library ();;
-(* HOL4 ancestors outside the port: pred_set arithmetic While *)
+(* HOL4 ancestors outside the port: pred_set arithmetic While sum *)
 
 let TAILREC_PRE_def = new_definition
   `TAILREC_PRE f1 guard precondition' (x:'a) <=>

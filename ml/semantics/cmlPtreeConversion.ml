@@ -713,47 +713,47 @@ let ptree_Pattern_pevaled = prove
  (`(cmlPtreeConversion_ptree_Pattern nPattern (Lf
   (l:(tokens_token,MMLnonT)grammar_symbol#locs)) = NONE
   /\ cmlPtreeConversion_ptree_Pattern nPattern (Nd (nm:(MMLnonT+num)#locs)
-  (args:((tokens_token,MMLnonT,locs)parsetree) list)) = (if ~(FST nm =
-  sum_INL nPattern) then NONE else (match args with [] -> NONE | (CONS pas
-  v31) -> (match v31 with [] -> cmlPtreeConversion_ptree_Pattern nPas pas |
-  (CONS colon_t v71) -> (match v71 with [] -> NONE | (CONS type_pt v11) ->
-  (match v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
+  (args:((tokens_token,MMLnonT,locs)parsetree) list)) = (if ~(FST nm = INL
+  nPattern) then NONE else (match args with [] -> NONE | (CONS pas v31) ->
+  (match v31 with [] -> cmlPtreeConversion_ptree_Pattern nPas pas | (CONS
+  colon_t v71) -> (match v71 with [] -> NONE | (CONS type_pt v11) -> (match
+  v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
   (cmlPtreeConversion_tokcheck colon_t tokens_ColonT)) (OPTION_BIND
   (cmlPtreeConversion_ptree_Pattern nPas pas) (\(pc':ast_pat). OPTION_BIND
   (cmlPtreeConversion_ptree_Type nType type_pt) (\(ty:ast_t). SOME
   (ast_Ptannot pc' ty)))) | (CONS v141 v15) -> NONE))))))
   /\ (cmlPtreeConversion_ptree_Pattern nPapp (Lf l) = NONE
-  /\ cmlPtreeConversion_ptree_Pattern nPapp (Nd nm args) = (if ~(FST nm =
-  sum_INL nPapp) then NONE else (match args with [] -> NONE | (CONS pb v31)
-  -> (match v31 with [] -> cmlPtreeConversion_ptree_Pattern nPbase pb | (CONS
-  ppt v71) -> (match v71 with [] -> OPTION_BIND
-  (cmlPtreeConversion_ptree_Pattern nPConApp pb) (\(capp:ast_pat).
-  OPTION_BIND (cmlPtreeConversion_ptree_Pattern nPbase ppt) (\(b:ast_pat).
-  SOME (maybe_handleRef (Papply capp b)))) | (CONS v101 v11) -> NONE)))))
+  /\ cmlPtreeConversion_ptree_Pattern nPapp (Nd nm args) = (if ~(FST nm = INL
+  nPapp) then NONE else (match args with [] -> NONE | (CONS pb v31) -> (match
+  v31 with [] -> cmlPtreeConversion_ptree_Pattern nPbase pb | (CONS ppt v71)
+  -> (match v71 with [] -> OPTION_BIND (cmlPtreeConversion_ptree_Pattern
+  nPConApp pb) (\(capp:ast_pat). OPTION_BIND
+  (cmlPtreeConversion_ptree_Pattern nPbase ppt) (\(b:ast_pat). SOME
+  (maybe_handleRef (Papply capp b)))) | (CONS v101 v11) -> NONE)))))
   /\ (cmlPtreeConversion_ptree_Pattern nPcons (Lf l) = NONE
   /\ cmlPtreeConversion_ptree_Pattern nPcons (Nd nm args) = (if ~(FST nm =
-  sum_INL nPcons) then NONE else (match args with [] -> NONE | (CONS papt
-  v31) -> (match v31 with [] -> cmlPtreeConversion_ptree_Pattern nPapp papt |
-  (CONS cons_t v71) -> (match v71 with [] -> NONE | (CONS pcons_pt v11) ->
-  (match v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
+  INL nPcons) then NONE else (match args with [] -> NONE | (CONS papt v31) ->
+  (match v31 with [] -> cmlPtreeConversion_ptree_Pattern nPapp papt | (CONS
+  cons_t v71) -> (match v71 with [] -> NONE | (CONS pcons_pt v11) -> (match
+  v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
   (cmlPtreeConversion_tokcheck cons_t (tokens_SymbolT (implode "::"))))
   (OPTION_BIND (cmlPtreeConversion_ptree_Pattern nPapp papt) (\(pa:ast_pat).
   OPTION_BIND (cmlPtreeConversion_ptree_Pattern nPcons pcons_pt)
   (\(patt:ast_pat). SOME (ast_Pcon (SOME (Short (implode "::"))) [pa;
   patt])))) | (CONS v141 v15) -> NONE))))))
   /\ (cmlPtreeConversion_ptree_Pattern nPas (Lf l) = NONE
-  /\ cmlPtreeConversion_ptree_Pattern nPas (Nd nm args) = (if ~(FST nm =
-  sum_INL nPas) then NONE else (match args with [] -> NONE | (CONS papt v31)
-  -> (match v31 with [] -> cmlPtreeConversion_ptree_Pattern nPcons papt |
-  (CONS as_t v71) -> (match v71 with [] -> NONE | (CONS papt' v11) -> (match
-  v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
-  (cmlPtreeConversion_tokcheck as_t tokens_AsT)) (OPTION_BIND
-  (cmlPtreeConversion_ptree_Pattern nPcons papt') (\(pa:ast_pat). OPTION_BIND
-  (ptree_V papt) (\(vtt:mlstring). SOME (ast_Pas pa vtt)))) | (CONS v141 v15)
-  -> NONE)))))) /\ (cmlPtreeConversion_ptree_Pattern nPbase (Lf l) = NONE
+  /\ cmlPtreeConversion_ptree_Pattern nPas (Nd nm args) = (if ~(FST nm = INL
+  nPas) then NONE else (match args with [] -> NONE | (CONS papt v31) ->
+  (match v31 with [] -> cmlPtreeConversion_ptree_Pattern nPcons papt | (CONS
+  as_t v71) -> (match v71 with [] -> NONE | (CONS papt' v11) -> (match v11
+  with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck
+  as_t tokens_AsT)) (OPTION_BIND (cmlPtreeConversion_ptree_Pattern nPcons
+  papt') (\(pa:ast_pat). OPTION_BIND (ptree_V papt) (\(vtt:mlstring). SOME
+  (ast_Pas pa vtt)))) | (CONS v141 v15) -> NONE))))))
+  /\ (cmlPtreeConversion_ptree_Pattern nPbase (Lf l) = NONE
   /\ cmlPtreeConversion_ptree_Pattern nPbase (Nd nm args) = (if ~(FST nm =
-  sum_INL nPbase) then NONE else (match args with [] -> NONE | (CONS vic v31)
-  -> (match v31 with [] -> OPTION_CHOICE (OPTION_CHOICE (OPTION_CHOICE
+  INL nPbase) then NONE else (match args with [] -> NONE | (CONS vic v31) ->
+  (match v31 with [] -> OPTION_CHOICE (OPTION_CHOICE (OPTION_CHOICE
   (OPTION_CHOICE (cmlPtreeConversion_ptree_Pattern nPtuple vic) (OPTION_BIND
   (ptree_ConstructorName vic) (\(cname:(mlstring,mlstring)namespace_id). SOME
   (ast_Pcon (SOME cname) [])))) (OPTION_BIND (ptree_V vic)
@@ -775,8 +775,8 @@ let ptree_Pattern_pevaled = prove
   "::"))) [p; a]) plist (ast_Pcon (SOME (Short (implode "[]"))) [])))) |
   (CONS v141 v15) -> NONE)))))) /\ (cmlPtreeConversion_ptree_Pattern nPConApp
   (Lf l) = NONE /\ cmlPtreeConversion_ptree_Pattern nPConApp (Nd nm args) =
-  (if ~(FST nm = sum_INL nPConApp) then NONE else (match args with [] -> NONE
-  | (CONS cn v31) -> (match v31 with [] -> OPTION_BIND (ptree_ConstructorName
+  (if ~(FST nm = INL nPConApp) then NONE else (match args with [] -> NONE |
+  (CONS cn v31) -> (match v31 with [] -> OPTION_BIND (ptree_ConstructorName
   cn) (\(cname:(mlstring,mlstring)namespace_id). SOME (ast_Pcon (SOME cname)
   [])) | (CONS base_pt v71) -> (match v71 with [] -> OPTION_BIND
   (cmlPtreeConversion_ptree_Pattern nPConApp cn) (\(capp:ast_pat).
@@ -784,8 +784,8 @@ let ptree_Pattern_pevaled = prove
   (\(base:ast_pat). SOME (Papply capp base))) | (CONS v101 v11) -> NONE)))))
   /\ cmlPtreeConversion_ptree_Pattern nPtuple (Lf l) = NONE
   /\ cmlPtreeConversion_ptree_Pattern nPtuple (Nd nm args) = (if ~(FST nm =
-  sum_INL nPtuple) then NONE else (match args with [] -> NONE | (CONS lp v4)
-  -> (match v4 with [] -> NONE | (CONS rp v10) -> (match v10 with [] ->
+  INL nPtuple) then NONE else (match args with [] -> NONE | (CONS lp v4) ->
+  (match v4 with [] -> NONE | (CONS rp v10) -> (match v10 with [] ->
   OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [lp; rp] [tokens_LparT;
   tokens_RparT])) (SOME (ast_Pcon NONE [])) | (CONS rp' v14) -> (match v14
   with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [lp; rp']
@@ -799,8 +799,8 @@ let ptree_Pattern_pevaled = prove
 (* [compute] *)
 let ptree_Plist_thm = prove
  (`(!(nm:(MMLnonT+num)#'a) (args:((tokens_token,MMLnonT,'a)parsetree) list).
-  ptree_Plist (Nd nm args) = (if ~(FST nm = sum_INL nPatternList) then NONE
-  else (match args with [] -> NONE | (CONS p_pt v3) -> (match v3 with [] ->
+  ptree_Plist (Nd nm args) = (if ~(FST nm = INL nPatternList) then NONE else
+  (match args with [] -> NONE | (CONS p_pt v3) -> (match v3 with [] ->
   OPTION_BIND (cmlPtreeConversion_ptree_Pattern nPattern p_pt) (\(p:ast_pat).
   SOME [p]) | (CONS ct v7) -> (match v7 with [] -> NONE | (CONS pl v11) ->
   (match v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
@@ -1309,10 +1309,10 @@ let ptree_Expr_def' = prove
   cmlPtreeConversion_ptree_Expr ent (Lf v0) = NONE)
   /\ (!(subs:((tokens_token,MMLnonT,locs)parsetree) list) (nt:MMLnonT+num)
   (loc:locs) (ent:MMLnonT). cmlPtreeConversion_ptree_Expr ent (Nd (nt,loc)
-  subs) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL ent))
-  (if ent = nEbase then (match subs with [] -> NONE | (CONS lpart v41) ->
-  (match v41 with [] -> OPTION_CHOICE (OPTION_CHOICE (OPTION_CHOICE
-  (ptree_Eliteral lpart) (OPTION_BIND (ptree_FQV lpart)
+  subs) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL ent)) (if
+  ent = nEbase then (match subs with [] -> NONE | (CONS lpart v41) -> (match
+  v41 with [] -> OPTION_CHOICE (OPTION_CHOICE (OPTION_CHOICE (ptree_Eliteral
+  lpart) (OPTION_BIND (ptree_FQV lpart)
   (\(s:(mlstring,mlstring)namespace_id). SOME (ast_Var s)))) (OPTION_BIND
   (ptree_ConstructorName lpart) (\(cname:(mlstring,mlstring)namespace_id).
   SOME (ast_Con (SOME cname) [])))) (cmlPtreeConversion_ptree_Expr nEtuple
@@ -1336,8 +1336,8 @@ let ptree_Expr_def' = prove
   OPTION_BIND (ptree_Eseq ept) (\(eseq:ast_exp list). OPTION_BIND
   (Eseq_encode eseq) (\(e:ast_exp). SOME (ITLIST
   (\(df:ast_pat#ast_exp+(mlstring#mlstring#ast_exp) list) (acc:ast_exp).
-  (match df with sum_INL v9 -> (match v9 with (p,e0) -> letFromPat p e0 acc)
-  | sum_INR fds -> ast_Letrec fds acc)) letdecs e))))) | (CONS v231 v24) ->
+  (match df with INL v9 -> (match v9 with (p,e0) -> letFromPat p e0 acc) |
+  INR fds -> ast_Letrec fds acc)) letdecs e))))) | (CONS v231 v24) ->
   NONE)))))) else (if ent = nEapp then (match subs with [] -> NONE | (CONS t1
   v3) -> (match v3 with [] -> cmlPtreeConversion_ptree_Expr nEbase t1 | (CONS
   t2 v7) -> (match v7 with [] -> OPTION_BIND (cmlPtreeConversion_ptree_Expr
@@ -1449,38 +1449,38 @@ let ptree_Expr_def' = prove
   (bind_loc e loc))) /\ (!(nm:MMLnonT)
   (ast:(tokens_token,MMLnonT,locs)parsetree). ptree_Exprlist nm ast = (match
   ast with Lf v -> NONE | Nd v13 subs -> (match v13 with (nt,v51) -> (if nt =
-  sum_INL nElist1 then (match subs with [] -> NONE | (CONS sing v3) -> (match
-  v3 with [] -> OPTION_BIND (cmlPtreeConversion_ptree_Expr nE sing)
+  INL nElist1 then (match subs with [] -> NONE | (CONS sing v3) -> (match v3
+  with [] -> OPTION_BIND (cmlPtreeConversion_ptree_Expr nE sing)
   (\(e:ast_exp). SOME [e]) | (CONS ct v7) -> (match v7 with [] -> NONE |
   (CONS el1 v11) -> (match v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
   (cmlPtreeConversion_tokcheck ct tokens_CommaT)) (OPTION_BIND
   (cmlPtreeConversion_ptree_Expr nE sing) (\(front:ast_exp). OPTION_BIND
   (ptree_Exprlist nElist1 el1) (\(back:ast_exp list). SOME (CONS front
   back)))) | (CONS v14 v15) -> NONE)))) else OPTION_IGNORE_BIND (OPTION_GUARD
-  (nt = sum_INL nElist2)) (match subs with [] -> NONE | (CONS e1 v3) ->
-  (match v3 with [] -> NONE | (CONS ct v7) -> (match v7 with [] -> NONE |
-  (CONS el1 v11) -> (match v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
+  (nt = INL nElist2)) (match subs with [] -> NONE | (CONS e1 v3) -> (match v3
+  with [] -> NONE | (CONS ct v7) -> (match v7 with [] -> NONE | (CONS el1
+  v11) -> (match v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
   (cmlPtreeConversion_tokcheck ct tokens_CommaT)) (OPTION_BIND
   (cmlPtreeConversion_ptree_Expr nE e1) (\(front:ast_exp). OPTION_BIND
   (ptree_Exprlist nElist1 el1) (\(back:ast_exp list). SOME (CONS front
   back)))) | (CONS v14 v15) -> NONE))))))))
   /\ (!(ast:(tokens_token,MMLnonT,locs)parsetree). ptree_AndFDecls ast =
   (match ast with Lf v -> NONE | Nd v13 subs -> (match v13 with (nt,v51) ->
-  OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nAndFDecls)) (match subs
-  with [] -> NONE | (CONS single v3) -> (match v3 with [] -> OPTION_BIND
-  (ptree_FDecl single) (\(fdec:mlstring#mlstring#ast_exp). SOME [fdec]) |
-  (CONS andt v7) -> (match v7 with [] -> NONE | (CONS fdecpt v11) -> (match
-  v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
-  (cmlPtreeConversion_tokcheck andt tokens_AndT)) (OPTION_BIND
-  (ptree_AndFDecls single) (\(fdecs:(mlstring#mlstring#ast_exp) list).
-  OPTION_BIND (ptree_FDecl fdecpt) (\(fdec:mlstring#mlstring#ast_exp). SOME
-  (OPTION_CHOICE fdecs [fdec])))) | (CONS v14 v15) -> NONE)))))))
+  OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nAndFDecls)) (match subs with []
+  -> NONE | (CONS single v3) -> (match v3 with [] -> OPTION_BIND (ptree_FDecl
+  single) (\(fdec:mlstring#mlstring#ast_exp). SOME [fdec]) | (CONS andt v7)
+  -> (match v7 with [] -> NONE | (CONS fdecpt v11) -> (match v11 with [] ->
+  OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck andt
+  tokens_AndT)) (OPTION_BIND (ptree_AndFDecls single)
+  (\(fdecs:(mlstring#mlstring#ast_exp) list). OPTION_BIND (ptree_FDecl
+  fdecpt) (\(fdec:mlstring#mlstring#ast_exp). SOME (OPTION_CHOICE fdecs
+  [fdec])))) | (CONS v14 v15) -> NONE)))))))
   /\ (!(ast:(tokens_token,MMLnonT,locs)parsetree). ptree_FDecl ast = (match
   ast with Lf v -> NONE | Nd v13 subs -> (match v13 with (nt,v51) ->
-  OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nFDecl)) (match subs with []
-  -> NONE | (CONS fname_pt v3) -> (match v3 with [] -> NONE | (CONS pats_pt
-  v7) -> (match v7 with [] -> NONE | (CONS eqt v11) -> (match v11 with [] ->
-  NONE | (CONS body_pt v15) -> (match v15 with [] -> OPTION_IGNORE_BIND
+  OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nFDecl)) (match subs with [] ->
+  NONE | (CONS fname_pt v3) -> (match v3 with [] -> NONE | (CONS pats_pt v7)
+  -> (match v7 with [] -> NONE | (CONS eqt v11) -> (match v11 with [] -> NONE
+  | (CONS body_pt v15) -> (match v15 with [] -> OPTION_IGNORE_BIND
   (OPTION_GUARD (cmlPtreeConversion_tokcheck eqt tokens_EqualsT))
   (OPTION_BIND (ptree_V fname_pt) (\(fname:mlstring). OPTION_BIND
   (ptree_PbaseList1 pats_pt) (\(ps:ast_pat list). OPTION_BIND (oHD ps)
@@ -1489,8 +1489,8 @@ let ptree_Expr_def' = prove
   | (CONS v18 v19) -> NONE))))))))
   /\ (!(ptree:(tokens_token,MMLnonT,locs)parsetree). ptree_LetDecs ptree =
   (match ptree with Lf v -> NONE | Nd v13 args -> (match v13 with (nt,v51) ->
-  (if ~(nt = sum_INL nLetDecs) then NONE else (match args with [] -> SOME []
-  | (CONS ld_pt v3) -> (match v3 with [] -> NONE | (CONS lds_pt v7) -> (match
+  (if ~(nt = INL nLetDecs) then NONE else (match args with [] -> SOME [] |
+  (CONS ld_pt v3) -> (match v3 with [] -> NONE | (CONS lds_pt v7) -> (match
   v7 with [] -> (if cmlPtreeConversion_tokcheck ld_pt tokens_SemicolonT then
   ptree_LetDecs lds_pt else OPTION_BIND (ptree_LetDec ld_pt)
   (\(ld:ast_pat#ast_exp+(mlstring#mlstring#ast_exp) list). OPTION_BIND
@@ -1498,22 +1498,22 @@ let ptree_Expr_def' = prove
   list) list). SOME (CONS ld lds)))) | (CONS v10 v11) -> NONE)))))))
   /\ (!(ptree:(tokens_token,MMLnonT,locs)parsetree). ptree_LetDec ptree =
   (match ptree with Lf v -> NONE | Nd v13 args -> (match v13 with (nt,v51) ->
-  (if ~(nt = sum_INL nLetDec) then NONE else (match args with [] -> NONE |
-  (CONS funtok v3) -> (match v3 with [] -> NONE | (CONS andfdecls_pt v7) ->
-  (match v7 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
-  (cmlPtreeConversion_tokcheck funtok tokens_FunT)) (OPTION_BIND
-  (ptree_AndFDecls andfdecls_pt) (\(fds:(mlstring#mlstring#ast_exp) list).
-  SOME (sum_INR fds))) | (CONS eqtok v11) -> (match v11 with [] -> NONE |
-  (CONS e_pt v15) -> (match v15 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
-  (tokcheckl [funtok; eqtok] [tokens_ValT; tokens_EqualsT])) (OPTION_BIND
+  (if ~(nt = INL nLetDec) then NONE else (match args with [] -> NONE | (CONS
+  funtok v3) -> (match v3 with [] -> NONE | (CONS andfdecls_pt v7) -> (match
+  v7 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck
+  funtok tokens_FunT)) (OPTION_BIND (ptree_AndFDecls andfdecls_pt)
+  (\(fds:(mlstring#mlstring#ast_exp) list). SOME (INR fds))) | (CONS eqtok
+  v11) -> (match v11 with [] -> NONE | (CONS e_pt v15) -> (match v15 with []
+  -> OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [funtok; eqtok]
+  [tokens_ValT; tokens_EqualsT])) (OPTION_BIND
   (cmlPtreeConversion_ptree_Pattern nPattern andfdecls_pt) (\(p:ast_pat).
   OPTION_BIND (cmlPtreeConversion_ptree_Expr nE e_pt) (\(e:ast_exp). SOME
-  (sum_INL (p,e))))) | (CONS v18 v19) -> NONE)))))))))
+  (INL (p,e))))) | (CONS v18 v19) -> NONE)))))))))
   /\ (!(v1:(tokens_token,MMLnonT)grammar_symbol#locs). ptree_PEs (Lf v1) =
   NONE) /\ (!(v2:locs) (nt:MMLnonT+num)
   (args:((tokens_token,MMLnonT,locs)parsetree) list). ptree_PEs (Nd (nt,v2)
-  args) = (if ~(nt = sum_INL nPEs) then NONE else (match args with [] -> NONE
-  | (CONS pattern_pt v3) -> (match v3 with [] -> NONE | (CONS arrow_pt v7) ->
+  args) = (if ~(nt = INL nPEs) then NONE else (match args with [] -> NONE |
+  (CONS pattern_pt v3) -> (match v3 with [] -> NONE | (CONS arrow_pt v7) ->
   (match v7 with [] -> NONE | (CONS pe_pt v11) -> (match v11 with [] ->
   OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck arrow_pt
   tokens_DarrowT)) (OPTION_BIND (cmlPtreeConversion_ptree_Pattern nPattern
@@ -1523,9 +1523,9 @@ let ptree_Expr_def' = prove
   /\ (!(v31:(tokens_token,MMLnonT)grammar_symbol#locs). ptree_PE (Lf v31) =
   NONE) /\ (!(v4:locs) (nt:MMLnonT+num)
   (args:((tokens_token,MMLnonT,locs)parsetree) list). ptree_PE (Nd (nt,v4)
-  args) = (if ~(nt = sum_INL nPE) then NONE else (match args with [] -> NONE
-  | (CONS eorraise_pt v3) -> (match v3 with [] -> NONE | (CONS pesfx_pt v7)
-  -> (match v7 with [] -> OPTION_CHOICE (OPTION_IGNORE_BIND (OPTION_GUARD
+  args) = (if ~(nt = INL nPE) then NONE else (match args with [] -> NONE |
+  (CONS eorraise_pt v3) -> (match v3 with [] -> NONE | (CONS pesfx_pt v7) ->
+  (match v7 with [] -> OPTION_CHOICE (OPTION_IGNORE_BIND (OPTION_GUARD
   (cmlPtreeConversion_tokcheck eorraise_pt tokens_RaiseT)) (OPTION_BIND
   (ptree_PE pesfx_pt) (\((e:ast_exp),(pes:(ast_pat#ast_exp) list)). SOME
   (ast_Raise e,pes)))) (OPTION_BIND (cmlPtreeConversion_ptree_Expr nElogicOR
@@ -1552,8 +1552,8 @@ let ptree_Expr_def' = prove
   /\ (!(v5:(tokens_token,MMLnonT)grammar_symbol#locs). ptree_PEsfx (Lf v5) =
   NONE) /\ (!(v6:locs) (nt:MMLnonT+num)
   (args:((tokens_token,MMLnonT,locs)parsetree) list). ptree_PEsfx (Nd (nt,v6)
-  args) = (if ~(nt = sum_INL nPEsfx) then NONE else (match args with [] ->
-  SOME (F,[]) | (CONS handlebar_tok v3) -> (match v3 with [] -> NONE | (CONS
+  args) = (if ~(nt = INL nPEsfx) then NONE else (match args with [] -> SOME
+  (F,[]) | (CONS handlebar_tok v3) -> (match v3 with [] -> NONE | (CONS
   pes_pt v7) -> (match v7 with [] -> OPTION_CHOICE (OPTION_IGNORE_BIND
   (OPTION_GUARD (cmlPtreeConversion_tokcheck handlebar_tok tokens_HandleT))
   (OPTION_BIND (ptree_PEs pes_pt) (\(pes:(ast_pat#ast_exp) list). SOME
@@ -1563,8 +1563,8 @@ let ptree_Expr_def' = prove
   NONE))))) /\ (!(v71:(tokens_token,MMLnonT)grammar_symbol#locs). ptree_Eseq
   (Lf v71) = NONE) /\ (!(v8:locs) (nt:MMLnonT+num)
   (args:((tokens_token,MMLnonT,locs)parsetree) list). ptree_Eseq (Nd (nt,v8)
-  args) = (if ~(nt = sum_INL nEseq) then NONE else (match args with [] ->
-  NONE | (CONS single v3) -> (match v3 with [] -> OPTION_BIND
+  args) = (if ~(nt = INL nEseq) then NONE else (match args with [] -> NONE |
+  (CONS single v3) -> (match v3 with [] -> OPTION_BIND
   (cmlPtreeConversion_ptree_Expr nE single) (\(e:ast_exp). SOME [e]) | (CONS
   semi v7) -> (match v7 with [] -> NONE | (CONS seq_pt v11) -> (match v11
   with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck
@@ -1580,71 +1580,70 @@ let ptree_Expr_pevaled = prove
   (l1:(tokens_token,MMLnonT)grammar_symbol#locs)) = NONE
   /\ cmlPtreeConversion_ptree_Expr nEbase (Nd ((nt:MMLnonT+num),(l:locs))
   (args:((tokens_token,MMLnonT,locs)parsetree) list)) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nEbase)) (match args with
-  [] -> NONE | (CONS lpart v4) -> (match v4 with [] -> OPTION_CHOICE
-  (OPTION_CHOICE (OPTION_CHOICE (ptree_Eliteral lpart) (OPTION_BIND
-  (ptree_FQV lpart) (\(s:(mlstring,mlstring)namespace_id). SOME (ast_Var
-  s)))) (OPTION_BIND (ptree_ConstructorName lpart)
-  (\(cname:(mlstring,mlstring)namespace_id). SOME (ast_Con (SOME cname)
-  [])))) (cmlPtreeConversion_ptree_Expr nEtuple lpart) | (CONS pt v8) ->
-  (match v8 with [] -> (if tokcheckl [lpart; pt] [tokens_LparT; tokens_RparT]
-  then SOME (ast_Con NONE []) else (if tokcheckl [lpart; pt] [tokens_LbrackT;
-  tokens_RbrackT] then SOME (ast_Con (SOME (Short (implode "[]"))) []) else
-  OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck lpart
-  tokens_OpT)) (ptree_OpID pt))) | (CONS rpart v12) -> (match v12 with [] ->
-  (if cmlPtreeConversion_tokcheck lpart tokens_LparT then OPTION_IGNORE_BIND
-  (OPTION_GUARD (cmlPtreeConversion_tokcheck rpart tokens_RparT))
-  (OPTION_BIND (ptree_Eseq pt) (\(eseq:ast_exp list). Eseq_encode eseq)) else
-  OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [lpart; rpart] [tokens_LbrackT;
-  tokens_RbrackT])) (OPTION_BIND (ptree_Exprlist nElist1 pt) (\(elist:ast_exp
-  list). SOME (ITLIST (\(e:ast_exp) (acc:ast_exp). ast_Con (SOME (Short
-  (implode "::"))) [e; acc]) elist (ast_Con (SOME (Short (implode "[]")))
-  []))))) | (CONS ept v16) -> (match v16 with [] -> NONE | (CONS endt v20) ->
-  (match v20 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [lpart;
-  rpart; endt] [tokens_LetT; tokens_InT; tokens_EndT])) (OPTION_BIND
-  (ptree_LetDecs pt) (\(letdecs:(ast_pat#ast_exp+(mlstring#mlstring#ast_exp)
-  list) list). OPTION_BIND (ptree_Eseq ept) (\(eseq:ast_exp list).
-  OPTION_BIND (Eseq_encode eseq) (\(e:ast_exp). SOME (ITLIST
+  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nEbase)) (match args with [] ->
+  NONE | (CONS lpart v4) -> (match v4 with [] -> OPTION_CHOICE (OPTION_CHOICE
+  (OPTION_CHOICE (ptree_Eliteral lpart) (OPTION_BIND (ptree_FQV lpart)
+  (\(s:(mlstring,mlstring)namespace_id). SOME (ast_Var s)))) (OPTION_BIND
+  (ptree_ConstructorName lpart) (\(cname:(mlstring,mlstring)namespace_id).
+  SOME (ast_Con (SOME cname) [])))) (cmlPtreeConversion_ptree_Expr nEtuple
+  lpart) | (CONS pt v8) -> (match v8 with [] -> (if tokcheckl [lpart; pt]
+  [tokens_LparT; tokens_RparT] then SOME (ast_Con NONE []) else (if tokcheckl
+  [lpart; pt] [tokens_LbrackT; tokens_RbrackT] then SOME (ast_Con (SOME
+  (Short (implode "[]"))) []) else OPTION_IGNORE_BIND (OPTION_GUARD
+  (cmlPtreeConversion_tokcheck lpart tokens_OpT)) (ptree_OpID pt))) | (CONS
+  rpart v12) -> (match v12 with [] -> (if cmlPtreeConversion_tokcheck lpart
+  tokens_LparT then OPTION_IGNORE_BIND (OPTION_GUARD
+  (cmlPtreeConversion_tokcheck rpart tokens_RparT)) (OPTION_BIND (ptree_Eseq
+  pt) (\(eseq:ast_exp list). Eseq_encode eseq)) else OPTION_IGNORE_BIND
+  (OPTION_GUARD (tokcheckl [lpart; rpart] [tokens_LbrackT; tokens_RbrackT]))
+  (OPTION_BIND (ptree_Exprlist nElist1 pt) (\(elist:ast_exp list). SOME
+  (ITLIST (\(e:ast_exp) (acc:ast_exp). ast_Con (SOME (Short (implode "::")))
+  [e; acc]) elist (ast_Con (SOME (Short (implode "[]"))) []))))) | (CONS ept
+  v16) -> (match v16 with [] -> NONE | (CONS endt v20) -> (match v20 with []
+  -> OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [lpart; rpart; endt]
+  [tokens_LetT; tokens_InT; tokens_EndT])) (OPTION_BIND (ptree_LetDecs pt)
+  (\(letdecs:(ast_pat#ast_exp+(mlstring#mlstring#ast_exp) list) list).
+  OPTION_BIND (ptree_Eseq ept) (\(eseq:ast_exp list). OPTION_BIND
+  (Eseq_encode eseq) (\(e:ast_exp). SOME (ITLIST
   (\(df:ast_pat#ast_exp+(mlstring#mlstring#ast_exp) list) (acc:ast_exp).
-  (match df with sum_INL v -> (match v with (p,e0) -> letFromPat p e0 acc) |
-  sum_INR fds -> ast_Letrec fds acc)) letdecs e))))) | (CONS v231 v24) ->
-  NONE))))))) (\(e:ast_exp). SOME (bind_loc e l)))
-  /\ (cmlPtreeConversion_ptree_Expr nEtuple (Lf l1) = NONE
-  /\ cmlPtreeConversion_ptree_Expr nEtuple (Nd (nt,l) args) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nEtuple)) (match args with
-  [] -> NONE | (CONS lpart v3) -> (match v3 with [] -> NONE | (CONS el2 v7)
-  -> (match v7 with [] -> NONE | (CONS rpart v11) -> (match v11 with [] ->
-  OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [lpart; rpart] [tokens_LparT;
-  tokens_RparT])) (OPTION_BIND (ptree_Exprlist nElist2 el2) (\(es:ast_exp
-  list). SOME (ast_Con NONE es))) | (CONS v14 v15) -> NONE)))))
+  (match df with INL v -> (match v with (p,e0) -> letFromPat p e0 acc) | INR
+  fds -> ast_Letrec fds acc)) letdecs e))))) | (CONS v231 v24) -> NONE)))))))
+  (\(e:ast_exp). SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr
+  nEtuple (Lf l1) = NONE /\ cmlPtreeConversion_ptree_Expr nEtuple (Nd (nt,l)
+  args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nEtuple))
+  (match args with [] -> NONE | (CONS lpart v3) -> (match v3 with [] -> NONE
+  | (CONS el2 v7) -> (match v7 with [] -> NONE | (CONS rpart v11) -> (match
+  v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [lpart; rpart]
+  [tokens_LparT; tokens_RparT])) (OPTION_BIND (ptree_Exprlist nElist2 el2)
+  (\(es:ast_exp list). SOME (ast_Con NONE es))) | (CONS v14 v15) -> NONE)))))
   (\(e:ast_exp). SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr
   nElist2 (Lf l1) = NONE /\ cmlPtreeConversion_ptree_Expr nElist2 (Nd (nt,l)
-  args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL
-  nElist2)) NONE) (\(e:ast_exp). SOME (bind_loc e l)))
+  args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nElist2))
+  NONE) (\(e:ast_exp). SOME (bind_loc e l)))
   /\ (cmlPtreeConversion_ptree_Expr nElist1 (Lf l1) = NONE
   /\ cmlPtreeConversion_ptree_Expr nElist1 (Nd (nt,l) args) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nElist1)) NONE)
-  (\(e:ast_exp). SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr
-  nEapp (Lf l1) = NONE /\ cmlPtreeConversion_ptree_Expr nEapp (Nd (nt,l)
-  args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nEapp))
-  (match args with [] -> NONE | (CONS t1 v3) -> (match v3 with [] ->
-  cmlPtreeConversion_ptree_Expr nEbase t1 | (CONS t2 v7) -> (match v7 with []
-  -> OPTION_BIND (cmlPtreeConversion_ptree_Expr nEapp t1) (\(a1:ast_exp).
-  OPTION_BIND (cmlPtreeConversion_ptree_Expr nEbase t2) (\(a2:ast_exp). SOME
-  (mkAst_App a1 a2))) | (CONS v10 v11) -> NONE)))) (\(e:ast_exp). SOME
-  (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr nEmult (Lf l1) = NONE
+  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nElist1)) NONE) (\(e:ast_exp).
+  SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr nEapp (Lf l1) =
+  NONE /\ cmlPtreeConversion_ptree_Expr nEapp (Nd (nt,l) args) = OPTION_BIND
+  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nEapp)) (match args with [] ->
+  NONE | (CONS t1 v3) -> (match v3 with [] -> cmlPtreeConversion_ptree_Expr
+  nEbase t1 | (CONS t2 v7) -> (match v7 with [] -> OPTION_BIND
+  (cmlPtreeConversion_ptree_Expr nEapp t1) (\(a1:ast_exp). OPTION_BIND
+  (cmlPtreeConversion_ptree_Expr nEbase t2) (\(a2:ast_exp). SOME (mkAst_App
+  a1 a2))) | (CONS v10 v11) -> NONE)))) (\(e:ast_exp). SOME (bind_loc e l)))
+  /\ (cmlPtreeConversion_ptree_Expr nEmult (Lf l1) = NONE
   /\ cmlPtreeConversion_ptree_Expr nEmult (Nd (nt,l) args) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nEmult)) (match args with
-  [] -> NONE | (CONS t1 v3) -> (match v3 with [] ->
-  cmlPtreeConversion_ptree_Expr nEapp t1 | (CONS opt v7) -> (match v7 with []
-  -> NONE | (CONS t2 v11) -> (match v11 with [] -> OPTION_BIND
-  (cmlPtreeConversion_ptree_Expr nEmult t1) (\(a1:ast_exp). OPTION_BIND
-  (cmlPtreeConversion_ptree_Op opt) (\(a_op:(mlstring,mlstring)namespace_id).
-  OPTION_BIND (cmlPtreeConversion_ptree_Expr nEapp t2) (\(a2:ast_exp). SOME
+  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nEmult)) (match args with [] ->
+  NONE | (CONS t1 v3) -> (match v3 with [] -> cmlPtreeConversion_ptree_Expr
+  nEapp t1 | (CONS opt v7) -> (match v7 with [] -> NONE | (CONS t2 v11) ->
+  (match v11 with [] -> OPTION_BIND (cmlPtreeConversion_ptree_Expr nEmult t1)
+  (\(a1:ast_exp). OPTION_BIND (cmlPtreeConversion_ptree_Op opt)
+  (\(a_op:(mlstring,mlstring)namespace_id). OPTION_BIND
+  (cmlPtreeConversion_ptree_Expr nEapp t2) (\(a2:ast_exp). SOME
   (cmlPtreeConversion_mk_binop a_op a1 a2)))) | (CONS v14 v15) -> NONE)))))
   (\(e:ast_exp). SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr
   nEadd (Lf l1) = NONE /\ cmlPtreeConversion_ptree_Expr nEadd (Nd (nt,l)
-  args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nEadd))
+  args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nEadd))
   (match args with [] -> NONE | (CONS t1 v3) -> (match v3 with [] ->
   cmlPtreeConversion_ptree_Expr nEmult t1 | (CONS opt v7) -> (match v7 with
   [] -> NONE | (CONS t2 v11) -> (match v11 with [] -> OPTION_BIND
@@ -1654,7 +1653,7 @@ let ptree_Expr_pevaled = prove
   (cmlPtreeConversion_mk_binop a_op a1 a2)))) | (CONS v14 v15) -> NONE)))))
   (\(e:ast_exp). SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr
   nElistop (Lf l1) = NONE /\ cmlPtreeConversion_ptree_Expr nElistop (Nd
-  (nt,l) args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL
+  (nt,l) args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL
   nElistop)) (match args with [] -> NONE | (CONS t1 v3) -> (match v3 with []
   -> cmlPtreeConversion_ptree_Expr nEadd t1 | (CONS opt v7) -> (match v7 with
   [] -> NONE | (CONS t2 v11) -> (match v11 with [] -> OPTION_BIND
@@ -1665,19 +1664,18 @@ let ptree_Expr_pevaled = prove
   NONE))))) (\(e:ast_exp). SOME (bind_loc e l)))
   /\ (cmlPtreeConversion_ptree_Expr nErel (Lf l1) = NONE
   /\ cmlPtreeConversion_ptree_Expr nErel (Nd (nt,l) args) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nErel)) (match args with []
-  -> NONE | (CONS t1 v3) -> (match v3 with [] ->
-  cmlPtreeConversion_ptree_Expr nElistop t1 | (CONS opt v7) -> (match v7 with
-  [] -> NONE | (CONS t2 v11) -> (match v11 with [] -> OPTION_BIND
-  (cmlPtreeConversion_ptree_Expr nErel t1) (\(a1:ast_exp). OPTION_BIND
-  (cmlPtreeConversion_ptree_Op opt) (\(a_op:(mlstring,mlstring)namespace_id).
-  OPTION_BIND (cmlPtreeConversion_ptree_Expr nElistop t2) (\(a2:ast_exp).
-  SOME (cmlPtreeConversion_mk_binop a_op a1 a2)))) | (CONS v14 v15) ->
-  NONE))))) (\(e:ast_exp). SOME (bind_loc e l)))
-  /\ (cmlPtreeConversion_ptree_Expr nEcomp (Lf l1) = NONE
-  /\ cmlPtreeConversion_ptree_Expr nEcomp (Nd (nt,l) args) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nEcomp)) (match args with
-  [] -> NONE | (CONS t1 v3) -> (match v3 with [] ->
+  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nErel)) (match args with [] ->
+  NONE | (CONS t1 v3) -> (match v3 with [] -> cmlPtreeConversion_ptree_Expr
+  nElistop t1 | (CONS opt v7) -> (match v7 with [] -> NONE | (CONS t2 v11) ->
+  (match v11 with [] -> OPTION_BIND (cmlPtreeConversion_ptree_Expr nErel t1)
+  (\(a1:ast_exp). OPTION_BIND (cmlPtreeConversion_ptree_Op opt)
+  (\(a_op:(mlstring,mlstring)namespace_id). OPTION_BIND
+  (cmlPtreeConversion_ptree_Expr nElistop t2) (\(a2:ast_exp). SOME
+  (cmlPtreeConversion_mk_binop a_op a1 a2)))) | (CONS v14 v15) -> NONE)))))
+  (\(e:ast_exp). SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr
+  nEcomp (Lf l1) = NONE /\ cmlPtreeConversion_ptree_Expr nEcomp (Nd (nt,l)
+  args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nEcomp))
+  (match args with [] -> NONE | (CONS t1 v3) -> (match v3 with [] ->
   cmlPtreeConversion_ptree_Expr nErel t1 | (CONS opt v7) -> (match v7 with []
   -> NONE | (CONS t2 v11) -> (match v11 with [] -> OPTION_BIND
   (cmlPtreeConversion_ptree_Expr nEcomp t1) (\(a1:ast_exp). OPTION_BIND
@@ -1686,7 +1684,7 @@ let ptree_Expr_pevaled = prove
   (cmlPtreeConversion_mk_binop a_op a1 a2)))) | (CONS v14 v15) -> NONE)))))
   (\(e:ast_exp). SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr
   nEbefore (Lf l1) = NONE /\ cmlPtreeConversion_ptree_Expr nEbefore (Nd
-  (nt,l) args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL
+  (nt,l) args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL
   nEbefore)) (match args with [] -> NONE | (CONS t1 v3) -> (match v3 with []
   -> cmlPtreeConversion_ptree_Expr nEcomp t1 | (CONS opt v7) -> (match v7
   with [] -> NONE | (CONS t2 v11) -> (match v11 with [] -> OPTION_IGNORE_BIND
@@ -1697,8 +1695,8 @@ let ptree_Expr_pevaled = prove
   "before")) a1 a2)))) | (CONS v14 v15) -> NONE))))) (\(e:ast_exp). SOME
   (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr nEtyped (Lf l1) = NONE
   /\ cmlPtreeConversion_ptree_Expr nEtyped (Nd (nt,l) args) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nEtyped)) (match args with
-  [] -> NONE | (CONS e_pt v3) -> (match v3 with [] ->
+  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nEtyped)) (match args with []
+  -> NONE | (CONS e_pt v3) -> (match v3 with [] ->
   cmlPtreeConversion_ptree_Expr nEbefore e_pt | (CONS colon v7) -> (match v7
   with [] -> NONE | (CONS ty_pt v11) -> (match v11 with [] ->
   OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck colon
@@ -1707,7 +1705,7 @@ let ptree_Expr_pevaled = prove
   (\(ty:ast_t). SOME (ast_Tannot e ty)))) | (CONS v14 v15) -> NONE)))))
   (\(e:ast_exp). SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr
   nElogicAND (Lf l1) = NONE /\ cmlPtreeConversion_ptree_Expr nElogicAND (Nd
-  (nt,l) args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL
+  (nt,l) args) = OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL
   nElogicAND)) (match args with [] -> NONE | (CONS t1 v3) -> (match v3 with
   [] -> cmlPtreeConversion_ptree_Expr nEtyped t1 | (CONS andt v7) -> (match
   v7 with [] -> NONE | (CONS t2 v11) -> (match v11 with [] ->
@@ -1718,8 +1716,8 @@ let ptree_Expr_pevaled = prove
   NONE))))) (\(e:ast_exp). SOME (bind_loc e l)))
   /\ (cmlPtreeConversion_ptree_Expr nElogicOR (Lf l1) = NONE
   /\ cmlPtreeConversion_ptree_Expr nElogicOR (Nd (nt,l) args) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nElogicOR)) (match args
-  with [] -> NONE | (CONS t1 v3) -> (match v3 with [] ->
+  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nElogicOR)) (match args with []
+  -> NONE | (CONS t1 v3) -> (match v3 with [] ->
   cmlPtreeConversion_ptree_Expr nElogicAND t1 | (CONS ort v7) -> (match v7
   with [] -> NONE | (CONS t2 v11) -> (match v11 with [] -> OPTION_IGNORE_BIND
   (OPTION_GUARD (cmlPtreeConversion_tokcheck ort tokens_OrelseT))
@@ -1728,8 +1726,8 @@ let ptree_Expr_pevaled = prove
   SOME (ast_Log Orelse a1 a2)))) | (CONS v14 v15) -> NONE))))) (\(e:ast_exp).
   SOME (bind_loc e l))) /\ (cmlPtreeConversion_ptree_Expr nEhandle (Lf l1) =
   NONE /\ cmlPtreeConversion_ptree_Expr nEhandle (Nd (nt,l) args) =
-  OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nEhandle))
-  (match args with [] -> NONE | (CONS pt v3) -> (match v3 with [] ->
+  OPTION_BIND (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nEhandle)) (match
+  args with [] -> NONE | (CONS pt v3) -> (match v3 with [] ->
   cmlPtreeConversion_ptree_Expr nElogicOR pt | (CONS handlet v7) -> (match v7
   with [] -> NONE | (CONS ent' v11) -> (match v11 with [] ->
   OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck handlet
@@ -1738,7 +1736,7 @@ let ptree_Expr_pevaled = prove
   SOME (ast_Handle e pes)))) | (CONS v14 v15) -> NONE))))) (\(e:ast_exp).
   SOME (bind_loc e l))) /\ cmlPtreeConversion_ptree_Expr nE (Lf l1) = NONE
   /\ cmlPtreeConversion_ptree_Expr nE (Nd (nt,l) args) = OPTION_BIND
-  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = sum_INL nE)) (match args with [] ->
+  (OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nE)) (match args with [] ->
   NONE | (CONS t v3) -> (match v3 with [] -> cmlPtreeConversion_ptree_Expr
   nEhandle t | (CONS ept v7) -> (match v7 with [] -> OPTION_IGNORE_BIND
   (OPTION_GUARD (cmlPtreeConversion_tokcheck t tokens_RaiseT)) (OPTION_BIND
@@ -1766,25 +1764,24 @@ let ptree_Expr_pevaled = prove
 let ptree_Expr_others = prove
  (`(!(nm:MMLnonT) (ast:(tokens_token,MMLnonT,locs)parsetree). ptree_Exprlist
   nm ast = (match ast with Lf v -> NONE | Nd v12 subs -> (match v12 with
-  (nt,v51) -> (if nt = sum_INL nElist1 then (match subs with [] -> NONE |
-  (CONS sing v3) -> (match v3 with [] -> OPTION_BIND
-  (cmlPtreeConversion_ptree_Expr nE sing) (\(e:ast_exp). SOME [e]) | (CONS ct
+  (nt,v51) -> (if nt = INL nElist1 then (match subs with [] -> NONE | (CONS
+  sing v3) -> (match v3 with [] -> OPTION_BIND (cmlPtreeConversion_ptree_Expr
+  nE sing) (\(e:ast_exp). SOME [e]) | (CONS ct v7) -> (match v7 with [] ->
+  NONE | (CONS el1 v11) -> (match v11 with [] -> OPTION_IGNORE_BIND
+  (OPTION_GUARD (cmlPtreeConversion_tokcheck ct tokens_CommaT)) (OPTION_BIND
+  (cmlPtreeConversion_ptree_Expr nE sing) (\(front:ast_exp). OPTION_BIND
+  (ptree_Exprlist nElist1 el1) (\(back:ast_exp list). SOME (CONS front
+  back)))) | (CONS v14 v15) -> NONE)))) else (if nt = INL nElist2 then (match
+  subs with [] -> NONE | (CONS e1 v3) -> (match v3 with [] -> NONE | (CONS ct
   v7) -> (match v7 with [] -> NONE | (CONS el1 v11) -> (match v11 with [] ->
   OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck ct
-  tokens_CommaT)) (OPTION_BIND (cmlPtreeConversion_ptree_Expr nE sing)
+  tokens_CommaT)) (OPTION_BIND (cmlPtreeConversion_ptree_Expr nE e1)
   (\(front:ast_exp). OPTION_BIND (ptree_Exprlist nElist1 el1) (\(back:ast_exp
-  list). SOME (CONS front back)))) | (CONS v14 v15) -> NONE)))) else (if nt =
-  sum_INL nElist2 then (match subs with [] -> NONE | (CONS e1 v3) -> (match
-  v3 with [] -> NONE | (CONS ct v7) -> (match v7 with [] -> NONE | (CONS el1
-  v11) -> (match v11 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
-  (cmlPtreeConversion_tokcheck ct tokens_CommaT)) (OPTION_BIND
-  (cmlPtreeConversion_ptree_Expr nE e1) (\(front:ast_exp). OPTION_BIND
-  (ptree_Exprlist nElist1 el1) (\(back:ast_exp list). SOME (CONS front
-  back)))) | (CONS v14 v15) -> NONE)))) else NONE)))))
-  /\ (!(ast:(tokens_token,MMLnonT,locs)parsetree). ptree_AndFDecls ast =
-  (match ast with Lf v -> NONE | Nd v12 subs -> (match v12 with (nt,v51) ->
-  (if nt = sum_INL nAndFDecls then (match subs with [] -> NONE | (CONS single
-  v3) -> (match v3 with [] -> OPTION_BIND (ptree_FDecl single)
+  list). SOME (CONS front back)))) | (CONS v14 v15) -> NONE)))) else
+  NONE))))) /\ (!(ast:(tokens_token,MMLnonT,locs)parsetree). ptree_AndFDecls
+  ast = (match ast with Lf v -> NONE | Nd v12 subs -> (match v12 with
+  (nt,v51) -> (if nt = INL nAndFDecls then (match subs with [] -> NONE |
+  (CONS single v3) -> (match v3 with [] -> OPTION_BIND (ptree_FDecl single)
   (\(fdec:mlstring#mlstring#ast_exp). SOME [fdec]) | (CONS andt v7) -> (match
   v7 with [] -> NONE | (CONS fdecpt v11) -> (match v11 with [] ->
   OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck andt
@@ -1794,43 +1791,42 @@ let ptree_Expr_others = prove
   [fdec])))) | (CONS v14 v15) -> NONE)))) else NONE))))
   /\ (!(ast:(tokens_token,MMLnonT,locs)parsetree). ptree_FDecl ast = (match
   ast with Lf v -> NONE | Nd v12 subs -> (match v12 with (nt,v51) -> (if nt =
-  sum_INL nFDecl then (match subs with [] -> NONE | (CONS fname_pt v3) ->
-  (match v3 with [] -> NONE | (CONS pats_pt v7) -> (match v7 with [] -> NONE
-  | (CONS eqt v11) -> (match v11 with [] -> NONE | (CONS body_pt v15) ->
-  (match v15 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
-  (cmlPtreeConversion_tokcheck eqt tokens_EqualsT)) (OPTION_BIND (ptree_V
-  fname_pt) (\(fname:mlstring). OPTION_BIND (ptree_PbaseList1 pats_pt)
-  (\(ps:ast_pat list). OPTION_BIND (oHD ps) (\(p1:ast_pat). OPTION_BIND
-  (cmlPtreeConversion_ptree_Expr nE body_pt) (\(body0:ast_exp). SOME
-  (fname,dePat p1 (ITLIST mkFun (TL ps) body0))))))) | (CONS v18 v19) ->
-  NONE))))) else NONE)))) /\ (!(ptree:(tokens_token,MMLnonT,locs)parsetree).
-  ptree_LetDecs ptree = (match ptree with Lf v -> NONE | Nd v12 args ->
-  (match v12 with (nt,v51) -> (if ~(nt = sum_INL nLetDecs) then NONE else
-  (match args with [] -> SOME [] | (CONS ld_pt v3) -> (match v3 with [] ->
-  NONE | (CONS lds_pt v7) -> (match v7 with [] -> (if
-  cmlPtreeConversion_tokcheck ld_pt tokens_SemicolonT then ptree_LetDecs
-  lds_pt else OPTION_BIND (ptree_LetDec ld_pt)
+  INL nFDecl then (match subs with [] -> NONE | (CONS fname_pt v3) -> (match
+  v3 with [] -> NONE | (CONS pats_pt v7) -> (match v7 with [] -> NONE | (CONS
+  eqt v11) -> (match v11 with [] -> NONE | (CONS body_pt v15) -> (match v15
+  with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck
+  eqt tokens_EqualsT)) (OPTION_BIND (ptree_V fname_pt) (\(fname:mlstring).
+  OPTION_BIND (ptree_PbaseList1 pats_pt) (\(ps:ast_pat list). OPTION_BIND
+  (oHD ps) (\(p1:ast_pat). OPTION_BIND (cmlPtreeConversion_ptree_Expr nE
+  body_pt) (\(body0:ast_exp). SOME (fname,dePat p1 (ITLIST mkFun (TL ps)
+  body0))))))) | (CONS v18 v19) -> NONE))))) else NONE))))
+  /\ (!(ptree:(tokens_token,MMLnonT,locs)parsetree). ptree_LetDecs ptree =
+  (match ptree with Lf v -> NONE | Nd v12 args -> (match v12 with (nt,v51) ->
+  (if ~(nt = INL nLetDecs) then NONE else (match args with [] -> SOME [] |
+  (CONS ld_pt v3) -> (match v3 with [] -> NONE | (CONS lds_pt v7) -> (match
+  v7 with [] -> (if cmlPtreeConversion_tokcheck ld_pt tokens_SemicolonT then
+  ptree_LetDecs lds_pt else OPTION_BIND (ptree_LetDec ld_pt)
   (\(ld:ast_pat#ast_exp+(mlstring#mlstring#ast_exp) list). OPTION_BIND
   (ptree_LetDecs lds_pt) (\(lds:(ast_pat#ast_exp+(mlstring#mlstring#ast_exp)
   list) list). SOME (CONS ld lds)))) | (CONS v10 v11) -> NONE)))))))
   /\ (!(ptree:(tokens_token,MMLnonT,locs)parsetree). ptree_LetDec ptree =
   (match ptree with Lf v -> NONE | Nd v12 args -> (match v12 with (nt,v51) ->
-  (if ~(nt = sum_INL nLetDec) then NONE else (match args with [] -> NONE |
-  (CONS funtok v3) -> (match v3 with [] -> NONE | (CONS andfdecls_pt v7) ->
-  (match v7 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
-  (cmlPtreeConversion_tokcheck funtok tokens_FunT)) (OPTION_BIND
-  (ptree_AndFDecls andfdecls_pt) (\(fds:(mlstring#mlstring#ast_exp) list).
-  SOME (sum_INR fds))) | (CONS eqtok v11) -> (match v11 with [] -> NONE |
-  (CONS e_pt v15) -> (match v15 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD
-  (tokcheckl [funtok; eqtok] [tokens_ValT; tokens_EqualsT])) (OPTION_BIND
+  (if ~(nt = INL nLetDec) then NONE else (match args with [] -> NONE | (CONS
+  funtok v3) -> (match v3 with [] -> NONE | (CONS andfdecls_pt v7) -> (match
+  v7 with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck
+  funtok tokens_FunT)) (OPTION_BIND (ptree_AndFDecls andfdecls_pt)
+  (\(fds:(mlstring#mlstring#ast_exp) list). SOME (INR fds))) | (CONS eqtok
+  v11) -> (match v11 with [] -> NONE | (CONS e_pt v15) -> (match v15 with []
+  -> OPTION_IGNORE_BIND (OPTION_GUARD (tokcheckl [funtok; eqtok]
+  [tokens_ValT; tokens_EqualsT])) (OPTION_BIND
   (cmlPtreeConversion_ptree_Pattern nPattern andfdecls_pt) (\(p:ast_pat).
   OPTION_BIND (cmlPtreeConversion_ptree_Expr nE e_pt) (\(e:ast_exp). SOME
-  (sum_INL (p,e))))) | (CONS v18 v19) -> NONE)))))))))
+  (INL (p,e))))) | (CONS v18 v19) -> NONE)))))))))
   /\ (!(v1:(tokens_token,MMLnonT)grammar_symbol#locs). ptree_PEs (Lf v1) =
   NONE) /\ (!(v2:locs) (nt:MMLnonT+num)
   (args:((tokens_token,MMLnonT,locs)parsetree) list). ptree_PEs (Nd (nt,v2)
-  args) = (if ~(nt = sum_INL nPEs) then NONE else (match args with [] -> NONE
-  | (CONS pattern_pt v3) -> (match v3 with [] -> NONE | (CONS arrow_pt v7) ->
+  args) = (if ~(nt = INL nPEs) then NONE else (match args with [] -> NONE |
+  (CONS pattern_pt v3) -> (match v3 with [] -> NONE | (CONS arrow_pt v7) ->
   (match v7 with [] -> NONE | (CONS pe_pt v11) -> (match v11 with [] ->
   OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck arrow_pt
   tokens_DarrowT)) (OPTION_BIND (cmlPtreeConversion_ptree_Pattern nPattern
@@ -1840,9 +1836,9 @@ let ptree_Expr_others = prove
   /\ (!(v31:(tokens_token,MMLnonT)grammar_symbol#locs). ptree_PE (Lf v31) =
   NONE) /\ (!(v4:locs) (nt:MMLnonT+num)
   (args:((tokens_token,MMLnonT,locs)parsetree) list). ptree_PE (Nd (nt,v4)
-  args) = (if ~(nt = sum_INL nPE) then NONE else (match args with [] -> NONE
-  | (CONS eorraise_pt v3) -> (match v3 with [] -> NONE | (CONS pesfx_pt v7)
-  -> (match v7 with [] -> OPTION_CHOICE (OPTION_IGNORE_BIND (OPTION_GUARD
+  args) = (if ~(nt = INL nPE) then NONE else (match args with [] -> NONE |
+  (CONS eorraise_pt v3) -> (match v3 with [] -> NONE | (CONS pesfx_pt v7) ->
+  (match v7 with [] -> OPTION_CHOICE (OPTION_IGNORE_BIND (OPTION_GUARD
   (cmlPtreeConversion_tokcheck eorraise_pt tokens_RaiseT)) (OPTION_BIND
   (ptree_PE pesfx_pt) (\((e:ast_exp),(pes:(ast_pat#ast_exp) list)). SOME
   (ast_Raise e,pes)))) (OPTION_BIND (cmlPtreeConversion_ptree_Expr nElogicOR
@@ -1869,8 +1865,8 @@ let ptree_Expr_others = prove
   /\ (!(v5:(tokens_token,MMLnonT)grammar_symbol#locs). ptree_PEsfx (Lf v5) =
   NONE) /\ (!(v6:locs) (nt:MMLnonT+num)
   (args:((tokens_token,MMLnonT,locs)parsetree) list). ptree_PEsfx (Nd (nt,v6)
-  args) = (if ~(nt = sum_INL nPEsfx) then NONE else (match args with [] ->
-  SOME (F,[]) | (CONS handlebar_tok v3) -> (match v3 with [] -> NONE | (CONS
+  args) = (if ~(nt = INL nPEsfx) then NONE else (match args with [] -> SOME
+  (F,[]) | (CONS handlebar_tok v3) -> (match v3 with [] -> NONE | (CONS
   pes_pt v7) -> (match v7 with [] -> OPTION_CHOICE (OPTION_IGNORE_BIND
   (OPTION_GUARD (cmlPtreeConversion_tokcheck handlebar_tok tokens_HandleT))
   (OPTION_BIND (ptree_PEs pes_pt) (\(pes:(ast_pat#ast_exp) list). SOME
@@ -1880,8 +1876,8 @@ let ptree_Expr_others = prove
   NONE))))) /\ (!(v71:(tokens_token,MMLnonT)grammar_symbol#locs). ptree_Eseq
   (Lf v71) = NONE) /\ (!(v8:locs) (nt:MMLnonT+num)
   (args:((tokens_token,MMLnonT,locs)parsetree) list). ptree_Eseq (Nd (nt,v8)
-  args) = (if ~(nt = sum_INL nEseq) then NONE else (match args with [] ->
-  NONE | (CONS single v3) -> (match v3 with [] -> OPTION_BIND
+  args) = (if ~(nt = INL nEseq) then NONE else (match args with [] -> NONE |
+  (CONS single v3) -> (match v3 with [] -> OPTION_BIND
   (cmlPtreeConversion_ptree_Expr nE single) (\(e:ast_exp). SOME [e]) | (CONS
   semi v7) -> (match v7 with [] -> NONE | (CONS seq_pt v11) -> (match v11
   with [] -> OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck

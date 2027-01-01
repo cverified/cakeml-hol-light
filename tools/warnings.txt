@@ -29,7 +29,6 @@ tcallUnif	Overload BAG_OF_LIST
 binary_ieeeProps	Overload precision
 binary_ieeeProps	Overload f2r
 binary_ieeeProps	Overload sign
-sum	Overload case
 cardinal	the overload =~ is dropped: unparsed input at 9: ')'
 cardinal	the overload ≉ is dropped: tokenize: '≈ b)'
 cardinal	the overload <<= is dropped: unparsed input at 10: ')'
@@ -501,16 +500,16 @@ unify	line 1700 is 91 characters
 infer	ML code skipped: val type_name_check_subst_alt =   type_name_check_subst_def 
 infer	Overload Tem
 infer	derive constrain_op_case_def: conv patternMatchesLib.PMATCH_ELIM_CONV
-infer	line 149 is 124 characters
-infer	line 158 is 85 characters
-infer	line 1008 is 86 characters
-infer	line 1041 is 87 characters
-infer	line 1044 is 87 characters
-infer	line 1049 is 86 characters
-infer	line 1199 is 87 characters
-infer	line 1224 is 82 characters
+infer	line 148 is 124 characters
+infer	line 157 is 85 characters
+infer	line 1007 is 86 characters
+infer	line 1040 is 87 characters
+infer	line 1043 is 87 characters
+infer	line 1048 is 86 characters
+infer	line 1198 is 87 characters
+infer	line 1223 is 82 characters
 lexer_fun	ML code skipped: val listeq = CaseEq "list" val optioneq = CaseEq "option"
-lexer_fun	line 372 is 80 characters
+lexer_fun	line 371 is 80 characters
 lexer_impl	ML code skipped: val tac =  full_simp_tac (srw_ss()) [char_le_def, char_lt_de
 evaluate_dec	ML code skipped: val env_c = “env_c: (mlstring, mlstring, num # stamp) namesp
 evaluate_dec	line 111 is 86 characters
@@ -2142,9 +2141,9 @@ camlPtreeConversion	ML code skipped: val _ = disable_monad "option";
 camlPtreeConversion	derive ptree_PPattern_ind: '++ CONJ_ss) '
 camlPtreeConversion	derive ptree_Expr_ind: '++ CONJ_ss) '
 camlPtreeConversion	Overload cmlpegexec
-camlPtreeConversion	line 1388 is 80 characters
-camlPtreeConversion	line 1509 is 82 characters
-camlPtreeConversion	line 2772 is 80 characters
+camlPtreeConversion	line 1383 is 80 characters
+camlPtreeConversion	line 1504 is 82 characters
+camlPtreeConversion	line 2767 is 80 characters
 caml_lexProg	ML code skipped: open preamble caml_lexTheory; open parserProgTheory ml_trans
 caml_lexProg	ML code skipped: val _ = translation_extends "parserProg";
 caml_lexProg	ML code skipped: val RW = REWRITE_RULE val RW1 = ONCE_REWRITE_RULE fun list_d
@@ -4103,8 +4102,8 @@ to_data_cv	ML code skipped: val _ = cv_auto_trans (presLangTheory.data_prog_to_d
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_exp_to_display_def
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_prog_to_display_de
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.stack_prog_to_display_d
-to_data_cv	line 1265 is 87 characters
-to_data_cv	line 1266 is 80 characters
+to_data_cv	line 1264 is 87 characters
+to_data_cv	line 1265 is 80 characters
 backend_cv	ML code skipped: val _ = cv_memLib.use_long_names := true;
 backend_cv	ML code skipped: val pre = cv_trans_pre "" $ measure_args [1,1,1,1] collect_c
 backend_cv	ML code skipped: val pre = cv_trans_pre "" do_con_checks_def;

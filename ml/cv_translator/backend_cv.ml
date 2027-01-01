@@ -49,12 +49,12 @@ let _ = do_list hide_constant ["id"];;
    and (_)list; pes is ((pat # exp) list) and (_)list; x is varN and (varN
    option), which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
-     MEASURE (\x. match x with sum_INL (p,e) -> flat_exp_size e
-                        | sum_INR (sum_INL (p,e)) -> list_size flat_exp_size e
-                        | sum_INR (sum_INR (sum_INL (p,e))) -> list_size
-                          (flat_exp_size o SND) e
-                        | sum_INR (sum_INR (sum_INR (p,e))) -> list_size
-                          (flat_exp_size o SND o SND) e)
+     MEASURE (\x. match x with INL (p,e) -> flat_exp_size e
+                        | INR (INL (p,e)) -> list_size flat_exp_size e
+                        | INR (INR (INL (p,e))) -> list_size (flat_exp_size o
+                          SND) e
+                        | INR (INR (INR (p,e))) -> list_size (flat_exp_size o
+                          SND o SND) e)
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 (* HOL4 backend_cvScript.sml:48-56: the tactic that proves the termination *)

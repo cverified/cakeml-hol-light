@@ -67,8 +67,8 @@ let caml_parserProg_NOT_NIL_AND_LEMMA = prove
 (* HOL4 caml_parserProgScript.sml:81: ML code, not ported *)
 
 let bind_thm = prove
- (`camlPtreeConversion_bind x f = match x with sum_INL err -> sum_INL err |
-  sum_INR y -> f y`,
+ (`camlPtreeConversion_bind x f = match x with INL err -> INL err | INR y ->
+  f y`,
   CHEAT_TAC);;
 
 (* HOL4 caml_parserProgScript.sml:89-90: ML code, not ported *)

@@ -1427,6 +1427,14 @@ AMBUSE = []
 class Ctx:
   """what the printer needs to know about the port"""
 
+  @property
+  def printed(self): return self.is_printed
+
+  @printed.setter
+  def printed(self, on):
+    printed_grammar(on)
+    self.is_printed = on
+
   def __init__(self, names=None, fields=None, recs=None, thy='',
                overloads=None, accessors=None, cons=None,
                ambfields=None, updaters=None,
@@ -1478,7 +1486,7 @@ class Ctx:
                                        # variables (a match arm
                                        # binds its own)
     self.ovldefs, self.ovlthy = (), None
-    self.printed = False               # is this a text of HOL4's?
+    self.is_printed = False            # is this a text of HOL4's?
     self.vars = {}                     # bound variables to rename
     self.wordnot = False               # is ~ the word complement?
     self.wordnotvars = set()           # ... of these variables
@@ -2181,6 +2189,26 @@ def enable_pmatch(on):
 # fixity `(Eq a x --> b) f` parsed as an application of four
 # things.  24 theories of the scope use it, 253 times
 HOL4_INFIX = {'-->': (450, 'r')}
+
+
+def printed_grammar(on):
+  """the grammar of what HOL4 prints for the port (tools/hol4/totext.py)
+     has nothing of what a source declares: its = binds tighter than
+     ==> where a source asks for a loose one, and its ++ is APPEND"""
+  if on and not PRINTED_WAS:
+    PRINTED_WAS.append((dict(INFIX), set(OWN_INFIX), MONAD[0], list(SYMS),
+                        PMATCH[0]))
+    reset = (dict(ANTIQ),)
+    reset_grammar()
+    ANTIQ.update(reset[0])
+  elif not on and PRINTED_WAS:
+    i, o, m, s, p = PRINTED_WAS.pop()
+    INFIX.clear(); INFIX.update(i)
+    OWN_INFIX.clear(); OWN_INFIX.update(o)
+    MONAD[0] = m; SYMS[:] = s; PMATCH[0] = p
+
+
+PRINTED_WAS = []
 
 
 def reset_grammar():

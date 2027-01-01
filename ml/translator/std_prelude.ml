@@ -159,12 +159,12 @@ let SUM_TYPE_def = new_specification ["SUM_TYPE"] (prove
  (`?(SUM_TYPE':('a->semanticPrimitives_v->bool)->
   ('b->semanticPrimitives_v->bool)->'a+'b->semanticPrimitives_v->bool).
   (!(a:'a->semanticPrimitives_v->bool) (b:'b->semanticPrimitives_v->bool)
-  (x_2_x2_1_:'b) (v:semanticPrimitives_v). SUM_TYPE' a b (sum_INR x_2_x2_1_)
-  v <=> (?(v2_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME
+  (x_2_x2_1_:'b) (v:semanticPrimitives_v). SUM_TYPE' a b (INR x_2_x2_1_) v
+  <=> (?(v2_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME
   (TypeStamp (implode "Inr") 4)) [v2_1] /\ b x_2_x2_1_ v2_1))
   /\ (!(a:'a->semanticPrimitives_v->bool) (b:'b->semanticPrimitives_v->bool)
-  (x_1_x1_1_:'a) (v:semanticPrimitives_v). SUM_TYPE' a b (sum_INL x_1_x1_1_)
-  v <=> (?(v1_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME
+  (x_1_x1_1_:'a) (v:semanticPrimitives_v). SUM_TYPE' a b (INL x_1_x1_1_) v
+  <=> (?(v1_1:semanticPrimitives_v). v = semanticPrimitives_Conv (SOME
   (TypeStamp (implode "Inl") 4)) [v1_1] /\ a x_1_x1_1_ v1_1))`,
   CHEAT_TAC));;
 

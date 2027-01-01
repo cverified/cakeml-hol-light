@@ -184,14 +184,14 @@ let do_app_cases = prove
   ,semanticPrimitives_v)semanticPrimitives_result)) <=> (?(a:ast_arith)
   (ty:prim_type) (v8:semanticPrimitives_v+semanticPrimitives_v). op =
   ast_Arith a ty /\ ALL (semanticPrimitives_check_type ty) vs
-  /\ semanticPrimitives_do_arith a ty vs = SOME v8 /\ (match v8 with sum_INL
-  exn -> SOME ((s,t),Rerr (Rraise exn)) | sum_INR res -> SOME ((s,t),Rval
-  res)) = SOME (st',v)) \/ (?(ty1:prim_type) (ty2:prim_type)
+  /\ semanticPrimitives_do_arith a ty vs = SOME v8 /\ (match v8 with INL exn
+  -> SOME ((s,t),Rerr (Rraise exn)) | INR res -> SOME ((s,t),Rval res)) =
+  SOME (st',v)) \/ (?(ty1:prim_type) (ty2:prim_type)
   (v9:semanticPrimitives_v) (l:semanticPrimitives_v list). op = ast_FromTo
   ty1 ty2 /\ vs = CONS v9 l /\ (~(semanticPrimitives_check_type ty1 v9) \/
   (?(v8:semanticPrimitives_v+semanticPrimitives_v). l = [] /\ do_conversion
-  v9 ty1 ty2 = SOME v8 /\ (match v8 with sum_INL exn -> SOME ((s,t),Rerr
-  (Rraise exn)) | sum_INR res -> SOME ((s,t),Rval res)) = SOME (st',v)))
+  v9 ty1 ty2 = SOME v8 /\ (match v8 with INL exn -> SOME ((s,t),Rerr (Rraise
+  exn)) | INR res -> SOME ((s,t),Rval res)) = SOME (st',v)))
   /\ semanticPrimitives_check_type ty1 v9) \/ (?(v50:word_size)
   (op':ast_shift) (n:num) (v83:lit). op = ast_Shift v50 op' n /\ vs =
   [semanticPrimitives_Litv v83] /\ ((?(w:8 word). v50 = ast_W8 /\ v83 =

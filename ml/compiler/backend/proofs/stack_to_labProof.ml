@@ -85,13 +85,13 @@ let asm_fetch_aux_no_label = prove
 
 let dest_to_loc_def = new_definition
   `dest_to_loc regs' dest =
-     match dest with sum_INL p -> p | sum_INR r -> (match FAPPLY regs' r
-       with word_Loc loc _ -> loc)`;;
+     match dest with INL p -> p | INR r -> (match FAPPLY regs' r with
+       word_Loc loc _ -> loc)`;;
 
 let dest_to_loc'_def = new_definition
   `dest_to_loc' regs' dest =
-     match dest with sum_INL p -> p | sum_INR r -> (match regs' r with
-       word_Loc loc _ -> loc)`;;
+     match dest with INL p -> p | INR r -> (match regs' r with word_Loc
+       loc _ -> loc)`;;
 
 (* the names of record fields that this statement uses for
    variables of its own are read as variables *)
@@ -99,7 +99,7 @@ let find_code_lookup = prove
  (cake_as_vars (fun () ->
     `stackSem_find_code dest regs code = SOME p ==>
       sptree_lookup (dest_to_loc regs dest) code = SOME p /\
-      (!r. dest = sum_INR r ==> r IN FDOM regs)`),
+      (!r. dest = INR r ==> r IN FDOM regs)`),
   CHEAT_TAC);;
 
 let not_is_Label_compile_jump = prove
@@ -534,7 +534,7 @@ let compile_jump_correct = prove
  (`asm_fetch_aux (pc:num) code = SOME (compile_jump dest) /\
    loc_to_pc (dest_to_loc' (regs:num->('a)word_loc) dest) 0 code = SOME pc'
      /\
-   (!r. dest = sum_INR r ==> (?p. labSem_state_regs s r = word_Loc p 0))
+   (!r. dest = INR r ==> (?p. labSem_state_regs s r = word_Loc p 0))
      /\ labSem_state_pc
    (s:('a,'c,'ffi)labSem_state) = pc /\ labSem_state_code s = code
      /\ labSem_state_regs s = regs /\ ~(labSem_state_clock s = 0) ==>
@@ -696,8 +696,7 @@ let flatten_correct = prove
   CHEAT_TAC);;
 
 let flatten_call_correct = prove
- (`stackSem_evaluate (stack_Call NONE (sum_INL (start:num)) NONE,s1) = (res,s2)
-  /\
+ (`stackSem_evaluate (stack_Call NONE (INL (start:num)) NONE,s1) = (res,s2) /\
    stack_to_labProof_state_rel (s1:('a,'c,'ffi)stackSem_state) t1 /\
    loc_to_pc start 0 (labSem_state_code t1) = SOME (labSem_state_pc t1)
      /\ ~(res = SOME stackSem_Error) /\
@@ -707,8 +706,8 @@ let flatten_call_correct = prove
      (?n. res = SOME (stackSem_Result (word_Loc n 0)) /\
        (!(s:('a,'c,'ffi)stackSem_state). subspt (stackSem_state_code s1)
          (stackSem_state_code s) /\ ~(stackSem_state_clock s = 0) ==>
-           (?t. stackSem_evaluate (stack_Call NONE (sum_INL n) NONE,s) =
-             (SOME (stackSem_Halt (word_Word (n2w 0))),t) /\ stackSem_state_ffi
+           (?t. stackSem_evaluate (stack_Call NONE (INL n) NONE,s) = (SOME
+             (stackSem_Halt (word_Word (n2w 0))),t) /\ stackSem_state_ffi
                t = stackSem_state_ffi s /\ stackSem_state_clock t =
                  stackSem_state_clock s - 1)))) ==>
    (?ck r2 t2.
@@ -734,7 +733,7 @@ let halt_assum_def = new_definition
     (!(s:('a,'c,'ffi)stackSem_state).
       subspt code (stackSem_state_code s) /\ ~(stackSem_state_clock s = 0)
         ==>
-      (?t. stackSem_evaluate (stack_Call NONE (sum_INL 1) NONE,s) = (SOME
+      (?t. stackSem_evaluate (stack_Call NONE (INL 1) NONE,s) = (SOME
         (stackSem_Halt (word_Word (n2w 0))),t) /\ stackSem_state_ffi
           t = stackSem_state_ffi s /\ stackSem_state_clock t =
             stackSem_state_clock s - 1))`;;
@@ -1049,14 +1048,14 @@ let stack_to_lab_compile_all_enc_ok = prove
      /\
    asm_offset_ok 0 (asm_config_byte_offset c) (n2w 0) /\
    (!n. n <= max_stack_alloc ==> asm_config_valid_imm
-   c (sum_INL asm_Sub) (n2w (n * (dimindex (:'a) DIV 8)))
+   c (INL asm_Sub) (n2w (n * (dimindex (:'a) DIV 8)))
      /\ asm_config_valid_imm
-   c (sum_INL asm_Add) (n2w (n * (dimindex (:'a) DIV 8))))
+   c (INL asm_Add) (n2w (n * (dimindex (:'a) DIV 8))))
      /\ asm_config_valid_imm
-   c (sum_INL asm_Add) (n2w 1) /\ asm_config_valid_imm c (sum_INL asm_Sub)
-     (n2w 1) /\ asm_config_valid_imm
-   c (sum_INL asm_Add) (n2w 4) /\ asm_config_valid_imm c (sum_INL asm_Add)
-     (n2w 8) /\
+   c (INL asm_Add) (n2w 1) /\ asm_config_valid_imm c (INL asm_Sub) (n2w 1)
+     /\ asm_config_valid_imm
+   c (INL asm_Add) (n2w 4) /\ asm_config_valid_imm c (INL asm_Add) (n2w 8)
+     /\
    (!s. asm_offset_ok 0 (asm_config_addr_offset c) (store_offset s))
      /\ reg_name 10 c /\
    reg_name (sp + 2) c /\ reg_name (sp + 1) c /\ reg_name sp c /\
@@ -1122,7 +1121,7 @@ let complex_get_code_labels_def,complex_get_code_labels_ind = define_wf
      | stack_If _ _ _ p1 p2 -> complex_get_code_labels p1 UNION
        complex_get_code_labels p2
      | stack_Call ret dest handler ->
-        (match dest with sum_INL x -> {(x,0)} | _ -> {}) UNION
+        (match dest with INL x -> {(x,0)} | _ -> {}) UNION
         (match ret with NONE -> {}
          | SOME (r,_,l1,l2) -> (l1,l2) INSERT (complex_get_code_labels r
            UNION

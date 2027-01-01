@@ -35,7 +35,6 @@ needs "lib/peg.ml";;
 needs "lib/pegexec.ml";;
 needs "lib/precparser.ml";;
 needs "lib/sorting.ml";;
-needs "lib/sum.ml";;
 needs "lib/term.ml";;
 needs "misc/misc.ml";;
 needs "pancake/panLang.ml";;
@@ -50,6 +49,7 @@ let _ = cake_theory "camlPtreeConversion"
   ["ast"; "camlPEG"; "caml_lex"; "cmlParse"; "lexer_impl"; "misc"; "mllist"];;
 
 let _ = do_list hide_constant ["id"; "pmatch"];;
+(* HOL4 ancestors outside the port: sum *)
 
 (* HOL4 camlPtreeConversionScript.sml:12-13: an overload that the source
    brings to the front: destResult, written out as pegexec_destResult *)
@@ -59,8 +59,8 @@ let _ = do_list hide_constant ["id"; "pmatch"];;
  * ------------------------------------------------------------------------- *)
 
 let camlPtreeConversion_bind_def = define_cases
-  `(camlPtreeConversion_bind (sum_INL e) f = sum_INL e) /\
-   (camlPtreeConversion_bind (sum_INR x) f = f x)`;;
+  `(camlPtreeConversion_bind (INL e) f = INL e) /\
+   (camlPtreeConversion_bind (INR x) f = f x)`;;
 add_simp camlPtreeConversion_bind_def;;
 
 let ignore_bind_def = new_definition
@@ -68,16 +68,16 @@ let ignore_bind_def = new_definition
 add_simp ignore_bind_def;;
 
 let choice_def = define_cases
-  `(camlPtreeConversion_choice (sum_INL e) b = b) /\
-   (camlPtreeConversion_choice (sum_INR x) b = sum_INR x)`;;
+  `(camlPtreeConversion_choice (INL e) b = b) /\
+   (camlPtreeConversion_choice (INR x) b = INR x)`;;
 add_simp choice_def;;
 
 let camlPtreeConversion_return_def = new_definition
-  `camlPtreeConversion_return = sum_INR`;;
+  `camlPtreeConversion_return = INR`;;
 add_simp camlPtreeConversion_return_def;;
 
 let camlPtreeConversion_fail_def = new_definition
-  `camlPtreeConversion_fail = sum_INL`;;
+  `camlPtreeConversion_fail = INL`;;
 add_simp camlPtreeConversion_fail_def;;
 
 (* HOL4 camlPtreeConversionScript.sml:43-50: ML code, not ported *)
@@ -100,14 +100,13 @@ let mapM_cong = prove
   CHEAT_TAC);;
 
 let option_def = define_cases
-  `(camlPtreeConversion_option NONE = sum_INL (unknown_loc,(implode
-    "option"))) /\
-   (camlPtreeConversion_option (SOME x) = sum_INR x)`;;
+  `(camlPtreeConversion_option NONE = INL (unknown_loc,(implode "option"))) /\
+   (camlPtreeConversion_option (SOME x) = INR x)`;;
 add_simp option_def;;
 
 let fmap_def = define_cases
-  `(camlPtreeConversion_fmap f (sum_INR x) = sum_INR (f x)) /\
-   (camlPtreeConversion_fmap f (sum_INL err) = sum_INL err)`;;
+  `(camlPtreeConversion_fmap f (INR x) = INR (f x)) /\
+   (camlPtreeConversion_fmap f (INL err) = INL err)`;;
 add_simp fmap_def;;
 
 (* Builds the n-ary cartesian product of n lists (of any lengths).
@@ -325,7 +324,7 @@ let ptree_Ident_def = define_cases
   `(ptree_Ident (Lf (_,locs)) = camlPtreeConversion_fail (locs,(implode
     "Expected ident non-terminal"))) /\
    (ptree_Ident (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nIdent then
+      if nterm = INL camlPEG_nIdent then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -350,7 +349,7 @@ let camlPtreeConversion_ptree_Op_def = define_cases
           camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
               camlPtreeConversion_bind (camlPtreeConversion_option
               (grammar_destTOK lf)) (\tk.
-            if nterm = sum_INL camlPEG_nShiftOp then
+            if nterm = INL camlPEG_nShiftOp then
               if tk = caml_lex_LslT then
                 camlPtreeConversion_return (implode "lsl")
               else if tk = caml_lex_LsrT then
@@ -362,7 +361,7 @@ let camlPtreeConversion_ptree_Op_def = define_cases
                   camlPtreeConversion_return s
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nShiftOp"))
-            else if nterm = sum_INL camlPEG_nMultOp then
+            else if nterm = INL camlPEG_nMultOp then
               if tk = caml_lex_StarT then
                 camlPtreeConversion_return (implode "*")
               else if tk = caml_lex_ModT then
@@ -378,7 +377,7 @@ let camlPtreeConversion_ptree_Op_def = define_cases
                   camlPtreeConversion_return s
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nMultOp"))
-            else if nterm = sum_INL camlPEG_nAddOp then
+            else if nterm = INL camlPEG_nAddOp then
               if tk = caml_lex_PlusT then
                 camlPtreeConversion_return (implode "+")
               else if tk = caml_lex_MinusT then
@@ -390,7 +389,7 @@ let camlPtreeConversion_ptree_Op_def = define_cases
                   camlPtreeConversion_return s
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nAddOp"))
-            else if nterm = sum_INL camlPEG_nRelOp then
+            else if nterm = INL camlPEG_nRelOp then
               if tk = caml_lex_LessT then
                 camlPtreeConversion_return (implode "<")
               else if tk = caml_lex_GreaterT then
@@ -402,7 +401,7 @@ let camlPtreeConversion_ptree_Op_def = define_cases
                   camlPtreeConversion_return s
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nRelOp"))
-            else if nterm = sum_INL camlPEG_nAndOp then
+            else if nterm = INL camlPEG_nAndOp then
               if tk = caml_lex_AndalsoT then
                 camlPtreeConversion_return (implode "&&")
               else if tk = caml_lex_AmpT then
@@ -412,7 +411,7 @@ let camlPtreeConversion_ptree_Op_def = define_cases
                   camlPtreeConversion_return s
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nAndOp"))
-            else if nterm = sum_INL camlPEG_nOrOp then
+            else if nterm = INL camlPEG_nOrOp then
               if tk = caml_lex_OrelseT then
                 camlPtreeConversion_return (implode "||")
               else if tk = caml_lex_OrT then
@@ -422,7 +421,7 @@ let camlPtreeConversion_ptree_Op_def = define_cases
                   camlPtreeConversion_return s
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nOrOp"))
-            else if nterm = sum_INL camlPEG_nHolInfixOp then
+            else if nterm = INL camlPEG_nHolInfixOp then
               if tk = caml_lex_FuncompT then
                 camlPtreeConversion_return (implode "o")
               else if tk = caml_lex_F_FT then
@@ -443,19 +442,19 @@ let camlPtreeConversion_ptree_Op_def = define_cases
                 camlPtreeConversion_return (implode "ORELSE_TCL")
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nHolInfixOp"))
-            else if nterm = sum_INL camlPEG_nCatOp then
+            else if nterm = INL camlPEG_nCatOp then
               if caml_lex_isSymbol tk then
                 let s = THE (destSymbol tk) in
                   camlPtreeConversion_return s
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nCatOp"))
-            else if nterm = sum_INL camlPEG_nPrefixOp then
+            else if nterm = INL camlPEG_nPrefixOp then
               if caml_lex_isSymbol tk then
                 let s = THE (destSymbol tk) in
                   camlPtreeConversion_return s
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nPrefixOp"))
-            else if nterm = sum_INL camlPEG_nAssignOp then
+            else if nterm = INL camlPEG_nAssignOp then
               if tk = caml_lex_LarrowT then
                 camlPtreeConversion_return (implode "<-")
               else if tk = caml_lex_UpdateT then
@@ -472,7 +471,7 @@ let ptree_OperatorName_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected operator-name non-terminal"))) /\
    (ptree_OperatorName (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nOperatorName then
+      if nterm = INL camlPEG_nOperatorName then
         match args with
           [arg] -> camlPtreeConversion_ptree_Op arg
         | _ -> camlPtreeConversion_fail (locs,(implode
@@ -485,7 +484,7 @@ let ptree_ValueName_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected value-name non-terminal"))) /\
    (ptree_ValueName (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nValueName then
+      if nterm = INL camlPEG_nValueName then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -506,7 +505,7 @@ let ptree_ConstrName_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected constr-name non-terminal"))) /\
    (ptree_ConstrName (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nConstrName then
+      if nterm = INL camlPEG_nConstrName then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -524,7 +523,7 @@ let ptree_TypeConstrName_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected typeconstr-name non-terminal"))) /\
    (ptree_TypeConstrName (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTypeConstrName then
+      if nterm = INL camlPEG_nTypeConstrName then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -541,7 +540,7 @@ let ptree_FieldName_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected fieldname non-terminal"))) /\
    (ptree_FieldName (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nFieldName then
+      if nterm = INL camlPEG_nFieldName then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -558,7 +557,7 @@ let ptree_ModuleName_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected modulename non-terminal"))) /\
    (ptree_ModuleName (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nModuleName then
+      if nterm = INL camlPEG_nModuleName then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -576,7 +575,7 @@ let ptree_ModTypeName_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected modtypename non-terminal"))) /\
    (ptree_ModTypeName (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nModTypeName then
+      if nterm = INL camlPEG_nModTypeName then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -593,7 +592,7 @@ let ptree_ModulePath_def,ptree_ModulePath_ind = define_guess
       camlPtreeConversion_fail (locs,(implode
           "Expected module-path non-terminal"))) /\
    (ptree_ModulePath (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nModulePath then
+      if nterm = INL camlPEG_nModulePath then
         match args with
           [arg] -> camlPtreeConversion_fmap (\x. [x]) (ptree_ModuleName
               arg)
@@ -612,7 +611,7 @@ let ptree_ValuePath_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected value-path non-terminal"))) /\
    (ptree_ValuePath (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nValuePath then
+      if nterm = INL camlPEG_nValuePath then
         match args with
           [arg] -> camlPtreeConversion_fmap (\x. [x]) (ptree_ValueName arg)
         | [path; dot; arg] ->
@@ -629,7 +628,7 @@ let ptree_Constr_def,ptree_Constr_ind = define_guess
   `(ptree_Constr (Lf (_,locs)) = camlPtreeConversion_fail (locs,(implode
     "Expected constr non-terminal"))) /\
    (ptree_Constr (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nConstr then
+      if nterm = INL camlPEG_nConstr then
         match args with
           [arg] -> camlPtreeConversion_fmap (\x. [x]) (ptree_ConstrName
               arg)
@@ -648,7 +647,7 @@ let ptree_TypeConstr_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected typeconstr non-terminal"))) /\
    (ptree_TypeConstr (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTypeConstr then
+      if nterm = INL camlPEG_nTypeConstr then
         match args with
           [arg] -> camlPtreeConversion_fmap (\x. [x]) (ptree_TypeConstrName
               arg)
@@ -667,7 +666,7 @@ let ptree_ModTypePath_def,ptree_ModTypePath_ind = define_guess
       camlPtreeConversion_fail (locs,(implode
           "Expected modtypepath non-terminal"))) /\
    (ptree_ModTypePath (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nModTypePath then
+      if nterm = INL camlPEG_nModTypePath then
         match args with
           [arg] -> camlPtreeConversion_fmap (\vn. [vn]) (ptree_ModTypeName
               arg)
@@ -686,7 +685,7 @@ let ptree_TVar_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected type variable non-terminal"))) /\
    (ptree_TVar (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTVar then
+      if nterm = INL camlPEG_nTVar then
         match args with
           [tick; id] ->
               ignore_bind (expect_tok tick caml_lex_TickT)
@@ -717,7 +716,7 @@ let camlPtreeConversion_ptree_Type_def,camlPtreeConversion_ptree_Type_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected a type list non-terminal"))) /\
     (ptree_TypeList (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nTypeList then
+        if nterm = INL camlPEG_nTypeList then
           match args with
             [typ; comma; tlist] ->
               camlPtreeConversion_bind (camlPtreeConversion_ptree_Type typ)
@@ -727,7 +726,7 @@ let camlPtreeConversion_ptree_Type_def,camlPtreeConversion_ptree_Type_ind =
                 camlPtreeConversion_return (CONS t ts))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nTypeList"))
-        else if nterm = sum_INL camlPEG_nTypeLists then
+        else if nterm = INL camlPEG_nTypeLists then
           match args with
             [typ; comma; tlist] ->
               camlPtreeConversion_bind (camlPtreeConversion_ptree_Type typ)
@@ -749,12 +748,12 @@ let camlPtreeConversion_ptree_Type_def,camlPtreeConversion_ptree_Type_ind =
             camlPtreeConversion_bind (ptree_StarTypes xs) (\ts.
           camlPtreeConversion_return (CONS t ts)))))`;
    `camlPtreeConversion_ptree_Type (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nType then
+        if nterm = INL camlPEG_nType then
           match args with
             [ty] -> camlPtreeConversion_ptree_Type ty
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nType"))
-        else if nterm = sum_INL camlPEG_nTBase then
+        else if nterm = INL camlPEG_nTBase then
           match args with
             [lpar; args; rpar; ctor] ->
                 ignore_bind (expect_tok lpar caml_lex_LparT) (
@@ -771,7 +770,7 @@ let camlPtreeConversion_ptree_Type_def,camlPtreeConversion_ptree_Type_ind =
               ptree_TVar arg
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nTBase"))
-        else if nterm = sum_INL camlPEG_nTConstr then
+        else if nterm = INL camlPEG_nTConstr then
           match args with CONS arg rest -> APPEND (camlPtreeConversion_bind
               (camlPtreeConversion_ptree_Type arg) (\ty.
               camlPtreeConversion_bind (camlPtreeConversion_mapM
@@ -788,7 +787,7 @@ let camlPtreeConversion_ptree_Type_def,camlPtreeConversion_ptree_Type_ind =
                     (Atapp [] cn) cns))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nTConstr"))
-        else if nterm = sum_INL camlPEG_nTProd then
+        else if nterm = INL camlPEG_nTProd then
           match args with
             [arg] -> camlPtreeConversion_ptree_Type arg
           | CONS arg rest ->
@@ -797,7 +796,7 @@ let camlPtreeConversion_ptree_Type_def,camlPtreeConversion_ptree_Type_ind =
                 camlPtreeConversion_return (Attup (CONS ty ts))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nTProd"))
-        else if nterm = sum_INL camlPEG_nTFun then
+        else if nterm = INL camlPEG_nTFun then
           match args with
             [arg] -> camlPtreeConversion_ptree_Type arg
           | [arg; rarrow; fun'] ->
@@ -816,7 +815,7 @@ let ptree_Literal_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a literal non-terminal"))) /\
    (ptree_Literal (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nLiteral then
+      if nterm = INL camlPEG_nLiteral then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -844,7 +843,7 @@ let ptree_Bool_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a boolean literal non-terminal"))) /\
    (ptree_Bool (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nLiteral then
+      if nterm = INL camlPEG_nLiteral then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -864,7 +863,7 @@ let ptree_Double_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a float literal non-terminal"))) /\
    (ptree_Double (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nLiteral then
+      if nterm = INL camlPEG_nLiteral then
         match args with
           [arg] ->
             camlPtreeConversion_bind (camlPtreeConversion_destLf arg) (\lf.
@@ -915,7 +914,7 @@ let tokprec_def = new_definition
 let tok_action_def = new_definition
   `tok_action x1 =
    match x1 with
-     sum_INL stktok,sum_INL inptok ->
+     INL stktok,INL inptok ->
      OPTION_BIND (tokprec stktok) (\(stkprec,stka). OPTION_BIND (tokprec
        inptok) (\(inpprec,inpa).
        if stka = NonAssoc then SOME precparser_Reduce
@@ -967,35 +966,33 @@ let ppat_close_def = new_definition
 let ppat_reduce_def = new_definition
   `ppat_reduce a op b =
      match op with
-       sum_INL po_or ->
+       INL po_or ->
          (match (a,b) with
-            (sum_INL x,sum_INL y) -> SOME (sum_INL (Pp_or (ppat_close x) y))
+            (INL x,INL y) -> SOME (INL (Pp_or (ppat_close x) y))
           | _ -> NONE)
-     | sum_INL po_prod ->
+     | INL po_prod ->
          (match (a,b) with
-            (sum_INL (Pp_prod ps),sum_INL y) -> SOME (sum_INL (Pp_prod
-              (APPEND ps [y])))
-          | (sum_INL x,sum_INL y) -> SOME (sum_INL (Pp_prod [x; y]))
+            (INL (Pp_prod ps),INL y) -> SOME (INL (Pp_prod (APPEND ps [y])))
+          | (INL x,INL y) -> SOME (INL (Pp_prod [x; y]))
           | _ -> NONE)
-     | sum_INL po_cons ->
+     | INL po_cons ->
          (match (a,b) with
-            (sum_INL x,sum_INL y) ->
-              SOME (sum_INL (Pp_con (SOME (Short (implode "::")))
-                [ppat_close x; y]))
+            (INL x,INL y) ->
+              SOME (INL (Pp_con (SOME (Short (implode "::"))) [ppat_close x;
+                y]))
           | _ -> NONE)
-     | sum_INL po_alias ->
+     | INL po_alias ->
          (match (a,b) with
-            (sum_INL x,sum_INR y) -> SOME (sum_INL (Pp_alias (ppat_close x)
-              y))
+            (INL x,INR y) -> SOME (INL (Pp_alias (ppat_close x) y))
           | _ -> NONE)
      | _ -> NONE`;;
 
 let resolve_precs_def,resolve_precs_ind = define_guess
   `resolve_precs xs =
      match precparse (mk_pMachine (\x. tok_action x) (\x op y. ppat_reduce x
-       op y) (\x. match x with sum_INR y -> y | _ -> sum_INR []) (\x. ISL x)
-       (\x y. NONE)) ([],xs) with
-       SOME (sum_INL ppat) -> camlPtreeConversion_return (ppat_close ppat)
+       op y) (\x. match x with INR y -> y | _ -> INR []) (\x. ISL x) (\x y.
+       NONE)) ([],xs) with
+       SOME (INL ppat) -> camlPtreeConversion_return (ppat_close ppat)
      | _ -> camlPtreeConversion_fail (unknown_loc,(implode "resolve_precs"))
    // All x's should be INR's`;;
 
@@ -1041,7 +1038,7 @@ let ptree_PRecFields_def = define_cases
         camlPtreeConversion_fail (locs,(implode
             "Expected a pattern record fields non-terminal"))) /\
    (ptree_PRecFields (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nPRecFields then
+        if nterm = INL camlPEG_nPRecFields then
           match args with CONS lbrace (CONS fname rest) ->
                 ignore_bind (expect_tok lbrace caml_lex_LbraceT)
                     (camlPtreeConversion_bind (ptree_FieldName fname) (\fn.
@@ -1067,21 +1064,21 @@ let ptree_PPattern_def,ptree_PPattern_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a pattern non-terminal"))) /\
    (ptree_PPattern (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nPAny then
+        if nterm = INL camlPEG_nPAny then
           match args with
             [arg] ->
                 ignore_bind (expect_tok arg caml_lex_AnyT) (
                 camlPtreeConversion_return Pp_any)
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nPAny"))
-        else if nterm = sum_INL camlPEG_nPList then
+        else if nterm = INL camlPEG_nPList then
           match args with CONS lbrack rest ->
                 ignore_bind (expect_tok lbrack caml_lex_LbrackT)
                     (camlPtreeConversion_bind (ptree_PPatternList rest) (\ps.
                 camlPtreeConversion_return (build_list_ppat ps)))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nPList"))
-        else if nterm = sum_INL camlPEG_nPPar then
+        else if nterm = INL camlPEG_nPPar then
           match args with
             [l; r] ->
                 ignore_bind (expect_tok l caml_lex_LparT) (
@@ -1101,7 +1098,7 @@ let ptree_PPattern_def,ptree_PPattern_ind = define_guess
                 camlPtreeConversion_return (Pp_tannot p ty))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nPPar"))
-        else if nterm = sum_INL camlPEG_nPatLiteral then
+        else if nterm = INL camlPEG_nPatLiteral then
           match args with
             [arg] -> APPEND (camlPtreeConversion_fmap Pp_lit (ptree_Literal
                 arg))
@@ -1119,25 +1116,25 @@ let ptree_PPattern_def,ptree_PPattern_ind = define_guess
                     "Impossible: nPatLiteral")))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nPatLiteral"))
-        else if nterm = sum_INL camlPEG_nPBase then
+        else if nterm = INL camlPEG_nPBase then
           match args with
             [arg] ->
               camlPtreeConversion_bind (nterm_of arg) (\n.
-                if n = sum_INL camlPEG_nValueName then
+                if n = INL camlPEG_nValueName then
                   camlPtreeConversion_fmap Pp_var (ptree_ValueName arg)
-                else if n = sum_INL camlPEG_nConstr then
+                else if n = INL camlPEG_nConstr then
                   camlPtreeConversion_bind (ptree_Constr arg) (\cns.
                       camlPtreeConversion_bind (path_to_ns locs cns) (\id.
                     camlPtreeConversion_return (Pp_con (SOME id) [])))
-                else if n = sum_INL camlPEG_nPatLiteral \/ n = sum_INL
-                    camlPEG_nPAny \/ n = sum_INL camlPEG_nPList \/
-                        n = sum_INL camlPEG_nPPar then
+                else if n = INL camlPEG_nPatLiteral \/ n = INL
+                    camlPEG_nPAny \/ n = INL camlPEG_nPList \/
+                        n = INL camlPEG_nPPar then
                   ptree_PPattern arg
                 else camlPtreeConversion_fail (locs,(implode
                     "Impossible: nPBase")))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nPBase"))
-        else if nterm = sum_INL camlPEG_nPCons then
+        else if nterm = INL camlPEG_nPCons then
           match args with
             [cn] -> APPEND (camlPtreeConversion_bind (ptree_Constr cn)
                 (\cns. camlPtreeConversion_bind (path_to_ns locs cns) (\id.
@@ -1153,7 +1150,7 @@ let ptree_PPattern_def,ptree_PPattern_ind = define_guess
                 camlPtreeConversion_return (compatCurryP id p)))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nPCons"))
-        else if nterm = sum_INL camlPEG_nPAs then
+        else if nterm = INL camlPEG_nPAs then
           match args with CONS pat asids ->
               camlPtreeConversion_bind (ptree_PPattern pat) (\p.
                   camlPtreeConversion_bind (ptree_AsIds asids) (\nms.
@@ -1162,21 +1159,20 @@ let ptree_PPattern_def,ptree_PPattern_ind = define_guess
                 | _ -> camlPtreeConversion_return (Pp_alias p nms)))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nPAs"))
-        else if nterm = sum_INL camlPEG_nPOps then
+        else if nterm = INL camlPEG_nPOps then
           match args with
             [] -> camlPtreeConversion_fail (locs,(implode
                 "Impossible: nPOps"))
           | CONS pat rest ->
               camlPtreeConversion_bind (ptree_PPattern pat) (\p. let
                 start' = (match dest_alias p with
-                            NONE -> [sum_INR (sum_INL p)]
+                            NONE -> [INR (INL p)]
                           | SOME (pp,ns) ->
-                              [sum_INR (sum_INR ns); sum_INL po_alias;
-                                  sum_INR (sum_INL pp)]) in
-                                  camlPtreeConversion_bind (grabPairs start'
+                              [INR (INR ns); INL po_alias; INR (INL pp)])
+                                  in camlPtreeConversion_bind (grabPairs start'
                                   rest) (\precs.
                 resolve_precs precs))
-        else if nterm = sum_INL camlPEG_nPattern then
+        else if nterm = INL camlPEG_nPattern then
           match args with
             [pat] -> ptree_PPattern pat
           | _ -> camlPtreeConversion_fail (locs,(implode
@@ -1203,12 +1199,11 @@ let ptree_PPattern_def,ptree_PPattern_ind = define_guess
             camlPtreeConversion_bind (ptree_PPattern pt2) (\v.
           match dest_alias v with
             SOME (pp,ns) ->
-              grabPairs (CONS (sum_INR (sum_INR ns)) (CONS (sum_INL
-                  po_alias) (CONS (sum_INR (sum_INL pp)) (CONS (sum_INL opv)
-                  A))))
+              grabPairs (CONS (INR (INR ns)) (CONS (INL po_alias) (CONS
+                  (INR (INL pp)) (CONS (INL opv) A))))
                         rest
-          | _ -> grabPairs (CONS (sum_INR (sum_INL v)) (CONS (sum_INL
-              opv) A)) rest)))`;;
+          | _ -> grabPairs (CONS (INR (INL v)) (CONS (INL opv) A))
+              rest)))`;;
 
 (* HOL4 camlPtreeConversionScript.sml:1208-1209: a theorem that HOL4 states
    as the value of an ML expression: ptree_PPattern_ind *)
@@ -1226,11 +1221,11 @@ let camlPtreeConversion_ptree_Pattern_def = new_definition
   `camlPtreeConversion_ptree_Pattern p =
      camlPtreeConversion_bind (ptree_PPattern p) (\pp.
        match pp with
-         Pp_record id fs -> camlPtreeConversion_return [sum_INL (id,fs)]
+         Pp_record id fs -> camlPtreeConversion_return [INL (id,fs)]
        |
          // record
          _ -> APPEND (camlPtreeConversion_bind (ppat_to_pat pp) (\ps.
-           camlPtreeConversion_return (MAP sum_INR ps)))
+           camlPtreeConversion_return (MAP INR ps)))
          (camlPtreeConversion_fail (unknown_loc,(implode
            "Record patterns may only appear at the top level"))))`;;
 
@@ -1239,7 +1234,7 @@ let ptree_Patterns_def,ptree_Patterns_ind = define_guess
       camlPtreeConversion_fail (locs,(implode
           "Expected pattern list non-terminal"))) /\
    (ptree_Patterns (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nPatterns then
+      if nterm = INL camlPEG_nPatterns then
         match args with
           [pat] -> camlPtreeConversion_fmap (\p. [p])
               (camlPtreeConversion_ptree_Pattern pat)
@@ -1374,11 +1369,11 @@ let mk_record_match_def = new_definition
 let build_fun_lam_def = new_definition
   `build_fun_lam body pats =
        ITLIST (\p b. match p with
-                      sum_INL (c,fs) -> ast_Fun (implode "")
-                        (mk_record_match c fs (implode "") b)
-                    | sum_INR (ast_Pvar x) -> ast_Fun x b
-                    | sum_INR p -> ast_Fun (implode "") (ast_Mat (ast_Var
-                      (Short (implode ""))) [p,b])) pats
+                      INL (c,fs) -> ast_Fun (implode "") (mk_record_match c
+                        fs (implode "") b)
+                    | INR (ast_Pvar x) -> ast_Fun x b
+                    | INR p -> ast_Fun (implode "") (ast_Mat (ast_Var (Short
+                      (implode ""))) [p,b])) pats
              body`;;
 
 (*
@@ -1418,12 +1413,12 @@ let build_letrec_def = new_definition
               [] ->
                 (f,(implode ""),ast_App ast_Opapp [x; ast_Var (Short
                   (implode ""))])
-            | CONS (sum_INL (c,fs)) ps ->
+            | CONS (INL (c,fs)) ps ->
                 (f,(implode ""),mk_record_match c fs (implode "")
                   (build_fun_lam x ps))
-            | CONS (sum_INR (ast_Pvar v)) ps ->
+            | CONS (INR (ast_Pvar v)) ps ->
                 (f,v,build_fun_lam x ps)
-            | CONS (sum_INR p) ps ->
+            | CONS (INR p) ps ->
                 (f,(implode ""),ast_Mat (ast_Var (Short (implode "")))
                   [(p,build_fun_lam x ps)]))`;;
 
@@ -1437,16 +1432,16 @@ let build_lets_def = new_definition
   `build_lets binds body =
      ITLIST (\bind' rest.
               match bind' with
-                sum_INL (sum_INL (c,fs),x) ->
+                INL (INL (c,fs),x) ->
                   ast_Let (SOME (implode " r")) x (mk_record_match c fs
                     (implode " r") rest)
-              | sum_INL (sum_INR (ast_Pvar v),x) ->
+              | INL (INR (ast_Pvar v),x) ->
                   ast_Let (SOME v) x rest
-              | sum_INL (sum_INR ast_Pany,x) ->
+              | INL (INR ast_Pany,x) ->
                   ast_Let NONE x rest
-              | sum_INL (sum_INR p,x) ->
+              | INL (INR p,x) ->
                   ast_Mat x [p,rest]
-              | sum_INR (f,ps,bd) ->
+              | INR (f,ps,bd) ->
                   ast_Let (SOME f) (build_fun_lam bd ps) rest) body
            binds`;;
 
@@ -1462,9 +1457,9 @@ let build_lets_def = new_definition
  *)
 
 let build_match_row_def = define_cases
-  `(build_match_row mvar (sum_INL (c,fs),x) =
+  `(build_match_row mvar (INL (c,fs),x) =
        (ast_Pcon (SOME c) [ast_Pany],mk_record_match c fs mvar x)) /\
-   (build_match_row y (sum_INR p,x) =
+   (build_match_row y (INR p,x) =
        (p,x))`;;
 
 (* I don't remember what was smart about this? *)
@@ -1472,7 +1467,7 @@ let build_match_row_def = define_cases
 let SmartMat_def = new_definition
   `SmartMat mvar rows =
    match rows with
-     [sum_INR ast_Pany,y] -> y
+     [INR ast_Pany,y] -> y
    | rows ->
      ast_Mat (ast_Var (Short mvar)) (MAP (build_match_row mvar) rows)`;;
 
@@ -1492,9 +1487,9 @@ let build_pmatch_def,build_pmatch_ind = define_guess
           mexp) in
       let call = ast_App ast_Opapp [ast_Var (Short (implode " p")); ast_Con
           NONE []] in
-      let mat = SmartMat mvar [(pat,ast_If guard exp call); (sum_INR
+      let mat = SmartMat mvar [(pat,ast_If guard exp call); (INR
           ast_Pany,call)] in
-        build_pmatch mvar [sum_INR ast_Pany,clos mat] ps)`;;
+        build_pmatch mvar [INR ast_Pany,clos mat] ps)`;;
 
 let build_match_def = new_definition
   `build_match x rows =
@@ -1513,8 +1508,8 @@ let build_handle_def = new_definition
      // *
      // * This trickery is used to support pattern guards and fake records.
      let mvar = (implode " e") in
-     let rows' = CONS (sum_INR ast_Pany,ast_Raise (ast_Var (Short
-       mvar)),NONE) (REVERSE rows) in
+     let rows' = CONS (INR ast_Pany,ast_Raise (ast_Var (Short mvar)),NONE)
+       (REVERSE rows) in
      ast_Handle x [ast_Pvar mvar,build_pmatch mvar [] rows']`;;
 
 let build_function_def = new_definition
@@ -1557,47 +1552,47 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected an expression non-terminal"))) /\
    (camlPtreeConversion_ptree_Expr et (Nd (nterm,locs) args) =
-        if ~(sum_INL et = nterm) then
+        if ~(INL et = nterm) then
           camlPtreeConversion_fail (locs,(implode "ptree_Expr"))
-        else if nterm = sum_INL camlPEG_nExpr then
+        else if nterm = INL camlPEG_nExpr then
           match args with
             [arg] -> camlPtreeConversion_ptree_Expr camlPEG_nESeq arg
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nExpr"))
-        else if nterm = sum_INL camlPEG_nEUnclosed then
+        else if nterm = INL camlPEG_nEUnclosed then
           match args with
             [arg] ->
               camlPtreeConversion_bind (nterm_of arg) (\n.
-                if n = sum_INL camlPEG_nELet then
+                if n = INL camlPEG_nELet then
                   camlPtreeConversion_ptree_Expr camlPEG_nELet arg
-                else if n = sum_INL camlPEG_nELetRec then
+                else if n = INL camlPEG_nELetRec then
                   camlPtreeConversion_ptree_Expr camlPEG_nELetRec arg
-                else if n = sum_INL camlPEG_nEMatch then
+                else if n = INL camlPEG_nEMatch then
                   camlPtreeConversion_ptree_Expr camlPEG_nEMatch arg
-                else if n = sum_INL camlPEG_nEFun then
+                else if n = INL camlPEG_nEFun then
                   camlPtreeConversion_ptree_Expr camlPEG_nEFun arg
-                else if n = sum_INL camlPEG_nEFunction then
+                else if n = INL camlPEG_nEFunction then
                   camlPtreeConversion_ptree_Expr camlPEG_nEFunction arg
-                else if n = sum_INL camlPEG_nETry then
+                else if n = INL camlPEG_nETry then
                   camlPtreeConversion_ptree_Expr camlPEG_nETry arg
-                else if n = sum_INL camlPEG_nEWhile then
+                else if n = INL camlPEG_nEWhile then
                   camlPtreeConversion_ptree_Expr camlPEG_nEWhile arg
-                else if n = sum_INL camlPEG_nEFor then
+                else if n = INL camlPEG_nEFor then
                   camlPtreeConversion_ptree_Expr camlPEG_nEFor arg
-                else if n = sum_INL camlPEG_nEApp then
+                else if n = INL camlPEG_nEApp then
                   camlPtreeConversion_ptree_Expr camlPEG_nEApp arg
                 else camlPtreeConversion_fail (locs,(implode
                     "Expected an expression non-terminal")))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEUnclosed"))
-        else if nterm = sum_INL camlPEG_nEList then
+        else if nterm = INL camlPEG_nEList then
           match args with CONS lbrack rest ->
                 ignore_bind (expect_tok lbrack caml_lex_LbrackT)
                     (camlPtreeConversion_bind (ptree_ExprList rest) (\exps.
                 camlPtreeConversion_return (build_list_exp exps)))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEList"))
-        else if nterm = sum_INL camlPEG_nEBase then
+        else if nterm = INL camlPEG_nEBase then
           match args with
             [lpar; rpar] -> APPEND (
                 ignore_bind (expect_tok lpar caml_lex_LparT) (
@@ -1625,27 +1620,27 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (ast_Tannot x ty))))))
           | [arg] ->
               camlPtreeConversion_bind (nterm_of arg) (\n.
-                if n = sum_INL camlPEG_nERecUpdate then
+                if n = INL camlPEG_nERecUpdate then
                   camlPtreeConversion_ptree_Expr camlPEG_nERecUpdate arg
-                else if n = sum_INL camlPEG_nLiteral then APPEND
+                else if n = INL camlPEG_nLiteral then APPEND
                     (camlPtreeConversion_fmap (\id. ast_Con (SOME id) [])
                     (ptree_Bool arg))
                   (camlPtreeConversion_fmap ast_Lit (ptree_Literal arg))
-                else if n = sum_INL camlPEG_nValuePath then
+                else if n = INL camlPEG_nValuePath then
                   camlPtreeConversion_bind (ptree_ValuePath arg) (\cns.
                       camlPtreeConversion_bind (path_to_ns locs cns) (\ns.
                     camlPtreeConversion_return (ast_Var ns)))
-                else if n = sum_INL camlPEG_nConstr then
+                else if n = INL camlPEG_nConstr then
                   camlPtreeConversion_bind (ptree_Constr arg) (\cns.
                       camlPtreeConversion_bind (path_to_ns locs cns) (\ns.
                     camlPtreeConversion_return (ast_Con (SOME ns) [])))
-                else if n = sum_INL camlPEG_nEList then
+                else if n = INL camlPEG_nEList then
                   camlPtreeConversion_ptree_Expr camlPEG_nEList arg
                 else camlPtreeConversion_fail (locs,(implode
                     "Impossible: nEBase")))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEBase"))
-        else if nterm = sum_INL camlPEG_nERecUpdate then
+        else if nterm = INL camlPEG_nERecUpdate then
           match args with
             [arg; lb; x; witht; upds; semi; rb] ->
                 ignore_bind (expect_tok lb caml_lex_LbraceT) (
@@ -1672,7 +1667,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     us))))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nERecUpdate"))
-        else if nterm = sum_INL camlPEG_nEIndex then
+        else if nterm = INL camlPEG_nEIndex then
           match args with
             [arg] -> camlPtreeConversion_ptree_Expr camlPEG_nEPrefix arg
           | [arg; idx] ->
@@ -1680,17 +1675,17 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                   camlPEG_nEPrefix arg) (\pfx. camlPtreeConversion_bind
                   (ptree_Index idx) (\idx_expr.
                 match idx_expr with
-                  sum_INL str_idx ->
+                  INL str_idx ->
                     camlPtreeConversion_return (build_funapp (ast_Var (Long
                         (implode "String") (Short (implode "get"))))
                               [pfx; str_idx])
-                | sum_INR arr_idx ->
+                | INR arr_idx ->
                     camlPtreeConversion_return (build_funapp (ast_Var (Long
                         (implode "Array") (Short (implode "get"))))
                               [pfx; arr_idx])))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEIndex"))
-        else if nterm = sum_INL camlPEG_nERecProj then
+        else if nterm = INL camlPEG_nERecProj then
           match args with
             [arg] -> camlPtreeConversion_ptree_Expr camlPEG_nEIndex arg
           | [arg; dot1; cons; dot2; fn] ->
@@ -1704,7 +1699,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_record_proj ns f x)))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nERecProj"))
-        else if nterm = sum_INL camlPEG_nERecCons then
+        else if nterm = INL camlPEG_nERecCons then
           match args with
             [cons; lb; upds; semi; rb] ->
                 ignore_bind (expect_tok lb caml_lex_LbraceT) (
@@ -1721,7 +1716,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 build_record_cons path us))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nERecCons"))
-        else if nterm = sum_INL camlPEG_nEAssert then
+        else if nterm = INL camlPEG_nEAssert then
           match args with
             [assr; expr] ->
                 ignore_bind (expect_tok assr caml_lex_AssertT)
@@ -1731,7 +1726,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     (Short (implode "assert")); x])))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEAssert"))
-        else if nterm = sum_INL camlPEG_nELazy then
+        else if nterm = INL camlPEG_nELazy then
           match args with
             [lazy; expr] ->
                 ignore_bind (expect_tok lazy caml_lex_LazyT)
@@ -1741,7 +1736,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     (Short (implode "lazy")); x])))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nELazy"))
-        else if nterm = sum_INL camlPEG_nEConstr then
+        else if nterm = INL camlPEG_nEConstr then
           match args with
             [consid; expr] ->
               camlPtreeConversion_bind (ptree_Constr consid) (\cns.
@@ -1751,7 +1746,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (compatCurryE id x))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEConstr"))
-        else if nterm = sum_INL camlPEG_nEFunapp then
+        else if nterm = INL camlPEG_nEFunapp then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nERecProj exp
           | [fexp; aexp] ->
@@ -1761,27 +1756,27 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_funapp f [x])))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEFunapp"))
-        else if nterm = sum_INL camlPEG_nEApp then
+        else if nterm = INL camlPEG_nEApp then
           match args with
             [arg] ->
               camlPtreeConversion_bind (nterm_of arg) (\n.
-                if n = sum_INL camlPEG_nELazy then
+                if n = INL camlPEG_nELazy then
                   camlPtreeConversion_ptree_Expr camlPEG_nELazy arg
-                else if n = sum_INL camlPEG_nEAssert then
+                else if n = INL camlPEG_nEAssert then
                   camlPtreeConversion_ptree_Expr camlPEG_nEAssert arg
-                else if n = sum_INL camlPEG_nEConstr then
+                else if n = INL camlPEG_nEConstr then
                   camlPtreeConversion_ptree_Expr camlPEG_nEConstr arg
-                else if n = sum_INL camlPEG_nEFunapp then
+                else if n = INL camlPEG_nEFunapp then
                   camlPtreeConversion_ptree_Expr camlPEG_nEFunapp arg
-                else if n = sum_INL camlPEG_nERecCons then
+                else if n = INL camlPEG_nERecCons then
                   camlPtreeConversion_ptree_Expr camlPEG_nERecCons arg
-                else if n = sum_INL camlPEG_nERecProj then
+                else if n = INL camlPEG_nERecProj then
                   camlPtreeConversion_ptree_Expr camlPEG_nERecProj arg
                 else camlPtreeConversion_fail (locs,(implode
                     "Impolssible: nEApp")))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEApp"))
-        else if nterm = sum_INL camlPEG_nEPrefix then
+        else if nterm = INL camlPEG_nEPrefix then
           match args with
             [opn; expr] ->
               camlPtreeConversion_bind (camlPtreeConversion_ptree_Op opn)
@@ -1792,7 +1787,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
           | [arg] -> camlPtreeConversion_ptree_Expr camlPEG_nEBase arg
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEPrefix"))
-        else if nterm = sum_INL camlPEG_nENeg then
+        else if nterm = INL camlPEG_nENeg then
           match args with
             [pref; expr] ->
               camlPtreeConversion_bind (camlPtreeConversion_destLf pref)
@@ -1814,7 +1809,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
           | [arg] -> camlPtreeConversion_ptree_Expr camlPEG_nEUnclosed arg
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEPrefix"))
-        else if nterm = sum_INL camlPEG_nEShift then
+        else if nterm = INL camlPEG_nEShift then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nENeg exp
           | [lhs; opn; rhs] ->
@@ -1826,7 +1821,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEShift"))
-        else if nterm = sum_INL camlPEG_nEMult then
+        else if nterm = INL camlPEG_nEMult then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nEShift exp
           | [lhs; opn; rhs] ->
@@ -1838,7 +1833,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nMult"))
-        else if nterm = sum_INL camlPEG_nEAdd then
+        else if nterm = INL camlPEG_nEAdd then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nEMult exp
           | [lhs; opn; rhs] ->
@@ -1850,7 +1845,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEAdd"))
-        else if nterm = sum_INL camlPEG_nECons then
+        else if nterm = INL camlPEG_nECons then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nEAdd exp
           | [lhs; colons; rhs] ->
@@ -1862,7 +1857,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     "::"))) [x; y]))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nECons"))
-        else if nterm = sum_INL camlPEG_nECat then
+        else if nterm = INL camlPEG_nECat then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nECons exp
           | [lhs; opn; rhs] ->
@@ -1874,7 +1869,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nECat"))
-        else if nterm = sum_INL camlPEG_nERel then
+        else if nterm = INL camlPEG_nERel then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nECat exp
           | [lhs; opn; rhs] ->
@@ -1886,7 +1881,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nERel"))
-        else if nterm = sum_INL camlPEG_nEAnd then
+        else if nterm = INL camlPEG_nEAnd then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nERel exp
           | [lhs; opn; rhs] ->
@@ -1898,7 +1893,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEAnd"))
-        else if nterm = sum_INL camlPEG_nEOr then
+        else if nterm = INL camlPEG_nEOr then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nEAnd exp
           | [lhs; opn; rhs] ->
@@ -1910,7 +1905,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEOr"))
-        else if nterm = sum_INL camlPEG_nEHolInfix then
+        else if nterm = INL camlPEG_nEHolInfix then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nEOr exp
           | [lhs; opn; rhs] ->
@@ -1922,7 +1917,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEHolInfix"))
-        else if nterm = sum_INL camlPEG_nEProd then
+        else if nterm = INL camlPEG_nEProd then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nEHolInfix exp
           | CONS exp exps ->
@@ -1932,7 +1927,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (ast_Con NONE (CONS x xs))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEProd"))
-        else if nterm = sum_INL camlPEG_nEAssign then
+        else if nterm = INL camlPEG_nEAssign then
           match args with
             [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nEProd exp
           | [lhs; opn; rhs] ->
@@ -1944,7 +1939,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_binop op x y))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEAssign"))
-        else if nterm = sum_INL camlPEG_nEIf then
+        else if nterm = INL camlPEG_nEIf then
           match args with
             [ift; x; thent; y; elset; z] ->
                 ignore_bind (expect_tok ift caml_lex_IfT) (
@@ -1967,7 +1962,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
           | [exp] -> camlPtreeConversion_ptree_Expr camlPEG_nEAssign exp
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEIf"))
-        else if nterm = sum_INL camlPEG_nESeq then
+        else if nterm = INL camlPEG_nESeq then
           match args with
             [x; semi; y] ->
                 ignore_bind (expect_tok semi caml_lex_SemiT)
@@ -1978,7 +1973,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
           | [x] -> camlPtreeConversion_ptree_Expr camlPEG_nEIf x
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nESeq"))
-        else if nterm = sum_INL camlPEG_nELetRec then
+        else if nterm = INL camlPEG_nELetRec then
           match args with
             [lett; rec; binds; int'; expr] ->
                 ignore_bind (expect_tok lett caml_lex_LetT) (
@@ -1991,7 +1986,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     body))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nELetRec"))
-        else if nterm = sum_INL camlPEG_nELet then
+        else if nterm = INL camlPEG_nELet then
           match args with
             [lett; binds; int'; expr] ->
                 ignore_bind (expect_tok lett caml_lex_LetT) (
@@ -2002,7 +1997,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                 camlPtreeConversion_return (build_lets body binds)))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nELet"))
-        else if nterm = sum_INL camlPEG_nEMatch then
+        else if nterm = INL camlPEG_nEMatch then
           match args with
             [match'; expr; witht; pm] ->
                 ignore_bind (expect_tok match' caml_lex_MatchT) (
@@ -2014,7 +2009,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     ps))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEMatch"))
-        else if nterm = sum_INL camlPEG_nEFun then
+        else if nterm = INL camlPEG_nEFun then
           match args with
             [funt; params'; rarrow; expr] ->
                 ignore_bind (expect_tok funt caml_lex_FunT) (
@@ -2042,7 +2037,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     (FLAT ps)) ty)))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEFun"))
-        else if nterm = sum_INL camlPEG_nEFunction then
+        else if nterm = INL camlPEG_nEFunction then
           match args with
             [funct; pm] ->
                 ignore_bind (expect_tok funct caml_lex_FunctionT)
@@ -2051,7 +2046,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     ps))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEFunction"))
-        else if nterm = sum_INL camlPEG_nETry then
+        else if nterm = INL camlPEG_nETry then
           match args with
             [tryt; expr; witht; pm] ->
                 ignore_bind (expect_tok tryt caml_lex_TryT) (
@@ -2063,7 +2058,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     ps))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nETry"))
-        else if nterm = sum_INL camlPEG_nEWhile then
+        else if nterm = INL camlPEG_nEWhile then
           match args with
             [while; expr; dot; body; donet] ->
                 ignore_bind (expect_tok while caml_lex_WhileT) (
@@ -2076,7 +2071,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     (implode "while"))) [x; b]))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nEWhile"))
-        else if nterm = sum_INL camlPEG_nEFor then
+        else if nterm = INL camlPEG_nEFor then
           match args with
             [for; ident; eq; ubd; updown; lbd; dot; body; donet] ->
                 ignore_bind (expect_tok for caml_lex_ForT) (
@@ -2106,7 +2101,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected a let rec binding non-terminal"))) /\
    (ptree_LetRecBinding (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nLetRecBinding then
+        if nterm = INL camlPEG_nLetRecBinding then
           match args with
             [id; pats; colon; type; eq; expr] ->
                 ignore_bind (expect_tok colon caml_lex_ColonT) (
@@ -2155,7 +2150,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
           camlPtreeConversion_fail (locs,(implode
               "Expected a list of let rec bindings non-terminal"))) /\
    (ptree_LetRecBindings (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nLetRecBindings then
+        if nterm = INL camlPEG_nLetRecBindings then
           match args with
             [rec] ->
               camlPtreeConversion_fmap (\r. [r]) (ptree_LetRecBinding rec)
@@ -2172,7 +2167,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected a let binding non-terminal"))) /\
    (ptree_LetBinding (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nLetBinding then
+        if nterm = INL camlPEG_nLetBinding then
           match args with
             [pat; eq; bod] ->
                 ignore_bind (expect_tok eq caml_lex_EqualT)
@@ -2181,7 +2176,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     camlPtreeConversion_bind (camlPtreeConversion_ptree_Expr
                     camlPEG_nExpr bod) (\bd.
                 match ps with
-                  [p] -> camlPtreeConversion_return (sum_INL (p,bd))
+                  [p] -> camlPtreeConversion_return (INL (p,bd))
                 | _ ->
                   camlPtreeConversion_fail (locs,(implode
                       "Or-patterns are not allowed in let (rec) bindings")))))
@@ -2195,7 +2190,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     then camlPtreeConversion_return one else
                     camlPtreeConversion_fail (locs,(implode
                     "Or-patterns are not allowed in let (rec) bindings"))) (
-                camlPtreeConversion_return (sum_INR (nm,FLAT ps,bd)))))))
+                camlPtreeConversion_return (INR (nm,FLAT ps,bd)))))))
           | [id; colon; type; eq; bod] ->
                 ignore_bind (expect_tok eq caml_lex_EqualT) (
                 ignore_bind (expect_tok colon caml_lex_ColonT)
@@ -2203,7 +2198,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     camlPtreeConversion_bind (camlPtreeConversion_ptree_Type
                     type) (\ty. camlPtreeConversion_bind
                     (camlPtreeConversion_ptree_Expr camlPEG_nExpr bod) (\bd.
-                camlPtreeConversion_return (sum_INL (sum_INR (ast_Pvar
+                camlPtreeConversion_return (INL (INR (ast_Pvar
                     nm),ast_Tannot bd ty)))))))
           | [id; pats; colon; type; eq; bod] ->
                 ignore_bind (expect_tok eq caml_lex_EqualT) (
@@ -2217,8 +2212,8 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
                     then camlPtreeConversion_return one else
                     camlPtreeConversion_fail (locs,(implode
                     "Or-patterns are not allowed in let (rec) bindings"))) (
-                camlPtreeConversion_return (sum_INR (nm,FLAT ps,ast_Tannot
-                    bd ty)))))))))
+                camlPtreeConversion_return (INR (nm,FLAT ps,ast_Tannot bd
+                    ty)))))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nLetBinding"))
         else camlPtreeConversion_fail (locs,(implode
@@ -2227,7 +2222,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
          camlPtreeConversion_fail (locs,(implode
              "Expected a list of let bindings non-terminal"))) /\
    (ptree_LetBindings (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nLetBindings then
+        if nterm = INL camlPEG_nLetBindings then
           match args with
             [letb] ->
               camlPtreeConversion_fmap (\l. [l]) (ptree_LetBinding letb)
@@ -2244,7 +2239,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected a pattern-matches non-terminal"))) /\
    (ptree_PatternMatches (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nPatternMatches then
+        if nterm = INL camlPEG_nPatternMatches then
           match args with
             [
              // urk: these cases overlap
@@ -2295,7 +2290,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected a pattern-match non-terminal"))) /\
    (ptree_PatternMatch (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nPatternMatch then
+        if nterm = INL camlPEG_nPatternMatch then
           match args with
             [bar; pms] ->
                 ignore_bind (expect_tok bar caml_lex_BarT) (
@@ -2330,7 +2325,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected an update non-terminal"))) /\
    (ptree_Update (Nd (nterm,locs) args) =
-         if nterm = sum_INL camlPEG_nUpdate then
+         if nterm = INL camlPEG_nUpdate then
            match args with
              [fd; eq; expr] ->
                  ignore_bind (expect_tok eq caml_lex_EqualT)
@@ -2346,7 +2341,7 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected an updates non-terminal"))) /\
    (ptree_Updates (Nd (nterm,locs) args) =
-         if nterm = sum_INL camlPEG_nUpdates then
+         if nterm = INL camlPEG_nUpdates then
            match args with
              [upd] -> camlPtreeConversion_fmap (\u. [u]) (ptree_Update upd)
            | [upd; semi; upds] ->
@@ -2362,23 +2357,23 @@ let camlPtreeConversion_ptree_Expr_def,camlPtreeConversion_ptree_Expr_ind =
         camlPtreeConversion_fail (locs,(implode
             "Expected an index non-terminal"))) /\
    (ptree_Index (Nd (nterm,locs) args) =
-         if nterm = sum_INL camlPEG_nArrIdx then
+         if nterm = INL camlPEG_nArrIdx then
            match args with
              [dott; lpar; expr; rpar] ->
                  ignore_bind (expect_tok dott caml_lex_DotT) (
                  ignore_bind (expect_tok lpar caml_lex_LparT) (
                  ignore_bind (expect_tok rpar caml_lex_RparT) (
-                 camlPtreeConversion_fmap sum_INR
+                 camlPtreeConversion_fmap INR
                      (camlPtreeConversion_ptree_Expr camlPEG_nExpr expr))))
            | _ -> camlPtreeConversion_fail (locs,(implode
                "Impossible: nArrIdx"))
-         else if nterm = sum_INL camlPEG_nStrIdx then
+         else if nterm = INL camlPEG_nStrIdx then
            match args with
              [dott; lbrack; expr; rbrack] ->
                  ignore_bind (expect_tok dott caml_lex_DotT) (
                  ignore_bind (expect_tok lbrack caml_lex_LbrackT) (
                  ignore_bind (expect_tok rbrack caml_lex_RbrackT) (
-                 camlPtreeConversion_fmap sum_INL
+                 camlPtreeConversion_fmap INL
                      (camlPtreeConversion_ptree_Expr camlPEG_nExpr expr))))
            | _ -> camlPtreeConversion_fail (locs,(implode
                "Impossible: nStrIdx"))
@@ -2396,7 +2391,7 @@ let ptree_FieldDec_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a field declaration non-terminal"))) /\
    (ptree_FieldDec (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nFieldDec then
+      if nterm = INL camlPEG_nFieldDec then
         match args with
           [fn; colon; ty] ->
               ignore_bind (expect_tok colon caml_lex_ColonT)
@@ -2414,7 +2409,7 @@ let ptree_FieldDecs_def,ptree_FieldDecs_ind = define_guess
       camlPtreeConversion_fail (locs,(implode
           "Expected a field decls non-terminal"))) /\
    (ptree_FieldDecs (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nFieldDecs then
+      if nterm = INL camlPEG_nFieldDecs then
         match args with
           [fdec] -> camlPtreeConversion_fmap (\fd. [fd]) (ptree_FieldDec
               fdec)
@@ -2437,7 +2432,7 @@ let ptree_Record_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a record constructor"))) /\
    (ptree_Record (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nRecord then
+      if nterm = INL camlPEG_nRecord then
         match args with
           [lb; fds; semi; rb] ->
               ignore_bind (expect_tok lb caml_lex_LbraceT) (
@@ -2462,7 +2457,7 @@ let ptree_ConstrArgs_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a constructor arguments non-terminal"))) /\
    (ptree_ConstrArgs (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nConstrArgs then
+      if nterm = INL camlPEG_nConstrArgs then
         match args with CONS ty rest ->
             camlPtreeConversion_bind (camlPtreeConversion_ptree_Type ty)
                 (\t. camlPtreeConversion_bind (ptree_StarTypes rest) (\ts.
@@ -2484,21 +2479,21 @@ let ptree_ConstrDecl_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a constructor declaration non-terminal"))) /\
    (ptree_ConstrDecl (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nConstrDecl then
+      if nterm = INL camlPEG_nConstrDecl then
         match args with
           [name] ->
-            camlPtreeConversion_fmap (\nm. sum_INL (nm,[]))
-                (ptree_ConstrName name)
+            camlPtreeConversion_fmap (\nm. INL (nm,[])) (ptree_ConstrName
+                name)
         | [name; oft; args] ->
               ignore_bind (expect_tok oft caml_lex_OfT)
                   (camlPtreeConversion_bind (ptree_ConstrName name) (\nm.
                   camlPtreeConversion_bind (nterm_of args) (\nt'.
-              if nt' = sum_INL camlPEG_nRecord then
+              if nt' = INL camlPEG_nRecord then
                 camlPtreeConversion_bind (ptree_Record args) (\ts.
-                  camlPtreeConversion_return (sum_INR (nm,ts)))
-              else if nt' = sum_INL camlPEG_nConstrArgs then
+                  camlPtreeConversion_return (INR (nm,ts)))
+              else if nt' = INL camlPEG_nConstrArgs then
                 camlPtreeConversion_bind (ptree_ConstrArgs args) (\ts.
-                  camlPtreeConversion_return (sum_INL (nm,ts)))
+                  camlPtreeConversion_return (INL (nm,ts)))
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nConstrDecl")))))
         | _ -> camlPtreeConversion_fail (locs,(implode
@@ -2511,14 +2506,14 @@ let ptree_ExcType_def = define_cases
       camlPtreeConversion_fail (locs,(implode (APPEND
           "Expected an exception type declaration non-termina" "l")))) /\
    (ptree_ExcType (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nExcType then
+      if nterm = INL camlPEG_nExcType then
         match args with
           [exnt; cdecl] ->
               ignore_bind (expect_tok exnt caml_lex_ExceptionT)
                   (camlPtreeConversion_bind (ptree_ConstrDecl cdecl) (\res.
-              match res with sum_INR _ -> camlPtreeConversion_fail
+              match res with INR _ -> camlPtreeConversion_fail
                   (locs,(implode "Record type exceptions are forbidden"))
-              | sum_INL (nm,args) -> camlPtreeConversion_return one))
+              | INL (nm,args) -> camlPtreeConversion_return one))
         | _ ->
             camlPtreeConversion_fail (locs,(implode
                 "Impossible: nExcType"))
@@ -2538,15 +2533,15 @@ let ptree_ExcDefinition_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected an exception definition non-terminal"))) /\
    (ptree_ExcDefinition (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nExcDefinition then
+      if nterm = INL camlPEG_nExcDefinition then
         match args with
           [exnt; cdecl] ->
               ignore_bind (expect_tok exnt caml_lex_ExceptionT)
                   (camlPtreeConversion_bind (ptree_ConstrDecl cdecl) (\res.
-              match res with sum_INR _ -> camlPtreeConversion_fail
+              match res with INR _ -> camlPtreeConversion_fail
                   (locs,(implode "Record type exceptions are forbidden"))
-              | sum_INL (nm,args) -> camlPtreeConversion_return (Dexn locs
-                  nm (ctor_tup args))))
+              | INL (nm,args) -> camlPtreeConversion_return (Dexn locs nm
+                  (ctor_tup args))))
         | [exnt; lhsid; eq; rhsid] ->
             camlPtreeConversion_fail (locs,(implode
                 "Exception abbreviation is not supported"))
@@ -2566,7 +2561,7 @@ let ptree_TypeRepr_def,ptree_TypeRepr_ind = define_guess
       camlPtreeConversion_fail (locs,(implode
           "Expected a type-repr non-terminal"))) /\
    (ptree_TypeRepr (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTypeRepr then
+      if nterm = INL camlPEG_nTypeRepr then
         match args with
           [bart; cdecl; reprs] ->
               ignore_bind (expect_tok bart caml_lex_BarT)
@@ -2585,7 +2580,7 @@ let ptree_TypeRepr_def,ptree_TypeRepr_ind = define_guess
               camlPtreeConversion_return [tr])
         | _ -> camlPtreeConversion_fail (locs,(implode
             "Impossible: nTypeRepr"))
-      else if nterm = sum_INL camlPEG_nTypeReprs then
+      else if nterm = INL camlPEG_nTypeReprs then
         match args with
           [bart; cdecl] ->
               ignore_bind (expect_tok bart caml_lex_BarT)
@@ -2606,16 +2601,16 @@ let ptree_TypeInfo_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a type-info non-terminal"))) /\
    (ptree_TypeInfo (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTypeInfo then
+      if nterm = INL camlPEG_nTypeInfo then
         match args with
           [eqt; arg] ->
               ignore_bind (expect_tok eqt caml_lex_EqualT)
                   (camlPtreeConversion_bind (nterm_of arg) (\n.
-              if n = sum_INL camlPEG_nType then
-                camlPtreeConversion_fmap sum_INL
+              if n = INL camlPEG_nType then
+                camlPtreeConversion_fmap INL
                     (camlPtreeConversion_ptree_Type arg)
-              else if n = sum_INL camlPEG_nTypeRepr then
-                camlPtreeConversion_fmap sum_INR (ptree_TypeRepr arg)
+              else if n = INL camlPEG_nTypeRepr then
+                camlPtreeConversion_fmap INR (ptree_TypeRepr arg)
               else camlPtreeConversion_fail (locs,(implode
                   "Impossible: nTypeInfo"))))
         | _ -> camlPtreeConversion_fail (locs,(implode
@@ -2628,7 +2623,7 @@ let camlPtreeConversion_ptree_TypeName_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected type variable non-terminal"))) /\
    (camlPtreeConversion_ptree_TypeName (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTVar then
+      if nterm = INL camlPEG_nTVar then
         match args with
           [tick; id] ->
               ignore_bind (expect_tok tick caml_lex_TickT) (
@@ -2659,7 +2654,7 @@ let ptree_TypeParams_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a type-parameters non-terminal"))) /\
    (ptree_TypeParams (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTypeParams then
+      if nterm = INL camlPEG_nTypeParams then
         match args with
           [tv] ->
             camlPtreeConversion_fmap (\t. [t])
@@ -2680,7 +2675,7 @@ let ptree_TypeDef_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a typedef non-terminal"))) /\
    (ptree_TypeDef (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTypeDef then
+      if nterm = INL camlPEG_nTypeDef then
         match args with
           [tps; id; info] ->
             camlPtreeConversion_bind (ptree_TypeParams tps) (\tys.
@@ -2693,10 +2688,10 @@ let ptree_TypeDef_def = define_cases
               camlPtreeConversion_return (locs,[],nm,trs))))
             (camlPtreeConversion_bind (ptree_TypeParams id) (\tys.
                 camlPtreeConversion_bind (ptree_TypeConstrName info) (\nm.
-              camlPtreeConversion_return (locs,tys,nm,sum_INR []))))
+              camlPtreeConversion_return (locs,tys,nm,INR []))))
         | [id] ->
             camlPtreeConversion_bind (ptree_TypeConstrName id) (\nm.
-              camlPtreeConversion_return (locs,[],nm,sum_INR []))
+              camlPtreeConversion_return (locs,[],nm,INR []))
         | _ -> camlPtreeConversion_fail (locs,(implode
             "Impossible: nTypeDef"))
       else camlPtreeConversion_fail (locs,(implode
@@ -2707,7 +2702,7 @@ let ptree_TypeDefs_def,ptree_TypeDefs_ind = define_guess
       camlPtreeConversion_fail (locs,(implode
           "Expected a typedef:s non-terminal"))) /\
    (ptree_TypeDefs (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTypeDefs then
+      if nterm = INL camlPEG_nTypeDefs then
         match args with
           [td] ->
             camlPtreeConversion_fmap (\t. [t]) (ptree_TypeDef td)
@@ -2786,14 +2781,14 @@ let sort_records_def = new_definition
   `sort_records (locs,tvs,tn,tds) =
      (locs,tvs,tn,
       MAP (\tdef.
-        match tdef with sum_INL (cn,tys) -> sum_INL (cn,tys)
-        | sum_INR (cn,fds) -> sum_INR (cn,sort (\(l,_) (r,_). mlstring_lt
-          l r) fds)) tds)`;;
+        match tdef with INL (cn,tys) -> INL (cn,tys)
+        | INR (cn,fds) -> INR (cn,sort (\(l,_) (r,_). mlstring_lt l r)
+          fds)) tds)`;;
 
 let MAP_OUTR_def,MAP_OUTR_ind = define_guess
   `(MAP_OUTR f [] = []) /\
-   (MAP_OUTR f (CONS (sum_INR x) xs) = CONS (f x) (MAP_OUTR f xs)) /\
-   (MAP_OUTR f (CONS (sum_INL x) xs) = MAP_OUTR f xs)`;;
+   (MAP_OUTR f (CONS (INR x) xs) = CONS (f x) (MAP_OUTR f xs)) /\
+   (MAP_OUTR f (CONS (INL x) xs) = MAP_OUTR f xs)`;;
 
 let extract_record_defns_def = new_definition
   `extract_record_defns (locs,tvs,tn,tds) =
@@ -2806,17 +2801,16 @@ let extract_record_defns_def = new_definition
 
 let strip_record_fields_def = new_definition
   `strip_record_fields (locs,tvs,cn,trs) =
-     (locs,tvs,cn,MAP (\tr. match tr with sum_INL (n,tys) -> (n,ctor_tup
-       tys)
-                            | sum_INR (n,fds) -> (n,ctor_tup (MAP SND
-                              fds))) trs)`;;
+     (locs,tvs,cn,MAP (\tr. match tr with INL (n,tys) -> (n,ctor_tup tys)
+                            | INR (n,fds) -> (n,ctor_tup (MAP SND fds)))
+                              trs)`;;
 
 let ptree_TypeDefinition_def = define_cases
   `(ptree_TypeDefinition (Lf (_,locs)) =
       camlPtreeConversion_fail (locs,(implode
           "Expected a type definition non-terminal"))) /\
    (ptree_TypeDefinition (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nTypeDefinition then
+      if nterm = INL camlPEG_nTypeDefinition then
         match args with
           [typet; nrec; tds] ->
               ignore_bind (expect_tok typet caml_lex_TypeT) (
@@ -2866,16 +2860,16 @@ let build_dlet_def = new_definition
   `build_dlet locs binds =
      MAP (\bind'.
             match bind' with
-              sum_INL (sum_INL (c,fs),x) ->
+              INL (INL (c,fs),x) ->
                 let v = (implode " c") in
                 Dlocal
                   [Dlet locs (ast_Pvar v) x]
                   (MAP (\f. Dlet locs (ast_Pvar f)
                               (build_record_proj c f (ast_Var (Short v))))
                                 fs)
-            | sum_INL (sum_INR p,x) ->
+            | INL (INR p,x) ->
                 Dlet locs p x
-            | sum_INR (f,ps,bd) ->
+            | INR (f,ps,bd) ->
                 Dlet locs (ast_Pvar f) (build_fun_lam bd ps))
          binds`;;
 
@@ -2884,7 +2878,7 @@ let ptree_Semis_def,ptree_Semis_ind = define_guess
       camlPtreeConversion_fail (locs,(implode
           "Expected a semicolons-list non-terminal"))) /\
    (ptree_Semis (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nSemis then
+      if nterm = INL camlPEG_nSemis then
         match args with
           [s] -> expect_tok s caml_lex_SemisT
         | [s; r] ->
@@ -2910,7 +2904,7 @@ let ptree_ValType_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a val-type declaration non-terminal"))) /\
    (ptree_ValType (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nValType then
+      if nterm = INL camlPEG_nValType then
         match args with
           [valt; valn; colont; typ] ->
               ignore_bind (expect_tok valt caml_lex_ValT) (
@@ -2929,7 +2923,7 @@ let ptree_OpenMod_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a module-open non-terminal"))) /\
    (ptree_OpenMod (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nOpenMod then
+      if nterm = INL camlPEG_nOpenMod then
         match args with
           [opent; modpath] ->
               ignore_bind (expect_tok opent caml_lex_OpenT)
@@ -2945,7 +2939,7 @@ let ptree_IncludeMod_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected a module-open non-terminal"))) /\
    (ptree_IncludeMod (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nIncludeMod then
+      if nterm = INL camlPEG_nIncludeMod then
         match args with
           [opent; modpath] ->
               ignore_bind (expect_tok opent caml_lex_IncludeT)
@@ -2965,14 +2959,14 @@ let ptree_ModuleType_def,ptree_ModuleType_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a module-type declaration non-terminal"))) /\
    (ptree_ModuleType (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nModuleType then
+        if nterm = INL camlPEG_nModuleType then
           match args with
             [arg] ->
               camlPtreeConversion_bind (nterm_of arg) (\nt'.
-                if nt' = sum_INL camlPEG_nModTypePath then
+                if nt' = INL camlPEG_nModTypePath then
                     ignore_bind (ptree_ModTypePath arg) (
                     camlPtreeConversion_return one)
-                else if nt' = sum_INL camlPEG_nSigSpec then
+                else if nt' = INL camlPEG_nSigSpec then
                     ignore_bind (ptree_SigSpec arg) (
                     camlPtreeConversion_return one)
                 else camlPtreeConversion_fail (locs,(implode
@@ -2990,7 +2984,7 @@ let ptree_ModuleType_def,ptree_ModuleType_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a signature spec non-terminal"))) /\
    (ptree_SigSpec (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nSigSpec then
+        if nterm = INL camlPEG_nSigSpec then
           match args with
             [sigt; sigits; endt] ->
                 ignore_bind (expect_tok sigt caml_lex_SigT) (
@@ -3009,7 +3003,7 @@ let ptree_ModuleType_def,ptree_ModuleType_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a signature item list non-terminal"))) /\
    (ptree_SigItems (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nSigItems then
+        if nterm = INL camlPEG_nSigItems then
           match args with
             [sigit; semis; sigits] ->
                 ignore_bind (ptree_Semis semis) (camlPtreeConversion_bind
@@ -3036,29 +3030,29 @@ let ptree_ModuleType_def,ptree_ModuleType_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a signature item non-terminal"))) /\
    (ptree_SigItem (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nSigItem then
+        if nterm = INL camlPEG_nSigItem then
           match args with
             [arg] ->
               camlPtreeConversion_bind (nterm_of arg) (\nt'.
-                if nt' = sum_INL camlPEG_nTypeDefinition then
+                if nt' = INL camlPEG_nTypeDefinition then
                     ignore_bind (ptree_TypeDefinition arg) (
                     camlPtreeConversion_return one)
-                else if nt' = sum_INL camlPEG_nExcType then
+                else if nt' = INL camlPEG_nExcType then
                     ignore_bind (ptree_ExcType arg) (
                     camlPtreeConversion_return one)
-                else if nt' = sum_INL camlPEG_nValType then
+                else if nt' = INL camlPEG_nValType then
                     ignore_bind (ptree_ValType arg) (
                     camlPtreeConversion_return one)
-                else if nt' = sum_INL camlPEG_nModTypeAsc then
+                else if nt' = INL camlPEG_nModTypeAsc then
                     ignore_bind (ptree_ModTypeAsc arg) (
                     camlPtreeConversion_return one)
-                else if nt' = sum_INL camlPEG_nModTypeAssign then
+                else if nt' = INL camlPEG_nModTypeAssign then
                     ignore_bind (ptree_ModTypeAssign arg) (
                     camlPtreeConversion_return one)
-                else if nt' = sum_INL camlPEG_nOpenMod then
+                else if nt' = INL camlPEG_nOpenMod then
                     ignore_bind (ptree_OpenMod arg) (
                     camlPtreeConversion_return one)
-                else if nt' = sum_INL camlPEG_nIncludeMod then
+                else if nt' = INL camlPEG_nIncludeMod then
                     ignore_bind (ptree_IncludeMod arg) (
                     camlPtreeConversion_return one)
                 else camlPtreeConversion_fail (locs,(implode
@@ -3071,7 +3065,7 @@ let ptree_ModuleType_def,ptree_ModuleType_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a signature assignment non-terminal"))) /\
    (ptree_ModTypeAssign (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nModTypeAssign then
+        if nterm = INL camlPEG_nModTypeAssign then
           match args with
             [modt; typet; name] ->
                 ignore_bind (expect_tok modt caml_lex_ModuleT) (
@@ -3093,7 +3087,7 @@ let ptree_ModuleType_def,ptree_ModuleType_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a signature ascription non-terminal"))) /\
    (ptree_ModTypeAsc (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nModTypeAsc then
+        if nterm = INL camlPEG_nModTypeAsc then
           match args with
             [modt; typet; modname; apps; colont; typ] ->
               camlPtreeConversion_fail (locs,mlstring_concat [(implode
@@ -3161,12 +3155,12 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a top-level definition non-terminal"))) /\
    (ptree_Definition (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nDefinition then
+        if nterm = INL camlPEG_nDefinition then
           match args with
             [arg] -> ptree_Definition arg
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nDefinition"))
-        else if nterm = sum_INL camlPEG_nCakeMLPragma then
+        else if nterm = INL camlPEG_nCakeMLPragma then
           match args with
             [arg] ->
               camlPtreeConversion_bind (camlPtreeConversion_destLf arg)
@@ -3188,7 +3182,7 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
                         "The CakeML parser failed"))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nCakeMLPragma"))
-        else if nterm = sum_INL camlPEG_nTopLet then
+        else if nterm = INL camlPEG_nTopLet then
           match args with
             [lett; lbs] ->
                 ignore_bind (expect_tok lett caml_lex_LetT)
@@ -3196,7 +3190,7 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
                 camlPtreeConversion_return (build_dlet locs binds)))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nTopLet"))
-        else if nterm = sum_INL camlPEG_nTopLetRec then
+        else if nterm = INL camlPEG_nTopLetRec then
           match args with
             [lett; rect; lbs] ->
                 ignore_bind (expect_tok lett caml_lex_LetT) (
@@ -3207,15 +3201,15 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
                     binds)])))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nTopLetRec"))
-        else if nterm = sum_INL camlPEG_nTypeDefinition then
+        else if nterm = INL camlPEG_nTypeDefinition then
           ptree_TypeDefinition (Nd (nterm,locs) args)
-        else if nterm = sum_INL camlPEG_nExcDefinition then
+        else if nterm = INL camlPEG_nExcDefinition then
           camlPtreeConversion_fmap (\d. [d]) (ptree_ExcDefinition (Nd
               (nterm,locs) args))
-        else if nterm = sum_INL camlPEG_nOpen then
+        else if nterm = INL camlPEG_nOpen then
           camlPtreeConversion_fail (locs,(implode
               "open-declarations are not supported (yet)"))
-        else if nterm = sum_INL camlPEG_nModuleTypeDef then
+        else if nterm = INL camlPEG_nModuleTypeDef then
           match args with
             [modt; typet; name; eqt; typ] ->
                 ignore_bind (expect_tok modt caml_lex_ModuleT) (
@@ -3226,7 +3220,7 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
                 camlPtreeConversion_return [])))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nModuleTypeDef"))
-        else if nterm = sum_INL camlPEG_nModuleDef then
+        else if nterm = INL camlPEG_nModuleDef then
           match args with
             [modt; modid; eq; mexpr] ->
                 ignore_bind (expect_tok modt caml_lex_ModuleT) (
@@ -3234,10 +3228,10 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
                     (camlPtreeConversion_bind (ptree_ModuleName modid) (\nm.
                     camlPtreeConversion_bind (ptree_ModExpr mexpr) (\mx.
                 match mx with
-                  sum_INL name ->
+                  INL name ->
                     camlPtreeConversion_fail (locs,(implode
                         "Structure assignment is not supported (yet?)"))
-                | sum_INR decs ->
+                | INR decs ->
                     camlPtreeConversion_return [Dmod nm decs]))))
           | [modt; modid; colon; modty; eq; mexpr] ->
                 ignore_bind (expect_tok modt caml_lex_ModuleT) (
@@ -3247,10 +3241,10 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
                     (camlPtreeConversion_bind (ptree_ModuleName modid) (\nm.
                     camlPtreeConversion_bind (ptree_ModExpr mexpr) (\mx.
                 match mx with
-                  sum_INL name ->
+                  INL name ->
                     camlPtreeConversion_fail (locs,(implode
                         "Structure assignment is not supported (yet?)"))
-                | sum_INR decs ->
+                | INR decs ->
                     camlPtreeConversion_return [Dmod nm decs]))))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nModuleDef"))
@@ -3260,19 +3254,18 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a module expression non-terminal"))) /\
    (ptree_ModExpr (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nModExpr then
+        if nterm = INL camlPEG_nModExpr then
           match args with
-            [path] -> camlPtreeConversion_fmap sum_INL (ptree_ModulePath
-                path)
+            [path] -> camlPtreeConversion_fmap INL (ptree_ModulePath path)
           | [struct; endt] ->
                 ignore_bind (expect_tok struct caml_lex_StructT) (
                 ignore_bind (expect_tok endt caml_lex_EndT) (
-                camlPtreeConversion_return (sum_INR [])))
+                camlPtreeConversion_return (INR [])))
           | [struct; its; endt] ->
                 ignore_bind (expect_tok struct caml_lex_StructT) (
                 ignore_bind (expect_tok endt caml_lex_EndT)
                     (camlPtreeConversion_bind (ptree_ModuleItems its) (\is.
-                camlPtreeConversion_return (sum_INR is))))
+                camlPtreeConversion_return (INR is))))
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nModExpr"))
         else camlPtreeConversion_fail (locs,(implode
@@ -3281,7 +3274,7 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a module item list non-terminal"))) /\
    (ptree_ModuleItems (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nModuleItems then
+        if nterm = INL camlPEG_nModuleItems then
           match args with
             [eord] -> ptree_ExprOrDefn eord
           | [eord; mit] ->
@@ -3304,7 +3297,7 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
         camlPtreeConversion_fail (locs,(implode
             "Expected a module item non-terminal"))) /\
    (ptree_ModuleItem (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nModuleItem then
+        if nterm = INL camlPEG_nModuleItem then
           match args with
             [eord] -> ptree_ExprOrDefn eord
           | [eord; mit] ->
@@ -3319,7 +3312,7 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
         camlPtreeConversion_fail (locs,(implode (APPEND
             "Expected a top-level expression/definition non-ter" "minal")))) /\
    (ptree_ExprOrDefn (Nd (nterm,locs) args) =
-        if nterm = sum_INL camlPEG_nExprItems then
+        if nterm = INL camlPEG_nExprItems then
           match args with
             [expr] -> ptree_ExprDec locs expr
           | [semis; expr] ->
@@ -3327,13 +3320,13 @@ let ptree_Definition_def,ptree_Definition_ind = define_guess
                 ptree_ExprDec locs expr)
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nExprItems"))
-        else if nterm = sum_INL camlPEG_nExprItem then
+        else if nterm = INL camlPEG_nExprItem then
           match args with [semis; expr] ->
                 ignore_bind (ptree_Semis semis) (
                 ptree_ExprDec locs expr)
           | _ -> camlPtreeConversion_fail (locs,(implode
               "Impossible: nExprItem"))
-        else if nterm = sum_INL camlPEG_nDefItem then
+        else if nterm = INL camlPEG_nDefItem then
           match args with
             [defn] -> ptree_Definition defn
           | [semis; defn] ->
@@ -3350,7 +3343,7 @@ let ptree_Start_def = define_cases
       camlPtreeConversion_fail (locs,(implode
           "Expected the start non-terminal"))) /\
    (ptree_Start (Nd (nterm,locs) args) =
-      if nterm = sum_INL camlPEG_nStart then
+      if nterm = INL camlPEG_nStart then
         match args with
           [] -> camlPtreeConversion_return []
         | [modits] -> ptree_ModuleItems modits
@@ -3363,7 +3356,7 @@ let SmartMat_PMATCH = prove
  (`!mvar rows.
      SmartMat mvar rows =
        match rows with
-         [sum_INR ast_Pany,y] -> y
+         [INR ast_Pany,y] -> y
        | _ -> ast_Mat (ast_Var (Short mvar)) (MAP (build_match_row mvar)
          rows)`,
   CHEAT_TAC);;
@@ -3373,11 +3366,11 @@ let ptree_Pattern_PMATCH = prove
      camlPtreeConversion_ptree_Pattern p =
        camlPtreeConversion_bind (ptree_PPattern p) (\pp.
          match pp with
-           Pp_record id fs -> camlPtreeConversion_return [sum_INL (id,fs)]
+           Pp_record id fs -> camlPtreeConversion_return [INL (id,fs)]
          |
            // record
            _ -> APPEND (camlPtreeConversion_bind (ppat_to_pat pp) (\ps.
-             camlPtreeConversion_return (MAP sum_INR ps)))
+             camlPtreeConversion_return (MAP INR ps)))
            (camlPtreeConversion_fail (unknown_loc,(implode
              "Record patterns may only appear at the top level"))))`,
   CHEAT_TAC);;

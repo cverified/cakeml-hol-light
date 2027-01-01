@@ -505,29 +505,25 @@ let pancake_peg_def = new_definition
 (** Compute pancake parser domain lookup function. *)
 (* HOL4 panPEGScript.sml:413-418: HOL4 computes this statement *)
 let FDOM_pancake_peg = prove
- (`FDOM (peg_rules pancake_peg) = sum_INL SharedStore32NT INSERT sum_INL
-  SharedStore16NT INSERT sum_INL SharedStoreByteNT INSERT sum_INL
-  SharedStoreNT INSERT sum_INL SharedLoad32NT INSERT sum_INL SharedLoad16NT
-  INSERT sum_INL SharedLoadByteNT INSERT sum_INL SharedLoadNT INSERT sum_INL
-  MulOpsNT INSERT sum_INL AddOpsNT INSERT sum_INL ShiftOpsNT INSERT sum_INL
-  CmpOpsNT INSERT sum_INL EqOpsNT INSERT sum_INL ShapeCombNT INSERT sum_INL
-  ShapeNT INSERT sum_INL ShapedIdentNT INSERT sum_INL NmdFieldNT INSERT
-  sum_INL NmdFieldListNT INSERT sum_INL NmdStructNT INSERT sum_INL
-  RawStructNT INSERT sum_INL EBaseNT INSERT sum_INL EFieldNT INSERT sum_INL
-  ENotNT INSERT sum_INL EMulNT INSERT sum_INL EAddNT INSERT sum_INL EShiftNT
-  INSERT sum_INL EAndNT INSERT sum_INL EXorNT INSERT sum_INL EOrNT INSERT
-  sum_INL ELoad32NT INSERT sum_INL ELoadByteNT INSERT sum_INL ELoadNT INSERT
-  sum_INL ECmpNT INSERT sum_INL EEqNT INSERT sum_INL EBoolAndNT INSERT
-  sum_INL ExpNT INSERT sum_INL ArgListNT INSERT sum_INL ReturnNT INSERT
-  sum_INL RetCallNT INSERT sum_INL ThrowNT INSERT sum_INL ExtCallNT INSERT
-  sum_INL HandleNT INSERT sum_INL RetNT INSERT sum_INL CallNT INSERT sum_INL
-  WhileNT INSERT sum_INL IfNT INSERT sum_INL Store32NT INSERT sum_INL
-  StoreByteNT INSERT sum_INL StoreNT INSERT sum_INL AssignNT INSERT sum_INL
-  ExnDecNT INSERT sum_INL GlobalDecNT INSERT sum_INL DecNT INSERT sum_INL
-  DecCallNT INSERT sum_INL StmtNT INSERT sum_INL BlockNT INSERT sum_INL
-  ProgNT INSERT sum_INL ParamListNT INSERT sum_INL FunNT INSERT sum_INL
-  FieldNameListNT INSERT sum_INL StructNameNT INSERT sum_INL TopDecListNT
-  INSERT EMPTY`,
+ (`FDOM (peg_rules pancake_peg) = INL SharedStore32NT INSERT INL
+  SharedStore16NT INSERT INL SharedStoreByteNT INSERT INL SharedStoreNT
+  INSERT INL SharedLoad32NT INSERT INL SharedLoad16NT INSERT INL
+  SharedLoadByteNT INSERT INL SharedLoadNT INSERT INL MulOpsNT INSERT INL
+  AddOpsNT INSERT INL ShiftOpsNT INSERT INL CmpOpsNT INSERT INL EqOpsNT
+  INSERT INL ShapeCombNT INSERT INL ShapeNT INSERT INL ShapedIdentNT INSERT
+  INL NmdFieldNT INSERT INL NmdFieldListNT INSERT INL NmdStructNT INSERT INL
+  RawStructNT INSERT INL EBaseNT INSERT INL EFieldNT INSERT INL ENotNT INSERT
+  INL EMulNT INSERT INL EAddNT INSERT INL EShiftNT INSERT INL EAndNT INSERT
+  INL EXorNT INSERT INL EOrNT INSERT INL ELoad32NT INSERT INL ELoadByteNT
+  INSERT INL ELoadNT INSERT INL ECmpNT INSERT INL EEqNT INSERT INL EBoolAndNT
+  INSERT INL ExpNT INSERT INL ArgListNT INSERT INL ReturnNT INSERT INL
+  RetCallNT INSERT INL ThrowNT INSERT INL ExtCallNT INSERT INL HandleNT
+  INSERT INL RetNT INSERT INL CallNT INSERT INL WhileNT INSERT INL IfNT
+  INSERT INL Store32NT INSERT INL StoreByteNT INSERT INL StoreNT INSERT INL
+  AssignNT INSERT INL ExnDecNT INSERT INL GlobalDecNT INSERT INL DecNT INSERT
+  INL DecCallNT INSERT INL StmtNT INSERT INL BlockNT INSERT INL ProgNT INSERT
+  INL ParamListNT INSERT INL FunNT INSERT INL FieldNameListNT INSERT INL
+  StructNameNT INSERT INL TopDecListNT INSERT EMPTY`,
   CHEAT_TAC);;
 
 
@@ -552,7 +548,7 @@ let FDOM_pancake_peg = prove
 (* HOL4 panPEGScript.sml:468-473: HOL4 computes this statement *)
 (* [compute] *)
 let pancake_exec_thm = prove
- (`peg_exec pancake_peg (peg_nt (sum_INL TopDecListNT)
+ (`peg_exec pancake_peg (peg_nt (INL TopDecListNT)
   (nfn:((panLexer_token,pancakeNT,locs)parsetree)
   list->((panLexer_token,pancakeNT,locs)parsetree) list))
   (i:(panLexer_token#locs) list)
@@ -569,243 +565,240 @@ let pancake_exec_thm = prove
   panPEG_seql [mknt StructNameNT; mknt TopDecListNT] (mksubtree
   TopDecListNT); panPEG_seql [keep_annot; mknt TopDecListNT] (mksubtree
   TopDecListNT)]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL StructNameNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (peg_nt (INL StructNameNT) nfn) i r eo errs k fk = peg_exec
   pancake_peg (panPEG_seql [consume_kw NamedK; keep_ident; consume_tok
   panLexer_LCurT; mknt FieldNameListNT; consume_tok panLexer_RCurT]
   (mksubtree StructNameNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL FieldNameListNT) nfn) i r eo errs k fk =
-  peg_exec pancake_peg (panPEG_seql [mknt ShapedIdentNT; peg_rpt (panPEG_seql
+  pancake_peg (peg_nt (INL FieldNameListNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (panPEG_seql [mknt ShapedIdentNT; peg_rpt (panPEG_seql
   [consume_tok panLexer_CommaT; mknt ShapedIdentNT] I) FLAT] (mksubtree
   FieldNameListNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL FunNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (peg_nt (INL FunNT) nfn) i r eo errs k fk = peg_exec
   pancake_peg (panPEG_seql [try_default (keep_kw InlineK) panLexer_NoinlineT;
   try_default (keep_kw ExportK) panLexer_StaticT; consume_kw FunK; mknt
   ShapedIdentNT; consume_tok panLexer_LParT; panPEG_choicel [mknt
   ParamListNT; peg_empty (mksubtree ParamListNT [])]; consume_tok
   panLexer_RParT; consume_tok panLexer_LCurT; try_ProgNT] (mksubtree FunNT))
-  i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt
-  (sum_INL ProgNT) nfn) i r eo errs k fk = peg_exec pancake_peg
-  (panPEG_choicel [panPEG_seql [mknt BlockNT; mknt ProgNT] (mksubtree
-  ProgNT); panPEG_seql [mknt DecCallNT; try_ProgNT] (mksubtree DecCallNT);
-  panPEG_seql [mknt DecNT; try_ProgNT] (mksubtree DecNT); panPEG_seql
-  [keep_annot; mknt ProgNT] (mksubtree ProgNT); panPEG_seql [mknt StmtNT;
-  consume_tok panLexer_SemiT; mknt ProgNT] (mksubtree ProgNT); consume_tok
-  panLexer_RCurT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL BlockNT) nfn) i r eo errs k fk = peg_exec
-  pancake_peg (panPEG_choicel [mknt HandleNT; mknt IfNT; mknt WhileNT]) i r
-  eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  StmtNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel
-  [keep_kw SkipK; mknt CallNT; mknt AssignNT; mknt StoreNT; mknt StoreByteNT;
-  mknt Store32NT; mknt SharedLoadByteNT; mknt SharedLoad16NT; mknt
-  SharedLoad32NT; mknt SharedLoadNT; mknt SharedStoreByteNT; mknt
-  SharedStore16NT; mknt SharedStore32NT; mknt SharedStoreNT; keep_kw BrK;
-  keep_kw ContK; mknt ExtCallNT; mknt ThrowNT; mknt RetCallNT; mknt ReturnNT;
-  keep_kw TicK; panPEG_seql [consume_tok panLexer_LCurT; try_ProgNT] I]) i r
-  eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  ExpNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [mknt
-  EBoolAndNT; peg_rpt (panPEG_seql [consume_tok panLexer_BoolOrT; mknt
-  EBoolAndNT] I) FLAT] (mksubtree ExpNT)) i r eo errs (pegexec_appf1 nfn k)
-  fk /\ peg_exec pancake_peg (peg_nt (sum_INL DecNT) nfn) i r eo errs k fk =
-  peg_exec pancake_peg (panPEG_seql [consume_kw VarK; mknt ShapedIdentNT;
-  consume_tok panLexer_AssignT; mknt ExpNT; consume_tok panLexer_SemiT]
-  (mksubtree DecNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL GlobalDecNT) nfn) i r eo errs k fk = peg_exec
-  pancake_peg (panPEG_seql [consume_kw VarK; mknt ShapedIdentNT; consume_tok
-  panLexer_AssignT; mknt ExpNT; consume_tok panLexer_SemiT] (mksubtree
-  GlobalDecNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
-  (peg_nt (sum_INL AssignNT) nfn) i r eo errs k fk = peg_exec pancake_peg
-  (panPEG_seql [keep_ident; consume_tok panLexer_AssignT; mknt ExpNT]
-  (mksubtree AssignNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL StoreNT) nfn) i r eo errs k fk = peg_exec
-  pancake_peg (panPEG_seql [consume_kw StK; mknt ExpNT; consume_tok
-  panLexer_CommaT; mknt ExpNT] (mksubtree StoreNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
+  i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
+  ProgNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel
+  [panPEG_seql [mknt BlockNT; mknt ProgNT] (mksubtree ProgNT); panPEG_seql
+  [mknt DecCallNT; try_ProgNT] (mksubtree DecCallNT); panPEG_seql [mknt
+  DecNT; try_ProgNT] (mksubtree DecNT); panPEG_seql [keep_annot; mknt ProgNT]
+  (mksubtree ProgNT); panPEG_seql [mknt StmtNT; consume_tok panLexer_SemiT;
+  mknt ProgNT] (mksubtree ProgNT); consume_tok panLexer_RCurT]) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL BlockNT) nfn)
+  i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel [mknt HandleNT;
+  mknt IfNT; mknt WhileNT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  pancake_peg (peg_nt (INL StmtNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (panPEG_choicel [keep_kw SkipK; mknt CallNT; mknt AssignNT;
+  mknt StoreNT; mknt StoreByteNT; mknt Store32NT; mknt SharedLoadByteNT; mknt
+  SharedLoad16NT; mknt SharedLoad32NT; mknt SharedLoadNT; mknt
+  SharedStoreByteNT; mknt SharedStore16NT; mknt SharedStore32NT; mknt
+  SharedStoreNT; keep_kw BrK; keep_kw ContK; mknt ExtCallNT; mknt ThrowNT;
+  mknt RetCallNT; mknt ReturnNT; keep_kw TicK; panPEG_seql [consume_tok
+  panLexer_LCurT; try_ProgNT] I]) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec pancake_peg (peg_nt (INL ExpNT) nfn) i r eo errs k fk =
+  peg_exec pancake_peg (panPEG_seql [mknt EBoolAndNT; peg_rpt (panPEG_seql
+  [consume_tok panLexer_BoolOrT; mknt EBoolAndNT] I) FLAT] (mksubtree ExpNT))
+  i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
+  DecNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
+  [consume_kw VarK; mknt ShapedIdentNT; consume_tok panLexer_AssignT; mknt
+  ExpNT; consume_tok panLexer_SemiT] (mksubtree DecNT)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL GlobalDecNT)
+  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [consume_kw VarK;
+  mknt ShapedIdentNT; consume_tok panLexer_AssignT; mknt ExpNT; consume_tok
+  panLexer_SemiT] (mksubtree GlobalDecNT)) i r eo errs (pegexec_appf1 nfn k)
+  fk /\ peg_exec pancake_peg (peg_nt (INL AssignNT) nfn) i r eo errs k fk =
+  peg_exec pancake_peg (panPEG_seql [keep_ident; consume_tok
+  panLexer_AssignT; mknt ExpNT] (mksubtree AssignNT)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL StoreNT) nfn)
+  i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [consume_kw StK; mknt
+  ExpNT; consume_tok panLexer_CommaT; mknt ExpNT] (mksubtree StoreNT)) i r eo
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
   StoreByteNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
   [consume_kw St8K; mknt ExpNT; consume_tok panLexer_CommaT; mknt ExpNT]
   (mksubtree StoreByteNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL Store32NT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (peg_nt (INL Store32NT) nfn) i r eo errs k fk = peg_exec
   pancake_peg (panPEG_seql [consume_kw St32K; mknt ExpNT; consume_tok
   panLexer_CommaT; mknt ExpNT] (mksubtree Store32NT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL IfNT)
-  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [consume_kw IfK;
-  mknt ExpNT; consume_tok panLexer_LCurT; try_ProgNT; try_default
-  (panPEG_seql [consume_kw ElseK; consume_tok panLexer_LCurT; try_ProgNT] I)
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL IfNT) nfn) i
+  r eo errs k fk = peg_exec pancake_peg (panPEG_seql [consume_kw IfK; mknt
+  ExpNT; consume_tok panLexer_LCurT; try_ProgNT; try_default (panPEG_seql
+  [consume_kw ElseK; consume_tok panLexer_LCurT; try_ProgNT] I)
   (panLexer_KeywordT SkipK)] (mksubtree IfNT)) i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL WhileNT) nfn) i r eo errs k
-  fk = peg_exec pancake_peg (panPEG_seql [consume_kw WhileK; mknt ExpNT;
+  k) fk /\ peg_exec pancake_peg (peg_nt (INL WhileNT) nfn) i r eo errs k fk =
+  peg_exec pancake_peg (panPEG_seql [consume_kw WhileK; mknt ExpNT;
   consume_tok panLexer_LCurT; try_ProgNT] (mksubtree WhileNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL CallNT)
-  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [try_default
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL CallNT) nfn)
+  i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [try_default
   (panPEG_choicel [keep_kw RetK; mknt RetNT]) panLexer_NotT; keep_ident;
   consume_tok panLexer_LParT; try_default (mknt ArgListNT) panLexer_NotT;
   consume_tok panLexer_RParT] (mksubtree CallNT)) i r eo errs (pegexec_appf1
-  nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL RetNT) nfn) i r eo errs
-  k fk = peg_exec pancake_peg (panPEG_seql [keep_ident; consume_tok
+  nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL RetNT) nfn) i r eo errs k fk
+  = peg_exec pancake_peg (panPEG_seql [keep_ident; consume_tok
   panLexer_AssignT] (mksubtree RetNT)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec pancake_peg (peg_nt (sum_INL HandleNT) nfn) i r eo errs k fk =
+  /\ peg_exec pancake_peg (peg_nt (INL HandleNT) nfn) i r eo errs k fk =
   peg_exec pancake_peg (panPEG_seql [consume_kw TryK; try_default (mknt
   RetNT) panLexer_NotT; keep_ident; consume_tok panLexer_LParT; try_default
   (mknt ArgListNT) panLexer_NotT; consume_tok panLexer_RParT; consume_kw
   CatchK; keep_ident; consume_tok panLexer_ArrowT; keep_ident; consume_tok
   panLexer_LCurT; try_ProgNT] (mksubtree HandleNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  ExtCallNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
-  [keep_ffi_ident; consume_tok panLexer_LParT; mknt ExpNT; consume_tok
-  panLexer_CommaT; mknt ExpNT; consume_tok panLexer_CommaT; mknt ExpNT;
-  consume_tok panLexer_CommaT; mknt ExpNT; consume_tok panLexer_RParT]
-  (mksubtree ExtCallNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL ThrowNT) nfn) i r eo errs k fk = peg_exec
-  pancake_peg (panPEG_seql [consume_kw ThrowK; keep_ident; mknt ExpNT]
-  (mksubtree ThrowNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL ReturnNT) nfn) i r eo errs k fk = peg_exec
-  pancake_peg (panPEG_seql [consume_kw RetK; mknt ExpNT] (mksubtree
-  ReturnNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
-  (peg_nt (sum_INL DecCallNT) nfn) i r eo errs k fk = peg_exec pancake_peg
-  (panPEG_seql [consume_kw VarK; mknt ShapedIdentNT; consume_tok
-  panLexer_AssignT; keep_ident; consume_tok panLexer_LParT; panPEG_try (mknt
-  ArgListNT); consume_tok panLexer_RParT; consume_tok panLexer_SemiT]
-  (mksubtree DecCallNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL RetCallNT) nfn) i r eo errs k fk = peg_exec
-  pancake_peg (panPEG_seql [consume_kw RetK; keep_ident; consume_tok
-  panLexer_LParT; panPEG_try (mknt ArgListNT); consume_tok panLexer_RParT]
-  (mksubtree RetCallNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL ArgListNT) nfn) i r eo errs k fk = peg_exec
-  pancake_peg (panPEG_seql [mknt ExpNT; peg_rpt (panPEG_seql [consume_tok
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL ExtCallNT)
+  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [keep_ffi_ident;
+  consume_tok panLexer_LParT; mknt ExpNT; consume_tok panLexer_CommaT; mknt
+  ExpNT; consume_tok panLexer_CommaT; mknt ExpNT; consume_tok
+  panLexer_CommaT; mknt ExpNT; consume_tok panLexer_RParT] (mksubtree
+  ExtCallNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
+  (peg_nt (INL ThrowNT) nfn) i r eo errs k fk = peg_exec pancake_peg
+  (panPEG_seql [consume_kw ThrowK; keep_ident; mknt ExpNT] (mksubtree
+  ThrowNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
+  (peg_nt (INL ReturnNT) nfn) i r eo errs k fk = peg_exec pancake_peg
+  (panPEG_seql [consume_kw RetK; mknt ExpNT] (mksubtree ReturnNT)) i r eo
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
+  DecCallNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
+  [consume_kw VarK; mknt ShapedIdentNT; consume_tok panLexer_AssignT;
+  keep_ident; consume_tok panLexer_LParT; panPEG_try (mknt ArgListNT);
+  consume_tok panLexer_RParT; consume_tok panLexer_SemiT] (mksubtree
+  DecCallNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
+  (peg_nt (INL RetCallNT) nfn) i r eo errs k fk = peg_exec pancake_peg
+  (panPEG_seql [consume_kw RetK; keep_ident; consume_tok panLexer_LParT;
+  panPEG_try (mknt ArgListNT); consume_tok panLexer_RParT] (mksubtree
+  RetCallNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
+  (peg_nt (INL ArgListNT) nfn) i r eo errs k fk = peg_exec pancake_peg
+  (panPEG_seql [mknt ExpNT; peg_rpt (panPEG_seql [consume_tok
   panLexer_CommaT; mknt ExpNT] I) FLAT] (mksubtree ArgListNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  ParamListNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
-  [mknt ShapedIdentNT; peg_rpt (panPEG_seql [consume_tok panLexer_CommaT;
-  mknt ShapedIdentNT] I) FLAT] (mksubtree ParamListNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  EBoolAndNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [mknt
-  EEqNT; peg_rpt (panPEG_seql [consume_tok panLexer_BoolAndT; mknt EEqNT] I)
-  FLAT] (mksubtree EBoolAndNT)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec pancake_peg (peg_nt (sum_INL EEqNT) nfn) i r eo errs k fk =
-  peg_exec pancake_peg (panPEG_seql [mknt ECmpNT; panPEG_try (panPEG_seql
-  [mknt EqOpsNT; mknt ECmpNT] I)] (mksubtree EEqNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL ECmpNT)
-  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [mknt ELoadNT;
-  panPEG_try (panPEG_seql [mknt CmpOpsNT; mknt ELoadNT] I)] (mksubtree
-  ECmpNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
-  (peg_nt (sum_INL ELoadNT) nfn) i r eo errs k fk = peg_exec pancake_peg
-  (panPEG_choicel [panPEG_seql [consume_kw LdsK; mknt ShapeNT; mknt
-  ELoadByteNT] (mksubtree ELoadNT); mknt ELoadByteNT]) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  ELoadByteNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel
-  [panPEG_seql [consume_kw Ld8K; mknt ELoad32NT] (mksubtree ELoadByteNT);
-  mknt ELoad32NT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL ELoad32NT) nfn) i r eo errs k fk = peg_exec
-  pancake_peg (panPEG_choicel [panPEG_seql [consume_kw Ld32K; mknt EOrNT]
-  (mksubtree ELoad32NT); mknt EOrNT]) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec pancake_peg (peg_nt (sum_INL EXorNT) nfn) i r eo errs k fk =
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL ParamListNT)
+  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [mknt
+  ShapedIdentNT; peg_rpt (panPEG_seql [consume_tok panLexer_CommaT; mknt
+  ShapedIdentNT] I) FLAT] (mksubtree ParamListNT)) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL EBoolAndNT) nfn) i r eo errs
+  k fk = peg_exec pancake_peg (panPEG_seql [mknt EEqNT; peg_rpt (panPEG_seql
+  [consume_tok panLexer_BoolAndT; mknt EEqNT] I) FLAT] (mksubtree
+  EBoolAndNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
+  (peg_nt (INL EEqNT) nfn) i r eo errs k fk = peg_exec pancake_peg
+  (panPEG_seql [mknt ECmpNT; panPEG_try (panPEG_seql [mknt EqOpsNT; mknt
+  ECmpNT] I)] (mksubtree EEqNT)) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec pancake_peg (peg_nt (INL ECmpNT) nfn) i r eo errs k fk =
+  peg_exec pancake_peg (panPEG_seql [mknt ELoadNT; panPEG_try (panPEG_seql
+  [mknt CmpOpsNT; mknt ELoadNT] I)] (mksubtree ECmpNT)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL ELoadNT) nfn)
+  i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel [panPEG_seql
+  [consume_kw LdsK; mknt ShapeNT; mknt ELoadByteNT] (mksubtree ELoadNT); mknt
+  ELoadByteNT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
+  (peg_nt (INL ELoadByteNT) nfn) i r eo errs k fk = peg_exec pancake_peg
+  (panPEG_choicel [panPEG_seql [consume_kw Ld8K; mknt ELoad32NT] (mksubtree
+  ELoadByteNT); mknt ELoad32NT]) i r eo errs (pegexec_appf1 nfn k) fk
+  /\ peg_exec pancake_peg (peg_nt (INL ELoad32NT) nfn) i r eo errs k fk =
+  peg_exec pancake_peg (panPEG_choicel [panPEG_seql [consume_kw Ld32K; mknt
+  EOrNT] (mksubtree ELoad32NT); mknt EOrNT]) i r eo errs (pegexec_appf1 nfn
+  k) fk /\ peg_exec pancake_peg (peg_nt (INL EXorNT) nfn) i r eo errs k fk =
   peg_exec pancake_peg (panPEG_seql [mknt EAndNT; peg_rpt (panPEG_seql
   [keep_tok panLexer_XorT; mknt EAndNT] I) FLAT] (mksubtree EXorNT)) i r eo
-  errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  EOrNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [mknt
-  EXorNT; peg_rpt (panPEG_seql [keep_tok panLexer_OrT; mknt EXorNT] I) FLAT]
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL EOrNT)
+  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [mknt EXorNT;
+  peg_rpt (panPEG_seql [keep_tok panLexer_OrT; mknt EXorNT] I) FLAT]
   (mksubtree EOrNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL EAndNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (peg_nt (INL EAndNT) nfn) i r eo errs k fk = peg_exec
   pancake_peg (panPEG_seql [mknt EShiftNT; peg_rpt (panPEG_seql [keep_tok
   panLexer_AndT; mknt EShiftNT] I) FLAT] (mksubtree EAndNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL EShiftNT)
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL EShiftNT)
   nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [mknt EAddNT;
   peg_rpt (panPEG_seql [mknt ShiftOpsNT; mknt EAddNT] I) FLAT] (mksubtree
   EShiftNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg
-  (peg_nt (sum_INL EAddNT) nfn) i r eo errs k fk = peg_exec pancake_peg
+  (peg_nt (INL EAddNT) nfn) i r eo errs k fk = peg_exec pancake_peg
   (panPEG_seql [mknt EMulNT; peg_rpt (panPEG_seql [mknt AddOpsNT; mknt
   EMulNT] I) FLAT] (mksubtree EAddNT)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec pancake_peg (peg_nt (sum_INL EMulNT) nfn) i r eo errs k fk =
+  /\ peg_exec pancake_peg (peg_nt (INL EMulNT) nfn) i r eo errs k fk =
   peg_exec pancake_peg (panPEG_seql [mknt ENotNT; peg_rpt (panPEG_seql [mknt
   MulOpsNT; mknt ENotNT] I) FLAT] (mksubtree EMulNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL ENotNT)
-  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [panPEG_try
-  (keep_tok panLexer_NotT); mknt EFieldNT] (mksubtree ENotNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL EFieldNT)
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL ENotNT) nfn)
+  i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [panPEG_try (keep_tok
+  panLexer_NotT); mknt EFieldNT] (mksubtree ENotNT)) i r eo errs
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL EFieldNT)
   nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [mknt EBaseNT;
   peg_rpt (panPEG_seql [consume_tok panLexer_DotT; panPEG_choicel [keep_nat;
   keep_ident]] I) FLAT] (mksubtree EFieldNT)) i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL EBaseNT) nfn) i r eo errs k
-  fk = peg_exec pancake_peg (panPEG_choicel [panPEG_seql [consume_tok
+  k) fk /\ peg_exec pancake_peg (peg_nt (INL EBaseNT) nfn) i r eo errs k fk =
+  peg_exec pancake_peg (panPEG_choicel [panPEG_seql [consume_tok
   panLexer_LParT; mknt ExpNT; consume_tok panLexer_RParT] I; keep_kw TrueK;
   keep_kw FalseK; mknt RawStructNT; mknt NmdStructNT; keep_kw BaseK; keep_kw
   BiwK; keep_kw TopK; keep_int; keep_ident]) i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL RawStructNT) nfn) i r eo
-  errs k fk = peg_exec pancake_peg (panPEG_seql [consume_tok panLexer_LessT;
-  mknt ArgListNT; consume_tok panLexer_GreaterT] (mksubtree RawStructNT)) i r
-  eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
+  k) fk /\ peg_exec pancake_peg (peg_nt (INL RawStructNT) nfn) i r eo errs k
+  fk = peg_exec pancake_peg (panPEG_seql [consume_tok panLexer_LessT; mknt
+  ArgListNT; consume_tok panLexer_GreaterT] (mksubtree RawStructNT)) i r eo
+  errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
   NmdStructNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
   [keep_ident; consume_tok panLexer_LessT; mknt NmdFieldListNT; consume_tok
   panLexer_GreaterT] (mksubtree NmdStructNT)) i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL NmdFieldListNT) nfn) i r eo
-  errs k fk = peg_exec pancake_peg (panPEG_seql [mknt NmdFieldNT; peg_rpt
+  k) fk /\ peg_exec pancake_peg (peg_nt (INL NmdFieldListNT) nfn) i r eo errs
+  k fk = peg_exec pancake_peg (panPEG_seql [mknt NmdFieldNT; peg_rpt
   (panPEG_seql [consume_tok panLexer_CommaT; mknt NmdFieldNT] I) FLAT]
   (mksubtree NmdFieldListNT)) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec pancake_peg (peg_nt (sum_INL NmdFieldNT) nfn) i r eo errs k fk
-  = peg_exec pancake_peg (panPEG_seql [keep_ident; consume_tok
+  /\ peg_exec pancake_peg (peg_nt (INL NmdFieldNT) nfn) i r eo errs k fk =
+  peg_exec pancake_peg (panPEG_seql [keep_ident; consume_tok
   panLexer_AssignT; mknt ExpNT] (mksubtree NmdFieldNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
   ShapedIdentNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel
   [panPEG_seql [mknt ShapeNT; keep_ident] I; panPEG_seql [peg_empty (mkleaf
   (panLexer_DefaultShT,unknown_loc)); keep_ident] I]) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL ShapeNT)
-  nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel [keep_int;
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL ShapeNT) nfn)
+  i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel [keep_int;
   panPEG_seql [consume_tok panLexer_LCurT; mknt ShapeCombNT; consume_tok
   panLexer_RCurT] I; keep_ident]) i r eo errs (pegexec_appf1 nfn k) fk
-  /\ peg_exec pancake_peg (peg_nt (sum_INL ShapeCombNT) nfn) i r eo errs k fk
-  = peg_exec pancake_peg (panPEG_seql [mknt ShapeNT; peg_rpt (peg_seq
+  /\ peg_exec pancake_peg (peg_nt (INL ShapeCombNT) nfn) i r eo errs k fk =
+  peg_exec pancake_peg (panPEG_seql [mknt ShapeNT; peg_rpt (peg_seq
   (consume_tok panLexer_CommaT) (mknt ShapeNT)
   (\(c_x:((panLexer_token,pancakeNT,locs)parsetree) list)
   (c_y:((panLexer_token,pancakeNT,locs)parsetree) list). K c_y c_x)) FLAT]
   (mksubtree ShapeCombNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL EqOpsNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (peg_nt (INL EqOpsNT) nfn) i r eo errs k fk = peg_exec
   pancake_peg (panPEG_choicel [keep_tok panLexer_EqT; keep_tok
   panLexer_NeqT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL CmpOpsNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (peg_nt (INL CmpOpsNT) nfn) i r eo errs k fk = peg_exec
   pancake_peg (panPEG_choicel [keep_tok panLexer_LessT; keep_tok
   panLexer_GeqT; keep_tok panLexer_GreaterT; keep_tok panLexer_LeqT; keep_tok
   panLexer_LowerT; keep_tok panLexer_HigherT; keep_tok panLexer_HigheqT;
   keep_tok panLexer_LoweqT]) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
-  pancake_peg (peg_nt (sum_INL ShiftOpsNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (peg_nt (INL ShiftOpsNT) nfn) i r eo errs k fk = peg_exec
   pancake_peg (panPEG_choicel [keep_tok panLexer_LslT; keep_tok
   panLexer_LsrT; keep_tok panLexer_AsrT; keep_tok panLexer_RorT]) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL AddOpsNT)
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL AddOpsNT)
   nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_choicel [keep_tok
   panLexer_PlusT; keep_tok panLexer_MinusT]) i r eo errs (pegexec_appf1 nfn
-  k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL MulOpsNT) nfn) i r eo errs k
-  fk = peg_exec pancake_peg (keep_tok panLexer_StarT) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  SharedLoadNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
-  [consume_tok panLexer_NotT; consume_kw LdwK; keep_ident; consume_tok
-  panLexer_CommaT; mknt ExpNT] (mksubtree SharedLoadNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  SharedLoadByteNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
-  [consume_tok panLexer_NotT; consume_kw Ld8K; keep_ident; consume_tok
-  panLexer_CommaT; mknt ExpNT] (mksubtree SharedLoadByteNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  SharedLoad16NT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
-  [consume_tok panLexer_NotT; consume_kw Ld16K; keep_ident; consume_tok
-  panLexer_CommaT; mknt ExpNT] (mksubtree SharedLoad16NT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  SharedLoad32NT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
-  [consume_tok panLexer_NotT; consume_kw Ld32K; keep_ident; consume_tok
-  panLexer_CommaT; mknt ExpNT] (mksubtree SharedLoad32NT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
-  SharedStoreNT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
-  [consume_tok panLexer_NotT; consume_kw StwK; mknt ExpNT; consume_tok
-  panLexer_CommaT; mknt ExpNT] (mksubtree SharedStoreNT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
+  k) fk /\ peg_exec pancake_peg (peg_nt (INL MulOpsNT) nfn) i r eo errs k fk
+  = peg_exec pancake_peg (keep_tok panLexer_StarT) i r eo errs (pegexec_appf1
+  nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL SharedLoadNT) nfn) i r eo
+  errs k fk = peg_exec pancake_peg (panPEG_seql [consume_tok panLexer_NotT;
+  consume_kw LdwK; keep_ident; consume_tok panLexer_CommaT; mknt ExpNT]
+  (mksubtree SharedLoadNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  pancake_peg (peg_nt (INL SharedLoadByteNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (panPEG_seql [consume_tok panLexer_NotT; consume_kw Ld8K;
+  keep_ident; consume_tok panLexer_CommaT; mknt ExpNT] (mksubtree
+  SharedLoadByteNT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  pancake_peg (peg_nt (INL SharedLoad16NT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (panPEG_seql [consume_tok panLexer_NotT; consume_kw Ld16K;
+  keep_ident; consume_tok panLexer_CommaT; mknt ExpNT] (mksubtree
+  SharedLoad16NT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  pancake_peg (peg_nt (INL SharedLoad32NT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (panPEG_seql [consume_tok panLexer_NotT; consume_kw Ld32K;
+  keep_ident; consume_tok panLexer_CommaT; mknt ExpNT] (mksubtree
+  SharedLoad32NT)) i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec
+  pancake_peg (peg_nt (INL SharedStoreNT) nfn) i r eo errs k fk = peg_exec
+  pancake_peg (panPEG_seql [consume_tok panLexer_NotT; consume_kw StwK; mknt
+  ExpNT; consume_tok panLexer_CommaT; mknt ExpNT] (mksubtree SharedStoreNT))
+  i r eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
   SharedStoreByteNT) nfn) i r eo errs k fk = peg_exec pancake_peg
   (panPEG_seql [consume_tok panLexer_NotT; consume_kw St8K; mknt ExpNT;
   consume_tok panLexer_CommaT; mknt ExpNT] (mksubtree SharedStoreByteNT)) i r
-  eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
+  eo errs (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
   SharedStore16NT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
   [consume_tok panLexer_NotT; consume_kw St16K; mknt ExpNT; consume_tok
   panLexer_CommaT; mknt ExpNT] (mksubtree SharedStore16NT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL
   SharedStore32NT) nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql
   [consume_tok panLexer_NotT; consume_kw St32K; mknt ExpNT; consume_tok
   panLexer_CommaT; mknt ExpNT] (mksubtree SharedStore32NT)) i r eo errs
-  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (sum_INL ExnDecNT)
+  (pegexec_appf1 nfn k) fk /\ peg_exec pancake_peg (peg_nt (INL ExnDecNT)
   nfn) i r eo errs k fk = peg_exec pancake_peg (panPEG_seql [consume_kw
   ExceptionK; keep_ident; consume_tok panLexer_ColonT; mknt ShapeNT;
   consume_tok panLexer_SemiT] (mksubtree ExnDecNT)) i r eo errs

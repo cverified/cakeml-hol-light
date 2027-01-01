@@ -9,12 +9,11 @@ needs "lib/byte.ml";;
 needs "lib/cv_type.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/sptree.ml";;
-needs "lib/sum.ml";;
 
 (* of no theory of the port: what it registers is in the scope of every file *)
 let _ = cake_library ();;
 (* HOL4 ancestors outside the port: cv arithmetic words cv_rep cv_prim pair
-   list option alist rich_list finite_set *)
+   list option sum alist rich_list finite_set *)
 
 (* HOL4 cv_stdScript.sml:11: the overload Num, which the port expands *)
 (* HOL4 cv_stdScript.sml:12: the overload Pair, which the port expands *)

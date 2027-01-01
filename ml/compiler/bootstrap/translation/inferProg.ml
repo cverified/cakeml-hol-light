@@ -340,8 +340,8 @@ let generalise_list_length = prove
   CHEAT_TAC);;
 
 (* the termination relation that HOL4 gives is
-     MEASURE (\x. match x with sum_INL d -> dec_size d
-                                   | sum_INR ds -> list_size dec_size ds)
+     MEASURE (\x. match x with INL d -> dec_size d
+                                   | INR ds -> list_size dec_size ds)
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 let gen_d_ind_def,gen_d_ind_ind = define_guess

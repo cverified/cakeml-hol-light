@@ -5,9 +5,9 @@
     that CakeML needs.  Needed by setSpec.ml.  *)
 (* ======================================================== *)
 
-needs "lib/sum.ml";;
+(* this file needs nothing of the port *)
 
 (* of no theory of the port: what it registers is in the scope of every file *)
 let _ = cake_library ();;
-(* HOL4 ancestors outside the port: cardinalityCore pred_set pair option
+(* HOL4 ancestors outside the port: cardinalityCore pred_set pair sum option
    wellorder set_relation *)

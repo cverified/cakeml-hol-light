@@ -282,9 +282,9 @@ let ADDR_APPLY_def = define_cases
 
 (* HOL4 gc_sharedScript.sml:383-395: HOL4 computes this statement *)
 let heap_lookup_FLOOKUP = prove
- (`(heap_lookup (n:num) (heap:(('a,'b)heap_element) list) = (SOME
-  (ForwardPointer (ptr:num) (u:'a) (l:num)) ==> FLOOKUP (heap_map 0 heap) n))
-  = SOME ptr`,
+ (`heap_lookup (n:num) (heap:(('a,'b)heap_element) list) = SOME
+  (ForwardPointer (ptr:num) (u:'a) (l:num)) ==> FLOOKUP (heap_map 0 heap) n =
+  SOME ptr`,
   CHEAT_TAC);;
 
 (* HOL4 gc_sharedScript.sml:397: ML code, not ported *)

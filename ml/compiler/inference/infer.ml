@@ -16,7 +16,6 @@ needs "compiler/inference/unify.ml";;
 needs "compiler/parsing/cmlPEG.ml";;
 needs "lib/errorMonad.ml";;
 needs "lib/peg.ml";;
-needs "lib/sum.ml";;
 needs "misc/misc.ml";;
 needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;

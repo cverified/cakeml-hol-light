@@ -156,8 +156,8 @@ let check_ctors_pre = prove
 (* HOL4 infer_cvScript.sml:189-196: a proof *)
 
 (* the termination relation that HOL4 gives is
-     MEASURE (\x. match x with sum_INL e -> ast_exp_size e
-                                   | sum_INR es -> list_size ast_exp_size es)
+     MEASURE (\x. match x with INL e -> ast_exp_size e
+                                   | INR es -> list_size ast_exp_size es)
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 let exp_is_value_def,exp_is_value_ind = define_guess

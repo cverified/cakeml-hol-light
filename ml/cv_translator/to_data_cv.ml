@@ -675,11 +675,10 @@ let list_size_thm = prove
 (* the termination relation that HOL4 gives is
      MEASURE (\x.
                      match x with
-                       sum_INL (m,e) -> list_size flat_exp_size e
-                     | sum_INR (sum_INL (m,e)) -> flat_exp_size e
-                     | sum_INR (sum_INR (m,e)) -> list_size (flat_exp_size o
-                       SND
-                       o SND) e)
+                       INL (m,e) -> list_size flat_exp_size e
+                     | INR (INL (m,e)) -> flat_exp_size e
+                     | INR (INR (m,e)) -> list_size (flat_exp_size o SND o SND)
+                       e)
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 (* HOL4 to_data_cvScript.sml:812-823: the tactic that proves the termination *)
@@ -772,9 +771,9 @@ let closLang_has_install_pre = prove
    (_#_)list and (_)list; funs is ((num # exp) list) and (_)list; t is tra,
    mlstring and (mlstring list), which one quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
-     MEASURE (\x. match x with sum_INL (n,_,_) -> n
-                                   | sum_INR (sum_INL (n,_,_)) -> n
-                                   | sum_INR (sum_INR (n,_,_)) -> n)
+     MEASURE (\x. match x with INL (n,_,_) -> n
+                                   | INR (INL (n,_,_)) -> n
+                                   | INR (INR (n,_,_)) -> n)
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 let intro_multi_alt_def,intro_multi_alt_ind = define_guess_clauses
@@ -840,8 +839,8 @@ let intro_multi_alt_def,intro_multi_alt_ind = define_guess_clauses
    quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE (\x. match x with
-                                   sum_INL e -> flat_exp_size e
-                                   | sum_INR es -> list_size flat_exp_size es)
+                                   INL e -> flat_exp_size e
+                                   | INR es -> list_size flat_exp_size es)
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 (* HOL4 to_data_cvScript.sml:967-972: the tactic that proves the termination *)
@@ -1031,11 +1030,11 @@ let get_size_aux_sc_alt_thm = prove
    (_#_)list; xs2 is (exp list) and (_)list, which one quotation cannot
    typecheck *)
 (* the termination relation that HOL4 gives is
-     MEASURE (\a. match a with sum_INL x -> clos_exp_size x
-                                   | sum_INR (sum_INL xs) -> list_size
-                                     flat_exp_size xs
-                                   | sum_INR (sum_INR (_,xs)) -> list_size
-                                     flat_exp_size (MAP SND xs))
+     MEASURE (\a. match a with INL x -> clos_exp_size x
+                                   | INR (INL xs) -> list_size flat_exp_size xs
+                                   | INR (INR (_,xs)) -> list_size
+                                     flat_exp_size
+                                     (MAP SND xs))
    which is not one that HOL Light takes here, so the
    port lets its own machinery find one *)
 (* HOL4 to_data_cvScript.sml:1246-1252: the tactic that proves the
@@ -1289,10 +1288,10 @@ let decide_inline_alt_LetInline = prove
 (* the termination relation that HOL4 gives is
      inv_image (MEASURE I LEX MEASURE I)
                                 (\x. match x with
-                                   sum_INL (c,_,x,vs,g) -> (c,clos_exp_size x)
-                                   | sum_INR (sum_INL (c,_,xs,vs,g)) ->
-                                     (c,list_size clos_exp_size xs)
-                                   | sum_INR (sum_INR (clos,vs,c,_,g,xs)) ->
+                                   INL (c,_,x,vs,g) -> (c,clos_exp_size x)
+                                   | INR (INL (c,_,xs,vs,g)) -> (c,list_size
+                                     clos_exp_size xs)
+                                   | INR (INR (clos,vs,c,_,g,xs)) ->
                                      (c,list_size (pair_size (\x. x)
                                        flat_exp_size)
                                      xs))

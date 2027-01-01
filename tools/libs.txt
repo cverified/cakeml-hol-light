@@ -42,7 +42,6 @@ rmfmap	examples/algorithms/unification/triangular/first-order/compilation/rmfmap
 tcallUnif	examples/algorithms/unification/triangular/first-order/compilation/tcallUnifScript.sml
 alist_tree	src/finite_maps/alist_treeScript.sml
 binary_ieeeProps	src/floating-point/binary_ieeePropsScript.sml
-sum	src/coretypes/sumScript.sml
 cardinal	src/pred_set/src/cardinalScript.sml
 rat	src/rational/ratScript.sml
 cv_type	src/num/theories/cv_compute/automation/cv_typeScript.sml

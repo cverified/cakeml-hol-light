@@ -23,7 +23,6 @@ needs "compiler/backend/pattern_matching/pattern_comp.ml";;
 needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/sptree.ml";;
-needs "lib/sum.ml";;
 needs "misc/misc.ml";;
 
 (* the theory of this file, and the ones its statements read *)

@@ -282,8 +282,8 @@ let gc_move_loop_ok = prove
  (`copying_gc_gc_move_loop ((h1:(('a,'b)heap_element)
   list),(h2:(('a,'b)heap_element)
   list),(a:num),(n:num),(heap:(('a,'b)heap_element)
-  list),(c:bool),(limit:num)) = (((h1':(('a,'b)heap_element)
-  list),(a':num),(n':num),(heap':(('a,'b)heap_element) list),T) ==> c)`,
+  list),(c:bool),(limit:num)) = ((h1':(('a,'b)heap_element)
+  list),(a':num),(n':num),(heap':(('a,'b)heap_element) list),T) ==> c`,
   CHEAT_TAC);;
 
 let gc_move_list_IMP_LENGTH = prove

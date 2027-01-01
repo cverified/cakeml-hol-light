@@ -54,6 +54,8 @@ let help_string_def = new_definition
 
 # HOL4 names of notions that HOL Light has under another name
 NAME_MAP = {
+  # HOL Light's int_mod is the congruence
+  'int_mod': 'integer_int_mod',
   # (the port has FCP at a word and nowhere else)
   'FCP': 'word_of_bits',
   # A notion that HOL Light has is written as HOL Light writes

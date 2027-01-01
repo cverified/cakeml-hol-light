@@ -1963,7 +1963,7 @@ let LENGTH_ag32_ffi_code =
   ag32_ffi_close_code_def; ag32_ffi_fail_code_def; ag32_ffi_return_code_def;
   jump_def; ffi_code_start_offset_def; FFI_codes_def; fsFFI_read_def;
   fsFFI_write_def; labSem_assert_def; error_def;
-  camlPtreeConversion_return_def; fsupdate_def; INR_def; bumpFD_def;
+  camlPtreeConversion_return_def; fsupdate_def; bumpFD_def;
   output_offset_def; output_buffer_size_def; stdin_offset_def;
   stdin_size_def; startup_code_size_def; cline_size_def;
   ag32_ffi_write_set_id_code_def; ag32_ffi_write_check_conf_code_def;

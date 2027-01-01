@@ -1,0 +1,427 @@
+(* tools/hol4/samecheck.ml: compare the terms that tools/hol4/same.ml
+   kept.  Two statements are the same when they differ in
+
+     - the names of variables and type variables, and the quantifiers on
+       the outside of a conjunct
+     - beta and eta, o, UNCURRY against a lambda over a pair, MEM
+       against the set of a list, CHR against a character
+     - a record written out against the updates of ARB
+     - how a case split is written: HOL4 has every constructor where
+       the source has a wildcard, and a clause of a definition for
+       each.  The two sides are split on the same constructors until
+       none is left to split on
+
+   and the report says so for each:
+
+     HOL4SAME yes name
+     HOL4SAME DIFF name | port | HOL4          the first spot         *)
+
+exception Cake_differ of term * term;;
+exception Cake_fuel;;
+
+let hol4_eqterm =
+  (* ---- normal form ---- *)
+  let rec strip tm =
+    match tm with
+      Comb(Const("!",_),Abs(_,b)) -> strip b
+    | _ -> tm in
+  let rec conjs tm =
+    match strip tm with
+      Comb(Comb(Const("/\\",_),a),b) -> conjs a @ conjs b
+    | t -> [t] in
+  let uncurry_tm f ty =
+    (* f : a -> b -> c   gives  UNCURRY f *)
+    match type_of f with
+      Tyapp("fun",[a;Tyapp("fun",[b;c])]) ->
+        mk_comb(mk_var("UNCURRY",
+          mk_fun_ty (type_of f) (mk_fun_ty (mk_type("prod",[a;b])) c)),f)
+    | _ -> failwith "uncurry_tm" in
+  let rec tuple_abs p b =
+    if is_var p then mk_abs(p,b) else
+    let l,r = dest_pair p in
+    uncurry_tm (tuple_abs l (tuple_abs r b)) () in
+  let fupds = Hashtbl.create 100 in
+  let rec nf tm =
+    match tm with
+      Var _ -> tm
+    | Const("UNCURRY",ty) -> mk_var("UNCURRY",ty)
+    | Const _ -> tm
+    | Abs(x,b) ->
+        let b' = nf b in
+        (match b' with
+           Comb(f,y) when y = x && not (vfree_in x f) -> f
+         | _ -> mk_abs(x,b'))
+    | Comb(Const("GABS",_),_) when is_gabs tm ->
+        (match (try Some(dest_gabs tm) with Failure _ -> None) with
+           Some(p,b) when (try ignore(tuple_abs p b); true
+                           with Failure _ -> false) ->
+             nf (tuple_abs p b)
+         | _ -> let f,x = dest_comb tm in mk_comb(f,nf x))
+    | Comb(f,x) ->
+        let f' = nf f and x' = nf x in
+        red f' x'
+  and red f x =
+    match f,x with
+      Abs(v,b),_ -> nf (vsubst [x,v] b)
+    | Comb(Comb(Const("o",_),g),h),_ -> red g (red h x)
+    | Comb(Var("UNCURRY",_),g),Comb(Comb(Const(",",_),a),b) ->
+        red (red g a) b
+    | Comb(Const("IN",_),y),Comb(Const("set_of_list",_),l) ->
+        list_mk_comb(mk_const("MEM",[type_of y,aty]),[y;l])
+    | Const("CHR",_),_ when is_numeral x ->
+        (try let n = dest_small_numeral x in
+             let bit i = if (n / i) mod 2 = 1 then `T` else `F` in
+             list_mk_comb(`ASCII`,map bit [128;64;32;16;8;4;2;1])
+         with Failure _ -> mk_comb(f,x))
+    | _ -> mk_comb(f,x) in
+  (* ---- constructors ---- *)
+  let conof = Hashtbl.create 100 in
+  let constructors ty =
+    match ty with
+      Tyapp("bool",[]) -> ["T";"F"]
+    | Tyapp("prod",_) -> [","]
+    | Tyapp("num",_) -> ["_0";"SUC"]
+    | Tyapp(n,_) ->
+        (try Hashtbl.find conof n with Not_found ->
+          let l =
+            try let _,ind,_ = assoc n !inductive_type_store in
+                let ant = fst(dest_imp(snd(strip_forall(concl ind)))) in
+                mapfilter (fun c ->
+                    let _,b = strip_forall c in
+                    let b = try snd(dest_imp b) with Failure _ -> b in
+                    let t = rand b in
+                    if fst(dest_type(type_of t)) = n
+                    then fst(dest_const(fst(strip_comb t)))
+                    else fail ()) (conjuncts ant)
+            with Failure _ -> [] in
+          Hashtbl.add conof n l; l)
+    | _ -> [] in
+  let head tm =
+    (* the constructor of a term and its arguments *)
+    if is_numeral tm then
+      (let n = dest_numeral tm in
+       if n =/ num_0 then Some("_0",[],tm) else None)
+    else
+      let h,args = strip_comb tm in
+      match h with
+        Const(c,_) when mem c (constructors (type_of tm)) -> Some(c,args,h)
+      | _ -> None in
+  let literal tm =
+    is_numeral tm ||
+    (match tm with
+       Comb(Const(("int_of_num"|"real_of_num"|"n2w"|"word"),_),n) ->
+         is_numeral n
+     | Comb(Const("implode",_),_) -> frees tm = []
+     | _ -> type_of tm = `:char` && frees tm = []) in
+  (* ---- what a side needs to go on ---- *)
+  let fuel = ref 0 in
+  let burn () = decr fuel; if !fuel < 0 then raise Cake_fuel in
+  (* st: (term, constructors it is not), and propositions decided *)
+  let rec clauses c =
+    match c with
+      Comb(Comb(Const("_SEQPATTERN",_),p),q) -> clauses p @ clauses q
+    | Abs(x,Abs(y,b)) ->
+        let vs,b = strip_exists b in
+        (match strip_comb b with
+           Const("_UNGUARDED_PATTERN",_),[p;r] ->
+             [vs,lhand p,None,lhand r]
+         | Const("_GUARDED_PATTERN",_),[p;g;r] ->
+             [vs,lhand p,Some g,lhand r]
+         | _ -> failwith "clauses")
+    | _ -> failwith "clauses" in
+  let rec matchp (st,pr) vs e p =
+    (* `Yes subst | `No | `Con (e,c) | `Prop p *)
+    if is_var p && mem p vs then `Yes [e,p] else
+    if is_var p then (if e = p then `Yes [] else `Prop(mk_eq(e,p))) else
+    match head p with
+      Some(c,ps,h) ->
+        (match head e with
+           Some(d,es,_) ->
+             if c <> d then `No else
+             itlist2 (fun e p r ->
+               match r with
+                 `No -> `No
+               | _ -> (match matchp (st,pr) vs e p,r with
+                         `No,_ -> `No
+                       | `Yes a,`Yes b -> `Yes (a @ b)
+                       | `Yes _,r -> r
+                       | s,_ -> s)) es ps (`Yes [])
+         | None ->
+             if literal e && is_numeral e then
+               (if c = "SUC" then
+                  matchp (st,pr) vs
+                    (mk_numeral(dest_numeral e -/ num_1)) (hd ps)
+                else `No)
+             else if exists (fun (t,l) -> aconv t e && mem c l) st
+             then `No else `Con(e,h))
+    | None ->
+        if aconv e p then `Yes [] else
+        if literal e && literal p then `No else
+        (match e with
+           Comb(Const("SUC",_),m) when is_numeral p ->
+             matchp (st,pr) vs m (mk_numeral(dest_numeral p -/ num_1))
+         | _ ->
+         if is_numeral p &&
+            exists (fun (t,l) -> aconv t e && mem "SUC" l) st then `No else
+         decide pr (mk_eq(e,p)))
+  and decide pr q =
+    match (try Some(snd(find (fun (t,_) -> aconv t q) pr))
+           with Failure _ -> None) with
+      Some true -> `Yes []
+    | Some false -> `No
+    | None -> `Prop q in
+  (* one side as far as it goes: the term, and what it is stuck on *)
+  let rec whnf (st,pr) tm =
+    burn ();
+    match tm with
+      Comb(Comb(Const("_MATCH",_),e),cs) ->
+        let e,s = whnf (st,pr) e in
+        if s <> `Done then tm,s else
+        let rec go l =
+          match l with
+            [] -> mk_const("ARB",[type_of tm,aty]),`Done
+          | (vs,p,g,r)::l ->
+              (match matchp (st,pr) vs e p with
+                 `No -> go l
+               | `Yes sub ->
+                   (match g with
+                      None -> whnf (st,pr) (nf (vsubst sub r))
+                    | Some g ->
+                        let g = nf (vsubst sub g) in
+                        (match whnfb (st,pr) g with
+                           `Yes _ -> whnf (st,pr) (nf (vsubst sub r))
+                         | `No -> go l
+                         | s -> tm,s))
+               | (`Con _ | `Prop _) as s -> tm,s) in
+        go (clauses cs)
+    | Comb(Const("_FUNCTION",_),cs) ->
+        let x = genvar(fst(dest_fun_ty(type_of tm))) in
+        mk_abs(x,mk_comb(mk_comb(mk_const("_MATCH",
+          [type_of x,aty; snd(dest_fun_ty(type_of tm)),bty]),x),cs)),`Done
+    | Comb(Comb(Comb(Const("COND",_),c),a),b) ->
+        (match whnfb (st,pr) c with
+           `Yes _ -> whnf (st,pr) a
+         | `No -> whnf (st,pr) b
+         | s -> tm,s)
+    | Comb(f,x) ->
+        let f',s = whnf (st,pr) f in
+        if s <> `Done then tm,s else
+        (match f' with
+           Abs(_,_) -> whnf (st,pr) (nf (mk_comb(f',x)))
+         | _ when f' == f -> tm,`Done
+         | _ -> mk_comb(f',x),`Done)
+    | _ -> tm,`Done
+  and whnfb (st,pr) c =
+    if c = `T` then `Yes [] else if c = `F` then `No else
+    match c with
+      Comb(Comb(Const("=",_),a),b) when type_of a <> bool_ty ->
+        if aconv a b then `Yes [] else
+        if literal a && literal b then `No else
+        (match head a,head b with
+           Some(p,_,_),Some(q,_,_) when p <> q -> `No
+         | _,Some(_,[],_) when not (literal b) || is_numeral b ->
+             (match matchp (st,pr) [] a b with
+                `Prop _ -> decide pr c | r -> r)
+         | _ -> decide pr c)
+    | Comb(Const("~",_),a) ->
+        (match whnfb (st,pr) a with
+           `Yes _ -> `No | `No -> `Yes [] | s -> s)
+    | _ ->
+      (match decide pr c with
+         `Prop _ ->
+           let c',s = whnf (st,pr) c in
+           if s <> `Done then s else
+           if c' = c then `Prop c else whnfb (st,pr) c'
+       | r -> r) in
+  fun a b ->
+    let tv1 = Hashtbl.create 10 and tv2 = Hashtbl.create 10 in
+    let v1 = Hashtbl.create 10 and v2 = Hashtbl.create 10 in
+    let bij t1 t2 x y =
+      match (try Some(Hashtbl.find t1 x) with Not_found -> None),
+            (try Some(Hashtbl.find t2 y) with Not_found -> None) with
+        None,None -> Hashtbl.add t1 x y; Hashtbl.add t2 y x; true
+      | Some y',Some x' -> y' = y && x' = x
+      | _ -> false in
+    let rec ty a b =
+      match a,b with
+        Tyvar _,Tyvar _ -> bij tv1 tv2 a b
+      | Tyapp(c,l),Tyapp(d,m) -> c = d && length l = length m &&
+                                 forall2 ty l m
+      | _ -> false in
+    let sync b =
+      (* what is known of HOL4's names so far, in its term *)
+      let b = inst (Hashtbl.fold (fun y x l -> (x,y)::l) tv2 []) b in
+      let l = Hashtbl.fold (fun y x l ->
+        let y' = inst (Hashtbl.fold (fun y x l -> (x,y)::l) tv2 []) y in
+        if type_of y' = type_of x then (x,y')::l else l) v2 [] in
+      vsubst l b in
+    let rec same st a b =
+      burn ();
+      if aconv a b then () else
+      let a',s = whnf st a and b',t = whnf st b in
+      if s = `Done && t = `Done then struc st a' b' else
+      (* the same split on both sides, compared piece by piece *)
+      let ok =
+        match a',b' with
+          Comb(Comb(Comb(Const("COND",_),c),x),y),
+          Comb(Comb(Comb(Const("COND",_),d),u),v) ->
+            (let save = map Hashtbl.copy [tv1;tv2] in
+             let save2 = map Hashtbl.copy [v1;v2] in
+             try same st c d; same st x u; same st y v; true
+             with Cake_differ _ ->
+               (let put t c = Hashtbl.reset t;
+                              Hashtbl.iter (Hashtbl.add t) c in
+                put tv1 (hd save); put tv2 (hd(tl save));
+                put v1 (hd save2); put v2 (hd(tl save2)); false))
+        | _ -> false in
+      if ok then () else
+      let b' = sync b' in
+      let _,t = if t = `Done then b',t else whnf st b' in
+      split st a' b' (if s = `Done then t else s)
+    and split (st,pr) a b s =
+      match s with
+        `Con(e,h) ->
+          let c,hty = dest_const h in
+          let tys,_ = splitlist dest_fun_ty hty in
+          let xs = map genvar tys in
+          let ce = if is_numeral h then h else list_mk_comb(h,xs) in
+          let r t = nf (subst [ce,e] t) in
+          let both = filter (fun (t,_) -> not (aconv t e)) st in
+          same (both,map (fun (p,v) -> r p,v) pr) (r a) (r b);
+          let ex = c :: (try snd(find (fun (t,_) -> aconv t e) st)
+                         with Failure _ -> []) in
+          let all = constructors (type_of e) in
+          if subset all ex then () else same ((e,ex)::both,pr) a b
+      | `Prop p ->
+          same (st,(p,true)::pr) a b;
+          same (st,(p,false)::pr) a b
+      | _ -> raise(Cake_differ(a,b))
+    and struc st a b =
+      match a,b with
+        Var _,Var _ ->
+          if a = b && not (Hashtbl.mem v1 a) && not (Hashtbl.mem v2 b) &&
+             fst(dest_var a) = fst(dest_var b) &&
+             (fst(dest_var a)).[0] = '_' then ()
+          else if not (ty (type_of a) (type_of b) && bij v1 v2 a b)
+          then raise(Cake_differ(a,b))
+      | Const(c,t),Const(d,u) ->
+          if not (c = d && ty t u) then raise(Cake_differ(a,b))
+      | Abs(x,s),Abs(y,t) ->
+          if not (ty (type_of x) (type_of y)) then
+            raise(Cake_differ(a,b));
+          let g = genvar(type_of x) and g' = genvar(type_of y) in
+          ignore(bij v1 v2 g g');
+          same st (vsubst [g,x] s) (vsubst [g',y] t)
+      | Abs(x,_),_ when is_fun (type_of b) ->
+          if not (ty (type_of a) (type_of b)) then
+            raise(Cake_differ(a,b));
+          struc st a (mk_abs(let y = genvar(fst(dest_fun_ty(type_of b)))
+                             in y,mk_comb(b,y)))
+      | _,Abs(x,_) when is_fun (type_of a) ->
+          if not (ty (type_of a) (type_of b)) then
+            raise(Cake_differ(a,b));
+          struc st (mk_abs(let y = genvar(fst(dest_fun_ty(type_of a)))
+                           in y,mk_comb(a,y))) b
+      | Comb(f,x),Comb(g,y) ->
+          let hf,l = strip_comb a and hg,m = strip_comb b in
+          if length l <> length m then
+            (match record a b with
+               Some(l,m) -> List.iter2 (same st) l m
+             | None -> raise(Cake_differ(a,b)))
+          else
+            (match hf,hg with
+               Const(c,_),Const(d,_) when c <> d ->
+                 (match record a b with
+                    Some(l,m) -> List.iter2 (same st) l m
+                  | None -> raise(Cake_differ(a,b)))
+             | _ -> struc st hf hg; List.iter2 (same st) l m)
+      | _ -> raise(Cake_differ(a,b))
+    and is_fun t = match t with Tyapp("fun",_) -> true | _ -> false
+    and record a b =
+      (* mk_r x y z against the updates of ARB, in their order *)
+      let rec ups tm =
+        match tm with
+          Const("ARB",_) -> []
+        | Comb(Comb(Const(u,_),Comb(Const("K",_),v)),r)
+            when String.length u > 5 &&
+                 String.sub u (String.length u - 5) 5 = "_fupd" ->
+            v :: ups r
+        | _ -> failwith "ups" in
+      let mk tm =
+        let h,l = strip_comb tm in
+        match h with
+          Const(c,_) when String.length c > 3 && String.sub c 0 3 = "mk_"
+            -> l
+        | _ -> failwith "mk" in
+      let side t = try mk t with Failure _ -> ups t in
+      if not (ty (type_of a) (type_of b)) then None else
+      try let l = side a and m = side b in
+          if length l = length m && l <> [] then Some(l,m) else None
+      with Failure _ -> None in
+    let clear () = do_list Hashtbl.reset [tv1;tv2];
+                   do_list Hashtbl.reset [v1;v2] in
+    let pair a b = clear (); fuel := 20000; same ([],[]) a b in
+    let a = nf a and b = nf b in
+    let l = conjs a and m = conjs b in
+    (* the clauses of a definition: HOL4's clause against the one of
+       the port that has it as an instance *)
+    let eqn t = match t with
+        Comb(Comb(Const("=",_),l),r) ->
+          (match strip_comb l with
+             Const(c,_),args when args <> [] && c <> "=" -> l,r,c
+           | _ -> failwith "eqn")
+      | _ -> failwith "eqn" in
+    let rec insts l m =
+      (* every clause of m is an instance of one of l *)
+      do_list (fun t ->
+        let u,r,c = eqn t in
+        let rec try_ cs =
+          match cs with
+            [] -> raise(Cake_differ(u,mk_var("no clause",bool_ty)))
+          | s::cs ->
+              let u',r',c' = eqn s in
+              if c <> c' then try_ cs else
+              let n = length(snd(strip_comb u))
+              and n' = length(snd(strip_comb u')) in
+              (* fewer arguments on one side *)
+              let ext u r k =
+                let rec go u r k = if k <= 0 then u,r else
+                  let y = genvar(fst(dest_fun_ty(type_of u))) in
+                  go (mk_comb(u,y)) (nf(mk_comb(r,y))) (k - 1) in
+                go u r k in
+              let u,r = ext u r (n' - n) and u',r' = ext u' r' (n - n') in
+              (* the variables apart *)
+              let fv = frees (mk_eq(u',r')) in
+              let sub = map (fun v -> genvar(type_of v),v) fv in
+              let u' = vsubst sub u' and r' = vsubst sub r' in
+              match (try Some(term_match [] u' u) with Failure _ -> None)
+              with None -> try_ cs
+              | Some i ->
+                  clear (); fuel := 20000;
+                  let r' = nf (instantiate i r') in
+                  do_list (fun v -> ignore(bij v1 v2 v v)) (frees u);
+                  do_list (fun v -> ignore(bij tv1 tv2 v v))
+                          (type_vars_in_term u);
+                  same ([],[]) r' r in
+        try_ l) m in
+    try if length l = length m then List.iter2 pair l m else pair a b
+    with (Cake_differ _ | Cake_fuel) as e ->
+      (match (try Some(map eqn l,map eqn m) with Failure _ -> None) with
+         None -> raise e
+       | Some _ ->
+           (try insts l m with (Cake_differ _ | Failure _ | Cake_fuel) ->
+             (try insts m l with Failure _ -> raise e)));;
+
+let hol4_check (nm,a,b) =
+  let say s = print_string ("HOL4SAME " ^ s ^ "\n") in
+  let show tm =
+    let s = String.map (fun c -> if c = '\n' then ' ' else c)
+              (try string_of_term tm with _ -> "?") in
+    (if String.length s > 300 then String.sub s 0 300 ^ "..." else s)
+    ^ " : " ^ (try string_of_type (type_of tm) with _ -> "?") in
+  (try hol4_eqterm a b; say ("yes " ^ nm) with
+     Cake_differ(a,b) ->
+       say ("DIFF " ^ nm ^ " | " ^ show a ^ " | " ^ show b)
+   | Cake_fuel -> say ("DIFF " ^ nm ^ " | fuel | ")
+   | Failure s -> say ("DIFF " ^ nm ^ " | failure " ^ s ^ " | ")
+   | Invalid_argument s -> say ("DIFF " ^ nm ^ " | invalid " ^ s ^ " | "));;

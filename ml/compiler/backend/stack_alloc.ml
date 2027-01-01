@@ -996,10 +996,9 @@ let comp_pmatch = prove
   with NONE -> (stack_Call (SOME (q1,lr,l1,l2)) dest NONE,m) | SOME
   (p2,k1,k2) -> (let ((q2:'a stack_prog),(m:num)) = stack_alloc_comp n m p2
   in (stack_Call (SOME (q1,lr,l1,l2)) dest (SOME (q2,k1,k2)),m)))) |
-  stack_Alloc k -> (stack_Call (SOME (stack_Skip,0,n,m)) (sum_INL
+  stack_Alloc k -> (stack_Call (SOME (stack_Skip,0,n,m)) (INL
   gc_stub_location) NONE,m + 1) | stack_StoreConsts k1 k2 (SOME loc) ->
-  (stack_Call (SOME (stack_Skip,0,n,m)) (sum_INL loc) NONE,m + 1) | _0' ->
-  (p,m))`,
+  (stack_Call (SOME (stack_Skip,0,n,m)) (INL loc) NONE,m + 1) | _0' -> (p,m))`,
   CHEAT_TAC);;
 
 let prog_comp_def = new_definition

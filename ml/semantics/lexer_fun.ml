@@ -12,7 +12,6 @@
 needs "basis/pure/mlstring.ml";;
 needs "lib/ASCIInumbers.ml";;
 needs "lib/location.ml";;
-needs "lib/sum.ml";;
 needs "semantics/tokens.ml";;
 
 (* the theory of this file, and the ones its statements read *)

@@ -324,14 +324,14 @@ let report_error_dec_def = new_definition
 let parse_cakeml_syntax_def = new_definition
   `parse_cakeml_syntax input =
    match parse_prog (lexer_fun (explode input)) with peg_Success _ x _ ->
-     sum_INR x
-   | peg_Failure l _ -> sum_INL (strcat (implode "Parsing failed at ")
+     INR x
+   | peg_Failure l _ -> INL (strcat (implode "Parsing failed at ")
      (locs_to_string input (SOME l)))`;;
 
 let parse_ocaml_syntax_def = new_definition
   `parse_ocaml_syntax input =
-   match caml_parser_run (explode input) with sum_INR res -> sum_INR res
-   | sum_INL (l,err) -> sum_INL
+   match caml_parser_run (explode input) with INR res -> INR res
+   | INL (l,err) -> INL
                     (strcat (strcat err (implode "\nParsing failed at "))
                       (locs_to_string input (SOME l)))`;;
 

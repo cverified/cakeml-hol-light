@@ -7,11 +7,11 @@
 (* ======================================================== *)
 
 needs "lib/rat.ml";;
-needs "lib/sum.ml";;
 
 (* of no theory of the port: what it registers is in the scope of every file *)
 let _ = cake_library ();;
-(* HOL4 ancestors outside the port: cv one option list pair words integer *)
+(* HOL4 ancestors outside the port: cv one option list sum pair words
+   integer *)
 
 (* HOL4 cv_typeScript.sml:9: the overload c2n, which the port expands *)
 (* HOL4 cv_typeScript.sml:10: the overload c2b, which the port expands *)

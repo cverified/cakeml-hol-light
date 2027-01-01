@@ -43,7 +43,7 @@ let tcocwl_pre = prove
 let tcwalkstar_p1_pre_thm = prove
  (`cwfs s ==> (tcwalkstar_p1_pre s its ks <=>
                (!v its' ks'. kcwalkstarwl_code s (F,its,ks) =
-                            sum_INL (v,its',ks') ==>
+                            INL (v,its',ks') ==>
                             (v ==> tcwalkstar_p2_pre s its' ks') /\
                             (~v ==> tcwalkstar_p1_pre s its' ks')))`,
   CHEAT_TAC);;
@@ -51,7 +51,7 @@ let tcwalkstar_p1_pre_thm = prove
 let tcwalkstar_p2_pre_thm = prove
  (`cwfs s ==> (tcwalkstar_p2_pre s its ks <=>
                (!v its' ks'. kcwalkstarwl_code s (T,its,ks) =
-                            sum_INL (v,its',ks') ==>
+                            INL (v,its',ks') ==>
                             (v ==> tcwalkstar_p2_pre s its' ks') /\
                             (~v ==> tcwalkstar_p1_pre s its' ks')))`,
   CHEAT_TAC);;
@@ -69,8 +69,7 @@ let tcwalkstar_pre = prove
 let tcunify_pre_thm = prove
  (`cwfs s ==>
    (tcunify_pre s wl <=>
-      (!s' wl'. cunify_code (s,wl) = sum_INL (s',wl') ==> tcunify_pre s'
-        wl'))`,
+      (!s' wl'. cunify_code (s,wl) = INL (s',wl') ==> tcunify_pre s' wl'))`,
   CHEAT_TAC);;
 
 let tcunify_pre = prove

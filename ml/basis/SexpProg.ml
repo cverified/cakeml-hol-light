@@ -81,9 +81,9 @@ let lex_aux_ind_def = new_definition
   (!(x1_n_:num). v11 = SUC x1_n_ ==> ~(SUC x1_n_ = 1) ==> P (SUC x1_n_ - 1)
   x9_v9_ (CONS CLOSE v13) /\ 1 <= SUC x1_n_)) /\ (~(x10_v10_ = CHR 41) ==>
   (x10_v10_ = CHR 34 ==> (!(x5_v6_:mlstring#char list). mlsexp_read_string
-  x9_v9_ = sum_INR x5_v6_ ==> (!(x4_v5_:mlstring) (x3_v4_:char list). x5_v6_
-  = (x4_v5_,x3_v4_) ==> (!(x2_n_:num). v11 = SUC x2_n_ ==> P (SUC x2_n_)
-  x3_v4_ (CONS (SYMBOL x4_v5_) v13))))) /\ (~(x10_v10_ = CHR 34) ==>
+  x9_v9_ = INR x5_v6_ ==> (!(x4_v5_:mlstring) (x3_v4_:char list). x5_v6_ =
+  (x4_v5_,x3_v4_) ==> (!(x2_n_:num). v11 = SUC x2_n_ ==> P (SUC x2_n_) x3_v4_
+  (CONS (SYMBOL x4_v5_) v13))))) /\ (~(x10_v10_ = CHR 34) ==>
   (!(x8_v8_:mlstring) (x7_v7_:char list). read_symbol x9_v9_ [x10_v10_] =
   (x8_v8_,x7_v7_) ==> (!(x6_n_:num). v11 = SUC x6_n_ ==> P (SUC x6_n_) x7_v7_
   (CONS (SYMBOL x8_v8_) v13)))))))) ==> P v11 v12 v13) ==> (!(v11:num)

@@ -65,19 +65,19 @@ let run_parser_def,run_parser_ind = define_guess
        match pt with
          [ptree] ->
            (match ptree_Start ptree with
-             sum_INR x -> sum_INR x
-           | sum_INL (loc,err) -> camlPtreeConversion_fail (loc,err))
+             INR x -> INR x
+           | INL (loc,err) -> camlPtreeConversion_fail (loc,err))
        | _ -> camlPtreeConversion_fail (unknown_loc,(implode
          "Impossible: run_parser")))`;;
 
 let caml_parser_run_def = new_definition
   `caml_parser_run inp =
      match run_lexer inp with
-       sum_INL locs -> sum_INL (HD locs,(implode "LEXER ERROR"))
-     | sum_INR toks ->
+       INL locs -> INL (HD locs,(implode "LEXER ERROR"))
+     | INR toks ->
          (match run_parser toks with
-           sum_INL (loc,err) -> sum_INL (loc,err)
-         | sum_INR tree -> sum_INR tree)`;;
+           INL (loc,err) -> INL (loc,err)
+         | INR tree -> INR tree)`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;
