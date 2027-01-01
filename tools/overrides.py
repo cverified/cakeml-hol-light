@@ -5205,6 +5205,14 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  # (an empty string is a list of no particular type for HOL Light, and a
+  # < of two names can be that of strings)
+  ('caml_lex', 'take_while_lemma'): [
+    ('take_while_aux acc p xs', 'take_while_aux (acc:char list) p xs')],
+  ('evaluate_skip', 'fmap_greatest'): [("!m. ?y", "!(m:('a,num)fmap). ?y")],
+  ('computeProof', 'const_list_ok'): [
+    ('(\\ctxt. FLAT (MAP consts_of_upd ctxt)) vs',
+     'compute_const_list vs')],
   # the program defines tabulate twice, and each is what the theorem after
   # it is about
   ('ListProg', 'tabulate_aux_inv_spec'): [

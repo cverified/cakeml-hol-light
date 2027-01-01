@@ -604,7 +604,23 @@ let hol4_eqterm =
              (try insts m l with (Cake_differ _ | Failure _ | Cake_fuel) ->
                 raise e)));;
 
+(* HOL4's term with the type variables of the port's, where both are an
+   equation about one constant: a split puts pieces of the one side into
+   the other, which needs the types to be the same and not only alike *)
+let hol4_sametypes a b =
+  let hd tm = fst(strip_comb(lhand(snd(strip_forall
+                (hd(conjuncts(snd(strip_forall tm)))))))) in
+  try let c = hd b in
+      let n = fst(dest_const c) in
+      let d = find_term (fun t -> is_const t && fst(dest_const t) = n) a in
+      let tys = type_vars_in_term b in
+      let b' = inst (map (fun v -> mk_vartype("h_" ^ dest_vartype v),v) tys)
+                 b in
+      inst (type_match (type_of (hd b')) (type_of d) []) b'
+  with Failure _ -> b;;
+
 let hol4_eqterm a b =
+  let b = hol4_sametypes a b in
   same_lets := false;
   try hol4_eqterm a b with (Cake_differ _ | Cake_fuel | Failure _) as e ->
   same_lets := true;
@@ -645,12 +661,12 @@ let hol4_check_if secs p =
 
 let hol4_check_all () = hol4_check_if 3 (fun _ -> true);;
 
-let hol4_check_file f =
+let hol4_check_file secs f =
   let t = Hashtbl.create 1000 in
   let ic = open_in f in
   (try while true do Hashtbl.replace t (input_line ic) () done
    with End_of_file -> close_in ic);
-  hol4_check_if 3 (Hashtbl.mem t);;
+  hol4_check_if secs (Hashtbl.mem t);;
 
 (* a statement of the port that is the one of HOL4 but for being about more
    types: the variables that say so when they get the type they have in HOL4

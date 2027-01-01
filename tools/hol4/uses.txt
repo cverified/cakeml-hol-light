@@ -121,6 +121,7 @@ crepLang asm ast byte mlstring panLang
 crep_arith asm ast crepLang mlstring panLang
 crep_inline asm crepLang mlstring panLang
 crep_to_loop asm ast crepLang crep_arith indexedLists loopLang loop_live mlstring panLang sptree
+cv_std byte cv_type indexedLists sptree
 dataLang ast closLang mlstring sptree
 dataSem ast backend_common bvlSem closLang closSem dataLang data_space data_to_word ffi fpSem integer_word lprefix_lub misc mlstring semanticPrimitives semanticPrimitivesProps sptree word_depth
 data_live ast backend_common closLang dataLang fpSem mlstring patternMatches sptree
