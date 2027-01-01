@@ -487,6 +487,14 @@ def dump(thy):
   for l in open(C + 'tmp/hol4/%s.txt' % thy, encoding='ascii'):
     _, n, k, t = l.rstrip('\n').split('\t', 3)
     if k != 'type': out[LOC.sub('', n)] = t
+  # (what tools/hol4/unsaved.py has HOL4 save)
+  f = C + 'tmp/hol4/%szz.txt' % thy
+  if os.path.exists(f):
+    for l in open(f, encoding='ascii'):
+      _, n, k, t = l.rstrip('\n').split('\t', 3)
+      if re.match(r'zzlocal_9\d\d\d_', n):
+        out.setdefault(LOC.sub('', n),
+                       t.replace('%szz "' % thy, thy + ' "'))
   return out
 
 

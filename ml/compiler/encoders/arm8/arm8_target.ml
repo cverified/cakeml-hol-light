@@ -24,7 +24,7 @@ let _ = cake_theory "arm8_target"
   ["asm"; "asmProps"];;
 (* HOL4 ancestors outside the port: arm8_step arithmetic words *)
 
-(* HOL4 arm8_targetScript.sml:10: ML code, not ported *)
+guess_lengths ();;
 
 (* --- The next-state function --- *)
 

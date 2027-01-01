@@ -3842,9 +3842,9 @@ let memory_rel_WordOp64_alt = prove
   (word_Word ne) /\ FLOOKUP st CurrHeap = SOME (word_Word curr)
   /\ data_to_word_memoryProof_store_list ne (CONS (word_Word hd) ws) m dm =
   SOME m1 /\ memory_rel c be' ts refs (sp - (LENGTH ws + 1)) (st |+
-  (NextFree,word_Word (ne + bytes_in_word * n2w (LENGTH ws + 1)))) m1 dm
-  (CONS (dataSem_Word64 w64,make_ptr c (ne - curr) (n2w 0) (LENGTH ws))
-  vars))`,
+  (NextFree,word_Word (ne + (bytes_in_word:'a word) * (n2w (LENGTH ws + 1):'a
+  word)))) m1 dm (CONS (dataSem_Word64 w64,make_ptr c (ne - curr) (n2w 0:'a
+  word) (LENGTH ws)) vars))`,
   CHEAT_TAC);;
 
 (* [local] *)

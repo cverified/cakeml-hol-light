@@ -314,7 +314,13 @@ let bviProps_case_eq_thms = prove
 (* HOL4 bviPropsScript.sml:127-137: a theorem that HOL4 states as the value
    of an ML expression: evaluate_LENGTH *)
 
-let bviProps_evaluate_LENGTH = evaluate_LENGTH;;
+(* HOL4 bviPropsScript.sml:139-140: HOL4 computes this statement *)
+(* evaluate_LENGTH *)
+let bviProps_evaluate_LENGTH = prove
+ (`!(xs:bvi_exp list) (s:bvlSem_v list) (env:('a,'b)bviSem_state). (match
+  bviSem_evaluate (xs,s,env) with (v2,s1) -> (match v2 with Rval res ->
+  LENGTH xs = LENGTH res | Rerr v7 -> T))`,
+  CHEAT_TAC);;
 
 (* evaluate_IMP_LENGTH *)
 let bviProps_evaluate_IMP_LENGTH = prove

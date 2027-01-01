@@ -1226,13 +1226,13 @@ let evaluate_mc_iop = prove
   (word_bignumProof_state_clock_fupd (K l) ARB))) t cs t frame ==> (iop =
   multiword_Div \/ iop = multiword_Mod ==> ~(i2 = &0)) ==>
   word_bignum_compile n l' 1 (n + 1,[]) mc_iop_code = (p1,l1,i',cs) ==>
-  wordSem_get_var 0 t = SOME ret_val ==> (mc_header (i2mw i2) = n2w 0 <=> SND
-  (i2mw i2) = []) ==> (mc_header (i2mw i1) = n2w 0 <=> SND (i2mw i1) = [])
-  ==> mc_div_max (SND (i2mw i1)) (SND (i2mw i2)) zs + 2 * LENGTH zs + 2 <= l
-  ==> LENGTH (SND (i2mw i1)) + LENGTH (SND (i2mw i2)) < LENGTH zs ==> 3 <
-  dimindex (:'a) ==> LENGTH zs < dimword (:'a) DIV 2 ==> ~(iop =
-  multiword_Lt) ==> ~(iop = multiword_Eq) ==> ~(iop = multiword_Dec) ==>
-  good_dimindex (:'a) ==> (?(zs1:('a word) list) (l2:num)
+  wordSem_get_var 0 t = SOME ret_val ==> (mc_header (i2mw i2) = (n2w 0:'a
+  word) <=> SND (i2mw i2) = []) ==> (mc_header (i2mw i1) = (n2w 0:'a word)
+  <=> SND (i2mw i1) = []) ==> mc_div_max (SND (i2mw i1)) (SND (i2mw i2)) zs +
+  2 * LENGTH zs + 2 <= l ==> LENGTH (SND (i2mw i1)) + LENGTH (SND (i2mw i2))
+  < LENGTH zs ==> 3 < dimindex (:'a) ==> LENGTH zs < dimword (:'a) DIV 2 ==>
+  ~(iop = multiword_Lt) ==> ~(iop = multiword_Eq) ==> ~(iop = multiword_Dec)
+  ==> good_dimindex (:'a) ==> (?(zs1:('a word) list) (l2:num)
   (t2:('a,'c,'d)wordSem_state). mc_iop (l,mc_header (i2mw i1),mc_header (i2mw
   i2),int_op_rep iop,SND (i2mw i1),SND (i2mw i2),zs) = (l2,mc_header (i2mw
   (multiword_int_op iop i1 i2)),SND (i2mw i1),SND (i2mw i2),APPEND (SND (i2mw

@@ -21,7 +21,7 @@ needs "misc/misc.ml";;
 let _ = cake_theory "ag32_targetProof"
   ["ag32_target"; "asm"];;
 
-(* HOL4 ag32_targetProofScript.sml:10: ML code, not ported *)
+guess_lengths ();;
 
 (* some lemmas ---------------------------------------------------------- *)
 

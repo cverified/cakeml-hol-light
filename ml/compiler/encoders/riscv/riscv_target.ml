@@ -21,7 +21,7 @@ let _ = cake_theory "riscv_target"
   ["asm"; "asmProps"];;
 (* HOL4 ancestors outside the port: riscv_step *)
 
-(* HOL4 riscv_targetScript.sml:10: ML code, not ported *)
+guess_lengths ();;
 
 let riscv_next_def = new_definition
   `riscv_next s = THE (riscv_NextRISCV s)`;;

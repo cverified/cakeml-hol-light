@@ -203,7 +203,7 @@ let IMP_AG32_SPEC_LEMMA = prove
      SPEC AG32_MODEL p {} q`,
   CHEAT_TAC);;
 
-(* HOL4 ag32_progScript.sml:316: ML code, not ported *)
+guess_lengths ();;
 let BYTES_TO_WORD_LEMMA = prove
  (`!w. (31 >< 24) w @@ (23 >< 16) w @@ (15 >< 8) w @@ (7 >< 0) w = w`,
   CHEAT_TAC);;

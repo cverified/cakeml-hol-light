@@ -21,7 +21,7 @@ let _ = cake_theory "x64_target"
   ["asm"; "asmProps"];;
 (* HOL4 ancestors outside the port: x64_step *)
 
-(* HOL4 x64_targetScript.sml:10: ML code, not ported *)
+guess_lengths ();;
 
 (* --- The next-state function --- *)
 

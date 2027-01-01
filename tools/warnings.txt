@@ -401,7 +401,6 @@ cmlParse	Overload cmlpegexec
 mlvector	derive vector_nchotomy: no regexp_compilerTheory.vector_nchotomy
 mlvector	ML code skipped: val toList_aux_ind = theorem"toList_aux_ind";
 export	ML code skipped: val preamble_tm =   ``(MAP (\n. strlit(n ++ "\n"))       ["/
-x64_target	ML code skipped: val () = wordsLib.guess_lengths()
 x64_target	Overload reg
 x64_target	Overload xr
 x64_target	Overload ld
@@ -424,7 +423,6 @@ export_x64	line 30 is 83 characters
 export_x64	line 333 is 88 characters
 export_x64	line 336 is 81 characters
 export_x64	line 337 is 99 characters
-arm8_target	ML code skipped: val () = wordsLib.guess_lengths ()
 arm8_target	ML code skipped: val temp = ``26w : word5``
 arm8_target	ML code skipped: val eval = rhs o concl o EVAL val off_min9 = eval ``sw2sw (I
 arm8_target	ML code skipped: val loc_min = eval ``sw2sw (INT_MINw: word32) : word64`` val
@@ -438,7 +436,6 @@ export_arm8	ML code skipped: val (ffi_code_true,ffi_code_false) =     (``^ffi_co
 export_arm8	ML code skipped: val ffi_code =   ``λret. if ret then ^ffi_code_true else ^ff
 export_arm8	ML code skipped: val entry_point_code =   ``(List (MAP (\n. strlit(n ++ "\n")
 export_arm8	line 31 is 83 characters
-arm7_target	ML code skipped: val () = wordsLib.guess_lengths ();
 arm7_target	Overload enc
 arm7_target	ML code skipped: val eval = rhs o concl o EVAL val min8 = eval ``-(w2w (UINT_
 arm7_target	ML code skipped: val (arm7_config, arm7_asm_ok) = asmLib.target_asm_rwts [] `
@@ -464,7 +461,6 @@ export_mips	ML code skipped: val (ffi_code_true,ffi_code_false) =     (``^ffi_co
 export_mips	ML code skipped: val ffi_code =   ``λret. if ret then ^ffi_code_true else ^ff
 export_mips	ML code skipped: val entry_point_code =   ``(List (MAP (\n. strlit(n ++ "\n")
 export_mips	line 31 is 83 characters
-riscv_target	ML code skipped: val () = wordsLib.guess_lengths()
 riscv_target	ML code skipped: val eval = rhs o concl o EVAL val min12 = eval ``sw2sw (INT_
 riscv_target	Overload temp_reg
 riscv_target	ML code skipped: val (riscv_config, riscv_asm_ok) = asmLib.target_asm_rwts []
@@ -6525,10 +6521,8 @@ ag32_prog	ML code skipped: val ag32_el_11 = DB.fetch "-" "ag32_el_11"; val ag32_
 ag32_prog	ML code skipped: val PUSH_IN_INTO_IF = METIS_PROVE []   ``!g x y z. (x IN (if
 ag32_prog	ML code skipped: val lemma =   METIS_PROVE [SPLIT_ag32_proj]   ``p (ag32_proj
 ag32_prog	ML code skipped: val AG32_SPEC_CODE =   SPEC_CODE |> ISPEC ``AG32_MODEL``   |
-ag32_prog	ML code skipped: val _ = wordsLib.guess_lengths();
 ag32_prog	derive IMP_AG32_SPEC: rule ONCE_REWRITE_RULE/7
 ag32_prog	ML code skipped: val get_mem_word_def = ag32_memoryTheory.get_mem_word_def
-ag32_targetProof	ML code skipped: val () = wordsLib.guess_lengths()
 ag32_targetProof	ML code skipped: val jump_lem =   blastLib.BBLAST_PROVE    ``!c: word32. 0xFF
 ag32_targetProof	ML code skipped: val jump_lem2 =   blastLib.BBLAST_PROVE    ``!c: word32.    
 ag32_targetProof	ML code skipped: val jump_lem3 =   blastLib.BBLAST_PROVE    ``!c: word32.    
@@ -6620,7 +6614,6 @@ ag32BootstrapProof	ML code skipped: val compile_correct_applied =   MATCH_MP com
 ag32BootstrapProof	derive cake_compiled_thm: no cake_output
 ag32BootstrapProof	derive cake_machine_sem: no compile_correct_applied
 ag32BootstrapProof	ML code skipped: val _ = check_thm cake_extract_writes; val _ = check_thm cak
-arm8_targetProof	ML code skipped: val () = wordsLib.guess_lengths ()
 arm8_targetProof	ML code skipped: fun cases_on_DecodeBitMasks (g as (asl, _)) =    let       v
 arm8_targetProof	ML code skipped: val ev = EVAL THENC DEPTH_CONV bitstringLib.v2w_n2w_CONV
 arm8_targetProof	ML code skipped: val replicate1 = GEN_ALL (EVAL ``replicate v 1``)
@@ -6661,7 +6654,6 @@ compute_evalProof	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\
 compute_evalProof	FILE_PATCH matches nothing: \(\\ctxt\.\s+alist_to_fmap\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+consts_of_upd\s+ctxt\)\)\s+ctxt\)\)\s+thy
 compute_evalProof	FILE_PATCH matches nothing: \(\\ctxt\.\s+set_of_list\s+\(\(\\ctxt\.\s+FLAT\s+\(MAP\s+\(\\upd\.\s+APPEND\s+\(axexts_of_upd\s+upd\)\s+\(conexts_of_upd\s+upd\)\)\s+ctxt\)\)\s+ctxt\)\)\s+thy
 compute_execProof	derive exec_lemma: no listTheory.LIST_TO_SET
-x64_targetProof	ML code skipped: val () = wordsLib.guess_lengths()
 x64_targetProof	Overload reg
 x64_targetProof	ML code skipped: val Zreg2num_num2Zreg_imp =    fst (Thm.EQ_IMP_RULE (SPEC_AL
 x64_targetProof	ML code skipped: val const_lem1 =    blastLib.BBLAST_PROVE      ``!c: word64.

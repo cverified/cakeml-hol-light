@@ -19,7 +19,7 @@ needs "lib/bitstring.ml";;
 let _ = cake_theory "arm8_targetProof"
   ["arm8_target"; "asm"];;
 
-(* HOL4 arm8_targetProofScript.sml:14: ML code, not ported *)
+guess_lengths ();;
 
 (* some lemmas ------------------------------------------------------------- *)
 

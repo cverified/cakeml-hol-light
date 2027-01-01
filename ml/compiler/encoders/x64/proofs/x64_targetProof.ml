@@ -20,7 +20,7 @@ needs "lib/x64.ml";;
 let _ = cake_theory "x64_targetProof"
   ["asm"; "x64_target"];;
 
-(* HOL4 x64_targetProofScript.sml:14: ML code, not ported *)
+guess_lengths ();;
 
 (* HOL4 x64_targetProofScript.sml:16: the overload reg, which the port
    expands *)
