@@ -14,10 +14,13 @@
   Removes unreachable globals from the code.
 *)
 
+needs "basis/pure/mlstring.ml";;
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/flatLang.ml";;
 needs "lib/spt_closure.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "flat_elim"
@@ -98,8 +101,40 @@ let flat_elim_is_pure_def,flat_elim_is_pure_ind = define_wf
      | flat_Letrec t funs e -> flat_elim_is_pure e
      | _ -> F`;;
 
-(* HOL4 flat_elimScript.sml:82: a theorem that HOL4 states as the value of
-   an ML expression: is_pure_def1 *)
+(* HOL4 flat_elimScript.sml:82: HOL4 computes this statement *)
+let is_pure_def1 = prove
+ (`(!(t1:tra) (pes:(flat_pat#flat_exp) list) (e:flat_exp). flat_elim_is_pure
+  (flat_Handle t1 e pes) <=> flat_elim_is_pure e) /\ (!(t1:tra) (l:lit).
+  flat_elim_is_pure (flat_Lit t1 l) <=> T) /\ (!(t1:tra) (id_option:(num#num
+  option) option) (es:flat_exp list). flat_elim_is_pure (flat_Con t1
+  id_option es) <=> ALL flat_elim_is_pure es) /\ (!(t1:tra) (str:mlstring).
+  flat_elim_is_pure (flat_Var_local t1 str) <=> T) /\ (!(t:mlstring)
+  (name:mlstring) (body:flat_exp). flat_elim_is_pure (flat_Fun t name body)
+  <=> T) /\ (!(t1:tra) (g:num) (es:flat_exp list). flat_elim_is_pure
+  (flat_App t1 (flat_GlobalVarInit g) es) <=> ALL flat_elim_is_pure es)
+  /\ (!(t1:tra) (e3:flat_exp) (e2:flat_exp) (e1:flat_exp). flat_elim_is_pure
+  (flat_If t1 e1 e2 e3) <=> flat_elim_is_pure e1 /\ flat_elim_is_pure e2
+  /\ flat_elim_is_pure e3) /\ (!(t1:tra) (pes:(flat_pat#flat_exp) list)
+  (e1:flat_exp). flat_elim_is_pure (flat_Mat t1 e1 pes) <=> flat_elim_is_pure
+  e1 /\ ALL flat_elim_is_pure (MAP SND pes) /\ EX total_pat (MAP FST pes))
+  /\ (!(t1:tra) (opt:mlstring option) (e2:flat_exp) (e1:flat_exp).
+  flat_elim_is_pure (flat_Let t1 opt e1 e2) <=> flat_elim_is_pure e1
+  /\ flat_elim_is_pure e2) /\ (!(t:mlstring)
+  (funs:(mlstring#mlstring#flat_exp) list) (e:flat_exp). flat_elim_is_pure
+  (flat_Letrec t funs e) <=> flat_elim_is_pure e) /\ (!(v1:flat_exp) (v:tra).
+  flat_elim_is_pure (flat_Raise v v1) <=> F) /\ (!(v64:ast_op) (v17:flat_exp
+  list) (v15:tra). flat_elim_is_pure (flat_App v15 (flat_Src v64) v17) <=> F)
+  /\ (!(v65:num) (v17:flat_exp list) (v15:tra). flat_elim_is_pure (flat_App
+  v15 (flat_GlobalVarAlloc v65) v17) <=> F) /\ (!(v67:num) (v17:flat_exp
+  list) (v15:tra). flat_elim_is_pure (flat_App v15 (flat_GlobalVarLookup v67)
+  v17) <=> F) /\ (!(v69:num) (v68:num) (v17:flat_exp list) (v15:tra).
+  flat_elim_is_pure (flat_App v15 (flat_TagLenEq v68 v69) v17) <=> F)
+  /\ (!(v70:num) (v17:flat_exp list) (v15:tra). flat_elim_is_pure (flat_App
+  v15 (flat_LenEq v70) v17) <=> F) /\ (!(v71:num) (v17:flat_exp list)
+  (v15:tra). flat_elim_is_pure (flat_App v15 (flat_El v71) v17) <=> F)
+  /\ (!(v17:flat_exp list) (v15:tra). flat_elim_is_pure (flat_App v15 flat_Id
+  v17) <=> F)`,
+  CHEAT_TAC);;
 
 (* the clauses in three quotations: es is (exp list) and (_)list; fs is
    (_#_#_)list and (_)list; pes is ((pat # exp) list), (_)list and (_#_)list,

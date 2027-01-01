@@ -729,7 +729,7 @@ let simple_do_app_thm = prove
    sr t1 t2 /\ flatSem_do_app s2 op vs2 = SOME (t2,r2)))`,
   CHEAT_TAC);;
 
-let evaluate_match_def = new_definition
+let flatProps_evaluate_match_def = new_definition
   `flatProps_evaluate_match env s v pes err_v =
      match pmatch_rows pes s v with Match_type_error -> (s,Rerr (Rabort
        Rtype_error))

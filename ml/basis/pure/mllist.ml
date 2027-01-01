@@ -293,8 +293,10 @@ let LENGTH_AUX_def,LENGTH_AUX_ind = define_rec
   `(LENGTH_AUX [] (n:num) = (n:num)) /\
    (LENGTH_AUX (CONS x xs) (n:num) = ((LENGTH_AUX xs (n + 1)):num))`;;
 
-(* HOL4 mllistScript.sml:572-575: a theorem that HOL4 states as the value of
-   an ML expression: LENGTH_AUX_THM *)
+(* HOL4 mllistScript.sml:572-575: HOL4 computes this statement *)
+let LENGTH_AUX_THM = prove
+ (`LENGTH (xs:'a list) = LENGTH_AUX xs 0`,
+  CHEAT_TAC);;
 
 let mllist_list_compare_def = list_compare_def;;
 

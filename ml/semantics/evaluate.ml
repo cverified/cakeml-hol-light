@@ -350,14 +350,30 @@ let full_evaluate_ind =
 (* HOL4 evaluateScript.sml:334-338: the ML values that the definitions below
    antiquote *)
 
-(* HOL4 evaluateScript.sml:340: a theorem that HOL4 states as the value of
-   an ML expression: evaluate_def *)
+(* HOL4 evaluateScript.sml:340: HOL4 computes this statement *)
+(* HOL4 evaluateScript.sml:340: a theorem whose statement the port cannot
+   state yet: evaluate_def *)
 
-(* HOL4 evaluateScript.sml:342: a theorem that HOL4 states as the value of
-   an ML expression: evaluate_match_def *)
+(* HOL4 evaluateScript.sml:342: HOL4 computes this statement *)
+let evaluate_match_def = prove
+ (`(!(v:semanticPrimitives_v) (st:'ffi semanticPrimitives_state)
+  (err_v:semanticPrimitives_v) (env:semanticPrimitives_v sem_env).
+  evaluate_evaluate_match st env v [] err_v = (st,Rerr (Rraise err_v)))
+  /\ (!(v:semanticPrimitives_v) (st:'ffi semanticPrimitives_state)
+  (pes:(ast_pat#ast_exp) list) (p:ast_pat) (err_v:semanticPrimitives_v)
+  (env:semanticPrimitives_v sem_env) (e:ast_exp). evaluate_evaluate_match st
+  env v (CONS (p,e) pes) err_v = ((if ALL_DISTINCT (ast_pat_bindings p) then
+  (match semanticPrimitives_pmatch (sem_env_c env)
+  (semanticPrimitives_state_refs st) p v [] with No_match ->
+  evaluate_evaluate_match st env v pes err_v | Match_type_error -> st,Rerr
+  (Rabort Rtype_error) | Match env_v' -> evaluate st (sem_env_v_fupd (K
+  (nsAppend (alist_to_ns env_v') (sem_env_v env))) env) [e]) else st),Rerr
+  (Rabort Rtype_error)))`,
+  CHEAT_TAC);;
 
-(* HOL4 evaluateScript.sml:344: a theorem that HOL4 states as the value of
-   an ML expression: evaluate_decs_def *)
+(* HOL4 evaluateScript.sml:344: HOL4 computes this statement *)
+(* HOL4 evaluateScript.sml:344: a theorem whose statement the port cannot
+   state yet: evaluate_decs_def *)
 
 (* [allow_rebind] *)
 let evaluate_ind =

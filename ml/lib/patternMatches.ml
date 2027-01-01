@@ -2,7 +2,7 @@
 (*  patternMatches: ported from HOL4's
     src/pattern_matches/patternMatchesScript.sml
     A HOL4 library theory, of which the port has the definitions
-    that CakeML needs.  Needed by 5 files of the port.  *)
+    that CakeML needs.  Needed by 9 files of the port.  *)
 (* ======================================================== *)
 
 (* this file needs nothing of the port *)

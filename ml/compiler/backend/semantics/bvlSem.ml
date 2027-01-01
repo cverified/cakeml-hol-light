@@ -950,7 +950,7 @@ let bvlSem_initial_state_def = new_definition
 
 let bvlSem_semantics_def = new_definition
   `bvlSem_semantics init_ffi code co cc start' =
-   (let es = [bvl_Call 0 (SOME start') []] in
+   let es = [bvl_Call 0 (SOME start') []] in
    let init = bvlSem_initial_state init_ffi code co cc in
      if ?k. FST (bvlSem_evaluate (es,[],init k)) = Rerr (Rabort Rtype_error)
        then ffi_Fail
@@ -966,7 +966,7 @@ let bvlSem_semantics_def = new_definition
         ffi_Diverge
           (build_lprefix_lub
             (IMAGE (\k. fromList (ffi_state_io_events (bvlSem_state_ffi
-               (SND (bvlSem_evaluate (es,[],init k)))))) UNIV)))`;;
+               (SND (bvlSem_evaluate (es,[],init k)))))) UNIV))`;;
 
 (* clean up *)
 

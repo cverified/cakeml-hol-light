@@ -361,8 +361,11 @@ let shift_LENGTH_LEMMA = prove
  (`!xs m l i. LENGTH (clos_annotate_shift xs m l i) = LENGTH xs`,
   CHEAT_TAC);;
 
-(* HOL4 clos_annotateScript.sml:383-387: a theorem that HOL4 states as the
-   value of an ML expression: shift_SING *)
+(* HOL4 clos_annotateScript.sml:383-387: HOL4 computes this statement *)
+let shift_SING = prove
+ (`?(y:clos_exp). clos_annotate_shift [(x:clos_exp)] (m:num) (l:num) (i:num
+  spt) = [y]`,
+  CHEAT_TAC);;
 
 let shift_CONS = prove
  (`clos_annotate_shift (CONS (x:clos_exp) xs) m l i =

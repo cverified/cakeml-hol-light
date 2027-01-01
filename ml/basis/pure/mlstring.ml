@@ -2,7 +2,7 @@
 (*  mlstring: ported from HOL4's
     basis/pure/mlstringScript.sml
     A definition theory, with 49 definitions, 2 datatypes and 113
-    theorems.  Needed by 181 files of the port.  *)
+    theorems.  Needed by 184 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -229,12 +229,12 @@ let chr_to_str_def = new_definition
    expands *)
 
 let explode_toString = prove
- (`explode (integer_word_toString c) = [c]`,
+ (`explode (chr_to_str c) = [c]`,
   CHEAT_TAC);;
 add_simp explode_toString;;
 
 let strlen_toString = prove
- (`strlen (integer_word_toString c) = 1`,
+ (`strlen (chr_to_str c) = 1`,
   CHEAT_TAC);;
 add_simp strlen_toString;;
 
@@ -337,15 +337,17 @@ let TOKENS_eq_tokens = prove
 
 (* HOL4 mlstringScript.sml:479-485: code that the source has in a comment *)
 
-(* HOL4 mlstringScript.sml:487-491: a theorem that HOL4 states as the value
-   of an ML expression: TOKENS_eq_tokens_sym *)
+(* HOL4 mlstringScript.sml:487-491: HOL4 computes this statement *)
+let TOKENS_eq_tokens_sym = prove
+ (`tokens (P:char->bool) (ls:mlstring) = MAP implode (TOKENS P (explode ls))`,
+  CHEAT_TAC);;
 
 
 let tokens_append = prove
  (`!P s1 x s2.
     P x ==>
-      (tokens P (strcat (strcat s1 (integer_word_toString x)) s2) = APPEND
-        (tokens P s1) (tokens P s2))`,
+      (tokens P (strcat (strcat s1 (chr_to_str x)) s2) = APPEND (tokens P
+        s1) (tokens P s2))`,
   CHEAT_TAC);;
 
 (* the termination relation that HOL4 gives, with
@@ -365,7 +367,7 @@ let tokens_alt_aux_def,tokens_alt_aux_ind = define_wf
 
 let substring_1_strsub = prove
  (`i < strlen s ==>
-   substring s i 1 = integer_word_toString (strsub s i)`,
+   substring s i 1 = chr_to_str (strsub s i)`,
   CHEAT_TAC);;
 
 let substring_0 = prove

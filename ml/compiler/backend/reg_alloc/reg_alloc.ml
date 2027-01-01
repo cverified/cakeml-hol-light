@@ -308,16 +308,63 @@ let update_move_related_def = new_definition
 
 (* HOL4 reg_allocScript.sml:119-123: ML code, not ported *)
 
-(* HOL4 reg_allocScript.sml:125-126: a theorem that HOL4 states as the value
-   of an ML expression: adj_ls_accessor *)
-(* HOL4 reg_allocScript.sml:127-128: a theorem that HOL4 states as the value
-   of an ML expression: node_tag_accessor *)
-(* HOL4 reg_allocScript.sml:129-130: a theorem that HOL4 states as the value
-   of an ML expression: degrees_accessor *)
-(* HOL4 reg_allocScript.sml:131-132: a theorem that HOL4 states as the value
-   of an ML expression: coalesced_accessor *)
-(* HOL4 reg_allocScript.sml:133-134: a theorem that HOL4 states as the value
-   of an ML expression: move_related_accessor *)
+(* HOL4 reg_allocScript.sml:125-126: HOL4 computes this statement *)
+let adj_ls_accessor = prove
+ (`get_adj_ls = (\(state:ra_state). M_success (ra_state_adj_ls state),state)
+  /\ (!(x:(num list) list). set_adj_ls x = (\(state:ra_state). M_success
+  set_sep_one,ra_state_adj_ls_fupd (K x) state)) /\ adj_ls_length =
+  Marray_length (\(state:ra_state). ra_state_adj_ls state) /\ adj_ls_sub =
+  Marray_sub (\(state:ra_state). ra_state_adj_ls state) reg_alloc_Subscript
+  /\ update_adj_ls = Marray_update (\(state:ra_state). ra_state_adj_ls state)
+  (\(x:(num list) list) (state:ra_state). ra_state_adj_ls_fupd (K x) state)
+  reg_alloc_Subscript`,
+  CHEAT_TAC);;
+(* HOL4 reg_allocScript.sml:127-128: HOL4 computes this statement *)
+let node_tag_accessor = prove
+ (`get_node_tag = (\(state:ra_state). M_success (ra_state_node_tag
+  state),state) /\ (!(x:reg_alloc_tag list). set_node_tag x =
+  (\(state:ra_state). M_success set_sep_one,ra_state_node_tag_fupd (K x)
+  state)) /\ node_tag_length = Marray_length (\(state:ra_state).
+  ra_state_node_tag state) /\ node_tag_sub = Marray_sub (\(state:ra_state).
+  ra_state_node_tag state) reg_alloc_Subscript /\ update_node_tag =
+  Marray_update (\(state:ra_state). ra_state_node_tag state)
+  (\(x:reg_alloc_tag list) (state:ra_state). ra_state_node_tag_fupd (K x)
+  state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
+(* HOL4 reg_allocScript.sml:129-130: HOL4 computes this statement *)
+let degrees_accessor = prove
+ (`get_degrees = (\(state:ra_state). M_success (ra_state_degrees
+  state),state) /\ (!(x:num list). set_degrees x = (\(state:ra_state).
+  M_success set_sep_one,ra_state_degrees_fupd (K x) state)) /\ degrees_length
+  = Marray_length (\(state:ra_state). ra_state_degrees state) /\ degrees_sub
+  = Marray_sub (\(state:ra_state). ra_state_degrees state)
+  reg_alloc_Subscript /\ update_degrees = Marray_update (\(state:ra_state).
+  ra_state_degrees state) (\(x:num list) (state:ra_state).
+  ra_state_degrees_fupd (K x) state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
+(* HOL4 reg_allocScript.sml:131-132: HOL4 computes this statement *)
+let coalesced_accessor = prove
+ (`get_coalesced = (\(state:ra_state). M_success (ra_state_coalesced
+  state),state) /\ (!(x:num list). set_coalesced x = (\(state:ra_state).
+  M_success set_sep_one,ra_state_coalesced_fupd (K x) state))
+  /\ coalesced_length = Marray_length (\(state:ra_state). ra_state_coalesced
+  state) /\ coalesced_sub = Marray_sub (\(state:ra_state). ra_state_coalesced
+  state) reg_alloc_Subscript /\ update_coalesced = Marray_update
+  (\(state:ra_state). ra_state_coalesced state) (\(x:num list)
+  (state:ra_state). ra_state_coalesced_fupd (K x) state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
+(* HOL4 reg_allocScript.sml:133-134: HOL4 computes this statement *)
+let move_related_accessor = prove
+ (`get_move_related = (\(state:ra_state). M_success (ra_state_move_related
+  state),state) /\ (!(x:bool list). set_move_related x = (\(state:ra_state).
+  M_success set_sep_one,ra_state_move_related_fupd (K x) state))
+  /\ move_related_length = Marray_length (\(state:ra_state).
+  ra_state_move_related state) /\ move_related_sub = Marray_sub
+  (\(state:ra_state). ra_state_move_related state) reg_alloc_Subscript
+  /\ update_move_related = Marray_update (\(state:ra_state).
+  ra_state_move_related state) (\(x:bool list) (state:ra_state).
+  ra_state_move_related_fupd (K x) state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
 
 (* Helper functions for defining the allocator *)
 

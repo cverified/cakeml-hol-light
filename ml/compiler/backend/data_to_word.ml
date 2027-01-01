@@ -3059,8 +3059,9 @@ let assign_FinaliseCons_def = new_definition
                   ((word_Assign (adjust_var dest) (word_Var (adjust_var
                     v1)),l):'a word_prog#num)`;;
 
-(* HOL4 data_to_wordScript.sml:2460-2461: a theorem that HOL4 states as the
-   value of an ML expression: all_assign_defs *)
+(* HOL4 data_to_wordScript.sml:2460-2461: HOL4 computes this statement *)
+(* HOL4 data_to_wordScript.sml:2460-2461: a theorem whose statement the port
+   cannot state yet: all_assign_defs *)
 
 let assign_def = new_definition
   `data_to_word_assign (c:data_to_word_config) (secn:num) (l:num) (dest:num)

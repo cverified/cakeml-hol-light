@@ -29,10 +29,10 @@ let cv_map_snd_def,cv_map_snd_ind = define_guess
   `cv_map_snd cv =
      cv_if (cv_ispair cv)
        (Pair (cv_snd (cv_fst cv)) (cv_map_snd (cv_snd cv)))
-       (Num (&0))`;;
+       (num_of_int (&0))`;;
 
 let cv_right_depth_def,cv_right_depth_ind = define_guess
-  `(cv_right_depth (Num _) = (0:num)) /\
+  `(cv_right_depth (num_of_int _) = (0:num)) /\
    (cv_right_depth (Pair x y) = ((cv_right_depth y + 1):num))`;;
 
 let from_fmap_def = new_definition

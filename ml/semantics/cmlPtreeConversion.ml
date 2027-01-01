@@ -46,13 +46,13 @@ let mpushPC_scope_def = new_definition
 let fixity_lookup_def,fixity_lookup_ind = define_shaped_rec
   "match"
   `fixity_lookup nm pcs =
-     (match pcs with
+     match pcs with
          [] -> NONE
        | CONS pc0 rest ->
            (match FLOOKUP (PCstate0_fixities pc0) nm with
                NONE -> fixity_lookup nm rest
              | SOME NONE -> NONE
-             | SOME r -> r))`;;
+             | SOME r -> r)`;;
 
 (* mfixity_lookup : mlstring -> num M
     'fails' if the mlstring has no fixity, even though it is perfectly

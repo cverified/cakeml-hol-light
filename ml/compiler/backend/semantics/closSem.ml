@@ -1114,7 +1114,7 @@ let initial_state_def = new_definition
 
 let semantics_def = new_definition
   `closSem_semantics ffi ma code co cc es =
-     (let st = closSem_initial_state ffi ma code co cc in
+     let st = closSem_initial_state ffi ma code co cc in
        if ?k. FST (closSem_evaluate (es,[],st k)) = Rerr (Rabort
          Rtype_error) then ffi_Fail
        else match some (\res.
@@ -1129,7 +1129,7 @@ let semantics_def = new_definition
           ffi_Diverge
             (build_lprefix_lub
               (IMAGE (\k. fromList (ffi_state_io_events (closSem_state_ffi
-                 (SND (closSem_evaluate (es,[],st k)))))) UNIV)))`;;
+                 (SND (closSem_evaluate (es,[],st k)))))) UNIV))`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

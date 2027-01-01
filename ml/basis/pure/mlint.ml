@@ -390,8 +390,8 @@ let num_to_str_imp_cons = prove
 
 let num_to_str_APPEND_11 = prove
  (`APPEND s1 (CONS x1 xs1) = APPEND s2 (CONS x2 xs2) /\
-   mlint_toString n1 = implode s1 /\
-   mlint_toString n2 = implode s2 /\
+   num_to_str n1 = implode s1 /\
+   num_to_str n2 = implode s2 /\
    ~(48 <= ORD x1 /\ ORD x1 <= 57) /\
    ~(48 <= ORD x2 /\ ORD x2 <= 57) ==>
    n1 = n2 /\ CONS x1 xs1 = CONS x2 xs2`,

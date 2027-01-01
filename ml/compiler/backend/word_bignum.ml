@@ -486,8 +486,602 @@ let mc_use_fac_code_def = to_deep mc_use_fac_def;;
 
 (* HOL4 word_bignumScript.sml:403-405: code that the source has in a comment *)
 
-(* HOL4 word_bignumScript.sml:414-415: a theorem that HOL4 states as the
-   value of an ML expression: all_code_defs *)
+(* HOL4 word_bignumScript.sml:414-415: HOL4 computes this statement *)
+let all_code_defs = prove
+ (`mc_iop_code = word_bignum_If asm_Lower 3 (asm_Imm (n2w 2))
+  (word_bignum_Seq mc_isub_flip_code (word_bignum_Seq (word_bignum_Assign 2
+  (word_Var 1)) (word_bignum_Seq (word_bignum_Assign 1 (word_Var 0))
+  (word_bignum_Seq mc_iadd_code (word_bignum_Seq (word_bignum_Delete [21; 17;
+  15; 14; 16; 19; 18; 20; 6; 13; 4; 11; 8; 12; 9; 7; 2; 3; 1; 0])
+  word_bignum_Skip))))) (word_bignum_If asm_Equal 3 (asm_Imm (n2w 4))
+  (word_bignum_Seq (word_bignum_Assign 2 (word_Var 1)) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Var 0)) (word_bignum_Seq mc_imul_code
+  (word_bignum_Seq (word_bignum_Delete [21; 17; 15; 14; 16; 19; 18; 20; 6;
+  13; 4; 11; 8; 12; 9; 7; 2; 3; 1; 0]) word_bignum_Skip)))) (word_bignum_Seq
+  (word_bignum_Assign 3 (word_Op asm_Sub [word_Var 3; word_Const (n2w 5)]))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Var 0)) (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Var 1)) (word_bignum_Seq mc_idiv_code
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Var 11)) (word_bignum_Seq
+  (word_bignum_Delete [21; 17; 15; 14; 16; 19; 18; 20; 6; 13; 4; 11; 8; 12;
+  9; 7; 2; 3; 1; 0]) word_bignum_Skip))))))) /\ mc_isub_flip_code =
+  word_bignum_If asm_Equal 3 (asm_Imm (n2w 0)) word_bignum_Skip
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Op asm_Xor [word_Var 1;
+  word_Const (n2w 1)])) word_bignum_Skip) /\ mc_imul_code = word_bignum_Seq
+  (word_bignum_Assign 10 (word_Const (n2w 0))) (word_bignum_If asm_Equal 1
+  (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [13; 0; 3; 4; 11; 8;
+  12; 9; 7; 2; 1]) word_bignum_Skip) (word_bignum_If asm_Equal 2 (asm_Imm
+  (n2w 0)) (word_bignum_Seq (word_bignum_Delete [13; 0; 3; 4; 11; 8; 12; 9;
+  7; 2; 1]) word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 0
+  (word_Const (n2w 0))) (word_bignum_Seq (word_bignum_Assign 10 (word_Var 2))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Shift Lsr (word_Var 10)
+  (word_Const (n2w 1)))) (word_bignum_Seq mc_mul_zero_code (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 1)) (word_bignum_Seq (word_bignum_Assign
+  10 (word_Op asm_And [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Var 2)) (word_bignum_Seq (word_bignum_Assign
+  11 (word_Op asm_And [word_Var 11; word_Const (n2w 1)])) (word_bignum_Seq
+  mc_imul1_code (word_bignum_Seq (word_bignum_Assign 7 (word_Var 1))
+  (word_bignum_Seq (word_bignum_Assign 7 (word_Shift Lsr (word_Var 7)
+  (word_Const (n2w 1)))) (word_bignum_Seq (word_bignum_Assign 9 (word_Var 2))
+  (word_bignum_Seq (word_bignum_Assign 9 (word_Shift Lsr (word_Var 9)
+  (word_Const (n2w 1)))) (word_bignum_Seq (word_bignum_Assign 10 (word_Const
+  (n2w 0))) (word_bignum_Seq (word_bignum_Assign 12 (word_Const (n2w 0)))
+  (word_bignum_Seq mc_mul_code (word_bignum_Seq (word_bignum_Assign 8
+  (word_Const (n2w 0))) (word_bignum_Seq mc_fix_code (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Shift Lsl (word_Var 10) (word_Const (n2w 1))))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10;
+  word_Var 13])) (word_bignum_Seq (word_bignum_Delete [13; 0; 3; 4; 11; 8;
+  12; 9; 7; 2; 1]) word_bignum_Skip))))))))))))))))))))))) /\ mc_mul_code =
+  word_bignum_Loop F [1; 0; 2; 3; 4; 11; 8] (word_bignum_If asm_Equal 7
+  (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Add
+  [word_Var 10; word_Var 9])) (word_bignum_Seq (word_bignum_Delete [1; 0; 2;
+  3; 4; 11; 8; 12; 9; 7]) word_bignum_Skip)) (word_bignum_Seq
+  (word_bignum_Assign 7 (word_Op asm_Sub [word_Var 7; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Load 8 12 word_bignum_In1) (word_bignum_Seq
+  (word_bignum_Assign 12 (word_Op asm_Add [word_Var 12; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Assign 11 (word_Const (n2w 0)))
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Var 11)) (word_bignum_Seq
+  mc_mul_pass_code (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub
+  [word_Var 10; word_Var 9])) (word_bignum_Seq (word_bignum_Delete [1; 0; 2;
+  3; 4; 11; 8]) word_bignum_Continue))))))))) /\ mc_mul_pass_code =
+  word_bignum_Loop F [0; 2; 3; 4] (word_bignum_If asm_Equal 9 (asm_Reg 11)
+  (word_bignum_Seq (word_bignum_Store 1 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Delete [0; 2; 3; 4; 11; 8])
+  word_bignum_Skip))) (word_bignum_Seq (word_bignum_Load 3 10
+  word_bignum_Out) (word_bignum_Seq (word_bignum_Load 2 11 word_bignum_In2)
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Var 8)) (word_bignum_Seq
+  mc_single_mul_add_code (word_bignum_Seq (word_bignum_Store 0 10)
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Var 2)) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Assign 11 (word_Op asm_Add [word_Var 11;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Delete [0; 2; 3; 4])
+  word_bignum_Continue)))))))))) /\ mc_imul1_code = word_bignum_If asm_Equal
+  10 (asm_Reg 11) (word_bignum_Seq (word_bignum_Assign 13 (word_Const (n2w
+  0))) word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 13 (word_Const
+  (n2w 1))) word_bignum_Skip) /\ mc_iadd_code = word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 1)) (word_bignum_Seq (word_bignum_Assign
+  10 (word_Op asm_And [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Var 2)) (word_bignum_Seq (word_bignum_Assign
+  11 (word_Op asm_And [word_Var 11; word_Const (n2w 1)])) (word_bignum_If
+  asm_Equal 10 (asm_Reg 11) (word_bignum_Seq (word_bignum_Assign 1
+  (word_Shift Lsr (word_Var 1) (word_Const (n2w 1)))) (word_bignum_Seq
+  (word_bignum_Assign 2 (word_Shift Lsr (word_Var 2) (word_Const (n2w 1))))
+  (word_bignum_Seq mc_iadd1_code (word_bignum_Seq (word_bignum_Assign 8
+  (word_Const (n2w 0))) (word_bignum_Seq (word_bignum_Assign 9 (word_Var 8))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Var 8)) (word_bignum_Seq
+  mc_add_code (word_bignum_Seq mc_iadd3_code (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Shift Lsl (word_Var 10) (word_Const (n2w 1))))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10;
+  word_Var 11])) (word_bignum_Seq (word_bignum_Delete [12; 9; 11; 0; 8; 3; 2;
+  1]) word_bignum_Skip))))))))))) (word_bignum_Seq (word_bignum_Assign 12
+  (word_Var 10)) (word_bignum_Seq (word_bignum_Assign 10 (word_Var 1))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Shift Lsr (word_Var 10)
+  (word_Const (n2w 1)))) (word_bignum_Seq (word_bignum_Assign 11 (word_Var
+  2)) (word_bignum_Seq (word_bignum_Assign 11 (word_Shift Lsr (word_Var 11)
+  (word_Const (n2w 1)))) (word_bignum_Seq mc_compare_code (word_bignum_If
+  asm_Equal 10 (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [12; 9;
+  11; 0; 8; 3; 2; 1]) word_bignum_Skip) (word_bignum_Seq mc_iadd2_code
+  (word_bignum_Seq (word_bignum_Assign 8 (word_Const (n2w 0)))
+  (word_bignum_Seq (word_bignum_Assign 9 (word_Var 8)) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 8)) (word_bignum_Seq (word_bignum_Assign 1
+  (word_Shift Lsr (word_Var 1) (word_Const (n2w 1)))) (word_bignum_Seq
+  (word_bignum_Assign 2 (word_Shift Lsr (word_Var 2) (word_Const (n2w 1))))
+  (word_bignum_Seq mc_sub_code (word_bignum_Seq mc_iadd3_code
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Shift Lsl (word_Var 10)
+  (word_Const (n2w 1)))) (word_bignum_Seq (word_bignum_Assign 10 (word_Op
+  asm_Add [word_Var 10; word_Var 12])) (word_bignum_Seq (word_bignum_Delete
+  [12; 9; 11; 0; 8; 3; 2; 1]) word_bignum_Skip))))))))))))))))))))))
+  /\ mc_sub_code = word_bignum_Seq (word_bignum_Assign 2 (word_Op asm_Sub
+  [word_Var 2; word_Var 1])) (word_bignum_Seq mc_sub_loop_code
+  (word_bignum_Seq mc_fix_code (word_bignum_Seq (word_bignum_Delete [3])
+  word_bignum_Skip))) /\ mc_sub_loop_code = word_bignum_Seq
+  (word_bignum_Assign 1 (word_Op asm_Add [word_Var 1; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Assign 2 (word_Op asm_Add [word_Var 2;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Assign 3 (word_Const
+  (n2w 1))) (word_bignum_Seq (word_bignum_Assign 8 (word_Op asm_Sub [word_Var
+  8; word_Const (n2w 0)])) (word_bignum_Seq mc_sub_loop1_code
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Var 2)) (word_bignum_Seq
+  (word_bignum_Assign 9 (word_Const (n2w 0))) (word_bignum_Seq
+  mc_sub_loop2_code (word_bignum_Seq (word_bignum_Delete [3])
+  word_bignum_Skip)))))))) /\ mc_sub_loop2_code = word_bignum_Loop F []
+  (word_bignum_If asm_Equal 1 (asm_Imm (n2w 1)) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Const (n2w 0))) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Op asm_Sub [word_Var 1;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 8 10
+  word_bignum_In1) (word_bignum_Seq (word_bignum_Sub 8 3 8 (asm_Reg 9)
+  (asm_Reg 3)) (word_bignum_Seq (word_bignum_Store 8 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  word_bignum_Continue)))))) /\ mc_sub_loop1_code = word_bignum_Loop F []
+  (word_bignum_If asm_Equal 1 (asm_Imm (n2w 1)) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Const (n2w 0))) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Op asm_Sub [word_Var 1;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 8 10
+  word_bignum_In1) (word_bignum_Seq (word_bignum_Load 9 10 word_bignum_In2)
+  (word_bignum_Seq (word_bignum_Sub 8 3 8 (asm_Reg 9) (asm_Reg 3))
+  (word_bignum_Seq (word_bignum_Store 8 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  word_bignum_Continue))))))) /\ mc_iadd2_code = word_bignum_Seq
+  (word_bignum_Assign 0 (word_Const (n2w 0))) (word_bignum_If asm_Equal 10
+  (asm_Imm (n2w 1)) (word_bignum_Seq word_bignum_Swap (word_bignum_Seq
+  (word_bignum_Assign 12 (word_Op asm_Xor [word_Var 12; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Const (n2w 1)))
+  (word_bignum_Seq (word_bignum_Delete [8; 10]) word_bignum_Skip))))
+  (word_bignum_Seq (word_bignum_Assign 8 (word_Var 1)) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Var 2)) (word_bignum_Seq (word_bignum_Assign 2
+  (word_Var 8)) (word_bignum_Seq (word_bignum_Delete [8; 10])
+  word_bignum_Skip))))) /\ mc_iadd3_code = word_bignum_If asm_Equal 0
+  (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [0])
+  word_bignum_Skip) (word_bignum_Seq word_bignum_Swap (word_bignum_Seq
+  (word_bignum_Delete [0]) word_bignum_Skip)) /\ mc_add_code =
+  word_bignum_Seq (word_bignum_Assign 2 (word_Op asm_Sub [word_Var 2;
+  word_Var 1])) (word_bignum_Seq mc_add_loop_code (word_bignum_Seq
+  (word_bignum_Delete [3]) word_bignum_Skip)) /\ mc_add_loop_code =
+  word_bignum_Seq (word_bignum_Assign 1 (word_Op asm_Add [word_Var 1;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Assign 2 (word_Op
+  asm_Add [word_Var 2; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Assign 3 (word_Const (n2w 0))) (word_bignum_Seq
+  mc_add_loop1_code (word_bignum_Seq (word_bignum_Assign 1 (word_Var 2))
+  (word_bignum_Seq (word_bignum_Assign 9 (word_Const (n2w 0)))
+  (word_bignum_Seq mc_add_loop2_code (word_bignum_If asm_Equal 3 (asm_Imm
+  (n2w 0)) (word_bignum_Seq (word_bignum_Delete [3]) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 8 (word_Const (n2w 1)))
+  (word_bignum_Seq (word_bignum_Store 8 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Delete [3]) word_bignum_Skip)))))))))))
+  /\ mc_add_loop2_code = word_bignum_Loop F [] (word_bignum_If asm_Equal 1
+  (asm_Imm (n2w 1)) (word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w
+  0))) word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 1 (word_Op
+  asm_Sub [word_Var 1; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Load 8 10 word_bignum_In1) (word_bignum_Seq (word_bignum_Add 8
+  3 8 (asm_Reg 9) (asm_Reg 3)) (word_bignum_Seq (word_bignum_Store 8 10)
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10;
+  word_Const (n2w 1)])) word_bignum_Continue)))))) /\ mc_add_loop1_code =
+  word_bignum_Loop F [] (word_bignum_If asm_Equal 1 (asm_Imm (n2w 1))
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w 0)))
+  word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 1 (word_Op asm_Sub
+  [word_Var 1; word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 8 10
+  word_bignum_In1) (word_bignum_Seq (word_bignum_Load 9 10 word_bignum_In2)
+  (word_bignum_Seq (word_bignum_Add 8 3 8 (asm_Reg 9) (asm_Reg 3))
+  (word_bignum_Seq (word_bignum_Store 8 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  word_bignum_Continue))))))) /\ mc_iadd1_code = word_bignum_Seq
+  (word_bignum_Assign 0 (word_Const (n2w 0))) (word_bignum_If asm_Lower 1
+  (asm_Reg 2) (word_bignum_Seq word_bignum_Swap (word_bignum_Seq
+  (word_bignum_Assign 0 (word_Const (n2w 1))) (word_bignum_Seq
+  (word_bignum_Delete [8]) word_bignum_Skip))) (word_bignum_Seq
+  (word_bignum_Assign 8 (word_Var 1)) (word_bignum_Seq (word_bignum_Assign 1
+  (word_Var 2)) (word_bignum_Seq (word_bignum_Assign 2 (word_Var 8))
+  (word_bignum_Seq (word_bignum_Delete [8]) word_bignum_Skip)))))
+  /\ mc_idiv_code = word_bignum_Seq (word_bignum_Assign 0 (word_Shift Lsr
+  (word_Var 10) (word_Const (n2w 1)))) (word_bignum_Seq (word_bignum_Assign 1
+  (word_Shift Lsr (word_Var 11) (word_Const (n2w 1)))) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Xor [word_Var 10; word_Var 11]))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_And [word_Var 10;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Assign 20 (word_Var
+  10)) (word_bignum_Seq (word_bignum_Assign 21 (word_Var 11))
+  (word_bignum_Seq mc_div_code (word_bignum_Seq (word_bignum_Assign 11
+  (word_Var 21)) (word_bignum_Seq mc_idiv0_code (word_bignum_Seq
+  (word_bignum_Delete [21; 17; 15; 14; 16; 12; 19; 18; 7; 9; 8; 4; 2; 1; 20;
+  6; 0; 10; 3]) word_bignum_Skip))))))))) /\ mc_idiv0_code = word_bignum_If
+  asm_Equal 3 (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Assign 10
+  (word_Var 0)) (word_bignum_Seq (word_bignum_Assign 8 (word_Var 10))
+  (word_bignum_Seq mc_fix_code (word_bignum_Seq (word_bignum_Assign 11
+  (word_Var 10)) (word_bignum_Seq (word_bignum_Assign 2 (word_Var 20))
+  (word_bignum_Seq (word_bignum_Assign 3 (word_Var 2)) (word_bignum_Seq
+  mc_add1_call_code (word_bignum_If asm_Equal 11 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Delete [10; 9; 8; 4; 2; 1; 20; 6; 3; 0])
+  word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 11 (word_Shift Lsl
+  (word_Var 11) (word_Const (n2w 1)))) (word_bignum_Seq (word_bignum_Assign
+  11 (word_Op asm_Add [word_Var 11; word_Var 3])) (word_bignum_Seq
+  (word_bignum_Delete [10; 9; 8; 4; 2; 1; 20; 6; 3; 0])
+  word_bignum_Skip))))))))))) (word_bignum_Seq (word_bignum_Assign 2
+  (word_Var 20)) (word_bignum_Seq (word_bignum_Assign 1 (word_Var 11))
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Shift Lsr (word_Var 1)
+  (word_Const (n2w 1)))) (word_bignum_Seq mc_div_sub_call_code
+  (word_bignum_Seq mc_idiv_mod_header_code (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Var 6)) (word_bignum_Seq (word_bignum_Delete
+  [10; 9; 8; 4; 2; 1; 20; 6; 3; 0]) word_bignum_Skip)))))))
+  /\ mc_idiv_mod_header_code = word_bignum_If asm_Equal 6 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Delete [11]) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 6 (word_Shift Lsl (word_Var 6)
+  (word_Const (n2w 1)))) (word_bignum_If asm_Test 11 (asm_Imm (n2w 1))
+  (word_bignum_Seq (word_bignum_Delete [11]) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 6 (word_Op asm_Add [word_Var 6;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Delete [11])
+  word_bignum_Skip)))) /\ mc_div_sub_call_code = word_bignum_If asm_Equal 2
+  (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [10; 3; 9; 8; 4; 2;
+  1]) word_bignum_Skip) (word_bignum_If asm_Equal 6 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Delete [10; 3; 9; 8; 4; 2; 1])
+  word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 8 (word_Var 6))
+  (word_bignum_Seq (word_bignum_Assign 9 (word_Var 6)) (word_bignum_Seq
+  (word_bignum_Assign 3 (word_Var 1)) (word_bignum_Seq mc_div_sub1_code
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Var 3)) (word_bignum_Seq
+  mc_fix_code (word_bignum_Seq (word_bignum_Assign 6 (word_Var 10))
+  (word_bignum_Seq (word_bignum_Delete [10; 3; 9; 8; 4; 2; 1])
+  word_bignum_Skip))))))))) /\ mc_div_sub1_code = word_bignum_Seq
+  mc_div_sub_aux_code (word_bignum_Seq (word_bignum_Delete [4])
+  word_bignum_Skip) /\ mc_div_sub_aux_code = word_bignum_Seq
+  (word_bignum_Assign 10 (word_Const (n2w 0))) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Op asm_Add [word_Var 1; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Assign 4 (word_Const (n2w 1)))
+  (word_bignum_Seq mc_div_sub_aux1_code word_bignum_Skip)))
+  /\ mc_div_sub_aux1_code = word_bignum_Loop F [] (word_bignum_If asm_Equal 1
+  (asm_Imm (n2w 1)) (word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w
+  0))) word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 1 (word_Op
+  asm_Sub [word_Var 1; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Load 8 10 word_bignum_In2) (word_bignum_Seq (word_bignum_Load
+  9 10 word_bignum_Out) (word_bignum_Seq (word_bignum_Sub 8 4 8 (asm_Reg 9)
+  (asm_Reg 4)) (word_bignum_Seq (word_bignum_Store 8 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  word_bignum_Continue))))))) /\ mc_add1_call_code = word_bignum_If asm_Equal
+  2 (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [0; 10; 6; 2])
+  word_bignum_Skip) (word_bignum_If asm_Equal 6 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Delete [0; 10; 6; 2]) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 2 (word_Const (n2w 0)))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Var 2)) (word_bignum_Seq
+  (word_bignum_Assign 2 (word_Op asm_Xor [word_Var 2; word_Op asm_Sub
+  [word_Const (n2w 0); word_Const (n2w 1)]])) (word_bignum_Seq mc_add1_code
+  (word_bignum_Seq (word_bignum_Delete [0; 10; 6; 2]) word_bignum_Skip))))))
+  /\ mc_add1_code = word_bignum_Loop F [0] (word_bignum_If asm_Equal 10
+  (asm_Reg 11) (word_bignum_Seq (word_bignum_Assign 0 (word_Const (n2w 1)))
+  (word_bignum_Seq (word_bignum_Store 0 10) (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Op asm_Add [word_Var 11; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Delete [0; 10; 2]) word_bignum_Skip))))
+  (word_bignum_Seq (word_bignum_Load 0 10 word_bignum_Out) (word_bignum_If
+  asm_Equal 0 (asm_Reg 2) (word_bignum_Seq (word_bignum_Assign 0 (word_Const
+  (n2w 0))) (word_bignum_Seq (word_bignum_Store 0 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Delete [0]) word_bignum_Continue))))
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Op asm_Add [word_Var 0;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Store 0 10)
+  (word_bignum_Seq (word_bignum_Delete [0; 10; 2]) word_bignum_Skip))))))
+  /\ mc_div_code = word_bignum_If asm_Lower 0 (asm_Reg 1) (word_bignum_Seq
+  mc_div0_code (word_bignum_Seq (word_bignum_Delete [17; 15; 14; 16; 4; 12;
+  11; 10; 8; 19; 18; 9; 7; 2; 1]) word_bignum_Skip)) (word_bignum_If
+  asm_Equal 1 (asm_Imm (n2w 1)) (word_bignum_Seq mc_div1_code
+  (word_bignum_Seq (word_bignum_Delete [17; 15; 14; 16; 4; 12; 11; 10; 8; 19;
+  18; 9; 7; 2; 1]) word_bignum_Skip)) (word_bignum_Seq (word_bignum_Assign 18
+  (word_Var 3)) (word_bignum_Seq (word_bignum_Assign 19 (word_Var 0))
+  (word_bignum_Seq (word_bignum_Assign 7 (word_Var 1)) (word_bignum_Seq
+  (word_bignum_Assign 9 (word_Var 0)) (word_bignum_Seq (word_bignum_Assign 10
+  (word_Var 1)) (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub
+  [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 1 10
+  word_bignum_In2) (word_bignum_Seq (word_bignum_Assign 2 (word_Const (n2w
+  1))) (word_bignum_Seq mc_calc_d_code (word_bignum_Seq mc_div3_code
+  (word_bignum_Seq (word_bignum_Delete [17; 15; 14; 16; 4; 12; 11; 10; 8; 19;
+  18; 9; 7; 2; 1]) word_bignum_Skip)))))))))))) /\ mc_div3_code =
+  word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w 0)))
+  (word_bignum_Seq (word_bignum_Assign 8 (word_Var 2)) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 1)) (word_bignum_Seq (word_bignum_Assign
+  11 (word_Var 1)) (word_bignum_Seq mc_mul_by_single_code (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Const (n2w 0))) (word_bignum_Seq
+  (word_bignum_Store 1 10) (word_bignum_Seq (word_bignum_Assign 0 (word_Const
+  (n2w 0))) (word_bignum_Seq (word_bignum_Assign 1 (word_Var 0))
+  (word_bignum_Seq (word_bignum_Assign 3 (word_Var 0)) (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Var 0)) (word_bignum_Seq (word_bignum_Assign 9
+  (word_Var 7)) (word_bignum_Seq mc_top_two_code (word_bignum_Seq
+  (word_bignum_Assign 7 (word_Var 8)) (word_bignum_Seq (word_bignum_Assign 11
+  (word_Var 9)) (word_bignum_Seq (word_bignum_Assign 10 (word_Var 19))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub [word_Var 10;
+  word_Var 9])) (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Add
+  [word_Var 10; word_Const (n2w 2)])) (word_bignum_Seq (word_bignum_Assign 14
+  (word_Var 0)) (word_bignum_Seq (word_bignum_Assign 15 (word_Var 1))
+  (word_bignum_Seq (word_bignum_Assign 17 (word_Var 10)) (word_bignum_Seq
+  mc_div_loop_code (word_bignum_Seq (word_bignum_Assign 8 (word_Var 17))
+  (word_bignum_Seq (word_bignum_Assign 11 (word_Var 9)) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 9)) (word_bignum_Seq mc_div2_code
+  (word_bignum_Seq (word_bignum_Delete [17; 15; 14; 16; 4; 12; 1; 11; 10; 8;
+  19; 18; 9; 7; 2]) word_bignum_Skip))))))))))))))))))))))))))
+  /\ mc_div2_code = word_bignum_Seq (word_bignum_Assign 9 (word_Var 7))
+  (word_bignum_Seq (word_bignum_Assign 2 (word_Const (n2w 0)))
+  (word_bignum_Seq mc_simple_div1_code (word_bignum_Seq (word_bignum_Assign 9
+  (word_Var 11)) (word_bignum_Seq (word_bignum_Assign 10 (word_Var 9))
+  (word_bignum_Seq (word_bignum_Assign 7 (word_Var 8)) (word_bignum_Seq
+  mc_fix_code (word_bignum_Seq (word_bignum_Assign 6 (word_Var 10))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Var 9)) (word_bignum_Seq
+  (word_bignum_Assign 3 (word_Var 18)) (word_bignum_Seq (word_bignum_Assign 8
+  (word_Var 7)) (word_bignum_If asm_Equal 3 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Assign 11 (word_Const (n2w 0)))
+  (word_bignum_Seq mc_copy_down_code (word_bignum_Seq (word_bignum_Assign 0
+  (word_Var 7)) (word_bignum_Seq (word_bignum_Delete [2; 9; 18; 11; 10; 8;
+  7]) word_bignum_Skip)))) (word_bignum_Seq (word_bignum_Assign 0 (word_Var
+  9)) (word_bignum_Seq (word_bignum_Delete [2; 9; 18; 11; 10; 8; 7])
+  word_bignum_Skip))))))))))))) /\ mc_copy_down_code = word_bignum_Loop F [0]
+  (word_bignum_If asm_Equal 8 (asm_Imm (n2w 0)) (word_bignum_Seq
+  (word_bignum_Delete [0; 11; 10; 8]) word_bignum_Skip) (word_bignum_Seq
+  (word_bignum_Load 0 10 word_bignum_Out) (word_bignum_Seq
+  (word_bignum_Assign 8 (word_Op asm_Sub [word_Var 8; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Store 0 11)
+  (word_bignum_Seq (word_bignum_Assign 11 (word_Op asm_Add [word_Var 11;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Delete [0])
+  word_bignum_Continue))))))) /\ mc_fix_code = word_bignum_Loop F []
+  (word_bignum_If asm_Equal 10 (asm_Imm (n2w 0)) word_bignum_Skip
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub [word_Var 10;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 8 10
+  word_bignum_Out) (word_bignum_If asm_Equal 8 (asm_Imm (n2w 0))
+  word_bignum_Continue (word_bignum_Seq (word_bignum_Assign 10 (word_Op
+  asm_Add [word_Var 10; word_Const (n2w 1)])) word_bignum_Skip)))))
+  /\ mc_simple_div1_code = word_bignum_Loop F [0] (word_bignum_If asm_Equal
+  10 (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [0])
+  word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub
+  [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 0 10
+  word_bignum_Out) (word_bignum_Seq mc_single_div_code (word_bignum_Seq
+  (word_bignum_Store 0 10) (word_bignum_Seq (word_bignum_Delete [0])
+  word_bignum_Continue)))))) /\ mc_div_loop_code = word_bignum_Loop F [16; 6;
+  2; 3; 0; 4; 12; 8; 1] (word_bignum_If asm_Equal 10 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Delete [16; 6; 2; 3; 0; 4; 12; 8; 1])
+  word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 6 (word_Var 14))
+  (word_bignum_Seq (word_bignum_Assign 3 (word_Var 15)) (word_bignum_Seq
+  (word_bignum_Assign 14 (word_Var 7)) (word_bignum_Seq (word_bignum_Assign
+  15 (word_Var 9)) (word_bignum_Seq (word_bignum_Assign 16 (word_Var 10))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10;
+  word_Var 9])) (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub
+  [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 0 10
+  word_bignum_Out) (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub
+  [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 1 10
+  word_bignum_Out) (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub
+  [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 2 10
+  word_bignum_Out) (word_bignum_Seq (word_bignum_Assign 11 (word_Var 0))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Var 1)) (word_bignum_Seq
+  (word_bignum_Assign 9 (word_Var 2)) (word_bignum_Seq (word_bignum_Assign 7
+  (word_Var 3)) (word_bignum_Seq (word_bignum_Assign 8 (word_Var 6))
+  (word_bignum_Seq mc_div_guess_code (word_bignum_Seq (word_bignum_Assign 0
+  (word_Var 6)) (word_bignum_Seq (word_bignum_Assign 6 (word_Var 14))
+  (word_bignum_Seq (word_bignum_Assign 9 (word_Var 15)) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 16)) (word_bignum_Seq (word_bignum_Assign
+  10 (word_Op asm_Sub [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Assign 15 (word_Var 7)) (word_bignum_Seq (word_bignum_Assign
+  14 (word_Var 8)) (word_bignum_Seq (word_bignum_Assign 7 (word_Var 0))
+  (word_bignum_Seq mc_div_adjust_code (word_bignum_Seq (word_bignum_Assign 10
+  (word_Op asm_Sub [word_Var 10; word_Var 9])) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Sub [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w 0)))
+  (word_bignum_Seq (word_bignum_Assign 8 (word_Var 1)) (word_bignum_Seq
+  (word_bignum_Assign 8 (word_Const (n2w 1))) (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Var 1)) (word_bignum_Seq (word_bignum_Assign
+  12 (word_Var 1)) (word_bignum_Seq mc_div_sub_loop_code (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Sub [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Store 7 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Sub [word_Var 10; word_Var 9]))
+  (word_bignum_Seq (word_bignum_Assign 7 (word_Var 6)) (word_bignum_Seq
+  (word_bignum_Delete [16; 6; 2; 3; 0; 4; 12; 8; 1])
+  word_bignum_Continue)))))))))))))))))))))))))))))))))))))))))
+  /\ mc_div_sub_loop_code = word_bignum_Loop F [2; 3; 0; 4] (word_bignum_If
+  asm_Equal 9 (asm_Reg 11) (word_bignum_Seq (word_bignum_Assign 0 (word_Var
+  12)) (word_bignum_Seq (word_bignum_Load 3 10 word_bignum_Out)
+  (word_bignum_Seq mc_div_sub_code (word_bignum_Seq (word_bignum_Assign 1
+  (word_Var 3)) (word_bignum_Seq (word_bignum_Store 1 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Delete [2; 3; 0; 4; 12; 8; 1])
+  word_bignum_Skip))))))) (word_bignum_Seq (word_bignum_Assign 0 (word_Var
+  6)) (word_bignum_Seq (word_bignum_Load 2 11 word_bignum_In2)
+  (word_bignum_Seq mc_single_mul_code (word_bignum_Seq (word_bignum_Assign 1
+  (word_Var 12)) (word_bignum_Seq (word_bignum_Assign 12 (word_Var 2))
+  (word_bignum_Seq (word_bignum_Assign 2 (word_Var 0)) (word_bignum_Seq
+  (word_bignum_Assign 0 (word_Var 7)) (word_bignum_Seq mc_single_mul_code
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Var 12)) (word_bignum_Seq
+  (word_bignum_Assign 12 (word_Var 2)) (word_bignum_Seq (word_bignum_Load 3
+  10 word_bignum_Out) (word_bignum_Seq mc_div_sub_code (word_bignum_Seq
+  (word_bignum_Assign 0 (word_Var 1)) (word_bignum_Seq (word_bignum_Assign 1
+  (word_Var 3)) (word_bignum_Seq (word_bignum_Store 1 10) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Var 0)) (word_bignum_Seq (word_bignum_Assign 11
+  (word_Op asm_Add [word_Var 11; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Delete [2; 3; 0; 4])
+  word_bignum_Continue)))))))))))))))))))) /\ mc_div_sub_code =
+  word_bignum_Seq (word_bignum_Sub 3 8 3 (asm_Reg 0) (asm_Reg 8))
+  word_bignum_Skip /\ mc_div_adjust_code = word_bignum_Seq
+  (word_bignum_Assign 1 (word_Const (n2w 0))) (word_bignum_Seq
+  (word_bignum_Assign 8 (word_Var 1)) (word_bignum_Seq (word_bignum_Assign 11
+  (word_Var 1)) (word_bignum_Seq (word_bignum_Assign 12 (word_Var 1))
+  (word_bignum_Seq mc_adjust_aux_code (word_bignum_If asm_Equal 7 (asm_Imm
+  (n2w 0)) (word_bignum_Seq (word_bignum_Delete [8; 2; 3; 0; 4; 12; 1])
+  word_bignum_Skip) (word_bignum_If asm_Equal 8 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Delete [8; 2; 3; 0; 4; 12; 1])
+  word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 7 (word_Op asm_Sub
+  [word_Var 7; word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Delete [8;
+  2; 3; 0; 4; 12; 1]) word_bignum_Skip)))))))) /\ mc_adjust_aux_code =
+  word_bignum_Loop F [2; 3; 0; 4] (word_bignum_If asm_Equal 9 (asm_Reg 11)
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Var 12)) (word_bignum_Seq
+  (word_bignum_Load 3 10 word_bignum_Out) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq mc_adj_cmp_code (word_bignum_Seq (word_bignum_Delete [2;
+  3; 0; 4; 12; 1]) word_bignum_Skip))))) (word_bignum_Seq (word_bignum_Assign
+  0 (word_Var 6)) (word_bignum_Seq (word_bignum_Load 2 11 word_bignum_In2)
+  (word_bignum_Seq mc_single_mul_code (word_bignum_Seq (word_bignum_Assign 1
+  (word_Var 12)) (word_bignum_Seq (word_bignum_Assign 12 (word_Var 2))
+  (word_bignum_Seq (word_bignum_Assign 2 (word_Var 0)) (word_bignum_Seq
+  (word_bignum_Assign 0 (word_Var 7)) (word_bignum_Seq mc_single_mul_code
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Var 12)) (word_bignum_Seq
+  (word_bignum_Assign 12 (word_Var 2)) (word_bignum_Seq (word_bignum_Load 3
+  10 word_bignum_Out) (word_bignum_Seq mc_adj_cmp_code (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Op asm_Add [word_Var 11; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Add [word_Var 10;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Delete [2; 3; 0; 4])
+  word_bignum_Continue)))))))))))))))) /\ mc_adj_cmp_code = word_bignum_If
+  asm_Equal 0 (asm_Reg 3) word_bignum_Skip (word_bignum_Seq
+  (word_bignum_Assign 8 (word_Const (n2w 1))) (word_bignum_If asm_Lower 3
+  (asm_Reg 0) word_bignum_Skip (word_bignum_Seq (word_bignum_Assign 8
+  (word_Const (n2w 0))) word_bignum_Skip))) /\ mc_div_guess_code =
+  word_bignum_Seq (word_bignum_Assign 0 (word_Var 10)) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Var 8)) (word_bignum_Seq (word_bignum_Assign 2
+  (word_Var 11)) (word_bignum_Seq mc_div_r1_code (word_bignum_Seq
+  (word_bignum_Assign 6 (word_Var 0)) (word_bignum_Seq mc_div_test_code
+  (word_bignum_Seq (word_bignum_Delete [0; 3; 2; 1; 12; 4])
+  word_bignum_Skip)))))) /\ mc_div_test_code = word_bignum_Loop F [0; 3; 2;
+  1; 12; 4] (word_bignum_Seq mc_cmp_mul2_code (word_bignum_If asm_Equal 0
+  (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [0; 3; 2; 1; 12; 4])
+  word_bignum_Skip) (word_bignum_Seq mc_sub1_code (word_bignum_Seq
+  (word_bignum_Assign 0 (word_Var 6)) (word_bignum_Seq (word_bignum_Assign 1
+  (word_Const (n2w 0))) (word_bignum_Seq (word_bignum_Assign 2 (word_Var 8))
+  (word_bignum_Seq (word_bignum_Assign 3 (word_Var 1)) (word_bignum_Seq
+  mc_single_mul_add_code (word_bignum_Seq (word_bignum_Assign 2 (word_Op
+  asm_Add [word_Var 2; word_Const (n2w 1)])) (word_bignum_Seq mc_cmp2_code
+  (word_bignum_If asm_Equal 1 (asm_Imm (n2w 0)) (word_bignum_Seq
+  (word_bignum_Delete [0; 3; 2; 1; 12; 4]) word_bignum_Skip) (word_bignum_Seq
+  (word_bignum_Delete [0; 3; 2; 1; 12; 4]) word_bignum_Continue))))))))))))
+  /\ mc_cmp2_code = word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w
+  1))) (word_bignum_If asm_Equal 2 (asm_Reg 11) (word_bignum_If asm_Equal 0
+  (asm_Reg 10) (word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w 0)))
+  word_bignum_Skip) (word_bignum_If asm_Lower 10 (asm_Reg 0) word_bignum_Skip
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w 0)))
+  word_bignum_Skip))) (word_bignum_If asm_Lower 11 (asm_Reg 2)
+  word_bignum_Skip (word_bignum_Seq (word_bignum_Assign 1 (word_Const (n2w
+  0))) word_bignum_Skip))) /\ mc_sub1_code = word_bignum_If asm_Equal 6
+  (asm_Imm (n2w 0)) word_bignum_Skip (word_bignum_Seq (word_bignum_Assign 6
+  (word_Op asm_Sub [word_Var 6; word_Const (n2w 1)])) word_bignum_Skip)
+  /\ mc_cmp_mul2_code = word_bignum_Seq mc_mul_by_single2_code
+  (word_bignum_Seq mc_cmp3_code (word_bignum_Seq (word_bignum_Delete [3; 2;
+  1; 12; 4]) word_bignum_Skip)) /\ mc_cmp3_code = word_bignum_Seq
+  (word_bignum_Assign 0 (word_Const (n2w 1))) (word_bignum_If asm_Equal 3
+  (asm_Reg 11) (word_bignum_If asm_Equal 2 (asm_Reg 10) (word_bignum_If
+  asm_Equal 1 (asm_Reg 9) (word_bignum_Seq (word_bignum_Assign 0 (word_Const
+  (n2w 0))) word_bignum_Skip) (word_bignum_If asm_Lower 9 (asm_Reg 1)
+  word_bignum_Skip (word_bignum_Seq (word_bignum_Assign 0 (word_Const (n2w
+  0))) word_bignum_Skip))) (word_bignum_If asm_Lower 10 (asm_Reg 2)
+  word_bignum_Skip (word_bignum_Seq (word_bignum_Assign 0 (word_Const (n2w
+  0))) word_bignum_Skip))) (word_bignum_If asm_Lower 11 (asm_Reg 3)
+  word_bignum_Skip (word_bignum_Seq (word_bignum_Assign 0 (word_Const (n2w
+  0))) word_bignum_Skip))) /\ mc_mul_by_single2_code = word_bignum_Seq
+  (word_bignum_Assign 0 (word_Var 6)) (word_bignum_Seq (word_bignum_Assign 1
+  (word_Const (n2w 0))) (word_bignum_Seq (word_bignum_Assign 2 (word_Var 7))
+  (word_bignum_Seq mc_single_mul_code (word_bignum_Seq (word_bignum_Assign 12
+  (word_Var 0)) (word_bignum_Seq (word_bignum_Assign 0 (word_Var 6))
+  (word_bignum_Seq (word_bignum_Assign 1 (word_Var 2)) (word_bignum_Seq
+  (word_bignum_Assign 2 (word_Var 8)) (word_bignum_Seq mc_single_mul_code
+  (word_bignum_Seq (word_bignum_Assign 3 (word_Var 2)) (word_bignum_Seq
+  (word_bignum_Assign 2 (word_Var 0)) (word_bignum_Seq (word_bignum_Assign 1
+  (word_Var 12)) (word_bignum_Seq (word_bignum_Delete [12; 0; 4])
+  word_bignum_Skip)))))))))))) /\ mc_div_r1_code = word_bignum_If asm_Lower 2
+  (asm_Reg 1) (word_bignum_Seq (word_bignum_Div 0 2 2 0 1) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Const (n2w 0)))
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Op asm_Xor [word_Var 0;
+  word_Op asm_Sub [word_Const (n2w 0); word_Const (n2w 1)]]))
+  word_bignum_Skip)) /\ mc_top_two_code = word_bignum_Loop F [2; 4]
+  (word_bignum_If asm_Equal 9 (asm_Reg 11) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Var 3)) (word_bignum_Seq (word_bignum_Delete
+  [2; 4; 3]) word_bignum_Skip)) (word_bignum_Seq (word_bignum_Assign 3
+  (word_Var 0)) (word_bignum_Seq (word_bignum_Load 2 11 word_bignum_In2)
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Var 8)) (word_bignum_Seq
+  mc_single_mul_code (word_bignum_Seq (word_bignum_Assign 1 (word_Var 2))
+  (word_bignum_Seq (word_bignum_Assign 11 (word_Op asm_Add [word_Var 11;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Delete [2; 4])
+  word_bignum_Continue)))))))) /\ mc_single_mul_code = word_bignum_Seq
+  (word_bignum_Mul 0 2 0 2) (word_bignum_Seq (word_bignum_Add 0 4 0 (asm_Reg
+  1) (asm_Imm (n2w 0))) (word_bignum_Seq (word_bignum_Add 2 4 2 (asm_Imm (n2w
+  0)) (asm_Reg 4)) (word_bignum_Seq (word_bignum_Delete [4])
+  word_bignum_Skip))) /\ mc_mul_by_single_code = word_bignum_Loop F [3; 0; 2;
+  4] (word_bignum_If asm_Equal 9 (asm_Reg 11) (word_bignum_Seq
+  (word_bignum_Store 1 10) (word_bignum_Seq (word_bignum_Assign 10 (word_Op
+  asm_Add [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Delete [3; 0; 2; 4; 11]) word_bignum_Skip))) (word_bignum_Seq
+  (word_bignum_Load 2 11 word_bignum_In1) (word_bignum_Seq
+  (word_bignum_Assign 0 (word_Var 8)) (word_bignum_Seq (word_bignum_Assign 3
+  (word_Const (n2w 0))) (word_bignum_Seq mc_single_mul_add_code
+  (word_bignum_Seq (word_bignum_Store 0 10) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Var 2)) (word_bignum_Seq (word_bignum_Assign 10
+  (word_Op asm_Add [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq
+  (word_bignum_Assign 11 (word_Op asm_Add [word_Var 11; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Delete [3; 0; 2; 4])
+  word_bignum_Continue)))))))))) /\ mc_single_mul_add_code = word_bignum_Seq
+  (word_bignum_Mul 0 2 0 2) (word_bignum_Seq (word_bignum_Add 0 4 0 (asm_Reg
+  1) (asm_Imm (n2w 0))) (word_bignum_Seq (word_bignum_Add 2 4 2 (asm_Imm (n2w
+  0)) (asm_Reg 4)) (word_bignum_Seq (word_bignum_Add 0 4 0 (asm_Reg 3)
+  (asm_Imm (n2w 0))) (word_bignum_Seq (word_bignum_Add 2 4 2 (asm_Imm (n2w
+  0)) (asm_Reg 4)) (word_bignum_Seq (word_bignum_Delete [4])
+  word_bignum_Skip))))) /\ mc_calc_d_code = word_bignum_Loop F []
+  (word_bignum_If asm_Less 1 (asm_Imm (n2w 0)) (word_bignum_Seq
+  (word_bignum_Delete [1]) word_bignum_Skip) (word_bignum_Seq
+  (word_bignum_Assign 1 (word_Op asm_Add [word_Var 1; word_Var 1]))
+  (word_bignum_Seq (word_bignum_Assign 2 (word_Op asm_Add [word_Var 2;
+  word_Var 2])) word_bignum_Continue))) /\ mc_div1_code = word_bignum_Seq
+  (word_bignum_Assign 14 (word_Var 3)) (word_bignum_Seq (word_bignum_Assign 2
+  (word_Const (n2w 0))) (word_bignum_Seq (word_bignum_Assign 10 (word_Var 2))
+  (word_bignum_Seq (word_bignum_Load 9 10 word_bignum_In2) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 0)) (word_bignum_Seq (word_bignum_Assign 8
+  (word_Var 0)) (word_bignum_Seq mc_simple_div_code (word_bignum_Seq
+  (word_bignum_Assign 6 (word_Const (n2w 0))) (word_bignum_Seq
+  (word_bignum_Assign 0 (word_Var 8)) (word_bignum_Seq (word_bignum_Assign 3
+  (word_Var 14)) (word_bignum_If asm_Equal 3 (asm_Imm (n2w 0))
+  (word_bignum_If asm_Equal 2 (asm_Imm (n2w 0)) (word_bignum_Seq
+  (word_bignum_Delete [8; 9; 10; 2; 14; 1]) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 6 (word_Const (n2w 1)))
+  (word_bignum_Seq (word_bignum_Delete [8; 9; 10; 2; 14; 1])
+  word_bignum_Skip))) (word_bignum_Seq (word_bignum_Assign 0 (word_Const (n2w
+  1))) (word_bignum_Seq (word_bignum_Assign 10 (word_Const (n2w 0)))
+  (word_bignum_Seq (word_bignum_Store 2 10) (word_bignum_If asm_Equal 2
+  (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [8; 9; 10; 2; 14;
+  1]) word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 6 (word_Const
+  (n2w 1))) (word_bignum_Seq (word_bignum_Delete [8; 9; 10; 2; 14; 1])
+  word_bignum_Skip)))))))))))))))) /\ mc_simple_div_code = word_bignum_Loop F
+  [0] (word_bignum_If asm_Equal 10 (asm_Imm (n2w 0)) (word_bignum_Seq
+  (word_bignum_Delete [0]) word_bignum_Skip) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Sub [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Load 0 10 word_bignum_In1) (word_bignum_Seq
+  mc_single_div_code (word_bignum_Seq (word_bignum_Store 0 10)
+  (word_bignum_Seq (word_bignum_Delete [0]) word_bignum_Continue))))))
+  /\ mc_single_div_code = word_bignum_Seq (word_bignum_Div 0 2 2 0 9)
+  word_bignum_Skip /\ mc_div0_code = word_bignum_Seq (word_bignum_Assign 6
+  (word_Var 0)) (word_bignum_If asm_Equal 3 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Const (n2w 0)))
+  (word_bignum_Seq (word_bignum_Delete [11; 10; 1]) word_bignum_Skip))
+  (word_bignum_Seq (word_bignum_Assign 11 (word_Var 0)) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 1)) (word_bignum_Seq (word_bignum_Assign 0
+  (word_Const (n2w 0))) (word_bignum_Seq mc_mul_zero_code (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Var 11)) (word_bignum_Seq mc_copy_over_code
+  (word_bignum_Seq (word_bignum_Assign 0 (word_Var 1)) (word_bignum_Seq
+  (word_bignum_Delete [11; 10; 1]) word_bignum_Skip)))))))))
+  /\ mc_copy_over_code = word_bignum_Loop F [0] (word_bignum_If asm_Equal 10
+  (asm_Imm (n2w 0)) (word_bignum_Seq (word_bignum_Delete [0; 10])
+  word_bignum_Skip) (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub
+  [word_Var 10; word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Load 0 10
+  word_bignum_In1) (word_bignum_Seq (word_bignum_Store 0 10) (word_bignum_Seq
+  (word_bignum_Delete [0]) word_bignum_Continue))))) /\ mc_mul_zero_code =
+  word_bignum_Loop F [] (word_bignum_If asm_Equal 10 (asm_Imm (n2w 0))
+  (word_bignum_Seq (word_bignum_Delete [0]) word_bignum_Skip)
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Op asm_Sub [word_Var 10;
+  word_Const (n2w 1)])) (word_bignum_Seq (word_bignum_Store 0 10)
+  word_bignum_Continue))) /\ mc_compare_code = word_bignum_If asm_Lower 10
+  (asm_Reg 11) (word_bignum_Seq (word_bignum_Assign 10 (word_Const (n2w 1)))
+  (word_bignum_Seq (word_bignum_Delete [9; 8; 11]) word_bignum_Skip))
+  (word_bignum_If asm_Lower 11 (asm_Reg 10) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Const (n2w 2))) (word_bignum_Seq
+  (word_bignum_Delete [9; 8; 11]) word_bignum_Skip)) (word_bignum_Seq
+  mc_cmp_code (word_bignum_Seq (word_bignum_Delete [9; 8; 11])
+  word_bignum_Skip))) /\ mc_cmp_code = word_bignum_Loop F [9; 8]
+  (word_bignum_If asm_Equal 10 (asm_Imm (n2w 0)) (word_bignum_Seq
+  (word_bignum_Delete [9; 8]) word_bignum_Skip) (word_bignum_Seq
+  (word_bignum_Assign 10 (word_Op asm_Sub [word_Var 10; word_Const (n2w 1)]))
+  (word_bignum_Seq (word_bignum_Load 8 10 word_bignum_In1) (word_bignum_Seq
+  (word_bignum_Load 9 10 word_bignum_In2) (word_bignum_If asm_Equal 8
+  (asm_Reg 9) (word_bignum_Seq (word_bignum_Delete [9; 8])
+  word_bignum_Continue) (word_bignum_If asm_Lower 8 (asm_Reg 9)
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Const (n2w 1)))
+  (word_bignum_Seq (word_bignum_Delete [9; 8]) word_bignum_Skip))
+  (word_bignum_Seq (word_bignum_Assign 10 (word_Const (n2w 2)))
+  (word_bignum_Seq (word_bignum_Delete [9; 8]) word_bignum_Skip))))))))`,
+  CHEAT_TAC);;
 
 (* compiler into wordLang *)
 

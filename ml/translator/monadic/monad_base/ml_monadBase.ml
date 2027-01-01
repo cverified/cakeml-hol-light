@@ -390,8 +390,31 @@ let marray_alloc_success = prove
   CHEAT_TAC);;
 
 (* HOL4 ml_monadBaseScript.sml:557-560: ML code, not ported *)
-(* HOL4 ml_monadBaseScript.sml:561-562: a theorem that HOL4 states as the
-   value of an ML expression: monad_eqs *)
+(* HOL4 ml_monadBaseScript.sml:561-562: HOL4 computes this statement *)
+let monad_eqs = prove
+ (`(!(v:'a) (st1:'b) (r3:('a,'c)exc) (st'1:'b). st_ex_return v st1 =
+  (r3,st'1) <=> r3 = M_success v /\ st'1 = st1) /\ (!(f1:'a->('b,'c)exc#'a)
+  (g:'b->'a->('d,'c)exc#'a) (st:'a) (st':'a) (v1:'d). st_ex_bind f1 g st =
+  (M_success v1,st') <=> (?(v':'b) (st'':'a). f1 st = (M_success v',st'')
+  /\ g v' st'' = (M_success v1,st'))) /\ (otherwise (x1:'c->('a,'b)exc#'c)
+  (y:'c->('a,'b)exc#'c) (s2:'c) = ((r1:('a,'b)exc),(s'1:'c)) <=> (?(v:'a). x1
+  s2 = (M_success v,s'1) /\ r1 = M_success v \/ (?(e1:'b) (s'':'c). x1 s2 =
+  (M_failure e1,s'') /\ y s'' = (M_success v,s'1) /\ r1 = M_success v)) \/
+  (?(e1:'b) (e':'b) (s'':'c). x1 s2 = (M_failure e',s'') /\ y s'' =
+  (M_failure e1,s'1) /\ r1 = M_failure e1)) /\ (can (f:'c->'b->('d,'a)exc#'b)
+  (x:'c) (s1:'b) = (M_failure (e:'a),(s':'b)) <=> F) /\ (!(get_arr2:'a->'b
+  list) (s3:'a) (r2:(num,'c)exc) (s'2:'a). Marray_length get_arr2 s3 =
+  (r2,s'2) <=> r2 = M_success (LENGTH (get_arr2 s3)) /\ s'2 = s3)
+  /\ (Marray_sub (get_arr1:'c->'a list) e1 (n:num) s2 = (r1,s'1) <=> n <
+  LENGTH (get_arr1 s2) /\ s'1 = s2 /\ r1 = M_success (EL n (get_arr1 s2)) \/
+  n >= LENGTH (get_arr1 s2) /\ s'1 = s2 /\ r1 = M_failure e1)
+  /\ (Marray_update (get_arr:'b->'c list) (set_arr1:'c list->'b->'b) e n x s1
+  = ((r:(1,'a)exc),s') <=> n < LENGTH (get_arr s1) /\ s' = set_arr1 (LUPDATE
+  x n (get_arr s1)) s1 /\ r = M_success set_sep_one \/ n >= LENGTH (get_arr
+  s1) /\ s' = s1 /\ r = M_failure e) /\ (Marray_alloc (set_arr:'c
+  list->'d->'b) n x (s:'d) = (r,s') <=> r = M_success set_sep_one /\ s' =
+  set_arr (REPLICATE n x) s)`,
+  CHEAT_TAC);;
 
 (* Run *)
 let run_def = new_definition

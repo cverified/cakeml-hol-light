@@ -144,8 +144,9 @@ let stack_to_lab_flatten_def,stack_to_lab_flatten_ind = define_guess_cheat
      | stack_CodeBufferWrite r1 r2 ->
        (misc_List [lab_Asm (Cbw r1 r2) [] 0],F,m)
      | _ -> (misc_List [],F,m)`;;
-(* HOL4 stack_to_labScript.sml:115-124: a theorem that HOL4 states as the
-   value of an ML expression: flatten_pmatch *)
+(* HOL4 stack_to_labScript.sml:115-124: HOL4 computes this statement *)
+(* HOL4 stack_to_labScript.sml:115-124: a theorem whose statement the port
+   cannot state yet: flatten_pmatch *)
 
 let is_Seq_def = new_definition
   `is_Seq x1 =

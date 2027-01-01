@@ -455,16 +455,77 @@ let update_sorted_moves_def = new_definition
 
 (* HOL4 linear_scanScript.sml:365-369: ML code, not ported *)
 
-(* HOL4 linear_scanScript.sml:371-372: a theorem that HOL4 states as the
-   value of an ML expression: colors_accessor *)
-(* HOL4 linear_scanScript.sml:373-374: a theorem that HOL4 states as the
-   value of an ML expression: int_beg_accessor *)
-(* HOL4 linear_scanScript.sml:375-376: a theorem that HOL4 states as the
-   value of an ML expression: int_end_accessor *)
-(* HOL4 linear_scanScript.sml:377-378: a theorem that HOL4 states as the
-   value of an ML expression: sorted_regs_accessor *)
-(* HOL4 linear_scanScript.sml:379-380: a theorem that HOL4 states as the
-   value of an ML expression: sorted_moves_accessor *)
+(* HOL4 linear_scanScript.sml:371-372: HOL4 computes this statement *)
+let colors_accessor = prove
+ (`get_colors = (\(state:linear_scan_hidden_state). M_success
+  (linear_scan_hidden_state_colors state),state) /\ (!(x:num list).
+  set_colors x = (\(state:linear_scan_hidden_state). M_success
+  set_sep_one,linear_scan_hidden_state_colors_fupd (K x) state))
+  /\ colors_length = Marray_length (\(state:linear_scan_hidden_state).
+  linear_scan_hidden_state_colors state) /\ colors_sub = Marray_sub
+  (\(state:linear_scan_hidden_state). linear_scan_hidden_state_colors state)
+  reg_alloc_Subscript /\ update_colors = Marray_update
+  (\(state:linear_scan_hidden_state). linear_scan_hidden_state_colors state)
+  (\(x:num list) (state:linear_scan_hidden_state).
+  linear_scan_hidden_state_colors_fupd (K x) state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
+(* HOL4 linear_scanScript.sml:373-374: HOL4 computes this statement *)
+let int_beg_accessor = prove
+ (`get_int_beg = (\(state:linear_scan_hidden_state). M_success
+  (linear_scan_hidden_state_int_beg state),state) /\ (!(x:int list).
+  set_int_beg x = (\(state:linear_scan_hidden_state). M_success
+  set_sep_one,linear_scan_hidden_state_int_beg_fupd (K x) state))
+  /\ int_beg_length = Marray_length (\(state:linear_scan_hidden_state).
+  linear_scan_hidden_state_int_beg state) /\ int_beg_sub = Marray_sub
+  (\(state:linear_scan_hidden_state). linear_scan_hidden_state_int_beg state)
+  reg_alloc_Subscript /\ update_int_beg = Marray_update
+  (\(state:linear_scan_hidden_state). linear_scan_hidden_state_int_beg state)
+  (\(x:int list) (state:linear_scan_hidden_state).
+  linear_scan_hidden_state_int_beg_fupd (K x) state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
+(* HOL4 linear_scanScript.sml:375-376: HOL4 computes this statement *)
+let int_end_accessor = prove
+ (`get_int_end = (\(state:linear_scan_hidden_state). M_success
+  (linear_scan_hidden_state_int_end state),state) /\ (!(x:int list).
+  set_int_end x = (\(state:linear_scan_hidden_state). M_success
+  set_sep_one,linear_scan_hidden_state_int_end_fupd (K x) state))
+  /\ int_end_length = Marray_length (\(state:linear_scan_hidden_state).
+  linear_scan_hidden_state_int_end state) /\ int_end_sub = Marray_sub
+  (\(state:linear_scan_hidden_state). linear_scan_hidden_state_int_end state)
+  reg_alloc_Subscript /\ update_int_end = Marray_update
+  (\(state:linear_scan_hidden_state). linear_scan_hidden_state_int_end state)
+  (\(x:int list) (state:linear_scan_hidden_state).
+  linear_scan_hidden_state_int_end_fupd (K x) state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
+(* HOL4 linear_scanScript.sml:377-378: HOL4 computes this statement *)
+let sorted_regs_accessor = prove
+ (`get_sorted_regs = (\(state:linear_scan_hidden_state). M_success
+  (linear_scan_hidden_state_sorted_regs state),state) /\ (!(x:num list).
+  set_sorted_regs x = (\(state:linear_scan_hidden_state). M_success
+  set_sep_one,linear_scan_hidden_state_sorted_regs_fupd (K x) state))
+  /\ sorted_regs_length = Marray_length (\(state:linear_scan_hidden_state).
+  linear_scan_hidden_state_sorted_regs state) /\ sorted_regs_sub = Marray_sub
+  (\(state:linear_scan_hidden_state). linear_scan_hidden_state_sorted_regs
+  state) reg_alloc_Subscript /\ update_sorted_regs = Marray_update
+  (\(state:linear_scan_hidden_state). linear_scan_hidden_state_sorted_regs
+  state) (\(x:num list) (state:linear_scan_hidden_state).
+  linear_scan_hidden_state_sorted_regs_fupd (K x) state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
+(* HOL4 linear_scanScript.sml:379-380: HOL4 computes this statement *)
+let sorted_moves_accessor = prove
+ (`get_sorted_moves = (\(state:linear_scan_hidden_state). M_success
+  (linear_scan_hidden_state_sorted_moves state),state) /\ (!(x:(num#num#num)
+  list). set_sorted_moves x = (\(state:linear_scan_hidden_state). M_success
+  set_sep_one,linear_scan_hidden_state_sorted_moves_fupd (K x) state))
+  /\ sorted_moves_length = Marray_length (\(state:linear_scan_hidden_state).
+  linear_scan_hidden_state_sorted_moves state) /\ sorted_moves_sub =
+  Marray_sub (\(state:linear_scan_hidden_state).
+  linear_scan_hidden_state_sorted_moves state) reg_alloc_Subscript
+  /\ update_sorted_moves = Marray_update (\(state:linear_scan_hidden_state).
+  linear_scan_hidden_state_sorted_moves state) (\(x:(num#num#num) list)
+  (state:linear_scan_hidden_state).
+  linear_scan_hidden_state_sorted_moves_fupd (K x) state) reg_alloc_Subscript`,
+  CHEAT_TAC);;
 
 (* HOL4 linear_scanScript.sml:382-384: ML code, not ported *)
 

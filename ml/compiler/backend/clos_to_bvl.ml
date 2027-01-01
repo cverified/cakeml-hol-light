@@ -159,7 +159,8 @@ let clos_to_bvl_compile_op_def = new_definition
    | x -> x`;;
 add_simp clos_to_bvl_compile_op_def;;
 
-let compile_op_pmatch = prove
+(* compile_op_pmatch *)
+let clos_to_bvl_compile_op_pmatch = prove
  (`!op.
    clos_to_bvl_compile_op op =
      match op with

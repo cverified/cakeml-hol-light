@@ -271,8 +271,74 @@ let clos_known_merge_def,clos_known_merge_ind = define_wf
        else clos_known_Other
      | (_,_) -> clos_known_Other`;;
 
-(* HOL4 clos_knownScript.sml:294-295: a theorem that HOL4 states as the
-   value of an ML expression: merge_def *)
+(* HOL4 clos_knownScript.sml:294-295: HOL4 computes this statement *)
+(* merge_def[compute,allow_rebind] *)
+let clos_known_merge_def = prove
+ (`(!(y:val_approx). clos_known_merge clos_known_Impossible y = y)
+  /\ (!(v4:num) (v3:num). clos_known_merge (clos_known_ClosNoInline v3 v4)
+  clos_known_Impossible = clos_known_ClosNoInline v3 v4) /\ (!(v8:num)
+  (v7:clos_exp) (v6:num) (v5:num). clos_known_merge (clos_known_Clos v5 v6 v7
+  v8) clos_known_Impossible = clos_known_Clos v5 v6 v7 v8) /\ (!(v9:num)
+  (v10:val_approx list). clos_known_merge (clos_known_Tuple v9 v10)
+  clos_known_Impossible = clos_known_Tuple v9 v10) /\ (!(v11:int).
+  clos_known_merge (clos_known_Int v11) clos_known_Impossible =
+  clos_known_Int v11) /\ clos_known_merge clos_known_Other
+  clos_known_Impossible = clos_known_Other /\ (!(ys:val_approx list)
+  (xs:val_approx list) (tg2:num) (tg1:num). clos_known_merge
+  (clos_known_Tuple tg1 xs) (clos_known_Tuple tg2 ys) = (if LENGTH xs =
+  LENGTH ys /\ tg1 = tg2 then clos_known_Tuple tg2 (MAP2 clos_known_merge xs
+  ys) else clos_known_Other)) /\ (!(n2:num) (n1:num) (m2:num) (m1:num).
+  clos_known_merge (clos_known_ClosNoInline m1 n1) (clos_known_ClosNoInline
+  m2 n2) = (if m1 = m2 /\ n1 = n2 then clos_known_ClosNoInline m2 n2 else
+  clos_known_Other)) /\ (!(s2:num) (s1:num) (n2:num) (n1:num) (m2:num)
+  (m1:num) (e2:clos_exp) (e1:clos_exp). clos_known_merge (clos_known_Clos m1
+  n1 e1 s1) (clos_known_Clos m2 n2 e2 s2) = (if m1 = m2 /\ n1 = n2 /\ e1 = e2
+  /\ s1 = s2 then clos_known_Clos m2 n2 e2 s2 else clos_known_Other))
+  /\ (!(j:int) (i:int). clos_known_merge (clos_known_Int i) (clos_known_Int
+  j) = (if i = j then clos_known_Int j else clos_known_Other)) /\ (!(v35:num)
+  (v34:clos_exp) (v33:num) (v32:num) (v13:num) (v12:num). clos_known_merge
+  (clos_known_ClosNoInline v12 v13) (clos_known_Clos v32 v33 v34 v35) =
+  clos_known_Other) /\ (!(v37:val_approx list) (v36:num) (v13:num) (v12:num).
+  clos_known_merge (clos_known_ClosNoInline v12 v13) (clos_known_Tuple v36
+  v37) = clos_known_Other) /\ (!(v38:int) (v13:num) (v12:num).
+  clos_known_merge (clos_known_ClosNoInline v12 v13) (clos_known_Int v38) =
+  clos_known_Other) /\ (!(v13:num) (v12:num). clos_known_merge
+  (clos_known_ClosNoInline v12 v13) clos_known_Other = clos_known_Other)
+  /\ (!(v49:num) (v48:num) (v17:num) (v16:clos_exp) (v15:num) (v14:num).
+  clos_known_merge (clos_known_Clos v14 v15 v16 v17) (clos_known_ClosNoInline
+  v48 v49) = clos_known_Other) /\ (!(v55:val_approx list) (v54:num) (v17:num)
+  (v16:clos_exp) (v15:num) (v14:num). clos_known_merge (clos_known_Clos v14
+  v15 v16 v17) (clos_known_Tuple v54 v55) = clos_known_Other) /\ (!(v56:int)
+  (v17:num) (v16:clos_exp) (v15:num) (v14:num). clos_known_merge
+  (clos_known_Clos v14 v15 v16 v17) (clos_known_Int v56) = clos_known_Other)
+  /\ (!(v17:num) (v16:clos_exp) (v15:num) (v14:num). clos_known_merge
+  (clos_known_Clos v14 v15 v16 v17) clos_known_Other = clos_known_Other)
+  /\ (!(v67:num) (v66:num) (v19:val_approx list) (v18:num). clos_known_merge
+  (clos_known_Tuple v18 v19) (clos_known_ClosNoInline v66 v67) =
+  clos_known_Other) /\ (!(v71:num) (v70:clos_exp) (v69:num) (v68:num)
+  (v19:val_approx list) (v18:num). clos_known_merge (clos_known_Tuple v18
+  v19) (clos_known_Clos v68 v69 v70 v71) = clos_known_Other) /\ (!(v74:int)
+  (v19:val_approx list) (v18:num). clos_known_merge (clos_known_Tuple v18
+  v19) (clos_known_Int v74) = clos_known_Other) /\ (!(v19:val_approx list)
+  (v18:num). clos_known_merge (clos_known_Tuple v18 v19) clos_known_Other =
+  clos_known_Other) /\ (!(v85:num) (v84:num) (v20:int). clos_known_merge
+  (clos_known_Int v20) (clos_known_ClosNoInline v84 v85) = clos_known_Other)
+  /\ (!(v89:num) (v88:clos_exp) (v87:num) (v86:num) (v20:int).
+  clos_known_merge (clos_known_Int v20) (clos_known_Clos v86 v87 v88 v89) =
+  clos_known_Other) /\ (!(v91:val_approx list) (v90:num) (v20:int).
+  clos_known_merge (clos_known_Int v20) (clos_known_Tuple v90 v91) =
+  clos_known_Other) /\ (!(v20:int). clos_known_merge (clos_known_Int v20)
+  clos_known_Other = clos_known_Other) /\ (!(v103:num) (v102:num).
+  clos_known_merge clos_known_Other (clos_known_ClosNoInline v102 v103) =
+  clos_known_Other) /\ (!(v107:num) (v106:clos_exp) (v105:num) (v104:num).
+  clos_known_merge clos_known_Other (clos_known_Clos v104 v105 v106 v107) =
+  clos_known_Other) /\ (!(v109:val_approx list) (v108:num). clos_known_merge
+  clos_known_Other (clos_known_Tuple v108 v109) = clos_known_Other)
+  /\ (!(v110:int). clos_known_merge clos_known_Other (clos_known_Int v110) =
+  clos_known_Other) /\ clos_known_merge clos_known_Other clos_known_Other =
+  clos_known_Other`,
+  CHEAT_TAC);;
+add_simp clos_known_merge_def;;
 
 (* Avoid MAP2 *)
 (* the termination relation that HOL4 gives, with

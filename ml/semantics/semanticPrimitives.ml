@@ -1405,9 +1405,9 @@ let check_dup_ctors_def = new_definition
 let combine_dec_result_def = new_definition
   `combine_dec_result env (r:(semanticPrimitives_v
   sem_env,'a)semanticPrimitives_result) =
-     (match r with Rval env' -> Rval (mk_sem_env (nsAppend (sem_env_v env')
+     match r with Rval env' -> Rval (mk_sem_env (nsAppend (sem_env_v env')
        (sem_env_v env)) (nsAppend (sem_env_c env') (sem_env_c env)))
-     | Rerr e -> Rerr e)`;;
+     | Rerr e -> Rerr e`;;
 
 let extend_dec_env_def = new_definition
   `extend_dec_env new_env (env:semanticPrimitives_v sem_env) =

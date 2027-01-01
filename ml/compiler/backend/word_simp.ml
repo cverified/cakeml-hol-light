@@ -383,8 +383,22 @@ let rewrite_duplicate_if_max_reassoc_def = new_definition
 let dest_Raise_num_pmatch_def = new_definition
   `dest_Raise_num p = match p with word_Raise n -> n | _ -> 0`;;
 
-(* HOL4 word_simpScript.sml:378-379: a theorem that HOL4 states as the value
-   of an ML expression: dest_Raise_num_def *)
+(* HOL4 word_simpScript.sml:378-379: HOL4 computes this statement *)
+(* [compute] *)
+let dest_Raise_num_def = prove
+ (`!(p:'a word_prog). dest_Raise_num p = (match p with word_Skip -> 0 |
+  word_Move v61 v62 -> 0 | word_Inst v63 -> 0 | word_Assign v64 v65 -> 0 |
+  word_Get v66 v67 -> 0 | word_Set v68 v69 -> 0 | word_Store v70 v71 -> 0 |
+  word_MustTerminate v72 -> 0 | word_Call v73 v74 v75 v76 -> 0 | word_Seq v77
+  v78 -> 0 | word_If v79 v80 v81 v82 v83 -> 0 | word_Loop v84 v85 v86 -> 0 |
+  word_Alloc v87 v88 -> 0 | word_StoreConsts v89 v90 v91 v92 v93 -> 0 |
+  word_Raise n -> n | word_Return v95 v96 -> 0 | word_Break v97 -> 0 |
+  word_Continue v98 -> 0 | word_Tick -> 0 | word_OpCurrHeap v99 v100 v101 ->
+  0 | word_LocValue v102 v103 -> 0 | word_Install v104 v105 v106 v107 v108 ->
+  0 | word_CodeBufferWrite v109 v110 -> 0 | word_DataBufferWrite v111 v112 ->
+  0 | word_FFI v113 v114 v115 v116 v117 v118 -> 0 | word_ShareInst v119 v120
+  v121 -> 0)`,
+  CHEAT_TAC);;
 
 let is_simple_pmatch_def = new_definition
   `is_simple p = match p with word_Tick -> T
@@ -393,8 +407,22 @@ let is_simple_pmatch_def = new_definition
      | word_Assign _ _ -> T
      | _ -> F`;;
 
-(* HOL4 word_simpScript.sml:390-391: a theorem that HOL4 states as the value
-   of an ML expression: is_simple_def *)
+(* HOL4 word_simpScript.sml:390-391: HOL4 computes this statement *)
+(* [compute] *)
+let is_simple_def = prove
+ (`!(p:'a word_prog). is_simple p <=> (match p with word_Skip -> T |
+  word_Move v61 v62 -> T | word_Inst v63 -> F | word_Assign v64 v65 -> T |
+  word_Get v66 v67 -> F | word_Set v68 v69 -> F | word_Store v70 v71 -> F |
+  word_MustTerminate v72 -> F | word_Call v73 v74 v75 v76 -> F | word_Seq v77
+  v78 -> F | word_If v79 v80 v81 v82 v83 -> F | word_Loop v84 v85 v86 -> F |
+  word_Alloc v87 v88 -> F | word_StoreConsts v89 v90 v91 v92 v93 -> F |
+  word_Raise v94 -> F | word_Return v95 v96 -> F | word_Break v97 -> F |
+  word_Continue v98 -> F | word_Tick -> T | word_OpCurrHeap v99 v100 v101 ->
+  F | word_LocValue v102 v103 -> F | word_Install v104 v105 v106 v107 v108 ->
+  F | word_CodeBufferWrite v109 v110 -> F | word_DataBufferWrite v111 v112 ->
+  F | word_FFI v113 v114 v115 v116 v117 v118 -> F | word_ShareInst v119 v120
+  v121 -> F)`,
+  CHEAT_TAC);;
 
 (* the termination relation is not in the HOL4 source; this one is
    what the port found for it *)

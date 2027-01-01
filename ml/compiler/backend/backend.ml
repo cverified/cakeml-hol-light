@@ -257,28 +257,28 @@ let from_lab_def = new_definition
 
 let from_stack_def = new_definition
   `backend_from_stack asm_conf c names p bm =
-   (let p = stack_to_lab_compile (backend_config_stack_conf
+   let p = stack_to_lab_compile (backend_config_stack_conf
      c) (backend_config_data_conf c) (2 * max_heap_limit (:'a)
        (backend_config_data_conf c) - 1)
      (asm_config_reg_count asm_conf - (LENGTH (asm_config_avoid_regs
        asm_conf) + 3))
      (asm_config_addr_offset asm_conf) p in
-   backend_from_lab asm_conf c names (p:('a sec) list) bm)`;;
+   backend_from_lab asm_conf c names (p:('a sec) list) bm`;;
 
 let from_word_def = new_definition
   `backend_from_word asm_conf c names p =
-   (let (bm,c',fs,p) = word_to_stack_compile asm_conf
+   let (bm,c',fs,p) = word_to_stack_compile asm_conf
      (stack_to_lab_config_perf_calls (backend_config_stack_conf c)) p in
    let c = backend_config_word_conf_fupd (K c') c in
-   backend_from_stack asm_conf c names p bm)`;;
+   backend_from_stack asm_conf c names p bm`;;
 
 let from_word_0_def = new_definition
   `backend_from_word_0 asm_conf c names p =
-   (let (col,prog) = word_to_word_compile (backend_config_word_to_word_conf
+   let (col,prog) = word_to_word_compile (backend_config_word_to_word_conf
      c) asm_conf p in
    let c = backend_config_word_to_word_conf_fupd (\c.
      word_to_word_config_col_oracle_fupd (K col) c) c in
-   backend_from_word asm_conf c names prog)`;;
+   backend_from_word asm_conf c names prog`;;
 
 let from_data_def = new_definition
   `from_data asm_conf c names p =
@@ -342,7 +342,7 @@ let compile_eq_from_source = prove
 
 let to_livesets_0_def = new_definition
   `to_livesets_0 asm_conf ((c:backend_config),p,(names:mlstring spt)) =
-   (let word_conf = backend_config_word_to_word_conf c in
+   let word_conf = backend_config_word_to_word_conf c in
    let alg = word_to_word_config_reg_alg word_conf in
    let p =
      MAP (\(name_num,arg_count,prog).
@@ -364,7 +364,7 @@ let to_livesets_0_def = new_definition
      (get_clash_tree prog [],heu_moves,spillcosts,
        get_forced asm_conf prog [],get_stack_only prog)) p in
      ((asm_config_reg_count asm_conf - (5 + LENGTH (asm_config_avoid_regs
-       asm_conf)),data),c,names,p))`;;
+       asm_conf)),data),c,names,p)`;;
 
 let to_livesets_def = new_definition
   `to_livesets asm_conf c p =
@@ -381,7 +381,7 @@ let to_data_conf_inv = prove
 
 let from_livesets_def = new_definition
   `from_livesets asm_conf ((k,data),c,names,p) =
-   (let word_conf = backend_config_word_to_word_conf c in
+   let word_conf = backend_config_word_to_word_conf c in
    let (n_oracles,col) = next_n_oracle (LENGTH p)
      (word_to_word_config_col_oracle word_conf) in
    let alg = word_to_word_config_reg_alg word_conf in
@@ -405,7 +405,7 @@ let from_livesets_def = new_definition
          col_prog)) prog_with_oracles in
    let c = backend_config_word_to_word_conf_fupd (\c.
      word_to_word_config_col_oracle_fupd (K col) c) c in
-   backend_from_word asm_conf c names p)`;;
+   backend_from_word asm_conf c names p`;;
 
 (* [local] *)
 let ZIP_MAP_MAP = prove

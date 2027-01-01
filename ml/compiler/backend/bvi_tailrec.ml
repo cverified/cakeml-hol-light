@@ -11,8 +11,10 @@
   tail-recursive functions.
 *)
 
+needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi.ml";;
+needs "compiler/backend/closLang.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "bvi_tailrec"
@@ -98,8 +100,20 @@ let from_op_PMATCH = prove
       | _ -> bvi_tailrec_Noop`,
   CHEAT_TAC);;
 
-(* HOL4 bvi_tailrecScript.sml:103-107: a theorem that HOL4 states as the
-   value of an ML expression: from_op_thm *)
+(* HOL4 bvi_tailrecScript.sml:103-107: HOL4 computes this statement *)
+let from_op_thm = prove
+ (`from_op (clos_Label (a7:num)) = bvi_tailrec_Noop /\ from_op (clos_FFI
+  (a6:mlstring)) = bvi_tailrec_Noop /\ from_op (clos_IntOp (a5:clos_int_op))
+  = (if a5 = clos_Add then bvi_tailrec_Plus else (if a5 = clos_Mult then
+  bvi_tailrec_Times else bvi_tailrec_Noop)) /\ from_op (clos_WordOp
+  (a4:clos_word_op)) = bvi_tailrec_Noop /\ from_op (clos_BlockOp
+  (a3:block_op)) = (if a3 = clos_ListAppend then bvi_tailrec_Append else
+  bvi_tailrec_Noop) /\ from_op (clos_GlobOp (a2:glob_op)) = bvi_tailrec_Noop
+  /\ from_op (clos_MemOp (a1:clos_mem_op)) = bvi_tailrec_Noop /\ from_op
+  clos_Install = bvi_tailrec_Noop /\ from_op (clos_ThunkOp (a:ast_thunk_op))
+  = bvi_tailrec_Noop`,
+  CHEAT_TAC);;
+add_simp from_op_thm;;
 
 let op_eq_def = new_definition
   `op_eq x1 x2 =

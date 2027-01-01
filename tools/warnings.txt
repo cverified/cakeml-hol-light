@@ -63,7 +63,7 @@ misc	ML code skipped: val steps_rel_ind = theorem"steps_rel_ind";
 misc	ML code skipped: val LESS4 = DECIDE ``n < 4 <=> (n = 0) \/ (n = 1) \/ (n = 2)
 misc	line 49 is 102 characters
 misc	line 118 is 80 characters
-misc	line 1890 is 92 characters
+misc	line 1922 is 92 characters
 mllist	derive LENGTH_AUX_THM: not a name
 mllist	line 28 is 80 characters
 mlstring	ML code skipped: val cpn_distinct = TypeBase.distinct_of ``:ordering`` val cp
@@ -101,8 +101,8 @@ bvi_tailrec	ML code skipped: val opt_tm = ``   Let [Op (IntOp LessEq) [Var 0; Op
 bvi_tailrec	ML code skipped: val rev_tm = ``   Let [Op (IntOp (Const 0)) []]     (If (Op 
 bvi_tailrec	ML code skipped: val opt_tm = ``   Let [Op (IntOp (Const 0)) []]     (If (Op 
 bvi_tailrec	ML code skipped: val aux_tm = ``Let [Var 0; Op (BlockOp (Cons 0)) []] ^opt_tm
-bvi_tailrec	line 501 is 83 characters
-bvi_tailrec	line 502 is 80 characters
+bvi_tailrec	line 515 is 83 characters
+bvi_tailrec	line 516 is 80 characters
 bvi_tmc	line 7 is 81 characters
 bvi_tmc	line 66 is 80 characters
 bvi_tmc	line 108 is 87 characters
@@ -120,8 +120,8 @@ bvl_to_bvi	ML code skipped: val large_int = ``268435457:int``; (* 2**28-1 *)
 bvl_to_bvi	Overload num_stubs
 bvl_to_bvi	derive compile_op_pmatch: '=> Portable.'
 bvl_to_bvi	Overload nss
-bvl_to_bvi	line 365 is 92 characters
-bvl_to_bvi	line 381 is 84 characters
+bvl_to_bvi	line 366 is 92 characters
+bvl_to_bvi	line 382 is 84 characters
 clos_annotate	derive shift_SING: '\\\\ MP_TAC (Q'
 clos_annotate	line 22 is 90 characters
 clos_call	ML code skipped: val free_ind = theorem "free_ind";
@@ -137,8 +137,8 @@ clos_ticks	ML code skipped: val remove_ticks_ind = theorem "remove_ticks_ind";
 clos_known	ML code skipped: val get_size_aux_ind = theorem "get_size_aux_ind";
 clos_known	ML code skipped: val val_approx_size_def = definition "val_approx_size_def"
 clos_known	derive merge_def: '++ ETA_ss) ['
-clos_known	line 461 is 87 characters
-clos_known	line 462 is 80 characters
+clos_known	line 527 is 87 characters
+clos_known	line 528 is 80 characters
 clos_mti	ML code skipped: val collect_args_ind = theorem "collect_args_ind";
 clos_mti	ML code skipped: val collect_apps_ind = theorem "collect_apps_ind";
 clos_mti	ML code skipped: val intro_multi_ind = theorem "intro_multi_ind";
@@ -203,11 +203,11 @@ reg_alloc	derive degrees_accessor: no degrees_manip
 reg_alloc	derive coalesced_accessor: no coalesced_manip
 reg_alloc	derive move_related_accessor: no move_related_manip
 reg_alloc	line 41 is 87 characters
-reg_alloc	line 924 is 89 characters
-reg_alloc	line 956 is 92 characters
-reg_alloc	line 1067 is 91 characters
-reg_alloc	line 1228 is 84 characters
-reg_alloc	line 1409 is 104 characters
+reg_alloc	line 971 is 89 characters
+reg_alloc	line 1003 is 92 characters
+reg_alloc	line 1114 is 91 characters
+reg_alloc	line 1275 is 84 characters
+reg_alloc	line 1456 is 104 characters
 linear_scan	ML code skipped: val colors_accessors = el 1 accessors; val int_beg_accessors
 linear_scan	ML code skipped: val (colors,get_colors_def,set_colors_def) = colors_accessor
 linear_scan	Overload failwith
@@ -226,8 +226,8 @@ linear_scan	ML code skipped: val sorted_regs_length_def = fetch "-" "sorted_regs
 linear_scan	ML code skipped: val sorted_moves_length_def = fetch "-" "sorted_moves_length
 linear_scan	line 140 is 117 characters
 linear_scan	line 141 is 148 characters
-linear_scan	line 809 is 99 characters
-linear_scan	line 871 is 99 characters
+linear_scan	line 870 is 99 characters
+linear_scan	line 932 is 99 characters
 word_alloc	Overload Move0
 word_alloc	Overload Move1
 word_alloc	line 138 is 103 characters
@@ -240,11 +240,12 @@ word_inst	line 354 is 83 characters
 word_simp	Overload delete_all
 word_simp	derive dest_Raise_num_def: conv patternMatchesLib.PMATCH_ELIM_CONV
 word_simp	derive is_simple_def: conv patternMatchesLib.PMATCH_ELIM_CONV
-word_simp	line 460 is 80 characters
+word_simp	line 488 is 80 characters
 data_to_word	Overload FALSE_CONST
 data_to_word	Overload TRUE_CONST
 data_to_word	ML code skipped: val assign_defs = ref ([]:thm list); fun assign_Define q = l
 data_to_word	derive all_assign_defs: '!assign_defs'
+data_to_word	ThmValue all_assign_defs: expected 'else' but found ',' at 420
 data_to_word	ML code skipped: val th_FF = EVAL ``full_call_graph AnyArith_location        
 data_to_word	line 2434 is 81 characters
 data_to_word	line 2454 is 81 characters
@@ -270,8 +271,10 @@ evaluate	ML code skipped: val eval_pat = “evaluate$evaluate _ _ _” val evalu
 evaluate	ML code skipped: val match_pat = “evaluate$evaluate_match _ _ _ _ _” val eval
 evaluate	ML code skipped: val decs_pat = “evaluate$evaluate_decs _ _ _” val evaluate_d
 evaluate	derive evaluate_def: a list of theorems
+evaluate	ThmValue evaluate_def: expected 'else' but found ',' at 4120
 evaluate	derive evaluate_match_def: a list of theorems
 evaluate	derive evaluate_decs_def: a list of theorems
+evaluate	ThmValue evaluate_decs_def: expected 'else' but found ',' at 3413
 flat_elim	derive is_pure_def1: conv ETA_CONV
 presLang	Overload list_to_display
 presLang	Overload option_to_display
@@ -306,8 +309,8 @@ typeSystem	line 978 is 96 characters
 source_let	Overload string_size
 stack_alloc	derive next_lab_pmatch: '=> Portable.'
 stack_alloc	derive comp_pmatch: '=> Portable.'
-stack_alloc	line 308 is 83 characters
-stack_alloc	line 385 is 83 characters
+stack_alloc	line 309 is 83 characters
+stack_alloc	line 386 is 83 characters
 stack_names	Overload find_name
 stack_names	derive comp_pmatch: '=> Portable.'
 stack_rawcall	derive comp_pmatch: '=> Portable.'
@@ -326,6 +329,7 @@ parmove	ML code skipped: val not_or = METIS_PROVE[]``¬a ∨ b ⇔ a ⇒ b``;
 parmove	ML code skipped: val pmov_ind = theorem"pmov_ind";
 stack_to_lab	Overload Asm
 stack_to_lab	derive flatten_pmatch: '=> Portable.'
+stack_to_lab	ThmValue flatten_pmatch: expected 'else' but found ',' at 1141
 backend	ML code skipped: val config_component_equality = theorem"config_component_equ
 backend	derive prim_config_eq: no FUNION_FUPDATE_1
 backend	Overload bvl_inline_compile_prog
@@ -4105,8 +4109,8 @@ to_data_cv	ML code skipped: val _ = cv_auto_trans (presLangTheory.data_prog_to_d
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_exp_to_display_def
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_prog_to_display_de
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.stack_prog_to_display_d
-to_data_cv	line 1269 is 87 characters
-to_data_cv	line 1270 is 80 characters
+to_data_cv	line 1268 is 87 characters
+to_data_cv	line 1269 is 80 characters
 backend_cv	ML code skipped: val _ = cv_memLib.use_long_names := true;
 backend_cv	ML code skipped: val pre = cv_trans_pre "" $ measure_args [1,1,1,1] collect_c
 backend_cv	ML code skipped: val pre = cv_trans_pre "" do_con_checks_def;

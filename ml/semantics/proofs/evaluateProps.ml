@@ -257,8 +257,18 @@ let is_clock_io_mono_acc_safe = prove
    is_clock_io_mono (\st'. g (f st') st') st`,
   CHEAT_TAC);;
 
-(* HOL4 evaluatePropsScript.sml:306-308: a theorem that HOL4 states as the
-   value of an ML expression: is_clock_io_mono_if_safe *)
+(* HOL4 evaluatePropsScript.sml:306-308: HOL4 computes this statement *)
+let is_clock_io_mono_if_safe = prove
+ (`(!(st:'b semanticPrimitives_state) (clk:num). (f:'b
+  semanticPrimitives_state->bool) (semanticPrimitives_state_clock_fupd (K
+  clk) st) <=> f st) /\ is_clock_io_mono (\(st':'b semanticPrimitives_state).
+  (if f st then (j:'b semanticPrimitives_state->'b
+  semanticPrimitives_state#('c,'d)semanticPrimitives_result) st' else (k:'b
+  semanticPrimitives_state->'b
+  semanticPrimitives_state#('c,'d)semanticPrimitives_result) st')) st ==>
+  is_clock_io_mono (\(st':'b semanticPrimitives_state). (if f st' then j st'
+  else k st')) st`,
+  CHEAT_TAC);;
 let is_clock_io_mono_option_case_safe =
   SIMP_RULE [] (CAKE_SPEC `\v st. match v with NONE -> g st | SOME x -> h x
   st` (ISPEC `NONE` is_clock_io_mono_acc_safe));;
@@ -519,8 +529,27 @@ let evaluate_next_exn_stamp_mono = prove
     s <= semanticPrimitives_state_next_exn_stamp s')`,
   CHEAT_TAC);;
 
-(* HOL4 evaluatePropsScript.sml:744-746: a theorem that HOL4 states as the
-   value of an ML expression: evaluate_case_eqs *)
+(* HOL4 evaluatePropsScript.sml:744-746: HOL4 computes this statement *)
+let evaluate_case_eqs = prove
+ (`(pair_CASE (p:'b#'c) (f5:'b->'c->'a) = (v2:'a) <=> (?(x7:'b) (y:'c). p =
+  (x7,y) /\ f5 x7 y = v2)) /\ (semanticPrimitives_result_CASE
+  (x6:('a,'b)semanticPrimitives_result) (f4:'a->'c) (f12:'b error_result->'c)
+  = (v3:'c) <=> (?(a:'a). x6 = Rval a /\ f4 a = v3) \/ (?(e1:'b
+  error_result). x6 = Rerr e1 /\ f12 e1 = v3)) /\ (error_result_CASE (x5:'a
+  error_result) (f:'a->'b) (f11:semanticPrimitives_abort->'b) = (v:'b) <=>
+  (?(a:'a). x5 = Rraise a /\ f a = v) \/ (?(a1:semanticPrimitives_abort). x5
+  = Rabort a1 /\ f11 a1 = v)) /\ ((if (x4:bool) then (t1:'a) else (t2:'a)) =
+  v2 <=> (x4 <=> T) /\ t1 = v2 \/ (x4 <=> F) /\ t2 = v2) /\ (option_CASE
+  (opt:'a option) nc (sc:'a->'b) = v <=> opt = NONE /\ nc = v \/ (?(x3:'a).
+  opt = SOME x3 /\ sc x3 = v)) /\ (list_CASE (x2:'a list) v (f3:'a->'a
+  list->'b) = (v':'b) <=> x2 = [] /\ v = v' \/ (?(a:'a) (l:'a list). x2 =
+  CONS a l /\ f3 a l = v')) /\ (exp_or_val_CASE (x1:exp_or_val)
+  (f2:ast_exp->'a) (f1:semanticPrimitives_v->'a) = v2 <=> (?(e:ast_exp). x1 =
+  semanticPrimitives_Exp e /\ f2 e = v2) \/ (?(v'1:semanticPrimitives_v). x1
+  = semanticPrimitives_Val v'1 /\ f1 v'1 = v2)) /\ (match_result_CASE (x:'a
+  match_result) v v1 f = v' <=> x = No_match /\ v = v' \/ x =
+  Match_type_error /\ v1 = v' \/ (?(a:'a). x = Match a /\ f a = v'))`,
+  CHEAT_TAC);;
 
 let evaluate_set_next_stamps = prove
  (`(!(s0:'a semanticPrimitives_state) env xs s1 res.

@@ -150,18 +150,35 @@ let IMAGE_SUC_SUBSET_UNION = prove
 
 (* HOL4 miscScript.sml:182: the overload LLOOKUP, which the port expands *)
 
-(* HOL4 miscScript.sml:184-185: a theorem that HOL4 states as the value of
-   an ML expression: LLOOKUP_def *)
-(* HOL4 miscScript.sml:186-187: a theorem that HOL4 states as the value of
-   an ML expression: LLOOKUP_EQ_EL *)
-(* HOL4 miscScript.sml:188-189: a theorem that HOL4 states as the value of
-   an ML expression: LLOOKUP_THM *)
-(* HOL4 miscScript.sml:190-191: a theorem that HOL4 states as the value of
-   an ML expression: LLOOKUP_DROP *)
-(* HOL4 miscScript.sml:192-193: a theorem that HOL4 states as the value of
-   an ML expression: LLOOKUP_TAKE_IMP *)
-(* HOL4 miscScript.sml:194-195: a theorem that HOL4 states as the value of
-   an ML expression: LLOOKUP_LUPDATE *)
+(* HOL4 miscScript.sml:184-185: HOL4 computes this statement *)
+let LLOOKUP_def = prove
+ (`(!(n:num). oEL n [] = NONE) /\ (!(n:num) (x:'a) (xs:'a list). oEL n (CONS
+  x xs) = (if n = 0 then SOME x else oEL (n - 1) xs))`,
+  CHEAT_TAC);;
+(* HOL4 miscScript.sml:186-187: HOL4 computes this statement *)
+let LLOOKUP_EQ_EL = prove
+ (`!(xs:'a list) (n:num) (y:'a). oEL n xs = SOME y <=> n < LENGTH xs /\ y =
+  EL n xs`,
+  CHEAT_TAC);;
+(* HOL4 miscScript.sml:188-189: HOL4 computes this statement *)
+let LLOOKUP_THM = prove
+ (`!(xs:'a list) (n:num). oEL n xs = (if n < LENGTH xs then SOME (EL n xs)
+  else NONE)`,
+  CHEAT_TAC);;
+(* HOL4 miscScript.sml:190-191: HOL4 computes this statement *)
+let LLOOKUP_DROP = prove
+ (`oEL (n:num) (DROP (m:num) (xs:'a list)) = oEL (m + n) xs`,
+  CHEAT_TAC);;
+(* HOL4 miscScript.sml:192-193: HOL4 computes this statement *)
+let LLOOKUP_TAKE_IMP = prove
+ (`oEL (n:num) (TAKE (m:num) (xs:'a list)) = SOME (x:'a) ==> oEL n xs = SOME
+  x`,
+  CHEAT_TAC);;
+(* HOL4 miscScript.sml:194-195: HOL4 computes this statement *)
+let LLOOKUP_LUPDATE = prove
+ (`!(xs:'a list) (i:num) (n:num) (x:'a). oEL n (LUPDATE x i xs) = (if ~(i =
+  n) then oEL n xs else (if i < LENGTH xs then SOME x else NONE))`,
+  CHEAT_TAC);;
 
 (* app_list stuff should be in an app_list theory *)
 let app_list_INDUCT,app_list_RECURSION = define_datatype
@@ -964,8 +981,11 @@ let LASTN_LEMMA = prove
     (LASTN (LENGTH xs + 1) (CONS x xs) = CONS x xs)`,
   CHEAT_TAC);;
 
-(* HOL4 miscScript.sml:1779-1782: a theorem that HOL4 states as the value of
-   an ML expression: LASTN_TL *)
+(* HOL4 miscScript.sml:1779-1782: HOL4 computes this statement *)
+let LASTN_TL = prove
+ (`(n:num) < LENGTH (xs:'a list) ==> LASTN (n + 1) (CONS (x:'a) xs) = LASTN
+  (n + 1) xs`,
+  CHEAT_TAC);;
 
 let LASTN_LENGTH_LESS_EQ = prove
  (`!xs n. LENGTH xs <= n ==> LASTN n xs = xs`,
@@ -1431,8 +1451,10 @@ let NOT_MEM_findi_IFF = prove
  (`~(MEM e l) <=> indexedLists_findi e l = LENGTH l`,
   CHEAT_TAC);;
 
-(* HOL4 miscScript.sml:2585-2586: a theorem that HOL4 states as the value of
-   an ML expression: NOT_MEM_findi *)
+(* HOL4 miscScript.sml:2585-2586: HOL4 computes this statement *)
+let NOT_MEM_findi = prove
+ (`~((e:'a) IN set_of_list (l:'a list)) ==> indexedLists_findi e l = LENGTH l`,
+  CHEAT_TAC);;
 
 let ORD_eq_0 = prove
  (`(ORD c = 0 <=> c = CHR 0) /\ (0 = ORD c <=> c = CHR 0)`,
@@ -1446,8 +1468,10 @@ let DROP_LUPDATE = prove
  (`!n x m l. n <= m ==> DROP n (LUPDATE x m l) = LUPDATE x (m - n) (DROP n l)`,
   CHEAT_TAC);;
 
-(* HOL4 miscScript.sml:2608-2610: a theorem that HOL4 states as the value of
-   an ML expression: w2n_lt_256 *)
+(* HOL4 miscScript.sml:2608-2610: HOL4 computes this statement *)
+let w2n_lt_256 = prove
+ (`!(w:8 word). w2n w < 256`,
+  CHEAT_TAC);;
 
 let CHR_w2n_n2w_ORD = prove
  (`(CHR o w2n o (n2w:num->word8) o ORD) = I`,
@@ -1779,8 +1803,16 @@ let OPTION_CHOICE_EQUALS_OPTION = prove
                        ((x = SOME z) \/ ((x = NONE) /\ (y = SOME z)))`,
   CHEAT_TAC);;
 
-(* HOL4 miscScript.sml:3210-3214: a theorem that HOL4 states as the value of
-   an ML expression: option_eq_some *)
+(* HOL4 miscScript.sml:3210-3214: HOL4 computes this statement *)
+let option_eq_some = prove
+ (`((OPTION_IGNORE_BIND (m1:'a option) (m2:'b option) = NONE <=> m1 = NONE \/
+  m2 = NONE) /\ (OPTION_IGNORE_BIND m1 m2 = SOME (y1:'b) <=> (?(x1:'a). m1 =
+  SOME x1 /\ m2 = SOME y1))) /\ ((OPTION_BIND (p:'a option) (f:'a->'b option)
+  = NONE <=> p = NONE \/ (?(x1:'a). p = SOME x1 /\ f x1 = NONE))
+  /\ (OPTION_BIND p f = SOME y1 <=> (?(x1:'a). p = SOME x1 /\ f x1 = SOME
+  y1))) /\ (!(x:'a option) (y:'a option) (z:'a). OPTION_CHOICE x y = SOME z
+  <=> x = SOME z \/ x = NONE /\ y = SOME z)`,
+  CHEAT_TAC);;
 
 let ALL_DISTINCT_alist_to_fmap_REVERSE = prove
  (`ALL_DISTINCT (MAP FST ls) ==> alist_to_fmap (REVERSE ls) = alist_to_fmap
