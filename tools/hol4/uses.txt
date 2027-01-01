@@ -27,8 +27,11 @@ Word8Prog Word64Prog alist_tree ast integer_word ml_prog ml_translator mlstring 
 addPrintVals ast infer infer_t location mlint mlstring namespace sptree typeDecToPP typeSystem
 ag32_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
 ag32_memory Marshalling ag32_target alignment asm bitstring byte lab_to_target misc mlstring
+ag32_target alignment asm asmProps ast set_sep
 arm7_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
+arm7_target alignment asm asmProps ast set_sep
 arm8_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
+arm8_target alignment asm asmProps asmSem ast bitstring integer_word set_sep
 asm alignment ast
 asmProps asm asmSem misc
 asmSem alignment asm ast binary_ieee integer_word machine_ieee misc
@@ -40,15 +43,15 @@ backend_32_cv alignment asm ast backend_common backend_cv basis_cv byte closLang
 backend_64_cv alignment asm ast backend_common backend_cv basis_cv byte closLang cv_std cv_type dataLang data_to_word ffi fpSem labLang lab_to_target misc mlstring multiword reg_alloc sorting source_cv sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab to_data_cv wordLang word_alloc word_bignum word_cse word_inst word_remove word_simp word_to_stack
 backend_ag32 ag32_target asm ast backend backend_asm backend_enc_dec backend_passes bvl_to_bvi dataLang data_to_word ffi labLang lab_filter lab_to_target misc ml_prog mlstring reg_alloc sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
 backend_ag32_cv ag32_target asm ast backend backend_32_cv backend_ag32 backend_cv backend_passes basis_cv bvi bvl closLang cv_std cv_type dataLang data_to_word displayLang export_ag32 ffi flatLang labLang lab_to_target misc mlsexp mlstring presLang reg_alloc source_cv sptree stackLang to_data_cv wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
-backend_arm8 asm ast backend backend_asm backend_enc_dec backend_passes bvl_to_bvi dataLang data_to_word ffi labLang lab_filter lab_to_target misc ml_prog mlstring reg_alloc sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
-backend_arm8_cv asm asmSem ast backend backend_64_cv backend_arm8 backend_cv backend_passes basis_cv bitstring bvi bvl closLang cv_std cv_type dataLang data_to_word displayLang export export_arm8 ffi flatLang labLang lab_to_target misc mlsexp mlstring presLang reg_alloc source_cv sptree stackLang to_data_cv wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
+backend_arm8 arm8_target asm ast backend backend_asm backend_enc_dec backend_passes bvl_to_bvi dataLang data_to_word ffi labLang lab_filter lab_to_target misc ml_prog mlstring reg_alloc sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
+backend_arm8_cv arm8_target asm asmSem ast backend backend_64_cv backend_arm8 backend_cv backend_passes basis_cv bitstring bvi bvl closLang cv_std cv_type dataLang data_to_word displayLang export export_arm8 ffi flatLang labLang lab_to_target misc mlsexp mlstring presLang reg_alloc source_cv sptree stackLang to_data_cv wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
 backend_asm asm ast backend backend_enc_dec backend_passes bvl_to_bvi dataLang data_to_word ffi labLang lab_filter lab_to_target misc ml_prog mlstring reg_alloc sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
 backend_common sptree
 backend_cv asm ast backend backend_asm backend_common backend_enc_dec balanced_map basis_cv bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl cv_std cv_type dataLang data_to_word evaluate_dec export ffi flat_pattern fpSem labLang lab_filter lab_to_target location mergesort misc ml_prog mlint mllist mlstring namespace num_list_enc_dec num_tree_enc_dec parmove presLang reg_alloc semanticPrimitives source_cv source_to_flat sptree stackLang stack_names stack_remove stack_to_lab ternaryComparisons to_data_cv wordLang word_alloc word_copy word_cse word_inst word_simp word_to_stack word_to_word word_unreach
 backend_enc_dec ast backend backend_common bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi flat_pattern fpSem lab_to_target misc mlstring namespace num_list_enc_dec num_tree_enc_dec presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
 backend_passes asm ast backend backend_common bvi bvi_inline bvi_tailrec bvi_tmc bvi_to_data bvl bvl_handle bvl_inline bvl_to_bvi closLang clos_annotate clos_call clos_known clos_mti clos_number clos_to_bvl dataLang data_live data_simp data_space data_to_word flatLang flat_elim flat_pattern flat_to_clos labLang lab_filter lab_to_target misc mlstring presLang source_let source_to_flat sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
-backend_x64 asm ast backend backend_asm backend_enc_dec backend_passes bvl_to_bvi dataLang data_to_word ffi labLang lab_filter lab_to_target misc ml_prog mlstring reg_alloc sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
-backend_x64_cv asm asmSem ast backend backend_64_cv backend_cv backend_passes backend_x64 basis_cv bvi bvl closLang cv_std cv_type dataLang data_to_word displayLang export export_x64 ffi flatLang labLang lab_to_target misc mlsexp mlstring presLang reg_alloc source_cv sptree stackLang to_data_cv wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach
+backend_x64 asm ast backend backend_asm backend_enc_dec backend_passes bvl_to_bvi dataLang data_to_word ffi labLang lab_filter lab_to_target misc ml_prog mlstring reg_alloc sptree stackLang stack_alloc stack_names stack_rawcall stack_remove stack_to_lab wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach x64_target
+backend_x64_cv asm asmSem ast backend backend_64_cv backend_cv backend_passes backend_x64 basis_cv bvi bvl closLang cv_std cv_type dataLang data_to_word displayLang export export_x64 ffi flatLang labLang lab_to_target misc mlsexp mlstring presLang reg_alloc source_cv sptree stackLang to_data_cv wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_to_stack word_to_word word_unreach x64_target
 basisProg CharProg DoubleProg IntProg MapProg PrettyPrinterProg SetProg SexpProg TextIOProg TextIOProof alist_tree ast cfApp cfFFIType cfHeapsBase ffi fsFFI location misc ml_prog ml_translator mlint mlprettyprinter mlstring namespace semanticPrimitives set_sep std_prelude
 basis_cv cv_std cv_type misc mlint mlsexp mlstring sptree
 basis_ffi CharProg CommandLineProof DoubleProg IntProg MapProg PrettyPrinterProg RuntimeProof SetProg TextIOProg TextIOProof ast cfApp cfFFIType cfHeapsBase cfStore clFFI evaluateProps evaluate_dec ffi fsFFI fsFFIProps location ml_prog ml_translator mlstring namespace runtimeFFI semanticPrimitives set_sep
@@ -107,7 +110,7 @@ clos_to_bvl ast backend_common bvl bvl_jump closLang clos_annotate clos_call clo
 cmlPEG gram grammar location mlstring peg pegexec tokenUtils tokens
 cmlParse ast cmlPEG cmlPtreeConversion gram grammar location peg pegexec tokens
 cmlPtreeConversion ast gram grammar location mlstring namespace patternMatches tokenUtils tokens
-compiler TextIOProof ag32_config ag32_target arm7_config arm8_config asm ast backend backend_common backend_passes basisProg bvl_to_bvi clos_known clos_to_bvl cmlParse data_to_word errorMonad export_ag32 export_arm7 export_arm8 export_mips export_riscv export_x64 ffi fromSexp fsFFI fsFFIProps infer lab_to_target lexer_fun location mips_config misc ml_monadBase ml_translator mlint mlstring panLang panLexer panPtreeConversion panStatic pan_passes peg presLang riscv_config simpleSexp simpleSexpParse stack_to_lab tokens word_to_word x64_config
+compiler TextIOProof ag32_config ag32_target arm7_config arm7_target arm8_config arm8_target asm ast backend backend_common backend_passes basisProg bvl_to_bvi clos_known clos_to_bvl cmlParse data_to_word errorMonad export_ag32 export_arm7 export_arm8 export_mips export_riscv export_x64 ffi fromSexp fsFFI fsFFIProps infer lab_to_target lexer_fun location mips_config mips_target misc ml_monadBase ml_translator mlint mlstring panLang panLexer panPtreeConversion panStatic pan_passes peg presLang riscv_config riscv_target simpleSexp simpleSexpParse stack_to_lab tokens word_to_word x64_config x64_target
 compute compute_eval compute_exec compute_syntax holKernel holSyntax ml_monadBase mlstring regexp_compiler
 computeProof compute compute_eval compute_evalProof compute_exec compute_execProof compute_syntax compute_syntaxProof holKernel holKernelProof holSyntax ml_monadBase mlstring
 compute_eval compute_syntax holKernel holSyntax ml_monadBase mlstring
@@ -193,6 +196,7 @@ loop_call asm ast backend_common loopLang mlstring panLang sptree
 loop_live asm ast backend_common loopLang loop_call mlstring panLang sptree
 loop_to_word asm ast loopLang mlstring panLang sptree stackLang wordLang
 mips_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
+mips_target alignment asm asmProps ast set_sep
 misc ASCIInumbers alignment bitstring byte indexedLists numposrep set_sep sorting sptree ternaryComparisons toto
 ml_hol_kernel_funsProg CharProg DoubleProg IntProg MapProg PrettyPrinterProg SetProg TextIOProg alist_tree ast basisProg cfFFIType cfHeapsBase ffi holKernel holSyntax holSyntaxExtra ml_monadBase ml_monad_translator ml_monad_translatorBase ml_prog ml_translator mlstring namespace runtime_check semanticPrimitives set_sep std_prelude ternaryComparisons toto
 ml_monadBase
@@ -251,6 +255,7 @@ reg_allocProof ml_monadBase reg_alloc sorting sptree
 repl_decs_allowed ast ast_extras candle_kernel_vals candle_prover_inv mlstring namespace patternMatches
 repl_moduleProg CharProg DoubleProg IntProg MapProg PrettyPrinterProg SetProg TextIOProg TextIOProof alist_tree ast candle_kernelProg cfApp cfFFIType cfHeapsBase ffi fsFFI location ml_hol_kernel_funsProg ml_prog ml_translator mllist mlstring namespace semanticPrimitives set_sep
 riscv_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
+riscv_target alignment asm asmProps ast set_sep
 runtimeFFI cfFFIType cfHeapsBase mlstring
 runtime_check holKernel holSyntax ml_translator mlstring
 semanticPrimitives ast binary_ieee ffi fpSem integer_word location machine_ieee mlstring namespace
@@ -303,3 +308,4 @@ word_to_stack asm ast misc mlstring parmove sptree stackLang wordLang
 word_to_word asm mlstring sptree wordLang word_alloc word_copy word_cse word_inst word_remove word_simp word_unreach
 word_unreach asm misc mlstring sptree stackLang wordLang
 x64_config backend bvi bvl bvl_to_bvi closLang clos_known clos_to_bvl data_to_word ffi lab_to_target mlstring presLang source_to_flat sptree stack_to_lab word_to_stack word_to_word
+x64_target asm asmProps asmSem ast set_sep

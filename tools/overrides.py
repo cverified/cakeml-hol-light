@@ -5178,6 +5178,26 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  # fields of a record whose type nothing in the statement says early
+  # enough, and the bind of the monad of this theory
+  ('stackProps', 'with_clock_ffi'): [
+    ("state_ffi (state_clock_fupd",
+     "stackSem_state_ffi (stackSem_state_clock_fupd"),
+    ("= state_ffi s", "= stackSem_state_ffi s")],
+  ('infer', 'st_ex_bind_pair'): [("monad_bind x f", "st_ex_bind x f")],
+  ('infer', 'st_ex_bind_triple'): [("monad_bind x f", "st_ex_bind x f")],
+  ('source_to_flatProof', 'invariant_begin_alloc_blanks'): [
+    ("(next cfg')", "(source_to_flat_config_next cfg')"),
+    (",next cfg',", ",source_to_flat_config_next cfg',")],
+  ('ag32_memoryProof', 'init_asm_state_RTC_asm_step'):
+    [("(pc iasmstate", "(asm_state_pc iasmstate")] * 2 +
+    [("(regs iasmstate", "(asm_state_regs iasmstate")] * 2 +
+    [("(mem iasmstate", "(asm_state_mem iasmstate")] * 7,
+  ('ag32_basis_ffiProof', 'ag32_good_init_state'): [
+    ("(mem_domain_fupd", "(asm_state_mem_domain_fupd"),
+    (". mem (init_asm_state", ". asm_state_mem (init_asm_state")] +
+    [("| regs (init_asm_state", "| asm_state_regs (init_asm_state"),
+     ("<+ regs (init_asm_state", "<+ asm_state_regs (init_asm_state")],
   ('arm8_target', 'hsb_compute'): [("then --1 else", "then -- &1 else")],
   # a size of a word that only a constant has in its type
   ('DoubleProg', "w2w'_11"): [("w2w (w2w w)", "w2w (w2w w:11 word)")],
