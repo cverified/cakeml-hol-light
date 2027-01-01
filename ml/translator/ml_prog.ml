@@ -2,7 +2,7 @@
 (*  ml_prog: ported from HOL4's
     translator/ml_progScript.sml
     A definition theory, with 24 definitions and 79 theorems.
-    Needed by 27 files of the port.  *)
+    Needed by 30 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -11,10 +11,7 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
-needs "compiler/backend/reg_alloc/reg_alloc.ml";;
 needs "lib/alist_tree.ml";;
-needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;

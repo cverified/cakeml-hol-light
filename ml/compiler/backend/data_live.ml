@@ -2,8 +2,8 @@
 (*  data_live: ported from HOL4's
     compiler/backend/data_liveScript.sml
     A definition theory, with 2 definitions and 1 theorem.  Needed
-    by backend_passes.ml, bvi_to_data.ml, dataSem.ml,
-    data_liveProof.ml and wordProps.ml.  *)
+    by backend_passes.ml, bvi_to_data.ml, dataSem.ml and
+    data_liveProof.ml.  *)
 (* ======================================================== *)
 
 (*

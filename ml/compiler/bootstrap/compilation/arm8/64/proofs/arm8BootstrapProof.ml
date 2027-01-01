@@ -16,6 +16,8 @@ needs "compiler/backend/backend.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/bootstrap/compilation/arm8/64/arm8Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
+needs "compiler/bootstrap/translation/decProg.ml";;
+needs "compiler/bootstrap/translation/decodeProg.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/sptree.ml";;
 needs "semantics/proofs/semanticsProps.ml";;
@@ -47,7 +49,7 @@ let arm8BootstrapProof_compiler_instance_def = new_definition
   `arm8BootstrapProof_compiler_instance =
      mk_source_evalProof_compiler_instance (compile_inc_progs_for_eval
        arm8_config) BACKEND_CONFIG_v UNIV (LIST_v AST_DEC_v) decs_allowed
-       info`;;
+       arm8Bootstrap_info`;;
 
 (* compiler_instance_lemma[local] *)
 let arm8BootstrapProof_compiler_instance_lemma = prove
@@ -55,7 +57,7 @@ let arm8BootstrapProof_compiler_instance_lemma = prove
   arm8BootstrapProof_compiler_instance) (UNIV:backend_config->bool)
   (UNIV:semanticPrimitives_v->bool)
   /\ source_evalProof_compiler_instance_init_state
-   arm8BootstrapProof_compiler_instance = info
+   arm8BootstrapProof_compiler_instance = arm8Bootstrap_info
      /\ source_evalProof_compiler_instance_compiler_fun
    arm8BootstrapProof_compiler_instance = compile_inc_progs_for_eval
      arm8_config`,

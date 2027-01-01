@@ -13,6 +13,8 @@
 
 needs "basis/CommandLineProof.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "candle/standard/monadic/holKernel.ml";;
+needs "compiler/backend/flat_pattern.ml";;
 needs "compiler/inference/infer.ml";;
 needs "compiler/inference/infer_cv.ml";;
 needs "compiler/printing/addPrintVals.ml";;
@@ -21,7 +23,7 @@ needs "compiler/repl/repl_moduleProg.ml";;
 needs "lib/location.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/namespace.ml";;
-needs "translator/ml_prog.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -37,8 +39,11 @@ let _ = cake_theory "repl_init_types"
 
 (* HOL4 repl_init_typesScript.sml:19-36: the ML values that the definitions
    below antiquote *)
-let repl_prog_types_def = new_definition
-  `repl_prog_types = result_tm`;;
+(* repl_prog_types: the value that the evaluation of this term gives *)
+let repl_prog_types_thm = new_specification ["repl_prog_types"] (prove
+ (`?types. infertype_prog_inc (init_config,start_type_id) repl_prog =
+           M_success types`,
+  CHEAT_TAC));;
 (* HOL4 repl_init_typesScript.sml:40-41: ML code, not ported *)
 
 (* HOL4 repl_init_typesScript.sml:43: a theorem that HOL4 states as the
@@ -52,8 +57,10 @@ let repl_init_types_def = new_definition
 
 (* HOL4 repl_init_typesScript.sml:53: ML code, not ported *)
 
-let repl_prog_env_def = new_definition
-  `repl_init_types_repl_prog_env = merge_env env init_env`;;
+(* repl_prog_env: the environment after the program of the REPL, which HOL4
+   reads off a theorem that ML code of the source makes *)
+cake_declare "repl_init_types_repl_prog_env"
+  `:semanticPrimitives_v sem_env`;;
 
 (* HOL4 repl_init_typesScript.sml:59: ML code, not ported *)
 

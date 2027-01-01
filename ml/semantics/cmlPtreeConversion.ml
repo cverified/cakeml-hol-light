@@ -11,7 +11,6 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "compiler/backend/closLang.ml";;
 needs "compiler/parsing/cmlPEG.ml";;
 needs "lib/grammar.ml";;
 needs "lib/location.ml";;

@@ -47,14 +47,18 @@ let _ = cake_theory "clos_to_bvlProof"
   ["backendProps"; "bvlProps"; "bvlSem"; "closProps"; "closSem";
    "clos_to_bvl"; "ffi"];;
 
-let _ = do_list hide_constant ["C"; "Num"; "all"; "app"; "concl"; "exps";
-       "parts"; "rand"; "updates"];;
+let _ = do_list hide_constant ["C"; "Num"; "all"; "app"; "concl"; "conf";
+       "exps"; "parts"; "rand"; "updates"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["next_loc","lexer_fun_next_loc";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "next_loc","lexer_fun_next_loc";
    "next_loc","panLexer_next_loc"];;
 
 (* HOL4 clos_to_bvlProofScript.sml:22-24: an overload that the source brings
@@ -3340,6 +3344,7 @@ let _ = do_list unhide_constant
    "app";
    "build_const'";
    "concl";
+   "conf";
    "exps";
    "globals_approx_every_Fn_SOME";
    "globals_approx_every_Fn_vs_NONE";

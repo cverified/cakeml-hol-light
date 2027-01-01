@@ -12,7 +12,6 @@
 needs "basis/pure/mlstring.ml";;
 needs "lib/NTproperties.ml";;
 needs "lib/grammar.ml";;
-needs "lib/peg.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/proofs/gramProps.ml";;
 needs "semantics/tokens.ml";;

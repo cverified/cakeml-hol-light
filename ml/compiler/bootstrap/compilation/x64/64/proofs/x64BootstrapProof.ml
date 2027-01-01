@@ -22,6 +22,7 @@ needs "candle/prover/candle_prover_inv.ml";;
 needs "candle/prover/candle_prover_semantics.ml";;
 needs "candle/set-theory/setModel.ml";;
 needs "candle/set-theory/setSpec.ml";;
+needs "candle/standard/ml_kernel/print_thm.ml";;
 needs "candle/standard/monadic/holKernelProof.ml";;
 needs "candle/standard/semantics/holConsistency.ml";;
 needs "candle/standard/semantics/holLightConsistency.ml";;
@@ -38,6 +39,8 @@ needs "compiler/backend/x64/x64_config.ml";;
 needs "compiler/bootstrap/compilation/x64/64/proofs/replProof.ml";;
 needs "compiler/bootstrap/compilation/x64/64/x64Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
+needs "compiler/bootstrap/translation/decProg.ml";;
+needs "compiler/bootstrap/translation/decodeProg.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/balanced_map.ml";;
 needs "lib/sptree.ml";;
@@ -76,7 +79,7 @@ let x64BootstrapProof_compiler_instance_def = new_definition
   `x64BootstrapProof_compiler_instance =
      mk_source_evalProof_compiler_instance (compile_inc_progs_for_eval
        x64_config) BACKEND_CONFIG_v UNIV (LIST_v AST_DEC_v) decs_allowed
-       info`;;
+       x64Bootstrap_info`;;
 
 (* compiler_instance_lemma[local] *)
 let x64BootstrapProof_compiler_instance_lemma = prove
@@ -84,7 +87,7 @@ let x64BootstrapProof_compiler_instance_lemma = prove
   x64BootstrapProof_compiler_instance) (UNIV:backend_config->bool)
   (UNIV:semanticPrimitives_v->bool)
   /\ source_evalProof_compiler_instance_init_state
-   x64BootstrapProof_compiler_instance = info
+   x64BootstrapProof_compiler_instance = x64Bootstrap_info
      /\ source_evalProof_compiler_instance_compiler_fun
    x64BootstrapProof_compiler_instance = compile_inc_progs_for_eval
      x64_config`,
@@ -143,8 +146,8 @@ let repl_not_fail_thm = prove
  (`has_repl_flag (TL cl) /\ (\cl fs. STD_streams fs /\ wfFS fs /\ wfcl cl
   /\ (\fs. CARD (set_of_list (MAP FST (IO_fs_infds fs))) < MIN (IO_fs_maxFD fs)
   (256 EXP 8)) fs /\
-            file_content fs (implode "config_enc_str.txt") = SOME conf) cl
-              fs ==> ~(ffi_Fail IN semantics_prog
+            file_content fs (implode "config_enc_str.txt") = SOME
+              x64Bootstrap_conf) cl fs ==> ~(ffi_Fail IN semantics_prog
               ((semanticPrimitives_state_eval_state_fupd (K (SOME
               (mk_init_eval_state x64BootstrapProof_compiler_instance)))
               (ml_prog_init_state (basis_ffi ext cl fs)))) init_env
@@ -159,15 +162,16 @@ let repl_ready_to_run_def = new_definition
        has_repl_flag (TL cl) /\ wfcl cl /\ wfFS fs /\ STD_streams fs /\
        (\fs. CARD (set_of_list (MAP FST (IO_fs_infds fs))) < MIN
          (IO_fs_maxFD fs) (256 EXP 8)) fs /\
-       file_content fs (implode "config_enc_str.txt") = SOME conf /\
+       file_content fs (implode "config_enc_str.txt") = SOME
+         x64Bootstrap_conf /\
        mc_conf_ok mc /\ mc_init_ok x64_config x64_backend_config mc /\
-       installed code cbspace data data_sp (lab_to_target_config_ffi_names
-         (backend_config_lab_conf
-         info))
+       installed x64Bootstrap_code cbspace x64Bootstrap_data data_sp
+         (lab_to_target_config_ffi_names (backend_config_lab_conf
+         x64Bootstrap_info))
          (heap_regs (stack_to_lab_config_reg_names
            (backend_config_stack_conf x64_backend_config)))
          mc (lab_to_target_config_shmem_extra (backend_config_lab_conf
-           info)) ms)`;;
+           x64Bootstrap_info)) ms)`;;
 
 (* HOL4 x64BootstrapProofScript.sml:167: the overload machine_sem, which the
    port expands *)
@@ -201,8 +205,8 @@ let repl_ready_to_run_imp = prove
    has_repl_flag (TL cl) /\ (\cl fs. STD_streams fs /\ wfFS fs /\ wfcl cl
      /\ (\fs. CARD (set_of_list (MAP FST (IO_fs_infds fs))) < MIN (IO_fs_maxFD
      fs) (256 EXP 8)) fs /\
-            file_content fs (implode "config_enc_str.txt") = SOME conf) cl
-              fs`,
+            file_content fs (implode "config_enc_str.txt") = SOME
+              x64Bootstrap_conf) cl fs`,
   CHEAT_TAC);;
 
 (* HOL4 x64BootstrapProofScript.sml:204: ML code, not ported *)

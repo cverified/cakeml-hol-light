@@ -11,7 +11,6 @@
 
 needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
-needs "compiler/backend/clos_known.ml";;
 needs "compiler/parsing/ocaml/camlPEG.ml";;
 needs "compiler/parsing/ocaml/camlPtreeConversion.ml";;
 needs "compiler/parsing/ocaml/caml_lex.ml";;

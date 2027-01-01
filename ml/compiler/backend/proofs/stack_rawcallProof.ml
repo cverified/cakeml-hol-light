@@ -24,6 +24,15 @@ let _ = cake_theory "stack_rawcallProof"
   ["labProps"; "stackLang"; "stackProps"; "stackSem"; "stack_rawcall";
    "wordSem"];;
 
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
+
 
 (* HOL4 stack_rawcallProofScript.sml:12: ML code, not ported *)
 

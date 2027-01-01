@@ -107,7 +107,7 @@ let backend_64_cv_lab_to_target_get_shmem_info_pre = prove
 (* HOL4 backend_64_cvScript.sml:71-72: HOL4 computes this statement *)
 (* bytes_in_word_def[cv_inline] *)
 let backend_64_cv_bytes_in_word_def = prove
- (`bytes_in_word = n2w 8`,
+ (`(bytes_in_word:64 word) = n2w 8`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:74-75: HOL4 computes this statement *)

@@ -108,9 +108,9 @@ let print_pp_spec = prove
 
 (* HOL4 basisProgScript.sml:129: ML code, not ported *)
 
-let basis_def = assume_definition
-  "declared (no value)"
-  `basis = (basis_prog:dec list)`;;
+(* basis: the declarations that the ML code of the source has collected;
+   the value is a program that the port leaves out *)
+cake_declare "basis" `:dec list`;;
 
 (* basisProg_env_9, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)

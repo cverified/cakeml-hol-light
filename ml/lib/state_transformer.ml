@@ -2,7 +2,7 @@
 (*  state_transformer: ported from HOL4's
     src/monad/more_monads/state_transformerScript.sml
     A HOL4 library theory, of which the port has the definitions
-    that CakeML needs.  Needed by 7 files of the port.  *)
+    that CakeML needs.  Needed by 6 files of the port.  *)
 (* ======================================================== *)
 
 (* this file needs nothing of the port *)

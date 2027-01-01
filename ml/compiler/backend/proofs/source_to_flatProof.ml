@@ -10,7 +10,6 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "candle/standard/syntax/holBoolSyntax.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/flatLang.ml";;
@@ -44,14 +43,18 @@ let _ = cake_theory "source_to_flatProof"
    "namespaceProps"; "semanticPrimitives"; "semanticPrimitivesProps";
    "semantics"; "source_evalProof"; "source_to_flat"];;
 
-let _ = do_list hide_constant ["build"; "exn"; "exps"; "gc"; "id"; "path";
-       "test"; "unit"];;
+let _ = do_list hide_constant ["build"; "conf"; "exn"; "exps"; "gc"; "id";
+       "path"; "test"; "unit"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","term_vars"];;
+  ["oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle";
+   "oracle","x64Bootstrap_oracle";
+   "oracle","x64_32Bootstrap_oracle";
+   "vars","term_vars"];;
 
 (* HOL4 source_to_flatProofScript.sml:20: ML code, not ported *)
 
@@ -2443,6 +2446,7 @@ let monotonic_globals_state_co_compile = prove
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["build";
+   "conf";
    "exn";
    "exps";
    "gc";

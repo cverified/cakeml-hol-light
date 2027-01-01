@@ -24,6 +24,15 @@ needs "semantics/semanticPrimitives.ml";;
 let _ = cake_theory "clos_fvsProof"
   ["backendProps"; "closLang"; "closProps"; "closSem"; "clos_fvs"];;
 
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
+
 (* LENGTH_remove_fvs *)
 let clos_fvsProof_LENGTH_remove_fvs = prove
  (`!fvs xs. LENGTH (remove_fvs fvs xs) = LENGTH xs`,

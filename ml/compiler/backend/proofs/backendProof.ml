@@ -10,7 +10,6 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "candle/standard/semantics/holAxioms.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/backend_common.ml";;
@@ -77,7 +76,6 @@ needs "lib/set_sep.ml";;
 needs "lib/sorting.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
-needs "pancake/crepLang.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;
@@ -99,7 +97,20 @@ let _ = cake_theory "backendProof"
    "source_to_flatProof"; "source_to_sourceProof"; "stack_to_labProof";
    "word_to_stack"; "word_to_stackProof"];;
 
-let _ = do_list hide_constant ["cf"; "done"; "exps"];;
+let _ = do_list hide_constant ["cf"; "conf"; "data"; "done"; "exps"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle";
+   "oracle","x64Bootstrap_oracle";
+   "oracle","x64_32Bootstrap_oracle"];;
 
 (* TODO: move/rephrase *)
 
@@ -1863,6 +1874,8 @@ let compile_correct_eval = prove
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["cf";
+   "conf";
+   "data";
    "done";
    "exps"];;
 

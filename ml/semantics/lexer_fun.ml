@@ -329,7 +329,8 @@ let next_sym_def,next_sym_ind = define_guess
 
 (* [local] *)
 let lem1 = prove
- (`((let (x,y) = z a in f x y) = P a) = (let (x,y) = z a in (f x y = P a))`,
+ (`((let (x,y) = z a in (f:'b#'c->bool) x y) = P a) = (let (x,y) = z a in (f
+  x y = P a))`,
   CHEAT_TAC);;
 
 (* [local] *)

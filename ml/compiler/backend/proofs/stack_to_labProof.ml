@@ -54,11 +54,17 @@ let _ = cake_theory "stack_to_labProof"
    "stack_namesProof"; "stack_rawcallProof"; "stack_removeProof";
    "stack_to_lab"; "wordProps"; "wordSem"; "word_to_stackProof"];;
 
+let _ = do_list hide_constant ["data"];;
+
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code_buffer","code_buffer";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "code_buffer","code_buffer";
    "data_buffer","data_buffer";
    "failed","pegexec_failed"];;
 
@@ -1705,6 +1711,10 @@ let stack_to_lab_compile_no_install = prove
      ==>
    labProps_no_install prog'`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["data"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

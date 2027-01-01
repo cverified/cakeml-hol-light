@@ -32,7 +32,11 @@ let _ = do_list hide_constant ["exps"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code_buffer","code_buffer";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "code_buffer","code_buffer";
    "data_buffer","data_buffer"];;
 
 

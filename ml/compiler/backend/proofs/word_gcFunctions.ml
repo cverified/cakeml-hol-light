@@ -24,7 +24,7 @@ needs "misc/misc.ml";;
 let _ = cake_theory "word_gcFunctions"
   ["data_to_word"; "gc_shared"; "wordSem"; "word_simpProof"];;
 
-let _ = do_list hide_constant ["shift"];;
+let _ = do_list hide_constant ["conf"; "shift"];;
 
 (* HOL4 word_gcFunctionsScript.sml:12: ML code, not ported *)
 
@@ -749,7 +749,8 @@ add_simp word_gc_fun_has_fp_ops;;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["shift"];;
+  ["conf";
+   "shift"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

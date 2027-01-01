@@ -2,7 +2,7 @@
 (*  compute_eval: ported from HOL4's
     candle/prover/compute/compute_evalScript.sml
     A definition theory, with 23 definitions and 10 theorems.
-    Needed by 7 files of the port.  *)
+    Needed by 8 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -16,7 +16,6 @@ needs "candle/standard/monadic/holKernelProof.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "candle/syntax-lib/holSyntaxLib.ml";;
-needs "lib/errorMonad.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -386,7 +385,7 @@ let check_def = new_definition
   `compute_eval_check P = if P then st_ex_return one else (raise_Failure
   (implode "error"))`;;
 
-let compute_eval_option_def = new_definition
+let option_def = new_definition
   `compute_eval_option f x = match f x with SOME r -> st_ex_return r | _ ->
   (raise_Failure (implode "error"))`;;
 

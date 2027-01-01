@@ -61,7 +61,7 @@ let compute_add_thm = prove
 
 (* [local] *)
 let const_list_ok = prove
- (`!vs. set_of_list ((\ctxt. FLAT (MAP consts_of_upd ctxt)) vs) = cexp_consts
+ (`!vs. set_of_list (compute_const_list vs) = cexp_consts
   vs`,
   CHEAT_TAC);;
 
@@ -159,7 +159,7 @@ let map_check_consts_thm = prove
   CHEAT_TAC);;
 
 let check_consts_ok = prove
- (`!eqs cexp s u s'.
+ (`!eqs cexp s u (s':hol_refs).
      check_consts (MAP (\(f,vs,x). (f,LENGTH vs)) eqs) fn cexp s =
        (M_success u,s') ==>
        cexp_consts_ok eqs cexp`,

@@ -1,14 +1,16 @@
 (* ======================================================== *)
 (*  ag32_targetProof: ported from HOL4's
     compiler/encoders/ag32/proofs/ag32_targetProofScript.sml
-    A proof theory, with no definitions and 17 theorems.  Needed by
-    ag32_configProof.ml and ag32_ffi_codeProof.ml.  *)
+    A proof theory about ag32_target.ml, with no definitions and 17
+    theorems.  Needed by ag32_configProof.ml and
+    ag32_ffi_codeProof.ml.  *)
 (* ======================================================== *)
 
 (*
   Prove `encoder_correct` for ag32, i.e. Silver ISA
 *)
 
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "lib/alignment.ml";;
 needs "lib/bitstring.ml";;
@@ -17,8 +19,7 @@ needs "misc/misc.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ag32_targetProof"
-  ["asm"; "asmProps"; "asmSem"];;
-(* HOL4 ancestors outside the port: ag32_target *)
+  ["ag32_target"; "asm"];;
 
 (* HOL4 ag32_targetProofScript.sml:10: ML code, not ported *)
 

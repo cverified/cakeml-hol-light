@@ -2,7 +2,7 @@
 (*  holKernel: ported from HOL4's
     candle/standard/monadic/holKernelScript.sml
     A definition theory, with 82 definitions, 3 datatypes and 6
-    theorems.  Needed by 23 files of the port.  *)
+    theorems.  Needed by 29 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -17,9 +17,6 @@ needs "basis/pure/mlstring.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "characteristic/cfHeapsBase.ml";;
-needs "compiler/backend/closLang.ml";;
-needs "compiler/backend/clos_call.ml";;
-needs "lib/peg.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;

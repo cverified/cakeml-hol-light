@@ -11,7 +11,6 @@
 *)
 
 needs "basis/pure/mllist.ml";;
-needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/backend/backend_common.ml";;
@@ -51,13 +50,17 @@ let _ = cake_theory "data_to_word_gcProof"
    "mllist"; "semanticsProps"; "wordLang"; "wordProps"; "wordSem";
    "word_bignum"; "word_bignumProof"; "word_gcFunctions"];;
 
-let _ = do_list hide_constant ["ABS"; "db"; "stack_alloc"; "unit"];;
+let _ = do_list hide_constant ["ABS"; "conf"; "db"; "stack_alloc"; "unit"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code_buffer","code_buffer";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "code_buffer","code_buffer";
    "data_buffer","data_buffer";
    "vars","term_vars"];;
 (* HOL4 ancestors outside the port: int_bitwise finite_map While *)
@@ -3953,6 +3956,7 @@ let get_vars_sing = prove
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["ABS";
+   "conf";
    "db";
    "stack_alloc";
    "unit"];;

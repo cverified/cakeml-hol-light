@@ -43,6 +43,17 @@ let _ = cake_theory "compilerProof"
    "pegComplete"; "pegSound"; "semantics"; "targetSem"; "typeSound";
    "typeSoundInvariants"];;
 
+let _ = do_list hide_constant ["conf"; "data"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
+
 let config_ok_def = new_definition
   `config_ok (cc:'a compiler_config) mc <=>
      envRel_env_rel prim_tenv (compiler_config_inferencer_config cc) /\
@@ -240,6 +251,11 @@ let type_config_ok = prove
  (`envRel_env_rel prim_tenv infer_init_config /\
    inf_set_tids_ienv prim_type_ids infer_init_config`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["conf";
+   "data"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

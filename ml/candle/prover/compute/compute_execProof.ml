@@ -94,7 +94,7 @@ let code_rel = cake_inductive
         (compute_exec_Binop (compute_exec_binop b) x1 y1))`;;
 
 let option_ALOOKUP = prove
- (`!eqs n f l body s.
+ (`!eqs n f l body (s:hol_refs).
      n < LENGTH eqs /\
      EL n eqs = (f,l,body) /\
      (!k. k < n ==> ~(FST (EL k eqs) = f)) ==>
@@ -110,7 +110,7 @@ let compute_eval_from_cv = prove
   CHEAT_TAC);;
 
 let compile_eval_list_length = prove
- (`!cvs xs ck ceqs s s'.
+ (`!cvs xs ck ceqs s (s':hol_refs).
      compute_eval_list ck ceqs cvs s = (M_success xs,s') ==> LENGTH xs =
        LENGTH cvs`,
   CHEAT_TAC);;
@@ -181,7 +181,7 @@ let subst_eq_subst_lemma = prove
   CHEAT_TAC);;
 
 let exec_thm = prove
- (`(!ck eqs e res env e1 s s1.
+ (`(!ck eqs e res env e1 s (s1:hol_refs).
      compute_eval ck eqs (compute_eval_subst (MAP (\(x,y). (x,from_cv y))
        env) e) s = (res,s1) /\
      cexp_vars e SUBSET set_of_list (MAP FST env) /\ eqs_ok eqs /\
@@ -235,7 +235,7 @@ let compute_eval_eq_exec = prove
      cexp_consts_ok eqs body) eqs ==>
    compute_eval ck eqs e s =
      (let (r,s1) = exec (build_funs eqs) [] ck (to_ce eqs [] e) s in
-       (from_res from_cv r,s1))`,
+       (from_res from_cv r,(s1:hol_refs)))`,
   CHEAT_TAC);;
 
 (* and the interface *)

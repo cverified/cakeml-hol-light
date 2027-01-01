@@ -9,12 +9,12 @@
   Define ag32 specialised backend functions.
 *)
 
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "backend_ag32"
-  ["asmProps"; "asmSem"; "backend_asm"];;
-(* HOL4 ancestors outside the port: ag32_target *)
+  ["ag32_target"; "backend_asm"];;
 
 
 (* HOL4 backend_ag32Script.sml:11: ML code, not ported *)

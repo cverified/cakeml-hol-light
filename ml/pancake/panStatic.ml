@@ -79,8 +79,6 @@ needs "compiler/encoders/asm/asm.ml";;
 needs "lib/errorLogMonad.ml";;
 needs "lib/errorMonad.ml";;
 needs "lib/machine_ieee.ml";;
-needs "lib/peg.ml";;
-needs "lib/pegexec.ml";;
 needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/semanticPrimitives.ml";;
@@ -2002,8 +2000,7 @@ let static_check_names_def,static_check_names_ind = define_guess
   encountered, along with a list of warnings encountered (if any). All warnings
   and errors come with a message containing the issue and its location
 *)
-let static_check_def = assume_definition
-  "declared (no value)"
+let static_check_def = new_definition
   `static_check decls =
      errorLogMonad_bind (static_check_names [] decls) (\
        // check decls and build context

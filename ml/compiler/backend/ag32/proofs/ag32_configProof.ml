@@ -16,6 +16,7 @@ needs "compiler/backend/backend.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/proofs/lab_to_targetProof.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/ag32/proofs/ag32_targetProof.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ffi/ffi.ml";;

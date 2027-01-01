@@ -15,7 +15,6 @@ needs "compiler/backend/word_bignum.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/regexp_compiler.ml";;
 needs "misc/misc.ml";;
-needs "semantics/ast.ml";;
 needs "semantics/typeSystem.ml";;
 
 (* the theory of this file, and the ones its statements read *)

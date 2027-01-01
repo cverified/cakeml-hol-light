@@ -919,8 +919,7 @@ let localise_topdecs_def = new_definition
   `localise_topdecs decs = MAP (localise_topdec (mlmap_empty
   mlstring_compare)) decs`;;
 
-let parse_topdecs_to_ast_def = assume_definition
-  "declared (no value)"
+let parse_topdecs_to_ast_def = new_definition
   `parse_topdecs_to_ast s =
      (match safe_pancake_lex s with INL toks ->
          (match panPEG_parse toks with INL e ->

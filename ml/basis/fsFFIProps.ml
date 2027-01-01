@@ -2,7 +2,7 @@
 (*  fsFFIProps: ported from HOL4's
     basis/fsFFIPropsScript.sml
     A proof theory about fsFFI.ml, with 19 definitions and 127
-    theorems.  Needed by 10 files of the port.  *)
+    theorems.  Needed by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -19,7 +19,7 @@ needs "misc/misc.ml";;
 let _ = cake_theory "fsFFIProps"
   ["Marshalling"; "cfHeapsBase"; "fsFFI"; "mlstring"];;
 
-let _ = do_list hide_constant ["stdin"];;
+let _ = do_list hide_constant ["conf"; "stdin"];;
 
 let numchars_self = prove
  (`!fs. fs = IO_fs_numchars_fupd (K (IO_fs_numchars fs)) fs`,
@@ -874,7 +874,8 @@ let validFileFD_nextFD = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["stdin"];;
+  ["conf";
+   "stdin"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

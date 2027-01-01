@@ -1,0 +1,9022 @@
+{
+ "x64": {
+  "ancestors": [],
+  "file": "lib/x64.ml",
+  "datatypes": {
+   "Zreg": [
+    [
+     "RAX",
+     []
+    ],
+    [
+     "RCX",
+     []
+    ],
+    [
+     "RDX",
+     []
+    ],
+    [
+     "RBX",
+     []
+    ],
+    [
+     "RSP",
+     []
+    ],
+    [
+     "RBP",
+     []
+    ],
+    [
+     "RSI",
+     []
+    ],
+    [
+     "RDI",
+     []
+    ],
+    [
+     "zR8",
+     []
+    ],
+    [
+     "zR9",
+     []
+    ],
+    [
+     "zR10",
+     []
+    ],
+    [
+     "zR11",
+     []
+    ],
+    [
+     "zR12",
+     []
+    ],
+    [
+     "zR13",
+     []
+    ],
+    [
+     "zR14",
+     []
+    ],
+    [
+     "zR15",
+     []
+    ]
+   ],
+   "Zeflags": [
+    [
+     "Z_CF",
+     []
+    ],
+    [
+     "Z_PF",
+     []
+    ],
+    [
+     "Z_AF",
+     []
+    ],
+    [
+     "Z_ZF",
+     []
+    ],
+    [
+     "Z_SF",
+     []
+    ],
+    [
+     "Z_OF",
+     []
+    ]
+   ],
+   "Zsize": [
+    [
+     "Z16",
+     []
+    ],
+    [
+     "Z32",
+     []
+    ],
+    [
+     "Z64",
+     []
+    ],
+    [
+     "Z8",
+     [
+      "bool"
+     ]
+    ]
+   ],
+   "Zbase": [
+    [
+     "ZnoBase",
+     []
+    ],
+    [
+     "ZregBase",
+     [
+      "Zreg"
+     ]
+    ],
+    [
+     "ZripBase",
+     []
+    ]
+   ],
+   "Zrm": [
+    [
+     "Zm",
+     [
+      "((2)word#Zreg)option#Zbase#(64)word"
+     ]
+    ],
+    [
+     "Zr",
+     [
+      "Zreg"
+     ]
+    ]
+   ],
+   "Zdest_src": [
+    [
+     "Zr_rm",
+     [
+      "Zreg#Zrm"
+     ]
+    ],
+    [
+     "Zrm_i",
+     [
+      "Zrm#(64)word"
+     ]
+    ],
+    [
+     "Zrm_r",
+     [
+      "Zrm#Zreg"
+     ]
+    ]
+   ],
+   "Zimm_rm": [
+    [
+     "Zimm",
+     [
+      "(64)word"
+     ]
+    ],
+    [
+     "Zrm",
+     [
+      "Zrm"
+     ]
+    ]
+   ],
+   "Zmonop_name": [
+    [
+     "Zdec",
+     []
+    ],
+    [
+     "Zinc",
+     []
+    ],
+    [
+     "Znot",
+     []
+    ],
+    [
+     "Zneg",
+     []
+    ]
+   ],
+   "Zbinop_name": [
+    [
+     "Zadd",
+     []
+    ],
+    [
+     "Zor",
+     []
+    ],
+    [
+     "Zadc",
+     []
+    ],
+    [
+     "Zsbb",
+     []
+    ],
+    [
+     "Zand",
+     []
+    ],
+    [
+     "Zsub",
+     []
+    ],
+    [
+     "Zxor",
+     []
+    ],
+    [
+     "Zcmp",
+     []
+    ],
+    [
+     "Zrol",
+     []
+    ],
+    [
+     "Zror",
+     []
+    ],
+    [
+     "Zrcl",
+     []
+    ],
+    [
+     "Zrcr",
+     []
+    ],
+    [
+     "Zshl",
+     []
+    ],
+    [
+     "Zshr",
+     []
+    ],
+    [
+     "Ztest",
+     []
+    ],
+    [
+     "Zsar",
+     []
+    ]
+   ],
+   "Zbit_test_name": [
+    [
+     "Zbt",
+     []
+    ],
+    [
+     "Zbts",
+     []
+    ],
+    [
+     "Zbtr",
+     []
+    ],
+    [
+     "Zbtc",
+     []
+    ]
+   ],
+   "Zcond": [
+    [
+     "Z_O",
+     []
+    ],
+    [
+     "Z_NO",
+     []
+    ],
+    [
+     "Z_B",
+     []
+    ],
+    [
+     "Z_NB",
+     []
+    ],
+    [
+     "Z_E",
+     []
+    ],
+    [
+     "Z_NE",
+     []
+    ],
+    [
+     "Z_NA",
+     []
+    ],
+    [
+     "Z_A",
+     []
+    ],
+    [
+     "Z_S",
+     []
+    ],
+    [
+     "Z_NS",
+     []
+    ],
+    [
+     "Z_P",
+     []
+    ],
+    [
+     "Z_NP",
+     []
+    ],
+    [
+     "Z_L",
+     []
+    ],
+    [
+     "Z_NL",
+     []
+    ],
+    [
+     "Z_NG",
+     []
+    ],
+    [
+     "Z_G",
+     []
+    ],
+    [
+     "Z_ALWAYS",
+     []
+    ]
+   ],
+   "sse_binop": [
+    [
+     "sse_add",
+     []
+    ],
+    [
+     "sse_sub",
+     []
+    ],
+    [
+     "sse_mul",
+     []
+    ],
+    [
+     "sse_div",
+     []
+    ],
+    [
+     "sse_max",
+     []
+    ],
+    [
+     "sse_min",
+     []
+    ]
+   ],
+   "sse_logic": [
+    [
+     "sse_and",
+     []
+    ],
+    [
+     "sse_andn",
+     []
+    ],
+    [
+     "sse_or",
+     []
+    ],
+    [
+     "sse_xor",
+     []
+    ]
+   ],
+   "sse_compare": [
+    [
+     "sse_eq_oq",
+     []
+    ],
+    [
+     "sse_lt_os",
+     []
+    ],
+    [
+     "sse_le_os",
+     []
+    ],
+    [
+     "sse_unord_q",
+     []
+    ],
+    [
+     "sse_neq_uq",
+     []
+    ],
+    [
+     "sse_nlt_us",
+     []
+    ],
+    [
+     "sse_nle_us",
+     []
+    ],
+    [
+     "sse_ord_q",
+     []
+    ]
+   ],
+   "xmm_mem": [
+    [
+     "xmm_mem",
+     [
+      "((2)word#Zreg)option#Zbase#(64)word"
+     ]
+    ],
+    [
+     "xmm_reg",
+     [
+      "(3)word"
+     ]
+    ]
+   ],
+   "SSE": [
+    [
+     "CMPPD",
+     [
+      "sse_compare#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CMPPS",
+     [
+      "sse_compare#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CMPSD",
+     [
+      "sse_compare#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CMPSS",
+     [
+      "sse_compare#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "COMISD",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "COMISS",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTDQ2PD",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTDQ2PS",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTPD2DQ",
+     [
+      "bool#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTPD2PS",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTPS2DQ",
+     [
+      "bool#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTPS2PD",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTSD2SI",
+     [
+      "bool#bool#Zreg#xmm_mem"
+     ]
+    ],
+    [
+     "CVTSD2SS",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTSI2SD",
+     [
+      "bool#(3)word#Zrm"
+     ]
+    ],
+    [
+     "CVTSI2SS",
+     [
+      "bool#(3)word#Zrm"
+     ]
+    ],
+    [
+     "CVTSS2SD",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "CVTSS2SI",
+     [
+      "bool#bool#Zreg#xmm_mem"
+     ]
+    ],
+    [
+     "MOVAP_D_S",
+     [
+      "bool#xmm_mem#xmm_mem"
+     ]
+    ],
+    [
+     "MOVQ",
+     [
+      "xmm_mem#xmm_mem"
+     ]
+    ],
+    [
+     "MOVSD",
+     [
+      "xmm_mem#xmm_mem"
+     ]
+    ],
+    [
+     "MOVSS",
+     [
+      "xmm_mem#xmm_mem"
+     ]
+    ],
+    [
+     "MOVUP_D_S",
+     [
+      "bool#xmm_mem#xmm_mem"
+     ]
+    ],
+    [
+     "MOV_D_Q",
+     [
+      "bool#bool#(3)word#Zrm"
+     ]
+    ],
+    [
+     "PCMPEQQ",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "PSLLDQ",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSLLD_imm",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSLLQ_imm",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSLLW_imm",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSRAD_imm",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSRAW_imm",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSRLDQ",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSRLD_imm",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSRLQ_imm",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "PSRLW_imm",
+     [
+      "(3)word#(8)word"
+     ]
+    ],
+    [
+     "SQRTPD",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "SQRTPS",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "SQRTSD",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "SQRTSS",
+     [
+      "(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "bin_PD",
+     [
+      "sse_binop#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "bin_PS",
+     [
+      "sse_binop#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "bin_SD",
+     [
+      "sse_binop#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "bin_SS",
+     [
+      "sse_binop#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "logic_PD",
+     [
+      "sse_logic#(3)word#xmm_mem"
+     ]
+    ],
+    [
+     "logic_PS",
+     [
+      "sse_logic#(3)word#xmm_mem"
+     ]
+    ]
+   ],
+   "instruction": [
+    [
+     "SSE",
+     [
+      "SSE"
+     ]
+    ],
+    [
+     "Zbinop",
+     [
+      "Zbinop_name#Zsize#Zdest_src"
+     ]
+    ],
+    [
+     "Zbit_test",
+     [
+      "Zbit_test_name#Zsize#Zdest_src"
+     ]
+    ],
+    [
+     "Zcall",
+     [
+      "Zimm_rm"
+     ]
+    ],
+    [
+     "Zclc",
+     []
+    ],
+    [
+     "Zcmc",
+     []
+    ],
+    [
+     "Zcmpxchg",
+     [
+      "Zsize#Zrm#Zreg"
+     ]
+    ],
+    [
+     "Zdiv",
+     [
+      "Zsize#Zrm"
+     ]
+    ],
+    [
+     "Zidiv",
+     [
+      "Zsize#Zrm"
+     ]
+    ],
+    [
+     "Zimul",
+     [
+      "Zsize#Zrm"
+     ]
+    ],
+    [
+     "Zimul2",
+     [
+      "Zsize#Zreg#Zrm"
+     ]
+    ],
+    [
+     "Zimul3",
+     [
+      "Zsize#Zreg#Zrm#(64)word"
+     ]
+    ],
+    [
+     "Zjcc",
+     [
+      "Zcond#(64)word"
+     ]
+    ],
+    [
+     "Zjmp",
+     [
+      "Zrm"
+     ]
+    ],
+    [
+     "Zlea",
+     [
+      "Zsize#Zdest_src"
+     ]
+    ],
+    [
+     "Zleave",
+     []
+    ],
+    [
+     "Zloop",
+     [
+      "Zcond#(64)word"
+     ]
+    ],
+    [
+     "Zmonop",
+     [
+      "Zmonop_name#Zsize#Zrm"
+     ]
+    ],
+    [
+     "Zmov",
+     [
+      "Zcond#Zsize#Zdest_src"
+     ]
+    ],
+    [
+     "Zmovsx",
+     [
+      "Zsize#Zdest_src#Zsize"
+     ]
+    ],
+    [
+     "Zmovzx",
+     [
+      "Zsize#Zdest_src#Zsize"
+     ]
+    ],
+    [
+     "Zmul",
+     [
+      "Zsize#Zrm"
+     ]
+    ],
+    [
+     "Znop",
+     [
+      "num"
+     ]
+    ],
+    [
+     "Zpop",
+     [
+      "Zrm"
+     ]
+    ],
+    [
+     "Zpush",
+     [
+      "Zimm_rm"
+     ]
+    ],
+    [
+     "Zret",
+     [
+      "(64)word"
+     ]
+    ],
+    [
+     "Zset",
+     [
+      "Zcond#bool#Zrm"
+     ]
+    ],
+    [
+     "Zstc",
+     []
+    ],
+    [
+     "Zxadd",
+     [
+      "Zsize#Zrm#Zreg"
+     ]
+    ],
+    [
+     "Zxchg",
+     [
+      "Zsize#Zrm#Zreg"
+     ]
+    ]
+   ],
+   "Zinst": [
+    [
+     "Zdec_fail",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "Zfull_inst",
+     [
+      "((8)word)list#instruction#(((8)word)list)option"
+     ]
+    ]
+   ],
+   "exception": [
+    [
+     "BadFlagAccess",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "FAILURE",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "INTERRUPT_EXCEPTION",
+     [
+      "(8)word"
+     ]
+    ],
+    [
+     "NoException",
+     []
+    ]
+   ]
+  },
+  "records": {
+   "MXCSR": [
+    [
+     "DAZ",
+     "bool"
+    ],
+    [
+     "DE",
+     "bool"
+    ],
+    [
+     "DM",
+     "bool"
+    ],
+    [
+     "FZ",
+     "bool"
+    ],
+    [
+     "IE",
+     "bool"
+    ],
+    [
+     "IM",
+     "bool"
+    ],
+    [
+     "OE",
+     "bool"
+    ],
+    [
+     "OM",
+     "bool"
+    ],
+    [
+     "PE",
+     "bool"
+    ],
+    [
+     "PM",
+     "bool"
+    ],
+    [
+     "RC",
+     "(2)word"
+    ],
+    [
+     "Reserved",
+     "(16)word"
+    ],
+    [
+     "UE",
+     "bool"
+    ],
+    [
+     "UM",
+     "bool"
+    ],
+    [
+     "ZE",
+     "bool"
+    ],
+    [
+     "ZM",
+     "bool"
+    ]
+   ],
+   "x64_state": [
+    [
+     "EFLAGS",
+     "Zeflags->(bool)option"
+    ],
+    [
+     "MEM",
+     "(64)word->(8)word"
+    ],
+    [
+     "MXCSR",
+     "MXCSR"
+    ],
+    [
+     "REG",
+     "Zreg->(64)word"
+    ],
+    [
+     "RIP",
+     "(64)word"
+    ],
+    [
+     "XMM_REG",
+     "(3)word->(128)word"
+    ],
+    [
+     "exception",
+     "exception"
+    ]
+   ]
+  },
+  "functions": [
+   "Zreg2num",
+   "num2Zreg",
+   "Zbinop_name2num",
+   "Zcond2num",
+   "RexReg",
+   "is_rax",
+   "e_imm32",
+   "encode"
+  ],
+  "names": {
+   "Zreg": "x64_Zreg",
+   "RAX": "x64_RAX",
+   "RCX": "x64_RCX",
+   "RDX": "x64_RDX",
+   "RBX": "x64_RBX",
+   "RSP": "x64_RSP",
+   "RBP": "x64_RBP",
+   "RSI": "x64_RSI",
+   "RDI": "x64_RDI",
+   "zR8": "x64_zR8",
+   "zR9": "x64_zR9",
+   "zR10": "x64_zR10",
+   "zR11": "x64_zR11",
+   "zR12": "x64_zR12",
+   "zR13": "x64_zR13",
+   "zR14": "x64_zR14",
+   "zR15": "x64_zR15",
+   "MXCSR": "x64_MXCSR",
+   "Zeflags": "x64_Zeflags",
+   "Z_CF": "x64_Z_CF",
+   "Z_PF": "x64_Z_PF",
+   "Z_AF": "x64_Z_AF",
+   "Z_ZF": "x64_Z_ZF",
+   "Z_SF": "x64_Z_SF",
+   "Z_OF": "x64_Z_OF",
+   "Zsize": "x64_Zsize",
+   "Z16": "x64_Z16",
+   "Z32": "x64_Z32",
+   "Z64": "x64_Z64",
+   "Z8": "x64_Z8",
+   "Zbase": "x64_Zbase",
+   "ZnoBase": "x64_ZnoBase",
+   "ZregBase": "x64_ZregBase",
+   "ZripBase": "x64_ZripBase",
+   "Zrm": "x64_Zrm",
+   "Zm": "x64_Zm",
+   "Zr": "x64_Zr",
+   "Zdest_src": "x64_Zdest_src",
+   "Zr_rm": "x64_Zr_rm",
+   "Zrm_i": "x64_Zrm_i",
+   "Zrm_r": "x64_Zrm_r",
+   "Zimm_rm": "x64_Zimm_rm",
+   "Zimm": "x64_Zimm",
+   "Zmonop_name": "x64_Zmonop_name",
+   "Zdec": "x64_Zdec",
+   "Zinc": "x64_Zinc",
+   "Znot": "x64_Znot",
+   "Zneg": "x64_Zneg",
+   "Zbinop_name": "x64_Zbinop_name",
+   "Zadd": "x64_Zadd",
+   "Zor": "x64_Zor",
+   "Zadc": "x64_Zadc",
+   "Zsbb": "x64_Zsbb",
+   "Zand": "x64_Zand",
+   "Zsub": "x64_Zsub",
+   "Zxor": "x64_Zxor",
+   "Zcmp": "x64_Zcmp",
+   "Zrol": "x64_Zrol",
+   "Zror": "x64_Zror",
+   "Zrcl": "x64_Zrcl",
+   "Zrcr": "x64_Zrcr",
+   "Zshl": "x64_Zshl",
+   "Zshr": "x64_Zshr",
+   "Ztest": "x64_Ztest",
+   "Zsar": "x64_Zsar",
+   "Zbit_test_name": "x64_Zbit_test_name",
+   "Zbt": "x64_Zbt",
+   "Zbts": "x64_Zbts",
+   "Zbtr": "x64_Zbtr",
+   "Zbtc": "x64_Zbtc",
+   "Zcond": "x64_Zcond",
+   "Z_O": "x64_Z_O",
+   "Z_NO": "x64_Z_NO",
+   "Z_B": "x64_Z_B",
+   "Z_NB": "x64_Z_NB",
+   "Z_E": "x64_Z_E",
+   "Z_NE": "x64_Z_NE",
+   "Z_NA": "x64_Z_NA",
+   "Z_A": "x64_Z_A",
+   "Z_S": "x64_Z_S",
+   "Z_NS": "x64_Z_NS",
+   "Z_P": "x64_Z_P",
+   "Z_NP": "x64_Z_NP",
+   "Z_L": "x64_Z_L",
+   "Z_NL": "x64_Z_NL",
+   "Z_NG": "x64_Z_NG",
+   "Z_G": "x64_Z_G",
+   "Z_ALWAYS": "x64_Z_ALWAYS",
+   "sse_binop": "x64_sse_binop",
+   "sse_add": "x64_sse_add",
+   "sse_sub": "x64_sse_sub",
+   "sse_mul": "x64_sse_mul",
+   "sse_div": "x64_sse_div",
+   "sse_max": "x64_sse_max",
+   "sse_min": "x64_sse_min",
+   "sse_logic": "x64_sse_logic",
+   "sse_and": "x64_sse_and",
+   "sse_andn": "x64_sse_andn",
+   "sse_or": "x64_sse_or",
+   "sse_xor": "x64_sse_xor",
+   "sse_compare": "x64_sse_compare",
+   "sse_eq_oq": "x64_sse_eq_oq",
+   "sse_lt_os": "x64_sse_lt_os",
+   "sse_le_os": "x64_sse_le_os",
+   "sse_unord_q": "x64_sse_unord_q",
+   "sse_neq_uq": "x64_sse_neq_uq",
+   "sse_nlt_us": "x64_sse_nlt_us",
+   "sse_nle_us": "x64_sse_nle_us",
+   "sse_ord_q": "x64_sse_ord_q",
+   "xmm_mem": "x64_xmm_mem",
+   "xmm_reg": "x64_xmm_reg",
+   "SSE": "x64_SSE",
+   "CMPPD": "x64_CMPPD",
+   "CMPPS": "x64_CMPPS",
+   "CMPSD": "x64_CMPSD",
+   "CMPSS": "x64_CMPSS",
+   "COMISD": "x64_COMISD",
+   "COMISS": "x64_COMISS",
+   "CVTDQ2PD": "x64_CVTDQ2PD",
+   "CVTDQ2PS": "x64_CVTDQ2PS",
+   "CVTPD2DQ": "x64_CVTPD2DQ",
+   "CVTPD2PS": "x64_CVTPD2PS",
+   "CVTPS2DQ": "x64_CVTPS2DQ",
+   "CVTPS2PD": "x64_CVTPS2PD",
+   "CVTSD2SI": "x64_CVTSD2SI",
+   "CVTSD2SS": "x64_CVTSD2SS",
+   "CVTSI2SD": "x64_CVTSI2SD",
+   "CVTSI2SS": "x64_CVTSI2SS",
+   "CVTSS2SD": "x64_CVTSS2SD",
+   "CVTSS2SI": "x64_CVTSS2SI",
+   "MOVAP_D_S": "x64_MOVAP_D_S",
+   "MOVQ": "x64_MOVQ",
+   "MOVSD": "x64_MOVSD",
+   "MOVSS": "x64_MOVSS",
+   "MOVUP_D_S": "x64_MOVUP_D_S",
+   "MOV_D_Q": "x64_MOV_D_Q",
+   "PCMPEQQ": "x64_PCMPEQQ",
+   "PSLLDQ": "x64_PSLLDQ",
+   "PSLLD_imm": "x64_PSLLD_imm",
+   "PSLLQ_imm": "x64_PSLLQ_imm",
+   "PSLLW_imm": "x64_PSLLW_imm",
+   "PSRAD_imm": "x64_PSRAD_imm",
+   "PSRAW_imm": "x64_PSRAW_imm",
+   "PSRLDQ": "x64_PSRLDQ",
+   "PSRLD_imm": "x64_PSRLD_imm",
+   "PSRLQ_imm": "x64_PSRLQ_imm",
+   "PSRLW_imm": "x64_PSRLW_imm",
+   "SQRTPD": "x64_SQRTPD",
+   "SQRTPS": "x64_SQRTPS",
+   "SQRTSD": "x64_SQRTSD",
+   "SQRTSS": "x64_SQRTSS",
+   "bin_PD": "x64_bin_PD",
+   "bin_PS": "x64_bin_PS",
+   "bin_SD": "x64_bin_SD",
+   "bin_SS": "x64_bin_SS",
+   "logic_PD": "x64_logic_PD",
+   "logic_PS": "x64_logic_PS",
+   "instruction": "x64_instruction",
+   "Zbinop": "x64_Zbinop",
+   "Zbit_test": "x64_Zbit_test",
+   "Zcall": "x64_Zcall",
+   "Zclc": "x64_Zclc",
+   "Zcmc": "x64_Zcmc",
+   "Zcmpxchg": "x64_Zcmpxchg",
+   "Zdiv": "x64_Zdiv",
+   "Zidiv": "x64_Zidiv",
+   "Zimul": "x64_Zimul",
+   "Zimul2": "x64_Zimul2",
+   "Zimul3": "x64_Zimul3",
+   "Zjcc": "x64_Zjcc",
+   "Zjmp": "x64_Zjmp",
+   "Zlea": "x64_Zlea",
+   "Zleave": "x64_Zleave",
+   "Zloop": "x64_Zloop",
+   "Zmonop": "x64_Zmonop",
+   "Zmov": "x64_Zmov",
+   "Zmovsx": "x64_Zmovsx",
+   "Zmovzx": "x64_Zmovzx",
+   "Zmul": "x64_Zmul",
+   "Znop": "x64_Znop",
+   "Zpop": "x64_Zpop",
+   "Zpush": "x64_Zpush",
+   "Zret": "x64_Zret",
+   "Zset": "x64_Zset",
+   "Zstc": "x64_Zstc",
+   "Zxadd": "x64_Zxadd",
+   "Zxchg": "x64_Zxchg",
+   "Zinst": "x64_Zinst",
+   "Zdec_fail": "x64_Zdec_fail",
+   "Zfull_inst": "x64_Zfull_inst",
+   "exception": "x64_exception",
+   "BadFlagAccess": "x64_BadFlagAccess",
+   "FAILURE": "x64_FAILURE",
+   "INTERRUPT_EXCEPTION": "x64_INTERRUPT_EXCEPTION",
+   "NoException": "x64_NoException",
+   "x64_state": "x64_state",
+   "Zreg2num": "x64_Zreg2num",
+   "num2Zreg": "x64_num2Zreg",
+   "Zbinop_name2num": "x64_Zbinop_name2num",
+   "Zcond2num": "x64_Zcond2num",
+   "RexReg": "x64_RexReg",
+   "is_rax": "x64_is_rax",
+   "e_imm32": "x64_e_imm32",
+   "encode": "x64_model_encode"
+  }
+ },
+ "x64_step": {
+  "ancestors": [
+   "x64"
+  ],
+  "file": "lib/x64.ml",
+  "datatypes": {},
+  "records": {},
+  "functions": [
+   "NextStateX64",
+   "read_mem16",
+   "read_mem32",
+   "read_mem64",
+   "RegNot4",
+   "RegNot4or5"
+  ],
+  "names": {
+   "NextStateX64": "x64_NextStateX64",
+   "read_mem16": "x64_read_mem16",
+   "read_mem32": "x64_read_mem32",
+   "read_mem64": "x64_read_mem64",
+   "RegNot4": "x64_RegNot4",
+   "RegNot4or5": "x64_RegNot4or5"
+  }
+ },
+ "arm8": {
+  "ancestors": [],
+  "file": "lib/arm8.ml",
+  "datatypes": {
+   "BranchType": [
+    [
+     "BranchType_CALL",
+     []
+    ],
+    [
+     "BranchType_ERET",
+     []
+    ],
+    [
+     "BranchType_DBGEXIT",
+     []
+    ],
+    [
+     "BranchType_RET",
+     []
+    ],
+    [
+     "BranchType_JMP",
+     []
+    ],
+    [
+     "BranchType_EXCEPTION",
+     []
+    ],
+    [
+     "BranchType_UNKNOWN",
+     []
+    ]
+   ],
+   "AccType": [
+    [
+     "AccType_NORMAL",
+     []
+    ],
+    [
+     "AccType_VEC",
+     []
+    ],
+    [
+     "AccType_STREAM",
+     []
+    ],
+    [
+     "AccType_VECSTREAM",
+     []
+    ],
+    [
+     "AccType_ATOMIC",
+     []
+    ],
+    [
+     "AccType_ORDERED",
+     []
+    ],
+    [
+     "AccType_UNPRIV",
+     []
+    ],
+    [
+     "AccType_IFETCH",
+     []
+    ],
+    [
+     "AccType_PTW",
+     []
+    ],
+    [
+     "AccType_DC",
+     []
+    ],
+    [
+     "AccType_IC",
+     []
+    ],
+    [
+     "AccType_AT",
+     []
+    ]
+   ],
+   "ShiftType": [
+    [
+     "ShiftType_LSL",
+     []
+    ],
+    [
+     "ShiftType_LSR",
+     []
+    ],
+    [
+     "ShiftType_ASR",
+     []
+    ],
+    [
+     "ShiftType_ROR",
+     []
+    ]
+   ],
+   "ExtendType": [
+    [
+     "ExtendType_UXTB",
+     []
+    ],
+    [
+     "ExtendType_UXTH",
+     []
+    ],
+    [
+     "ExtendType_UXTW",
+     []
+    ],
+    [
+     "ExtendType_UXTX",
+     []
+    ],
+    [
+     "ExtendType_SXTB",
+     []
+    ],
+    [
+     "ExtendType_SXTH",
+     []
+    ],
+    [
+     "ExtendType_SXTW",
+     []
+    ],
+    [
+     "ExtendType_SXTX",
+     []
+    ]
+   ],
+   "LogicalOp": [
+    [
+     "LogicalOp_AND",
+     []
+    ],
+    [
+     "LogicalOp_ORR",
+     []
+    ],
+    [
+     "LogicalOp_EOR",
+     []
+    ]
+   ],
+   "MemOp": [
+    [
+     "MemOp_LOAD",
+     []
+    ],
+    [
+     "MemOp_STORE",
+     []
+    ],
+    [
+     "MemOp_PREFETCH",
+     []
+    ]
+   ],
+   "MemBarrierOp": [
+    [
+     "MemBarrierOp_DSB",
+     []
+    ],
+    [
+     "MemBarrierOp_DMB",
+     []
+    ],
+    [
+     "MemBarrierOp_ISB",
+     []
+    ]
+   ],
+   "MoveWideOp": [
+    [
+     "MoveWideOp_N",
+     []
+    ],
+    [
+     "MoveWideOp_Z",
+     []
+    ],
+    [
+     "MoveWideOp_K",
+     []
+    ]
+   ],
+   "RevOp": [
+    [
+     "RevOp_RBIT",
+     []
+    ],
+    [
+     "RevOp_REV16",
+     []
+    ],
+    [
+     "RevOp_REV32",
+     []
+    ],
+    [
+     "RevOp_REV64",
+     []
+    ]
+   ],
+   "SystemHintOp": [
+    [
+     "SystemHintOp_NOP",
+     []
+    ],
+    [
+     "SystemHintOp_YIELD",
+     []
+    ],
+    [
+     "SystemHintOp_WFE",
+     []
+    ],
+    [
+     "SystemHintOp_WFI",
+     []
+    ],
+    [
+     "SystemHintOp_SEV",
+     []
+    ],
+    [
+     "SystemHintOp_SEVL",
+     []
+    ]
+   ],
+   "PSTATEField": [
+    [
+     "PSTATEField_DAIFSet",
+     []
+    ],
+    [
+     "PSTATEField_DAIFClr",
+     []
+    ],
+    [
+     "PSTATEField_SP",
+     []
+    ]
+   ],
+   "System": [
+    [
+     "ExceptionReturn",
+     []
+    ],
+    [
+     "HypervisorCall",
+     [
+      "(16)word"
+     ]
+    ],
+    [
+     "MoveImmediateProcState",
+     [
+      "PSTATEField#(4)word"
+     ]
+    ],
+    [
+     "MoveSystemRegister",
+     [
+      "bool#(3)word#(3)word#(3)word#(4)word#(4)word#(5)word"
+     ]
+    ],
+    [
+     "SecureMonitorCall",
+     [
+      "(16)word"
+     ]
+    ],
+    [
+     "SupervisorCall",
+     [
+      "(16)word"
+     ]
+    ],
+    [
+     "SystemInstruction",
+     [
+      "(3)word#(3)word#(4)word#(4)word#bool#(5)word"
+     ]
+    ]
+   ],
+   "Debug": [
+    [
+     "Breakpoint",
+     [
+      "(16)word"
+     ]
+    ],
+    [
+     "DebugRestore",
+     []
+    ],
+    [
+     "DebugSwitch",
+     [
+      "(2)word"
+     ]
+    ],
+    [
+     "Halt",
+     [
+      "(16)word"
+     ]
+    ]
+   ],
+   "LoadStore": [
+    [
+     "LoadLiteral_32",
+     [
+      "(32)word#MemOp#bool#(64)word#(5)word"
+     ]
+    ],
+    [
+     "LoadLiteral_64",
+     [
+      "(64)word#MemOp#bool#(64)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreAcquire_16",
+     [
+      "(16)word#MemOp#AccType#bool#bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreAcquire_32",
+     [
+      "(32)word#MemOp#AccType#bool#bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreAcquire_64",
+     [
+      "(64)word#MemOp#AccType#bool#bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreAcquire_8",
+     [
+      "(8)word#MemOp#AccType#bool#bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreAcquirePair_128",
+     [
+      "(128)word#MemOp#AccType#bool#bool#(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreAcquirePair_64",
+     [
+      "(64)word#MemOp#AccType#bool#bool#(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreImmediate_16",
+     [
+      "(16)word#bool#MemOp#AccType#bool#bool#bool#bool#bool#bool#(64)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreImmediate_32",
+     [
+      "(32)word#bool#MemOp#AccType#bool#bool#bool#bool#bool#bool#(64)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreImmediate_64",
+     [
+      "(64)word#bool#MemOp#AccType#bool#bool#bool#bool#bool#bool#(64)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreImmediate_8",
+     [
+      "(8)word#bool#MemOp#AccType#bool#bool#bool#bool#bool#bool#(64)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStorePair_32",
+     [
+      "(32)word#MemOp#AccType#bool#bool#bool#bool#bool#(64)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStorePair_64",
+     [
+      "(64)word#MemOp#AccType#bool#bool#bool#bool#bool#(64)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreRegister_16",
+     [
+      "(16)word#bool#MemOp#bool#(5)word#ExtendType#num#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreRegister_32",
+     [
+      "(32)word#bool#MemOp#bool#(5)word#ExtendType#num#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreRegister_64",
+     [
+      "(64)word#bool#MemOp#bool#(5)word#ExtendType#num#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LoadStoreRegister_8",
+     [
+      "(8)word#bool#MemOp#bool#(5)word#ExtendType#num#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "Branch": [
+    [
+     "BranchConditional",
+     [
+      "(64)word#(4)word"
+     ]
+    ],
+    [
+     "BranchImmediate",
+     [
+      "(64)word#BranchType"
+     ]
+    ],
+    [
+     "BranchRegister",
+     [
+      "(5)word#BranchType"
+     ]
+    ],
+    [
+     "CompareAndBranch_32",
+     [
+      "(32)word#bool#(64)word#(5)word"
+     ]
+    ],
+    [
+     "CompareAndBranch_64",
+     [
+      "(64)word#bool#(64)word#(5)word"
+     ]
+    ],
+    [
+     "TestBitAndBranch_32",
+     [
+      "(32)word#(6)word#bool#(64)word#(5)word"
+     ]
+    ],
+    [
+     "TestBitAndBranch_64",
+     [
+      "(64)word#(6)word#bool#(64)word#(5)word"
+     ]
+    ]
+   ],
+   "CRCExt": [
+    [
+     "CRC_16",
+     [
+      "(16)word#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "CRC_32",
+     [
+      "(32)word#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "CRC_64",
+     [
+      "(64)word#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "CRC_8",
+     [
+      "(8)word#bool#(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "Data": [
+    [
+     "AddSubCarry_32",
+     [
+      "(32)word#bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AddSubCarry_64",
+     [
+      "(64)word#bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AddSubExtendRegister_32",
+     [
+      "(32)word#bool#bool#(5)word#ExtendType#(3)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AddSubExtendRegister_64",
+     [
+      "(64)word#bool#bool#(5)word#ExtendType#(3)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AddSubImmediate_32",
+     [
+      "(32)word#bool#bool#(32)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AddSubImmediate_64",
+     [
+      "(64)word#bool#bool#(64)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AddSubShiftedRegister_32",
+     [
+      "(32)word#bool#bool#ShiftType#(5)word#(6)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AddSubShiftedRegister_64",
+     [
+      "(64)word#bool#bool#ShiftType#(5)word#(6)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "BitfieldMove_32",
+     [
+      "(32)word#bool#bool#(32)word#(32)word#num#num#(5)word#(5)word"
+     ]
+    ],
+    [
+     "BitfieldMove_64",
+     [
+      "(64)word#bool#bool#(64)word#(64)word#num#num#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ConditionalCompareImmediate_32",
+     [
+      "(32)word#bool#(32)word#(4)word#(bool#bool#bool#bool)#(5)word"
+     ]
+    ],
+    [
+     "ConditionalCompareImmediate_64",
+     [
+      "(64)word#bool#(64)word#(4)word#(bool#bool#bool#bool)#(5)word"
+     ]
+    ],
+    [
+     "ConditionalCompareRegister_32",
+     [
+      "(32)word#bool#(4)word#(bool#bool#bool#bool)#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ConditionalCompareRegister_64",
+     [
+      "(64)word#bool#(4)word#(bool#bool#bool#bool)#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ConditionalSelect_32",
+     [
+      "(32)word#bool#bool#(4)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ConditionalSelect_64",
+     [
+      "(64)word#bool#bool#(4)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "CountLeading_32",
+     [
+      "(32)word#bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "CountLeading_64",
+     [
+      "(64)word#bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "Division_32",
+     [
+      "(32)word#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "Division_64",
+     [
+      "(64)word#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ExtractRegister_32",
+     [
+      "(32)word#(6)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ExtractRegister_64",
+     [
+      "(64)word#(6)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LogicalImmediate_32",
+     [
+      "(32)word#LogicalOp#bool#(32)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LogicalImmediate_64",
+     [
+      "(64)word#LogicalOp#bool#(64)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LogicalShiftedRegister_32",
+     [
+      "(32)word#LogicalOp#bool#bool#ShiftType#num#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LogicalShiftedRegister_64",
+     [
+      "(64)word#LogicalOp#bool#bool#ShiftType#num#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MoveWide_32",
+     [
+      "(32)word#MoveWideOp#(2)word#(16)word#(5)word"
+     ]
+    ],
+    [
+     "MoveWide_64",
+     [
+      "(64)word#MoveWideOp#(2)word#(16)word#(5)word"
+     ]
+    ],
+    [
+     "MultiplyAddSub_32",
+     [
+      "(32)word#bool#(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MultiplyAddSub_64",
+     [
+      "(64)word#bool#(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MultiplyAddSubLong",
+     [
+      "bool#bool#(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MultiplyHigh",
+     [
+      "bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "Reverse_32",
+     [
+      "(32)word#RevOp#(5)word#(5)word"
+     ]
+    ],
+    [
+     "Reverse_64",
+     [
+      "(64)word#RevOp#(5)word#(5)word"
+     ]
+    ],
+    [
+     "Shift_32",
+     [
+      "(32)word#ShiftType#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "Shift_64",
+     [
+      "(64)word#ShiftType#(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "instruction": [
+    [
+     "Address",
+     [
+      "bool#(64)word#(5)word"
+     ]
+    ],
+    [
+     "Branch",
+     [
+      "Branch"
+     ]
+    ],
+    [
+     "CRCExt",
+     [
+      "CRCExt"
+     ]
+    ],
+    [
+     "ClearExclusive",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "Data",
+     [
+      "Data"
+     ]
+    ],
+    [
+     "Debug",
+     [
+      "Debug"
+     ]
+    ],
+    [
+     "Hint",
+     [
+      "SystemHintOp"
+     ]
+    ],
+    [
+     "LoadStore",
+     [
+      "LoadStore"
+     ]
+    ],
+    [
+     "MemoryBarrier",
+     [
+      "MemBarrierOp#(4)word"
+     ]
+    ],
+    [
+     "Reserved",
+     []
+    ],
+    [
+     "System",
+     [
+      "System"
+     ]
+    ],
+    [
+     "Unallocated",
+     []
+    ]
+   ],
+   "MachineCode": [
+    [
+     "ARM8",
+     [
+      "(32)word"
+     ]
+    ],
+    [
+     "BadCode",
+     [
+      "(char)list"
+     ]
+    ]
+   ],
+   "exception": [
+    [
+     "ALIGNMENT_FAULT",
+     []
+    ],
+    [
+     "ASSERT",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "NoException",
+     []
+    ],
+    [
+     "UNDEFINED_FAULT",
+     [
+      "(char)list"
+     ]
+    ]
+   ]
+  },
+  "records": {
+   "ProcState": [
+    [
+     "C",
+     "bool"
+    ],
+    [
+     "EL",
+     "(2)word"
+    ],
+    [
+     "N",
+     "bool"
+    ],
+    [
+     "SPS",
+     "bool"
+    ],
+    [
+     "V",
+     "bool"
+    ],
+    [
+     "Z",
+     "bool"
+    ]
+   ],
+   "TCR_EL1": [
+    [
+     "TBI0",
+     "bool"
+    ],
+    [
+     "TBI1",
+     "bool"
+    ],
+    [
+     "tcr_el1'rst",
+     "(62)word"
+    ]
+   ],
+   "TCR_EL2_EL3": [
+    [
+     "TBI",
+     "bool"
+    ],
+    [
+     "tcr_el2_el3'rst",
+     "(31)word"
+    ]
+   ],
+   "SCTLRType": [
+    [
+     "A",
+     "bool"
+    ],
+    [
+     "E0E",
+     "bool"
+    ],
+    [
+     "EE",
+     "bool"
+    ],
+    [
+     "SA",
+     "bool"
+    ],
+    [
+     "SA0",
+     "bool"
+    ],
+    [
+     "sctlrtype'rst",
+     "(27)word"
+    ]
+   ],
+   "arm8_state": [
+    [
+     "MEM",
+     "(64)word->(8)word"
+    ],
+    [
+     "PC",
+     "(64)word"
+    ],
+    [
+     "PSTATE",
+     "ProcState"
+    ],
+    [
+     "REG",
+     "(5)word->(64)word"
+    ],
+    [
+     "SCTLR_EL1",
+     "SCTLRType"
+    ],
+    [
+     "SCTLR_EL2",
+     "SCTLRType"
+    ],
+    [
+     "SCTLR_EL3",
+     "SCTLRType"
+    ],
+    [
+     "SP_EL0",
+     "(64)word"
+    ],
+    [
+     "SP_EL1",
+     "(64)word"
+    ],
+    [
+     "SP_EL2",
+     "(64)word"
+    ],
+    [
+     "SP_EL3",
+     "(64)word"
+    ],
+    [
+     "TCR_EL1",
+     "TCR_EL1"
+    ],
+    [
+     "TCR_EL2",
+     "TCR_EL2_EL3"
+    ],
+    [
+     "TCR_EL3",
+     "TCR_EL2_EL3"
+    ],
+    [
+     "branch_hint",
+     "(BranchType)option"
+    ],
+    [
+     "exception",
+     "exception"
+    ]
+   ]
+  },
+  "functions": [
+   "NoOperation",
+   "Ones",
+   "HighestSetBit",
+   "e_sf",
+   "CountTrailing",
+   "DecodeBitMasks",
+   "EncodeBitMask",
+   "Encode"
+  ],
+  "names": {
+   "ProcState": "arm8_ProcState",
+   "TCR_EL1": "arm8_TCR_EL1",
+   "TCR_EL2_EL3": "arm8_TCR_EL2_EL3",
+   "SCTLRType": "arm8_SCTLRType",
+   "BranchType": "arm8_BranchType",
+   "BranchType_CALL": "arm8_BranchType_CALL",
+   "BranchType_ERET": "arm8_BranchType_ERET",
+   "BranchType_DBGEXIT": "arm8_BranchType_DBGEXIT",
+   "BranchType_RET": "arm8_BranchType_RET",
+   "BranchType_JMP": "arm8_BranchType_JMP",
+   "BranchType_EXCEPTION": "arm8_BranchType_EXCEPTION",
+   "BranchType_UNKNOWN": "arm8_BranchType_UNKNOWN",
+   "AccType": "arm8_AccType",
+   "AccType_NORMAL": "arm8_AccType_NORMAL",
+   "AccType_VEC": "arm8_AccType_VEC",
+   "AccType_STREAM": "arm8_AccType_STREAM",
+   "AccType_VECSTREAM": "arm8_AccType_VECSTREAM",
+   "AccType_ATOMIC": "arm8_AccType_ATOMIC",
+   "AccType_ORDERED": "arm8_AccType_ORDERED",
+   "AccType_UNPRIV": "arm8_AccType_UNPRIV",
+   "AccType_IFETCH": "arm8_AccType_IFETCH",
+   "AccType_PTW": "arm8_AccType_PTW",
+   "AccType_DC": "arm8_AccType_DC",
+   "AccType_IC": "arm8_AccType_IC",
+   "AccType_AT": "arm8_AccType_AT",
+   "ShiftType": "arm8_ShiftType",
+   "ShiftType_LSL": "arm8_ShiftType_LSL",
+   "ShiftType_LSR": "arm8_ShiftType_LSR",
+   "ShiftType_ASR": "arm8_ShiftType_ASR",
+   "ShiftType_ROR": "arm8_ShiftType_ROR",
+   "ExtendType": "arm8_ExtendType",
+   "ExtendType_UXTB": "arm8_ExtendType_UXTB",
+   "ExtendType_UXTH": "arm8_ExtendType_UXTH",
+   "ExtendType_UXTW": "arm8_ExtendType_UXTW",
+   "ExtendType_UXTX": "arm8_ExtendType_UXTX",
+   "ExtendType_SXTB": "arm8_ExtendType_SXTB",
+   "ExtendType_SXTH": "arm8_ExtendType_SXTH",
+   "ExtendType_SXTW": "arm8_ExtendType_SXTW",
+   "ExtendType_SXTX": "arm8_ExtendType_SXTX",
+   "LogicalOp": "arm8_LogicalOp",
+   "LogicalOp_AND": "arm8_LogicalOp_AND",
+   "LogicalOp_ORR": "arm8_LogicalOp_ORR",
+   "LogicalOp_EOR": "arm8_LogicalOp_EOR",
+   "MemOp": "arm8_MemOp",
+   "MemOp_LOAD": "arm8_MemOp_LOAD",
+   "MemOp_STORE": "arm8_MemOp_STORE",
+   "MemOp_PREFETCH": "arm8_MemOp_PREFETCH",
+   "MemBarrierOp": "arm8_MemBarrierOp",
+   "MemBarrierOp_DSB": "arm8_MemBarrierOp_DSB",
+   "MemBarrierOp_DMB": "arm8_MemBarrierOp_DMB",
+   "MemBarrierOp_ISB": "arm8_MemBarrierOp_ISB",
+   "MoveWideOp": "arm8_MoveWideOp",
+   "MoveWideOp_N": "arm8_MoveWideOp_N",
+   "MoveWideOp_Z": "arm8_MoveWideOp_Z",
+   "MoveWideOp_K": "arm8_MoveWideOp_K",
+   "RevOp": "arm8_RevOp",
+   "RevOp_RBIT": "arm8_RevOp_RBIT",
+   "RevOp_REV16": "arm8_RevOp_REV16",
+   "RevOp_REV32": "arm8_RevOp_REV32",
+   "RevOp_REV64": "arm8_RevOp_REV64",
+   "SystemHintOp": "arm8_SystemHintOp",
+   "SystemHintOp_NOP": "arm8_SystemHintOp_NOP",
+   "SystemHintOp_YIELD": "arm8_SystemHintOp_YIELD",
+   "SystemHintOp_WFE": "arm8_SystemHintOp_WFE",
+   "SystemHintOp_WFI": "arm8_SystemHintOp_WFI",
+   "SystemHintOp_SEV": "arm8_SystemHintOp_SEV",
+   "SystemHintOp_SEVL": "arm8_SystemHintOp_SEVL",
+   "PSTATEField": "arm8_PSTATEField",
+   "PSTATEField_DAIFSet": "arm8_PSTATEField_DAIFSet",
+   "PSTATEField_DAIFClr": "arm8_PSTATEField_DAIFClr",
+   "PSTATEField_SP": "arm8_PSTATEField_SP",
+   "System": "arm8_System",
+   "ExceptionReturn": "arm8_ExceptionReturn",
+   "HypervisorCall": "arm8_HypervisorCall",
+   "MoveImmediateProcState": "arm8_MoveImmediateProcState",
+   "MoveSystemRegister": "arm8_MoveSystemRegister",
+   "SecureMonitorCall": "arm8_SecureMonitorCall",
+   "SupervisorCall": "arm8_SupervisorCall",
+   "SystemInstruction": "arm8_SystemInstruction",
+   "Debug": "arm8_Debug",
+   "Breakpoint": "arm8_Breakpoint",
+   "DebugRestore": "arm8_DebugRestore",
+   "DebugSwitch": "arm8_DebugSwitch",
+   "Halt": "arm8_Halt",
+   "LoadStore": "arm8_LoadStore",
+   "LoadLiteral_32": "arm8_LoadLiteral_32",
+   "LoadLiteral_64": "arm8_LoadLiteral_64",
+   "LoadStoreAcquire_16": "arm8_LoadStoreAcquire_16",
+   "LoadStoreAcquire_32": "arm8_LoadStoreAcquire_32",
+   "LoadStoreAcquire_64": "arm8_LoadStoreAcquire_64",
+   "LoadStoreAcquire_8": "arm8_LoadStoreAcquire_8",
+   "LoadStoreAcquirePair_128": "arm8_LoadStoreAcquirePair_128",
+   "LoadStoreAcquirePair_64": "arm8_LoadStoreAcquirePair_64",
+   "LoadStoreImmediate_16": "arm8_LoadStoreImmediate_16",
+   "LoadStoreImmediate_32": "arm8_LoadStoreImmediate_32",
+   "LoadStoreImmediate_64": "arm8_LoadStoreImmediate_64",
+   "LoadStoreImmediate_8": "arm8_LoadStoreImmediate_8",
+   "LoadStorePair_32": "arm8_LoadStorePair_32",
+   "LoadStorePair_64": "arm8_LoadStorePair_64",
+   "LoadStoreRegister_16": "arm8_LoadStoreRegister_16",
+   "LoadStoreRegister_32": "arm8_LoadStoreRegister_32",
+   "LoadStoreRegister_64": "arm8_LoadStoreRegister_64",
+   "LoadStoreRegister_8": "arm8_LoadStoreRegister_8",
+   "Branch": "arm8_Branch",
+   "BranchConditional": "arm8_BranchConditional",
+   "BranchImmediate": "arm8_BranchImmediate",
+   "BranchRegister": "arm8_BranchRegister",
+   "CompareAndBranch_32": "arm8_CompareAndBranch_32",
+   "CompareAndBranch_64": "arm8_CompareAndBranch_64",
+   "TestBitAndBranch_32": "arm8_TestBitAndBranch_32",
+   "TestBitAndBranch_64": "arm8_TestBitAndBranch_64",
+   "CRCExt": "arm8_CRCExt",
+   "CRC_16": "arm8_CRC_16",
+   "CRC_32": "arm8_CRC_32",
+   "CRC_64": "arm8_CRC_64",
+   "CRC_8": "arm8_CRC_8",
+   "Data": "arm8_Data",
+   "AddSubCarry_32": "arm8_AddSubCarry_32",
+   "AddSubCarry_64": "arm8_AddSubCarry_64",
+   "AddSubExtendRegister_32": "arm8_AddSubExtendRegister_32",
+   "AddSubExtendRegister_64": "arm8_AddSubExtendRegister_64",
+   "AddSubImmediate_32": "arm8_AddSubImmediate_32",
+   "AddSubImmediate_64": "arm8_AddSubImmediate_64",
+   "AddSubShiftedRegister_32": "arm8_AddSubShiftedRegister_32",
+   "AddSubShiftedRegister_64": "arm8_AddSubShiftedRegister_64",
+   "BitfieldMove_32": "arm8_BitfieldMove_32",
+   "BitfieldMove_64": "arm8_BitfieldMove_64",
+   "ConditionalCompareImmediate_32": "arm8_ConditionalCompareImmediate_32",
+   "ConditionalCompareImmediate_64": "arm8_ConditionalCompareImmediate_64",
+   "ConditionalCompareRegister_32": "arm8_ConditionalCompareRegister_32",
+   "ConditionalCompareRegister_64": "arm8_ConditionalCompareRegister_64",
+   "ConditionalSelect_32": "arm8_ConditionalSelect_32",
+   "ConditionalSelect_64": "arm8_ConditionalSelect_64",
+   "CountLeading_32": "arm8_CountLeading_32",
+   "CountLeading_64": "arm8_CountLeading_64",
+   "Division_32": "arm8_Division_32",
+   "Division_64": "arm8_Division_64",
+   "ExtractRegister_32": "arm8_ExtractRegister_32",
+   "ExtractRegister_64": "arm8_ExtractRegister_64",
+   "LogicalImmediate_32": "arm8_LogicalImmediate_32",
+   "LogicalImmediate_64": "arm8_LogicalImmediate_64",
+   "LogicalShiftedRegister_32": "arm8_LogicalShiftedRegister_32",
+   "LogicalShiftedRegister_64": "arm8_LogicalShiftedRegister_64",
+   "MoveWide_32": "arm8_MoveWide_32",
+   "MoveWide_64": "arm8_MoveWide_64",
+   "MultiplyAddSub_32": "arm8_MultiplyAddSub_32",
+   "MultiplyAddSub_64": "arm8_MultiplyAddSub_64",
+   "MultiplyAddSubLong": "arm8_MultiplyAddSubLong",
+   "MultiplyHigh": "arm8_MultiplyHigh",
+   "Reverse_32": "arm8_Reverse_32",
+   "Reverse_64": "arm8_Reverse_64",
+   "Shift_32": "arm8_Shift_32",
+   "Shift_64": "arm8_Shift_64",
+   "instruction": "arm8_instruction",
+   "Address": "arm8_Address",
+   "ClearExclusive": "arm8_ClearExclusive",
+   "Hint": "arm8_Hint",
+   "MemoryBarrier": "arm8_MemoryBarrier",
+   "Reserved": "arm8_Reserved",
+   "Unallocated": "arm8_Unallocated",
+   "MachineCode": "arm8_MachineCode",
+   "ARM8": "arm8_ARM8",
+   "BadCode": "arm8_BadCode",
+   "exception": "arm8_exception",
+   "ALIGNMENT_FAULT": "arm8_ALIGNMENT_FAULT",
+   "ASSERT": "arm8_ASSERT",
+   "NoException": "arm8_NoException",
+   "UNDEFINED_FAULT": "arm8_UNDEFINED_FAULT",
+   "arm8_state": "arm8_state",
+   "NoOperation": "arm8_NoOperation",
+   "Ones": "arm8_Ones",
+   "HighestSetBit": "arm8_HighestSetBit",
+   "e_sf": "arm8_e_sf",
+   "CountTrailing": "arm8_CountTrailing",
+   "DecodeBitMasks": "arm8_DecodeBitMasks",
+   "EncodeBitMask": "arm8_EncodeBitMask",
+   "Encode": "arm8_Encode"
+  }
+ },
+ "arm8_step": {
+  "ancestors": [
+   "arm8"
+  ],
+  "file": "lib/arm8.ml",
+  "datatypes": {},
+  "records": {},
+  "functions": [
+   "NextStateARM8"
+  ],
+  "names": {
+   "NextStateARM8": "arm8_NextStateARM8"
+  }
+ },
+ "arm": {
+  "ancestors": [],
+  "file": "lib/arm.ml",
+  "datatypes": {
+   "Architecture": [
+    [
+     "ARMv4",
+     []
+    ],
+    [
+     "ARMv4T",
+     []
+    ],
+    [
+     "ARMv5T",
+     []
+    ],
+    [
+     "ARMv5TE",
+     []
+    ],
+    [
+     "ARMv6",
+     []
+    ],
+    [
+     "ARMv6K",
+     []
+    ],
+    [
+     "ARMv6T2",
+     []
+    ],
+    [
+     "ARMv7_A",
+     []
+    ],
+    [
+     "ARMv7_R",
+     []
+    ]
+   ],
+   "Extensions": [
+    [
+     "Extension_ThumbEE",
+     []
+    ],
+    [
+     "Extension_Security",
+     []
+    ],
+    [
+     "Extension_Multiprocessing",
+     []
+    ],
+    [
+     "Extension_Virtualization",
+     []
+    ],
+    [
+     "Extension_AdvanvedSIMD",
+     []
+    ]
+   ],
+   "InstrSet": [
+    [
+     "InstrSet_ARM",
+     []
+    ],
+    [
+     "InstrSet_Thumb",
+     []
+    ],
+    [
+     "InstrSet_Jazelle",
+     []
+    ],
+    [
+     "InstrSet_ThumbEE",
+     []
+    ]
+   ],
+   "Encoding": [
+    [
+     "Encoding_Thumb",
+     []
+    ],
+    [
+     "Encoding_Thumb2",
+     []
+    ],
+    [
+     "Encoding_ARM",
+     []
+    ]
+   ],
+   "RName": [
+    [
+     "RName_0usr",
+     []
+    ],
+    [
+     "RName_1usr",
+     []
+    ],
+    [
+     "RName_2usr",
+     []
+    ],
+    [
+     "RName_3usr",
+     []
+    ],
+    [
+     "RName_4usr",
+     []
+    ],
+    [
+     "RName_5usr",
+     []
+    ],
+    [
+     "RName_6usr",
+     []
+    ],
+    [
+     "RName_7usr",
+     []
+    ],
+    [
+     "RName_8usr",
+     []
+    ],
+    [
+     "RName_8fiq",
+     []
+    ],
+    [
+     "RName_9usr",
+     []
+    ],
+    [
+     "RName_9fiq",
+     []
+    ],
+    [
+     "RName_10usr",
+     []
+    ],
+    [
+     "RName_10fiq",
+     []
+    ],
+    [
+     "RName_11usr",
+     []
+    ],
+    [
+     "RName_11fiq",
+     []
+    ],
+    [
+     "RName_12usr",
+     []
+    ],
+    [
+     "RName_12fiq",
+     []
+    ],
+    [
+     "RName_SPusr",
+     []
+    ],
+    [
+     "RName_SPfiq",
+     []
+    ],
+    [
+     "RName_SPirq",
+     []
+    ],
+    [
+     "RName_SPsvc",
+     []
+    ],
+    [
+     "RName_SPabt",
+     []
+    ],
+    [
+     "RName_SPund",
+     []
+    ],
+    [
+     "RName_SPmon",
+     []
+    ],
+    [
+     "RName_SPhyp",
+     []
+    ],
+    [
+     "RName_LRusr",
+     []
+    ],
+    [
+     "RName_LRfiq",
+     []
+    ],
+    [
+     "RName_LRirq",
+     []
+    ],
+    [
+     "RName_LRsvc",
+     []
+    ],
+    [
+     "RName_LRabt",
+     []
+    ],
+    [
+     "RName_LRund",
+     []
+    ],
+    [
+     "RName_LRmon",
+     []
+    ],
+    [
+     "RName_PC",
+     []
+    ]
+   ],
+   "SRType": [
+    [
+     "SRType_LSL",
+     []
+    ],
+    [
+     "SRType_LSR",
+     []
+    ],
+    [
+     "SRType_ASR",
+     []
+    ],
+    [
+     "SRType_ROR",
+     []
+    ],
+    [
+     "SRType_RRX",
+     []
+    ]
+   ],
+   "VFPExtension": [
+    [
+     "NoVFP",
+     []
+    ],
+    [
+     "VFPv2",
+     []
+    ],
+    [
+     "VFPv3",
+     []
+    ],
+    [
+     "VFPv4",
+     []
+    ]
+   ],
+   "VFPNegMul": [
+    [
+     "VFPNegMul_VNMLA",
+     []
+    ],
+    [
+     "VFPNegMul_VNMLS",
+     []
+    ],
+    [
+     "VFPNegMul_VNMUL",
+     []
+    ]
+   ],
+   "offset1": [
+    [
+     "immediate_form1",
+     [
+      "(32)word"
+     ]
+    ],
+    [
+     "register_form1",
+     [
+      "(4)word#SRType#num"
+     ]
+    ]
+   ],
+   "offset2": [
+    [
+     "immediate_form2",
+     [
+      "(32)word"
+     ]
+    ],
+    [
+     "register_form2",
+     [
+      "(4)word"
+     ]
+    ]
+   ],
+   "Hint": [
+    [
+     "Breakpoint",
+     [
+      "(32)word"
+     ]
+    ],
+    [
+     "DataMemoryBarrier",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "DataSynchronizationBarrier",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "Debug",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "InstructionSynchronizationBarrier",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "PreloadData",
+     [
+      "bool#bool#(4)word#offset1"
+     ]
+    ],
+    [
+     "PreloadDataLiteral",
+     [
+      "bool#(32)word"
+     ]
+    ],
+    [
+     "PreloadInstruction",
+     [
+      "bool#(4)word#offset1"
+     ]
+    ],
+    [
+     "SendEvent",
+     []
+    ],
+    [
+     "WaitForEvent",
+     []
+    ],
+    [
+     "WaitForInterrupt",
+     []
+    ],
+    [
+     "Yield",
+     []
+    ]
+   ],
+   "System": [
+    [
+     "ChangeProcessorState",
+     [
+      "bool#bool#bool#bool#bool#((5)word)option"
+     ]
+    ],
+    [
+     "EnterxLeavex",
+     [
+      "bool"
+     ]
+    ],
+    [
+     "ExceptionReturn",
+     []
+    ],
+    [
+     "HypervisorCall",
+     [
+      "(16)word"
+     ]
+    ],
+    [
+     "MoveToBankedOrSpecialRegister",
+     [
+      "bool#(5)word#(4)word"
+     ]
+    ],
+    [
+     "MoveToRegisterFromBankedOrSpecial",
+     [
+      "bool#(5)word#(4)word"
+     ]
+    ],
+    [
+     "MoveToRegisterFromSpecial",
+     [
+      "bool#(4)word"
+     ]
+    ],
+    [
+     "MoveToSpecialFromImmediate",
+     [
+      "bool#(32)word#(4)word"
+     ]
+    ],
+    [
+     "MoveToSpecialFromRegister",
+     [
+      "bool#(4)word#(4)word"
+     ]
+    ],
+    [
+     "ReturnFromException",
+     [
+      "bool#bool#bool#(4)word"
+     ]
+    ],
+    [
+     "SecureMonitorCall",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "Setend",
+     [
+      "bool"
+     ]
+    ],
+    [
+     "StoreReturnState",
+     [
+      "bool#bool#bool#(5)word"
+     ]
+    ],
+    [
+     "SupervisorCall",
+     [
+      "(32)word"
+     ]
+    ]
+   ],
+   "Store": [
+    [
+     "StoreByte",
+     [
+      "bool#bool#bool#(4)word#(4)word#offset1"
+     ]
+    ],
+    [
+     "StoreByteUnprivileged",
+     [
+      "bool#bool#(4)word#(4)word#offset1"
+     ]
+    ],
+    [
+     "StoreDual",
+     [
+      "bool#bool#bool#(4)word#(4)word#(4)word#offset2"
+     ]
+    ],
+    [
+     "StoreExclusive",
+     [
+      "(4)word#(4)word#(4)word#(32)word"
+     ]
+    ],
+    [
+     "StoreExclusiveByte",
+     [
+      "(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "StoreExclusiveDoubleword",
+     [
+      "(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "StoreExclusiveHalf",
+     [
+      "(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "StoreHalf",
+     [
+      "bool#bool#bool#(4)word#(4)word#offset1"
+     ]
+    ],
+    [
+     "StoreHalfUnprivileged",
+     [
+      "bool#bool#(4)word#(4)word#offset2"
+     ]
+    ],
+    [
+     "StoreMultiple",
+     [
+      "bool#bool#bool#(4)word#(16)word"
+     ]
+    ],
+    [
+     "StoreMultipleUserRegisters",
+     [
+      "bool#bool#(4)word#(16)word"
+     ]
+    ],
+    [
+     "StoreUnprivileged",
+     [
+      "bool#bool#(4)word#(4)word#offset1"
+     ]
+    ],
+    [
+     "StoreWord",
+     [
+      "bool#bool#bool#(4)word#(4)word#offset1"
+     ]
+    ]
+   ],
+   "Load": [
+    [
+     "LoadByte",
+     [
+      "bool#bool#bool#bool#(4)word#(4)word#offset1"
+     ]
+    ],
+    [
+     "LoadByteLiteral",
+     [
+      "bool#bool#(4)word#(32)word"
+     ]
+    ],
+    [
+     "LoadByteUnprivileged",
+     [
+      "bool#bool#(4)word#(4)word#offset1"
+     ]
+    ],
+    [
+     "LoadDual",
+     [
+      "bool#bool#bool#(4)word#(4)word#(4)word#offset2"
+     ]
+    ],
+    [
+     "LoadDualLiteral",
+     [
+      "bool#(4)word#(4)word#(32)word"
+     ]
+    ],
+    [
+     "LoadExclusive",
+     [
+      "(4)word#(4)word#(32)word"
+     ]
+    ],
+    [
+     "LoadExclusiveByte",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "LoadExclusiveDoubleword",
+     [
+      "(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "LoadExclusiveHalf",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "LoadHalf",
+     [
+      "bool#bool#bool#bool#(4)word#(4)word#offset1"
+     ]
+    ],
+    [
+     "LoadHalfLiteral",
+     [
+      "bool#bool#(4)word#(32)word"
+     ]
+    ],
+    [
+     "LoadHalfUnprivileged",
+     [
+      "bool#bool#bool#(4)word#(4)word#offset2"
+     ]
+    ],
+    [
+     "LoadLiteral",
+     [
+      "bool#(4)word#(32)word"
+     ]
+    ],
+    [
+     "LoadMultiple",
+     [
+      "bool#bool#bool#(4)word#(16)word"
+     ]
+    ],
+    [
+     "LoadMultipleExceptionReturn",
+     [
+      "bool#bool#bool#(4)word#(15)word"
+     ]
+    ],
+    [
+     "LoadMultipleUserRegisters",
+     [
+      "bool#bool#(4)word#(15)word"
+     ]
+    ],
+    [
+     "LoadSignedByteUnprivileged",
+     [
+      "bool#bool#(4)word#(4)word#offset2"
+     ]
+    ],
+    [
+     "LoadUnprivileged",
+     [
+      "bool#bool#(4)word#(4)word#offset1"
+     ]
+    ],
+    [
+     "LoadWord",
+     [
+      "bool#bool#bool#(4)word#(4)word#offset1"
+     ]
+    ]
+   ],
+   "Media": [
+    [
+     "BitFieldClearOrInsert",
+     [
+      "(4)word#(4)word#num#num"
+     ]
+    ],
+    [
+     "BitFieldExtract",
+     [
+      "bool#(4)word#(4)word#num#num"
+     ]
+    ],
+    [
+     "ByteReverse",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "ByteReversePackedHalfword",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "ByteReverseSignedHalfword",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "ExtendByte",
+     [
+      "bool#(4)word#(4)word#(4)word#num"
+     ]
+    ],
+    [
+     "ExtendByte16",
+     [
+      "bool#(4)word#(4)word#(4)word#num"
+     ]
+    ],
+    [
+     "ExtendHalfword",
+     [
+      "bool#(4)word#(4)word#(4)word#num"
+     ]
+    ],
+    [
+     "PackHalfword",
+     [
+      "SRType#num#bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "ReverseBits",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "Saturate",
+     [
+      "SRType#num#num#bool#(4)word#(4)word"
+     ]
+    ],
+    [
+     "Saturate16",
+     [
+      "num#bool#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SaturatingAddSubtract",
+     [
+      "(2)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SelectBytes",
+     [
+      "(4)word#(4)word#(4)word"
+     ]
+    ]
+   ],
+   "SIMD": [
+    [
+     "SignedAddSub16",
+     [
+      "(2)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedAddSub8",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedHalvingAddSub16",
+     [
+      "(2)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedHalvingAddSub8",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedSaturatingAddSub16",
+     [
+      "(2)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedSaturatingAddSub8",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "UnsignedAddSub16",
+     [
+      "(2)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "UnsignedAddSub8",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "UnsignedHalvingAddSub16",
+     [
+      "(2)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "UnsignedHalvingAddSub8",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "UnsignedSaturatingAddSub16",
+     [
+      "(2)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "UnsignedSaturatingAddSub8",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "UnsignedSumAbsoluteDifferences",
+     [
+      "(4)word#(4)word#(4)word#(4)word"
+     ]
+    ]
+   ],
+   "Multiply": [
+    [
+     "Multiply32",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "MultiplyAccumulate",
+     [
+      "bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "MultiplyAccumulateAccumulate",
+     [
+      "(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "MultiplyLong",
+     [
+      "bool#bool#bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "MultiplySubtract",
+     [
+      "(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "Signed16Multiply32Accumulate",
+     [
+      "bool#bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "Signed16Multiply32Result",
+     [
+      "bool#bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "Signed16Multiply64Accumulate",
+     [
+      "bool#bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "Signed16x32Multiply32Accumulate",
+     [
+      "bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "Signed16x32Multiply32Result",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedMostSignificantMultiply",
+     [
+      "bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedMostSignificantMultiplySubtract",
+     [
+      "bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedMultiplyDual",
+     [
+      "bool#bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "SignedMultiplyLongDual",
+     [
+      "bool#bool#(4)word#(4)word#(4)word#(4)word"
+     ]
+    ]
+   ],
+   "Data": [
+    [
+     "AddSub",
+     [
+      "bool#(4)word#(4)word#(12)word"
+     ]
+    ],
+    [
+     "ArithLogicImmediate",
+     [
+      "(4)word#bool#(4)word#(4)word#(12)word"
+     ]
+    ],
+    [
+     "CountLeadingZeroes",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "Move",
+     [
+      "bool#bool#(4)word#(12)word"
+     ]
+    ],
+    [
+     "MoveHalfword",
+     [
+      "bool#(4)word#(16)word"
+     ]
+    ],
+    [
+     "Register",
+     [
+      "(4)word#bool#(4)word#(4)word#(4)word#SRType#num"
+     ]
+    ],
+    [
+     "RegisterShiftedRegister",
+     [
+      "(4)word#bool#(4)word#(4)word#(4)word#SRType#(4)word"
+     ]
+    ],
+    [
+     "ShiftImmediate",
+     [
+      "bool#bool#(4)word#(4)word#SRType#num"
+     ]
+    ],
+    [
+     "ShiftRegister",
+     [
+      "bool#bool#(4)word#(4)word#SRType#(4)word"
+     ]
+    ],
+    [
+     "TestCompareImmediate",
+     [
+      "(2)word#(4)word#(12)word"
+     ]
+    ],
+    [
+     "TestCompareRegister",
+     [
+      "(2)word#(4)word#(4)word#SRType#num"
+     ]
+    ]
+   ],
+   "Branch": [
+    [
+     "BranchExchange",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "BranchLinkExchangeImmediate",
+     [
+      "InstrSet#(32)word"
+     ]
+    ],
+    [
+     "BranchLinkExchangeRegister",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "BranchTarget",
+     [
+      "(32)word"
+     ]
+    ],
+    [
+     "CheckArray",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "CompareBranch",
+     [
+      "bool#(4)word#(32)word"
+     ]
+    ],
+    [
+     "HandlerBranchLink",
+     [
+      "bool#(32)word"
+     ]
+    ],
+    [
+     "HandlerBranchLinkParameter",
+     [
+      "(32)word#(32)word"
+     ]
+    ],
+    [
+     "HandlerBranchParameter",
+     [
+      "(32)word#(32)word"
+     ]
+    ],
+    [
+     "TableBranchByte",
+     [
+      "bool#(4)word#(4)word"
+     ]
+    ]
+   ],
+   "VFP": [
+    [
+     "vabs",
+     [
+      "bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vadd",
+     [
+      "bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vcmp",
+     [
+      "bool#(5)word#((5)word)option"
+     ]
+    ],
+    [
+     "vcvt_float",
+     [
+      "bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vcvt_from_integer",
+     [
+      "bool#bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vcvt_to_integer",
+     [
+      "bool#bool#bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vdiv",
+     [
+      "bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vfma_vfms",
+     [
+      "bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vfnma_vfnms",
+     [
+      "bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vldm",
+     [
+      "bool#bool#bool#(5)word#(4)word#(8)word"
+     ]
+    ],
+    [
+     "vldr",
+     [
+      "bool#bool#(5)word#(4)word#(32)word"
+     ]
+    ],
+    [
+     "vmla_vmls",
+     [
+      "bool#bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vmov",
+     [
+      "bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vmov_double",
+     [
+      "bool#(4)word#(4)word#(5)word"
+     ]
+    ],
+    [
+     "vmov_imm",
+     [
+      "bool#(5)word#(64)word"
+     ]
+    ],
+    [
+     "vmov_single",
+     [
+      "bool#(4)word#(5)word"
+     ]
+    ],
+    [
+     "vmov_two_singles",
+     [
+      "bool#(4)word#(4)word#(5)word"
+     ]
+    ],
+    [
+     "vmrs",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "vmsr",
+     [
+      "(4)word"
+     ]
+    ],
+    [
+     "vmul",
+     [
+      "bool#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vneg",
+     [
+      "bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vneg_mul",
+     [
+      "bool#VFPNegMul#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vsqrt",
+     [
+      "bool#(5)word#(5)word"
+     ]
+    ],
+    [
+     "vstm",
+     [
+      "bool#bool#bool#(5)word#(4)word#(8)word"
+     ]
+    ],
+    [
+     "vstr",
+     [
+      "bool#bool#(5)word#(4)word#(32)word"
+     ]
+    ],
+    [
+     "vsub",
+     [
+      "bool#(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "instruction": [
+    [
+     "Branch",
+     [
+      "Branch"
+     ]
+    ],
+    [
+     "ClearExclusive",
+     []
+    ],
+    [
+     "Data",
+     [
+      "Data"
+     ]
+    ],
+    [
+     "Divide",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "Hint",
+     [
+      "Hint"
+     ]
+    ],
+    [
+     "IfThen",
+     [
+      "(4)word#(4)word"
+     ]
+    ],
+    [
+     "Load",
+     [
+      "Load"
+     ]
+    ],
+    [
+     "Media",
+     [
+      "Media"
+     ]
+    ],
+    [
+     "Multiply",
+     [
+      "Multiply"
+     ]
+    ],
+    [
+     "NoOperation",
+     []
+    ],
+    [
+     "SIMD",
+     [
+      "SIMD"
+     ]
+    ],
+    [
+     "Store",
+     [
+      "Store"
+     ]
+    ],
+    [
+     "Swap",
+     [
+      "bool#(4)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "System",
+     [
+      "System"
+     ]
+    ],
+    [
+     "Undefined",
+     [
+      "(32)word"
+     ]
+    ],
+    [
+     "VFP",
+     [
+      "VFP"
+     ]
+    ]
+   ],
+   "MachineCode": [
+    [
+     "ARM",
+     [
+      "(32)word"
+     ]
+    ],
+    [
+     "BadCode",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "Thumb",
+     [
+      "(16)word"
+     ]
+    ],
+    [
+     "Thumb2",
+     [
+      "(16)word#(16)word"
+     ]
+    ],
+    [
+     "ThumbEE",
+     [
+      "(16)word"
+     ]
+    ]
+   ],
+   "exception": [
+    [
+     "ASSERT",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "AlignmentFault",
+     [
+      "(32)word"
+     ]
+    ],
+    [
+     "IMPLEMENTATION_DEFINED",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "NoException",
+     []
+    ],
+    [
+     "UNPREDICTABLE",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "VFP_EXCEPTION",
+     [
+      "(char)list"
+     ]
+    ]
+   ]
+  },
+  "records": {
+   "PSR": [
+    [
+     "A",
+     "bool"
+    ],
+    [
+     "C",
+     "bool"
+    ],
+    [
+     "E",
+     "bool"
+    ],
+    [
+     "F",
+     "bool"
+    ],
+    [
+     "GE",
+     "(4)word"
+    ],
+    [
+     "I",
+     "bool"
+    ],
+    [
+     "IT",
+     "(8)word"
+    ],
+    [
+     "J",
+     "bool"
+    ],
+    [
+     "M",
+     "(5)word"
+    ],
+    [
+     "N",
+     "bool"
+    ],
+    [
+     "Q",
+     "bool"
+    ],
+    [
+     "T",
+     "bool"
+    ],
+    [
+     "V",
+     "bool"
+    ],
+    [
+     "Z",
+     "bool"
+    ],
+    [
+     "psr'rst",
+     "(4)word"
+    ]
+   ],
+   "CP14": [
+    [
+     "TEEHBR",
+     "(32)word"
+    ]
+   ],
+   "SCTLR": [
+    [
+     "A",
+     "bool"
+    ],
+    [
+     "B",
+     "bool"
+    ],
+    [
+     "BR",
+     "bool"
+    ],
+    [
+     "C",
+     "bool"
+    ],
+    [
+     "DZ",
+     "bool"
+    ],
+    [
+     "EE",
+     "bool"
+    ],
+    [
+     "FI",
+     "bool"
+    ],
+    [
+     "I",
+     "bool"
+    ],
+    [
+     "IE",
+     "bool"
+    ],
+    [
+     "M",
+     "bool"
+    ],
+    [
+     "NMFI",
+     "bool"
+    ],
+    [
+     "RR",
+     "bool"
+    ],
+    [
+     "SW",
+     "bool"
+    ],
+    [
+     "TE",
+     "bool"
+    ],
+    [
+     "U",
+     "bool"
+    ],
+    [
+     "V",
+     "bool"
+    ],
+    [
+     "VE",
+     "bool"
+    ],
+    [
+     "Z",
+     "bool"
+    ],
+    [
+     "sctlr'rst",
+     "(14)word"
+    ]
+   ],
+   "HSCTLR": [
+    [
+     "A",
+     "bool"
+    ],
+    [
+     "C",
+     "bool"
+    ],
+    [
+     "CP15BEN",
+     "bool"
+    ],
+    [
+     "EE",
+     "bool"
+    ],
+    [
+     "FI",
+     "bool"
+    ],
+    [
+     "I",
+     "bool"
+    ],
+    [
+     "M",
+     "bool"
+    ],
+    [
+     "TE",
+     "bool"
+    ],
+    [
+     "WXN",
+     "bool"
+    ],
+    [
+     "hsctlr'rst",
+     "(23)word"
+    ]
+   ],
+   "HSR": [
+    [
+     "EC",
+     "(6)word"
+    ],
+    [
+     "IL",
+     "bool"
+    ],
+    [
+     "ISS",
+     "(25)word"
+    ]
+   ],
+   "SCR": [
+    [
+     "AW",
+     "bool"
+    ],
+    [
+     "EA",
+     "bool"
+    ],
+    [
+     "FIQ",
+     "bool"
+    ],
+    [
+     "FW",
+     "bool"
+    ],
+    [
+     "HCE",
+     "bool"
+    ],
+    [
+     "IRQ",
+     "bool"
+    ],
+    [
+     "NS",
+     "bool"
+    ],
+    [
+     "SCD",
+     "bool"
+    ],
+    [
+     "SIF",
+     "bool"
+    ],
+    [
+     "nET",
+     "bool"
+    ],
+    [
+     "scr'rst",
+     "(22)word"
+    ]
+   ],
+   "NSACR": [
+    [
+     "NSASEDIS",
+     "bool"
+    ],
+    [
+     "NSD32DIS",
+     "bool"
+    ],
+    [
+     "NSTRCDIS",
+     "bool"
+    ],
+    [
+     "RFR",
+     "bool"
+    ],
+    [
+     "cp",
+     "(14)word"
+    ],
+    [
+     "nsacr'rst",
+     "(14)word"
+    ]
+   ],
+   "HCR": [
+    [
+     "AMO",
+     "bool"
+    ],
+    [
+     "BSU",
+     "(2)word"
+    ],
+    [
+     "DC",
+     "bool"
+    ],
+    [
+     "FB",
+     "bool"
+    ],
+    [
+     "FMO",
+     "bool"
+    ],
+    [
+     "IMO",
+     "bool"
+    ],
+    [
+     "PTW",
+     "bool"
+    ],
+    [
+     "SWIO",
+     "bool"
+    ],
+    [
+     "TAC",
+     "bool"
+    ],
+    [
+     "TGE",
+     "bool"
+    ],
+    [
+     "TID",
+     "(4)word"
+    ],
+    [
+     "TIDCP",
+     "bool"
+    ],
+    [
+     "TPC",
+     "bool"
+    ],
+    [
+     "TPU",
+     "bool"
+    ],
+    [
+     "TSC",
+     "bool"
+    ],
+    [
+     "TSW",
+     "bool"
+    ],
+    [
+     "TTLB",
+     "bool"
+    ],
+    [
+     "TVM",
+     "bool"
+    ],
+    [
+     "TWE",
+     "bool"
+    ],
+    [
+     "TWI",
+     "bool"
+    ],
+    [
+     "VA",
+     "bool"
+    ],
+    [
+     "VF",
+     "bool"
+    ],
+    [
+     "VI",
+     "bool"
+    ],
+    [
+     "VM",
+     "bool"
+    ],
+    [
+     "hcr'rst",
+     "(4)word"
+    ]
+   ],
+   "CP15": [
+    [
+     "HCR",
+     "HCR"
+    ],
+    [
+     "HSCTLR",
+     "HSCTLR"
+    ],
+    [
+     "HSR",
+     "HSR"
+    ],
+    [
+     "MVBAR",
+     "(32)word"
+    ],
+    [
+     "NSACR",
+     "NSACR"
+    ],
+    [
+     "SCR",
+     "SCR"
+    ],
+    [
+     "SCTLR",
+     "SCTLR"
+    ],
+    [
+     "VBAR",
+     "(32)word"
+    ]
+   ],
+   "FPSCR": [
+    [
+     "AHP",
+     "bool"
+    ],
+    [
+     "C",
+     "bool"
+    ],
+    [
+     "DN",
+     "bool"
+    ],
+    [
+     "DZC",
+     "bool"
+    ],
+    [
+     "DZE",
+     "bool"
+    ],
+    [
+     "FZ",
+     "bool"
+    ],
+    [
+     "IDC",
+     "bool"
+    ],
+    [
+     "IDE",
+     "bool"
+    ],
+    [
+     "IOC",
+     "bool"
+    ],
+    [
+     "IOE",
+     "bool"
+    ],
+    [
+     "IXC",
+     "bool"
+    ],
+    [
+     "IXE",
+     "bool"
+    ],
+    [
+     "N",
+     "bool"
+    ],
+    [
+     "OFC",
+     "bool"
+    ],
+    [
+     "OFE",
+     "bool"
+    ],
+    [
+     "QC",
+     "bool"
+    ],
+    [
+     "RMode",
+     "(2)word"
+    ],
+    [
+     "UFC",
+     "bool"
+    ],
+    [
+     "UFE",
+     "bool"
+    ],
+    [
+     "V",
+     "bool"
+    ],
+    [
+     "Z",
+     "bool"
+    ],
+    [
+     "fpscr'rst",
+     "(10)word"
+    ]
+   ],
+   "FP": [
+    [
+     "FPSCR",
+     "FPSCR"
+    ],
+    [
+     "REG",
+     "(5)word->(64)word"
+    ]
+   ],
+   "arm_state": [
+    [
+     "Architecture",
+     "Architecture"
+    ],
+    [
+     "CP14",
+     "CP14"
+    ],
+    [
+     "CP15",
+     "CP15"
+    ],
+    [
+     "CPSR",
+     "PSR"
+    ],
+    [
+     "CurrentCondition",
+     "(4)word"
+    ],
+    [
+     "ELR_hyp",
+     "(32)word"
+    ],
+    [
+     "Encoding",
+     "Encoding"
+    ],
+    [
+     "Extensions",
+     "Extensions->bool"
+    ],
+    [
+     "FP",
+     "FP"
+    ],
+    [
+     "MEM",
+     "(32)word->(8)word"
+    ],
+    [
+     "REG",
+     "RName->(32)word"
+    ],
+    [
+     "SPSR_abt",
+     "PSR"
+    ],
+    [
+     "SPSR_fiq",
+     "PSR"
+    ],
+    [
+     "SPSR_hyp",
+     "PSR"
+    ],
+    [
+     "SPSR_irq",
+     "PSR"
+    ],
+    [
+     "SPSR_mon",
+     "PSR"
+    ],
+    [
+     "SPSR_svc",
+     "PSR"
+    ],
+    [
+     "SPSR_und",
+     "PSR"
+    ],
+    [
+     "VFPExtension",
+     "VFPExtension"
+    ],
+    [
+     "exception",
+     "exception"
+    ],
+    [
+     "undefined",
+     "bool"
+    ]
+   ]
+  },
+  "functions": [
+   "EncodeARMImmediate",
+   "encode"
+  ],
+  "names": {
+   "Architecture": "arm_Architecture",
+   "ARMv4": "arm_ARMv4",
+   "ARMv4T": "arm_ARMv4T",
+   "ARMv5T": "arm_ARMv5T",
+   "ARMv5TE": "arm_ARMv5TE",
+   "ARMv6": "arm_ARMv6",
+   "ARMv6K": "arm_ARMv6K",
+   "ARMv6T2": "arm_ARMv6T2",
+   "ARMv7_A": "arm_ARMv7_A",
+   "ARMv7_R": "arm_ARMv7_R",
+   "Extensions": "arm_Extensions",
+   "Extension_ThumbEE": "arm_Extension_ThumbEE",
+   "Extension_Security": "arm_Extension_Security",
+   "Extension_Multiprocessing": "arm_Extension_Multiprocessing",
+   "Extension_Virtualization": "arm_Extension_Virtualization",
+   "Extension_AdvanvedSIMD": "arm_Extension_AdvanvedSIMD",
+   "PSR": "arm_PSR",
+   "CP14": "arm_CP14",
+   "SCTLR": "arm_SCTLR",
+   "HSCTLR": "arm_HSCTLR",
+   "HSR": "arm_HSR",
+   "SCR": "arm_SCR",
+   "NSACR": "arm_NSACR",
+   "HCR": "arm_HCR",
+   "CP15": "arm_CP15",
+   "InstrSet": "arm_InstrSet",
+   "InstrSet_ARM": "arm_InstrSet_ARM",
+   "InstrSet_Thumb": "arm_InstrSet_Thumb",
+   "InstrSet_Jazelle": "arm_InstrSet_Jazelle",
+   "InstrSet_ThumbEE": "arm_InstrSet_ThumbEE",
+   "Encoding": "arm_Encoding",
+   "Encoding_Thumb": "arm_Encoding_Thumb",
+   "Encoding_Thumb2": "arm_Encoding_Thumb2",
+   "Encoding_ARM": "arm_Encoding_ARM",
+   "RName": "arm_RName",
+   "RName_0usr": "arm_RName_0usr",
+   "RName_1usr": "arm_RName_1usr",
+   "RName_2usr": "arm_RName_2usr",
+   "RName_3usr": "arm_RName_3usr",
+   "RName_4usr": "arm_RName_4usr",
+   "RName_5usr": "arm_RName_5usr",
+   "RName_6usr": "arm_RName_6usr",
+   "RName_7usr": "arm_RName_7usr",
+   "RName_8usr": "arm_RName_8usr",
+   "RName_8fiq": "arm_RName_8fiq",
+   "RName_9usr": "arm_RName_9usr",
+   "RName_9fiq": "arm_RName_9fiq",
+   "RName_10usr": "arm_RName_10usr",
+   "RName_10fiq": "arm_RName_10fiq",
+   "RName_11usr": "arm_RName_11usr",
+   "RName_11fiq": "arm_RName_11fiq",
+   "RName_12usr": "arm_RName_12usr",
+   "RName_12fiq": "arm_RName_12fiq",
+   "RName_SPusr": "arm_RName_SPusr",
+   "RName_SPfiq": "arm_RName_SPfiq",
+   "RName_SPirq": "arm_RName_SPirq",
+   "RName_SPsvc": "arm_RName_SPsvc",
+   "RName_SPabt": "arm_RName_SPabt",
+   "RName_SPund": "arm_RName_SPund",
+   "RName_SPmon": "arm_RName_SPmon",
+   "RName_SPhyp": "arm_RName_SPhyp",
+   "RName_LRusr": "arm_RName_LRusr",
+   "RName_LRfiq": "arm_RName_LRfiq",
+   "RName_LRirq": "arm_RName_LRirq",
+   "RName_LRsvc": "arm_RName_LRsvc",
+   "RName_LRabt": "arm_RName_LRabt",
+   "RName_LRund": "arm_RName_LRund",
+   "RName_LRmon": "arm_RName_LRmon",
+   "RName_PC": "arm_RName_PC",
+   "SRType": "arm_SRType",
+   "SRType_LSL": "arm_SRType_LSL",
+   "SRType_LSR": "arm_SRType_LSR",
+   "SRType_ASR": "arm_SRType_ASR",
+   "SRType_ROR": "arm_SRType_ROR",
+   "SRType_RRX": "arm_SRType_RRX",
+   "VFPExtension": "arm_VFPExtension",
+   "NoVFP": "arm_NoVFP",
+   "VFPv2": "arm_VFPv2",
+   "VFPv3": "arm_VFPv3",
+   "VFPv4": "arm_VFPv4",
+   "FPSCR": "arm_FPSCR",
+   "FP": "arm_FP",
+   "VFPNegMul": "arm_VFPNegMul",
+   "VFPNegMul_VNMLA": "arm_VFPNegMul_VNMLA",
+   "VFPNegMul_VNMLS": "arm_VFPNegMul_VNMLS",
+   "VFPNegMul_VNMUL": "arm_VFPNegMul_VNMUL",
+   "offset1": "arm_offset1",
+   "immediate_form1": "arm_immediate_form1",
+   "register_form1": "arm_register_form1",
+   "offset2": "arm_offset2",
+   "immediate_form2": "arm_immediate_form2",
+   "register_form2": "arm_register_form2",
+   "Hint": "arm_Hint",
+   "Breakpoint": "arm_Breakpoint",
+   "DataMemoryBarrier": "arm_DataMemoryBarrier",
+   "DataSynchronizationBarrier": "arm_DataSynchronizationBarrier",
+   "Debug": "arm_Debug",
+   "InstructionSynchronizationBarrier": "arm_InstructionSynchronizationBarrier",
+   "PreloadData": "arm_PreloadData",
+   "PreloadDataLiteral": "arm_PreloadDataLiteral",
+   "PreloadInstruction": "arm_PreloadInstruction",
+   "SendEvent": "arm_SendEvent",
+   "WaitForEvent": "arm_WaitForEvent",
+   "WaitForInterrupt": "arm_WaitForInterrupt",
+   "Yield": "arm_Yield",
+   "System": "arm_System",
+   "ChangeProcessorState": "arm_ChangeProcessorState",
+   "EnterxLeavex": "arm_EnterxLeavex",
+   "ExceptionReturn": "arm_ExceptionReturn",
+   "HypervisorCall": "arm_HypervisorCall",
+   "MoveToBankedOrSpecialRegister": "arm_MoveToBankedOrSpecialRegister",
+   "MoveToRegisterFromBankedOrSpecial": "arm_MoveToRegisterFromBankedOrSpecial",
+   "MoveToRegisterFromSpecial": "arm_MoveToRegisterFromSpecial",
+   "MoveToSpecialFromImmediate": "arm_MoveToSpecialFromImmediate",
+   "MoveToSpecialFromRegister": "arm_MoveToSpecialFromRegister",
+   "ReturnFromException": "arm_ReturnFromException",
+   "SecureMonitorCall": "arm_SecureMonitorCall",
+   "Setend": "arm_Setend",
+   "StoreReturnState": "arm_StoreReturnState",
+   "SupervisorCall": "arm_SupervisorCall",
+   "Store": "arm_Store",
+   "StoreByte": "arm_StoreByte",
+   "StoreByteUnprivileged": "arm_StoreByteUnprivileged",
+   "StoreDual": "arm_StoreDual",
+   "StoreExclusive": "arm_StoreExclusive",
+   "StoreExclusiveByte": "arm_StoreExclusiveByte",
+   "StoreExclusiveDoubleword": "arm_StoreExclusiveDoubleword",
+   "StoreExclusiveHalf": "arm_StoreExclusiveHalf",
+   "StoreHalf": "arm_StoreHalf",
+   "StoreHalfUnprivileged": "arm_StoreHalfUnprivileged",
+   "StoreMultiple": "arm_StoreMultiple",
+   "StoreMultipleUserRegisters": "arm_StoreMultipleUserRegisters",
+   "StoreUnprivileged": "arm_StoreUnprivileged",
+   "StoreWord": "arm_StoreWord",
+   "Load": "arm_Load",
+   "LoadByte": "arm_LoadByte",
+   "LoadByteLiteral": "arm_LoadByteLiteral",
+   "LoadByteUnprivileged": "arm_LoadByteUnprivileged",
+   "LoadDual": "arm_LoadDual",
+   "LoadDualLiteral": "arm_LoadDualLiteral",
+   "LoadExclusive": "arm_LoadExclusive",
+   "LoadExclusiveByte": "arm_LoadExclusiveByte",
+   "LoadExclusiveDoubleword": "arm_LoadExclusiveDoubleword",
+   "LoadExclusiveHalf": "arm_LoadExclusiveHalf",
+   "LoadHalf": "arm_LoadHalf",
+   "LoadHalfLiteral": "arm_LoadHalfLiteral",
+   "LoadHalfUnprivileged": "arm_LoadHalfUnprivileged",
+   "LoadLiteral": "arm_LoadLiteral",
+   "LoadMultiple": "arm_LoadMultiple",
+   "LoadMultipleExceptionReturn": "arm_LoadMultipleExceptionReturn",
+   "LoadMultipleUserRegisters": "arm_LoadMultipleUserRegisters",
+   "LoadSignedByteUnprivileged": "arm_LoadSignedByteUnprivileged",
+   "LoadUnprivileged": "arm_LoadUnprivileged",
+   "LoadWord": "arm_LoadWord",
+   "Media": "arm_Media",
+   "BitFieldClearOrInsert": "arm_BitFieldClearOrInsert",
+   "BitFieldExtract": "arm_BitFieldExtract",
+   "ByteReverse": "arm_ByteReverse",
+   "ByteReversePackedHalfword": "arm_ByteReversePackedHalfword",
+   "ByteReverseSignedHalfword": "arm_ByteReverseSignedHalfword",
+   "ExtendByte": "arm_ExtendByte",
+   "ExtendByte16": "arm_ExtendByte16",
+   "ExtendHalfword": "arm_ExtendHalfword",
+   "PackHalfword": "arm_PackHalfword",
+   "ReverseBits": "arm_ReverseBits",
+   "Saturate": "arm_Saturate",
+   "Saturate16": "arm_Saturate16",
+   "SaturatingAddSubtract": "arm_SaturatingAddSubtract",
+   "SelectBytes": "arm_SelectBytes",
+   "SIMD": "arm_SIMD",
+   "SignedAddSub16": "arm_SignedAddSub16",
+   "SignedAddSub8": "arm_SignedAddSub8",
+   "SignedHalvingAddSub16": "arm_SignedHalvingAddSub16",
+   "SignedHalvingAddSub8": "arm_SignedHalvingAddSub8",
+   "SignedSaturatingAddSub16": "arm_SignedSaturatingAddSub16",
+   "SignedSaturatingAddSub8": "arm_SignedSaturatingAddSub8",
+   "UnsignedAddSub16": "arm_UnsignedAddSub16",
+   "UnsignedAddSub8": "arm_UnsignedAddSub8",
+   "UnsignedHalvingAddSub16": "arm_UnsignedHalvingAddSub16",
+   "UnsignedHalvingAddSub8": "arm_UnsignedHalvingAddSub8",
+   "UnsignedSaturatingAddSub16": "arm_UnsignedSaturatingAddSub16",
+   "UnsignedSaturatingAddSub8": "arm_UnsignedSaturatingAddSub8",
+   "UnsignedSumAbsoluteDifferences": "arm_UnsignedSumAbsoluteDifferences",
+   "Multiply": "arm_Multiply",
+   "Multiply32": "arm_Multiply32",
+   "MultiplyAccumulate": "arm_MultiplyAccumulate",
+   "MultiplyAccumulateAccumulate": "arm_MultiplyAccumulateAccumulate",
+   "MultiplyLong": "arm_MultiplyLong",
+   "MultiplySubtract": "arm_MultiplySubtract",
+   "Signed16Multiply32Accumulate": "arm_Signed16Multiply32Accumulate",
+   "Signed16Multiply32Result": "arm_Signed16Multiply32Result",
+   "Signed16Multiply64Accumulate": "arm_Signed16Multiply64Accumulate",
+   "Signed16x32Multiply32Accumulate": "arm_Signed16x32Multiply32Accumulate",
+   "Signed16x32Multiply32Result": "arm_Signed16x32Multiply32Result",
+   "SignedMostSignificantMultiply": "arm_SignedMostSignificantMultiply",
+   "SignedMostSignificantMultiplySubtract": "arm_SignedMostSignificantMultiplySubtract",
+   "SignedMultiplyDual": "arm_SignedMultiplyDual",
+   "SignedMultiplyLongDual": "arm_SignedMultiplyLongDual",
+   "Data": "arm_Data",
+   "AddSub": "arm_AddSub",
+   "ArithLogicImmediate": "arm_ArithLogicImmediate",
+   "CountLeadingZeroes": "arm_CountLeadingZeroes",
+   "Move": "arm_Move",
+   "MoveHalfword": "arm_MoveHalfword",
+   "Register": "arm_Register",
+   "RegisterShiftedRegister": "arm_RegisterShiftedRegister",
+   "ShiftImmediate": "arm_ShiftImmediate",
+   "ShiftRegister": "arm_ShiftRegister",
+   "TestCompareImmediate": "arm_TestCompareImmediate",
+   "TestCompareRegister": "arm_TestCompareRegister",
+   "Branch": "arm_Branch",
+   "BranchExchange": "arm_BranchExchange",
+   "BranchLinkExchangeImmediate": "arm_BranchLinkExchangeImmediate",
+   "BranchLinkExchangeRegister": "arm_BranchLinkExchangeRegister",
+   "BranchTarget": "arm_BranchTarget",
+   "CheckArray": "arm_CheckArray",
+   "CompareBranch": "arm_CompareBranch",
+   "HandlerBranchLink": "arm_HandlerBranchLink",
+   "HandlerBranchLinkParameter": "arm_HandlerBranchLinkParameter",
+   "HandlerBranchParameter": "arm_HandlerBranchParameter",
+   "TableBranchByte": "arm_TableBranchByte",
+   "VFP": "arm_VFP",
+   "vabs": "arm_vabs",
+   "vadd": "arm_vadd",
+   "vcmp": "arm_vcmp",
+   "vcvt_float": "arm_vcvt_float",
+   "vcvt_from_integer": "arm_vcvt_from_integer",
+   "vcvt_to_integer": "arm_vcvt_to_integer",
+   "vdiv": "arm_vdiv",
+   "vfma_vfms": "arm_vfma_vfms",
+   "vfnma_vfnms": "arm_vfnma_vfnms",
+   "vldm": "arm_vldm",
+   "vldr": "arm_vldr",
+   "vmla_vmls": "arm_vmla_vmls",
+   "vmov": "arm_vmov",
+   "vmov_double": "arm_vmov_double",
+   "vmov_imm": "arm_vmov_imm",
+   "vmov_single": "arm_vmov_single",
+   "vmov_two_singles": "arm_vmov_two_singles",
+   "vmrs": "arm_vmrs",
+   "vmsr": "arm_vmsr",
+   "vmul": "arm_vmul",
+   "vneg": "arm_vneg",
+   "vneg_mul": "arm_vneg_mul",
+   "vsqrt": "arm_vsqrt",
+   "vstm": "arm_vstm",
+   "vstr": "arm_vstr",
+   "vsub": "arm_vsub",
+   "instruction": "arm_instruction",
+   "ClearExclusive": "arm_ClearExclusive",
+   "Divide": "arm_Divide",
+   "IfThen": "arm_IfThen",
+   "NoOperation": "arm_NoOperation",
+   "Swap": "arm_Swap",
+   "Undefined": "arm_Undefined",
+   "MachineCode": "arm_MachineCode",
+   "ARM": "arm_ARM",
+   "BadCode": "arm_BadCode",
+   "Thumb": "arm_Thumb",
+   "Thumb2": "arm_Thumb2",
+   "ThumbEE": "arm_ThumbEE",
+   "exception": "arm_exception",
+   "ASSERT": "arm_ASSERT",
+   "AlignmentFault": "arm_AlignmentFault",
+   "IMPLEMENTATION_DEFINED": "arm_IMPLEMENTATION_DEFINED",
+   "NoException": "arm_NoException",
+   "UNPREDICTABLE": "arm_UNPREDICTABLE",
+   "VFP_EXCEPTION": "arm_VFP_EXCEPTION",
+   "arm_state": "arm_state",
+   "EncodeARMImmediate": "arm_EncodeARMImmediate",
+   "encode": "arm_encode"
+  }
+ },
+ "arm_step": {
+  "ancestors": [
+   "arm"
+  ],
+  "file": "lib/arm.ml",
+  "datatypes": {},
+  "records": {},
+  "functions": [
+   "NextStateARM",
+   "GoodMode",
+   "R_mode"
+  ],
+  "names": {
+   "NextStateARM": "arm_NextStateARM",
+   "GoodMode": "arm_GoodMode",
+   "R_mode": "arm_R_mode"
+  }
+ },
+ "mips": {
+  "ancestors": [],
+  "file": "lib/mips.ml",
+  "datatypes": {
+   "Branch": [
+    [
+     "BEQ",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "BEQL",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "BGEZ",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BGEZAL",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BGEZALL",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BGEZL",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BGTZ",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BGTZL",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BLEZ",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BLEZL",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BLTZ",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BLTZAL",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BLTZALL",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BLTZL",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "BNE",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "BNEL",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "J",
+     [
+      "(26)word"
+     ]
+    ],
+    [
+     "JAL",
+     [
+      "(26)word"
+     ]
+    ],
+    [
+     "JALR",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "JR",
+     [
+      "(5)word"
+     ]
+    ]
+   ],
+   "CP": [
+    [
+     "DMFC0",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "DMTC0",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "MFC0",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "MTC0",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ]
+   ],
+   "Store": [
+    [
+     "SB",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SC",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SCD",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SD",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SDL",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SDR",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SH",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SW",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SWL",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SWR",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ]
+   ],
+   "Load": [
+    [
+     "LB",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LBU",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LD",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LDL",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LDR",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LH",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LHU",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LL",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LLD",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LW",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LWL",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LWR",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LWU",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ]
+   ],
+   "Trap": [
+    [
+     "TEQ",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TEQI",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "TGE",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TGEI",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "TGEIU",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "TGEU",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TLT",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TLTI",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "TLTIU",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "TLTU",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TNE",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TNEI",
+     [
+      "(5)word#(16)word"
+     ]
+    ]
+   ],
+   "Shift": [
+    [
+     "DSLL",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSLL32",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSLLV",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSRA",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSRA32",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSRAV",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSRL",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSRL32",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSRLV",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SLL",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SLLV",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRA",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRAV",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRL",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRLV",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "MultDiv": [
+    [
+     "DDIV",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "DDIVU",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "DIV",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "DIVU",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "DMULT",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "DMULTU",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MADD",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MADDU",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MFHI",
+     [
+      "(5)word"
+     ]
+    ],
+    [
+     "MFLO",
+     [
+      "(5)word"
+     ]
+    ],
+    [
+     "MSUB",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MSUBU",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MTHI",
+     [
+      "(5)word"
+     ]
+    ],
+    [
+     "MTLO",
+     [
+      "(5)word"
+     ]
+    ],
+    [
+     "MUL",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MULT",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MULTU",
+     [
+      "(5)word#(5)word"
+     ]
+    ]
+   ],
+   "ArithR": [
+    [
+     "ADD",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ADDU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AND",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DADD",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DADDU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSUB",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DSUBU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MOVN",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MOVZ",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "NOR",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "OR",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SLT",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SLTU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SUB",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SUBU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "XOR",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "ArithI": [
+    [
+     "ADDI",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "ADDIU",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "ANDI",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "DADDI",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "DADDIU",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "LUI",
+     [
+      "(5)word#(16)word"
+     ]
+    ],
+    [
+     "ORI",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SLTI",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "SLTIU",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "XORI",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ]
+   ],
+   "COP1": [
+    [
+     "ABS_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "ABS_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "ADD_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ADD_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "BC1F",
+     [
+      "(16)word#(3)word"
+     ]
+    ],
+    [
+     "BC1FL",
+     [
+      "(16)word#(3)word"
+     ]
+    ],
+    [
+     "BC1T",
+     [
+      "(16)word#(3)word"
+     ]
+    ],
+    [
+     "BC1TL",
+     [
+      "(16)word#(3)word"
+     ]
+    ],
+    [
+     "CEIL_L_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CEIL_L_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CEIL_W_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CEIL_W_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CFC1",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CTC1",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_D_L",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_D_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_D_W",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_L_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_L_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_S_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_S_L",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_S_W",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_W_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "CVT_W_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "C_cond_D",
+     [
+      "(5)word#(5)word#(3)word#(3)word"
+     ]
+    ],
+    [
+     "C_cond_S",
+     [
+      "(5)word#(5)word#(3)word#(3)word"
+     ]
+    ],
+    [
+     "DIV_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DIV_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DMFC1",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "DMTC1",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FLOOR_L_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FLOOR_L_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FLOOR_W_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FLOOR_W_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "LDC1",
+     [
+      "(5)word#(16)word#(5)word"
+     ]
+    ],
+    [
+     "LDXC1",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LWC1",
+     [
+      "(5)word#(16)word#(5)word"
+     ]
+    ],
+    [
+     "LWXC1",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MADD_D",
+     [
+      "(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MADD_S",
+     [
+      "(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MFC1",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MOVF",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "MOVF_D",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "MOVF_S",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "MOVN_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MOVN_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MOVT",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "MOVT_D",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "MOVT_S",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "MOVZ_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MOVZ_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MOV_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MOV_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MSUB_D",
+     [
+      "(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MSUB_S",
+     [
+      "(5)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MTC1",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "MUL_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MUL_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "NEG_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "NEG_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "ROUND_L_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "ROUND_L_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "ROUND_W_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "ROUND_W_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "SDC1",
+     [
+      "(5)word#(16)word#(5)word"
+     ]
+    ],
+    [
+     "SDXC1",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SQRT_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "SQRT_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "SUB_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SUB_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SWC1",
+     [
+      "(5)word#(16)word#(5)word"
+     ]
+    ],
+    [
+     "SWXC1",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "TRUNC_L_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TRUNC_L_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TRUNC_W_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "TRUNC_W_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "UnknownFPInstruction",
+     []
+    ]
+   ],
+   "instruction": [
+    [
+     "ArithI",
+     [
+      "ArithI"
+     ]
+    ],
+    [
+     "ArithR",
+     [
+      "ArithR"
+     ]
+    ],
+    [
+     "BREAK",
+     []
+    ],
+    [
+     "Branch",
+     [
+      "Branch"
+     ]
+    ],
+    [
+     "CACHE",
+     [
+      "(5)word#(5)word#(16)word"
+     ]
+    ],
+    [
+     "COP1",
+     [
+      "COP1"
+     ]
+    ],
+    [
+     "CP",
+     [
+      "CP"
+     ]
+    ],
+    [
+     "ERET",
+     []
+    ],
+    [
+     "Load",
+     [
+      "Load"
+     ]
+    ],
+    [
+     "MultDiv",
+     [
+      "MultDiv"
+     ]
+    ],
+    [
+     "RDHWR",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "ReservedInstruction",
+     []
+    ],
+    [
+     "SYNC",
+     [
+      "(5)word"
+     ]
+    ],
+    [
+     "SYSCALL",
+     []
+    ],
+    [
+     "Shift",
+     [
+      "Shift"
+     ]
+    ],
+    [
+     "Store",
+     [
+      "Store"
+     ]
+    ],
+    [
+     "TLBP",
+     []
+    ],
+    [
+     "TLBR",
+     []
+    ],
+    [
+     "TLBWI",
+     []
+    ],
+    [
+     "TLBWR",
+     []
+    ],
+    [
+     "Trap",
+     [
+      "Trap"
+     ]
+    ],
+    [
+     "Unpredictable",
+     []
+    ],
+    [
+     "WAIT",
+     []
+    ]
+   ],
+   "exception": [
+    [
+     "NoException",
+     []
+    ],
+    [
+     "UNPREDICTABLE",
+     [
+      "(char)list"
+     ]
+    ]
+   ]
+  },
+  "records": {
+   "Index": [
+    [
+     "Index",
+     "(8)word"
+    ],
+    [
+     "P",
+     "bool"
+    ],
+    [
+     "index'rst",
+     "(23)word"
+    ]
+   ],
+   "Random": [
+    [
+     "Random",
+     "(8)word"
+    ],
+    [
+     "random'rst",
+     "(24)word"
+    ]
+   ],
+   "Wired": [
+    [
+     "Wired",
+     "(8)word"
+    ],
+    [
+     "wired'rst",
+     "(24)word"
+    ]
+   ],
+   "EntryLo": [
+    [
+     "C",
+     "(3)word"
+    ],
+    [
+     "D",
+     "bool"
+    ],
+    [
+     "G",
+     "bool"
+    ],
+    [
+     "PFN",
+     "(28)word"
+    ],
+    [
+     "V",
+     "bool"
+    ],
+    [
+     "entrylo'rst",
+     "(30)word"
+    ]
+   ],
+   "PageMask": [
+    [
+     "Mask",
+     "(12)word"
+    ],
+    [
+     "pagemask'rst",
+     "(20)word"
+    ]
+   ],
+   "EntryHi": [
+    [
+     "ASID",
+     "(8)word"
+    ],
+    [
+     "R",
+     "(2)word"
+    ],
+    [
+     "VPN2",
+     "(27)word"
+    ],
+    [
+     "entryhi'rst",
+     "(27)word"
+    ]
+   ],
+   "StatusRegister": [
+    [
+     "BEV",
+     "bool"
+    ],
+    [
+     "CU0",
+     "bool"
+    ],
+    [
+     "CU1",
+     "bool"
+    ],
+    [
+     "ERL",
+     "bool"
+    ],
+    [
+     "EXL",
+     "bool"
+    ],
+    [
+     "FR",
+     "bool"
+    ],
+    [
+     "IE",
+     "bool"
+    ],
+    [
+     "IM",
+     "(8)word"
+    ],
+    [
+     "KSU",
+     "(2)word"
+    ],
+    [
+     "KX",
+     "bool"
+    ],
+    [
+     "RE",
+     "bool"
+    ],
+    [
+     "SX",
+     "bool"
+    ],
+    [
+     "UX",
+     "bool"
+    ],
+    [
+     "statusregister'rst",
+     "(11)word"
+    ]
+   ],
+   "ConfigRegister": [
+    [
+     "AR",
+     "(3)word"
+    ],
+    [
+     "AT",
+     "(2)word"
+    ],
+    [
+     "BE",
+     "bool"
+    ],
+    [
+     "K0",
+     "(3)word"
+    ],
+    [
+     "M",
+     "bool"
+    ],
+    [
+     "MT",
+     "(3)word"
+    ],
+    [
+     "configregister'rst",
+     "(19)word"
+    ]
+   ],
+   "ConfigRegister1": [
+    [
+     "C2",
+     "bool"
+    ],
+    [
+     "CA",
+     "bool"
+    ],
+    [
+     "DA",
+     "(3)word"
+    ],
+    [
+     "DL",
+     "(3)word"
+    ],
+    [
+     "DS",
+     "(3)word"
+    ],
+    [
+     "EP",
+     "bool"
+    ],
+    [
+     "FP",
+     "bool"
+    ],
+    [
+     "IA",
+     "(3)word"
+    ],
+    [
+     "IL",
+     "(3)word"
+    ],
+    [
+     "IS",
+     "(3)word"
+    ],
+    [
+     "M",
+     "bool"
+    ],
+    [
+     "MD",
+     "bool"
+    ],
+    [
+     "MMUSize",
+     "(6)word"
+    ],
+    [
+     "PC",
+     "bool"
+    ],
+    [
+     "WR",
+     "bool"
+    ]
+   ],
+   "ConfigRegister2": [
+    [
+     "M",
+     "bool"
+    ],
+    [
+     "SA",
+     "(4)word"
+    ],
+    [
+     "SL",
+     "(4)word"
+    ],
+    [
+     "SS",
+     "(4)word"
+    ],
+    [
+     "SU",
+     "(4)word"
+    ],
+    [
+     "TA",
+     "(4)word"
+    ],
+    [
+     "TL",
+     "(4)word"
+    ],
+    [
+     "TS",
+     "(4)word"
+    ],
+    [
+     "TU",
+     "(3)word"
+    ]
+   ],
+   "ConfigRegister3": [
+    [
+     "DSPP",
+     "bool"
+    ],
+    [
+     "LPA",
+     "bool"
+    ],
+    [
+     "M",
+     "bool"
+    ],
+    [
+     "MT",
+     "bool"
+    ],
+    [
+     "SM",
+     "bool"
+    ],
+    [
+     "SP",
+     "bool"
+    ],
+    [
+     "TL",
+     "bool"
+    ],
+    [
+     "ULRI",
+     "bool"
+    ],
+    [
+     "VEIC",
+     "bool"
+    ],
+    [
+     "VInt",
+     "bool"
+    ],
+    [
+     "configregister3'rst",
+     "(22)word"
+    ]
+   ],
+   "ConfigRegister6": [
+    [
+     "LTLB",
+     "bool"
+    ],
+    [
+     "TLBSize",
+     "(16)word"
+    ],
+    [
+     "configregister6'rst",
+     "(15)word"
+    ]
+   ],
+   "CauseRegister": [
+    [
+     "BD",
+     "bool"
+    ],
+    [
+     "CE",
+     "(2)word"
+    ],
+    [
+     "ExcCode",
+     "(5)word"
+    ],
+    [
+     "IP",
+     "(8)word"
+    ],
+    [
+     "TI",
+     "bool"
+    ],
+    [
+     "causeregister'rst",
+     "(15)word"
+    ]
+   ],
+   "Context": [
+    [
+     "BadVPN2",
+     "(19)word"
+    ],
+    [
+     "PTEBase",
+     "(41)word"
+    ],
+    [
+     "context'rst",
+     "(4)word"
+    ]
+   ],
+   "XContext": [
+    [
+     "BadVPN2",
+     "(27)word"
+    ],
+    [
+     "PTEBase",
+     "(31)word"
+    ],
+    [
+     "R",
+     "(2)word"
+    ],
+    [
+     "xcontext'rst",
+     "(4)word"
+    ]
+   ],
+   "HWREna": [
+    [
+     "CC",
+     "bool"
+    ],
+    [
+     "CCRes",
+     "bool"
+    ],
+    [
+     "CPUNum",
+     "bool"
+    ],
+    [
+     "UL",
+     "bool"
+    ],
+    [
+     "hwrena'rst",
+     "(28)word"
+    ]
+   ],
+   "CP0": [
+    [
+     "BadVAddr",
+     "(64)word"
+    ],
+    [
+     "Cause",
+     "CauseRegister"
+    ],
+    [
+     "Compare",
+     "(32)word"
+    ],
+    [
+     "Config",
+     "ConfigRegister"
+    ],
+    [
+     "Config1",
+     "ConfigRegister1"
+    ],
+    [
+     "Config2",
+     "ConfigRegister2"
+    ],
+    [
+     "Config3",
+     "ConfigRegister3"
+    ],
+    [
+     "Config6",
+     "ConfigRegister6"
+    ],
+    [
+     "Context",
+     "Context"
+    ],
+    [
+     "Count",
+     "(32)word"
+    ],
+    [
+     "Debug",
+     "(32)word"
+    ],
+    [
+     "EPC",
+     "(64)word"
+    ],
+    [
+     "EntryHi",
+     "EntryHi"
+    ],
+    [
+     "EntryLo0",
+     "EntryLo"
+    ],
+    [
+     "EntryLo1",
+     "EntryLo"
+    ],
+    [
+     "ErrCtl",
+     "(32)word"
+    ],
+    [
+     "ErrorEPC",
+     "(64)word"
+    ],
+    [
+     "HWREna",
+     "HWREna"
+    ],
+    [
+     "Index",
+     "Index"
+    ],
+    [
+     "LLAddr",
+     "(64)word"
+    ],
+    [
+     "PRId",
+     "(32)word"
+    ],
+    [
+     "PageMask",
+     "PageMask"
+    ],
+    [
+     "Random",
+     "Random"
+    ],
+    [
+     "Status",
+     "StatusRegister"
+    ],
+    [
+     "UsrLocal",
+     "(64)word"
+    ],
+    [
+     "Wired",
+     "Wired"
+    ],
+    [
+     "XContext",
+     "XContext"
+    ]
+   ],
+   "FCSR": [
+    [
+     "ABS2008",
+     "bool"
+    ],
+    [
+     "CauseE",
+     "bool"
+    ],
+    [
+     "CauseI",
+     "bool"
+    ],
+    [
+     "CauseO",
+     "bool"
+    ],
+    [
+     "CauseU",
+     "bool"
+    ],
+    [
+     "CauseV",
+     "bool"
+    ],
+    [
+     "CauseZ",
+     "bool"
+    ],
+    [
+     "EnableI",
+     "bool"
+    ],
+    [
+     "EnableO",
+     "bool"
+    ],
+    [
+     "EnableU",
+     "bool"
+    ],
+    [
+     "EnableV",
+     "bool"
+    ],
+    [
+     "EnableZ",
+     "bool"
+    ],
+    [
+     "FCC",
+     "(8)word"
+    ],
+    [
+     "FS",
+     "bool"
+    ],
+    [
+     "FlagI",
+     "bool"
+    ],
+    [
+     "FlagO",
+     "bool"
+    ],
+    [
+     "FlagU",
+     "bool"
+    ],
+    [
+     "FlagV",
+     "bool"
+    ],
+    [
+     "FlagZ",
+     "bool"
+    ],
+    [
+     "NAN2008",
+     "bool"
+    ],
+    [
+     "RM",
+     "(2)word"
+    ],
+    [
+     "fcsr'rst",
+     "(3)word"
+    ]
+   ],
+   "FIR": [
+    [
+     "ASE",
+     "bool"
+    ],
+    [
+     "D",
+     "bool"
+    ],
+    [
+     "F64",
+     "bool"
+    ],
+    [
+     "L",
+     "bool"
+    ],
+    [
+     "PS",
+     "bool"
+    ],
+    [
+     "PrID",
+     "(8)word"
+    ],
+    [
+     "Rev",
+     "(8)word"
+    ],
+    [
+     "S",
+     "bool"
+    ],
+    [
+     "W",
+     "bool"
+    ],
+    [
+     "fir'rst",
+     "(9)word"
+    ]
+   ],
+   "mips_state": [
+    [
+     "BranchDelay",
+     "(((64)word)option)option"
+    ],
+    [
+     "BranchTo",
+     "(bool#(64)word)option"
+    ],
+    [
+     "CP0",
+     "CP0"
+    ],
+    [
+     "FGR",
+     "(5)word->(64)word"
+    ],
+    [
+     "LLbit",
+     "(bool)option"
+    ],
+    [
+     "MEM",
+     "(64)word->(8)word"
+    ],
+    [
+     "PC",
+     "(64)word"
+    ],
+    [
+     "exception",
+     "exception"
+    ],
+    [
+     "exceptionSignalled",
+     "bool"
+    ],
+    [
+     "fcsr",
+     "FCSR"
+    ],
+    [
+     "fir",
+     "FIR"
+    ],
+    [
+     "gpr",
+     "(5)word->(64)word"
+    ],
+    [
+     "hi",
+     "((64)word)option"
+    ],
+    [
+     "lo",
+     "((64)word)option"
+    ]
+   ]
+  },
+  "functions": [
+   "Encode"
+  ],
+  "names": {
+   "Index": "mips_Index",
+   "Random": "mips_Random",
+   "Wired": "mips_Wired",
+   "EntryLo": "mips_EntryLo",
+   "PageMask": "mips_PageMask",
+   "EntryHi": "mips_EntryHi",
+   "StatusRegister": "mips_StatusRegister",
+   "ConfigRegister": "mips_ConfigRegister",
+   "ConfigRegister1": "mips_ConfigRegister1",
+   "ConfigRegister2": "mips_ConfigRegister2",
+   "ConfigRegister3": "mips_ConfigRegister3",
+   "ConfigRegister6": "mips_ConfigRegister6",
+   "CauseRegister": "mips_CauseRegister",
+   "Context": "mips_Context",
+   "XContext": "mips_XContext",
+   "HWREna": "mips_HWREna",
+   "CP0": "mips_CP0",
+   "FCSR": "mips_FCSR",
+   "FIR": "mips_FIR",
+   "Branch": "mips_Branch",
+   "BEQ": "mips_BEQ",
+   "BEQL": "mips_BEQL",
+   "BGEZ": "mips_BGEZ",
+   "BGEZAL": "mips_BGEZAL",
+   "BGEZALL": "mips_BGEZALL",
+   "BGEZL": "mips_BGEZL",
+   "BGTZ": "mips_BGTZ",
+   "BGTZL": "mips_BGTZL",
+   "BLEZ": "mips_BLEZ",
+   "BLEZL": "mips_BLEZL",
+   "BLTZ": "mips_BLTZ",
+   "BLTZAL": "mips_BLTZAL",
+   "BLTZALL": "mips_BLTZALL",
+   "BLTZL": "mips_BLTZL",
+   "BNE": "mips_BNE",
+   "BNEL": "mips_BNEL",
+   "J": "mips_J",
+   "JAL": "mips_JAL",
+   "JALR": "mips_JALR",
+   "JR": "mips_JR",
+   "CP": "mips_CP",
+   "DMFC0": "mips_DMFC0",
+   "DMTC0": "mips_DMTC0",
+   "MFC0": "mips_MFC0",
+   "MTC0": "mips_MTC0",
+   "Store": "mips_Store",
+   "SB": "mips_SB",
+   "SC": "mips_SC",
+   "SCD": "mips_SCD",
+   "SD": "mips_SD",
+   "SDL": "mips_SDL",
+   "SDR": "mips_SDR",
+   "SH": "mips_SH",
+   "SW": "mips_SW",
+   "SWL": "mips_SWL",
+   "SWR": "mips_SWR",
+   "Load": "mips_Load",
+   "LB": "mips_LB",
+   "LBU": "mips_LBU",
+   "LD": "mips_LD",
+   "LDL": "mips_LDL",
+   "LDR": "mips_LDR",
+   "LH": "mips_LH",
+   "LHU": "mips_LHU",
+   "LL": "mips_LL",
+   "LLD": "mips_LLD",
+   "LW": "mips_LW",
+   "LWL": "mips_LWL",
+   "LWR": "mips_LWR",
+   "LWU": "mips_LWU",
+   "Trap": "mips_Trap",
+   "TEQ": "mips_TEQ",
+   "TEQI": "mips_TEQI",
+   "TGE": "mips_TGE",
+   "TGEI": "mips_TGEI",
+   "TGEIU": "mips_TGEIU",
+   "TGEU": "mips_TGEU",
+   "TLT": "mips_TLT",
+   "TLTI": "mips_TLTI",
+   "TLTIU": "mips_TLTIU",
+   "TLTU": "mips_TLTU",
+   "TNE": "mips_TNE",
+   "TNEI": "mips_TNEI",
+   "Shift": "mips_Shift",
+   "DSLL": "mips_DSLL",
+   "DSLL32": "mips_DSLL32",
+   "DSLLV": "mips_DSLLV",
+   "DSRA": "mips_DSRA",
+   "DSRA32": "mips_DSRA32",
+   "DSRAV": "mips_DSRAV",
+   "DSRL": "mips_DSRL",
+   "DSRL32": "mips_DSRL32",
+   "DSRLV": "mips_DSRLV",
+   "SLL": "mips_SLL",
+   "SLLV": "mips_SLLV",
+   "SRA": "mips_SRA",
+   "SRAV": "mips_SRAV",
+   "SRL": "mips_SRL",
+   "SRLV": "mips_SRLV",
+   "MultDiv": "mips_MultDiv",
+   "DDIV": "mips_DDIV",
+   "DDIVU": "mips_DDIVU",
+   "DIV": "mips_DIV",
+   "DIVU": "mips_DIVU",
+   "DMULT": "mips_DMULT",
+   "DMULTU": "mips_DMULTU",
+   "MADD": "mips_MADD",
+   "MADDU": "mips_MADDU",
+   "MFHI": "mips_MFHI",
+   "MFLO": "mips_MFLO",
+   "MSUB": "mips_MSUB",
+   "MSUBU": "mips_MSUBU",
+   "MTHI": "mips_MTHI",
+   "MTLO": "mips_MTLO",
+   "MUL": "mips_MUL",
+   "MULT": "mips_MULT",
+   "MULTU": "mips_MULTU",
+   "ArithR": "mips_ArithR",
+   "ADD": "mips_ADD",
+   "ADDU": "mips_ADDU",
+   "AND": "mips_AND",
+   "DADD": "mips_DADD",
+   "DADDU": "mips_DADDU",
+   "DSUB": "mips_DSUB",
+   "DSUBU": "mips_DSUBU",
+   "MOVN": "mips_MOVN",
+   "MOVZ": "mips_MOVZ",
+   "NOR": "mips_NOR",
+   "OR": "mips_OR",
+   "SLT": "mips_SLT",
+   "SLTU": "mips_SLTU",
+   "SUB": "mips_SUB",
+   "SUBU": "mips_SUBU",
+   "XOR": "mips_XOR",
+   "ArithI": "mips_ArithI",
+   "ADDI": "mips_ADDI",
+   "ADDIU": "mips_ADDIU",
+   "ANDI": "mips_ANDI",
+   "DADDI": "mips_DADDI",
+   "DADDIU": "mips_DADDIU",
+   "LUI": "mips_LUI",
+   "ORI": "mips_ORI",
+   "SLTI": "mips_SLTI",
+   "SLTIU": "mips_SLTIU",
+   "XORI": "mips_XORI",
+   "COP1": "mips_COP1",
+   "ABS_D": "mips_ABS_D",
+   "ABS_S": "mips_ABS_S",
+   "ADD_D": "mips_ADD_D",
+   "ADD_S": "mips_ADD_S",
+   "BC1F": "mips_BC1F",
+   "BC1FL": "mips_BC1FL",
+   "BC1T": "mips_BC1T",
+   "BC1TL": "mips_BC1TL",
+   "CEIL_L_D": "mips_CEIL_L_D",
+   "CEIL_L_S": "mips_CEIL_L_S",
+   "CEIL_W_D": "mips_CEIL_W_D",
+   "CEIL_W_S": "mips_CEIL_W_S",
+   "CFC1": "mips_CFC1",
+   "CTC1": "mips_CTC1",
+   "CVT_D_L": "mips_CVT_D_L",
+   "CVT_D_S": "mips_CVT_D_S",
+   "CVT_D_W": "mips_CVT_D_W",
+   "CVT_L_D": "mips_CVT_L_D",
+   "CVT_L_S": "mips_CVT_L_S",
+   "CVT_S_D": "mips_CVT_S_D",
+   "CVT_S_L": "mips_CVT_S_L",
+   "CVT_S_W": "mips_CVT_S_W",
+   "CVT_W_D": "mips_CVT_W_D",
+   "CVT_W_S": "mips_CVT_W_S",
+   "C_cond_D": "mips_C_cond_D",
+   "C_cond_S": "mips_C_cond_S",
+   "DIV_D": "mips_DIV_D",
+   "DIV_S": "mips_DIV_S",
+   "DMFC1": "mips_DMFC1",
+   "DMTC1": "mips_DMTC1",
+   "FLOOR_L_D": "mips_FLOOR_L_D",
+   "FLOOR_L_S": "mips_FLOOR_L_S",
+   "FLOOR_W_D": "mips_FLOOR_W_D",
+   "FLOOR_W_S": "mips_FLOOR_W_S",
+   "LDC1": "mips_LDC1",
+   "LDXC1": "mips_LDXC1",
+   "LWC1": "mips_LWC1",
+   "LWXC1": "mips_LWXC1",
+   "MADD_D": "mips_MADD_D",
+   "MADD_S": "mips_MADD_S",
+   "MFC1": "mips_MFC1",
+   "MOVF": "mips_MOVF",
+   "MOVF_D": "mips_MOVF_D",
+   "MOVF_S": "mips_MOVF_S",
+   "MOVN_D": "mips_MOVN_D",
+   "MOVN_S": "mips_MOVN_S",
+   "MOVT": "mips_MOVT",
+   "MOVT_D": "mips_MOVT_D",
+   "MOVT_S": "mips_MOVT_S",
+   "MOVZ_D": "mips_MOVZ_D",
+   "MOVZ_S": "mips_MOVZ_S",
+   "MOV_D": "mips_MOV_D",
+   "MOV_S": "mips_MOV_S",
+   "MSUB_D": "mips_MSUB_D",
+   "MSUB_S": "mips_MSUB_S",
+   "MTC1": "mips_MTC1",
+   "MUL_D": "mips_MUL_D",
+   "MUL_S": "mips_MUL_S",
+   "NEG_D": "mips_NEG_D",
+   "NEG_S": "mips_NEG_S",
+   "ROUND_L_D": "mips_ROUND_L_D",
+   "ROUND_L_S": "mips_ROUND_L_S",
+   "ROUND_W_D": "mips_ROUND_W_D",
+   "ROUND_W_S": "mips_ROUND_W_S",
+   "SDC1": "mips_SDC1",
+   "SDXC1": "mips_SDXC1",
+   "SQRT_D": "mips_SQRT_D",
+   "SQRT_S": "mips_SQRT_S",
+   "SUB_D": "mips_SUB_D",
+   "SUB_S": "mips_SUB_S",
+   "SWC1": "mips_SWC1",
+   "SWXC1": "mips_SWXC1",
+   "TRUNC_L_D": "mips_TRUNC_L_D",
+   "TRUNC_L_S": "mips_TRUNC_L_S",
+   "TRUNC_W_D": "mips_TRUNC_W_D",
+   "TRUNC_W_S": "mips_TRUNC_W_S",
+   "UnknownFPInstruction": "mips_UnknownFPInstruction",
+   "instruction": "mips_instruction",
+   "BREAK": "mips_BREAK",
+   "CACHE": "mips_CACHE",
+   "ERET": "mips_ERET",
+   "RDHWR": "mips_RDHWR",
+   "ReservedInstruction": "mips_ReservedInstruction",
+   "SYNC": "mips_SYNC",
+   "SYSCALL": "mips_SYSCALL",
+   "TLBP": "mips_TLBP",
+   "TLBR": "mips_TLBR",
+   "TLBWI": "mips_TLBWI",
+   "TLBWR": "mips_TLBWR",
+   "Unpredictable": "mips_Unpredictable",
+   "WAIT": "mips_WAIT",
+   "exception": "mips_exception",
+   "NoException": "mips_NoException",
+   "UNPREDICTABLE": "mips_UNPREDICTABLE",
+   "mips_state": "mips_state",
+   "Encode": "mips_Encode"
+  }
+ },
+ "mips_step": {
+  "ancestors": [
+   "mips"
+  ],
+  "file": "lib/mips.ml",
+  "datatypes": {},
+  "records": {},
+  "functions": [
+   "NextStateMIPS"
+  ],
+  "names": {
+   "NextStateMIPS": "mips_NextStateMIPS"
+  }
+ },
+ "riscv": {
+  "ancestors": [],
+  "file": "lib/riscv.ml",
+  "datatypes": {
+   "rawInstType": [
+    [
+     "Half",
+     [
+      "(16)word"
+     ]
+    ],
+    [
+     "Word",
+     [
+      "(32)word"
+     ]
+    ]
+   ],
+   "ExceptionType": [
+    [
+     "Fetch_Misaligned",
+     []
+    ],
+    [
+     "Fetch_Fault",
+     []
+    ],
+    [
+     "Illegal_Instr",
+     []
+    ],
+    [
+     "Breakpoint",
+     []
+    ],
+    [
+     "Load_Fault",
+     []
+    ],
+    [
+     "AMO_Misaligned",
+     []
+    ],
+    [
+     "Store_AMO_Fault",
+     []
+    ],
+    [
+     "UMode_Env_Call",
+     []
+    ],
+    [
+     "SMode_Env_Call",
+     []
+    ],
+    [
+     "HMode_Env_Call",
+     []
+    ],
+    [
+     "MMode_Env_Call",
+     []
+    ]
+   ],
+   "TransferControl": [
+    [
+     "BranchTo",
+     [
+      "(64)word"
+     ]
+    ],
+    [
+     "Ereturn",
+     []
+    ],
+    [
+     "Mrts",
+     []
+    ],
+    [
+     "Trap",
+     [
+      "SynchronousTrap"
+     ]
+    ]
+   ],
+   "Internal": [
+    [
+     "FETCH_FAULT",
+     [
+      "(64)word"
+     ]
+    ],
+    [
+     "FETCH_MISALIGNED",
+     [
+      "(64)word"
+     ]
+    ]
+   ],
+   "System": [
+    [
+     "CSRRC",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "CSRRCI",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "CSRRS",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "CSRRSI",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "CSRRW",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "CSRRWI",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "EBREAK",
+     []
+    ],
+    [
+     "ECALL",
+     []
+    ],
+    [
+     "ERET",
+     []
+    ],
+    [
+     "MRTS",
+     []
+    ],
+    [
+     "SFENCE_VM",
+     [
+      "(5)word"
+     ]
+    ],
+    [
+     "WFI",
+     []
+    ]
+   ],
+   "FConv": [
+    [
+     "FCLASS_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FCLASS_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FCVT_D_L",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_D_LU",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_D_S",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_D_W",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_D_WU",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_LU_D",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_LU_S",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_L_D",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_L_S",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_S_D",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_S_L",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_S_LU",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_S_W",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_S_WU",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_WU_D",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_WU_S",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_W_D",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FCVT_W_S",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FMV_D_X",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FMV_S_X",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FMV_X_D",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FMV_X_S",
+     [
+      "(5)word#(5)word"
+     ]
+    ],
+    [
+     "FSGNJN_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FSGNJN_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FSGNJX_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FSGNJX_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FSGNJ_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FSGNJ_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "FArith": [
+    [
+     "FADD_D",
+     [
+      "(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FADD_S",
+     [
+      "(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FDIV_D",
+     [
+      "(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FDIV_S",
+     [
+      "(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FEQ_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FEQ_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FLE_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FLE_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FLT_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FLT_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FMADD_D",
+     [
+      "(5)word#(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FMADD_S",
+     [
+      "(5)word#(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FMAX_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FMAX_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FMIN_D",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FMIN_S",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "FMSUB_D",
+     [
+      "(5)word#(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FMSUB_S",
+     [
+      "(5)word#(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FMUL_D",
+     [
+      "(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FMUL_S",
+     [
+      "(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FNMADD_D",
+     [
+      "(5)word#(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FNMADD_S",
+     [
+      "(5)word#(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FNMSUB_D",
+     [
+      "(5)word#(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FNMSUB_S",
+     [
+      "(5)word#(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FSQRT_D",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FSQRT_S",
+     [
+      "(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FSUB_D",
+     [
+      "(5)word#(5)word#(5)word#(3)word"
+     ]
+    ],
+    [
+     "FSUB_S",
+     [
+      "(5)word#(5)word#(5)word#(3)word"
+     ]
+    ]
+   ],
+   "FPStore": [
+    [
+     "FSD",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "FSW",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ]
+   ],
+   "FPLoad": [
+    [
+     "FLD",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "FLW",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ]
+   ],
+   "AMO": [
+    [
+     "AMOADD_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOADD_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOAND_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOAND_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOMAXU_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOMAXU_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOMAX_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOMAX_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOMINU_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOMINU_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOMIN_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOMIN_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOOR_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOOR_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOSWAP_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOSWAP_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOXOR_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AMOXOR_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LR_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "LR_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SC_D",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SC_W",
+     [
+      "(1)word#(1)word#(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "Store": [
+    [
+     "SB",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "SD",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "SH",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "SW",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ]
+   ],
+   "Load": [
+    [
+     "LB",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "LBU",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "LD",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "LH",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "LHU",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "LW",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "LWU",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ]
+   ],
+   "Branch": [
+    [
+     "BEQ",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "BGE",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "BGEU",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "BLT",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "BLTU",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "BNE",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "JAL",
+     [
+      "(5)word#(20)word"
+     ]
+    ],
+    [
+     "JALR",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ]
+   ],
+   "MulDiv": [
+    [
+     "DIV",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DIVU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DIVUW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "DIVW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MUL",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MULH",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MULHSU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MULHU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "MULW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "REM",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "REMU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "REMUW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "REMW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "Shift": [
+    [
+     "SLL",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SLLI",
+     [
+      "(5)word#(5)word#(6)word"
+     ]
+    ],
+    [
+     "SLLIW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SLLW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRA",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRAI",
+     [
+      "(5)word#(5)word#(6)word"
+     ]
+    ],
+    [
+     "SRAIW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRAW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRL",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRLI",
+     [
+      "(5)word#(5)word#(6)word"
+     ]
+    ],
+    [
+     "SRLIW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SRLW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "ArithR": [
+    [
+     "ADD",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "ADDW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "AND",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "OR",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SLT",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SLTU",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SUB",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "SUBW",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ],
+    [
+     "XOR",
+     [
+      "(5)word#(5)word#(5)word"
+     ]
+    ]
+   ],
+   "ArithI": [
+    [
+     "ADDI",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "ADDIW",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "ANDI",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "AUIPC",
+     [
+      "(5)word#(20)word"
+     ]
+    ],
+    [
+     "LUI",
+     [
+      "(5)word#(20)word"
+     ]
+    ],
+    [
+     "ORI",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "SLTI",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "SLTIU",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "XORI",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ]
+   ],
+   "instruction": [
+    [
+     "AMO",
+     [
+      "AMO"
+     ]
+    ],
+    [
+     "ArithI",
+     [
+      "ArithI"
+     ]
+    ],
+    [
+     "ArithR",
+     [
+      "ArithR"
+     ]
+    ],
+    [
+     "Branch",
+     [
+      "Branch"
+     ]
+    ],
+    [
+     "FArith",
+     [
+      "FArith"
+     ]
+    ],
+    [
+     "FConv",
+     [
+      "FConv"
+     ]
+    ],
+    [
+     "FENCE",
+     [
+      "(5)word#(5)word#(4)word#(4)word"
+     ]
+    ],
+    [
+     "FENCE_I",
+     [
+      "(5)word#(5)word#(12)word"
+     ]
+    ],
+    [
+     "FPLoad",
+     [
+      "FPLoad"
+     ]
+    ],
+    [
+     "FPStore",
+     [
+      "FPStore"
+     ]
+    ],
+    [
+     "Internal",
+     [
+      "Internal"
+     ]
+    ],
+    [
+     "Load",
+     [
+      "Load"
+     ]
+    ],
+    [
+     "MulDiv",
+     [
+      "MulDiv"
+     ]
+    ],
+    [
+     "Shift",
+     [
+      "Shift"
+     ]
+    ],
+    [
+     "Store",
+     [
+      "Store"
+     ]
+    ],
+    [
+     "System",
+     [
+      "System"
+     ]
+    ],
+    [
+     "UnknownInstruction",
+     []
+    ]
+   ],
+   "exception": [
+    [
+     "INTERNAL_ERROR",
+     [
+      "(char)list"
+     ]
+    ],
+    [
+     "NoException",
+     []
+    ],
+    [
+     "UNDEFINED",
+     [
+      "(char)list"
+     ]
+    ]
+   ]
+  },
+  "records": {
+   "mcpuid": [
+    [
+     "ArchBase",
+     "(2)word"
+    ],
+    [
+     "I",
+     "bool"
+    ],
+    [
+     "M",
+     "bool"
+    ],
+    [
+     "S",
+     "bool"
+    ],
+    [
+     "U",
+     "bool"
+    ],
+    [
+     "mcpuid'rst",
+     "(58)word"
+    ]
+   ],
+   "mimpid": [
+    [
+     "RVImpl",
+     "(48)word"
+    ],
+    [
+     "RVSource",
+     "(16)word"
+    ]
+   ],
+   "mstatus": [
+    [
+     "MFS",
+     "(2)word"
+    ],
+    [
+     "MIE",
+     "bool"
+    ],
+    [
+     "MIE1",
+     "bool"
+    ],
+    [
+     "MIE2",
+     "bool"
+    ],
+    [
+     "MIE3",
+     "bool"
+    ],
+    [
+     "MMPRV",
+     "bool"
+    ],
+    [
+     "MPRV",
+     "(2)word"
+    ],
+    [
+     "MPRV1",
+     "(2)word"
+    ],
+    [
+     "MPRV2",
+     "(2)word"
+    ],
+    [
+     "MPRV3",
+     "(2)word"
+    ],
+    [
+     "MSD",
+     "bool"
+    ],
+    [
+     "MXS",
+     "(2)word"
+    ],
+    [
+     "VM",
+     "(5)word"
+    ],
+    [
+     "mstatus'rst",
+     "(41)word"
+    ]
+   ],
+   "mtdeleg": [
+    [
+     "Exc_deleg",
+     "(16)word"
+    ],
+    [
+     "Intr_deleg",
+     "(48)word"
+    ]
+   ],
+   "mip": [
+    [
+     "HSIP",
+     "bool"
+    ],
+    [
+     "HTIP",
+     "bool"
+    ],
+    [
+     "MSIP",
+     "bool"
+    ],
+    [
+     "MTIP",
+     "bool"
+    ],
+    [
+     "SSIP",
+     "bool"
+    ],
+    [
+     "STIP",
+     "bool"
+    ],
+    [
+     "mip'rst",
+     "(58)word"
+    ]
+   ],
+   "mie": [
+    [
+     "HSIE",
+     "bool"
+    ],
+    [
+     "HTIE",
+     "bool"
+    ],
+    [
+     "MSIE",
+     "bool"
+    ],
+    [
+     "MTIE",
+     "bool"
+    ],
+    [
+     "SSIE",
+     "bool"
+    ],
+    [
+     "STIE",
+     "bool"
+    ],
+    [
+     "mie'rst",
+     "(58)word"
+    ]
+   ],
+   "mcause": [
+    [
+     "EC",
+     "(4)word"
+    ],
+    [
+     "Int",
+     "bool"
+    ],
+    [
+     "mcause'rst",
+     "(59)word"
+    ]
+   ],
+   "MachineCSR": [
+    [
+     "mbadaddr",
+     "(64)word"
+    ],
+    [
+     "mbase",
+     "(64)word"
+    ],
+    [
+     "mbound",
+     "(64)word"
+    ],
+    [
+     "mcause",
+     "mcause"
+    ],
+    [
+     "mcpuid",
+     "mcpuid"
+    ],
+    [
+     "mdbase",
+     "(64)word"
+    ],
+    [
+     "mdbound",
+     "(64)word"
+    ],
+    [
+     "mepc",
+     "(64)word"
+    ],
+    [
+     "mfromhost",
+     "(64)word"
+    ],
+    [
+     "mhartid",
+     "(64)word"
+    ],
+    [
+     "mibase",
+     "(64)word"
+    ],
+    [
+     "mibound",
+     "(64)word"
+    ],
+    [
+     "mie",
+     "mie"
+    ],
+    [
+     "mimpid",
+     "mimpid"
+    ],
+    [
+     "mip",
+     "mip"
+    ],
+    [
+     "mscratch",
+     "(64)word"
+    ],
+    [
+     "mstatus",
+     "mstatus"
+    ],
+    [
+     "mtdeleg",
+     "mtdeleg"
+    ],
+    [
+     "mtime_delta",
+     "(64)word"
+    ],
+    [
+     "mtimecmp",
+     "(64)word"
+    ],
+    [
+     "mtohost",
+     "(64)word"
+    ],
+    [
+     "mtvec",
+     "(64)word"
+    ]
+   ],
+   "HypervisorCSR": [
+    [
+     "hbadaddr",
+     "(64)word"
+    ],
+    [
+     "hcause",
+     "mcause"
+    ],
+    [
+     "hepc",
+     "(64)word"
+    ],
+    [
+     "hscratch",
+     "(64)word"
+    ],
+    [
+     "hstatus",
+     "mstatus"
+    ],
+    [
+     "htdeleg",
+     "mtdeleg"
+    ],
+    [
+     "htime_delta",
+     "(64)word"
+    ],
+    [
+     "htimecmp",
+     "(64)word"
+    ],
+    [
+     "htvec",
+     "(64)word"
+    ]
+   ],
+   "SupervisorCSR": [
+    [
+     "sasid",
+     "(64)word"
+    ],
+    [
+     "sbadaddr",
+     "(64)word"
+    ],
+    [
+     "scause",
+     "mcause"
+    ],
+    [
+     "sepc",
+     "(64)word"
+    ],
+    [
+     "sptbr",
+     "(64)word"
+    ],
+    [
+     "sscratch",
+     "(64)word"
+    ],
+    [
+     "stime_delta",
+     "(64)word"
+    ],
+    [
+     "stimecmp",
+     "(64)word"
+    ],
+    [
+     "stvec",
+     "(64)word"
+    ]
+   ],
+   "FPCSR": [
+    [
+     "DZ",
+     "bool"
+    ],
+    [
+     "FRM",
+     "(3)word"
+    ],
+    [
+     "NV",
+     "bool"
+    ],
+    [
+     "NX",
+     "bool"
+    ],
+    [
+     "OF",
+     "bool"
+    ],
+    [
+     "UF",
+     "bool"
+    ],
+    [
+     "fpcsr'rst",
+     "(24)word"
+    ]
+   ],
+   "UserCSR": [
+    [
+     "cycle_delta",
+     "(64)word"
+    ],
+    [
+     "fpcsr",
+     "FPCSR"
+    ],
+    [
+     "instret_delta",
+     "(64)word"
+    ],
+    [
+     "time_delta",
+     "(64)word"
+    ]
+   ],
+   "SynchronousTrap": [
+    [
+     "badaddr",
+     "((64)word)option"
+    ],
+    [
+     "trap",
+     "ExceptionType"
+    ]
+   ],
+   "StateDelta": [
+    [
+     "addr",
+     "((64)word)option"
+    ],
+    [
+     "data1",
+     "((64)word)option"
+    ],
+    [
+     "data2",
+     "((64)word)option"
+    ],
+    [
+     "exc_taken",
+     "bool"
+    ],
+    [
+     "fetch_exc",
+     "bool"
+    ],
+    [
+     "fp_data",
+     "((64)word)option"
+    ],
+    [
+     "pc",
+     "(64)word"
+    ],
+    [
+     "rinstr",
+     "rawInstType"
+    ],
+    [
+     "st_width",
+     "((32)word)option"
+    ]
+   ],
+   "SV_PTE": [
+    [
+     "PTE_D",
+     "bool"
+    ],
+    [
+     "PTE_PPNi",
+     "(38)word"
+    ],
+    [
+     "PTE_R",
+     "bool"
+    ],
+    [
+     "PTE_SW",
+     "(3)word"
+    ],
+    [
+     "PTE_T",
+     "(4)word"
+    ],
+    [
+     "PTE_V",
+     "bool"
+    ],
+    [
+     "sv_pte'rst",
+     "(16)word"
+    ]
+   ],
+   "TLBEntry": [
+    [
+     "age",
+     "(64)word"
+    ],
+    [
+     "asid",
+     "(6)word"
+    ],
+    [
+     "global",
+     "bool"
+    ],
+    [
+     "pAddr",
+     "(64)word"
+    ],
+    [
+     "pte",
+     "SV_PTE"
+    ],
+    [
+     "pteAddr",
+     "(64)word"
+    ],
+    [
+     "vAddr",
+     "(64)word"
+    ],
+    [
+     "vAddrMask",
+     "(64)word"
+    ],
+    [
+     "vMatchMask",
+     "(64)word"
+    ]
+   ],
+   "riscv_state": [
+    [
+     "MEM8",
+     "(64)word->(8)word"
+    ],
+    [
+     "c_ExitCode",
+     "(8)word->(64)word"
+    ],
+    [
+     "c_HCSR",
+     "(8)word->HypervisorCSR"
+    ],
+    [
+     "c_MCSR",
+     "(8)word->MachineCSR"
+    ],
+    [
+     "c_NextFetch",
+     "(8)word->(TransferControl)option"
+    ],
+    [
+     "c_PC",
+     "(8)word->(64)word"
+    ],
+    [
+     "c_ReserveLoad",
+     "(8)word->((64)word)option"
+    ],
+    [
+     "c_SCSR",
+     "(8)word->SupervisorCSR"
+    ],
+    [
+     "c_Skip",
+     "(8)word->(64)word"
+    ],
+    [
+     "c_UCSR",
+     "(8)word->UserCSR"
+    ],
+    [
+     "c_cycles",
+     "(8)word->(64)word"
+    ],
+    [
+     "c_fpr",
+     "(8)word->(5)word->(64)word"
+    ],
+    [
+     "c_gpr",
+     "(8)word->(5)word->(64)word"
+    ],
+    [
+     "c_instret",
+     "(8)word->(64)word"
+    ],
+    [
+     "c_tlb",
+     "(8)word->(4)word->(TLBEntry)option"
+    ],
+    [
+     "c_update",
+     "(8)word->StateDelta"
+    ],
+    [
+     "clock",
+     "(64)word"
+    ],
+    [
+     "done",
+     "bool"
+    ],
+    [
+     "exception",
+     "exception"
+    ],
+    [
+     "log",
+     "(num#(char)list)list"
+    ],
+    [
+     "procID",
+     "(8)word"
+    ],
+    [
+     "totalCore",
+     "num"
+    ]
+   ]
+  },
+  "functions": [
+   "Encode"
+  ],
+  "names": {
+   "rawInstType": "riscv_rawInstType",
+   "Half": "riscv_Half",
+   "Word": "riscv_Word",
+   "ExceptionType": "riscv_ExceptionType",
+   "Fetch_Misaligned": "riscv_Fetch_Misaligned",
+   "Fetch_Fault": "riscv_Fetch_Fault",
+   "Illegal_Instr": "riscv_Illegal_Instr",
+   "Breakpoint": "riscv_Breakpoint",
+   "Load_Fault": "riscv_Load_Fault",
+   "AMO_Misaligned": "riscv_AMO_Misaligned",
+   "Store_AMO_Fault": "riscv_Store_AMO_Fault",
+   "UMode_Env_Call": "riscv_UMode_Env_Call",
+   "SMode_Env_Call": "riscv_SMode_Env_Call",
+   "HMode_Env_Call": "riscv_HMode_Env_Call",
+   "MMode_Env_Call": "riscv_MMode_Env_Call",
+   "mcpuid": "riscv_mcpuid",
+   "mimpid": "riscv_mimpid",
+   "mstatus": "riscv_mstatus",
+   "mtdeleg": "riscv_mtdeleg",
+   "mip": "riscv_mip",
+   "mie": "riscv_mie",
+   "mcause": "riscv_mcause",
+   "MachineCSR": "riscv_MachineCSR",
+   "HypervisorCSR": "riscv_HypervisorCSR",
+   "SupervisorCSR": "riscv_SupervisorCSR",
+   "FPCSR": "riscv_FPCSR",
+   "UserCSR": "riscv_UserCSR",
+   "SynchronousTrap": "riscv_SynchronousTrap",
+   "TransferControl": "riscv_TransferControl",
+   "BranchTo": "riscv_BranchTo",
+   "Ereturn": "riscv_Ereturn",
+   "Mrts": "riscv_Mrts",
+   "Trap": "riscv_Trap",
+   "StateDelta": "riscv_StateDelta",
+   "SV_PTE": "riscv_SV_PTE",
+   "TLBEntry": "riscv_TLBEntry",
+   "Internal": "riscv_Internal",
+   "FETCH_FAULT": "riscv_FETCH_FAULT",
+   "FETCH_MISALIGNED": "riscv_FETCH_MISALIGNED",
+   "System": "riscv_System",
+   "CSRRC": "riscv_CSRRC",
+   "CSRRCI": "riscv_CSRRCI",
+   "CSRRS": "riscv_CSRRS",
+   "CSRRSI": "riscv_CSRRSI",
+   "CSRRW": "riscv_CSRRW",
+   "CSRRWI": "riscv_CSRRWI",
+   "EBREAK": "riscv_EBREAK",
+   "ECALL": "riscv_ECALL",
+   "ERET": "riscv_ERET",
+   "MRTS": "riscv_MRTS",
+   "SFENCE_VM": "riscv_SFENCE_VM",
+   "WFI": "riscv_WFI",
+   "FConv": "riscv_FConv",
+   "FCLASS_D": "riscv_FCLASS_D",
+   "FCLASS_S": "riscv_FCLASS_S",
+   "FCVT_D_L": "riscv_FCVT_D_L",
+   "FCVT_D_LU": "riscv_FCVT_D_LU",
+   "FCVT_D_S": "riscv_FCVT_D_S",
+   "FCVT_D_W": "riscv_FCVT_D_W",
+   "FCVT_D_WU": "riscv_FCVT_D_WU",
+   "FCVT_LU_D": "riscv_FCVT_LU_D",
+   "FCVT_LU_S": "riscv_FCVT_LU_S",
+   "FCVT_L_D": "riscv_FCVT_L_D",
+   "FCVT_L_S": "riscv_FCVT_L_S",
+   "FCVT_S_D": "riscv_FCVT_S_D",
+   "FCVT_S_L": "riscv_FCVT_S_L",
+   "FCVT_S_LU": "riscv_FCVT_S_LU",
+   "FCVT_S_W": "riscv_FCVT_S_W",
+   "FCVT_S_WU": "riscv_FCVT_S_WU",
+   "FCVT_WU_D": "riscv_FCVT_WU_D",
+   "FCVT_WU_S": "riscv_FCVT_WU_S",
+   "FCVT_W_D": "riscv_FCVT_W_D",
+   "FCVT_W_S": "riscv_FCVT_W_S",
+   "FMV_D_X": "riscv_FMV_D_X",
+   "FMV_S_X": "riscv_FMV_S_X",
+   "FMV_X_D": "riscv_FMV_X_D",
+   "FMV_X_S": "riscv_FMV_X_S",
+   "FSGNJN_D": "riscv_FSGNJN_D",
+   "FSGNJN_S": "riscv_FSGNJN_S",
+   "FSGNJX_D": "riscv_FSGNJX_D",
+   "FSGNJX_S": "riscv_FSGNJX_S",
+   "FSGNJ_D": "riscv_FSGNJ_D",
+   "FSGNJ_S": "riscv_FSGNJ_S",
+   "FArith": "riscv_FArith",
+   "FADD_D": "riscv_FADD_D",
+   "FADD_S": "riscv_FADD_S",
+   "FDIV_D": "riscv_FDIV_D",
+   "FDIV_S": "riscv_FDIV_S",
+   "FEQ_D": "riscv_FEQ_D",
+   "FEQ_S": "riscv_FEQ_S",
+   "FLE_D": "riscv_FLE_D",
+   "FLE_S": "riscv_FLE_S",
+   "FLT_D": "riscv_FLT_D",
+   "FLT_S": "riscv_FLT_S",
+   "FMADD_D": "riscv_FMADD_D",
+   "FMADD_S": "riscv_FMADD_S",
+   "FMAX_D": "riscv_FMAX_D",
+   "FMAX_S": "riscv_FMAX_S",
+   "FMIN_D": "riscv_FMIN_D",
+   "FMIN_S": "riscv_FMIN_S",
+   "FMSUB_D": "riscv_FMSUB_D",
+   "FMSUB_S": "riscv_FMSUB_S",
+   "FMUL_D": "riscv_FMUL_D",
+   "FMUL_S": "riscv_FMUL_S",
+   "FNMADD_D": "riscv_FNMADD_D",
+   "FNMADD_S": "riscv_FNMADD_S",
+   "FNMSUB_D": "riscv_FNMSUB_D",
+   "FNMSUB_S": "riscv_FNMSUB_S",
+   "FSQRT_D": "riscv_FSQRT_D",
+   "FSQRT_S": "riscv_FSQRT_S",
+   "FSUB_D": "riscv_FSUB_D",
+   "FSUB_S": "riscv_FSUB_S",
+   "FPStore": "riscv_FPStore",
+   "FSD": "riscv_FSD",
+   "FSW": "riscv_FSW",
+   "FPLoad": "riscv_FPLoad",
+   "FLD": "riscv_FLD",
+   "FLW": "riscv_FLW",
+   "AMO": "riscv_AMO",
+   "AMOADD_D": "riscv_AMOADD_D",
+   "AMOADD_W": "riscv_AMOADD_W",
+   "AMOAND_D": "riscv_AMOAND_D",
+   "AMOAND_W": "riscv_AMOAND_W",
+   "AMOMAXU_D": "riscv_AMOMAXU_D",
+   "AMOMAXU_W": "riscv_AMOMAXU_W",
+   "AMOMAX_D": "riscv_AMOMAX_D",
+   "AMOMAX_W": "riscv_AMOMAX_W",
+   "AMOMINU_D": "riscv_AMOMINU_D",
+   "AMOMINU_W": "riscv_AMOMINU_W",
+   "AMOMIN_D": "riscv_AMOMIN_D",
+   "AMOMIN_W": "riscv_AMOMIN_W",
+   "AMOOR_D": "riscv_AMOOR_D",
+   "AMOOR_W": "riscv_AMOOR_W",
+   "AMOSWAP_D": "riscv_AMOSWAP_D",
+   "AMOSWAP_W": "riscv_AMOSWAP_W",
+   "AMOXOR_D": "riscv_AMOXOR_D",
+   "AMOXOR_W": "riscv_AMOXOR_W",
+   "LR_D": "riscv_LR_D",
+   "LR_W": "riscv_LR_W",
+   "SC_D": "riscv_SC_D",
+   "SC_W": "riscv_SC_W",
+   "Store": "riscv_Store",
+   "SB": "riscv_SB",
+   "SD": "riscv_SD",
+   "SH": "riscv_SH",
+   "SW": "riscv_SW",
+   "Load": "riscv_Load",
+   "LB": "riscv_LB",
+   "LBU": "riscv_LBU",
+   "LD": "riscv_LD",
+   "LH": "riscv_LH",
+   "LHU": "riscv_LHU",
+   "LW": "riscv_LW",
+   "LWU": "riscv_LWU",
+   "Branch": "riscv_Branch",
+   "BEQ": "riscv_BEQ",
+   "BGE": "riscv_BGE",
+   "BGEU": "riscv_BGEU",
+   "BLT": "riscv_BLT",
+   "BLTU": "riscv_BLTU",
+   "BNE": "riscv_BNE",
+   "JAL": "riscv_JAL",
+   "JALR": "riscv_JALR",
+   "MulDiv": "riscv_MulDiv",
+   "DIV": "riscv_DIV",
+   "DIVU": "riscv_DIVU",
+   "DIVUW": "riscv_DIVUW",
+   "DIVW": "riscv_DIVW",
+   "MUL": "riscv_MUL",
+   "MULH": "riscv_MULH",
+   "MULHSU": "riscv_MULHSU",
+   "MULHU": "riscv_MULHU",
+   "MULW": "riscv_MULW",
+   "REM": "riscv_REM",
+   "REMU": "riscv_REMU",
+   "REMUW": "riscv_REMUW",
+   "REMW": "riscv_REMW",
+   "Shift": "riscv_Shift",
+   "SLL": "riscv_SLL",
+   "SLLI": "riscv_SLLI",
+   "SLLIW": "riscv_SLLIW",
+   "SLLW": "riscv_SLLW",
+   "SRA": "riscv_SRA",
+   "SRAI": "riscv_SRAI",
+   "SRAIW": "riscv_SRAIW",
+   "SRAW": "riscv_SRAW",
+   "SRL": "riscv_SRL",
+   "SRLI": "riscv_SRLI",
+   "SRLIW": "riscv_SRLIW",
+   "SRLW": "riscv_SRLW",
+   "ArithR": "riscv_ArithR",
+   "ADD": "riscv_ADD",
+   "ADDW": "riscv_ADDW",
+   "AND": "riscv_AND",
+   "OR": "riscv_OR",
+   "SLT": "riscv_SLT",
+   "SLTU": "riscv_SLTU",
+   "SUB": "riscv_SUB",
+   "SUBW": "riscv_SUBW",
+   "XOR": "riscv_XOR",
+   "ArithI": "riscv_ArithI",
+   "ADDI": "riscv_ADDI",
+   "ADDIW": "riscv_ADDIW",
+   "ANDI": "riscv_ANDI",
+   "AUIPC": "riscv_AUIPC",
+   "LUI": "riscv_LUI",
+   "ORI": "riscv_ORI",
+   "SLTI": "riscv_SLTI",
+   "SLTIU": "riscv_SLTIU",
+   "XORI": "riscv_XORI",
+   "instruction": "riscv_instruction",
+   "FENCE": "riscv_FENCE",
+   "FENCE_I": "riscv_FENCE_I",
+   "UnknownInstruction": "riscv_UnknownInstruction",
+   "exception": "riscv_exception",
+   "INTERNAL_ERROR": "riscv_INTERNAL_ERROR",
+   "NoException": "riscv_NoException",
+   "UNDEFINED": "riscv_UNDEFINED",
+   "riscv_state": "riscv_state",
+   "Encode": "riscv_Encode"
+  }
+ },
+ "riscv_step": {
+  "ancestors": [
+   "riscv"
+  ],
+  "file": "lib/riscv.ml",
+  "datatypes": {},
+  "records": {},
+  "functions": [
+   "NextRISCV"
+  ],
+  "names": {
+   "NextRISCV": "riscv_NextRISCV"
+  }
+ }
+}

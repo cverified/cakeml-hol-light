@@ -44,7 +44,7 @@ let _ = cake_theory "basis_ffi"
   ["CommandLineProof"; "RuntimeProof"; "TextIOProg"; "TextIOProof"; "cf";
    "clFFI"; "fsFFI"; "fsFFIProps"; "ml_prog"; "ml_translator"; "runtimeFFI"];;
 
-let _ = do_list hide_constant ["C"; "fv"];;
+let _ = do_list hide_constant ["C"; "conf"; "fv"];;
 
 (*---------------------------------------------------------------------------*)
 (* GENERALISED FFI *)
@@ -194,7 +194,7 @@ let extract_fs_with_numchars_APPEND = prove
 
 let extract_fs_def = new_definition
   `extract_fs ext st events =
-     OPTION_MAP (numchars_fupd (K (IO_fs_numchars (SND st))) o SND)
+     OPTION_MAP (IO_fs_numchars_fupd (K (IO_fs_numchars (SND st))) o SND)
      (extract_fs_with_numchars ext st events)`;;
 
 (* The two theorems below track how the file system grows along an event trace.
@@ -661,6 +661,7 @@ let basis_refs_eqs = prove
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["C";
+   "conf";
    "fv"];;
 
 (* and the interface *)

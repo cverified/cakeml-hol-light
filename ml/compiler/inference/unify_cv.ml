@@ -266,15 +266,15 @@ let cv_rep_t_unify = prove
      (from_infer_t_infer_t_infer_t t1) (from_infer_t_infer_t_infer_t t2)`,
   CHEAT_TAC);;
 
+(* cv_tcwalkstar_p1, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "cv_tcwalkstar_p1" `:cv->cv->cv->cv`;;
+
 (* cv_cwalkstar, which the next block uses, is made by ML code of the
    source; this is its definition *)
 let cv_cwalkstar_def = new_definition
   `cv_cwalkstar (cv_s:cv) (cv_it:cv) = cv_fst (cv_tcwalkstar_p1 cv_s (cv_Pair
   cv_it (cv_Num 0)) (cv_Num 0))`;;
-
-(* cv_tcwalkstar_p1, which the next block uses, is made by ML code of the
-   source; no theorem of HOL4 is its definition *)
-cake_declare "cv_tcwalkstar_p1" `:cv->cv->cv->cv`;;
 
 (* [cv_rep] *)
 let cv_rep_t_walkstar = prove

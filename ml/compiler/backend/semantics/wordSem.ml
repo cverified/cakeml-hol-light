@@ -2,7 +2,7 @@
 (*  wordSem: ported from HOL4's
     compiler/backend/semantics/wordSemScript.sml
     A definition theory, with 77 definitions, 4 datatypes and 16
-    theorems.  Needed by 31 files of the port.  *)
+    theorems.  Needed by 29 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -19,13 +19,11 @@ needs "compiler/encoders/asm/asm.ml";;
 needs "lib/alignment.ml";;
 needs "lib/binary_ieee.ml";;
 needs "lib/byte.ml";;
-needs "lib/errorMonad.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/lprefix_lub.ml";;
 (* for build_lprefix_lub *)
 needs "lib/machine_ieee.ml";;
 (* for FP *)
-needs "lib/peg.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ffi/ffi.ml";;

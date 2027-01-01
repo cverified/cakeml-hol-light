@@ -2,8 +2,7 @@
 (*  RuntimeProg: ported from HOL4's
     basis/RuntimeProgScript.sml
     A definition theory, with 3 definitions and no theorems.  Needed
-    by OptionProg.ml, RuntimeProof.ml, backend_asm.ml and
-    pan_passes.ml.  *)
+    by OptionProg.ml and RuntimeProof.ml.  *)
 (* ======================================================== *)
 
 (*

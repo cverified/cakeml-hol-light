@@ -16,9 +16,7 @@ needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
-needs "compiler/backend/clos_call.ml";;
 needs "lib/patternMatches.ml";;
-needs "lib/peg.ml";;
 needs "semantics/ast.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;
 

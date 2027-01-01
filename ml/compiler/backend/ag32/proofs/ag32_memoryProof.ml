@@ -18,6 +18,7 @@ needs "compiler/backend/ag32/proofs/ag32_machine_config.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/proofs/data_to_word_memoryProof.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "compiler/encoders/asm/asmSem.ml";;
 needs "lib/alignment.ml";;
@@ -27,8 +28,19 @@ needs "semantics/typeSystem.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ag32_memoryProof"
-  ["ag32_machine_config"; "ag32_memory"; "asm"; "backendProof";
-   "data_to_word_memoryProof"];;
+  ["ag32_machine_config"; "ag32_memory"; "ag32_target"; "asm";
+   "backendProof"; "data_to_word_memoryProof"];;
+
+let _ = do_list hide_constant ["data"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
 
 (* TODO: move *)
 
@@ -373,6 +385,10 @@ let init_asm_state_RTC_asm_step = prove
       (mem iasmstate (ds + n2w k) =
        im (cl,inp) (ds + n2w k))))`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["data"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -2,7 +2,8 @@
 (*  holBoolSyntax: ported from HOL4's
     candle/standard/syntax/holBoolSyntaxScript.sml
     A definition theory, with 18 definitions and 6 theorems.  Needed
-    by 7 files of the port.  *)
+    by holAxioms.ml, holAxiomsSyntax.ml, holBool.ml,
+    holConsistency.ml and holLightConsistency.ml.  *)
 (* ======================================================== *)
 
 (*

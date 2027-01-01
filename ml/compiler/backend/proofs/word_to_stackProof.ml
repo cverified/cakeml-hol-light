@@ -11,7 +11,6 @@
 *)
 
 needs "basis/pure/mllist.ml";;
-needs "characteristic/cf.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend_common.ml";;
 (* for word_add_carry_def *)
@@ -49,7 +48,15 @@ let _ = do_list hide_constant ["GC"; "cf"; "concl"; "every"; "fv"; "rand"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["memory","memory"];;
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "memory","memory";
+   "oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle";
+   "oracle","x64Bootstrap_oracle";
+   "oracle","x64_32Bootstrap_oracle"];;
 
 (* Set up ML bindings *)
 (* HOL4 word_to_stackProofScript.sml:18-20: ML code, not ported *)

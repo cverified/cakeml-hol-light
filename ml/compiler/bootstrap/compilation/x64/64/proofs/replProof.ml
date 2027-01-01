@@ -21,6 +21,8 @@ needs "compiler/backend/proofs/source_evalProof.ml";;
 needs "compiler/backend/serialiser/backend_enc_dec.ml";;
 needs "compiler/backend/x64/proofs/x64_configProof.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
+needs "compiler/bootstrap/translation/decProg.ml";;
+needs "compiler/bootstrap/translation/decodeProg.ml";;
 needs "compiler/inference/infer.ml";;
 needs "compiler/repl/repl_check_and_tweak.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
@@ -45,6 +47,8 @@ let _ = cake_theory "replProof"
   ["backendProof"; "compiler64Prog"; "evaluate"; "ml_translator";
    "repl_check_and_tweak"; "repl_init"; "repl_types"; "semanticPrimitives";
    "semanticsProps"; "x64_configProof"];;
+
+let _ = do_list hide_constant ["conf"];;
 
 (* HOL4 replProofScript.sml:12: ML code, not ported *)
 
@@ -431,7 +435,8 @@ let semantics_prog_compiler64_prog = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["parse";
+  ["conf";
+   "parse";
    "parse_v";
    "types";
    "types_v"];;

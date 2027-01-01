@@ -13,7 +13,9 @@
   containing the generated machine code if successful).
 *)
 
+needs "basis/TextIOProof.ml";;
 needs "basis/basisProg.ml";;
+needs "basis/fsFFIProps.ml";;
 needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlsexp.ml";;
 needs "basis/pure/mlstring.ml";;
@@ -35,7 +37,9 @@ needs "compiler/backend/riscv/export_riscv.ml";;
 needs "compiler/backend/riscv/riscv_config.ml";;
 needs "compiler/backend/x64/export_x64.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "compiler/encoders/asm/asmProps.ml";;
 needs "compiler/inference/infer.ml";;
 needs "compiler/parsing/cmlParse.ml";;
 needs "compiler/parsing/fromSexp.ml";;
@@ -715,10 +719,10 @@ let extend_conf_def = new_definition
 
 (* Defaults to x64 if no target given *)
 (* HOL4 x64_targetScript.sml:226-248, arm8_targetScript.sml:298-341,
-   mips_targetScript.sml:118-337, riscv_targetScript.sml:88-303,
-   arm7_targetScript.sml:263-293 and ag32_targetScript.sml:243-265:
-   the asm configuration of the six targets.  Every field of one of
-   them is data, except the encoder -- and the valid_imm of arm8 and
+   mips_targetScript.sml:118-337, riscv_targetScript.sml:88-303 and
+   arm7_targetScript.sml:263-293: the asm configuration of the
+   targets but for ag32, which has a file of its own.  Every field
+   of one of them is data, except the encoder -- and the valid_imm of arm8 and
    of arm7, which needs the model as well (arm8's is data but for
    the EncodeBitMask of it, arm7's is IS_SOME o EncodeARMImmediate).
    Those get an implicit definition, which says nothing about their
@@ -737,7 +741,6 @@ cake_declare "arm8_enc" `:(64)asm->word8 list`;;
 cake_declare "mips_enc" `:(64)asm->word8 list`;;
 cake_declare "riscv_enc" `:(64)asm->word8 list`;;
 cake_declare "arm7_enc" `:(32)asm->word8 list`;;
-cake_declare "ag32_enc" `:(32)asm->word8 list`;;
 cake_declare "arm8_valid_immediate" `:binop+cmp->(64)word->bool`;;
 cake_declare "arm7_valid_immediate" `:(32)word->bool`;;
 
@@ -865,26 +868,6 @@ let arm7_config_def = new_definition
        (sw2sw (INT_MINw:(26)word) + n2w 12,
         sw2sw (INT_MAXw:(26)word) + n2w 12)
        (INT_MINw,INT_MAXw)`;;
-
-let ag32_config_def = new_definition
-  `ag32_config =
-     mk_asm_config
-       // ISA encode big_endian code_alignment link_reg avoid_regs
-       Ag32 ag32_enc F 2 (SOME 0) [63]
-       // reg_count fp_reg_count two_reg_arith
-       64 0 F
-       // valid_imm
-       (\i n. if ISL i
-              then --(n2w 8388607) <= n /\ n < n2w 8388607
-              else --(n2w 32) <= n /\ n < n2w 32)
-       // addr_offset hw_offset byte_offset
-       (--(n2w 8388607),n2w 8388607)
-       (--(n2w 8388607),n2w 8388607)
-       (--(n2w 32),n2w 31)
-       // jump_offset cjump_offset loc_offset
-       (--(n2w 2147483647) + n2w 4,n2w 2147483647)
-       (--(n2w 2147483647) + n2w 4,n2w 2147483647)
-       (--(n2w 2147483647) + n2w 4,n2w 2147483647)`;;
 
 let parse_target_64_def = new_definition
   `parse_target_64 ls =
@@ -1032,9 +1015,18 @@ let compile_pancake_64_def = new_definition
                     mlstring_concat (MAP error_to_str (if nowarn then []
                       else warns))))))`;;
 
-(* PENDING: the file system of the basis library, which the port does not
-   have (add_stdout, add_stderr, fastForwardFD) *)
-(* HOL4 compilerScript.sml:759-773: the definition *)
+let full_compile_64_def = new_definition
+  `full_compile_64 cl inp fs =
+   if has_help_flag cl then
+     (add_stdo 1 "stdout") fs help_string
+   else if has_version_flag cl then
+     (add_stdo 1 "stdout") fs current_build_info_str
+   else let (out,err) =
+         (if has_pancake_flag cl then
+           compile_pancake_64 cl inp
+         else compile_64 cl inp) in
+       (add_stdo 2 "stderr") ((add_stdo 1 "stdout") (fastForwardFD fs 0)
+         (mlstring_concat (append out))) err`;;
 
 let compile_32_def = new_definition
   `compile_32 cl input =
@@ -1096,9 +1088,18 @@ let compile_pancake_32_def = new_definition
                     mlstring_concat (MAP error_to_str (if nowarn then []
                       else warns))))))`;;
 
-(* PENDING: the file system of the basis library, which the port does not
-   have (add_stdout, add_stderr, fastForwardFD) *)
-(* HOL4 compilerScript.sml:835-849: the definition *)
+let full_compile_32_def = new_definition
+  `full_compile_32 cl inp fs =
+   if has_help_flag cl then
+     (add_stdo 1 "stdout") fs help_string
+   else if has_version_flag cl then
+     (add_stdo 1 "stdout") fs current_build_info_str
+   else let (out,err) =
+         (if has_pancake_flag cl then
+           compile_pancake_32 cl inp
+         else compile_32 cl inp) in
+       (add_stdo 2 "stderr") ((add_stdo 1 "stdout") (fastForwardFD fs 0)
+         (mlstring_concat (append out))) err`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

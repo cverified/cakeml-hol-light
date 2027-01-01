@@ -2,7 +2,7 @@
 (*  flat_pattern: ported from HOL4's
     compiler/backend/flat_patternScript.sml
     A definition theory, with 20 definitions, 1 datatype and 5
-    theorems.  Needed by 6 files of the port.  *)
+    theorems.  Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*

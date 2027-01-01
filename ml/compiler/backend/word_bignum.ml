@@ -12,15 +12,11 @@
 *)
 
 needs "compiler/backend/backend_common.ml";;
-needs "compiler/backend/bvi_tailrec.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
-needs "lib/balanced_map.ml";;
-needs "lib/errorMonad.ml";;
 needs "lib/mc_multiword.ml";;
 needs "lib/multiword.ml";;
-needs "lib/peg.ml";;
 needs "lib/regexp_compiler.ml";;
 needs "lib/sptree.ml";;
 needs "lib/term.ml";;

@@ -2,7 +2,7 @@
 (*  infer: ported from HOL4's
     compiler/inference/inferScript.sml
     A definition theory, with 51 definitions, 3 datatypes and 22
-    theorems.  Needed by 20 files of the port.  *)
+    theorems.  Needed by 18 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -14,8 +14,6 @@ needs "basis/pure/mlstring.ml";;
 needs "compiler/inference/infer_t.ml";;
 needs "compiler/inference/unify.ml";;
 needs "compiler/parsing/cmlPEG.ml";;
-needs "lib/errorMonad.ml";;
-needs "lib/peg.ml";;
 needs "misc/misc.ml";;
 needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;

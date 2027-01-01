@@ -16,7 +16,6 @@ needs "characteristic/cf.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfStore.ml";;
-needs "compiler/backend/reg_alloc/reg_alloc.ml";;
 needs "lib/patternMatches.ml";;
 needs "lib/set_sep.ml";;
 needs "semantics/ast.ml";;

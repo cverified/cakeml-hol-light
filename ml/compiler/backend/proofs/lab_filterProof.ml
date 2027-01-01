@@ -25,7 +25,11 @@ let _ = cake_theory "lab_filterProof"
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["failed","pegexec_failed"];;
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "failed","pegexec_failed"];;
 
 (* the first pass assumes the termination:
    replacing the CHEAT_TAC is all that is left *)

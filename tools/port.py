@@ -1850,7 +1850,9 @@ class Porter:
                       strip_ml(text), flags=re.M),
                                     self.bound))
     needs = sorted(set('needs "%s";;' % self.db.mlpath_of(d)
-                       for d in deps if d in self.db.thy_of_file))
+                       for d in deps if d in self.db.thy_of_file) |
+                   {'needs "%s";;' % f
+                    for f in self.db.l3_files(strip_ml(text))})
     # a comment that the Ancestors block of the source has after an
     # ancestor stands after the needs line of that one
     cmt = dict((('needs "%s";;' % self.db.mlpath_of(t)), cs)

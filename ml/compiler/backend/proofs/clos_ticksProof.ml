@@ -24,6 +24,15 @@ needs "semantics/semanticPrimitives.ml";;
 let _ = cake_theory "clos_ticksProof"
   ["backendProps"; "closLang"; "closProps"; "closSem"; "clos_ticks"];;
 
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
+
 (* HOL4 clos_ticksProofScript.sml:10-11: ML code, not ported *)
 
 (* HOL4 clos_ticksProofScript.sml:15: the overload remove_ticks, which the

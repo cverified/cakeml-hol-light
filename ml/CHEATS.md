@@ -527,13 +527,6 @@ Why they are assumed:
 | `lex_aux_alt_ind` | `` | the termination of the definition is assumed |
 | `lex_impl_all_ind` | `` | the termination of the definition is assumed |
 | `lex_impl_all_tokens_ind` | `` | the termination of the definition is assumed |
-| `x64_enc` | `compiler/compiler.ml` | declared (no value) |
-| `arm8_enc` | `compiler/compiler.ml` | declared (no value) |
-| `mips_enc` | `compiler/compiler.ml` | declared (no value) |
-| `riscv_enc` | `compiler/compiler.ml` | declared (no value) |
-| `arm7_enc` | `compiler/compiler.ml` | declared (no value) |
-| `arm8_valid_immediate` | `compiler/compiler.ml` | declared (no value) |
-| `arm7_valid_immediate` | `compiler/compiler.ml` | declared (no value) |
 | `copying_gc_gc_move_list_ind` | `` | the termination of the definition is assumed |
 | `copying_gc_gc_move_loop_ind` | `` | the termination of the definition is assumed |
 | `bignum_digits_ind` | `` | induction: NO_TAC |

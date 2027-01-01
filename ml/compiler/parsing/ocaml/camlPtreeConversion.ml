@@ -13,17 +13,8 @@ needs "basis/CommandLineProof.ml";;
 needs "basis/pure/mllist.ml";;
 needs "basis/pure/mlprettyprinter.ml";;
 needs "basis/pure/mlstring.ml";;
-needs "basis/pure/mlvector.ml";;
-needs "candle/standard/monadic/holKernel.ml";;
-needs "candle/standard/syntax/holBoolSyntax.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "characteristic/cfApp.ml";;
-needs "compiler/backend/closLang.ml";;
-needs "compiler/backend/clos_known.ml";;
-needs "compiler/backend/db_vars.ml";;
-needs "compiler/backend/jsonLang.ml";;
-needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
-needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/parsing/cmlPEG.ml";;
 needs "compiler/parsing/cmlParse.ml";;
 needs "compiler/parsing/lexer_impl.ml";;
@@ -36,7 +27,6 @@ needs "lib/peg.ml";;
 needs "lib/pegexec.ml";;
 needs "lib/precparser.ml";;
 needs "lib/sorting.ml";;
-needs "lib/term.ml";;
 needs "misc/misc.ml";;
 needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;
@@ -101,10 +91,10 @@ let mapM_cong = prove
          camlPtreeConversion_mapM g ys`,
   CHEAT_TAC);;
 
-let option_def = define_cases
+let camlPtreeConversion_option_def = define_cases
   `(camlPtreeConversion_option NONE = INL (unknown_loc,(implode "option"))) /\
    (camlPtreeConversion_option (SOME x) = INR x)`;;
-add_simp option_def;;
+add_simp camlPtreeConversion_option_def;;
 
 let fmap_def = define_cases
   `(camlPtreeConversion_fmap f (INR x) = INR (f x)) /\

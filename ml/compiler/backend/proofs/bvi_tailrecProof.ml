@@ -9,7 +9,6 @@
   Correctness proof for bvi_tailrec
 *)
 
-needs "basis/pure/mlvector.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/backend/backend_common.ml";;
@@ -29,6 +28,15 @@ let _ = cake_theory "bvi_tailrecProof"
   ["bviProps"; "bviSem"; "bvi_tailrec"];;
 
 let _ = do_list hide_constant ["all"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
 
 (* TODO
 

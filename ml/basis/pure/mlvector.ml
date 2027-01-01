@@ -2,7 +2,7 @@
 (*  mlvector: ported from HOL4's
     basis/pure/mlvectorScript.sml
     A definition theory, with 26 definitions and 29 theorems.
-    Needed by 13 files of the port.  *)
+    Needed by 9 files of the port.  *)
 (* ======================================================== *)
 
 (*

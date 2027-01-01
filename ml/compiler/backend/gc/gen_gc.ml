@@ -15,6 +15,8 @@ needs "lib/integer_word.ml";;
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "gen_gc"
   ["gc_shared"];;
+
+let _ = do_list hide_constant ["conf"];;
 (* HOL4 ancestors outside the port: words *)
 
 (* HOL4 gen_gcScript.sml:16: ML code, not ported *)
@@ -723,6 +725,10 @@ let gen_gc_a = prove
     roots_ok xs heap /\ heap_ok heap (gen_gc_conf_limit c) ==>
     (gc_state_a s1 = heap_length (gc_state_h1 s1))`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["conf"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

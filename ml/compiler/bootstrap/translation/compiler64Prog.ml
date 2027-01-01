@@ -29,6 +29,7 @@ needs "compiler/parsing/ocaml/caml_parser.ml";;
 needs "lib/peg.ml";;
 needs "lib/pegexec.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "semantics/semanticPrimitives.ml";;
@@ -298,8 +299,9 @@ let eval_res_INDUCT,eval_res_RECURSION = define_datatype
 
 (* HOL4 compiler64ProgScript.sml:498-502: ML code, not ported *)
 
-let report_exn_dec_def = new_definition
-  `report_exn_dec = exn_msg_dec`;;
+(* HOL4 compiler64ProgScript.sml:498-506: the declaration that prints the
+   exception of the REPL, which the source parses as CakeML *)
+cake_declare "report_exn_dec" `:dec list`;;
 
 (* HOL4 compiler64ProgScript.sml:508-509: ML code, not ported *)
 
@@ -307,8 +309,9 @@ let report_exn_dec_def = new_definition
 
 (* HOL4 compiler64ProgScript.sml:518-520: ML code, not ported *)
 
-let report_error_dec_def = new_definition
-  `report_error_dec = error_msg_dec`;;
+(* HOL4 compiler64ProgScript.sml:518-524: the declaration that prints the
+   error message of the REPL, which the source parses as CakeML *)
+cake_declare "report_error_dec" `:dec list`;;
 
 (* HOL4 compiler64ProgScript.sml:526-527: ML code, not ported *)
 
@@ -401,6 +404,9 @@ let compiler64Prog_dec_sides = prove
   CHEAT_TAC);;
 
 (* HOL4 compiler64ProgScript.sml:821-822: ML code, not ported *)
+
+(* the program that the ML code of the source has collected *)
+cake_declare "compiler64_prog" `:dec list`;;
 
 let semantics_compiler64_prog = prove
  (`~(has_repl_flag (TL cl)) /\ IS_SOME (stdin_content fs) /\ wfcl cl /\ wfFS fs

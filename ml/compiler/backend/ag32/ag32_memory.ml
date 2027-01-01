@@ -15,10 +15,10 @@
 needs "basis/Marshalling.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/lab_to_target.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "compiler/encoders/asm/asmSem.ml";;
-needs "compiler/inference/infer.ml";;
 needs "lib/alignment.ml";;
 needs "lib/bitstring.ml";;
 needs "lib/byte.ml";;
@@ -26,10 +26,11 @@ needs "misc/misc.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ag32_memory"
-  ["Marshalling"; "asmProps"; "asmSem"; "lab_to_target"; "mlstring"];;
+  ["Marshalling"; "ag32_target"; "asmProps"; "asmSem"; "lab_to_target";
+   "mlstring"];;
 
-let _ = do_list hide_constant ["cf"; "read"; "write"];;
-(* HOL4 ancestors outside the port: ag32 ag32_target *)
+let _ = do_list hide_constant ["cf"; "conf"; "read"; "write"];;
+(* HOL4 ancestors outside the port: ag32 *)
 
 (* TODO: move *)
 
@@ -2076,6 +2077,7 @@ let ag32_memory_init_memory_def = new_definition
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["cf";
+   "conf";
    "read";
    "write"];;
 

@@ -28,6 +28,12 @@ let _ = cake_theory "infer_cv"
   ["ast"; "basis_cv"; "infer"; "inferProps"; "misc"; "ml_monadBase";
    "namespace"; "source_cv"; "typeSystem"; "unify_cv"];;
 
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["subst","compute_eval_subst"];;
+
 (* HOL4 infer_cvScript.sml:11-16: ML code, not ported *)
 
 (* HOL4 infer_cvScript.sml:18-20: ML code, not ported *)

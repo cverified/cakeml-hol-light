@@ -2,8 +2,8 @@
 (*  jsonLang: ported from HOL4's
     compiler/backend/jsonLangScript.sml
     A definition theory, with 6 definitions, 1 datatype and no
-    theorems.  Needed by backend.ml, camlPtreeConversion.ml,
-    displayLang.ml, infer_t.ml, mlprettyprinter.ml and presLang.ml.  *)
+    theorems.  Needed by backend.ml, displayLang.ml,
+    mlprettyprinter.ml and presLang.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -16,7 +16,6 @@
 
 needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
-needs "lib/balanced_map.ml";;
 needs "misc/misc.ml";;
 
 (* the theory of this file, and the ones its statements read *)

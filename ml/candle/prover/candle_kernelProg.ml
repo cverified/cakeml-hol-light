@@ -19,8 +19,11 @@ needs "basis/TextIOProg.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/prover/compute/compute.ml";;
 needs "candle/prover/compute/compute_eval.ml";;
+needs "candle/prover/compute/compute_pmatch.ml";;
 needs "candle/prover/compute/compute_syntax.ml";;
 needs "candle/standard/ml_kernel/ml_hol_kernel_funsProg.ml";;
+needs "candle/standard/ml_kernel/print_thm.ml";;
+(* compute: *)
 needs "candle/standard/ml_kernel/runtime_check.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "semantics/ast.ml";;
@@ -31,10 +34,9 @@ needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "candle_kernelProg"
-  ["compute"; "compute_eval"; "compute_syntax"; "ml_hol_kernel_funsProg";
-   "ml_monad_translator"; "ml_prog"; "ml_translator"; "runtime_check"];;
-(* HOL4 ancestors outside the port: print_thm compute_pmatch *)
-(* compute: *)
+  ["compute"; "compute_eval"; "compute_pmatch"; "compute_syntax";
+   "ml_hol_kernel_funsProg"; "ml_monad_translator"; "ml_prog";
+   "ml_translator"; "print_thm"; "runtime_check"];;
 
 (* HOL4 candle_kernelProgScript.sml:13: ML code, not ported *)
 

@@ -18,7 +18,6 @@ needs "lib/NTproperties.ml";;
 needs "lib/grammar.ml";;
 needs "lib/location.ml";;
 needs "lib/peg.ml";;
-needs "lib/regexp_compiler.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/proofs/gramProps.ml";;
 needs "semantics/tokens.ml";;

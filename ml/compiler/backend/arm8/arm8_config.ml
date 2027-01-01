@@ -2,7 +2,7 @@
 (*  arm8_config: ported from HOL4's
     compiler/backend/arm8/arm8_configScript.sml
     A definition theory, with 2 definitions and 1 theorem.  Needed
-    by arm8BootstrapProof.ml, arm8_configProof.ml,
+    by arm8Bootstrap.ml, arm8BootstrapProof.ml, arm8_configProof.ml,
     backend_arm8_cv.ml and compiler.ml.  *)
 (* ======================================================== *)
 

@@ -60,6 +60,7 @@ needs "candle/standard/ml_kernel/ml_hol_kernel_funsProg.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
@@ -679,8 +680,9 @@ let char_cons_def = new_definition
 
 (* HOL4 repl_moduleProgScript.sml:196: ML code, not ported *)
 
-let repl_prog_def,repl_prog_ind = define_guess
-  `repl_prog = repl_prog`;;
+(* repl_prog: the declarations that the ML code of the source has collected;
+   the value is a program that the port leaves out *)
+cake_declare "repl_prog" `:dec list`;;
 
 (* repl_moduleProg_env_24, which the next block uses, is made by ML code of
    the source; its value is a program that the port leaves out *)

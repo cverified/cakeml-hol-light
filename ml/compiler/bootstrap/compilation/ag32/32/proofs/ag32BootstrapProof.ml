@@ -27,7 +27,10 @@ needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/bootstrap/compilation/ag32/32/ag32Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler32Prog.ml";;
+needs "compiler/bootstrap/translation/decProg.ml";;
+needs "compiler/bootstrap/translation/decodeProg.ml";;
 needs "compiler/compiler.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/sptree.ml";;
@@ -65,7 +68,7 @@ let compiler_instance_def = new_definition
   `ag32BootstrapProof_compiler_instance =
      mk_source_evalProof_compiler_instance (compile_inc_progs_for_eval
        ag32_config) BACKEND_CONFIG_v UNIV (LIST_v AST_DEC_v) decs_allowed
-       info`;;
+       ag32Bootstrap_info`;;
 
 (* [local] *)
 let compiler_instance_lemma = prove
@@ -73,7 +76,7 @@ let compiler_instance_lemma = prove
   ag32BootstrapProof_compiler_instance) (UNIV:backend_config->bool)
   (UNIV:semanticPrimitives_v->bool)
   /\ source_evalProof_compiler_instance_init_state
-   ag32BootstrapProof_compiler_instance = info
+   ag32BootstrapProof_compiler_instance = ag32Bootstrap_info
      /\ source_evalProof_compiler_instance_compiler_fun
    ag32BootstrapProof_compiler_instance =
      compile_inc_progs_for_eval ag32_config`,
@@ -84,8 +87,8 @@ let compiler_instance_lemma = prove
 (* HOL4 ag32BootstrapProofScript.sml:55-56: ML code, not ported *)
 
 let extcalls_ffi_names = prove
- (`extcalls (lab_to_target_config_ffi_names (backend_config_lab_conf info)) =
-  ffis`,
+ (`extcalls (lab_to_target_config_ffi_names (backend_config_lab_conf
+  ag32Bootstrap_info)) = ffis`,
   CHEAT_TAC);;
 
 (* HOL4 ag32BootstrapProofScript.sml:73-74: ML code, not ported *)
@@ -99,13 +102,13 @@ let extcalls_ffi_names = prove
 let target_state_rel_cake_start_asm_state = prove
  (`SUM (MAP strlen cl) + LENGTH cl <= cline_size /\
    LENGTH inp <= stdin_size /\
-   is_ag32_init_state (ag32_memory_init_memory code data (extcalls
-     (lab_to_target_config_ffi_names (backend_config_lab_conf info))) (cl,inp))
-     ms ==>
+   is_ag32_init_state (ag32_memory_init_memory ag32Bootstrap_code
+     ag32Bootstrap_data (extcalls (lab_to_target_config_ffi_names
+     (backend_config_lab_conf ag32Bootstrap_info))) (cl,inp)) ms ==>
    (?n. target_state_rel ag32_target
-          (init_asm_state code data (extcalls
-            (lab_to_target_config_ffi_names (backend_config_lab_conf info)))
-            (cl,inp))
+          (init_asm_state ag32Bootstrap_code ag32Bootstrap_data (extcalls
+            (lab_to_target_config_ffi_names (backend_config_lab_conf
+            ag32Bootstrap_info))) (cl,inp))
           (ITER n Next ms) /\
        (ag32_state_io_events (ITER n Next ms) = ag32_state_io_events ms) /\
        (!x. ~(x IN (ag32_startup_addresses)) ==>
@@ -122,16 +125,21 @@ let target_state_rel_cake_start_asm_state = prove
 let cake_installed = prove
  (`SUM (MAP strlen cl) + LENGTH cl <= cline_size /\
    LENGTH inp <= stdin_size /\
-   is_ag32_init_state (ag32_memory_init_memory code data
+   is_ag32_init_state (ag32_memory_init_memory ag32Bootstrap_code
+     ag32Bootstrap_data
                          (extcalls (lab_to_target_config_ffi_names
-                           (backend_config_lab_conf info))) (cl,inp)) ms0 ==>
-   installed code 0 data 0 (lab_to_target_config_ffi_names
-     (backend_config_lab_conf info))
+                           (backend_config_lab_conf ag32Bootstrap_info)))
+                           (cl,inp)) ms0 ==>
+   installed ag32Bootstrap_code 0 ag32Bootstrap_data 0
+     (lab_to_target_config_ffi_names (backend_config_lab_conf
+     ag32Bootstrap_info))
      (heap_regs (stack_to_lab_config_reg_names (backend_config_stack_conf
        ag32_backend_config)))
      ((ag32_machine_config (extcalls (lab_to_target_config_ffi_names
-       (backend_config_lab_conf info))) (LENGTH code) (LENGTH data)))
-       (lab_to_target_config_shmem_extra (backend_config_lab_conf info))
+       (backend_config_lab_conf ag32Bootstrap_info))) (LENGTH
+       ag32Bootstrap_code) (LENGTH ag32Bootstrap_data)))
+       (lab_to_target_config_shmem_extra (backend_config_lab_conf
+       ag32Bootstrap_info))
      (ITER (cake_startup_clock ms0 inp cl) Next ms0)`,
   CHEAT_TAC);;
 
@@ -233,22 +241,24 @@ let cake_extract_writes = prove
 let cake_ag32_next = prove
  (`SUM (MAP strlen cl) + LENGTH cl <= cline_size /\ wfcl cl /\
    LENGTH inp <= stdin_size /\
-   is_ag32_init_state (ag32_memory_init_memory code data (extcalls
-     (lab_to_target_config_ffi_names (backend_config_lab_conf info))) (cl,inp))
-     ms0 ==>
+   is_ag32_init_state (ag32_memory_init_memory ag32Bootstrap_code
+     ag32Bootstrap_data (extcalls (lab_to_target_config_ffi_names
+     (backend_config_lab_conf ag32Bootstrap_info))) (cl,inp)) ms0 ==>
    (?k1. !k. k1 <= k ==>
      (let ms = ITER k Next ms0 in
      let outs = MAP (get_ag32_io_event) (ag32_state_io_events ms) in
        (ag32_state_PC ms = machine_config_halt_pc ((ag32_machine_config
          (extcalls (lab_to_target_config_ffi_names (backend_config_lab_conf
-         info))) (LENGTH code) (LENGTH data)))) /\
+         ag32Bootstrap_info))) (LENGTH ag32Bootstrap_code) (LENGTH
+         ag32Bootstrap_data)))) /\
        (get_mem_word (ag32_state_MEM ms) (ag32_state_PC ms) = Encode
          (ag32_Jump (fAdd,(n2w 0),ag32_Imm (n2w 0)))) /\
        outs <<= MAP get_output_io_event (cake_io_events cl (stdin_fs inp))
          /\
        ((ag32_state_R ms (n2w (machine_config_ptr_reg ((ag32_machine_config
          (extcalls (lab_to_target_config_ffi_names (backend_config_lab_conf
-         info))) (LENGTH code) (LENGTH data))))) = (n2w 0)) ==>
+         ag32Bootstrap_info))) (LENGTH ag32Bootstrap_code) (LENGTH
+         ag32Bootstrap_data))))) = (n2w 0)) ==>
         (outs = MAP get_output_io_event (cake_io_events cl (stdin_fs
           inp))))))`,
   CHEAT_TAC);;

@@ -26,8 +26,16 @@ let _ = cake_theory "stack_namesProof"
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code_buffer","code_buffer";
-   "memory","memory"];;
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "code_buffer","code_buffer";
+   "memory","memory";
+   "oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle";
+   "oracle","x64Bootstrap_oracle";
+   "oracle","x64_32Bootstrap_oracle"];;
 
 (* HOL4 stack_namesProofScript.sml:10-11: an overload that the source brings
    to the front: prog_comp, written out as stack_names_prog_comp *)

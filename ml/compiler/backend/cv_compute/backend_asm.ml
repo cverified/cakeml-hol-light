@@ -10,7 +10,6 @@
   where asm_conf is lifted out. Used for in-logic evaluation by cv_translator.
 *)
 
-needs "basis/RuntimeProg.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/backend_passes.ml";;
@@ -19,7 +18,6 @@ needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/lab_filter.ml";;
 needs "compiler/backend/lab_to_target.ml";;
-needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/serialiser/backend_enc_dec.ml";;
 needs "compiler/backend/stack_alloc.ml";;
 needs "compiler/backend/stack_names.ml";;
@@ -53,7 +51,9 @@ let _ = cake_theory "backend_asm"
 let _ = hide_overloads
   ["encode","clFFI_encode";
    "encode","fsFFI_encode";
-   "encode","runtimeFFI_encode"];;
+   "encode","runtimeFFI_encode";
+   "oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle"];;
 
 
 (*----------------------------------------------------------------*

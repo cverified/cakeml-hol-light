@@ -20,7 +20,16 @@ needs "semantics/semanticPrimitives.ml";;
 let _ = cake_theory "semanticPrimitivesProps"
   ["ast"; "ffi"; "namespace"; "namespaceProps"; "semanticPrimitives"];;
 
-let _ = do_list hide_constant ["id"];;
+let _ = do_list hide_constant ["conf"; "id"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle";
+   "oracle","x64Bootstrap_oracle";
+   "oracle","x64_32Bootstrap_oracle"];;
 
 
 let with_same_v = prove
@@ -887,7 +896,8 @@ let do_arith_check_type = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["id"];;
+  ["conf";
+   "id"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

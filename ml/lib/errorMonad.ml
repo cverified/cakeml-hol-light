@@ -2,7 +2,8 @@
 (*  errorMonad: ported from HOL4's
     src/monad/more_monads/errorMonadScript.sml
     A HOL4 library theory, of which the port has the definitions
-    that CakeML needs.  Needed by 18 files of the port.  *)
+    that CakeML needs.  Needed by compiler.ml, errorLogMonad.ml and
+    panStatic.ml.  *)
 (* ======================================================== *)
 
 (* this file needs nothing of the port *)

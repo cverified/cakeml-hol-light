@@ -19,6 +19,8 @@ needs "semantics/semanticPrimitives.ml";;
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "cfHeapsBase"
   ["cfFFIType"; "semanticPrimitives"];;
+
+let _ = do_list hide_constant ["conf"];;
 (* HOL4 ancestors outside the port: integer alist llist *)
 
 (*------------------------------------------------------------------*)
@@ -824,6 +826,10 @@ let SEP_IMPPOSTv_inv_POSTv_left = prove
 let SEP_IMPPOSTe_inv_POSTe_left = prove
  (`!Qe Q. SEP_IMPPOSTe_inv (POSTe Qe) Q`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["conf"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

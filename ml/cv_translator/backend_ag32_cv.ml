@@ -14,6 +14,7 @@ needs "compiler/backend/ag32/export_ag32.ml";;
 needs "compiler/backend/cv_compute/backend_ag32.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/wordLang.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "cv_translator/backend_32_cv.ml";;
 needs "cv_translator/backend_cv.ml";;
 needs "cv_translator/to_data_cv.ml";;
@@ -24,9 +25,9 @@ needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "backend_ag32_cv"
-  ["ag32_config"; "backend_32_cv"; "backend_ag32"; "backend_cv";
-   "export_ag32"; "to_data_cv"];;
-(* HOL4 ancestors outside the port: ag32 ag32_target *)
+  ["ag32_config"; "ag32_target"; "backend_32_cv"; "backend_ag32";
+   "backend_cv"; "export_ag32"; "to_data_cv"];;
+(* HOL4 ancestors outside the port: ag32 *)
 
 (*---------------------------------------------------------------------------*
   Translation of instruction encoder

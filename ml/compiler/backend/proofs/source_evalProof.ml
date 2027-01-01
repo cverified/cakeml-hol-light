@@ -11,8 +11,6 @@
 *)
 
 needs "characteristic/cfFFIType.ml";;
-needs "compiler/backend/flat_to_clos.ml";;
-needs "lib/peg.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
@@ -70,7 +68,11 @@ let _ = hide_overloads
    "compile","word_to_stack_compile";
    "compile","word_to_word_compile";
    "init_state","infer_init_state";
-   "init_state","ml_prog_init_state"];;
+   "init_state","ml_prog_init_state";
+   "oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle";
+   "oracle","x64Bootstrap_oracle";
+   "oracle","x64_32Bootstrap_oracle"];;
 (* HOL4 ancestors outside the port: string *)
 
 (* The things the translator is expected to produce from the

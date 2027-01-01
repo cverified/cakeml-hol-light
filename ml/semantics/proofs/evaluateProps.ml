@@ -24,7 +24,16 @@ let _ = cake_theory "evaluateProps"
   ["ast"; "evaluate"; "namespace"; "namespaceProps"; "semanticPrimitives";
    "semanticPrimitivesProps"];;
 
-let _ = do_list hide_constant ["exps"];;
+let _ = do_list hide_constant ["conf"; "exps"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle";
+   "oracle","x64Bootstrap_oracle";
+   "oracle","x64_32Bootstrap_oracle"];;
 
 let call_FFI_LENGTH = prove
  (`(call_FFI st index conf x = FFI_return new_st new_bytes) ==>
@@ -991,7 +1000,8 @@ let evaluate_Apps = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["exps"];;
+  ["conf";
+   "exps"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

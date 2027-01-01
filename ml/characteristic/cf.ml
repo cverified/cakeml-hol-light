@@ -2,7 +2,7 @@
 (*  cf: ported from HOL4's
     characteristic/cfScript.sml
     A definition theory, with 87 definitions and 83 theorems.
-    Needed by 8 files of the port.  *)
+    Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -34,7 +34,7 @@ let _ = cake_theory "cf"
   ["cfApp"; "cfHeaps"; "cfHeapsBase"; "cfNormalise"; "cfStore"; "evaluate";
    "ffi"; "fpSem"; "ml_translator"; "semanticPrimitives"];;
 
-let _ = do_list hide_constant ["fv"];;
+let _ = do_list hide_constant ["conf"; "fv"];;
 
 (*------------------------------------------------------------------*)
 (* Characteristic formula for not-implemented or impossible cases *)
@@ -1994,7 +1994,8 @@ let app_rec_of_cf = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["fv"];;
+  ["conf";
+   "fv"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

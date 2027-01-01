@@ -33,13 +33,17 @@ let _ = cake_theory "word_allocProof"
    "reg_alloc"; "reg_allocProof"; "wordConvs"; "wordLang"; "wordProps";
    "wordSem"; "word_alloc"];;
 
-let _ = do_list hide_constant ["C"; "not"; "sloc"; "unit"; "val"];;
+let _ = do_list hide_constant ["C"; "conf"; "not"; "sloc"; "unit"; "val"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code_buffer","code_buffer";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "code_buffer","code_buffer";
    "compile","backend_compile";
    "compile","bvi_let_compile";
    "compile","bvi_to_data_compile";
@@ -2868,6 +2872,7 @@ let word_alloc_full_inst_ok_less = prove
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["C";
+   "conf";
    "mem";
    "not";
    "sloc";

@@ -11,7 +11,6 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "compiler/backend/backend_common.ml";;
 needs "lib/comparison.ml";;
 needs "lib/ternaryComparisons.ml";;
 needs "misc/misc.ml";;

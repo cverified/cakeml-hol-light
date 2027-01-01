@@ -2,8 +2,7 @@
 (*  ag32_config: ported from HOL4's
     compiler/backend/ag32/ag32_configScript.sml
     A definition theory, with 2 definitions and 1 theorem.  Needed
-    by ag32BootstrapProof.ml, ag32_basis_ffiProof.ml,
-    ag32_configProof.ml, backend_ag32_cv.ml and compiler.ml.  *)
+    by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -15,12 +14,12 @@ needs "compiler/backend/bvl_to_bvi.ml";;
 needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/presLang.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "lib/sptree.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ag32_config"
-  ["asmProps"; "asmSem"; "backend"];;
-(* HOL4 ancestors outside the port: ag32_target *)
+  ["ag32_target"; "backend"];;
 
 let ag32_names_def = new_definition
   `ag32_names = (LN:num spt)`;;

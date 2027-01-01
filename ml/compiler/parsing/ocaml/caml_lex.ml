@@ -12,12 +12,9 @@
 
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
-needs "compiler/encoders/asm/asmSem.ml";;
 needs "compiler/parsing/lexer_impl.ml";;
 needs "lib/ASCIInumbers.ml";;
-needs "lib/errorMonad.ml";;
 needs "lib/location.ml";;
-needs "lib/pegexec.ml";;
 needs "misc/misc.ml";;
 needs "semantics/lexer_fun.ml";;
 
@@ -645,9 +642,9 @@ let caml_lex_next_sym_def,caml_lex_next_sym_ind = define_guess
 
 (* [local] *)
 let take_while_lemma = prove
- (`!acc p xs ys zs. ~(xs = "") /\
+ (`!acc p xs ys (zs:(char)list). ~(xs = "") /\
      p (HD xs) /\
-     take_while_aux acc p xs = (ys,zs) ==>
+     take_while_aux (acc:char list) p xs = (ys,zs) ==>
        0 < LENGTH ys`,
   CHEAT_TAC);;
 

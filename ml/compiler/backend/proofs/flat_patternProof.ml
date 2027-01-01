@@ -21,7 +21,6 @@ needs "compiler/backend/semantics/flatProps.ml";;
 needs "compiler/backend/semantics/flatSem.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/sptree.ml";;
-needs "lib/state_transformer.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;

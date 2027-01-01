@@ -33,6 +33,16 @@ let cv_right_depth_def,cv_right_depth_ind = define_guess
   `(cv_right_depth (cv_Num _) = (0:num)) /\
    (cv_right_depth (cv_Pair x y) = ((cv_right_depth y + 1):num))`;;
 
+let from_sptree_sptree_spt_def,from_sptree_sptree_spt_ind = define_guess
+  `(from_sptree_sptree_spt (f0:'a->cv) LN = cv_Num 0) /\
+   (from_sptree_sptree_spt f0 (LS v01) = cv_Pair (cv_Num 1) (f0 v01)) /\
+   (from_sptree_sptree_spt f0 (BN v0 v11) =
+      cv_Pair (cv_Num 2) (cv_Pair (from_sptree_sptree_spt f0 v0)
+        (from_sptree_sptree_spt f0 v11))) /\
+   (from_sptree_sptree_spt f0 (BS v0 v1 v2) =
+      cv_Pair (cv_Num 3) (cv_Pair (from_sptree_sptree_spt f0 v0)
+        (cv_Pair (f0 v1) (from_sptree_sptree_spt f0 v2))))`;;
+
 let from_fmap_def = new_definition
   `from_fmap (f:'a->cv) (m:(num,'a)fmap) =
      from_sptree_sptree_spt f (fromAList (fmap_to_alist m))`;;
@@ -131,3 +141,10 @@ let cv_insert_def = new_specification ["cv_insert"] (prove
    2) (cv_Pair (cv_Num 0) (cv_insert' (cv_div (cv_sub cv_k (cv_Num 1)) (cv_Num
    2)) cv_a (cv_Num 0))))) (cv_Pair (cv_Num 1) cv_a))`,
   CHEAT_TAC));;
+
+(* what the translator proves of every function (cv_repScript.sml) *)
+
+let cv_rep_def = new_definition
+  `cv_rep pre_cond (cv_tm:cv) (from_fun:'a->cv) hol_tm <=>
+     pre_cond ==>
+     from_fun hol_tm = cv_tm`;;

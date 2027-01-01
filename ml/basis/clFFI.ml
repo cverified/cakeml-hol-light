@@ -17,6 +17,8 @@ needs "characteristic/cfHeapsBase.ml";;
 let _ = cake_theory "clFFI"
   ["cfHeapsBase"; "mlstring"];;
 
+let _ = do_list hide_constant ["conf"];;
+
 (* a valid argument has a length that fits 16 bits and no null bytes *)
 
 let validArg_def = new_definition
@@ -95,6 +97,10 @@ let cl_ffi_part_def = new_definition
      [((implode "get_arg_count"),ffi_get_arg_count);
       ((implode "get_arg_length"),ffi_get_arg_length);
       ((implode "get_arg"),ffi_get_arg)])`;;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["conf"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

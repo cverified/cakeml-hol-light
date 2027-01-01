@@ -2,7 +2,7 @@
 (*  bvi_tailrec: ported from HOL4's
     compiler/backend/bvi_tailrecScript.sml
     A definition theory, with 39 definitions, 2 datatypes and 35
-    theorems.  Needed by 7 files of the port.  *)
+    theorems.  Needed by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*

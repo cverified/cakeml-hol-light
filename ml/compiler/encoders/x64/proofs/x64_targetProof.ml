@@ -406,6 +406,12 @@ let word_extract_6 = prove
    (((5 >< 0) (w:word64)):word6) = (w2w w)`,
   CHEAT_TAC);;
 
+(* HOL4 x64_targetScript.sml:256-267: the target, a record with the
+   functions of the machine model of x64, which is outside the port *)
+new_type ("x64_state",0);;
+new_type ("x64_proj",0);;
+cake_declare "x64_target" `:(64,x64_state,x64_proj)target`;;
+
 let x64_encoder_correct = prove
  (`encoder_correct x64_target`,
   CHEAT_TAC);;

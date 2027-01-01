@@ -25,7 +25,7 @@ needs "semantics/ffi/ffi.ml";;
 let _ = cake_theory "ag32_ffi_codeProof"
   ["ag32_memory"; "ag32_prog"; "ag32_targetProof"];;
 
-let _ = do_list hide_constant ["cf"; "not"];;
+let _ = do_list hide_constant ["cf"; "conf"; "not"];;
 
 (* TODO: move *)
 
@@ -677,6 +677,7 @@ let mk_jump_ag32_code_thm = prove
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["cf";
+   "conf";
    "not"];;
 
 (* and the interface *)

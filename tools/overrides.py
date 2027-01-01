@@ -268,6 +268,10 @@ OVERLOAD_TEXT = {
   ('candle_prover_semantics', 'basis_env'): 'basisProg_env_9',
   ('candle_prover_semantics', 'basis_state'): 'basisProg_st_0',
 }
+# the condition codes of ARMv7, which List.app temp_overload_on makes
+OVERLOAD_TEXT.update({('arm7_target', c): '(%dw:word4)' % i
+  for i, c in enumerate('EQ NE CS CC MI PL VS VC HI LS GE LT GT LE AL'
+                        .split())})
 
 # UPDATERS: the field updates that HOL4 declares with ML code
 # (add_record_fupdate)
@@ -996,6 +1000,8 @@ ALSO_NEEDED = set([
 # hand written constants of ml/lib, so sptree's needs a name of
 # its own
 RENAME = {
+  # (ag32_enc is ag32_target's encoder)
+  ('ag32', 'enc'): 'ag32__enc',
   # the C of combinTheory, which relationTheory hides from HOL4's
   # parser: a statement that means the combinator writes combin$C
   # and one that writes a bare C means a variable of its own, so
@@ -1266,8 +1272,7 @@ EXTRA_RECORDS = {
 }
 
 EXTRA_DEFS = [
-  ('x64_target', 'x64_target'), ('arm8_target', 'arm8_target'),
-  ('cv_std', 'cv_rep'), ('backend_arm8_cv', 'e_sf'),
+  ('cv_std', 'cv_rep'),
   ('decProg', 'AST_DEC_TYPE'), ('decProg', 'AST_DEC_v'),
   ('decodeProg', 'BACKEND_CONFIG_TYPE'),
   ('decodeProg', 'BACKEND_CONFIG_v'),
@@ -1288,6 +1293,9 @@ EXTRA_DEFS = [
   # declares them, as the port declares the six encoders
   ('ag32', 'Encode'), ('ag32', 'Decode'),
   ('ag32', 'Run'), ('ag32', 'Next'),
+  ('ag32', 'funcT2num'), ('ag32', 'num2funcT'),
+  ('ag32', 'shiftT2num'), ('ag32', 'num2shiftT'),
+  ('ag32', 'ri2bits'), ('ag32', 'enc'), ('ag32', 'encShift'),
 ] + [('ag32', "dfn'" + c) for c in
      ['Accelerator', 'In', 'Interrupt', 'Jump', 'JumpIfNotZero',
       'JumpIfZero', 'LoadConstant', 'LoadMEM', 'LoadMEMByte',
@@ -3873,27 +3881,6 @@ TYPE_TEXT = {
 # are put just after the needs of the file
 # EXTRA_BEFORE: text that the port writes before a definition
 EXTRA_BEFORE = {
-  ('backend_arm8_cv', 'e_sf_word32_F'): '''
-(* e_sf is a function of the machine model of ARMv8, which is outside the
-   port *)
-cake_declare "e_sf" `:(N)word->(1)word`;;
-''',
-  # the targets of the two machine models that are outside the port: the
-  # state of the machine is a type that nothing is known of
-  ('x64_targetProof', 'x64_encoder_correct'): '''
-(* HOL4 x64_targetScript.sml:256-267: the target, a record with the
-   functions of the machine model of x64, which is outside the port *)
-new_type ("x64_state",0);;
-new_type ("x64_proj",0);;
-cake_declare "x64_target" `:(64,x64_state,x64_proj)target`;;
-''',
-  ('arm8_targetProof', 'arm8_encoder_correct'): '''
-(* HOL4 arm8_targetScript.sml:349-360: the target, a record with the
-   functions of the machine model of ARMv8, which is outside the port *)
-new_type ("arm8_state",0);;
-new_type ("arm8_proj",0);;
-cake_declare "arm8_target" `:(64,arm8_state,arm8_proj)target`;;
-''',
   # the values of the types of the compiler, as the translator makes them
   ('decProg', 'IsTypeRep_AST_DEC_v'): '''
 cake_declare "AST_DEC_TYPE" `:ast_dec->semanticPrimitives_v->bool`;;
@@ -4250,168 +4237,6 @@ cake_declare "cunify_code"
   `:(infer_t spt)#kcunifkont ->
     ((infer_t spt)#kcunifkont) + (infer_t spt)option`;;
 """,
-  # the asm configuration of a target: the one field of it that
-  # is not data is the encoder, which needs a machine model of
-  # HOL4 (x64_step and the five others), and those are not part
-  # of the CakeML sources, so these encoder theories are outside
-  # the port (tools/excluded.txt).  The port declares the five
-  # constants with the type that the command line of the
-  # compiler uses them at and says nothing about their value.
-  # (The configuration of the backend, `<target>_backend_config`,
-  # is data, and is a definition of the port, in the file of the
-  # target that HOL4 has it in.)
-  ('compiler', 'parse_target_64_def'): r'''
-(* HOL4 x64_targetScript.sml:226-248, arm8_targetScript.sml:298-341,
-   mips_targetScript.sml:118-337, riscv_targetScript.sml:88-303 and
-   arm7_targetScript.sml:263-293: the asm configuration of the
-   targets but for ag32, which has a file of its own.  Every field
-   of one of them is data, except the encoder -- and the valid_imm of arm8 and
-   of arm7, which needs the model as well (arm8's is data but for
-   the EncodeBitMask of it, arm7's is IS_SOME o EncodeARMImmediate).
-   Those get an implicit definition, which says nothing about their
-   value; the configurations themselves are definitions of the port.
-   The fields of an asm_config, in the order in which the port
-   declares them (compiler/encoders/asm/asm.ml), are ISA, encode,
-   big_endian, code_alignment, link_reg, avoid_regs, reg_count,
-   fp_reg_count, two_reg_arith, valid_imm, addr_offset, hw_offset,
-   byte_offset, jump_offset, cjump_offset and loc_offset; the
-   comments below name the ones of every line.  Where the source
-   antiquotes a word that its ML computes, the port writes the
-   expression that the ML evaluates, as it does everywhere else *)
-
-cake_declare "x64_enc" `:(64)asm->word8 list`;;
-cake_declare "arm8_enc" `:(64)asm->word8 list`;;
-cake_declare "mips_enc" `:(64)asm->word8 list`;;
-cake_declare "riscv_enc" `:(64)asm->word8 list`;;
-cake_declare "arm7_enc" `:(32)asm->word8 list`;;
-cake_declare "arm8_valid_immediate" `:binop+cmp->(64)word->bool`;;
-cake_declare "arm7_valid_immediate" `:(32)word->bool`;;
-
-let x64_config_def = new_definition
-  `x64_config =
-     mk_asm_config
-       // ISA encode big_endian code_alignment link_reg avoid_regs
-       x86_64 x64_enc F 0 NONE [4; 5]
-       // reg_count fp_reg_count two_reg_arith
-       16 8 T
-       // valid_imm
-       (\b i. sw2sw (INT_MINw:(32)word) <= i /\
-              i <= sw2sw (INT_MAXw:(32)word))
-       // addr_offset hw_offset byte_offset
-       (sw2sw (INT_MINw:(32)word),sw2sw (INT_MAXw:(32)word))
-       (sw2sw (INT_MINw:(32)word),sw2sw (INT_MAXw:(32)word))
-       (sw2sw (INT_MINw:(32)word),sw2sw (INT_MAXw:(32)word))
-       // jump_offset cjump_offset loc_offset
-       (sw2sw (INT_MINw:(32)word) + n2w 13,
-        sw2sw (INT_MAXw:(32)word) + n2w 5)
-       (sw2sw (INT_MINw:(32)word) + n2w 13,
-        sw2sw (INT_MAXw:(32)word) + n2w 5)
-       (sw2sw (INT_MINw:(32)word) + n2w 7,
-        sw2sw (INT_MAXw:(32)word) + n2w 7)`;;
-
-let arm8_config_def = new_definition
-  `arm8_config =
-     mk_asm_config
-       // ISA encode big_endian code_alignment link_reg
-       ARMv8 arm8_enc F 2 (SOME 30)
-       // avoid_regs: register x18 is reserved on some platforms,
-       // e.g., Apple platforms
-       [18; 26; 31]
-       // reg_count fp_reg_count two_reg_arith valid_imm
-       32 0 F arm8_valid_immediate
-       // addr_offset hw_offset, each (-off_max12 + off_min9,
-       // off_max12 + off_max9)
-       (--(w2w (UINT_MAXw:(12)word)) + sw2sw (INT_MINw:(9)word),
-        w2w (UINT_MAXw:(12)word) + sw2sw (INT_MAXw:(9)word))
-       (--(w2w (UINT_MAXw:(12)word)) + sw2sw (INT_MINw:(9)word),
-        w2w (UINT_MAXw:(12)word) + sw2sw (INT_MAXw:(9)word))
-       // byte_offset
-       (sw2sw (INT_MINw:(9)word),w2w (UINT_MAXw:(12)word))
-       // jump_offset cjump_offset loc_offset
-       (sw2sw (INT_MINw:(28)word),sw2sw (INT_MAXw:(28)word))
-       (sw2sw (INT_MINw:(21)word) + n2w 4,
-        sw2sw (INT_MAXw:(21)word) + n2w 4)
-       (sw2sw (INT_MINw:(32)word),sw2sw (INT_MAXw:(32)word))`;;
-
-let mips_config_def = new_definition
-  `mips_config =
-     mk_asm_config
-       // ISA encode big_endian code_alignment link_reg avoid_regs
-       MIPS mips_enc T 2 (SOME 31) [0; 1; 25; 26; 27; 28; 29; 30]
-       // reg_count fp_reg_count two_reg_arith
-       32
-       // 32
-       0 F
-       // valid_imm
-       (\b i. if b IN {INL asm_And,INL asm_Or,INL asm_Xor,
-                       INR asm_Test,INR asm_NotTest}
-              then n2w 0 <= i /\ i <= w2w (UINT_MAXw:(16)word)
-              else (if b = INL asm_Sub then sw2sw (INT_MINw:(16)word) < i
-                    else sw2sw (INT_MINw:(16)word) <= i) /\
-                   i <= sw2sw (INT_MAXw:(16)word))
-       // addr_offset hw_offset byte_offset
-       (sw2sw (INT_MINw:(16)word),sw2sw (INT_MAXw:(16)word))
-       (sw2sw (INT_MINw:(16)word),sw2sw (INT_MAXw:(16)word))
-       (sw2sw (INT_MINw:(16)word),sw2sw (INT_MAXw:(16)word))
-       // jump_offset cjump_offset loc_offset
-       (sw2sw (INT_MINw:(32)word) + n2w 12,
-        sw2sw (INT_MAXw:(32)word) + n2w 8)
-       (sw2sw (INT_MINw:(18)word) + n2w 8,
-        sw2sw (INT_MAXw:(18)word) + n2w 4)
-       (sw2sw (INT_MINw:(32)word) + n2w 12,
-        sw2sw (INT_MAXw:(32)word) + n2w 8)`;;
-
-let riscv_config_def = new_definition
-  `riscv_config =
-     mk_asm_config
-       // ISA encode big_endian code_alignment link_reg
-       RISC_V riscv_enc F 2 (SOME 1)
-       // avoid_regs: calling conventions:
-       // https://riscv.org/specifications/, p109
-       // 0 - hardwired zero
-       // 2 - stack pointer
-       // 3 - global pointer
-       // 4 - thread pointer
-       // 31 - used by encoder above
-       [0; 2; 3; 4; 31]
-       // reg_count fp_reg_count two_reg_arith
-       32 0 F
-       // valid_imm
-       (\b i. (if b = INL asm_Sub then sw2sw (INT_MINw:(12)word) < i
-               else sw2sw (INT_MINw:(12)word) <= i) /\
-              i <= sw2sw (INT_MAXw:(12)word))
-       // addr_offset hw_offset byte_offset
-       (sw2sw (INT_MINw:(12)word),sw2sw (INT_MAXw:(12)word))
-       (sw2sw (INT_MINw:(12)word),sw2sw (INT_MAXw:(12)word))
-       (sw2sw (INT_MINw:(12)word),sw2sw (INT_MAXw:(12)word))
-       // jump_offset cjump_offset loc_offset
-       (sw2sw (INT_MINw:(32)word),n2w 2147481599)
-       (sw2sw (INT_MINw:(21)word) + n2w 8,
-        sw2sw (INT_MAXw:(21)word) + n2w 4)
-       (sw2sw (INT_MINw:(32)word),n2w 2147481599)`;;
-
-let arm7_config_def = new_definition
-  `arm7_config =
-     mk_asm_config
-       // ISA encode big_endian code_alignment link_reg avoid_regs
-       ARMv7 arm7_enc F 2 (SOME 14) [13; 15]
-       // reg_count fp_reg_count two_reg_arith
-       16 32 F
-       // valid_imm
-       (\c i. arm7_valid_immediate i)
-       // addr_offset
-       (--(w2w (UINT_MAXw:(12)word)),w2w (UINT_MAXw:(12)word))
-       // hw_offset
-       (--(w2w (UINT_MAXw:(8)word)),w2w (UINT_MAXw:(8)word))
-       // byte_offset
-       (--(w2w (UINT_MAXw:(12)word)),w2w (UINT_MAXw:(12)word))
-       // jump_offset cjump_offset loc_offset
-       (sw2sw (INT_MINw:(26)word) + n2w 8,
-        sw2sw (INT_MAXw:(26)word) + n2w 8)
-       (sw2sw (INT_MINw:(26)word) + n2w 12,
-        sw2sw (INT_MAXw:(26)word) + n2w 12)
-       (INT_MINw,INT_MAXw)`;;
-''',
   # the termination of every evaluate: HOL4 proves it with
   ('wordSem', 'evaluate_def'): r'''
 let wordSem_fix_clock_IMP =

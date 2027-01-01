@@ -2,8 +2,8 @@
 (*  compute: ported from HOL4's
     candle/prover/compute/computeScript.sml
     A definition theory, with 11 definitions and 1 theorem.  Needed
-    by candle_kernelProg.ml, candle_kernel_vals.ml and
-    computeProof.ml.  *)
+    by candle_kernelProg.ml, candle_kernel_vals.ml, computeProof.ml
+    and compute_pmatch.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -18,9 +18,7 @@ needs "candle/standard/monadic/holKernel.ml";;
 needs "candle/standard/monadic/holKernelProof.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
-needs "compiler/backend/clos_call.ml";;
 needs "lib/balanced_map.ml";;
-needs "lib/peg.ml";;
 needs "lib/term.ml";;
 needs "semantics/typeSystem.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;

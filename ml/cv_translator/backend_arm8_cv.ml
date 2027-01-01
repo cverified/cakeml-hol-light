@@ -63,6 +63,10 @@ let e_load_store_pre = prove
 (* HOL4 backend_arm8_cvScript.sml:32-35: ML code, not ported *)
 
 (* HOL4 backend_arm8_cvScript.sml:37-39: HOL4 computes this statement *)
+(* e_sf is a function of the machine model of ARMv8, which is outside the
+   port *)
+cake_declare "e_sf" `:(N)word->(1)word`;;
+
 (* [cv_inline,local] *)
 let e_sf_word32_F = prove
  (`!(sf:32 word). e_sf sf = n2w 0`,

@@ -138,6 +138,10 @@ class Db:
     # the ancestors of a theory whose names its parser does not
     # have (an Ancestors[ignore_grammar] block)
     self.nogram = d.get('nogram', {})
+    # the machine models that L3 generated, and the theory of the step
+    # functions of each (tools/l3model.py)
+    self.l3 = json.load(open(T + 'l3.json'))
+    for t, m in self.l3.items(): self.deps[t] = m['ancestors']
     self.defs = collections.defaultdict(list)   # name -> [(thy,kind)]
     self.datatypes = {}        # (thy,ty) -> ([cons],[fields])
     self.recs = {}             # (thy,ty) -> [fields]
@@ -451,12 +455,41 @@ class Db:
       # (a field is no constant of its own name: has_version_flag's
       # MEM is the one of lists and not the memory of ag32)
 
+    # an overload that only the ML code of a source makes is local
+    for k, txt in overrides.OVERLOAD_TEXT.items():
+      self.overloads.setdefault(k, (txt, True))
+    for thy, m in self.l3.items():
+      for ty, cons in m['datatypes'].items():
+        self.datatypes[(thy, ty)] = ([c for c, _ in cons], [])
+        self.defs[ty].append((thy, 'type'))
+        for c, argtys in cons:
+          self.defs[c].append((thy, 'con'))
+          for j, t in enumerate(argtys):
+            self.con_argty.setdefault((c, j), set()).add(t)
+            self.con_argty_thy[(thy, c, j)] = t
+      for ty, flds in m['records'].items():
+        self.datatypes[(thy, ty)] = ([], [f for f, _ in flds])
+        self.defs[ty].append((thy, 'type'))
+        self.recs[(thy, ty)] = [f for f, _ in flds]
+        self.rectys[(thy, ty)] = dict(flds)
+      for nm in m['functions']: self.defs[nm].append((thy, 'def'))
+
   # ---------------------------------------------------------------
+
+  def l3_files(self, text):
+    """the files of the machine models that a text needs"""
+    used = set(re.findall(r"[A-Za-z_][\w']*", text))
+    return {m['file'] for m in self.l3.values()
+            if used & set(m['names'].values()) or
+               any(w.startswith(m['names'][r] + '_')
+                   for r in m['records'] for w in used)}
 
   def mapping(self):
     """compute the HOL4 -> HOL Light name mapping"""
+    # (a name of a machine model always has the model in front of it,
+    # and says nothing about the names of the other theories)
     multi = {nm for nm, v in self.defs.items()
-             if len({t for t, _ in v}) > 1}
+             if len({t for t, _ in v if t not in self.l3}) > 1}
     # the name that the port overloads the accessors of a record
     # field with is an overloaded name, so a constant of that name
     # is renamed
@@ -464,13 +497,17 @@ class Db:
     self.rename = {}          # (thy,name) -> new name
     # which datatypes have to be renamed as a whole
     bad_types = set()
+    for thy, m in self.l3.items():
+      for nm, new in m['names'].items(): self.rename[(thy, nm)] = new
     for (thy, ty), (cons, flds) in self.datatypes.items():
+      if thy in self.l3: continue
       # the nonterminals of CakeML's grammar keep the names that
       # tools/grammardef.py gives them
       if (thy, ty) == ('gram', 'MMLnonT'): continue
       if any(c in multi or c in self.hl for c in cons):
         bad_types.add((thy, ty))
     for (thy, ty), (cons, flds) in self.datatypes.items():
+      if thy in self.l3: continue
       if ty in multi or ty in self.hl:
         self.rename[(thy, ty)] = prefix(thy, ty)
       if (thy, ty) in bad_types:
@@ -478,7 +515,7 @@ class Db:
           self.rename[(thy, c)] = prefix(thy, c)
     for nm, v in self.defs.items():
       for thy, kind in v:
-        if (thy, nm) in self.rename: continue
+        if thy in self.l3 or (thy, nm) in self.rename: continue
         if kind in ('con', 'type'): continue
         # a name that the library layer provides keeps its name,
         # but only in the theory the layer provides it for:
@@ -513,7 +550,7 @@ class Db:
     taken = {True: {}, False: {}}
     for key in sorted(self.rename):
       ty = istype(*key)
-      if key in overrides.RENAME:
+      if key in overrides.RENAME or key[0] in self.l3:
         taken[ty][self.rename[key]] = key
         continue
       new = self.rename[key]
@@ -827,6 +864,7 @@ class Db:
     tykinds = ('type', 'tyabbrev')
     out = set()
     for (thy, nm), new in self.rename.items():
+      if thy in self.l3: continue
       kinds = [k for t, k in self.defs.get(nm, []) if t == thy]
       if kinds and all(k in tykinds for k in kinds): continue
       # a name of the hand written library layer that stands for
@@ -1011,9 +1049,21 @@ class Db:
       # constant of the theory is reached by its own name
       # (llist's fromList is the one that a bare fromList means,
       # sptree's is sptree_fromList)
-      if (t in anc or t == thy) and nm not in self.provided:
+      if (t in anc or t == thy) and nm not in self.provided and \
+         t not in self.l3:
         out[nm] = new
       out[(t, nm)] = new
+    # a bare name is one of a machine model only where no other theory in
+    # the scope has it, and then of the nearest model
+    dist = self.distance(thy)
+    for t in sorted((t for t in self.l3 if t in anc),
+                    key=lambda t: dist.get(t, 99)):
+      for nm, new in self.l3[t]['names'].items():
+        ks = self.defs[nm]
+        if nm not in out and not any(
+            t2 in anc and t2 not in self.l3 for t2, _ in ks) and any(
+            t2 == t and (k in tykinds) == types for t2, k in ks):
+          out[nm] = new
     # a constant that is renamed where the type of the same name
     # is not
     if not types:
@@ -1040,6 +1090,7 @@ class Db:
     if self._ambflds is not None: return self._ambflds
     out = collections.defaultdict(set)
     for (t, ty), flds in self.recs.items():
+      if t in self.l3: continue
       for f in flds:
         out[f].add((t, ty))
     self._ambflds = {}

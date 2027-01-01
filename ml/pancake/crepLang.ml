@@ -2,7 +2,7 @@
 (*  crepLang: ported from HOL4's
     pancake/crepLangScript.sml
     A definition theory, with 11 definitions, 3 datatypes and 1
-    theorem.  Needed by 8 files of the port.  *)
+    theorem.  Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*

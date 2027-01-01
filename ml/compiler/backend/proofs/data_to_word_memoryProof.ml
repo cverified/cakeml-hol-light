@@ -31,15 +31,12 @@ needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "lib/alignment.ml";;
 needs "lib/byte.ml";;
-needs "lib/errorMonad.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/multiword.ml";;
-needs "lib/peg.ml";;
 needs "lib/set_sep.ml";;
 needs "lib/sorting.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
-needs "pancake/crep_arith.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
@@ -48,7 +45,8 @@ let _ = cake_theory "data_to_word_memoryProof"
   ["copying_gc"; "dataProps"; "dataSem"; "data_to_word"; "gc_combined";
    "gc_shared"; "labSem"; "wordSem"; "word_gcFunctions"];;
 
-let _ = do_list hide_constant ["ABS"; "Num"; "do_partial"; "not"; "parts"];;
+let _ = do_list hide_constant ["ABS"; "Num"; "conf"; "do_partial"; "not";
+       "parts"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
@@ -7887,6 +7885,7 @@ let memory_rel_str_cmp = prove
 let _ = do_list unhide_constant
   ["ABS";
    "Num";
+   "conf";
    "do_partial";
    "el";
    "free";

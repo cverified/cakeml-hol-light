@@ -38,14 +38,18 @@ let _ = cake_theory "lab_to_targetProof"
    "lab_filterProof"; "lab_to_target"; "stack_removeProof"; "targetProps";
    "targetSem"; "wordSem"];;
 
-let _ = do_list hide_constant ["contain"; "invariant"; "lab_to_target";
-  "not"];;
+let _ = do_list hide_constant ["conf"; "contain"; "info"; "invariant";
+       "lab_to_target"; "not"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["encode","clFFI_encode";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "encode","clFFI_encode";
    "encode","fsFFI_encode";
    "encode","runtimeFFI_encode";
    "failed","pegexec_failed"];;
@@ -4749,7 +4753,9 @@ let lab_to_targetProof_semantics_compile = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["contain";
+  ["conf";
+   "contain";
+   "info";
    "invariant";
    "lab_to_target";
    "not"];;

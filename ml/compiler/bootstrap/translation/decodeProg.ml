@@ -2,17 +2,19 @@
 (*  decodeProg: ported from HOL4's
     compiler/bootstrap/translation/decodeProgScript.sml
     A definition theory, with no definitions and 9 theorems.  Needed
-    by sexp_parserProg.ml.  *)
+    by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*
   Translate the compiler's state decoder.
 *)
 
+needs "compiler/backend/backend.ml";;
 needs "compiler/backend/serialiser/backend_enc_dec.ml";;
 needs "compiler/backend/serialiser/num_list_enc_dec.ml";;
 needs "compiler/backend/serialiser/num_tree_enc_dec.ml";;
 needs "compiler/bootstrap/translation/explorerProg.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
@@ -48,6 +50,10 @@ let decodeProg_NOT_NIL_AND_LEMMA = prove
 (* HOL4 decodeProgScript.sml:67-68: ML code, not ported *)
 
 (* HOL4 decodeProgScript.sml:70: ML code, not ported *)
+
+cake_declare "BACKEND_CONFIG_TYPE"
+  `:backend_config->semanticPrimitives_v->bool`;;
+cake_declare "BACKEND_CONFIG_v" `:backend_config->semanticPrimitives_v`;;
 
 let IsTypeRep_BACKEND_CONFIG_v = prove
  (`IsTypeRep BACKEND_CONFIG_v BACKEND_CONFIG_TYPE`,

@@ -9,7 +9,6 @@
   Properties about closLang and its semantics
 *)
 
-needs "candle/standard/semantics/holAxioms.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
@@ -31,7 +30,11 @@ let _ = do_list hide_constant ["comp"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["compile","backend_compile";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "compile","backend_compile";
    "compile","bvi_let_compile";
    "compile","bvi_to_data_compile";
    "compile","bvl_const_compile";

@@ -200,15 +200,15 @@ let construct_def = new_definition
 
 (* HOL4 DoubleProgScript.sml:389: HOL4 computes this statement *)
 let w2w'_11 = prove
- (`!(w:'a word). w2w (word_bits 10 0 w) = w2w (w2w w)`,
+ (`!(w:'a word). w2w (word_bits 10 0 w) = w2w (w2w w:11 word)`,
   CHEAT_TAC);;
 (* HOL4 DoubleProgScript.sml:390: HOL4 computes this statement *)
 let w2w'_52 = prove
- (`!(w:'a word). w2w (word_bits 51 0 w) = w2w (w2w w)`,
+ (`!(w:'a word). w2w (word_bits 51 0 w) = w2w (w2w w:52 word)`,
   CHEAT_TAC);;
 (* HOL4 DoubleProgScript.sml:391: HOL4 computes this statement *)
 let w2w'_01 = prove
- (`!(w:'a word). w2w (word_bits 0 0 w) = w2w (w2w w)`,
+ (`!(w:'a word). w2w (word_bits 0 0 w) = w2w (w2w w:1 word)`,
   CHEAT_TAC);;
 
 (* HOL4 DoubleProgScript.sml:393-396: HOL4 computes this statement *)
@@ -300,11 +300,11 @@ let neginf64_def = new_definition
 (* HOL4 DoubleProgScript.sml:536: ML code, not ported *)
 
 let posmin64_def = new_definition
-  `posmin64 = (mk_float (n2w 0) (n2w 0) (n2w 1))`;;
+  `(posmin64:(52,11)float) = (mk_float (n2w 0) (n2w 0) (n2w 1))`;;
 (* HOL4 DoubleProgScript.sml:541: ML code, not ported *)
 
 let poszero64_def = new_definition
-  `poszero64 = (mk_float (n2w 0) (n2w 0) (n2w 0))`;;
+  `(poszero64:(52,11)float) = (mk_float (n2w 0) (n2w 0) (n2w 0))`;;
 (* HOL4 DoubleProgScript.sml:546: ML code, not ported *)
 
 let word_addR_concat = prove

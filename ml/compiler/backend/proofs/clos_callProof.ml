@@ -27,13 +27,17 @@ needs "semantics/semanticPrimitives.ml";;
 let _ = cake_theory "clos_callProof"
   ["backendProps"; "closProps"; "closSem"; "clos_call"; "db_vars"];;
 
-let _ = do_list hide_constant ["exps"];;
+let _ = do_list hide_constant ["data"; "exps"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","term_vars"];;
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "vars","term_vars"];;
 
 (* TODO These are the same. Put in closLang? *)
 (* HOL4 clos_callProofScript.sml:19-21: an overload that the source brings
@@ -1393,6 +1397,7 @@ let calls_no_Labels = prove
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["C";
+   "data";
    "exps"];;
 
 (* and the interface *)

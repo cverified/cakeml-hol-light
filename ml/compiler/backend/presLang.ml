@@ -34,8 +34,6 @@ needs "compiler/encoders/asm/asm.ml";;
 needs "lib/ASCIInumbers.ml";;
 needs "lib/binary_ieee.ml";;
 needs "lib/comparison.ml";;
-needs "lib/errorMonad.ml";;
-needs "lib/peg.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;

@@ -16,6 +16,8 @@ needs "compiler/backend/x64/proofs/x64_configProof.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
 needs "compiler/bootstrap/compilation/x64/32/x64_32Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler32Prog.ml";;
+needs "compiler/bootstrap/translation/decProg.ml";;
+needs "compiler/bootstrap/translation/decodeProg.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/sptree.ml";;
 needs "semantics/proofs/semanticsProps.ml";;
@@ -47,7 +49,7 @@ let x64_32BootstrapProof_compiler_instance_def = new_definition
   `x64_32BootstrapProof_compiler_instance =
      mk_source_evalProof_compiler_instance (compile_inc_progs_for_eval
        x64_config) BACKEND_CONFIG_v UNIV (LIST_v AST_DEC_v) decs_allowed
-       info`;;
+       x64_32Bootstrap_info`;;
 
 (* compiler_instance_lemma[local] *)
 let x64_32BootstrapProof_compiler_instance_lemma = prove
@@ -55,7 +57,7 @@ let x64_32BootstrapProof_compiler_instance_lemma = prove
   x64_32BootstrapProof_compiler_instance) (UNIV:backend_config->bool)
   (UNIV:semanticPrimitives_v->bool)
   /\ source_evalProof_compiler_instance_init_state
-   x64_32BootstrapProof_compiler_instance = info
+   x64_32BootstrapProof_compiler_instance = x64_32Bootstrap_info
      /\ source_evalProof_compiler_instance_compiler_fun
    x64_32BootstrapProof_compiler_instance = compile_inc_progs_for_eval
      x64_config`,

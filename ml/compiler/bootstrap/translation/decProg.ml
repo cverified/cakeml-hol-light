@@ -2,7 +2,7 @@
 (*  decProg: ported from HOL4's
     compiler/bootstrap/translation/decProgScript.sml
     A definition theory, with no definitions, 1 datatype and 4
-    theorems.  Needed by to_flatProg.ml.  *)
+    theorems.  Needed by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -42,6 +42,9 @@ let decProg_dummy_INDUCT,decProg_dummy_RECURSION = define_datatype
 
 (* HOL4 decProgScript.sml:39: a theorem that HOL4 states as the value of an
    ML expression: IsTypeRep_LIST_v *)
+
+cake_declare "AST_DEC_TYPE" `:ast_dec->semanticPrimitives_v->bool`;;
+cake_declare "AST_DEC_v" `:ast_dec->semanticPrimitives_v`;;
 
 let IsTypeRep_AST_DEC_v = prove
  (`IsTypeRep AST_DEC_v AST_DEC_TYPE`,

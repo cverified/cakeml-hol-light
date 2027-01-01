@@ -277,7 +277,7 @@ let env_rel_nsBind = prove
 
 (* [local] *)
 let fmap_greatest = prove
- (`!m. ?y. !x. x IN FRANGE m ==> x < y`,
+ (`!(m:('a,num)fmap). ?y. !x. x IN FRANGE m ==> x < y`,
   CHEAT_TAC);;
 
 (* --------------------------------------------------------------------------

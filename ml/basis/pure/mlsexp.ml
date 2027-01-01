@@ -2,7 +2,7 @@
 (*  mlsexp: ported from HOL4's
     basis/pure/mlsexpScript.sml
     A definition theory, with 25 definitions, 4 datatypes and 25
-    theorems.  Needed by 8 files of the port.  *)
+    theorems.  Needed by 9 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -11,9 +11,7 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "lib/balanced_map.ml";;
 needs "misc/misc.ml";;
-needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "mlsexp"

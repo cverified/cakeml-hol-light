@@ -14,7 +14,6 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "compiler/backend/closLang.ml";;
 needs "compiler/parsing/cmlPEG.ml";;
 needs "lib/ASCIInumbers.ml";;
 needs "lib/comparison.ml";;

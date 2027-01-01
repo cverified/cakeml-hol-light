@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/bootstrap/translation/arm7Prog.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/bitstring.ml";;
 needs "semantics/evaluate.ml";;
@@ -17,8 +18,8 @@ needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ag32Prog"
-  ["arm7Prog"; "evaluate"; "ml_translator"];;
-(* HOL4 ancestors outside the port: ag32_target ag32 *)
+  ["ag32_target"; "arm7Prog"; "evaluate"; "ml_translator"];;
+(* HOL4 ancestors outside the port: ag32 *)
 
 (* HOL4 ag32ProgScript.sml:10-14: ML code, not ported *)
 

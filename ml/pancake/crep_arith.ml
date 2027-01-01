@@ -2,8 +2,8 @@
 (*  crep_arith: ported from HOL4's
     pancake/crep_arithScript.sml
     A definition theory, with 5 definitions and 2 theorems.  Needed
-    by crep_to_loop.ml, data_to_word_memoryProof.ml,
-    from_pancake32Prog.ml, from_pancake64Prog.ml and pan_passes.ml.  *)
+    by crep_to_loop.ml, from_pancake32Prog.ml, from_pancake64Prog.ml
+    and pan_passes.ml.  *)
 (* ======================================================== *)
 
 (*

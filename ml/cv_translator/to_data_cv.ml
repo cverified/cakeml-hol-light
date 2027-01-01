@@ -44,6 +44,8 @@ needs "semantics/proofs/source_cv.ml";;
 let _ = cake_theory "to_data_cv"
   ["backend"; "backend_asm"; "basis_cv"; "source_cv"];;
 
+let _ = do_list hide_constant ["data"];;
+
 (* HOL4 to_data_cvScript.sml:10: ML code, not ported *)
 
 (* [local,cv_inline] *)
@@ -232,7 +234,7 @@ let compile_decs_alt_def,compile_decs_alt_ind = define_guess_clauses
           mk_source_to_flat_environment (FOLDL (\ns (l,cids). nsAppend l
               ns) nsEmpty new_env) nsEmpty,
           envs''',[])) /\
-    (compile_dec_alt _ n next'' env envs''' (Dtabbrev locs tvs tn t) =
+    (compile_dec_alt _ n next'' env envs''' (Dtabbrev locs tvs tn t') =
          (n,next'',source_to_flat_empty_env,envs''',[])) /\
     (compile_dec_alt (t:mlstring list) n next'' env envs''' (Dexn locs cn ts) =
          (n,(next_indices_eidx_fupd (K (next_indices_eidx next'' + 1))
@@ -3281,6 +3283,10 @@ let presLang_bvi_to_display_pre = prove
 (* HOL4 to_data_cvScript.sml:2906: ML code, not ported *)
 
 (* HOL4 to_data_cvScript.sml:2908: ML code, not ported *)
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["data"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

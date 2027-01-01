@@ -2,7 +2,7 @@
 (*  word_depth: ported from HOL4's
     compiler/backend/word_depthScript.sml
     A definition theory, with 5 definitions, 1 datatype and no
-    theorems.  Needed by 6 files of the port.  *)
+    theorems.  Needed by 5 files of the port.  *)
 (* ======================================================== *)
 
 (*

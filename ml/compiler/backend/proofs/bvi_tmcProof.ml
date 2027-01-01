@@ -9,7 +9,6 @@
   Correctness proof for bvi_tailrec
 *)
 
-needs "basis/pure/mlvector.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi.ml";;
@@ -35,7 +34,11 @@ let _ = do_list hide_constant ["all"; "parts"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","term_vars"];;
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "vars","term_vars"];;
 
 (* HOL4 bvi_tmcProofScript.sml:10: the ML values that the definitions below
    antiquote *)

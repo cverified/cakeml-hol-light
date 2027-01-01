@@ -167,6 +167,12 @@ let arm8_target_ok = prove
 (* HOL4 arm8_targetProofScript.sml:330-331: the ML values that the
    definitions below antiquote *)
 
+(* HOL4 arm8_targetScript.sml:349-360: the target, a record with the
+   functions of the machine model of ARMv8, which is outside the port *)
+new_type ("arm8_state",0);;
+new_type ("arm8_proj",0);;
+cake_declare "arm8_target" `:(64,arm8_state,arm8_proj)target`;;
+
 let arm8_encoder_correct = prove
  (`encoder_correct arm8_target`,
   CHEAT_TAC);;

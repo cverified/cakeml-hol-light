@@ -10,7 +10,6 @@
   succeeds.
 *)
 
-needs "candle/standard/semantics/holAxioms.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/inference/inferProps.ml";;
 needs "semantics/ast.ml";;

@@ -187,12 +187,15 @@ def sym_re(syms):
 
 
 # where a comment opens or closes
+L3_SIZED = re.compile(r"\b([A-Za-z]\w*)@(\d+)\b")
 COMMENT_EDGE = re.compile(r'\(\*|\*\)')
 
 
 def tokenize(s):
   s = expand_sx(s) if '\u27ea' in s else s
   s = QUAL_SYM.sub('$', s)
+  # a name that L3 made for one size (AddSubImmediate@64)
+  s = L3_SIZED.sub(r'\1_\2', s)
   syms = sym_re(tuple(SYMS))
   toks = []
   pend = []

@@ -2,7 +2,7 @@
 (*  clos_call: ported from HOL4's
     compiler/backend/clos_callScript.sml
     A definition theory, with 12 definitions and 16 theorems.
-    Needed by 12 files of the port.  *)
+    Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*

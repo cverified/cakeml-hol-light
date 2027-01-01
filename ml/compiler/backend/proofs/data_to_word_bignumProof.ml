@@ -37,7 +37,6 @@ needs "lib/balanced_map.ml";;
 needs "lib/byte.ml";;
 needs "lib/mc_multiword.ml";;
 needs "lib/multiword.ml";;
-needs "lib/pegexec.ml";;
 needs "lib/set_sep.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
@@ -56,7 +55,11 @@ let _ = cake_theory "data_to_word_bignumProof"
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["failed","pegexec_failed"];;
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "failed","pegexec_failed"];;
 (* HOL4 ancestors outside the port: int_bitwise finite_map *)
 
 (* HOL4 data_to_word_bignumProofScript.sml:22: an overload that the source

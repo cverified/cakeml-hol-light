@@ -19,8 +19,6 @@
 
 needs "basis/pure/mlstring.ml";;
 needs "lib/ASCIInumbers.ml";;
-needs "lib/balanced_map.ml";;
-needs "lib/errorMonad.ml";;
 needs "lib/location.ml";;
 needs "misc/misc.ml";;
 

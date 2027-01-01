@@ -17,6 +17,8 @@ needs "characteristic/cfHeapsBase.ml";;
 let _ = cake_theory "runtimeFFI"
   ["cfHeapsBase"];;
 
+let _ = do_list hide_constant ["conf"];;
+
 let ffi_exit_def = new_definition
   `ffi_exit (conf:word8 list) (bytes:word8 list) one = SOME (FFIdiverge:1
   cfHeapsBase_ffi_result)`;;
@@ -46,6 +48,10 @@ let decode_encode = prove
 let runtime_ffi_part_def = new_definition
   `runtime_ffi_part = (runtimeFFI_encode,runtimeFFI_decode,
      [((implode "exit"),ffi_exit)])`;;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["conf"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

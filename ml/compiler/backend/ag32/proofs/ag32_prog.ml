@@ -56,13 +56,13 @@ let ag32_proj'_def = new_definition
      IMAGE (\a. aMem a (ag32_state_MEM s a)) ms UNION
      (if pc' then {aPc (ag32_state_PC s)} else {})`;;
 
-let ag32_proj_def,ag32_proj_ind = define_guess
-  `ag32_proj s = ag32_proj' (T,UNIV,T) s`;;
+let ag32_prog_ag32_proj_def = new_definition
+  `ag32_prog_ag32_proj s = ag32_proj' (T,UNIV,T) s`;;
 let ag32_proj''_def = new_definition
-  `ag32_proj'' x s = ag32_proj s DIFF ag32_proj' x s`;;
+  `ag32_proj'' x s = ag32_prog_ag32_proj s DIFF ag32_proj' x s`;;
 
 let AG32_MODEL_def = new_definition
-  `AG32_MODEL = ((ag32_proj,(\x y. y = Next x),ag32_instr,(=),K
+  `AG32_MODEL = ((ag32_prog_ag32_proj,(\x y. y = Next x),ag32_instr,(=),K
   F):(ag32_state->ag32_el->bool)#(ag32_state->ag32_state->bool)#(word32
   #word32->ag32_el->bool)#(ag32_state->ag32_state->bool)#(ag32_state->bool))`;;
 
@@ -84,38 +84,39 @@ let aPC_def = new_definition
 
 (* [local] *)
 let ag32_proj'_SUBSET_ag32_proj = prove
- (`!y s. ag32_proj' y s SUBSET ag32_proj s`,
+ (`!y s. ag32_proj' y s SUBSET ag32_prog_ag32_proj s`,
   CHEAT_TAC);;
 
 (* [local] *)
 let SPLIT_ag32_proj = prove
- (`!x s. SPLIT (ag32_proj s) (ag32_proj' x s,ag32_proj'' x s)`,
+ (`!x s. SPLIT (ag32_prog_ag32_proj s) (ag32_proj' x s,ag32_proj'' x s)`,
   CHEAT_TAC);;
 
 (* HOL4 ag32_progScript.sml:103-104: ML code, not ported *)
 
 (* [local] *)
 let SUBSET_ag32_proj = prove
- (`!u s. u SUBSET ag32_proj s <=> (?y. u = ag32_proj' y s)`,
+ (`!u s. u SUBSET ag32_prog_ag32_proj s <=> (?y. u = ag32_proj' y s)`,
   CHEAT_TAC);;
 
 (* [local] *)
 let SPLIT_ag32_proj_EXISTS = prove
- (`!s u v. SPLIT (ag32_proj s) (u,v) =
+ (`!s u v. SPLIT (ag32_prog_ag32_proj s) (u,v) =
            (?y. (u = ag32_proj' y s) /\ (v = ag32_proj'' y s))`,
   CHEAT_TAC);;
 
 (* [local] *)
 let IN_ag32_proj = prove
- (`(!x s. aPc x IN (ag32_proj s) <=> (x = ag32_state_PC s)) /\
+ (`(!x s. aPc x IN (ag32_prog_ag32_proj s) <=> (x = ag32_state_PC s)) /\
    (!x s. aPc x IN (ag32_proj' (fs,ms,pc) s) <=> (x = ag32_state_PC s)
      /\ pc) /\
    (!x s. aPc x IN (ag32_proj'' (fs,ms,pc) s) <=> (x = ag32_state_PC s)
      /\ ~pc) /\
-   (!x s. aState x IN (ag32_proj s) <=> (x = s)) /\
+   (!x s. aState x IN (ag32_prog_ag32_proj s) <=> (x = s)) /\
    (!x s. aState x IN (ag32_proj' (fs,ms,pc) s) <=> (x = s) /\ fs) /\
    (!x s. aState x IN (ag32_proj'' (fs,ms,pc) s) <=> (x = s) /\ ~fs) /\
-   (!p x s. aMem p x IN (ag32_proj s) <=> (x = ag32_state_MEM s p)) /\
+   (!p x s. aMem p x IN (ag32_prog_ag32_proj s) <=> (x = ag32_state_MEM s
+     p)) /\
    (!p x s. aMem p x IN (ag32_proj' (fs,ms,pc) s) <=> (x = ag32_state_MEM s
      p) /\ p IN ms) /\
    (!p x s. aMem p x IN (ag32_proj'' (fs,ms,pc) s) <=> (x = ag32_state_MEM

@@ -2,7 +2,7 @@
 (*  TextIOProof: ported from HOL4's
     basis/TextIOProofScript.sml
     A proof theory, with 43 definitions and 352 theorems.  Needed by
-    12 files of the port.  *)
+    13 files of the port.  *)
 (* ======================================================== *)
 
 (*

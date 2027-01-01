@@ -2,7 +2,7 @@
 (*  semanticPrimitives: ported from HOL4's
     semantics/semanticPrimitivesScript.sml
     A definition theory, with 101 definitions, 15 datatypes and no
-    theorems.  Needed by 146 files of the port.  *)
+    theorems.  Needed by 148 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -11,7 +11,6 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "compiler/backend/backend_common.ml";;
 needs "lib/binary_ieee.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/machine_ieee.ml";;

@@ -1987,9 +1987,10 @@ let UNCURRY3 = prove
 (* HOL4 ml_translatorScript.sml:2890-2891: HOL4 computes this statement *)
 let UNCURRY_SIMP = prove
  (`(!(f2:'a->'b->'c). UNCURRY f2 = (\(x':'a#'b). (match x' with (x2,y1) -> f2
-  x2 y1))) /\ (!(x1:'a#'b) (y:'c) (f1:'a->'b->'c->'d). pair_CASE x1 f1 y =
-  (match x1 with (z1,z2) -> f1 z1 z2 y)) /\ (!(y:'c) (x:'b) (f:'b->'c->'a).
-  pair_CASE (x,y) f = f x y)`,
+  x2 y1))) /\ (!(x1:'a#'b) (y:'c) (f1:'a->'b->'c->'d). ((match x1 with
+  (y1,y2) -> f1 y1 y2) y) = (match x1 with (z1,z2) -> f1 z1 z2 y))
+  /\ (!(y:'c) (x:'b) (f:'b->'c->'a). (match (x,y) with (y1,y2) -> f y1 y2) =
+  f x y)`,
   CHEAT_TAC);;
 
 let num_case_thm = prove

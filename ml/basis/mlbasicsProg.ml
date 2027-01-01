@@ -18,7 +18,6 @@ needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
-needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "lib/location.ml";;
 needs "lib/set_sep.ml";;
 needs "semantics/ast.ml";;

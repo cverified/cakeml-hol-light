@@ -9,7 +9,6 @@
   Correctness proof for clos_known
 *)
 
-needs "candle/standard/semantics/holAxioms.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_fvs.ml";;
@@ -39,6 +38,15 @@ let _ = cake_theory "clos_knownProof"
    "clos_ticksProof"; "db_vars"];;
 
 let _ = do_list hide_constant ["exps"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
 
 (* HOL4 clos_knownProofScript.sml:19: an overload that the source brings to
    the front: domain, written out as sptree_domain *)

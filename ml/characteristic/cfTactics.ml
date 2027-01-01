@@ -16,7 +16,6 @@ needs "characteristic/cfHeaps.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfNormalise.ml";;
 needs "characteristic/cfStore.ml";;
-needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "lib/set_sep.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/semanticPrimitives.ml";;

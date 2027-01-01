@@ -9,7 +9,6 @@
   Correctness proof for bvl_const
 *)
 
-needs "candle/standard/semantics/holAxioms.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/bvl.ml";;
 needs "compiler/backend/bvl_const.ml";;

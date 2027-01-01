@@ -87,7 +87,7 @@ let do_binop_value = prove
   CHEAT_TAC);;
 
 let compute_eval_value = prove
- (`(!ck ceqs cv s x s'.
+ (`(!ck ceqs cv s x (s':hol_refs).
      compute_eval ck ceqs cv s = (M_success x,s') ==> cexp_value x) /\
    (!ck ceqs cvs s xs s'.
      compute_eval_list ck ceqs cvs s = (M_success xs,s') ==> ALL
@@ -312,7 +312,9 @@ let compute_eval_list_map = prove
   CHEAT_TAC);;
 
 let compute_thy_ok_is_std_sig = prove
- (`compute_thy_ok thy ==> is_std_sig (FST thy)`,
+ (`compute_thy_ok
+  (thy:((mlstring,num)fmap#(mlstring,type)fmap)#(holSyntax_term->bool)) ==>
+  is_std_sig (FST thy)`,
   CHEAT_TAC);;
 
 (* the termination relation that HOL4 gives is
@@ -374,7 +376,7 @@ let LET_VSUBST = prove
 
 let compute_eval_thm = prove
  (`compute_thy_ok thy ==>
-     ((!ck eqs cv s res s' tm.
+     ((!ck eqs cv s res (s':hol_refs) tm.
        compute_eval ck eqs cv s = (res,s') /\
        holSyntax_term_ok (FST thy) (cexp2term cv) /\
        cexp_vars cv = {} /\

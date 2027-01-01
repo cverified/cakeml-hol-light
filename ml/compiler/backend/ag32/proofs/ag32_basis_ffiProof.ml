@@ -28,6 +28,7 @@ needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/backend/wordLang.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "compiler/encoders/asm/asmSem.ml";;
 needs "lib/alignment.ml";;
@@ -42,7 +43,16 @@ let _ = cake_theory "ag32_basis_ffiProof"
   ["ag32_ffi_codeProof"; "ag32_machine_config"; "ag32_memory";
    "ag32_memoryProof"; "basis_ffi"];;
 
-let _ = do_list hide_constant ["context"; "not"];;
+let _ = do_list hide_constant ["conf"; "context"; "data"; "not"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
 
 (* TODO: move *)
 
@@ -1331,7 +1341,9 @@ let ag32_next = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["context";
+  ["conf";
+   "context";
+   "data";
    "not"];;
 
 (* and the interface *)

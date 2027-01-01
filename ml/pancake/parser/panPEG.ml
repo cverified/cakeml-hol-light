@@ -15,15 +15,12 @@
  *)
 
 needs "basis/pure/mlstring.ml";;
-needs "basis/pure/mlvector.ml";;
-needs "compiler/backend/word_depth.ml";;
 needs "lib/grammar.ml";;
 needs "lib/location.ml";;
 needs "lib/peg.ml";;
 needs "lib/pegexec.ml";;
 needs "lib/simpleSexpParse.ml";;
 needs "pancake/parser/panLexer.ml";;
-needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "panPEG"

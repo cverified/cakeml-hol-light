@@ -16,6 +16,8 @@ needs "lib/integer_word.ml";;
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "gen_gc_partial"
   ["gc_shared"; "gen_gc"];;
+
+let _ = do_list hide_constant ["conf"];;
 (* HOL4 ancestors outside the port: words *)
 
 (* HOL4 gen_gc_partialScript.sml:14: ML code, not ported *)
@@ -1400,6 +1402,10 @@ let gen_gc_partial_partial_gc_IMP = prove
                           (?xs l d. MEM (DataElement xs l d) curr
                             /\ gen_gc_partial_conf_isRef c d)))`,
   CHEAT_TAC);;
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["conf"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

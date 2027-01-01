@@ -165,6 +165,8 @@ compiler/backend/mips/mips_config.ml
 compiler/backend/mips/export_mips.ml
 compiler/backend/riscv/riscv_config.ml
 compiler/backend/riscv/export_riscv.ml
+compiler/encoders/asm/asmProps.ml
+compiler/encoders/ag32/ag32_target.ml
 compiler/backend/ag32/ag32_config.ml
 compiler/backend/ag32/export_ag32.ml
 compiler/parsing/fromSexp.ml
@@ -262,7 +264,6 @@ compiler/backend/gc/gen_gc.ml
 compiler/backend/gc/gen_gc_partial.ml
 compiler/backend/gc/gc_combined.ml
 compiler/backend/semantics/wordSem.ml
-compiler/encoders/asm/asmProps.ml
 compiler/backend/semantics/targetSem.ml
 compiler/backend/semantics/labSem.ml
 compiler/backend/semantics/stackSem.ml
@@ -291,6 +292,8 @@ candle/prover/compute/compute_syntax.ml
 candle/prover/compute/compute_eval.ml
 candle/prover/compute/compute_exec.ml
 candle/prover/compute/compute.ml
+candle/prover/compute/compute_pmatch.ml
+candle/standard/ml_kernel/print_thm.ml
 candle/prover/candle_kernelProg.ml
 compiler/repl/repl_moduleProg.ml
 compiler/repl/repl_init_envProg.ml

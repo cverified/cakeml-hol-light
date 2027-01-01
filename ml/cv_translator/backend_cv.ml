@@ -50,7 +50,7 @@ let _ = cake_theory "backend_cv"
   ["backend"; "basis_cv"; "export"; "infer_cv"; "mllist"; "to_data_cv";
    "unify_cv"];;
 
-let _ = do_list hide_constant ["id"];;
+let _ = do_list hide_constant ["data"; "id"];;
 
 (* HOL4 backend_cvScript.sml:11: ML code, not ported *)
 
@@ -1267,12 +1267,12 @@ let to_map_compile_part = prove
 (* HOL4 backend_cvScript.sml:913-914: ML code, not ported *)
 
 let sort_canonize_def = new_definition
-  `sort_canonize ls =
+  `sort_canonize (ls:(num#num#num)list) =
      sort ((\(p1,x1,y1) (p2,x2,y2). if x1 = x2 then (if y1 = y2 then p1 <
        p2 else y1 < y2) else x1 < x2)) ls`;;
 
 let merge_tail_canonize_def = new_definition
-  `merge_tail_canonize b ls accl accr =
+  `merge_tail_canonize b (ls:(num#num#num)list) accl accr =
      merge_tail b ((\(p1,x1,y1) (p2,x2,y2). if x1 = x2 then (if y1 = y2
        then p1 < p2 else y1 < y2) else x1 < x2)) ls accl accr`;;
 
@@ -1296,7 +1296,7 @@ let merge_tail_canonize_pre = prove
   CHEAT_TAC);;
 
 let mergesortN_tail_canonize_def = new_definition
-  `mergesortN_tail_canonize b n ls =
+  `mergesortN_tail_canonize b n (ls:(num#num#num)list) =
      mergesortN_tail b ((\(p1,x1,y1) (p2,x2,y2). if x1 = x2 then (if y1 =
        y2 then p1 < p2 else y1 < y2) else x1 < x2)) n ls`;;
 
@@ -1444,7 +1444,8 @@ let word_copy_copy_prop_prog_pre = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["id"];;
+  ["data";
+   "id"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

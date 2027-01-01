@@ -17,15 +17,14 @@ needs "compiler/backend/ag32/ag32_memory.ml";;
 needs "compiler/backend/ag32/proofs/ag32_configProof.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/semantics/targetSem.ml";;
+needs "compiler/encoders/ag32/ag32_target.ml";;
 needs "compiler/encoders/asm/asmSem.ml";;
-needs "compiler/inference/infer.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ag32_machine_config"
-  ["ag32_configProof"; "ag32_memory"; "asmSem"; "targetSem"];;
-(* HOL4 ancestors outside the port: ag32_target *)
+  ["ag32_configProof"; "ag32_memory"; "ag32_target"; "asmSem"; "targetSem"];;
 
 let ag32_init_asm_state_def = new_definition
   `ag32_init_asm_state mem' md = mk_asm_state (K (n2w 0)) ARB mem' md (n2w

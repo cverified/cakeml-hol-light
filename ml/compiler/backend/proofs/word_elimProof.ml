@@ -27,6 +27,15 @@ let _ = cake_theory "word_elimProof"
 
 let _ = do_list hide_constant ["addr"];;
 
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
+
 
 let _ = do_list hide_constant ["mem"];;
 (* HOL4 word_elimProofScript.sml:11-13: an overload that the source brings

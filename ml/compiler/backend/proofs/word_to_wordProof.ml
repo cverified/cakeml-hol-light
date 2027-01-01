@@ -9,7 +9,6 @@
   Correctness proof for word_to_word
 *)
 
-needs "basis/CommandLineProof.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/proofs/wordConvsProof.ml";;
 needs "compiler/backend/proofs/word_allocProof.ml";;
@@ -41,7 +40,16 @@ let _ = cake_theory "word_to_wordProof"
    "word_instProof"; "word_removeProof"; "word_simpProof"; "word_to_word";
    "word_unreach"; "word_unreachProof"];;
 
-let _ = do_list hide_constant ["first_name"];;
+let _ = do_list hide_constant ["conf"; "first_name"];;
+
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
 
 (* HOL4 word_to_wordProofScript.sml:17: an overload that the source brings
    to the front: Call, written out as word_Call *)
@@ -522,7 +530,8 @@ let word_to_word_compile_semantics = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["first_name"];;
+  ["conf";
+   "first_name"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

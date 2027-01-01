@@ -9,7 +9,6 @@
   Correctness proof for word_remove
 *)
 
-needs "candle/standard/semantics/holAxioms.ml";;
 needs "compiler/backend/semantics/wordConvs.ml";;
 needs "compiler/backend/semantics/wordProps.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
@@ -25,7 +24,11 @@ let _ = cake_theory "word_removeProof"
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code_buffer","code_buffer";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "code_buffer","code_buffer";
    "compile","backend_compile";
    "compile","bvi_let_compile";
    "compile","bvi_to_data_compile";

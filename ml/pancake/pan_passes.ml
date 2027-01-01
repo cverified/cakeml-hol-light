@@ -10,7 +10,6 @@
   compiler pass
 *)
 
-needs "basis/RuntimeProg.ml";;
 needs "basis/pure/mllist.ml";;
 needs "basis/pure/mlsexp.ml";;
 needs "basis/pure/mlstring.ml";;
@@ -26,9 +25,7 @@ needs "compiler/backend/stack_remove.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/backend/word_to_stack.ml";;
 needs "compiler/encoders/asm/asm.ml";;
-needs "lib/errorMonad.ml";;
 needs "lib/multiword.ml";;
-needs "lib/peg.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "pancake/crepLang.ml";;
@@ -708,8 +705,7 @@ let any_pan_prog_pp_def = new_definition
      | pan_passes_Loop p ns -> loop_to_strs ns p
      | pan_passes_Cake p -> any_prog_pp p`;;
 
-let pan_compile_tap_def = assume_definition
-  "declared (no value)"
+let pan_compile_tap_def = new_definition
   `pan_compile_tap asm_conf (c:backend_config) p =
      if tap_config_explore_flag (backend_config_tap_conf c) then
        let (ps,out) = pan_to_target_all asm_conf c p in

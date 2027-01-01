@@ -21,6 +21,15 @@ needs "lib/sptree.ml";;
 let _ = cake_theory "word_depthProof"
   ["backendProps"; "wordLang"; "wordProps"; "wordSem"; "word_depth"];;
 
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
+
 (* [local] *)
 let option_le_X_MAX_X = prove
  (`option_le x (OPTION_MAP2 MAX m x) /\

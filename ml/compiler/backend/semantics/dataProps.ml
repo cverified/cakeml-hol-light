@@ -35,7 +35,11 @@ let _ = do_list hide_constant ["exps"];;
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["vars","term_vars"];;
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "vars","term_vars"];;
 
 (* [local] *)
 let OPTION_CASE_OPTION_MAP = prove

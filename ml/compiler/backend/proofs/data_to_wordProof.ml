@@ -43,7 +43,6 @@ needs "compiler/encoders/asm/asm.ml";;
 needs "lib/alignment.ml";;
 needs "lib/set_sep.ml";;
 needs "lib/sptree.ml";;
-needs "lib/term.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
@@ -59,13 +58,17 @@ let _ = cake_theory "data_to_wordProof"
    "wordLang"; "wordProps"; "wordSem"; "word_bignum"; "word_bignumProof";
    "word_to_wordProof"];;
 
-let _ = do_list hide_constant ["all"];;
+let _ = do_list hide_constant ["all"; "conf"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["code_buffer","code_buffer";
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "code_buffer","code_buffer";
    "data_buffer","data_buffer";
    "vars","term_vars"];;
 (* HOL4 ancestors outside the port: int_bitwise finite_map While *)
@@ -842,7 +845,8 @@ let data_to_word_good_handlers_incr = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["all"];;
+  ["all";
+   "conf"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

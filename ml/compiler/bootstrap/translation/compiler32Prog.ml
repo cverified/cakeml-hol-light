@@ -26,6 +26,7 @@ needs "compiler/bootstrap/translation/ag32Prog.ml";;
 needs "compiler/bootstrap/translation/arm7Prog.ml";;
 needs "compiler/compiler.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/evaluate_dec.ml";;
@@ -288,6 +289,9 @@ let dec_sides = prove
   CHEAT_TAC);;
 
 (* HOL4 compiler32ProgScript.sml:595-596: ML code, not ported *)
+
+(* the program that the ML code of the source has collected *)
+cake_declare "compiler32_prog" `:dec list`;;
 
 let semantics_compiler32_prog = prove
  (`IS_SOME (stdin_content fs) /\ wfcl cl /\ wfFS fs /\ STD_streams fs ==>

@@ -26,6 +26,15 @@ needs "semantics/semanticPrimitives.ml";;
 let _ = cake_theory "clos_annotateProof"
   ["backendProps"; "closProps"; "closSem"; "clos_annotate"; "db_vars"];;
 
+(* this file reads the name of a record field as a variable and
+   needs the accessors of that field as well, so only these
+   pairs come out of the interface *)
+let _ = hide_overloads
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code"];;
+
 
 (* HOL4 clos_annotateProofScript.sml:11-12: an overload that the source
    brings to the front: do_app, written out as closSem_do_app *)

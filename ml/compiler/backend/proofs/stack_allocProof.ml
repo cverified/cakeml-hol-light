@@ -34,14 +34,23 @@ let _ = cake_theory "stack_allocProof"
   ["stackLang"; "stackProps"; "stackSem"; "stack_alloc"; "wordSem";
    "word_gcFunctions"];;
 
-let _ = do_list hide_constant ["concl"; "not"; "shift"; "stack_alloc"];;
+let _ = do_list hide_constant ["concl"; "conf"; "data"; "not"; "shift";
+       "stack_alloc"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these
    pairs come out of the interface *)
 let _ = hide_overloads
-  ["data_buffer","data_buffer";
-   "memory","memory"];;
+  ["code","ag32Bootstrap_code";
+   "code","arm8Bootstrap_code";
+   "code","x64Bootstrap_code";
+   "code","x64_32Bootstrap_code";
+   "data_buffer","data_buffer";
+   "memory","memory";
+   "oracle","ag32Bootstrap_oracle";
+   "oracle","arm8Bootstrap_oracle";
+   "oracle","x64Bootstrap_oracle";
+   "oracle","x64_32Bootstrap_oracle"];;
 
 (* HOL4 stack_allocProofScript.sml:16: ML code, not ported *)
 
@@ -2651,6 +2660,8 @@ add_simp compile_has_fp_ops;;
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
   ["concl";
+   "conf";
+   "data";
    "not";
    "shift";
    "stack_alloc"];;
