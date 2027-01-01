@@ -2,8 +2,7 @@
 (*  bvi_tailrec: ported from HOL4's
     compiler/backend/bvi_tailrecScript.sml
     A definition theory, with 39 definitions, 2 datatypes and 35
-    theorems.  Needed by bvi_tailrecProof.ml, bvl_to_bvi.ml,
-    bvl_to_bviProof.ml, to_data_cv.ml and word_bignum.ml.  *)
+    theorems.  Needed by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -15,6 +14,7 @@ needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi.ml";;
 needs "compiler/backend/closLang.ml";;
+needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "bvi_tailrec"

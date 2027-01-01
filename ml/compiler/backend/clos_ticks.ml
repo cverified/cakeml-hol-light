@@ -2,7 +2,8 @@
 (*  clos_ticks: ported from HOL4's
     compiler/backend/clos_ticksScript.sml
     A definition theory, with 3 definitions and 2 theorems.  Needed
-    by clos_known.ml and clos_ticksProof.ml.  *)
+    by clos_known.ml, clos_knownProof.ml, clos_ticksProof.ml and
+    clos_to_bvlProof.ml.  *)
 (* ======================================================== *)
 
 (*

@@ -14,6 +14,7 @@
 
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/lab_to_target.ml";;
+needs "compiler/backend/word_bignum.ml";;
 needs "cv_translator/backend_cv.ml";;
 needs "cv_translator/to_data_cv.ml";;
 needs "lib/cv_std.ml";;

@@ -10,6 +10,7 @@
 *)
 
 needs "characteristic/cfFFIType.ml";;
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
 (* for word_loc and word_cmp *)
 needs "compiler/backend/stackLang.ml";;

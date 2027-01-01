@@ -21,6 +21,7 @@ needs "lib/peg.ml";;
 needs "lib/regexp_compiler.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/proofs/gramProps.ml";;
+needs "semantics/tokens.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "pegComplete"

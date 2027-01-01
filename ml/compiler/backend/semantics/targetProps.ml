@@ -15,6 +15,7 @@ needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "compiler/encoders/asm/asmSem.ml";;
+needs "lib/alignment.ml";;
 needs "lib/byte.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ffi/ffi.ml";;

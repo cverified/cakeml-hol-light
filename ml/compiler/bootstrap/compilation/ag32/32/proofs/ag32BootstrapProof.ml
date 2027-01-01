@@ -28,11 +28,13 @@ needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/bootstrap/compilation/ag32/32/ag32Bootstrap.ml";;
 needs "compiler/bootstrap/translation/compiler32Prog.ml";;
 needs "compiler/compiler.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/proofs/semanticsProps.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)

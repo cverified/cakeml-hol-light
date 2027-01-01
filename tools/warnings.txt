@@ -100,16 +100,16 @@ bvi_tailrec	ML code skipped: val opt_tm = ``   Let [Op (IntOp LessEq) [Var 0; Op
 bvi_tailrec	ML code skipped: val rev_tm = ``   Let [Op (IntOp (Const 0)) []]     (If (Op 
 bvi_tailrec	ML code skipped: val opt_tm = ``   Let [Op (IntOp (Const 0)) []]     (If (Op 
 bvi_tailrec	ML code skipped: val aux_tm = ``Let [Var 0; Op (BlockOp (Cons 0)) []] ^opt_tm
-bvi_tailrec	line 515 is 83 characters
-bvi_tailrec	line 516 is 80 characters
+bvi_tailrec	line 516 is 83 characters
+bvi_tailrec	line 517 is 80 characters
 bvi_tmc	line 7 is 81 characters
-bvi_tmc	line 66 is 80 characters
-bvi_tmc	line 108 is 87 characters
-bvi_tmc	line 168 is 124 characters
-bvi_tmc	line 169 is 102 characters
-bvi_tmc	line 170 is 137 characters
-bvi_tmc	line 217 is 94 characters
-bvi_tmc	line 533 is 98 characters
+bvi_tmc	line 67 is 80 characters
+bvi_tmc	line 109 is 87 characters
+bvi_tmc	line 169 is 124 characters
+bvi_tmc	line 170 is 102 characters
+bvi_tmc	line 171 is 137 characters
+bvi_tmc	line 218 is 94 characters
+bvi_tmc	line 534 is 98 characters
 bvl	Overload mk_unit
 bvl	Overload mk_elem_at
 bvl_const	ML code skipped: val tm = (SmartOp2_quotation |>    map (fn QUOTE s => Portab
@@ -305,8 +305,8 @@ typeSystem	line 978 is 96 characters
 source_let	Overload string_size
 stack_alloc	derive next_lab_pmatch: '=> Portable.'
 stack_alloc	derive comp_pmatch: '=> Portable.'
-stack_alloc	line 308 is 83 characters
-stack_alloc	line 385 is 83 characters
+stack_alloc	line 309 is 83 characters
+stack_alloc	line 386 is 83 characters
 stack_names	Overload find_name
 stack_names	derive comp_pmatch: '=> Portable.'
 stack_rawcall	derive comp_pmatch: '=> Portable.'
@@ -512,8 +512,8 @@ lexer_fun	ML code skipped: val listeq = CaseEq "list" val optioneq = CaseEq "opt
 lexer_fun	line 371 is 80 characters
 lexer_impl	ML code skipped: val tac =  full_simp_tac (srw_ss()) [char_le_def, char_lt_de
 evaluate_dec	ML code skipped: val env_c = “env_c: (mlstring, mlstring, num # stamp) namesp
-evaluate_dec	line 111 is 86 characters
-evaluate_dec	line 144 is 84 characters
+evaluate_dec	line 112 is 86 characters
+evaluate_dec	line 145 is 84 characters
 ml_prog	ML code skipped: local open primSemEnvTheory in
 ml_prog	ML code skipped: local   val init_env_tm =     ``SND (THE (prim_sem_env (ARB:
 ml_prog	ML code skipped: end
@@ -660,8 +660,8 @@ cfDiv	ML code skipped: val _ = (append_prog o process_topdecs)   `fun repeat f x
 cfDiv	ML code skipped: val st = ml_translatorLib.get_ml_prog_state ();
 cfDiv	ML code skipped: val repeat_v = fetch "-" "repeat_v_def"
 cfDiv	ML code skipped: val [llist_upto_eq,llist_upto_rel,llist_upto_trans,llist_upt
-cfDiv	line 1638 is 87 characters
-cfDiv	line 1639 is 85 characters
+cfDiv	line 1640 is 87 characters
+cfDiv	line 1641 is 85 characters
 RuntimeProg	ML code skipped: val _ = translation_extends "cfDiv";
 RuntimeProg	ML code skipped: val _ = ml_prog_update (open_module "Runtime");
 RuntimeProg	ML code skipped: val () = next_ml_names := ["fullGC"]; val result = translate
@@ -765,7 +765,7 @@ ListProg	ML code skipped: val append_eval =   let     val th  = fetch "-" "appen
 ListProg	ML code skipped: val _ = next_ml_names := ["delete"];
 ListProg	ML code skipped: val ADEL_eval = translate ADEL_def;
 ListProg	ML code skipped: val _ =  ml_prog_update (close_module NONE);
-ListProg	line 91 is 80 characters
+ListProg	line 92 is 80 characters
 VectorProg	ML code skipped: val _ = translation_extends "ListProg";
 VectorProg	ML code skipped: val _ = ml_prog_update (open_module "Vector");
 VectorProg	ML code skipped: val () = generate_sigs := true;
@@ -1213,7 +1213,7 @@ MarshallingProg	ML code skipped: val _ = ml_prog_update (open_module "Marshallin
 MarshallingProg	ML code skipped: Quote add_cakeml:   fun n2w2 n bytes off =     let val a = W
 MarshallingProg	ML code skipped: Quote add_cakeml:   fun w22n bytes off =     let val b1 = Wo
 MarshallingProg	ML code skipped: val _ = ml_prog_update (close_module NONE);
-MarshallingProg	line 39 is 82 characters
+MarshallingProg	line 40 is 82 characters
 TextIOProg	ML code skipped: val _ = translation_extends "MarshallingProg";
 TextIOProg	ML code skipped: val _ = ml_prog_update (open_module "TextIO");
 TextIOProg	ML code skipped: val _ = ml_prog_update open_local_block;
@@ -1384,10 +1384,10 @@ panPtreeConversion	Overload ptree1_size
 panPtreeConversion	ML code skipped: val Nd = “Nd : (pancakeNT + num) # locs -> (token, pancakeNT
 panStatic	line 22 is 80 characters
 panStatic	line 23 is 80 characters
-panStatic	line 109 is 81 characters
-panStatic	line 275 is 83 characters
-panStatic	line 337 is 80 characters
-panStatic	line 424 is 80 characters
+panStatic	line 110 is 81 characters
+panStatic	line 276 is 83 characters
+panStatic	line 338 is 80 characters
+panStatic	line 425 is 80 characters
 crepLang	Overload shift
 pan_structs	line 38 is 85 characters
 crep_inline	line 62 is 91 characters
@@ -1402,8 +1402,8 @@ crep_inline	line 195 is 91 characters
 crep_inline	line 196 is 127 characters
 crep_inline	line 250 is 108 characters
 crep_inline	line 252 is 90 characters
-pan_to_target	line 41 is 91 characters
-pan_to_target	line 78 is 91 characters
+pan_to_target	line 44 is 91 characters
+pan_to_target	line 81 is 91 characters
 compiler	ML code skipped: val help_string = (* beginning of --help string *) ‘  Usage:
 compiler	ML code skipped: val current_version_tm = mlstring_from_proc "git" ["rev-pars
 compiler	ML code skipped: val date_str = Date.toString (Date.fromTimeUniv (Time.now ()
@@ -1413,9 +1413,9 @@ compiler	ML code skipped: val help_string_tm =   help_string |> hd |> (fn QUOTE 
 compiler	Overload add_locs
 compiler	full_compile_64_def: PENDING (the file system of the basis library, which the port does)
 compiler	full_compile_32_def: PENDING (the file system of the basis library, which the port does)
-compiler	line 401 is 85 characters
-compiler	line 958 is 88 characters
-compiler	line 960 is 99 characters
+compiler	line 404 is 85 characters
+compiler	line 961 is 88 characters
+compiler	line 963 is 99 characters
 gc_shared	derive heap_lookup_FLOOKUP: '\\\\ full_simp'
 gc_shared	ML code skipped: val _ = augment_srw_ss [rewrites [LIST_REL_def]];
 gc_shared	derive NOT_IN_heap_map: '\\\\ full_simp'
@@ -1426,7 +1426,7 @@ copying_gc	ML code skipped: val th =   fetch "-" "gc_move_loop_ind" |> Q.SPEC `(
 copying_gc	ML code skipped: val lemma = prove(th |> concl |> dest_imp |> fst,   rpt stri
 copying_gc	ML code skipped: val th = MP th lemma |> SIMP_RULE std_ss []          |> Q.SP
 copying_gc	derive gc_move_loop_ok: no th
-semantics	line 55 is 86 characters
+semantics	line 57 is 86 characters
 dataSem	ML code skipped: val s = ``(s:('c,'ffi) dataSem$state)`` val vs = ``(vs:dataS
 dataSem	Overload add_space_safe
 dataSem	Overload heap_peak
@@ -1442,7 +1442,7 @@ dataSem	Overload do_app_peak
 dataSem	ML code skipped: val evaluate_ind = theorem"evaluate_ind";
 dataSem	derive case_eq_thms: not a name
 dataSem	ML code skipped: val _ = map delete_binding ["evaluate_AUX_def", "evaluate_pr
-dataSem	line 411 is 85 characters
+dataSem	line 413 is 85 characters
 flatSem	ML code skipped: val s = ``s:('c,'ffi) flatSem$state``
 flatSem	ML code skipped: val eqs = LIST_CONJ (map TypeBase.case_eq_of   [``:op``, ``:
 flatSem	derive case_eq_thms: no eqs
@@ -1459,13 +1459,13 @@ wordSem	ML code skipped: val state_component_equality = theorem"state_component_
 wordSem	ML code skipped: val s = ``(s:('a,'c,'ffi) wordSem$state)``
 wordSem	ML code skipped: val _ = map delete_binding ["evaluate_AUX_def", "evaluate_pr
 wordSem	line 1221 is 86 characters
-targetSem	line 62 is 86 characters
-targetSem	line 556 is 83 characters
+targetSem	line 63 is 86 characters
+targetSem	line 557 is 83 characters
 labSem	Overload read_reg
-labSem	line 51 is 205 characters
+labSem	line 54 is 205 characters
 stackSem	Theorem sh_mem_op_clock: unparsed input at 38: '.'
 stackSem	ML code skipped: val _ = map delete_binding ["evaluate_AUX_def", "evaluate_pr
-stackSem	line 968 is 86 characters
+stackSem	line 969 is 86 characters
 wordConvs	derive not_created_subprogs_P_def: '=> GEN (hd ('
 wordConvs	ML code skipped: val no_alloc_P = ``((<>) (Alloc 0 (LN,LN)))``
 wordConvs	derive no_alloc_def: not a quotation
@@ -1478,8 +1478,8 @@ wordConvs	derive no_share_inst_def: not a quotation
 wordConvs	Overload word_get_code_labels
 wordConvs	Overload word_good_handlers
 wordConvs	Overload word_good_code_labels
-wordConvs	line 162 is 102 characters
-wordConvs	line 412 is 101 characters
+wordConvs	line 160 is 102 characters
+wordConvs	line 410 is 101 characters
 word_elim	ML code skipped: val find_word_ref_ind = theorem "find_word_ref_ind";
 ml_pmatch	ML code skipped: val write_def = ml_progTheory.write_def;
 ml_pmatch	ML code skipped: val Pmatch_ind = theorem"Pmatch_ind"
@@ -1669,8 +1669,8 @@ holKernel	ML code skipped: val type_size_def = holSyntaxTheory.type_size_def
 holKernel	Overload failwith
 holKernel	Overload raise_clash
 holKernel	Overload handle_clash
-holKernel	line 266 is 80 characters
-holKernel	line 668 is 81 characters
+holKernel	line 267 is 80 characters
+holKernel	line 669 is 81 characters
 holKernelPmatch	Overload failwith
 holKernelPmatch	Overload raise_clash
 holKernelPmatch	Overload handle_clash
@@ -1964,7 +1964,7 @@ to_closProg	ML code skipped: val r = translate clos_annotateTheory.compile_def;
 to_closProg	ML code skipped: val r = translate clos_annotateTheory.compile_inc_def;
 to_closProg	ML code skipped: val r = translate clos_letopTheory.compile_inc_def; val r = 
 to_closProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.close_mo
-to_closProg	line 57 is 80 characters
+to_closProg	line 58 is 80 characters
 to_bvlProg	ML code skipped: open preamble ml_translatorLib ml_translatorTheory to_closPr
 to_bvlProg	ML code skipped: val _ = translation_extends "to_closProg";
 to_bvlProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -2130,8 +2130,8 @@ camlPEG	derive PEG_exprs: no peg_range
 camlPEG	derive parse_Start_total: no pegexecTheory.peg_exec_total
 camlPEG	derive coreloop_Start_total: no pegexecTheory.coreloop_total
 camlPEG	derive owhile_Start_total: no coreloop_Start_total
-camlPEG	line 1108 is 80 characters
-camlPEG	line 1109 is 81 characters
+camlPEG	line 1109 is 80 characters
+camlPEG	line 1110 is 81 characters
 camlPtreeConversion	the overload p1size is dropped: the auxiliary size function parsetree1_size
 camlPtreeConversion	ML code skipped: val sum_monadinfo : monadinfo = {   bind = “bind”,   ignoreb
 camlPtreeConversion	Overload psize
@@ -2141,9 +2141,9 @@ camlPtreeConversion	ML code skipped: val _ = disable_monad "option";
 camlPtreeConversion	derive ptree_PPattern_ind: '++ CONJ_ss) '
 camlPtreeConversion	derive ptree_Expr_ind: '++ CONJ_ss) '
 camlPtreeConversion	Overload cmlpegexec
-camlPtreeConversion	line 1383 is 80 characters
-camlPtreeConversion	line 1504 is 82 characters
-camlPtreeConversion	line 2767 is 80 characters
+camlPtreeConversion	line 1386 is 80 characters
+camlPtreeConversion	line 1507 is 82 characters
+camlPtreeConversion	line 2770 is 80 characters
 caml_lexProg	ML code skipped: open preamble caml_lexTheory; open parserProgTheory ml_trans
 caml_lexProg	ML code skipped: val _ = translation_extends "parserProg";
 caml_lexProg	ML code skipped: val RW = REWRITE_RULE val RW1 = ONCE_REWRITE_RULE fun list_d
@@ -2394,7 +2394,7 @@ explorerProg	ML code skipped: val r = presLangTheory.clos_to_display_def        
 explorerProg	ML code skipped: val r = translate presLangTheory.clos_dec_to_display_def; va
 explorerProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.close_mo
 explorerProg	ML code skipped: val _ = (ml_translatorLib.clean_on_exit := true);
-explorerProg	line 23 is 84 characters
+explorerProg	line 24 is 84 characters
 decodeProg	ML code skipped: open preamble basisFunctionsLib      num_list_enc_decTheory 
 decodeProg	ML code skipped: val _ = translation_extends "explorerProg";
 decodeProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -2474,8 +2474,8 @@ sexp_parserProg	ML code skipped: val _ = translate SEXSTR_def;
 sexp_parserProg	ML code skipped: val _ = translate litsexp_def;
 sexp_parserProg	ML code skipped: val _ = translate optsexp_def; val _ = translate idsexp_def;
 sexp_parserProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.close_mo
-sexp_parserProg	line 133 is 87 characters
-sexp_parserProg	line 178 is 94 characters
+sexp_parserProg	line 134 is 87 characters
+sexp_parserProg	line 179 is 94 characters
 basis_defProg	ML code skipped: open preamble ml_translatorLib ml_translatorTheory; open sex
 basis_defProg	ML code skipped: val _ = translation_extends "sexp_parserProg"; val _ = ml_tr
 basis_defProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -2957,8 +2957,8 @@ clFFI	ML code skipped: val decode_encode_name = "decode_encode"; val decode_enco
 fsFFI	Overload isFile
 fsFFI	ML code skipped: val IO_fs_component_equality = theorem"IO_fs_component_equal
 fsFFI	ML code skipped: val decode_encode_name = "decode_encode"; val decode_encode 
-fsFFI	line 131 is 80 characters
-fsFFI	line 132 is 80 characters
+fsFFI	line 133 is 80 characters
+fsFFI	line 134 is 80 characters
 basis_ffi	ML code skipped: val iobuff_loc_num =   TextIOProgTheory.iobuff_loc_def   |> 
 basis_ffi	derive IOFS_precond: '\\\\ rw[set_se'
 basis_ffi	derive STDIO_precond: '>>\n  qexists'
@@ -2967,20 +2967,20 @@ basis_ffi	derive basis_ffi_length_thms: no ffi_write_length
 basis_ffi	ML code skipped: val _ = translation_extends "TextIOProg"; val st_f = get_ml_
 basis_ffi	ML code skipped: val ref_eq_nil_pat = “_ = [] : v store_v list”
 basis_ffi	derive basis_refs_eqs: '"refs_def"\n '
-basis_ffi	line 200 is 81 characters
-basis_ffi	line 201 is 80 characters
-basis_ffi	line 204 is 81 characters
-basis_ffi	line 234 is 101 characters
+basis_ffi	line 202 is 81 characters
+basis_ffi	line 203 is 80 characters
+basis_ffi	line 206 is 81 characters
 basis_ffi	line 236 is 101 characters
-basis_ffi	line 242 is 96 characters
-basis_ffi	line 243 is 95 characters
-basis_ffi	line 245 is 83 characters
-basis_ffi	line 307 is 99 characters
-basis_ffi	line 308 is 93 characters
-basis_ffi	line 309 is 89 characters
-basis_ffi	line 310 is 92 characters
-basis_ffi	line 311 is 92 characters
-basis_ffi	line 420 is 90 characters
+basis_ffi	line 238 is 101 characters
+basis_ffi	line 244 is 96 characters
+basis_ffi	line 245 is 95 characters
+basis_ffi	line 247 is 83 characters
+basis_ffi	line 309 is 99 characters
+basis_ffi	line 310 is 93 characters
+basis_ffi	line 311 is 89 characters
+basis_ffi	line 312 is 92 characters
+basis_ffi	line 313 is 92 characters
+basis_ffi	line 422 is 90 characters
 compiler32Prog	ML code skipped: open preamble; open compilerTheory      exportTheory      ml
 compiler32Prog	ML code skipped: val _ = translation_extends "ag32Prog"; val _ = ml_translato
 compiler32Prog	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -3625,7 +3625,7 @@ arm8Prog	ML code skipped: val _ = translate (valid_immediate_def |> SIMP_RULE bo
 arm8Prog	derive arm8_config_v_thm: rule econv/0
 arm8Prog	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.close_mo
 arm8Prog	ML code skipped: val _ = (ml_translatorLib.clean_on_exit := true);
-arm8Prog	line 57 is 100 characters
+arm8Prog	line 59 is 100 characters
 riscvProg	ML code skipped: open preamble; open evaluateTheory open ml_translatorLib ml_
 riscvProg	ML code skipped: val _ = translation_extends "arm8Prog"; val _ = ml_translato
 riscvProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -4102,8 +4102,8 @@ to_data_cv	ML code skipped: val _ = cv_auto_trans (presLangTheory.data_prog_to_d
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_exp_to_display_def
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_prog_to_display_de
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.stack_prog_to_display_d
-to_data_cv	line 1264 is 87 characters
-to_data_cv	line 1265 is 80 characters
+to_data_cv	line 1277 is 87 characters
+to_data_cv	line 1278 is 80 characters
 backend_cv	ML code skipped: val _ = cv_memLib.use_long_names := true;
 backend_cv	ML code skipped: val pre = cv_trans_pre "" $ measure_args [1,1,1,1] collect_c
 backend_cv	ML code skipped: val pre = cv_trans_pre "" do_con_checks_def;
@@ -4578,9 +4578,9 @@ cfLetAuto	ML code skipped: val solve_unique_refs = (rw[] >> qspec_then `s:heap` 
 cfLetAuto	derive REPLICATE_APPEND_DECOMPOSE_SYM: '"lr" SYM_CON'
 cfLetAuto	ML code skipped: fun eqtype_unicity_thm_tac x =   let       val assum = MP (S
 cfLetAuto	ML code skipped: val types_match_tac = rpt (CHANGED_TAC (rw[LIST_TYPE_def, ty
-cfLetAuto	line 91 is 115 characters
-cfLetAuto	line 344 is 145 characters
-cfLetAuto	line 360 is 104 characters
+cfLetAuto	line 92 is 115 characters
+cfLetAuto	line 345 is 145 characters
+cfLetAuto	line 361 is 104 characters
 cfMain	ML code skipped: fun mk_main_call s =
 cfMain	ML code skipped: ``Dlet unknown_loc (Pcon NONE []) (App Opapp [Var (Short ^s)
 cfMain	line 54 is 93 characters
@@ -4590,9 +4590,9 @@ cfMonad	ML code skipped: fun PURE_FACTS_FIRST_CONV H =   let       val preds = l
 cfMonad	ML code skipped: val H_to_norm = STAR_AC_CONV H           val norm_to_H' = (S
 cfMonad	ML code skipped: val EXTRACT_PURE_FACTS_CONV =   (RATOR_CONV PURE_FACTS_FIRST
 cfMonad	ML code skipped: fun EXTRACT_PURE_FACTS_TAC (g as (asl, w)) =   let       fun
-cfMonad	line 37 is 89 characters
-cfMonad	line 42 is 89 characters
-cfMonad	line 52 is 97 characters
+cfMonad	line 38 is 89 characters
+cfMonad	line 43 is 89 characters
+cfMonad	line 53 is 97 characters
 compute_syntax	Overload Num
 compute_syntax	Overload _X
 compute_syntax	Overload _Y
@@ -4998,7 +4998,7 @@ evaluateProps	ML code skipped: val evaluate_decs_lemmas   = BODY_CONJUNCTS is_cl
 evaluateProps	derive evaluate_case_eqs: no result_case_eq
 evaluateProps	ML code skipped: val evaluate_set_clock_lemmas   = (BODY_CONJUNCTS is_clock_i
 evaluateProps	ML code skipped: val evaluate_minimal_lemmas = BODY_CONJUNCTS is_clock_io_mon
-typeSoundInvariants	line 187 is 80 characters
+typeSoundInvariants	line 186 is 80 characters
 typeSysProps	ML code skipped: val find_recfun_def = semanticPrimitivesTheory.find_recfun_d
 typeSysProps	ML code skipped: val _ = export_rewrites [   "typeSystem.Tarray_def",   "type
 typeSysProps	ML code skipped: val op_thms = { nchotomy = op_nchotomy, case_def = op_case_d
@@ -5018,8 +5018,8 @@ dataProps	ML code skipped: val full_cases = fs [ list_case_eq,option_case_eq
 dataProps	ML code skipped: val basic_tac = fs [evaluate_def]                       \\ r
 dataProps	ML code skipped: val trivial_tac = qpat_x_assum `evaluate _ = (_,_)` (strip_a
 dataProps	ML code skipped: val basics_tac = fs [evaluate_def]                  \\ every
-dataProps	line 673 is 82 characters
-dataProps	line 692 is 80 characters
+dataProps	line 676 is 82 characters
+dataProps	line 695 is 80 characters
 data_liveProof	ML code skipped: fun cases_on_op q = Cases_on q >|   map (MAP_EVERY Cases_on)
 data_liveProof	ML code skipped: Resume evaluate_compile[Skip]:   (fs [evaluate_def,compile_d
 data_liveProof	ML code skipped: Resume evaluate_compile[Move]:   (fs [evaluate_def,compile_d
@@ -5183,7 +5183,7 @@ bvi_tmcProof	ML code skipped: >> first_assum $ qspecl_then [‘[exp]’, ‘dec_
 bvi_tmcProof	ML code skipped: >> qmatch_asmsub_rename_tac                ‘evaluate ([body'
 bvi_tmcProof	ML code skipped: Resume evaluate_rewrite_tmc[return]:   gvs [evaluate_def]   
 bvi_tmcProof	ML code skipped: Finalise evaluate_rewrite_tmc;
-bvi_tmcProof	line 1886 is 82 characters
+bvi_tmcProof	line 1889 is 82 characters
 bvl_handleProof	derive evaluate_GENLIST: '++ETA_ss)[TA'
 bvl_handleProof	derive ALOOKUP_MAPi_SWAP: '\\\\ fs [o_DEF'
 bvl_handleProof	derive ALOOKUP_MAPi_APPEND2: '\\\\ fs [o_DEF'
@@ -5317,9 +5317,9 @@ clos_knownProof	Overload fvs_compile
 clos_knownProof	ML code skipped: val fvs_inc = ``clos_fvs$compile_inc : clos_prog -> clos_pro
 clos_knownProof	ML code skipped: fun trivial x = x               |> concl               |> st
 clos_knownProof	derive val_approx_no_Labels_simp: rule filter/1
-clos_knownProof	line 42 is 80 characters
-clos_knownProof	line 152 is 82 characters
-clos_knownProof	line 1339 is 83 characters
+clos_knownProof	line 46 is 80 characters
+clos_knownProof	line 156 is 82 characters
+clos_knownProof	line 1343 is 83 characters
 clos_mtiProof	ML code skipped: val _ = bring_fwd_ctors "closLang" ``:closLang$exp``
 clos_mtiProof	derive no_mti_def: conv ETA_CONV
 clos_mtiProof	derive v_rel_simps: '\\\\ fs [Boolv'
@@ -5453,9 +5453,9 @@ data_to_word_memoryProof	ML code skipped: val word_eq_ind = theorem "word_eq_ind
 data_to_word_memoryProof	ML code skipped: val list_copy_bwd_def = list_copy_bwd_def |> REWRITE_RULE [m
 data_to_word_memoryProof	ML code skipped: val list_copy_bwd_alias_def = list_copy_bwd_alias_def       
 data_to_word_memoryProof	ML code skipped: val memory_rel_copy_array_NONE_lemma =   memory_rel_RefByte_
-data_to_word_memoryProof	line 180 is 94 characters
-data_to_word_memoryProof	line 393 is 81 characters
-data_to_word_memoryProof	line 1951 is 81 characters
+data_to_word_memoryProof	line 183 is 94 characters
+data_to_word_memoryProof	line 396 is 81 characters
+data_to_word_memoryProof	line 1954 is 81 characters
 word_bignumProof	ML code skipped: val good_dimindex_def = miscTheory.good_dimindex_def; val en
 word_bignumProof	ML code skipped: val shift_def = backend_commonTheory.word_shift_def
 word_bignumProof	ML code skipped: val raw_eval_cases = eval_cases;
@@ -5529,7 +5529,7 @@ data_to_word_gcProof	ML code skipped: val alloc_fail_lemma = alloc_lemma   |> Q.
 data_to_word_gcProof	derive memory_rel_get_var_IMP: no PULL_EXISTS
 data_to_word_gcProof	derive word_ml_inv_get_var_IMP: rule Once/0
 data_to_word_gcProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
-data_to_word_gcProof	line 3222 is 81 characters
+data_to_word_gcProof	line 3223 is 81 characters
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Call]:   rpt gen_tac   \\ 
 word_depthProof	ML code skipped: \\ PairCases_on `x` \\ simp []   \\ TOP_CASE_TAC \\ simp [] 
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Loop]:   rpt gen_tac \\ si
@@ -5579,15 +5579,15 @@ data_to_word_assignProof	derive imp_assign: '"-"] “_ ==> '
 data_to_word_assignProof	FILE_PATCH matches nothing: (wordSem_state_code\s+\((?:wordSem_set_var r v s|wordSem_push_env x y s)\)\s*=\s*)dataSem_state_code
 data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
 data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_cut_env(\s+kept_names\s+s_locals)
-data_to_word_assignProof	line 949 is 80 characters
-data_to_word_assignProof	line 974 is 86 characters
-data_to_word_assignProof	line 1985 is 80 characters
-data_to_word_assignProof	line 1986 is 81 characters
+data_to_word_assignProof	line 951 is 80 characters
+data_to_word_assignProof	line 976 is 86 characters
 data_to_word_assignProof	line 1987 is 80 characters
-data_to_word_assignProof	line 2017 is 80 characters
-data_to_word_assignProof	line 2122 is 80 characters
-data_to_word_assignProof	line 2183 is 85 characters
-data_to_word_assignProof	line 2234 is 83 characters
+data_to_word_assignProof	line 1988 is 81 characters
+data_to_word_assignProof	line 1989 is 80 characters
+data_to_word_assignProof	line 2019 is 80 characters
+data_to_word_assignProof	line 2124 is 80 characters
+data_to_word_assignProof	line 2185 is 85 characters
+data_to_word_assignProof	line 2236 is 83 characters
 wordConvsProof	ML code skipped: fun FIRST_THEN tacs tac = FIRST (map (fn t => t \\ tac) tacs
 wordConvsProof	ML code skipped: val try_cancel_labels_rel_append =   FIRST_THEN [ALL_TAC, ir
 wordConvsProof	derive const_fp_loop_Seq: '=> total (fs'
@@ -5793,7 +5793,7 @@ word_copyProof	ML code skipped: end     | _ =>       if TypeBase.is_case t then
 word_copyProof	ML code skipped: let           val cong = TypeBase.case_cong_of (#1(dom_rng(t
 word_copyProof	ML code skipped: Resume copy_prop_correct[Loop]:   rpt gen_tac >> strip_tac >
 word_copyProof	ML code skipped: Finalise copy_prop_correct;
-word_copyProof	line 553 is 83 characters
+word_copyProof	line 554 is 83 characters
 word_cseProof	ML code skipped: Resume word_cse_wf_data[Move]:   gvs [word_cse_def, wf_canon
 word_cseProof	ML code skipped: Resume word_cse_wf_data[Inst]:   gvs [word_cse_def]   \\ Cas
 word_cseProof	ML code skipped: Resume word_cse_wf_data[Get]:   gvs [word_cse_def]   \\ ‘wf_
@@ -5833,7 +5833,7 @@ word_cseProof	ML code skipped: Resume comp_correct[StoreConsts]:   rpt gen_tac \
 word_cseProof	ML code skipped: Resume comp_correct[ShareInst]:   rpt gen_tac \\ strip_tac  
 word_cseProof	ML code skipped: Resume comp_correct[Loop]:   rpt gen_tac >> strip_tac >>   g
 word_cseProof	ML code skipped: Finalise comp_correct;
-word_cseProof	line 417 is 80 characters
+word_cseProof	line 418 is 80 characters
 word_elimProof	ML code skipped: val get_stack_ind = theorem "get_stack_ind";
 word_elimProof	ML code skipped: Resume word_removal_lemma[Skip]:   simp[wordSemTheory.evalua
 word_elimProof	ML code skipped: Resume word_removal_lemma[Install]:   fs[no_install_def] QED
@@ -6022,8 +6022,8 @@ lab_filterProof	ML code skipped: val upd_pc_tac =   first_assum(qspec_then`0` as
 lab_filterProof	ML code skipped: val share_mem_load_filter_correct_tac =   qexists `t1 with  
 lab_filterProof	ML code skipped: val share_mem_store_filter_correct_tac =   qexists `t1 with 
 stackProps	derive case_eq_thms: not a name
-stackProps	line 904 is 80 characters
-stackProps	line 1038 is 81 characters
+stackProps	line 907 is 80 characters
+stackProps	line 1041 is 81 characters
 stack_removeProof	ML code skipped: val word_shift_def = backend_commonTheory.word_shift_def
 stack_removeProof	Overload num_stubs
 stack_removeProof	ML code skipped: val write_fun2set2 = write_fun2set |> SIMP_RULE std_ss [GSYM
@@ -6124,13 +6124,13 @@ lab_to_targetProof	ML code skipped: \\ spose_not_then assume_tac >> gvs[NOT_LESS
 lab_to_targetProof	ML code skipped: Resume IMP_state_rel_make_init[ISR17]:   drule_then (drule_t
 lab_to_targetProof	ML code skipped: Finalise IMP_state_rel_make_init;
 lab_to_targetProof	derive semantics_make_init: no PULL_EXISTS
-lab_to_targetProof	line 3247 is 92 characters
-lab_to_targetProof	line 3288 is 84 characters
-lab_to_targetProof	line 4509 is 93 characters
-lab_to_targetProof	line 4672 is 89 characters
-lab_to_targetProof	line 4675 is 81 characters
-lab_to_targetProof	line 4732 is 89 characters
-lab_to_targetProof	line 4735 is 81 characters
+lab_to_targetProof	line 3248 is 92 characters
+lab_to_targetProof	line 3289 is 84 characters
+lab_to_targetProof	line 4510 is 93 characters
+lab_to_targetProof	line 4673 is 89 characters
+lab_to_targetProof	line 4676 is 81 characters
+lab_to_targetProof	line 4733 is 89 characters
+lab_to_targetProof	line 4736 is 81 characters
 flat_elimProof	ML code skipped: val find_v_globals_ind = theorem "find_v_globals_ind";
 flat_elimProof	ML code skipped: val find_refs_globals_ind = theorem "find_refs_globals_ind";
 flat_elimProof	ML code skipped: val find_result_globals_ind = theorem "find_result_globals_i
@@ -6361,7 +6361,7 @@ word_to_stackProof	FILE_PATCH matches nothing: stackSem_word_exp\s+\(s:
 word_to_stackProof	FILE_PATCH matches nothing: stackSem_get_var\s+\(THE\s+\(ALOOKUP\s+moves
 word_to_stackProof	FILE_PATCH matches nothing: (\(\\r w\.\s+)word_Inst(\s+\(asm_Const r w\)\))
 word_to_stackProof	FILE_PATCH matches nothing: \bstate_clock_fupd\b
-word_to_stackProof	line 649 is 82 characters
+word_to_stackProof	line 650 is 82 characters
 stack_to_labProof	ML code skipped: val get_labels_def = stackSemTheory.get_labels_def; val get_
 stack_to_labProof	Overload Loc
 stack_to_labProof	derive code_installed'_cons_non_label: '\\\\ fs [code_'
@@ -6545,7 +6545,7 @@ TextIOProof	ML code skipped: val tac =      simp[w82n_n2w8,FD_def,LENGTH_n2w8,ST
 TextIOProof	ML code skipped: val eq_v_thm = fetch "mlbasicsProg" "eq_v_thm"; val eq_num_v
 TextIOProof	ML code skipped: val neq_v_thm = fetch "mlbasicsProg" "neq_v_thm"; val neq_ch
 TextIOProof	Overload all_lines_inode_gen
-TextIOProof	line 1069 is 84 characters
+TextIOProof	line 1071 is 84 characters
 ag32_prog	ML code skipped: val ag32_el_11 = DB.fetch "-" "ag32_el_11"; val ag32_el_dist
 ag32_prog	ML code skipped: val PUSH_IN_INTO_IF = METIS_PROVE []   ``!g x y z. (x IN (if
 ag32_prog	ML code skipped: val lemma =   METIS_PROVE [SPLIT_ag32_proj]   ``p (ag32_proj
@@ -6632,8 +6632,8 @@ ag32_basis_ffiProof	Overload nxt
 ag32_basis_ffiProof	ML code skipped: val is_ag32_init_state_def = ag32_targetTheory.is_ag32_init_
 ag32_basis_ffiProof	ML code skipped: val ag32_ffi_get_arg_count_entrypoint_thm =     EVAL “ag32_f
 ag32_basis_ffiProof	ML code skipped: fun ffi_tac   ag32_ffi_interfer_xxx   ag32_ffi_xxx_code =   
-ag32_basis_ffiProof	line 447 is 85 characters
-ag32_basis_ffiProof	line 469 is 88 characters
+ag32_basis_ffiProof	line 448 is 85 characters
+ag32_basis_ffiProof	line 470 is 88 characters
 ag32BootstrapProof	the overload type_stamp_n is dropped: unparsed input at 33: ';'
 ag32BootstrapProof	the overload term_stamp_n is dropped: unparsed input at 33: ';'
 ag32BootstrapProof	the overload thm_stamp_n is dropped: unparsed input at 32: ';'

@@ -2,7 +2,7 @@
 (*  dataSem: ported from HOL4's
     compiler/backend/semantics/dataSemScript.sml
     A definition theory, with 73 definitions, 5 datatypes and 16
-    theorems.  Needed by 11 files of the port.  *)
+    theorems.  Needed by 12 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -22,6 +22,7 @@ needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/bvlSem.ml";;
 needs "compiler/backend/semantics/closSem.ml";;
 needs "compiler/backend/word_depth.ml";;
+needs "lib/balanced_map.ml";;
 needs "lib/errorMonad.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/lprefix_lub.ml";;
@@ -31,6 +32,7 @@ needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/fpSem.ml";;
+needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)

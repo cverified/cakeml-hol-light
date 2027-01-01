@@ -15,6 +15,7 @@ needs "characteristic/cfHeaps.ml";;
 needs "characteristic/cfStore.ml";;
 needs "lib/ASCIInumbers.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/semanticPrimitives.ml";;

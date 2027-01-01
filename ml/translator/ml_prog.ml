@@ -24,6 +24,7 @@ needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/primSemEnv.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
+needs "semantics/semantics.ml";;
 needs "translator/evaluate_dec.ml";;
 
 (* the theory of this file, and the ones its statements read *)

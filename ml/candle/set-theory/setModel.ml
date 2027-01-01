@@ -44,6 +44,17 @@ let l_model_exists = prove
 
 (* HOL4 setModelScript.sml:176-177: ML code, not ported *)
 
+let is_V_def = new_specification ["is_V"] l_model_exists;;
+
+let v_tyax = prove
+ (`?x:'a+num. is_V x`,
+  MP_TAC is_V_def THEN REWRITE_TAC[is_set_theory_pred_def] THEN
+  DISCH_THEN(CHOOSE_THEN(ACCEPT_TAC o CONJUNCT1)));;
+
+let v_bij = new_type_definition "V" ("mk_V","dest_V") v_tyax;;
+
+let v_mem_rep_def = new_specification ["V_mem_rep"] is_V_def;;
+
 let v_mem_def = new_definition
   `V_mem x y = V_mem_rep (dest_V x) (dest_V y)`;;
 

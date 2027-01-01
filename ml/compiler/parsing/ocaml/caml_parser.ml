@@ -2,7 +2,7 @@
 (*  caml_parser: ported from HOL4's
     compiler/parsing/ocaml/caml_parserScript.sml
     A definition theory, with 5 definitions and no theorems.  Needed
-    by caml_parserProg.ml.  *)
+    by caml_parserProg.ml and compiler64Prog.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -16,6 +16,7 @@ needs "compiler/parsing/ocaml/camlPEG.ml";;
 needs "compiler/parsing/ocaml/camlPtreeConversion.ml";;
 needs "compiler/parsing/ocaml/caml_lex.ml";;
 needs "lib/location.ml";;
+needs "lib/peg.ml";;
 needs "lib/pegexec.ml";;
 needs "lib/simpleSexpParse.ml";;
 needs "misc/misc.ml";;

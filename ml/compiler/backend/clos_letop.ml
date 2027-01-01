@@ -2,7 +2,8 @@
 (*  clos_letop: ported from HOL4's
     compiler/backend/clos_letopScript.sml
     A definition theory, with 5 definitions and 2 theorems.  Needed
-    by clos_known.ml and clos_letopProof.ml.  *)
+    by clos_known.ml, clos_knownProof.ml, clos_letopProof.ml,
+    clos_to_bvlProof.ml and to_bvlProg.ml.  *)
 (* ======================================================== *)
 
 (*

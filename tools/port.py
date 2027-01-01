@@ -2727,6 +2727,7 @@ class Porter:
     # what goes before the block goes there whether the block
     # itself is ported or not (a declaration takes the place of a
     # definition that the port does not make)
+    if key not in overrides.EXTRA_BEFORE: key = (self.thy, b.name)
     if key in overrides.EXTRA_BEFORE and \
        self.extra_wanted(overrides.EXTRA_BEFORE[key]):
       self.out.append(overrides.EXTRA_BEFORE[key].strip() + '\n')
@@ -6010,7 +6011,8 @@ def check_no_run():
 
 
 # a theorem that the port writes by hand, as the file writes it
-BINDING = re.compile(r"^let ([A-Za-z_][A-Za-z_0-9']*)\b", re.M)
+BINDING = re.compile(r"^let ([A-Za-z_][A-Za-z_0-9']*)(?![A-Za-z_0-9'])",
+                     re.M)
 SAME = os.environ.get('CAKE_SAME')
 if SAME:
   sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/hol4')

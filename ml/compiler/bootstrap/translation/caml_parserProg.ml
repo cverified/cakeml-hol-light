@@ -13,6 +13,7 @@ needs "compiler/bootstrap/translation/caml_lexProg.ml";;
 needs "compiler/parsing/ocaml/camlPEG.ml";;
 needs "compiler/parsing/ocaml/camlPtreeConversion.ml";;
 needs "compiler/parsing/ocaml/caml_parser.ml";;
+needs "lib/pegexec.ml";;
 needs "misc/misc.ml";;
 needs "translator/ml_translator.ml";;
 

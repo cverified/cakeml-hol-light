@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/encoders/asm/asmProps.ml";;
+needs "lib/alignment.ml";;
 needs "lib/bitstring.ml";;
 needs "lib/set_sep.ml";;
 needs "misc/misc.ml";;

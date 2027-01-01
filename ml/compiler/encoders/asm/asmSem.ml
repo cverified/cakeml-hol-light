@@ -2,7 +2,7 @@
 (*  asmSem: ported from HOL4's
     compiler/encoders/asm/asmSemScript.sml
     A definition theory, with 24 definitions, 1 datatype and no
-    theorems.  Needed by 9 files of the port.  *)
+    theorems.  Needed by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/encoders/asm/asm.ml";;
+needs "lib/alignment.ml";;
 needs "lib/binary_ieee.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/machine_ieee.ml";;

@@ -29,6 +29,7 @@ needs "compiler/backend/proofs/word_bignumProof.ml";;
 needs "compiler/backend/proofs/word_gcFunctions.ml";;
 needs "compiler/backend/proofs/word_to_wordProof.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
+needs "compiler/backend/semantics/bvlSem.ml";;
 needs "compiler/backend/semantics/dataProps.ml";;
 needs "compiler/backend/semantics/dataSem.ml";;
 needs "compiler/backend/semantics/wordConvs.ml";;

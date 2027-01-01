@@ -11,6 +11,7 @@
   a unique numeric name.
 *)
 
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "misc/misc.ml";;
 

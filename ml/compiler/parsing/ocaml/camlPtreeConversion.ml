@@ -9,6 +9,7 @@
   A theory for converting OCaml parse trees to abstract syntax.
  *)
 
+needs "basis/CommandLineProof.ml";;
 needs "basis/pure/mllist.ml";;
 needs "basis/pure/mlprettyprinter.ml";;
 needs "basis/pure/mlstring.ml";;
@@ -43,6 +44,8 @@ needs "semantics/cmlPtreeConversion.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "semantics/namespace.ml";;
+needs "semantics/tokenUtils.ml";;
+needs "semantics/tokens.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "camlPtreeConversion"

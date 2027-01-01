@@ -2,7 +2,7 @@
 (*  cfDiv: ported from HOL4's
     characteristic/cfDivScript.sml
     A definition theory, with 24 definitions and 91 theorems.
-    Needed by RuntimeProg.ml.  *)
+    Needed by RuntimeProg.ml and candle_prover_semantics.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -18,12 +18,14 @@ needs "characteristic/cfHeaps.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfNormalise.ml";;
 needs "characteristic/cfStore.ml";;
+needs "lib/balanced_map.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/set_sep.ml";;
-needs "lib/sptree.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;
+needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;

@@ -2,7 +2,7 @@
 (*  bviSem: ported from HOL4's
     compiler/backend/semantics/bviSemScript.sml
     A definition theory, with 12 definitions, 3 datatypes and 7
-    theorems.  Needed by 7 files of the port.  *)
+    theorems.  Needed by 8 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -11,6 +11,7 @@
 
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi.ml";;
+needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/bvlSem.ml";;
 needs "lib/errorMonad.ml";;
@@ -18,7 +19,9 @@ needs "lib/integer_word.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/peg.ml";;
 needs "lib/sptree.ml";;
+needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)

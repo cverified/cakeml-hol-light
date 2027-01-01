@@ -1538,7 +1538,7 @@ let theory_ok_sig = prove
 (* HOL4 holSyntaxExtraScript.sml:3050-3106: this statement as HOL4 prints it *)
 let proves_term_ok = prove
  (`!(thyh:(((mlstring,num)fmap#(mlstring,type)fmap)#(holSyntax_term->bool))
-  #holSyntax_term list) (c:holSyntax_term). (|) - thyh c ==> hypset_ok (SND
+  #holSyntax_term list) (c:holSyntax_term). (|-) thyh c ==> hypset_ok (SND
   thyh) /\ ALL (\(p:holSyntax_term). holSyntax_term_ok (FST (FST thyh)) p
   /\ has_type p (holSyntax_Tyapp (implode "bool") [])) (CONS c (SND thyh))`,
   CHEAT_TAC);;

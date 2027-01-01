@@ -21,7 +21,10 @@ needs "compiler/backend/backend_passes.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/displayLang.ml";;
 needs "compiler/backend/presLang.ml";;
+needs "compiler/backend/stack_alloc.ml";;
+needs "compiler/backend/stack_remove.ml";;
 needs "compiler/backend/wordLang.ml";;
+needs "compiler/backend/word_to_stack.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/errorMonad.ml";;
 needs "lib/multiword.ml";;
@@ -33,7 +36,12 @@ needs "pancake/crep_arith.ml";;
 needs "pancake/crep_inline.ml";;
 needs "pancake/crep_to_loop.ml";;
 needs "pancake/loopLang.ml";;
+needs "pancake/loop_live.ml";;
+needs "pancake/loop_to_word.ml";;
 needs "pancake/panLang.ml";;
+needs "pancake/pan_globals.ml";;
+needs "pancake/pan_simp.ml";;
+needs "pancake/pan_structs.ml";;
 needs "pancake/pan_to_crep.ml";;
 needs "pancake/pan_to_target.ml";;
 needs "semantics/ast.ml";;
@@ -412,9 +420,6 @@ let MEM_append_crep_seqs = prove
      crep_prog_size ARB a <= crep_prog_size ARB prog1`,
   CHEAT_TAC);;
 
-(* the clauses in two quotations: e1 is varname and ('a exp); e2 is varname
-   and ('a exp); n is varname and num; w is (5 word) and ('a word), which one
-   quotation cannot typecheck *)
 (* the termination relation that HOL4 gives is
      MEASURE (\x. match x with INL p -> crep_prog_size ARB p
                 | INR p -> option_size (pair_size w2n (crep_prog_size ARB)) p)
@@ -422,8 +427,8 @@ let MEM_append_crep_seqs = prove
    port lets its own machinery find one *)
 (* HOL4 pan_passesScript.sml:481-490: the tactic that proves the termination *)
 let crep_prog_to_display_def,crep_prog_to_display_ind = define_guess_clauses
-  [`(crep_prog_to_display crep_Skip = empty_item (implode "skip")) /\
-    (crep_prog_to_display (crep_ShMem mop v e) =
+  [`crep_prog_to_display crep_Skip = empty_item (implode "skip")`;
+   `crep_prog_to_display (crep_ShMem mop v e) =
          let prefix = (match mop with asm_Load -> [display_String (implode
              "load"); display_String (implode "word")]
                        | asm_Load8 -> [display_String (implode "load");
@@ -442,51 +447,67 @@ let crep_prog_to_display_def,crep_prog_to_display_ind = define_guess_clauses
                            display_String (implode "word32")]) in
            display_Item NONE (implode "shared_mem")
                 (APPEND prefix [num_to_display v; crep_exp_to_display
-                    e])) /\
-    (crep_prog_to_display (crep_ExtCall f e1 e2 e3 e4) =
+                    e])`;
+   `crep_prog_to_display (crep_ExtCall f e1 e2 e3 e4) =
          display_Item NONE (implode "ext_call")
               [display_String f;
                num_to_display e1;
                num_to_display e2;
                num_to_display e3;
-               num_to_display e4]) /\
-    (crep_prog_to_display (crep_StoreGlob w e) =
+               num_to_display e4]`;
+   `crep_prog_to_display (crep_StoreGlob w e) =
          display_Item NONE (implode "store_glob")
               [word_to_display w;
-               crep_exp_to_display e]) /\
-    (crep_prog_to_display (crep_If e p1 p2) =
+               crep_exp_to_display e]`;
+   `crep_prog_to_display (crep_If e p1 p2) =
          display_Item NONE (implode "if")
               [crep_exp_to_display e;
                crep_prog_to_display p1;
-               crep_prog_to_display p2]) /\
-    (crep_prog_to_display (crep_While e p) =
+               crep_prog_to_display p2]`;
+   `crep_prog_to_display (crep_While e p) =
          display_Item NONE (implode "while")
               [crep_exp_to_display e;
-               crep_prog_to_display p]) /\
-    (crep_prog_to_display (crep_Dec n e p) =
+               crep_prog_to_display p]`;
+   `crep_prog_to_display (crep_Dec n e p) =
          display_Item NONE (implode "dec")
               [display_Tuple [num_to_display n; display_String (implode
                   ":="); crep_exp_to_display e];
-               crep_prog_to_display p]) /\
-    (crep_prog_to_display (crep_Assign n exp) =
+               crep_prog_to_display p]`;
+   `crep_prog_to_display (crep_Assign n exp) =
          display_Tuple [num_to_display n;
                 display_String (implode ":=");
-                crep_exp_to_display exp]) /\
-    (crep_prog_to_display (crep_Primitive lhss pop rhss) =
+                crep_exp_to_display exp]`;
+   `crep_prog_to_display (crep_Primitive lhss pop rhss) =
          display_Tuple [display_Tuple (MAP num_to_display lhss);
                 display_String (implode ":=");
                 insert_es (primop_to_display pop) (MAP num_to_display
-                    rhss)]) /\
-    (crep_prog_to_display crep_Tick = empty_item (implode "tick")) /\
-    (crep_prog_to_display (crep_Return es) =
+                    rhss)]`;
+   `crep_prog_to_display (crep_Store e1 e2) = display_Tuple
+        [display_String (implode "mem"); crep_exp_to_display e1;
+         display_String (implode ":="); crep_exp_to_display e2]`;
+   `crep_prog_to_display (crep_Store32 e1 e2) = display_Tuple
+        [display_String (implode "mem"); crep_exp_to_display e1;
+         display_String (implode ":="); display_String (implode
+             "32bit"); crep_exp_to_display e2]`;
+   `crep_prog_to_display (crep_StoreByte e1 e2) = display_Tuple
+        [display_String (implode "mem"); crep_exp_to_display e1;
+         display_String (implode ":="); display_String (implode
+             "byte"); crep_exp_to_display e2]`;
+   `crep_prog_to_display crep_Tick = empty_item (implode "tick")`;
+   `crep_prog_to_display (crep_Break n) = item_with_num (implode "break") n`;
+   `crep_prog_to_display (crep_Continue n) = item_with_num (implode
+    "continue") n`;
+   `crep_prog_to_display (crep_Return es) =
          display_Item NONE (implode "return") (MAP crep_exp_to_display
-             es)) /\
-    (crep_prog_to_display (crep_Seq prog1 prog2) =
+             es)`;
+   `crep_prog_to_display (crep_Raise w) =
+         item_with_word (implode "raise") w`;
+   `crep_prog_to_display (crep_Seq prog1 prog2) =
         (let xs = append (misc_Append (crep_seqs prog1) (crep_seqs prog2))
             in
            separate_lines (implode "seq") (MAP crep_prog_to_display
-               xs))) /\
-    (crep_prog_to_display (crep_Call ret_opt f args) =
+               xs))`;
+   `crep_prog_to_display (crep_Call ret_opt f args) =
          match ret_opt with NONE ->
              display_Item NONE (implode "tail_call")
                   [display_String f;
@@ -502,28 +523,11 @@ let crep_prog_to_display_def,crep_prog_to_display_ind = define_guess_clauses
                     display_Item NONE (implode "call")
                          [display_String f;
                           display_Tuple (MAP crep_exp_to_display args);
-                          crep_prog_to_display_handler handler]]) /\
-    (crep_prog_to_display_handler NONE = empty_item (implode "no_handler")) /\
-    (crep_prog_to_display_handler (SOME (w,p)) =
+                          crep_prog_to_display_handler handler]]`;
+   `crep_prog_to_display_handler NONE = empty_item (implode "no_handler")`;
+   `crep_prog_to_display_handler (SOME (w,p)) =
         display_Item NONE (implode "handler")
-          [display_Tuple [word_to_display w; crep_prog_to_display p]])`;
-   `(crep_prog_to_display (crep_Store e1 e2) = display_Tuple
-        [display_String (implode "mem"); crep_exp_to_display e1;
-         display_String (implode ":="); crep_exp_to_display e2]) /\
-    (crep_prog_to_display (crep_Store32 e1 e2) = display_Tuple
-        [display_String (implode "mem"); crep_exp_to_display e1;
-         display_String (implode ":="); display_String (implode
-             "32bit"); crep_exp_to_display e2]) /\
-    (crep_prog_to_display (crep_StoreByte e1 e2) = display_Tuple
-        [display_String (implode "mem"); crep_exp_to_display e1;
-         display_String (implode ":="); display_String (implode
-             "byte"); crep_exp_to_display e2]) /\
-    (crep_prog_to_display (crep_Break n) = item_with_num (implode "break") n)
-      /\
-    (crep_prog_to_display (crep_Continue n) = item_with_num (implode
-    "continue") n) /\
-    (crep_prog_to_display (crep_Raise w) =
-         item_with_word (implode "raise") w)`];;
+          [display_Tuple [word_to_display w; crep_prog_to_display p]]`];;
 
 let crep_fun_to_display_def = new_definition
   `crep_fun_to_display (nm,args,body) =

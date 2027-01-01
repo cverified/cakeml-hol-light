@@ -2,7 +2,7 @@
 (*  ast_extras: ported from HOL4's
     candle/prover/ast_extrasScript.sml
     A definition theory, with 5 definitions and 4 theorems.  Needed
-    by 10 files of the port.  *)
+    by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -12,6 +12,7 @@
 needs "semantics/ast.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
+needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ast_extras"

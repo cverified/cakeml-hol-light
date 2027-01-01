@@ -15,6 +15,7 @@ needs "compiler/backend/semantics/wordProps.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/backend/word_unreach.ml";;
+needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 
 (* the theory of this file, and the ones its statements read *)

@@ -2,7 +2,7 @@
 (*  semantics: ported from HOL4's
     semantics/semanticsScript.sml
     A definition theory, with 6 definitions, 2 datatypes and no
-    theorems.  Needed by 13 files of the port.  *)
+    theorems.  Needed by 14 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -13,6 +13,8 @@ needs "lib/grammar.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/sptree.ml";;
 needs "semantics/cmlPtreeConversion.ml";;
+needs "semantics/evaluate.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "semantics/primTypes.ml";;

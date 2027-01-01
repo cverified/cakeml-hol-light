@@ -3,7 +3,7 @@
     pancake/pan_structsScript.sml
     A definition theory, with 8 definitions, 1 datatype and no
     theorems.  Needed by from_pancake32Prog.ml,
-    from_pancake64Prog.ml and pan_to_word.ml.  *)
+    from_pancake64Prog.ml, pan_passes.ml and pan_to_word.ml.  *)
 (* ======================================================== *)
 
 (*

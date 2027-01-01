@@ -16,6 +16,7 @@ needs "candle/prover/candle_kernel_vals.ml";;
 needs "candle/prover/candle_prover_evaluate.ml";;
 needs "candle/prover/candle_prover_inv.ml";;
 needs "candle/prover/perms.ml";;
+needs "candle/standard/syntax/holSyntax.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;

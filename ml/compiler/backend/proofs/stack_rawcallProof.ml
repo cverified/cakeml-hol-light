@@ -15,7 +15,9 @@ needs "compiler/backend/semantics/stackSem.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/stack_rawcall.ml";;
+needs "compiler/backend/wordLang.ml";;
 needs "lib/sptree.ml";;
+needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "stack_rawcallProof"

@@ -10,6 +10,7 @@
 *)
 
 needs "basis/Word8Prog.ml";;
+needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "Word8ArrayProg"

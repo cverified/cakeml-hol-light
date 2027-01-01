@@ -19,6 +19,10 @@
 exception Cake_differ of term * term;;
 exception Cake_fuel;;
 
+(* does a pattern match, and what has to be known before one can say *)
+type same_step = Same_yes of (term * term) list | Same_no | Same_done
+               | Same_con of term * term | Same_prop of term;;
+
 let hol4_eqterm =
   (* ---- normal form ---- *)
   let rec strip tm =
@@ -40,7 +44,13 @@ let hol4_eqterm =
     if is_var p then mk_abs(p,b) else
     let l,r = dest_pair p in
     uncurry_tm (tuple_abs l (tuple_abs r b)) () in
-  let fupds = Hashtbl.create 100 in
+  (* updates of different fields of a record, in one order *)
+  let upd f =
+    match f with
+      Comb(Const(u,_),_) ->
+        let n = String.length u in
+        if n > 5 && String.sub u (n - 5) 5 = "_fupd" then u else ""
+    | _ -> "" in
   let rec nf tm =
     match tm with
       Var _ -> tm
@@ -73,7 +83,12 @@ let hol4_eqterm =
              let bit i = if (n / i) mod 2 = 1 then `T` else `F` in
              list_mk_comb(`ASCII`,map bit [128;64;32;16;8;4;2;1])
          with Failure _ -> mk_comb(f,x))
-    | _ -> mk_comb(f,x) in
+    | _ ->
+        let u = upd f in
+        (match x with
+           Comb(g,y) when u <> "" && upd g <> "" && upd g < u ->
+             mk_comb(g,red f y)
+         | _ -> mk_comb(f,x)) in
   (* ---- constructors ---- *)
   let conof = Hashtbl.create 100 in
   let constructors ty =
@@ -130,108 +145,107 @@ let hol4_eqterm =
          | _ -> failwith "clauses")
     | _ -> failwith "clauses" in
   let rec matchp (st,pr) vs e p =
-    (* `Yes subst | `No | `Con (e,c) | `Prop p *)
-    if is_var p && mem p vs then `Yes [e,p] else
-    if is_var p then (if e = p then `Yes [] else `Prop(mk_eq(e,p))) else
+        if is_var p && mem p vs then Same_yes [e,p] else
+    if is_var p then (if e = p then Same_yes [] else Same_prop(mk_eq(e,p))) else
     match head p with
       Some(c,ps,h) ->
         (match head e with
            Some(d,es,_) ->
-             if c <> d then `No else
+             if c <> d then Same_no else
              itlist2 (fun e p r ->
                match r with
-                 `No -> `No
+                 Same_no -> Same_no
                | _ -> (match matchp (st,pr) vs e p,r with
-                         `No,_ -> `No
-                       | `Yes a,`Yes b -> `Yes (a @ b)
-                       | `Yes _,r -> r
-                       | s,_ -> s)) es ps (`Yes [])
+                         Same_no,_ -> Same_no
+                       | Same_yes a,Same_yes b -> Same_yes (a @ b)
+                       | Same_yes _,r -> r
+                       | s,_ -> s)) es ps (Same_yes [])
          | None ->
              if literal e && is_numeral e then
                (if c = "SUC" then
                   matchp (st,pr) vs
                     (mk_numeral(dest_numeral e -/ num_1)) (hd ps)
-                else `No)
+                else Same_no)
              else if exists (fun (t,l) -> aconv t e && mem c l) st
-             then `No else `Con(e,h))
+             then Same_no else Same_con(e,h))
     | None ->
-        if aconv e p then `Yes [] else
-        if literal e && literal p then `No else
+        if aconv e p then Same_yes [] else
+        if literal e && literal p then Same_no else
         (match e with
            Comb(Const("SUC",_),m) when is_numeral p ->
              matchp (st,pr) vs m (mk_numeral(dest_numeral p -/ num_1))
          | _ ->
          if is_numeral p &&
-            exists (fun (t,l) -> aconv t e && mem "SUC" l) st then `No else
+            exists (fun (t,l) -> aconv t e && mem "SUC" l) st then Same_no else
          decide pr (mk_eq(e,p)))
   and decide pr q =
     match (try Some(snd(find (fun (t,_) -> aconv t q) pr))
            with Failure _ -> None) with
-      Some true -> `Yes []
-    | Some false -> `No
-    | None -> `Prop q in
+      Some true -> Same_yes []
+    | Some false -> Same_no
+    | None -> Same_prop q in
   (* one side as far as it goes: the term, and what it is stuck on *)
   let rec whnf (st,pr) tm =
     burn ();
     match tm with
       Comb(Comb(Const("_MATCH",_),e),cs) ->
         let e,s = whnf (st,pr) e in
-        if s <> `Done then tm,s else
+        if s <> Same_done then tm,s else
         let rec go l =
           match l with
-            [] -> mk_const("ARB",[type_of tm,aty]),`Done
+            [] -> mk_const("ARB",[type_of tm,aty]),Same_done
           | (vs,p,g,r)::l ->
               (match matchp (st,pr) vs e p with
-                 `No -> go l
-               | `Yes sub ->
+                 Same_no -> go l
+               | Same_yes sub ->
                    (match g with
                       None -> whnf (st,pr) (nf (vsubst sub r))
                     | Some g ->
                         let g = nf (vsubst sub g) in
                         (match whnfb (st,pr) g with
-                           `Yes _ -> whnf (st,pr) (nf (vsubst sub r))
-                         | `No -> go l
+                           Same_yes _ -> whnf (st,pr) (nf (vsubst sub r))
+                         | Same_no -> go l
                          | s -> tm,s))
-               | (`Con _ | `Prop _) as s -> tm,s) in
+               | (Same_con _ | Same_prop _) as s -> tm,s) in
         go (clauses cs)
     | Comb(Const("_FUNCTION",_),cs) ->
         let x = genvar(fst(dest_fun_ty(type_of tm))) in
         mk_abs(x,mk_comb(mk_comb(mk_const("_MATCH",
-          [type_of x,aty; snd(dest_fun_ty(type_of tm)),bty]),x),cs)),`Done
+          [type_of x,aty; snd(dest_fun_ty(type_of tm)),bty]),x),cs)),Same_done
     | Comb(Comb(Comb(Const("COND",_),c),a),b) ->
         (match whnfb (st,pr) c with
-           `Yes _ -> whnf (st,pr) a
-         | `No -> whnf (st,pr) b
+           Same_yes _ -> whnf (st,pr) a
+         | Same_no -> whnf (st,pr) b
          | s -> tm,s)
     | Comb(f,x) ->
         let f',s = whnf (st,pr) f in
-        if s <> `Done then tm,s else
+        if s <> Same_done then tm,s else
         (match f' with
            Abs(_,_) -> whnf (st,pr) (nf (mk_comb(f',x)))
-         | _ when f' == f -> tm,`Done
-         | _ -> mk_comb(f',x),`Done)
-    | _ -> tm,`Done
+         | _ when f' == f -> tm,Same_done
+         | _ -> mk_comb(f',x),Same_done)
+    | _ -> tm,Same_done
   and whnfb (st,pr) c =
-    if c = `T` then `Yes [] else if c = `F` then `No else
+    if c = `T` then Same_yes [] else if c = `F` then Same_no else
     match c with
       Comb(Comb(Const("=",_),a),b) when type_of a <> bool_ty ->
-        if aconv a b then `Yes [] else
-        if literal a && literal b then `No else
+        if aconv a b then Same_yes [] else
+        if literal a && literal b then Same_no else
         (match head a,head b with
-           Some(p,_,_),Some(q,_,_) when p <> q -> `No
+           Some(p,_,_),Some(q,_,_) when p <> q -> Same_no
          | _,Some(_,[],_) when not (literal b) || is_numeral b ->
              (match matchp (st,pr) [] a b with
-                `Prop _ -> decide pr c | r -> r)
+                Same_prop _ -> decide pr c | r -> r)
          | _ -> decide pr c)
     | Comb(Const("~",_),a) ->
         (match whnfb (st,pr) a with
-           `Yes _ -> `No | `No -> `Yes [] | s -> s)
+           Same_yes _ -> Same_no | Same_no -> Same_yes [] | s -> s)
     | _ ->
       (match decide pr c with
-         `Prop _ ->
+         Same_prop _ ->
            let c',s = whnf (st,pr) c in
-           if s <> `Done then s else
-           if c' = c then `Prop c else whnfb (st,pr) c'
+           if s <> Same_done then s else
+           if c' = c then Same_prop c else whnfb (st,pr) c'
        | r -> r) in
   fun a b ->
     let tv1 = Hashtbl.create 10 and tv2 = Hashtbl.create 10 in
@@ -259,7 +273,7 @@ let hol4_eqterm =
       burn ();
       if aconv a b then () else
       let a',s = whnf st a and b',t = whnf st b in
-      if s = `Done && t = `Done then struc st a' b' else
+      if s = Same_done && t = Same_done then struc st a' b' else
       (* the same split on both sides, compared piece by piece *)
       let ok =
         match a',b' with
@@ -276,11 +290,11 @@ let hol4_eqterm =
         | _ -> false in
       if ok then () else
       let b' = sync b' in
-      let _,t = if t = `Done then b',t else whnf st b' in
-      split st a' b' (if s = `Done then t else s)
+      let _,t = if t = Same_done then b',t else whnf st b' in
+      split st a' b' (if s = Same_done then t else s)
     and split (st,pr) a b s =
       match s with
-        `Con(e,h) ->
+        Same_con(e,h) ->
           let c,hty = dest_const h in
           let tys,_ = splitlist dest_fun_ty hty in
           let xs = map genvar tys in
@@ -292,7 +306,7 @@ let hol4_eqterm =
                          with Failure _ -> []) in
           let all = constructors (type_of e) in
           if subset all ex then () else same ((e,ex)::both,pr) a b
-      | `Prop p ->
+      | Same_prop p ->
           same (st,(p,true)::pr) a b;
           same (st,(p,false)::pr) a b
       | _ -> raise(Cake_differ(a,b))
@@ -425,3 +439,15 @@ let hol4_check (nm,a,b) =
    | Cake_fuel -> say ("DIFF " ^ nm ^ " | fuel | ")
    | Failure s -> say ("DIFF " ^ nm ^ " | failure " ^ s ^ " | ")
    | Invalid_argument s -> say ("DIFF " ^ nm ^ " | invalid " ^ s ^ " | "));;
+
+(* all of them, and none of them for longer than two seconds *)
+exception Cake_slow;;
+let hol4_check_all () =
+  Sys.set_signal Sys.sigalrm
+    (Sys.Signal_handle (fun _ -> raise Cake_slow));
+  do_list (fun ((n,_,_) as p) ->
+      ignore(Unix.alarm 2);
+      (try hol4_check p with Cake_slow ->
+         print_string ("HOL4SAME DIFF " ^ n ^ " | slow | \n"));
+      ignore(Unix.alarm 0))
+    (rev !hol4_pairs);;

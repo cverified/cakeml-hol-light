@@ -11,7 +11,13 @@
 
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/backend/bvi.ml";;
+needs "compiler/backend/bvi_inline.ml";;
+needs "compiler/backend/bvi_let.ml";;
 needs "compiler/backend/bvi_tailrec.ml";;
+needs "compiler/backend/bvi_tmc.ml";;
+needs "compiler/backend/bvl.ml";;
+needs "compiler/backend/bvl_inline.ml";;
 needs "compiler/backend/bvl_to_bvi.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/proofs/bvi_inlineProof.ml";;

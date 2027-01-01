@@ -12,6 +12,7 @@
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/semantics/stackProps.ml";;
 needs "compiler/backend/semantics/stackSem.ml";;
+needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/stack_names.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/sptree.ml";;

@@ -2,7 +2,7 @@
 (*  word_bignum: ported from HOL4's
     compiler/backend/word_bignumScript.sml
     A definition theory, with 17 definitions, 2 datatypes and 2
-    theorems.  Needed by 13 files of the port.  *)
+    theorems.  Needed by 15 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -11,6 +11,7 @@
   that is part of the HOL distribution in mc_multiwordTheory.
 *)
 
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi_tailrec.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/wordLang.ml";;

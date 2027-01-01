@@ -10,7 +10,9 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
+needs "compiler/bootstrap/translation/decProg.ml";;
 needs "compiler/bootstrap/translation/x64Prog.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/bitstring.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;

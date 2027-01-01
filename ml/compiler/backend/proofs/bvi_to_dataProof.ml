@@ -11,13 +11,16 @@
 
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/backend/bvi.ml";;
 needs "compiler/backend/bvi_to_data.ml";;
 needs "compiler/backend/closLang.ml";;
+needs "compiler/backend/dataLang.ml";;
 needs "compiler/backend/proofs/data_liveProof.ml";;
 needs "compiler/backend/proofs/data_simpProof.ml";;
 needs "compiler/backend/proofs/data_spaceProof.ml";;
 needs "compiler/backend/semantics/bviProps.ml";;
 needs "compiler/backend/semantics/bviSem.ml";;
+needs "compiler/backend/semantics/bvlSem.ml";;
 needs "compiler/backend/semantics/dataProps.ml";;
 needs "compiler/backend/semantics/dataSem.ml";;
 needs "lib/sptree.ml";;

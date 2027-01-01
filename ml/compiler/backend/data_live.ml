@@ -2,8 +2,8 @@
 (*  data_live: ported from HOL4's
     compiler/backend/data_liveScript.sml
     A definition theory, with 2 definitions and 1 theorem.  Needed
-    by bvi_to_data.ml, dataSem.ml, data_liveProof.ml and
-    wordProps.ml.  *)
+    by backend_passes.ml, bvi_to_data.ml, dataSem.ml,
+    data_liveProof.ml, to_data_cv.ml and wordProps.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -16,6 +16,7 @@ needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/dataLang.ml";;
 needs "lib/sptree.ml";;
+needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "data_live"

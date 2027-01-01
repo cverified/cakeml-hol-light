@@ -2,7 +2,7 @@
 (*  evaluateProps: ported from HOL4's
     semantics/proofs/evaluatePropsScript.sml
     A proof theory about evaluate.ml, with 5 definitions and 87
-    theorems.  Needed by 28 files of the port.  *)
+    theorems.  Needed by 30 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -10,7 +10,6 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "candle/standard/semantics/holAxioms.ml";;
 needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;

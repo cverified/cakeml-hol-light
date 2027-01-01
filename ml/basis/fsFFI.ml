@@ -14,6 +14,8 @@ needs "basis/Marshalling.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
+needs "compiler/parsing/cmlPEG.ml";;
+needs "lib/indexedLists.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "fsFFI"

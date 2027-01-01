@@ -2,8 +2,8 @@
 (*  bvl_inline: ported from HOL4's
     compiler/backend/bvl_inlineScript.sml
     A definition theory, with 20 definitions and 14 theorems.
-    Needed by backend_passes.ml, bvl_inlineProof.ml and
-    bvl_to_bvi.ml.  *)
+    Needed by backendProof.ml, backend_passes.ml,
+    bvl_inlineProof.ml, bvl_to_bvi.ml and bvl_to_bviProof.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -14,6 +14,7 @@
 
 needs "compiler/backend/bvl.ml";;
 needs "compiler/backend/bvl_handle.ml";;
+needs "compiler/backend/closLang.ml";;
 needs "lib/sptree.ml";;
 
 (* the theory of this file, and the ones its statements read *)

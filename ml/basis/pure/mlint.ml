@@ -2,7 +2,7 @@
 (*  mlint: ported from HOL4's
     basis/pure/mlintScript.sml
     A definition theory, with 20 definitions and 41 theorems.
-    Needed by 15 files of the port.  *)
+    Needed by 18 files of the port.  *)
 (* ======================================================== *)
 
 (*

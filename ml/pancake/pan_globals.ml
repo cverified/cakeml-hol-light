@@ -3,7 +3,7 @@
     pancake/pan_globalsScript.sml
     A definition theory, with 11 definitions, 1 datatype and no
     theorems.  Needed by from_pancake32Prog.ml,
-    from_pancake64Prog.ml and pan_to_word.ml.  *)
+    from_pancake64Prog.ml, pan_passes.ml and pan_to_word.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -12,6 +12,7 @@
 
 needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/byte.ml";;
 needs "pancake/panLang.ml";;
 

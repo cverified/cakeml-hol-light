@@ -13,14 +13,22 @@ needs "basis/pure/mlstring.ml";;
 needs "basis/pure/mlvector.ml";;
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/backend/bvi.ml";;
+needs "compiler/backend/bvl.ml";;
+needs "compiler/backend/bvl_to_bvi.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_known.ml";;
+needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/data_to_word.ml";;
+needs "compiler/backend/flat_pattern.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/presLang.ml";;
 needs "compiler/backend/serialiser/num_list_enc_dec.ml";;
 needs "compiler/backend/serialiser/num_tree_enc_dec.ml";;
 needs "compiler/backend/source_to_flat.ml";;
+needs "compiler/backend/stack_to_lab.ml";;
+needs "compiler/backend/word_to_stack.ml";;
+needs "compiler/backend/word_to_word.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
@@ -109,12 +117,14 @@ add_simp closLang_const_enc'_thm;;
 
 (* HOL4 backend_enc_decScript.sml:226: ML code, not ported *)
 
+(* HOL4 backend_enc_decScript.sml:228-235: this statement as HOL4 prints it *)
 make_size "clos_exp";;
 (* [local] *)
 let MEM_exp_size = prove
- (`(!xs x. MEM x xs ==> clos_exp_size x <= list_size clos_exp_size xs) /\
-   (!xs x y. MEM (x,y) xs ==> clos_exp_size y <= list_size (pair_size (\x.
-     x) clos_exp_size) xs)`,
+ (`(!(xs1:clos_exp list) (x1:clos_exp). x1 IN set_of_list xs1 ==>
+  clos_exp_size x1 <= list_size clos_exp_size xs1) /\ (!(xs:(num#clos_exp)
+  list) (x:num) (y:clos_exp). (x,y) IN set_of_list xs ==> clos_exp_size y <=
+  list_size (pair_size (\x. x) clos_exp_size) xs)`,
   CHEAT_TAC);;
 
 (* closLang_int_op_enc', which the next block uses, is made by ML code of
@@ -567,10 +577,12 @@ cake_declare "closLang_exp_dec'" `:num_tree->clos_exp`;;
 
 (* HOL4 backend_enc_decScript.sml:244-258: the definition *)
 
+(* HOL4 backend_enc_decScript.sml:260-265: this statement as HOL4 prints it *)
 make_size "bvl_exp";;
 (* [local] *)
 let bvl_MEM_exp_size = prove
- (`(!xs x. MEM x xs ==> bvl_exp_size x <= list_size bvl_exp_size xs)`,
+ (`!(xs:bvl_exp list) (x:bvl_exp). x IN set_of_list xs ==> bvl_exp_size x <=
+  list_size bvl_exp_size xs`,
   CHEAT_TAC);;
 
 let closLang_exp_enc'_thm = prove

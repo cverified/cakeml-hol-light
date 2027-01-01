@@ -16,6 +16,8 @@ needs "compiler/backend/bvl_const.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/semantics/bvlSem.ml";;
 needs "lib/sptree.ml";;
+needs "misc/misc.ml";;
+needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)

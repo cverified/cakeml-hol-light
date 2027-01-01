@@ -2,7 +2,7 @@
 (*  targetSem: ported from HOL4's
     compiler/backend/semantics/targetSemScript.sml
     A definition theory, with 19 definitions, 2 datatypes and no
-    theorems.  Needed by 9 files of the port.  *)
+    theorems.  Needed by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -14,6 +14,7 @@
 needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/lab_to_target.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
+needs "compiler/backend/wordLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "compiler/encoders/asm/asmSem.ml";;

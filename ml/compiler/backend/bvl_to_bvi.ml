@@ -2,7 +2,7 @@
 (*  bvl_to_bvi: ported from HOL4's
     compiler/backend/bvl_to_bviScript.sml
     A definition theory, with 34 definitions, 1 datatype and 17
-    theorems.  Needed by 7 files of the port.  *)
+    theorems.  Needed by 16 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -424,14 +424,14 @@ let compile_op_pmatch = prove
   (clos_Const (&0))) []; bvi_Op (clos_MemOp (clos_RefByte T)) [bvi_Op
   (clos_IntOp (clos_Const (&0))) []; bvi_Call 0 (SOME SumListLength_location)
   [bvi_Var 0; bvi_Op (clos_IntOp (clos_Const (&0))) []] NONE]] NONE) |
-  clos_MemOp (clos_CopyByte T) -> bvi_Let (if LENGTH c1 < 3 then SmartAppend
-  c1 (REPLICATE 3 (bvi_Op (clos_IntOp (clos_Const (&0))) [])) else c1)
-  (bvi_Let [bvi_Op (clos_MemOp (clos_RefByte T)) [bvi_Op (clos_IntOp
-  (clos_Const (&0))) []; bvi_Var 0]] (bvi_Let [bvi_Op (clos_MemOp
-  (clos_CopyByte F)) [bvi_Op (clos_IntOp (clos_Const (&0))) []; bvi_Var 0;
-  bvi_Var 1; bvi_Var 2; bvi_Var 3]] (bvi_Var 1))) | clos_Label l -> bvi_Op
-  (clos_Label (bvl_num_stubs + bvl_to_bvi_namespaces * l)) c1 | clos_BlockOp
-  (clos_Build ps) -> bvi_Op (clos_BlockOp (clos_Build ps)) c1 | clos_BlockOp
+  clos_MemOp (clos_CopyByte T) -> bvi_Let (if LENGTH c1 < 3 then APPEND c1
+  (REPLICATE 3 (bvi_Op (clos_IntOp (clos_Const (&0))) [])) else c1) (bvi_Let
+  [bvi_Op (clos_MemOp (clos_RefByte T)) [bvi_Op (clos_IntOp (clos_Const
+  (&0))) []; bvi_Var 0]] (bvi_Let [bvi_Op (clos_MemOp (clos_CopyByte F))
+  [bvi_Op (clos_IntOp (clos_Const (&0))) []; bvi_Var 0; bvi_Var 1; bvi_Var 2;
+  bvi_Var 3]] (bvi_Var 1))) | clos_Label l -> bvi_Op (clos_Label
+  (bvl_num_stubs + bvl_to_bvi_namespaces * l)) c1 | clos_BlockOp (clos_Build
+  ps) -> bvi_Op (clos_BlockOp (clos_Build ps)) c1 | clos_BlockOp
   (clos_EqualConst p) -> bvi_Op (clos_BlockOp (clos_EqualConst p)) c1 |
   clos_MemOp (clos_MutCons tag i) -> bvi_Let c1 (bvi_Op (clos_IntOp
   (clos_Const (&0))) []) | clos_MemOp clos_UpdateCons -> bvi_Let c1 (bvi_Op

@@ -17,6 +17,7 @@ needs "compiler/backend/word_alloc.ml";;
 needs "compiler/backend/word_inst.ml";;
 needs "compiler/backend/word_simp.ml";;
 needs "compiler/bootstrap/translation/basis_defProg.ml";;
+needs "compiler/bootstrap/translation/decProg.ml";;
 needs "lib/integer_word.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;

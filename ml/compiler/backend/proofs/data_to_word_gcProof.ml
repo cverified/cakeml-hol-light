@@ -15,6 +15,7 @@ needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/backend/dataLang.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/gc/copying_gc.ml";;
 needs "compiler/backend/gc/gc_combined.ml";;

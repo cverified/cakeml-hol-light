@@ -2,7 +2,7 @@
 (*  panLang: ported from HOL4's
     pancake/panLangScript.sml
     A definition theory, with 24 definitions, 10 datatypes and 2
-    theorems.  Needed by 17 files of the port.  *)
+    theorems.  Needed by 18 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -18,6 +18,7 @@ needs "compiler/backend/backend_common.ml";;
 (* for overloading the shift operation *)
 needs "compiler/encoders/asm/asm.ml";;
 (* for binop and cmp *)
+needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "panLang"

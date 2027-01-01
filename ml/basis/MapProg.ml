@@ -11,6 +11,7 @@
 *)
 
 needs "basis/ArrayProg.ml";;
+needs "basis/pure/mlmap.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "lib/balanced_map.ml";;
 needs "lib/ternaryComparisons.ml";;

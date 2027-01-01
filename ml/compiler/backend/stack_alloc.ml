@@ -2,8 +2,7 @@
 (*  stack_alloc: ported from HOL4's
     compiler/backend/stack_allocScript.sml
     A definition theory, with 32 definitions and 2 theorems.  Needed
-    by stack_allocProof.ml, stack_to_lab.ml, stack_to_labProof.ml,
-    to_target32Prog.ml and to_target64Prog.ml.  *)
+    by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -15,6 +14,7 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;

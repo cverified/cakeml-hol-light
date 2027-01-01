@@ -13,7 +13,10 @@
 needs "basis/pure/mllist.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/backend.ml";;
+needs "compiler/backend/stack_alloc.ml";;
+needs "compiler/backend/stack_remove.ml";;
 needs "compiler/backend/word_depth.ml";;
+needs "compiler/backend/word_to_stack.ml";;
 needs "compiler/backend/word_to_word.ml";;
 needs "lib/sptree.ml";;
 needs "pancake/panLang.ml";;

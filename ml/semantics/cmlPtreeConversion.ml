@@ -12,12 +12,14 @@
 
 needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/closLang.ml";;
+needs "compiler/parsing/cmlPEG.ml";;
 needs "lib/grammar.ml";;
 needs "lib/location.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/tokenUtils.ml";;
+needs "semantics/tokens.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "cmlPtreeConversion"
@@ -1473,8 +1475,8 @@ let ptree_Expr_def' = prove
   OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck andt
   tokens_AndT)) (OPTION_BIND (ptree_AndFDecls single)
   (\(fdecs:(mlstring#mlstring#ast_exp) list). OPTION_BIND (ptree_FDecl
-  fdecpt) (\(fdec:mlstring#mlstring#ast_exp). SOME (OPTION_CHOICE fdecs
-  [fdec])))) | (CONS v14 v15) -> NONE)))))))
+  fdecpt) (\(fdec:mlstring#mlstring#ast_exp). SOME (APPEND fdecs [fdec])))) |
+  (CONS v14 v15) -> NONE)))))))
   /\ (!(ast:(tokens_token,MMLnonT,locs)parsetree). ptree_FDecl ast = (match
   ast with Lf v -> NONE | Nd v13 subs -> (match v13 with (nt,v51) ->
   OPTION_IGNORE_BIND (OPTION_GUARD (nt = INL nFDecl)) (match subs with [] ->
@@ -1787,8 +1789,8 @@ let ptree_Expr_others = prove
   OPTION_IGNORE_BIND (OPTION_GUARD (cmlPtreeConversion_tokcheck andt
   tokens_AndT)) (OPTION_BIND (ptree_AndFDecls single)
   (\(fdecs:(mlstring#mlstring#ast_exp) list). OPTION_BIND (ptree_FDecl
-  fdecpt) (\(fdec:mlstring#mlstring#ast_exp). SOME (OPTION_CHOICE fdecs
-  [fdec])))) | (CONS v14 v15) -> NONE)))) else NONE))))
+  fdecpt) (\(fdec:mlstring#mlstring#ast_exp). SOME (APPEND fdecs [fdec])))) |
+  (CONS v14 v15) -> NONE)))) else NONE))))
   /\ (!(ast:(tokens_token,MMLnonT,locs)parsetree). ptree_FDecl ast = (match
   ast with Lf v -> NONE | Nd v12 subs -> (match v12 with (nt,v51) -> (if nt =
   INL nFDecl then (match subs with [] -> NONE | (CONS fname_pt v3) -> (match

@@ -2,8 +2,8 @@
 (*  stack_rawcall: ported from HOL4's
     compiler/backend/stack_rawcallScript.sml
     A definition theory, with 7 definitions and 4 theorems.  Needed
-    by stack_rawcallProof.ml, stack_to_lab.ml and
-    stack_to_labProof.ml.  *)
+    by backend_asm.ml, backend_passes.ml, stack_rawcallProof.ml,
+    stack_to_lab.ml and stack_to_labProof.ml.  *)
 (* ======================================================== *)
 
 (*

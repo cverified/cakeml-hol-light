@@ -14,6 +14,7 @@ needs "compiler/backend/semantics/wordConvs.ml";;
 needs "compiler/backend/semantics/wordProps.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/word_remove.ml";;
+needs "lib/sptree.ml";;
 needs "semantics/typeSystem.ml";;
 
 (* the theory of this file, and the ones its statements read *)

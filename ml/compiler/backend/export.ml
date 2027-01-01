@@ -14,8 +14,8 @@ needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "basis/pure/mlvector.ml";;
 needs "compiler/backend/data_space.ml";;
+needs "lib/balanced_map.ml";;
 needs "lib/regexp_compiler.ml";;
-needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 
 (* the theory of this file, and the ones its statements read *)

@@ -19,6 +19,7 @@ needs "characteristic/cfLetAuto.ml";;
 needs "characteristic/cfMain.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)

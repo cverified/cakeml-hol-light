@@ -12,6 +12,7 @@
 *)
 
 needs "basis/HashtableProg.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)

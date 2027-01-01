@@ -10,11 +10,15 @@
 *)
 
 needs "characteristic/cfFFIType.ml";;
+needs "compiler/backend/bvi.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/bviSem.ml";;
 needs "compiler/backend/semantics/bvlProps.ml";;
 needs "lib/sptree.ml";;
+needs "misc/misc.ml";;
+needs "semantics/ffi/ffi.ml";;
+needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)

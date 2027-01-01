@@ -2,8 +2,7 @@
 (*  cmlPEG: ported from HOL4's
     compiler/parsing/cmlPEGScript.sml
     A definition theory, with 25 definitions and 17 theorems.
-    Needed by camlPtreeConversion.ml, cmlParse.ml, fromSexp.ml,
-    infer.ml, parserProg.ml, pegComplete.ml and pegSound.ml.  *)
+    Needed by 10 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -20,6 +19,7 @@ needs "lib/simpleSexpParse.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/gram.ml";;
 needs "semantics/tokenUtils.ml";;
+needs "semantics/tokens.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "cmlPEG"

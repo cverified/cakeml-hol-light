@@ -19,6 +19,7 @@ needs "candle/standard/monadic/holKernelProof.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "candle/syntax-lib/holSyntaxLib.ml";;
+needs "lib/indexedLists.ml";;
 needs "lib/regexp_compiler.ml";;
 needs "semantics/typeSystem.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;

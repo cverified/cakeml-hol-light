@@ -2,8 +2,7 @@
 (*  clos_annotate: ported from HOL4's
     compiler/backend/clos_annotateScript.sml
     A definition theory, with 13 definitions and 15 theorems.
-    Needed by clos_annotateProof.ml, clos_to_bvl.ml and
-    to_closProg.ml.  *)
+    Needed by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*

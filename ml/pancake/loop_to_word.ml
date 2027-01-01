@@ -2,8 +2,8 @@
 (*  loop_to_word: ported from HOL4's
     pancake/loop_to_wordScript.sml
     A definition theory, with 11 definitions and no theorems.
-    Needed by from_pancake32Prog.ml, from_pancake64Prog.ml and
-    pan_to_word.ml.  *)
+    Needed by from_pancake32Prog.ml, from_pancake64Prog.ml,
+    pan_passes.ml and pan_to_word.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -16,6 +16,7 @@ needs "compiler/backend/wordLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/sptree.ml";;
 needs "pancake/loopLang.ml";;
+needs "pancake/panLang.ml";;
 needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)

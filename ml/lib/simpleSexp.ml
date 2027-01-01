@@ -6,6 +6,7 @@
     simpleSexpPEG.ml and simpleSexpParse.ml.  *)
 (* ======================================================== *)
 
+needs "lib/grammar.ml";;
 needs "lib/peg.ml";;
 
 (* of no theory of the port: what it registers is in the scope of every file *)

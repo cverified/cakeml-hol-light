@@ -9,7 +9,6 @@
   Proof about the primitive semantic environment
 *)
 
-needs "characteristic/cfFFIType.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;

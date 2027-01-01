@@ -10,7 +10,6 @@
   about the compiler backend.
 *)
 
-needs "candle/standard/semantics/holAxioms.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/typeSystem.ml";;

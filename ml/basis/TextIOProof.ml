@@ -2,7 +2,7 @@
 (*  TextIOProof: ported from HOL4's
     basis/TextIOProofScript.sml
     A proof theory, with 43 definitions and 352 theorems.  Needed by
-    7 files of the port.  *)
+    12 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -26,7 +26,9 @@ needs "characteristic/cfMain.ml";;
 needs "lib/int_arith.ml";;
 needs "lib/set_sep.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/namespace.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/monadic/ml_monad_translator.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;

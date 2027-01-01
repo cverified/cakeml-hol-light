@@ -2,7 +2,7 @@
 (*  bvlSem: ported from HOL4's
     compiler/backend/semantics/bvlSemScript.sml
     A definition theory, with 23 definitions, 4 datatypes and 10
-    theorems.  Needed by 10 files of the port.  *)
+    theorems.  Needed by 18 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -22,9 +22,11 @@ needs "lib/integer_word.ml";;
 needs "lib/lprefix_lub.ml";;
 needs "lib/peg.ml";;
 needs "lib/sptree.ml";;
+needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/fpSem.ml";;
+needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)

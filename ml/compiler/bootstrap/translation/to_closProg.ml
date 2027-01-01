@@ -16,6 +16,7 @@ needs "compiler/backend/clos_known.ml";;
 needs "compiler/backend/clos_mti.ml";;
 needs "compiler/backend/clos_number.ml";;
 needs "compiler/backend/flat_to_clos.ml";;
+needs "compiler/bootstrap/translation/decProg.ml";;
 needs "compiler/bootstrap/translation/to_flatProg.ml";;
 needs "translator/ml_translator.ml";;
 

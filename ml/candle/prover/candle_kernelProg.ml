@@ -129,6 +129,7 @@ let check_cexp_closed_ind_def = new_definition
   v22 x4_v18_))) ==> P v22 v23) ==> (!(v22:mlstring list) (v23:compute_exp).
   P v22 v23))`;;
 
+(* HOL4 candle_kernelProgScript.sml:76-87: this statement as HOL4 prints it *)
 (* [local] *)
 let check_cexp_closed_ind = prove
  (`check_cexp_closed_ind`,

@@ -9,7 +9,9 @@
   Correctness proof for bvl_handle
 *)
 
+needs "compiler/backend/bvl.ml";;
 needs "compiler/backend/bvl_handle.ml";;
+needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/db_vars.ml";;
 needs "compiler/backend/proofs/bvl_constProof.ml";;
 needs "compiler/backend/semantics/bvlProps.ml";;

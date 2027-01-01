@@ -2,7 +2,8 @@
 (*  addPrintVals: ported from HOL4's
     compiler/printing/addPrintValsScript.sml
     A definition theory, with 21 definitions, 1 datatype and no
-    theorems.  Needed by printTweaks.ml and repl_init_types.ml.  *)
+    theorems.  Needed by printTweaks.ml, repl_check_and_tweak.ml and
+    repl_init_types.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -12,6 +13,7 @@
    checking to know the type of "x".
 *)
 
+needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlprettyprinter.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "compiler/inference/infer.ml";;

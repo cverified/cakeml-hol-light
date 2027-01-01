@@ -2,8 +2,8 @@
 (*  pan_simp: ported from HOL4's
     pancake/pan_simpScript.sml
     A definition theory, with 6 definitions and 3 theorems.  Needed
-    by from_pancake32Prog.ml, from_pancake64Prog.ml and
-    pan_to_word.ml.  *)
+    by from_pancake32Prog.ml, from_pancake64Prog.ml, pan_passes.ml
+    and pan_to_word.ml.  *)
 (* ======================================================== *)
 
 (*

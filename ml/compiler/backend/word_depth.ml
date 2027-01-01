@@ -12,6 +12,7 @@
 *)
 
 needs "compiler/backend/wordLang.ml";;
+needs "lib/sptree.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "word_depth"

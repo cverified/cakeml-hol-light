@@ -9,6 +9,7 @@
    The top-level printing adjustment, as called by the REPL.
 *)
 
+needs "basis/TextIOProof.ml";;
 needs "basis/pure/mlsexp.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/syntax/holSyntax.ml";;

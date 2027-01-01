@@ -15,6 +15,7 @@ needs "basis/PrettyPrinterProg.ml";;
 needs "basis/RuntimeProof.ml";;
 needs "basis/SexpProg.ml";;
 needs "basis/TextIOProof.ml";;
+needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlprettyprinter.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "characteristic/cfApp.ml";;

@@ -10,7 +10,10 @@
   Finish translation of the 32-bit version of the compiler.
 *)
 
+needs "basis/CommandLineProof.ml";;
+needs "basis/TextIOProof.ml";;
 needs "basis/basis_ffi.ml";;
+needs "basis/fsFFIProps.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
 needs "characteristic/cfApp.ml";;
@@ -22,6 +25,7 @@ needs "compiler/bootstrap/translation/ag32Prog.ml";;
 needs "compiler/bootstrap/translation/arm7Prog.ml";;
 needs "compiler/compiler.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/evaluate_dec.ml";;
 needs "translator/ml_prog.ml";;

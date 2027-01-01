@@ -9,7 +9,10 @@
   Finish translation of the 64-bit version of the compiler.
 *)
 
+needs "basis/CommandLineProof.ml";;
+needs "basis/TextIOProof.ml";;
 needs "basis/basis_ffi.ml";;
+needs "basis/fsFFIProps.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
 needs "characteristic/cfApp.ml";;
@@ -21,8 +24,12 @@ needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/export.ml";;
 needs "compiler/bootstrap/translation/mipsProg.ml";;
 needs "compiler/compiler.ml";;
+needs "compiler/inference/infer.ml";;
 needs "compiler/parsing/cmlParse.ml";;
+needs "compiler/parsing/ocaml/caml_parser.ml";;
+needs "lib/peg.ml";;
 needs "lib/pegexec.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "translator/evaluate_dec.ml";;

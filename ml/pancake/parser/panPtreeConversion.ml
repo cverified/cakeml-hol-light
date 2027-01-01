@@ -19,6 +19,7 @@
 needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlmap.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/grammar.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/location.ml";;

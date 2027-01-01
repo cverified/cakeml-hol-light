@@ -10,6 +10,7 @@
   This file defines what those restrictions are.
 *)
 
+needs "candle/prover/ast_extras.ml";;
 needs "candle/prover/candle_kernel_vals.ml";;
 needs "candle/prover/candle_prover_inv.ml";;
 needs "semantics/ast.ml";;

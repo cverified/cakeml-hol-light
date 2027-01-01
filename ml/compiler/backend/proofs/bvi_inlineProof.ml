@@ -12,12 +12,16 @@
   their bodies and arities agree with the compiled code table.
 *)
 
+needs "compiler/backend/bvi.ml";;
 needs "compiler/backend/bvi_inline.ml";;
+needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/bviProps.ml";;
 needs "compiler/backend/semantics/bviSem.ml";;
+needs "compiler/backend/semantics/bvlSem.ml";;
 needs "compiler/encoders/asm/asmProps.ml";;
 needs "lib/sptree.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)

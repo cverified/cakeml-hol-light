@@ -2,8 +2,8 @@
 (*  loop_live: ported from HOL4's
     pancake/loop_liveScript.sml
     A definition theory, with 6 definitions and 5 theorems.  Needed
-    by crep_to_loop.ml, from_pancake32Prog.ml and
-    from_pancake64Prog.ml.  *)
+    by crep_to_loop.ml, from_pancake32Prog.ml, from_pancake64Prog.ml
+    and pan_passes.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -11,6 +11,7 @@
 *)
 
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/sptree.ml";;
 needs "pancake/loopLang.ml";;
 needs "pancake/loop_call.ml";;

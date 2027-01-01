@@ -2,8 +2,7 @@
 (*  flat_pattern: ported from HOL4's
     compiler/backend/flat_patternScript.sml
     A definition theory, with 20 definitions, 1 datatype and 5
-    theorems.  Needed by backendProof.ml, backend_passes.ml,
-    flat_patternProof.ml, source_to_flat.ml and to_data_cv.ml.  *)
+    theorems.  Needed by 6 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -24,6 +23,7 @@ needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
 needs "lib/indexedLists.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "flat_pattern"

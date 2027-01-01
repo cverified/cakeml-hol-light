@@ -15,6 +15,7 @@ needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/semantics/closSem.ml";;
+needs "lib/sptree.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "clos_constantProof"

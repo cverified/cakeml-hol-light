@@ -9,6 +9,7 @@
   Correctness proof for word_copy
 *)
 
+needs "basis/CommandLineProof.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/reg_alloc/reg_alloc.ml";;

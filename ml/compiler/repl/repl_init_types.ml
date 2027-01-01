@@ -11,6 +11,7 @@
   initial environment of the read-eval-print loop.
 *)
 
+needs "basis/CommandLineProof.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "compiler/inference/infer.ml";;
 needs "compiler/inference/infer_cv.ml";;

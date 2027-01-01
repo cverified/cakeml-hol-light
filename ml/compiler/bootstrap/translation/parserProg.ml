@@ -16,6 +16,8 @@ needs "compiler/parsing/cmlPEG.ml";;
 needs "compiler/parsing/cmlParse.ml";;
 needs "lib/grammar.ml";;
 needs "lib/location.ml";;
+needs "lib/pegexec.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/cmlPtreeConversion.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/semanticPrimitives.ml";;

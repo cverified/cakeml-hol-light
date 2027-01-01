@@ -10,6 +10,7 @@
   combination of parsing, type inference, compiler backend.
 *)
 
+needs "compiler/backend/backend.ml";;
 needs "compiler/backend/backend_passes.ml";;
 needs "compiler/backend/proofs/backendProof.ml";;
 needs "compiler/backend/proofs/lab_to_targetProof.ml";;
@@ -24,6 +25,7 @@ needs "compiler/inference/proofs/type_dCanon.ml";;
 needs "compiler/parsing/cmlParse.ml";;
 needs "compiler/parsing/proofs/pegComplete.ml";;
 needs "compiler/parsing/proofs/pegSound.ml";;
+needs "lib/peg.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/lexer_fun.ml";;
 needs "semantics/primTypes.ml";;

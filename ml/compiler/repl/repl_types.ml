@@ -18,6 +18,7 @@ needs "compiler/inference/proofs/inferSound.ml";;
 needs "compiler/repl/evaluate_init.ml";;
 needs "compiler/repl/evaluate_skip.ml";;
 needs "compiler/repl/repl_check_and_tweak.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;

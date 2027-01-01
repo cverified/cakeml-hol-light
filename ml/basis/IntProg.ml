@@ -14,6 +14,7 @@ needs "basis/mlbasicsProg.ml";;
 needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "lib/ternaryComparisons.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
 
@@ -208,9 +209,9 @@ let int_cmp_v_def = new_specification ["int_cmp_v"] (prove
  (`?(int_cmp_v':semanticPrimitives_v). T`,
   CHEAT_TAC));;
 
+(* HOL4 IntProgScript.sml:185-198: this statement as HOL4 prints it *)
 let num_cmp_v_thm = prove
- (`(Arrow NUM (Arrow NUM ORDERING_TYPE))
-  (semanticPrimitives_num_cmp:num->num->ordering) int_cmp_v`,
+ (`Arrow NUM (Arrow NUM ORDERING_TYPE) num_compare int_cmp_v`,
   CHEAT_TAC);;
 
 (* HOL4 IntProgScript.sml:200: ML code, not ported *)

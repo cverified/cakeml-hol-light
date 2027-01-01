@@ -10,6 +10,7 @@
 *)
 
 needs "characteristic/cfFFIType.ml";;
+needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_op.ml";;
 needs "compiler/backend/semantics/closProps.ml";;

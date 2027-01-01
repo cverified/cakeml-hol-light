@@ -11,6 +11,7 @@
 
 needs "compiler/bootstrap/translation/from_pancake32Prog.ml";;
 needs "compiler/bootstrap/translation/to_target32Prog.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/bitstring.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;

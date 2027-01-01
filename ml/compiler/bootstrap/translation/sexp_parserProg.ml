@@ -14,6 +14,7 @@ needs "compiler/bootstrap/translation/decodeProg.ml";;
 needs "compiler/parsing/fromSexp.ml";;
 needs "compiler/parsing/lexer_impl.ml";;
 needs "lib/ASCIInumbers.ml";;
+needs "lib/integer_word.ml";;
 needs "lib/peg.ml";;
 needs "lib/simpleSexp.ml";;
 needs "lib/simpleSexpPEG.ml";;

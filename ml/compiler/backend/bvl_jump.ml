@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/backend/bvl.ml";;
+needs "compiler/backend/closLang.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "bvl_jump"

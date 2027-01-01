@@ -2,7 +2,7 @@
 (*  wordSem: ported from HOL4's
     compiler/backend/semantics/wordSemScript.sml
     A definition theory, with 77 definitions, 4 datatypes and 16
-    theorems.  Needed by 32 files of the port.  *)
+    theorems.  Needed by 31 files of the port.  *)
 (* ======================================================== *)
 
 (*

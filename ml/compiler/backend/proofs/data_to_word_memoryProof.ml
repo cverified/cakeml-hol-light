@@ -12,6 +12,8 @@
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/backend/closLang.ml";;
+needs "compiler/backend/clos_known.ml";;
 needs "compiler/backend/data_space.ml";;
 needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/gc/copying_gc.ml";;
@@ -21,6 +23,7 @@ needs "compiler/backend/gc/gen_gc.ml";;
 needs "compiler/backend/gc/gen_gc_partial.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/proofs/word_gcFunctions.ml";;
+needs "compiler/backend/semantics/bvlSem.ml";;
 needs "compiler/backend/semantics/dataProps.ml";;
 needs "compiler/backend/semantics/dataSem.ml";;
 needs "compiler/backend/semantics/labSem.ml";;

@@ -2,7 +2,7 @@
 (*  grammar: ported from HOL4's
     examples/formal-languages/context-free/grammarScript.sml
     A HOL4 library theory, of which the port has the definitions
-    that CakeML needs.  Needed by 15 files of the port.  *)
+    that CakeML needs.  Needed by 17 files of the port.  *)
 (* ======================================================== *)
 
 needs "lib/location.ml";;

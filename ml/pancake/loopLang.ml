@@ -17,6 +17,7 @@ needs "lib/sptree.ml";;
 (* for num_set *)
 needs "pancake/panLang.ml";;
 (* for primop *)
+needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "loopLang"

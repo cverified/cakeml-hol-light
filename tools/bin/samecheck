@@ -1,0 +1,25 @@
+#!/bin/sh
+# samecheck : compare every statement of the port with the one that HOL4
+# prints (the dumps of tools/bin/hol4all): ports everything with HOL4's
+# text after each block, loads that as an abstract, and compares the
+# terms in the session, which stays (hol-abs0, 1.5 GB: repl-kill abs0).
+# The report is tmp/same-check.out (tools/hol4/samecheck.ml says what
+# its lines mean) and tmp/same-noread.txt, what HOL Light could not read
+# of HOL4's.  One job at a time: nothing else big next to it.
+C=/home/freek/claude/hol-light/cakeml
+PATH=/home/freek/claude/hol-light/bin:$C/tools/bin:$PATH
+cd $C || exit 1
+repl-kill abs0 > /dev/null 2>&1
+(ulimit -v 4000000
+CAKE_SAME=1 CAKE_SOFT=1 JOBS=1 CAKE_STATE=$C/tmp/state-same.pkl \
+  python3 -I tools/dryport.py tmp/same > tmp/same.out 2>&1) || exit 1
+CAKE_ML=$C/tmp/same CAKE_EXTRA=$C/tools/hol4/same.ml SHARDS=1 \
+  absfast > tmp/absfast.out 2>&1
+grep -a "^HOL4SAME NO" tmp/abs-raw0.out > tmp/same-noread.txt
+TIMEOUT=60 repl-step abs0 "loadt \"$C/tools/hol4/samecheck.ml\";;" \
+  > /dev/null
+TIMEOUT=900 repl-step abs0 "hol4_check_all ();;" > tmp/same-check.out
+for k in yes DIFF; do
+  echo "$k: $(grep -a -c "^HOL4SAME $k" tmp/same-check.out)"
+done
+echo "not read: $(wc -l < tmp/same-noread.txt)"

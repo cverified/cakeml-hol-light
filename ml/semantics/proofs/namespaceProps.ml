@@ -2,7 +2,7 @@
 (*  namespaceProps: ported from HOL4's
     semantics/proofs/namespacePropsScript.sml
     A proof theory about namespace.ml, with 3 definitions and 96
-    theorems.  Needed by 29 files of the port.  *)
+    theorems.  Needed by 30 files of the port.  *)
 (* ======================================================== *)
 
 (*

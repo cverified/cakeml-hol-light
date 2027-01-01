@@ -12,12 +12,15 @@
 needs "basis/pure/mlvector.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/backend/bvi.ml";;
 needs "compiler/backend/bvi_tmc.ml";;
+needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/semantics/backendProps.ml";;
 needs "compiler/backend/semantics/bviProps.ml";;
 needs "compiler/backend/semantics/bviSem.ml";;
 needs "compiler/backend/semantics/bvlSem.ml";;
 needs "lib/sptree.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/proofs/semanticPrimitivesProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 

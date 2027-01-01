@@ -11,6 +11,9 @@
 *)
 
 needs "compiler/backend/backend.ml";;
+needs "compiler/backend/bvl_to_bvi.ml";;
+needs "compiler/backend/clos_to_bvl.ml";;
+needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/presLang.ml";;
 needs "lib/sptree.ml";;
 

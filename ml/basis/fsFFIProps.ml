@@ -2,7 +2,7 @@
 (*  fsFFIProps: ported from HOL4's
     basis/fsFFIPropsScript.sml
     A proof theory about fsFFI.ml, with 19 definitions and 127
-    theorems.  Needed by 7 files of the port.  *)
+    theorems.  Needed by 10 files of the port.  *)
 (* ======================================================== *)
 
 (*

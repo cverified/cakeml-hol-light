@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/bootstrap/translation/arm7Prog.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/bitstring.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;

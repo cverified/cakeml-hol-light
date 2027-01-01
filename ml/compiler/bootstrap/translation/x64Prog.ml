@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/bootstrap/translation/from_pancake64Prog.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/bitstring.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;

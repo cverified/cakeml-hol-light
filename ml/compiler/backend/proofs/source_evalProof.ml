@@ -13,6 +13,7 @@
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/flat_to_clos.ml";;
 needs "lib/peg.ml";;
+needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/ffi/ffi.ml";;

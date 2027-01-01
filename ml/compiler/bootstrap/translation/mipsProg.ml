@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/bootstrap/translation/riscvProg.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "semantics/evaluate.ml";;
 needs "translator/ml_translator.ml";;
 

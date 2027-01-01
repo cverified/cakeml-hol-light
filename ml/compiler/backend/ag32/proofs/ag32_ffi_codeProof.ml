@@ -19,6 +19,7 @@ needs "compiler/encoders/ag32/proofs/ag32_targetProof.ml";;
 needs "lib/alignment.ml";;
 needs "lib/bitstring.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "ag32_ffi_codeProof"

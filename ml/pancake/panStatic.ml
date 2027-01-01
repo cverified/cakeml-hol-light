@@ -2,7 +2,7 @@
 (*  panStatic: ported from HOL4's
     pancake/panStaticScript.sml
     A definition theory, with 50 definitions, 14 datatypes and no
-    theorems.  Needed by compiler.ml.  *)
+    theorems.  Needed by compiler.ml and replProof.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -68,6 +68,7 @@
     - Mismatched operands
 *)
 
+needs "basis/CommandLineProof.ml";;
 needs "basis/pure/mlint.ml";;
 needs "basis/pure/mllist.ml";;
 needs "basis/pure/mlmap.ml";;

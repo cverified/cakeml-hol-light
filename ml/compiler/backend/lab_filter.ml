@@ -11,6 +11,7 @@
 *)
 
 needs "compiler/backend/labLang.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "lab_filter"

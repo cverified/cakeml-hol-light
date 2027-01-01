@@ -19,6 +19,7 @@ needs "lib/pegexec.ml";;
 needs "lib/simpleSexpParse.ml";;
 needs "semantics/cmlPtreeConversion.ml";;
 needs "semantics/gram.ml";;
+needs "semantics/tokens.ml";;
 needs "semantics/typeSystem.ml";;
 
 (* the theory of this file, and the ones its statements read *)

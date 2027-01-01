@@ -1895,6 +1895,8 @@ CLAUSE_BY_FUNCTION = set([
 
 
 CLAUSE_FORM = set([
+  # the w of StoreGlob is a 5 word and the one of a handler an 'a word
+  ('pan_passes', 'crep_prog_to_display_def'),
   ('ast', 'every_exp_def'),
   # compile_pat reads an ast pattern and builds a flatLang one,
   # and the two have the same constructor names: the clause form

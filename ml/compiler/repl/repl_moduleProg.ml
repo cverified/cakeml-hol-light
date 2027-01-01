@@ -45,6 +45,8 @@
 
 *)
 
+needs "basis/TextIOProof.ml";;
+needs "basis/pure/mllist.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/prover/candle_kernelProg.ml";;
 needs "characteristic/cfApp.ml";;

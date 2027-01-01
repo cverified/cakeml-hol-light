@@ -19,6 +19,7 @@ needs "compiler/bootstrap/translation/compiler32Prog.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "lib/sptree.ml";;
 needs "semantics/proofs/semanticsProps.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 
 (* the theory of this file, and the ones its statements read *)

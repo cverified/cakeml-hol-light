@@ -2,7 +2,7 @@
 (*  word_simp: ported from HOL4's
     compiler/backend/word_simpScript.sml
     A definition theory, with 25 definitions and 7 theorems.  Needed
-    by 7 files of the port.  *)
+    by 10 files of the port.  *)
 (* ======================================================== *)
 
 (*

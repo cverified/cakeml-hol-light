@@ -14,6 +14,7 @@ needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/lab_filter.ml";;
 needs "compiler/backend/semantics/labProps.ml";;
 needs "compiler/backend/semantics/labSem.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)

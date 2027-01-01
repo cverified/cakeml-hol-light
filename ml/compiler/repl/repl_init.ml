@@ -10,9 +10,13 @@
 *)
 
 needs "basis/CommandLineProg.ml";;
+needs "basis/CommandLineProof.ml";;
+needs "basis/TextIOProof.ml";;
 needs "basis/basis_ffi.ml";;
+needs "basis/fsFFIProps.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
+needs "candle/standard/syntax/holSyntax.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfStore.ml";;
@@ -21,6 +25,7 @@ needs "compiler/repl/repl_init_types.ml";;
 needs "compiler/repl/repl_moduleProg.ml";;
 needs "compiler/repl/repl_types.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/semanticPrimitives.ml";;

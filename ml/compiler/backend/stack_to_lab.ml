@@ -2,7 +2,7 @@
 (*  stack_to_lab: ported from HOL4's
     compiler/backend/stack_to_labScript.sml
     A definition theory, with 9 definitions, 1 datatype and 1
-    theorem.  Needed by 7 files of the port.  *)
+    theorem.  Needed by 8 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -12,6 +12,7 @@
 *)
 
 needs "compiler/backend/bvl_to_bvi.ml";;
+needs "compiler/backend/data_to_word.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/stackLang.ml";;
 needs "compiler/backend/stack_alloc.ml";;
@@ -19,6 +20,7 @@ needs "compiler/backend/stack_names.ml";;
 needs "compiler/backend/stack_rawcall.ml";;
 needs "compiler/backend/stack_remove.ml";;
 needs "compiler/backend/word_to_stack.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "misc/misc.ml";;
 
 (* the theory of this file, and the ones its statements read *)

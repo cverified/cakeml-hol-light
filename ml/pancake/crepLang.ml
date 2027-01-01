@@ -20,6 +20,7 @@ needs "compiler/encoders/asm/asm.ml";;
 needs "lib/byte.ml";;
 needs "pancake/panLang.ml";;
 (* for primop *)
+needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "crepLang"

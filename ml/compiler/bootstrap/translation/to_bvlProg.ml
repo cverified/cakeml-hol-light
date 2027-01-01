@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/backend/backend.ml";;
+needs "compiler/backend/clos_letop.ml";;
 needs "compiler/bootstrap/translation/to_closProg.ml";;
 needs "translator/ml_translator.ml";;
 

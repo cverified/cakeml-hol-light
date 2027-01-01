@@ -2,7 +2,7 @@
 (*  stack_remove: ported from HOL4's
     compiler/backend/stack_removeScript.sml
     A definition theory, with 27 definitions and 1 theorem.  Needed
-    by 8 files of the port.  *)
+    by 11 files of the port.  *)
 (* ======================================================== *)
 
 (*

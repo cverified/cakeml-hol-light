@@ -2,7 +2,7 @@
 (*  holSyntax: ported from HOL4's
     candle/standard/syntax/holSyntaxScript.sml
     A definition theory, with 42 definitions, 3 datatypes and 9
-    theorems.  Needed by 31 files of the port.  *)
+    theorems.  Needed by 33 files of the port.  *)
 (* ======================================================== *)
 
 (*

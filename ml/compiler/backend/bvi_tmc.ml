@@ -2,7 +2,8 @@
 (*  bvi_tmc: ported from HOL4's
     compiler/backend/bvi_tmcScript.sml
     A definition theory, with 27 definitions, 1 datatype and 33
-    theorems.  Needed by bvi_tmcProof.ml and bvl_to_bvi.ml.  *)
+    theorems.  Needed by backendProof.ml, backend_passes.ml,
+    bvi_tmcProof.ml, bvl_to_bvi.ml and bvl_to_bviProof.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -11,6 +12,7 @@
 
 needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/bvi.ml";;
+needs "compiler/backend/closLang.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "bvi_tmc"

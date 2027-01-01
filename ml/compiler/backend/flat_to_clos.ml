@@ -2,8 +2,7 @@
 (*  flat_to_clos: ported from HOL4's
     compiler/backend/flat_to_closScript.sml
     A definition theory, with 17 definitions and 9 theorems.  Needed
-    by backend.ml, backendProof.ml, flat_to_closProof.ml,
-    source_evalProof.ml, to_closProg.ml and to_data_cv.ml.  *)
+    by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -18,6 +17,8 @@ needs "compiler/backend/backend_common.ml";;
 needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_interp.ml";;
 needs "compiler/backend/flatLang.ml";;
+needs "lib/indexedLists.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/fpSem.ml";;
 
 (* the theory of this file, and the ones its statements read *)

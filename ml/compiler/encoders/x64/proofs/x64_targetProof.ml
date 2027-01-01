@@ -10,6 +10,7 @@
 *)
 
 needs "compiler/encoders/asm/asmProps.ml";;
+needs "lib/binary_ieee.ml";;
 needs "lib/bitstring.ml";;
 needs "lib/integer_word.ml";;
 

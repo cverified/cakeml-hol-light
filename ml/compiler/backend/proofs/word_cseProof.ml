@@ -19,6 +19,7 @@ needs "compiler/backend/wordLang.ml";;
 needs "compiler/backend/word_cse.ml";;
 needs "compiler/backend/word_simp.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "lib/balanced_map.ml";;
 needs "lib/comparison.ml";;
 needs "lib/sptree.ml";;
 needs "lib/ternaryComparisons.ml";;

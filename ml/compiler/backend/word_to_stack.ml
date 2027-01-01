@@ -2,7 +2,7 @@
 (*  word_to_stack: ported from HOL4's
     compiler/backend/word_to_stackScript.sml
     A definition theory, with 45 definitions, 1 datatype and no
-    theorems.  Needed by 7 files of the port.  *)
+    theorems.  Needed by 12 files of the port.  *)
 (* ======================================================== *)
 
 (*

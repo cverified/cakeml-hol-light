@@ -2,7 +2,7 @@
 (*  labSem: ported from HOL4's
     compiler/backend/semantics/labSemScript.sml
     A definition theory, with 37 definitions, 2 datatypes and 2
-    theorems.  Needed by 7 files of the port.  *)
+    theorems.  Needed by 5 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -13,7 +13,9 @@ needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/labLang.ml";;
 needs "compiler/backend/semantics/targetSem.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
+needs "compiler/backend/wordLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
+needs "compiler/encoders/asm/asmSem.ml";;
 needs "lib/alignment.ml";;
 needs "lib/binary_ieee.ml";;
 needs "lib/byte.ml";;
@@ -23,6 +25,7 @@ needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/fpSem.ml";;
+needs "semantics/semanticPrimitives.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "labSem"

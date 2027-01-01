@@ -2,7 +2,7 @@
 (*  holKernelProof: ported from HOL4's
     candle/standard/monadic/holKernelProofScript.sml
     A proof theory about holKernel.ml, with 8 definitions and 178
-    theorems.  Needed by 13 files of the port.  *)
+    theorems.  Needed by 14 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -510,10 +510,12 @@ let type_subst_bool = prove
   (holSyntax_Tyapp (implode "bool") [])`,
   CHEAT_TAC);;
 
+(* HOL4 holKernelProofScript.sml:800-804: this statement as HOL4 prints it *)
 (* [local] *)
 let type_subst_fun = prove
- (`holKernel_type_subst i (ast_Fun ty1 ty2) = (\s t. holSyntax_Tyapp (implode
-  "fun") [s; t]) (holKernel_type_subst i ty1) (holKernel_type_subst i ty2)`,
+ (`holKernel_type_subst (i:(type#type) list) (holSyntax_Tyapp (implode "fun")
+  [(ty1:type); (ty2:type)]) = holSyntax_Tyapp (implode "fun")
+  [holKernel_type_subst i ty1; holKernel_type_subst i ty2]`,
   CHEAT_TAC);;
 
 (* [local] *)
@@ -921,12 +923,12 @@ let term_type_Comb_Equal = prove
   "bool") [])`,
   CHEAT_TAC);;
 
+(* HOL4 holKernelProofScript.sml:2011-2051: this statement as HOL4 prints it *)
 let ABS_thm = prove
- (`(ABS tm th1 s = (res,s')) /\
-   TERM defs tm /\
-   THM defs th1 /\
-   STATE defs s ==>
-     (s' = s) /\ (!th. (res = M_success th) ==> THM defs th)`,
+ (`abs (tm:holSyntax_term) (th1:thm) (s:hol_refs) =
+  ((res:(thm,hol_exn)exc),(s':hol_refs)) /\ TERM (defs:holSyntax_update list)
+  tm /\ THM defs th1 /\ STATE defs s ==> s' = s /\ (!(th:thm). res =
+  M_success th ==> THM defs th)`,
   CHEAT_TAC);;
 
 let BETA_thm = prove
@@ -1170,8 +1172,10 @@ let safe_mk_eq_not_clash = prove
   CHEAT_TAC);;
 add_simp safe_mk_eq_not_clash;;
 
+(* HOL4 holKernelProofScript.sml:3161-3166: this statement as HOL4 prints it *)
 let ABS_not_clash = prove
- (`~(ABS x y z = (M_failure (holKernel_Clash tm),refs))`,
+ (`~(abs (x:holSyntax_term) (y:thm) (z:hol_refs) = (M_failure
+  (holKernel_Clash (tm:holSyntax_term)),(refs:hol_refs)))`,
   CHEAT_TAC);;
 add_simp ABS_not_clash;;
 

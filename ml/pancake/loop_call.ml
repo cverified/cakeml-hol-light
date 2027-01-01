@@ -11,6 +11,7 @@
 *)
 
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/encoders/asm/asm.ml";;
 needs "lib/sptree.ml";;
 needs "pancake/loopLang.ml";;
 

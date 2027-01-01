@@ -1433,6 +1433,11 @@ class Ctx:
   @printed.setter
   def printed(self, on):
     printed_grammar(on)
+    # (and its names are the constants themselves, no overload)
+    if on and not self.is_printed:
+      self.ovl_was, self.overloads = self.overloads, {}
+    elif not on and self.is_printed:
+      self.overloads = self.ovl_was
     self.is_printed = on
 
   def __init__(self, names=None, fields=None, recs=None, thy='',
@@ -2198,9 +2203,15 @@ def printed_grammar(on):
   if on and not PRINTED_WAS:
     PRINTED_WAS.append((dict(INFIX), set(OWN_INFIX), MONAD[0], list(SYMS),
                         PMATCH[0]))
-    reset = (dict(ANTIQ),)
+    # (a symbol of a source is one all the same: the === of holSyntax)
+    was, own = dict(INFIX), set(OWN_INFIX)
+    ant, syms = dict(ANTIQ), list(SYMS)
     reset_grammar()
-    ANTIQ.update(reset[0])
+    ANTIQ.update(ant); SYMS[:] = syms
+    for t in was:
+      if t not in INFIX:
+        INFIX[t] = was[t]
+        if t in own: OWN_INFIX.add(t)
   elif not on and PRINTED_WAS:
     i, o, m, s, p = PRINTED_WAS.pop()
     INFIX.clear(); INFIX.update(i)

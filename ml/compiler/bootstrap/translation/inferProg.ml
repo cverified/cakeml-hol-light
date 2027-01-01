@@ -9,7 +9,9 @@
   Translate the compiler's type inferencer.
 *)
 
+needs "basis/pure/mlint.ml";;
 needs "basis/pure/mlstring.ml";;
+needs "basis/pure/mlvector.ml";;
 needs "compiler/bootstrap/translation/parserProg.ml";;
 needs "compiler/bootstrap/translation/reg_allocProg.ml";;
 needs "compiler/inference/infer.ml";;
@@ -19,6 +21,7 @@ needs "compiler/inference/unify.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/namespace.ml";;
+needs "semantics/proofs/namespaceProps.ml";;
 needs "semantics/semanticPrimitives.ml";;
 needs "semantics/typeSystem.ml";;
 needs "translator/ml_translator.ml";;

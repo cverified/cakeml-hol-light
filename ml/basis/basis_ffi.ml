@@ -33,6 +33,8 @@ needs "lib/set_sep.ml";;
 needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;
+needs "semantics/proofs/evaluateProps.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/evaluate_dec.ml";;
 needs "translator/ml_prog.ml";;
 needs "translator/ml_translator.ml";;

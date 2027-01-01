@@ -2,7 +2,8 @@
 (*  source_let: ported from HOL4's
     compiler/backend/source_letScript.sml
     A definition theory, with 5 definitions and 4 theorems.  Needed
-    by source_letProof.ml and source_to_source.ml.  *)
+    by backend_passes.ml, source_letProof.ml and
+    source_to_source.ml.  *)
 (* ======================================================== *)
 
 (*

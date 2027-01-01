@@ -9,6 +9,7 @@
   Correctness proof for data_simp
 *)
 
+needs "compiler/backend/dataLang.ml";;
 needs "compiler/backend/data_simp.ml";;
 needs "compiler/backend/semantics/dataProps.ml";;
 needs "compiler/backend/semantics/dataSem.ml";;

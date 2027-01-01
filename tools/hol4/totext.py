@@ -76,14 +76,14 @@ for _t, _q, _ns in (
     ('words', 700, 'word_concat @@'),
     ('finite_map', 500, 'FUPDATE |+ FUPDATE_LIST |++'),
     ('finite_map', 600, 'fdomsub \\\\'),
-    ('integer', 700, 'int_exp **'),
+    ('integer', 700, 'int_exp pow'), ('real', 700, 'pow pow'),
     ('pair', 490, '## ##')):
   _v = _ns.split()
   for _n, _s in zip(_v[::2], _v[1::2]):
     _p = _q or {'+': 500, '-': 500, '*': 600}.get(_s, 450)
     INFIX[_t, _n] = (_s, _p, 'N' if _p == 450 else
-                     'R' if _s in ('**', '##') else 'L')
-PREFIX = {('words', 'word_1comp'): '~', ('words', 'word_2comp'): '-',
+                     'R' if _s in ('pow', '##') else 'L')
+PREFIX = {('words', 'word_2comp'): '-',
           ('integer', 'int_neg'): '-', ('realax', 'real_neg'): '-'}
 BINDER = {('bool', '!'): '!', ('bool', '?'): '?', ('bool', '?!'): '?!',
           ('min', '@'): '@'}
@@ -170,10 +170,12 @@ class Text:
   def var(self, v, bind=False):
     """a variable, with its type where it is bound, and a free one
        where the text says it first"""
+    # (HOL4 binds a variable of the name () in a do block)
+    n = 'u_' if v[1] == '()' else v[1]
     if bind or v in self.free:
       self.free.discard(v)
-      return '(%s:%s)' % (v[1], typ(v[2]))
-    return v[1]
+      return '(%s:%s)' % (n, typ(v[2]))
+    return n
 
   def numeral(self, t):
     """the value of a numeral, or None"""

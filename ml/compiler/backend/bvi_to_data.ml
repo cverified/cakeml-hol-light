@@ -2,8 +2,7 @@
 (*  bvi_to_data: ported from HOL4's
     compiler/backend/bvi_to_dataScript.sml
     A definition theory, with 7 definitions and 10 theorems.  Needed
-    by backend.ml, bvi_to_dataProof.ml and
-    data_to_word_assignProof.ml.  *)
+    by 7 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -19,6 +18,7 @@ needs "compiler/backend/data_simp.ml";;
 needs "compiler/backend/data_space.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "bvi_to_data"

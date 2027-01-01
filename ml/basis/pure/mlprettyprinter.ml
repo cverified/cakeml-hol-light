@@ -18,10 +18,10 @@ needs "basis/pure/mlstring.ml";;
 needs "basis/pure/mlvector.ml";;
 needs "compiler/backend/jsonLang.ml";;
 needs "compiler/backend/pattern_matching/pattern_semantics.ml";;
+needs "lib/balanced_map.ml";;
 needs "lib/integer_word.ml";;
 needs "lib/peg.ml";;
 needs "lib/regexp_compiler.ml";;
-needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 

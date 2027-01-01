@@ -10,11 +10,16 @@
 *)
 
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/backend/bvl.ml";;
 needs "compiler/backend/closLang.ml";;
+needs "compiler/backend/clos_annotate.ml";;
 needs "compiler/backend/clos_call.ml";;
+needs "compiler/backend/clos_fvs.ml";;
 needs "compiler/backend/clos_known.ml";;
+needs "compiler/backend/clos_letop.ml";;
 needs "compiler/backend/clos_mti.ml";;
 needs "compiler/backend/clos_number.ml";;
+needs "compiler/backend/clos_ticks.ml";;
 needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/proofs/bvl_jumpProof.ml";;
 needs "compiler/backend/proofs/clos_annotateProof.ml";;

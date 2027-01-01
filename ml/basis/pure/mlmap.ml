@@ -2,7 +2,8 @@
 (*  mlmap: ported from HOL4's
     basis/pure/mlmapScript.sml
     A definition theory, with 26 definitions, 1 datatype and 31
-    theorems.  Needed by panPtreeConversion.ml and panStatic.ml.  *)
+    theorems.  Needed by MapProg.ml, panPtreeConversion.ml and
+    panStatic.ml.  *)
 (* ======================================================== *)
 
 (*

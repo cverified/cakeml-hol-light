@@ -12,7 +12,7 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
-needs "lib/peg.ml";;
+needs "lib/balanced_map.ml";;
 needs "misc/misc.ml";;
 needs "semantics/ast.ml";;
 

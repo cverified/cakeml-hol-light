@@ -17,6 +17,7 @@ needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 needs "lib/mergesort.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/semanticPrimitives.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
 

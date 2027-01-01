@@ -9,6 +9,7 @@
   Translate the compiler explorer parts of the compiler.
 *)
 
+needs "compiler/backend/displayLang.ml";;
 needs "compiler/backend/presLang.ml";;
 needs "compiler/bootstrap/translation/inferProg.ml";;
 

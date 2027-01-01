@@ -11,6 +11,7 @@
  *)
 
 needs "basis/pure/mlstring.ml";;
+needs "compiler/parsing/cmlPEG.ml";;
 needs "compiler/parsing/ocaml/caml_lex.ml";;
 needs "lib/grammar.ml";;
 needs "lib/peg.ml";;

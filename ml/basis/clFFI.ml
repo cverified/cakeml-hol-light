@@ -10,6 +10,7 @@
 *)
 
 needs "basis/pure/mlstring.ml";;
+needs "characteristic/cfFFIType.ml";;
 needs "characteristic/cfHeapsBase.ml";;
 
 (* the theory of this file, and the ones its statements read *)

@@ -2,7 +2,7 @@
 (*  backend: ported from HOL4's
     compiler/backend/backendScript.sml
     A definition theory, with 34 definitions, 2 datatypes and 15
-    theorems.  Needed by 32 files of the port.  *)
+    theorems.  Needed by 33 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -26,6 +26,8 @@ needs "compiler/backend/presLang.ml";;
 needs "compiler/backend/reg_alloc/reg_alloc.ml";;
 needs "compiler/backend/source_to_flat.ml";;
 needs "compiler/backend/source_to_source.ml";;
+needs "compiler/backend/stack_alloc.ml";;
+needs "compiler/backend/stack_remove.ml";;
 needs "compiler/backend/stack_to_lab.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/backend/word_alloc.ml";;
@@ -33,6 +35,7 @@ needs "compiler/backend/word_copy.ml";;
 needs "compiler/backend/word_cse.ml";;
 needs "compiler/backend/word_inst.ml";;
 needs "compiler/backend/word_remove.ml";;
+needs "compiler/backend/word_simp.ml";;
 needs "compiler/backend/word_to_stack.ml";;
 needs "compiler/backend/word_to_word.ml";;
 needs "compiler/backend/word_unreach.ml";;
@@ -40,6 +43,7 @@ needs "compiler/encoders/asm/asm.ml";;
 needs "lib/multiword.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;
 needs "semantics/primTypes.ml";;
 needs "translator/monadic/monad_base/ml_monadBase.ml";;

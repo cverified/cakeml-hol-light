@@ -10,8 +10,10 @@
 *)
 
 needs "compiler/backend/backend_common.ml";;
+needs "compiler/backend/closLang.ml";;
 needs "compiler/backend/clos_known.ml";;
 needs "compiler/backend/semantics/closProps.ml";;
+needs "lib/sptree.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "clos_knownProps"

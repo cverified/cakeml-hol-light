@@ -2,8 +2,7 @@
 (*  CommandLineProof: ported from HOL4's
     basis/CommandLineProofScript.sml
     A proof theory, with 4 definitions and 16 theorems.  Needed by
-    ag32BootstrapProof.ml, ag32_basis_ffiProof.ml, basisProg.ml,
-    basis_ffi.ml, replProof.ml and x64BootstrapProof.ml.  *)
+    15 files of the port.  *)
 (* ======================================================== *)
 
 (*
@@ -20,6 +19,7 @@ needs "characteristic/cfHeapsBase.ml";;
 needs "characteristic/cfLetAuto.ml";;
 needs "characteristic/cfMain.ml";;
 needs "lib/set_sep.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/ffi/ffi.ml";;
 needs "semantics/namespace.ml";;
 needs "translator/ml_translator.ml";;

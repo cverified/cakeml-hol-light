@@ -148,6 +148,7 @@ class Db:
     self.overloads = {}        # (thy,name) -> term text
     self.con_argty = {}        # (constructor,index) -> {type texts}
     self.con_argty_thy = {}    # (thy,constructor,index) -> type text
+    self._place = None
     self._overloaded = None
     self._dist = {}
     self._anc = {}
@@ -630,16 +631,45 @@ class Db:
                 (thy, nm) in overrides.ALSO_NEEDED) and
                (thy, nm) not in overrides.NOT_NEEDED for nm in names)
 
+  def place(self):
+    """where each theory stands when every one comes after the ones it
+       stands on in HOL4 (its ancestors, and what tools/hol4/uses.txt
+       says its theorems are about).  self.order is another one: the
+       definition theories and then the proof theories, as the first
+       pass took them, and what the port calls a thing goes by that"""
+    if self._place is None:
+      uses = {}
+      f = T + 'hol4/uses.txt'
+      if os.path.exists(f):
+        for l in open(f): t, *us = l.split(); uses[t] = us
+      names, out, path = [t for t, _, _ in self.order], {}, set()
+      known = set(names)
+
+      def visit(t):
+        if t in out or t in path: return
+        path.add(t)
+        for a in list(self.deps.get(t, ())) + uses.get(t, []):
+          if a in known and a != t: visit(a)
+        out[t] = len(out)
+      for t in names: visit(t)
+      self._place = out
+    return self._place
+
   def providers(self, thy, text, bound=()):
     """the ported theories that define a name the text uses; the
      needs of a file of the port are these, not only the ancestors
      that HOL4 lists (an ancestor provides what its own ancestors
      provide, which a file of the port does not)"""
     used = set(re.findall(r"[A-Za-z][A-Za-z0-9_']*", text))
-    rank = dict((t, i) for i, (t, _, _) in enumerate(self.order))
+    rank = self.place()
     anc = self.ancestors(thy) - {thy}
     over = self.overloaded()
     out = set()
+    # a name that the port gives a constant or a type of a theory says
+    # the theory (mlmap_map)
+    ren = collections.defaultdict(list)
+    for (t, n), new in self.rename.items():
+      if new != n: ren[new].append(t)
     for nm in used:
       if nm in bound: continue
       # a name that this theory defines itself needs nothing, and
@@ -652,6 +682,8 @@ class Db:
             if t in self.thy_of_file and
                rank.get(t, 0) < rank.get(thy, 0) and
                (nm in over or self.rename.get((t, nm), nm) == nm)]
+      ts += [t for t in ren.get(nm, ()) if t in self.thy_of_file and
+             t not in ts and rank.get(t, 0) < rank.get(thy, 0)]
       if not ts: continue
       good = [t for t in ts if t in anc]
       out.add(min(good if good else ts, key=lambda t: rank[t]))

@@ -11,8 +11,6 @@
 
 needs "basis/pure/mlstring.ml";;
 needs "compiler/backend/reg_alloc/reg_alloc.ml";;
-needs "compiler/backend/semantics/labSem.ml";;
-needs "compiler/backend/semantics/wordSem.ml";;
 needs "compiler/backend/wordLang.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/sorting.ml";;

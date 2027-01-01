@@ -14,6 +14,7 @@
 needs "basis/pure/mlstring.ml";;
 needs "compiler/compiler.ml";;
 needs "compiler/inference/infer.ml";;
+needs "compiler/printing/addPrintVals.ml";;
 needs "compiler/printing/printTweaks.ml";;
 needs "compiler/repl/repl_decs_allowed.ml";;
 needs "semantics/ast.ml";;

@@ -9,6 +9,7 @@
   Correctness proof for word_to_word
 *)
 
+needs "basis/CommandLineProof.ml";;
 needs "characteristic/cfFFIType.ml";;
 needs "compiler/backend/proofs/wordConvsProof.ml";;
 needs "compiler/backend/proofs/word_allocProof.ml";;
@@ -22,6 +23,7 @@ needs "compiler/backend/proofs/word_unreachProof.ml";;
 needs "compiler/backend/semantics/wordConvs.ml";;
 needs "compiler/backend/semantics/wordProps.ml";;
 needs "compiler/backend/semantics/wordSem.ml";;
+needs "compiler/backend/wordLang.ml";;
 needs "compiler/backend/word_alloc.ml";;
 needs "compiler/backend/word_elim.ml";;
 needs "compiler/backend/word_inst.ml";;
@@ -30,6 +32,7 @@ needs "compiler/backend/word_to_word.ml";;
 needs "compiler/backend/word_unreach.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/sptree.ml";;
+needs "semantics/ffi/ffi.ml";;
 
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "word_to_wordProof"

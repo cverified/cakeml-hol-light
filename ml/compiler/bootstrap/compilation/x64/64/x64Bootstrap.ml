@@ -10,6 +10,8 @@
 *)
 
 needs "compiler/backend/backend.ml";;
+needs "compiler/backend/bvl_to_bvi.ml";;
+needs "compiler/backend/clos_to_bvl.ml";;
 needs "compiler/backend/x64/x64_config.ml";;
 needs "compiler/bootstrap/translation/compiler64Prog.ml";;
 needs "lib/sptree.ml";;
