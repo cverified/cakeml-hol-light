@@ -1,0 +1,26 @@
+#!/bin/sh
+# hol4all : dump every theory of the port that HOL4 has built and that
+# is not dumped yet, a directory at a time, and write what follows from
+# the dumps: tools/hol4/values.txt and tools/hol4/names.txt
+C=/home/freek/claude/hol-light/cakeml
+cd $C || exit 1
+sed 's/\.ml$//' tools/load.txt | sed 's,/[^/]*$,,' | sort -u |
+while read d; do
+  [ -d hol4-build/cakeml/$d ] || continue
+  ts=
+  n=0
+  for t in $(grep "^$d/[^/]*$" tools/load.txt | sed 's,.*/,,;s/\.ml$//'); do
+    f=$(find hol4-build/cakeml/$d -maxdepth 3 -name ${t}Theory.dat)
+    [ -n "$f" ] || continue
+    [ tmp/hol4/$t.txt -nt "$f" ] && continue
+    ts="$ts $t"; n=$((n+1))
+    # not too many in one session, which has every ancestor loaded
+    [ $n = 12 ] && { tools/bin/hol4dump hol4-build/cakeml/$d $ts \
+      > /dev/null 2>&1; ts=; n=0; }
+  done
+  [ -n "$ts" ] && tools/bin/hol4dump hol4-build/cakeml/$d $ts \
+    > /dev/null 2>&1
+done
+ls tmp/hol4/*.txt | wc -l
+[ -n "$1" ] && python3 -I tools/hol4/values.py $1
+python3 -I tools/hol4/names.py

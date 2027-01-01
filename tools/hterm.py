@@ -529,6 +529,10 @@ TAG = re.compile(r"^(.+?)__([0-9a-f]{8}_[0-9]+)$")
 
 # (theory, key) -> the theory that the occurrence means
 OCCURS = {}
+# what HOL4 says a name means in a block (tools/hol4/names.txt):
+# (theory, block) -> name -> theory, and the block that is read now
+HOL4NAMES = {}
+BLOCK = [None]
 # a round asks for the answers and does not read them
 ASKING = [False]
 
@@ -558,7 +562,9 @@ def number(toks, thy):
     else:
       k = seen[t.text] = seen.get(t.text, 0) + 1
       o = Occ(t.text); o.key = '%s_%d' % (h, k)
-      if not ASKING[0]: o.thy = OCCURS.get((thy, t.text, o.key))
+      if not ASKING[0]:
+        o.thy = (HOL4NAMES.get((thy, BLOCK[0]), {}).get(t.text) or
+                 OCCURS.get((thy, t.text, o.key)))
     t.text = o
 
 
@@ -1502,6 +1508,10 @@ class Ctx:
       if r: return r
     if '$' in n:
       thy, n2 = n.split('$')
+      # the field of a record, as tools/hol4/totext.py writes it
+      if n2.startswith('recfld__'):
+        _, r, f = n2.split('__', 2)
+        return self.tyname(thy + '$' + r) + '_' + f
       if (thy, n2) not in self.names and n2 in NAME_MAP:
         return NAME_MAP[n2]
       if (thy, n2) in self.names or n2 in self.names:
@@ -1567,6 +1577,10 @@ class Ctx:
     """the constant that an occurrence of a symbol or a field
        stands for, of the candidates: its tag in a resolution
        round, and otherwise what a round has answered, or None"""
+    r = HOL4NAMES.get((self.thy, BLOCK[0]), {}).get(nm)
+    if r and '$' in r and not self.asking:
+      r = self.tyname(r) + nm[3:]
+      if r in cands: return r
     key = getattr(occ, 'key', None)
     cands = [c for i, c in enumerate(cands)
              if c and re.match(r"[A-Za-z_][\w']*$", c)

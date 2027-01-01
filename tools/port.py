@@ -287,6 +287,20 @@ def read_occurs():
 
 # (a round has the answers of the one before as its first guess)
 hterm.OCCURS.update(read_occurs())
+
+
+def read_hol4names():
+  """what HOL4 itself resolved a name to, for the blocks that it
+     prints (tools/hol4/names.py), which beats what a round says"""
+  out = {}
+  if os.path.exists(T + 'hol4/names.txt'):
+    for l in open(T + 'hol4/names.txt'):
+      thy, b, n, t = l.rstrip('\n').split('\t')
+      out.setdefault((thy, b), {})[n] = t
+  return out
+
+
+hterm.HOL4NAMES.update(read_hol4names())
 hterm.ASKING[0] = RESOLVE
 
 
@@ -1628,6 +1642,7 @@ class Porter:
           for (t, nm), v in overrides.ANTIQUOTE.items():
             if t == self.thy: hterm.ANTIQ[nm] = v
         self.curblock = b.name or ''
+        hterm.BLOCK[0] = self.curblock
         self.ctx.cands = {}
         self.ctx.prefs = {}
         if b.kind in ('Theorem', 'Triviality'): self.def_antiq(b.text)

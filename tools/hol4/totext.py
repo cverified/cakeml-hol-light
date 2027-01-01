@@ -151,6 +151,10 @@ class Text:
     if (thy, n) in INFIX: return '$' + INFIX[thy, n][0]
     if thy == 'bool' and n in ('T', 'F'): return n
     if (thy, n) == ('one', '()'): return '()'
+    # a field of a record, and its update: a name that Ctx.name of
+    # tools/hterm.py knows
+    m = re.match(r'recordtype\.(\w+)\.seldef\.(\w+)$', n)
+    if m: return '%s$recfld__%s__%s' % ((thy,) + m.groups())
     return '%s$%s' % (thy, n)
 
   def abs(self, t):
