@@ -12,6 +12,9 @@
 
      (C thy name ty)  (V name ty)  (A f x)  (L v body)
 
+   and a datatype of the theory is a line of kind type, with its
+   constructors, which a case constant does not name.
+
    A type is (v name) or (t thy name ty ...).  A name goes between
    double quotes, with the bytes that are no printing ASCII, the
    quote and the backslash as \ and three decimal digits. *)
@@ -50,7 +53,19 @@ structure CakeDump = struct
     fun one kind (n,th) =
       (out thy; out "\t"; out n; out "\t"; out kind; out "\t";
        tm out (list_mk_imp (hyp th, concl th)); out "\n")
+    (* the constructors of a datatype, in their order, as a theorem
+       that says nothing: type TAB "type" TAB (K thy name) ... *)
+    fun tyinfo (n,_) = let
+      val cs = TypeBasePure.constructors_of
+                 (valOf (TypeBase.read {Thy = thy, Tyop = n}))
+    in
+      (out thy; out "\t"; out n; out "\ttype\t(K";
+       app (fn c => let val {Thy,Name,...} = dest_thy_const c in
+              out " (K "; out Thy; out " "; out (esc Name); out ")"
+            end) cs; out ")\n")
+    end handle _ => ()
   in
+    app tyinfo (Theory.types thy);
     app (one "axiom") (DB.axioms thy);
     app (one "def") (DB.definitions thy);
     app (one "thm") (DB.theorems thy);

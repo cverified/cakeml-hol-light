@@ -9,7 +9,7 @@
 
    The types are written at the variables that are bound (or free)
    and nowhere else."""
-import os, re, sys
+import glob, os, re, sys
 
 C = os.path.dirname(os.path.abspath(__file__)) + '/../../'
 TOK = re.compile(r'\(|\)|"(?:[^"\\]|\\\d\d\d)*"|[^\s()"]+')
@@ -252,13 +252,23 @@ def dump(thy):
   """the theorems of a dumped theory: name -> term text"""
   out = {}
   for l in open(C + 'tmp/hol4/%s.txt' % thy, encoding='ascii'):
-    _, n, _, t = l.rstrip('\n').split('\t', 3)
-    out[n] = t
+    _, n, k, t = l.rstrip('\n').split('\t', 3)
+    if k != 'type': out[n] = t
   return out
+
+
+def read_types():
+  """the constructors of every datatype that has been dumped"""
+  for f in glob.glob(C + 'tmp/hol4/*.txt'):
+    for l in open(f, encoding='ascii'):
+      thy, n, k, t = l.rstrip('\n').split('\t', 3)
+      if k != 'type': break
+      CONS[thy, n] = [x[1:] for x in read(t)[1:]]
 
 
 if __name__ == '__main__':
   sys.setrecursionlimit(100000)
+  read_types()
   d = dump(sys.argv[1])
   for n in sys.argv[2:] or d:
     print('%s: %s' % (n, Text().theorem(read(d[n]))))

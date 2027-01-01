@@ -8,7 +8,7 @@ import sys, os, re, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hol4, hterm, db as dbmod, overrides, grammardef
 import fieldvars, strategies, unstated
-import proofstore, derive
+import proofstore, derive, hol4values
 
 # every theorem that the port states, as (theory, HOL4 name,
 # binding), in the order of the files, and every definition as
@@ -2029,7 +2029,9 @@ class Porter:
       # HOL4's own notation, which this file translates as it
       # does every other statement): the statement is the
       # source's, and the proof is the one of the proof store
-      stmt = overrides.THM_VALUE.get((self.thy, b.name))
+      # (or HOL4 has printed it: tools/hol4/values.py)
+      stmt = (overrides.THM_VALUE.get((self.thy, b.name)) or
+              hol4values.VALUES.get((self.thy, b.name)))
       if stmt and b.name:
         self.state(b, b.name, b.attrs, stmt)
         return

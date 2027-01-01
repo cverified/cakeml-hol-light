@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""write tools/hol4/values.txt, the statements that HOL4 computes and
+   the port only points at, from the dumps of tools/bin/hol4dump:
+
+     tools/hol4/values.py <port>
+
+   <port> is a port without the table (ml/, or what tools/dryport.py
+   writes); every pointer of it whose theory has been dumped gives a
+   line `theory TAB name TAB quotation', which tools/hol4values.py
+   reads.  The lines that are there already are kept."""
+import os, re, sys
+
+T = os.path.dirname(os.path.abspath(__file__)) + '/'
+sys.path.insert(0, T)
+import totext
+
+PTR = re.compile(r'\(\* HOL4 (?:(?!\*\)).)*?a theorem that HOL4 states as'
+                 r' the value of an ML expression: (\S+)\s*\*\)')
+
+
+def main():
+  sys.setrecursionlimit(100000)
+  out = {}
+  if os.path.exists(T + 'values.txt'):
+    for l in open(T + 'values.txt'):
+      thy, n, t = l.rstrip('\n').split('\t', 2)
+      out[thy, n] = t
+  totext.read_types()
+  new, none, nodump = 0, [], set()
+  for a, _, fs in sorted(os.walk(sys.argv[1])):
+    for f in sorted(fs):
+      if not f.endswith('.ml'): continue
+      thy = f[:-3]
+      ns = PTR.findall(re.sub(r'\s+', ' ',
+                              open(os.path.join(a, f)).read()))
+      if not ns: continue
+      if not os.path.exists(totext.C + 'tmp/hol4/%s.txt' % thy):
+        nodump.add(thy); continue
+      d = totext.dump(thy)
+      for n in ns:
+        if n not in d: none.append(thy + '.' + n); continue
+        out[thy, n] = totext.Text().theorem(totext.read(d[n]))
+        new += 1
+  with open(T + 'values.txt', 'w') as g:
+    for (thy, n), t in sorted(out.items()):
+      g.write('%s\t%s\t%s\n' % (thy, n, t))
+  print('%d statements, %d of them now; %d not in the dump of their'
+        ' theory; %d theories not dumped'
+        % (len(out), new, len(none), len(nodump)))
+  for n in none: print('  not in the dump: ' + n)
+
+
+if __name__ == '__main__': main()
