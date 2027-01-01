@@ -66,12 +66,18 @@ let cake_name_wildcards tm =
     | Abs (v, b) -> mk_abs (go v, go b) in
   go tm;;
 
+(* what a library does with a term that has been read: the guesses of
+   the sizes of words of ml/lib/words4.ml *)
+
+let cake_post_parse = ref (fun (tm:term) -> tm);;
+
 let parse_term s =
   let before = !cake_wild_counter in
   let ptm, l =
     (parse_preterm o flat o map cake_wild_tokens o lex o explode) s in
   if l <> [] then failwith "Unparsed input following term" else
-  let tm = (term_of_preterm o (retypecheck [])) ptm in
+  let tm = !cake_post_parse
+    ((term_of_preterm o (retypecheck [])) ptm) in
   (* a quotation with no wildcard in it is left alone, so that the
      port pays nothing for this where it writes none *)
   if !cake_wild_counter = before then tm else cake_name_wildcards tm;;

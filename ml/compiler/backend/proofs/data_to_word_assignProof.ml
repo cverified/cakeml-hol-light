@@ -2714,7 +2714,6 @@ let get_var_consts = prove
   s`,
   CHEAT_TAC);;
 
-make_size "dataSem_stack";;
 let CopyByteAdd_thm = prove
  (`!be' n a1 a2 m dm ret_val l1 l2 (s:('a,'c,'ffi)wordSem_state) m1.
       word_copy_fwd be' n a1 a2 m dm = SOME m1 /\ wordSem_state_memory
@@ -2735,8 +2734,7 @@ let CopyByteAdd_thm = prove
                    (if n <+ (n2w 4) then wordSem_state_stack_max
                      s
                    else OPTION_MAP2 MAX (wordSem_state_stack_max s)
-                       (OPTION_MAP2 (+) (dataSem_stack_size
-                         (wordSem_state_stack s))
+                       (OPTION_MAP2 (+) (stack_size (wordSem_state_stack s))
                        (sptree_lookup ByteCopyAdd_location
                          (wordSem_state_stack_size s)))))
                          (wordSem_state_locals_size_fupd (K (SOME 0))
@@ -2767,8 +2765,7 @@ let CopyByteSub_thm = prove
                    (if n <+ (n2w 4) then wordSem_state_stack_max
                      s
                    else OPTION_MAP2 MAX (wordSem_state_stack_max s)
-                       (OPTION_MAP2 (+) (dataSem_stack_size
-                         (wordSem_state_stack s))
+                       (OPTION_MAP2 (+) (stack_size (wordSem_state_stack s))
                        (sptree_lookup ByteCopySub_location
                          (wordSem_state_stack_size s)))))
                          (wordSem_state_locals_size_fupd (K (SOME 0))
@@ -2916,8 +2913,7 @@ let evaluate_StringCmpLoop = prove
         t1)))) /\
        (~(max_stack = wordSem_state_stack_max t1) ==>
         max_stack = OPTION_MAP2 MAX (wordSem_state_stack_max t1)
-                      (OPTION_MAP2 (+) (dataSem_stack_size
-                        (wordSem_state_stack t1))
+                      (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t1))
                          (sptree_lookup StringCmpLoop_location
                            (wordSem_state_stack_size t1)))))`,
   CHEAT_TAC);;
@@ -2994,8 +2990,7 @@ let evaluate_XorLoop = prove
         t1))))) /\
        (~(max_stack = wordSem_state_stack_max t1) ==>
         max_stack = OPTION_MAP2 MAX (wordSem_state_stack_max t1)
-                      (OPTION_MAP2 (+) (dataSem_stack_size
-                        (wordSem_state_stack t1))
+                      (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t1))
                          (sptree_lookup XorLoop_location
                            (wordSem_state_stack_size t1)))))`,
   CHEAT_TAC);;
@@ -3074,7 +3069,7 @@ let evaluate_AppendMainLoop_code = prove
                               (wordSem_state_stack_size t))
                             (sptree_lookup AppendLenLoop_location
                               (wordSem_state_stack_size t)))
-                          (dataSem_stack_size (wordSem_state_stack t)))) /\
+                          (stack_size (wordSem_state_stack t)))) /\
        (misc_word_list next_free (append_writes c ptr hdr ws tmp0) * frame)
          (fun2set (m1,wordSem_state_mdomain t)) /\
        memory_rel c (wordSem_state_be t) ts (dataSem_state_refs s) sp
@@ -3127,12 +3122,12 @@ let evaluate_AppendMainLoop_code_alt = prove
            ww2; word_Word (n2w 0)]))
              t))))) with (res,s) -> if wordSem_bad_fun_return res then (SOME
                wordSem_Error,s) else (res,s)) /\
-       option_le (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack
-         t)) (sptree_lookup AppendLenLoop_location (wordSem_state_stack_size
-         t))) smx /\
+       option_le (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
+         (sptree_lookup AppendLenLoop_location (wordSem_state_stack_size t)))
+         smx /\
        option_le smx
          (OPTION_MAP2 MAX (wordSem_state_stack_max t)
-            (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack t))
+            (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
             (OPTION_MAP2 MAX
                (sptree_lookup AppendLenLoop_location
                  (wordSem_state_stack_size t))
@@ -3178,8 +3173,7 @@ let evaluate_AppendLenLoop_code = prove
          xs)))) /\
        option_le (wordSem_state_stack_max t) smx /\
        option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
-                       (OPTION_MAP2 (+) (dataSem_stack_size
-                         (wordSem_state_stack t))
+                       (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
                        (sptree_lookup AppendLenLoop_location
                          (wordSem_state_stack_size t)))))`,
   CHEAT_TAC);;
@@ -3415,7 +3409,7 @@ let FromList1_code_thm = prove
         a3; a4; a5; a6] NONE,r) =
         (SOME (wordSem_Result (word_Loc l1 l2)
           [ret_val]),wordSem_state_stack_max_fupd (K (OPTION_MAP2 MAX
-          (wordSem_state_stack_max r) (OPTION_MAP2 (+) (dataSem_stack_size
+          (wordSem_state_stack_max r) (OPTION_MAP2 (+) (stack_size
           (wordSem_state_stack r))
                               (sptree_lookup FromList1_location
                                 (wordSem_state_stack_size r)))))
@@ -4630,7 +4624,7 @@ let compare1_code_thm = prove
             (wordSem_state_locals_fupd (K LN) (wordSem_state_clock_fupd (K ck)
            t)))) /\
         option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
-                              (OPTION_MAP2 (+) (dataSem_stack_size
+                              (OPTION_MAP2 (+) (stack_size
                                 (wordSem_state_stack t))
                                 (wordSem_state_locals_size t)))
                                 /\ wordSem_state_clock
@@ -4676,8 +4670,8 @@ let compare_code_thm = prove
          t)))) /\
         option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max
                          t)
-                           (OPTION_MAP2 (+) (dataSem_stack_size
-                             (wordSem_state_stack t))
+                           (OPTION_MAP2 (+) (stack_size (wordSem_state_stack
+                             t))
                               (sptree_lookup Compare1_location
                                 (wordSem_state_stack_size t)))))`,
   CHEAT_TAC);;
@@ -4878,7 +4872,7 @@ let equal_code_lemma = prove
           t))))) /\
         option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
                               (OPTION_MAP2 (+)
-                              (dataSem_stack_size (wordSem_state_stack t))
+                              (stack_size (wordSem_state_stack t))
                               (eq_code_stack_max (wck + 1)
                                 (wordSem_state_stack_size t)))) /\
         l' <= ck)) /\
@@ -4913,7 +4907,7 @@ let equal_code_lemma = prove
            t))))) /\
         option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
                               (OPTION_MAP2 (+)
-                              (dataSem_stack_size (wordSem_state_stack t))
+                              (stack_size (wordSem_state_stack t))
                               (eq_code_stack_max (wck + 1)
                                 (wordSem_state_stack_size t)))) /\
         l' <= ck))`,
@@ -4950,7 +4944,7 @@ let equal_code_thm = prove
         t))))) /\
      option_le smx (OPTION_MAP2 MAX (wordSem_state_stack_max t)
                               (OPTION_MAP2 (+)
-                              (dataSem_stack_size (wordSem_state_stack t))
+                              (stack_size (wordSem_state_stack t))
                               (eq_code_stack_max (wck + 1)
                                 (wordSem_state_stack_size t)))) /\
      l' <= ck)`,
@@ -5619,7 +5613,7 @@ let MemCopy_thm = prove
          s))))) /\
       option_le smx
         (OPTION_MAP2 MAX (wordSem_state_stack_max s)
-          (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack s))
+          (OPTION_MAP2 (+) (stack_size (wordSem_state_stack s))
                           (sptree_lookup MemCopy_location
                             (wordSem_state_stack_size s)))))`,
   CHEAT_TAC);;

@@ -161,11 +161,12 @@ let flatProps_pmatch_append = prove
 let pmatch_nil = prove
  (`(!(v:flatSem_v) (tail_env:(mlstring#flatSem_v) list)
   (s:('c,'ffi)flatSem_state) (p:flat_pat). flatSem_pmatch s p v tail_env =
-  map_match (hol4_C APPEND tail_env) (flatSem_pmatch s p v []))
-  /\ (!(vs:flatSem_v list) (tail_env:(mlstring#flatSem_v) list)
-  (s:('c,'ffi)flatSem_state) (ps:flat_pat list). flatSem_pmatch_list s ps vs
-  tail_env = map_match (hol4_C APPEND tail_env) (flatSem_pmatch_list s ps vs
-  []))`,
+  map_match (\(c_y:(mlstring#flatSem_v) list). APPEND c_y tail_env)
+  (flatSem_pmatch s p v [])) /\ (!(vs:flatSem_v list)
+  (tail_env:(mlstring#flatSem_v) list) (s:('c,'ffi)flatSem_state)
+  (ps:flat_pat list). flatSem_pmatch_list s ps vs tail_env = map_match
+  (\(c_y:(mlstring#flatSem_v) list). APPEND c_y tail_env)
+  (flatSem_pmatch_list s ps vs []))`,
   CHEAT_TAC);;
 
 let pmatch_ignore_clock = prove

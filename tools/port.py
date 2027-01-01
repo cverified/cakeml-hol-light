@@ -2119,7 +2119,10 @@ class Porter:
       # where the value is another theorem of a source, and the
       # port has that theorem, the name is that theorem of the
       # port (HOL4's Theorem foo = bar)
-      alias = hol4.thmvalue_alias(b.text)
+      # (unless HOL4's print of it is asked for)
+      said = (self.thy, b.name) in hol4values.PRINTED and \
+             (self.thy, b.name) in hol4values.VALUES
+      alias = None if said else hol4.thmvalue_alias(b.text)
       # the theorem of the file itself before the one of another:
       # HOL4's Theorem foo[allow_rebind] = foo binds the name to
       # what it already stands for here, and a dozen theories of
@@ -2143,8 +2146,6 @@ class Porter:
       # well: the port computes the theorem the same way, so it
       # is there with a proof and not with a pointer
       # (one that comes out as another statement is HOL4's print)
-      said = (self.thy, b.name) in hol4values.PRINTED and \
-             (self.thy, b.name) in hol4values.VALUES
       e = None if said else self.derived(b)
       if e and b.name:
         nm = self.bindname(b.name)
@@ -2228,6 +2229,10 @@ class Porter:
         if hol4.ml_terms(b.text):
           self.out.append(self.at(
             b, 'the ML values that the definitions below antiquote'))
+        return
+      if re.fullmatch(r'val\s+(_|\(\))\s*=\s*wordsLib\.guess_lengths'
+                      r'\s*\(\s*\)\s*;*', b.text.strip()):
+        self.out.append('guess_lengths ();;')
         return
       self.warn.append('ML code skipped: ' + b.text.strip()[:60])
       # the ML of a source that binds a term is not lost: the

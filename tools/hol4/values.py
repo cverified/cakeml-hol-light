@@ -19,6 +19,10 @@ PTR = re.compile(r'\(\* HOL4 (?:(?!\*\)).)*?a theorem that HOL4 states as'
                  r' the value of an ML expression: (\S+)\s*\*\)')
 
 
+# the statements in which nothing but a constant says the size of a word
+SIZES = {('word_bignumProof', 'evaluate_mc_iop'),
+         ('data_to_word_memoryProof', 'memory_rel_WordOp64_alt')}
+
 SRC = {}
 
 
@@ -68,7 +72,7 @@ def main():
       d = totext.dump(thy)
       for n in ns:
         if n not in d: none.append(thy + '.' + n); continue
-        t = totext.Text()
+        t = totext.Text(sizes=(thy, n) in SIZES)
         out[thy, n] = (t.definition if n in defs(f[:-3]) else t.theorem)(
           totext.read(d[n]))
         new += 1

@@ -88,6 +88,7 @@ let hol4_eqterm =
     match f,x with
       Abs(v,b),_ -> nf (vsubst [x,v] b)
     | Comb(Comb(Const("o",_),g),h),_ -> red g (red h x)
+    | Comb(Comb(Const("C",_),g),y),_ -> red (red g x) y
     | Comb(Var("UNCURRY",_),g),Comb(Comb(Const(",",_),a),b) ->
         red (red g a) b
     | Comb(Var("UNCURRY",_),g),_ when !same_lets ->

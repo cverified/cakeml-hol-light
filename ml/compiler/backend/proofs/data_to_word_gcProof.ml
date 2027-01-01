@@ -2339,8 +2339,8 @@ let jump_exc_call_env = prove
  (`wordSem_jump_exc (wordSem_call_env x y s) =
    wordSem_jump_exc (wordSem_state_stack_max_fupd (K
                (OPTION_MAP2 MAX (wordSem_state_stack_max s)
-                 (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack
-                   s)) y))) s)`,
+                 (OPTION_MAP2 (+) (stack_size (wordSem_state_stack s))
+                   y))) s)`,
   CHEAT_TAC);;
 
 let jump_exc_dec_clock = prove
@@ -2366,12 +2366,11 @@ let jump_exc_push_env_NONE = prove
   CHEAT_TAC);;
 
 let option_le_stack_size_cons = prove
- (`option_le (dataSem_stack_size ys) (dataSem_stack_size (CONS y ys))`,
+ (`option_le (stack_size ys) (stack_size (CONS y ys))`,
   CHEAT_TAC);;
 
 let option_le_stack_size_append = prove
- (`!xs ys. option_le (dataSem_stack_size ys) (dataSem_stack_size (APPEND xs
-  ys))`,
+ (`!xs ys. option_le (stack_size ys) (stack_size (APPEND xs ys))`,
   CHEAT_TAC);;
 
 (* HOL4 data_to_word_gcProofScript.sml:4878: ML code, not ported *)
@@ -2383,9 +2382,9 @@ let is_some_lookup_union = prove
   CHEAT_TAC);;
 
 let option_le_tl = prove
- (`option_le (OPTION_MAP2 (+) (dataSem_stack_size (CONS (StackFrame opt ws vs
-  x) ys)) s) t ==>
-   option_le (OPTION_MAP2 (+) (dataSem_stack_size ys) opt) t`,
+ (`option_le (OPTION_MAP2 (+) (stack_size (CONS (StackFrame opt ws vs x) ys))
+  s) t ==>
+   option_le (OPTION_MAP2 (+) (stack_size ys) opt) t`,
   CHEAT_TAC);;
 
 let inter_union_lemma = prove
@@ -2452,7 +2451,7 @@ let lookup_adjust_var_fromList2 = prove
 let stack_rel_IMP_size_of_stack = prove
  (`!xs ys.
      ALL2 data_to_word_gcProof_stack_rel xs ys ==>
-     dataSem_stack_size ys = size_of_stack xs`,
+     stack_size ys = size_of_stack xs`,
   CHEAT_TAC);;
 
 let state_rel_call_env = prove

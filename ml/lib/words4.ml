@@ -165,11 +165,43 @@ let word_extract = new_definition
 let word_slice = new_definition
   `word_slice h l (w:(N)word) = word_shl (word_bits h l w) l`;;
 
-parse_as_infix("@@",(23,"left"));;
+parse_as_infix("@@",(23,"right"));;
 
 let word_concat = new_definition
   `((@@) (v:(M)word) (w:(N)word)):(P)word =
    word_zx (word_join v w : ((M,N)finite_sum)word)`;;
+
+(* after guess_lengths a word of which nothing says the size gets the
+   one that HOL4's wordsLib.guess_lengths gives it: h - l + 1 bits of
+   (h >< l) w, and the sum of the two sizes of v @@ w.  A source of
+   CakeML asks for it, and it holds to the end of the file. *)
+
+let guess_lengths,dont_guess_lengths,cake_guess_lengths =
+  let on = ref false in
+  let size ty = match ty with
+      Tyapp("word",[n]) -> n
+    | _ -> failwith "size" in
+  let unknown ty =
+    is_vartype ty && String.sub (dest_vartype ty) 0 1 = "?" in
+  let guess tm =
+    let ty = size (type_of tm) in
+    if not (unknown ty) then failwith "guess" else
+    match tm with
+      Comb(Comb(Comb(Const("><",_),h),l),_) ->
+        mk_finty (dest_numeral h +/ num 1 -/ dest_numeral l),ty
+    | Comb(Comb(Const("@@",_),v),w) ->
+        mk_finty (dest_finty (size (type_of v)) +/
+                  dest_finty (size (type_of w))),ty
+    | _ -> failwith "guess" in
+  let rec go tm =
+    match (try Some (guess (find_term (can guess) tm)) with
+             Failure _ -> None) with
+      None -> tm
+    | Some i -> go (inst [i] tm) in
+  cake_post_parse := (fun tm -> if !on then go tm else tm);
+  (fun () -> on := true),(fun () -> on := false),go;;
+
+let cake_theory thy anc = dont_guess_lengths (); cake_theory thy anc;;
 
 let bit_field_insert = new_definition
   `bit_field_insert h l (v:(M)word) (w:(N)word) =

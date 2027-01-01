@@ -5505,7 +5505,7 @@ data_to_word_gcProof	ML code skipped: val alloc_fail_lemma = alloc_lemma   |> Q.
 data_to_word_gcProof	derive memory_rel_get_var_IMP: no PULL_EXISTS
 data_to_word_gcProof	derive word_ml_inv_get_var_IMP: rule Once/0
 data_to_word_gcProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\s+\(dataSem_state_locals)
-data_to_word_gcProof	line 3355 is 81 characters
+data_to_word_gcProof	line 3354 is 81 characters
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Call]:   rpt gen_tac   \\ 
 word_depthProof	ML code skipped: \\ PairCases_on `x` \\ simp []   \\ TOP_CASE_TAC \\ simp [] 
 word_depthProof	ML code skipped: Resume max_depth_call_graph_lemma[Loop]:   rpt gen_tac \\ si
@@ -5557,13 +5557,13 @@ data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_(get_vars?)(\s+\S+\
 data_to_word_assignProof	FILE_PATCH matches nothing: wordSem_cut_env(\s+kept_names\s+s_locals)
 data_to_word_assignProof	line 2448 is 80 characters
 data_to_word_assignProof	line 2473 is 86 characters
-data_to_word_assignProof	line 3490 is 80 characters
-data_to_word_assignProof	line 3491 is 81 characters
-data_to_word_assignProof	line 3492 is 80 characters
-data_to_word_assignProof	line 3522 is 80 characters
-data_to_word_assignProof	line 3627 is 80 characters
-data_to_word_assignProof	line 3688 is 85 characters
-data_to_word_assignProof	line 3739 is 83 characters
+data_to_word_assignProof	line 3484 is 80 characters
+data_to_word_assignProof	line 3485 is 81 characters
+data_to_word_assignProof	line 3486 is 80 characters
+data_to_word_assignProof	line 3516 is 80 characters
+data_to_word_assignProof	line 3621 is 80 characters
+data_to_word_assignProof	line 3682 is 85 characters
+data_to_word_assignProof	line 3733 is 83 characters
 wordConvsProof	ML code skipped: fun FIRST_THEN tacs tac = FIRST (map (fn t => t \\ tac) tacs
 wordConvsProof	ML code skipped: val try_cancel_labels_rel_append =   FIRST_THEN [ALL_TAC, ir
 wordConvsProof	derive const_fp_loop_Seq: '=> total (fs'

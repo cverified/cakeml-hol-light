@@ -1025,6 +1025,11 @@ let mc_div_def,mc_div_pre_def =
             list+num#'a word#'a word#'a word#('a word) list#('a word)
             list#('a word) list)#bool`;;
 
+let mc_div_max_def = new_definition
+  `mc_div_max (xs:('a word) list) (ys:('a word) list) (zs:('a word) list) =
+     2 * LENGTH ys + 2 * LENGTH zs + 5 + dimindex (:'a) +
+     LENGTH xs * (dimword (:'a) + 2 * LENGTH ys + 4)`;;
+
 let mc_add1_def,mc_add1_pre_def =
   tailrec_define "mc_add1"
   `(\(l,r2,r10,r11,zs).
@@ -1180,6 +1185,16 @@ let mc_idiv_def,mc_idiv_pre_def =
           word) list#('a word) list#('a word) list->(num#'a word#'a word#'a
           word#('a word) list#('a word) list#('a word) list+num#'a word#('a
           word) list#('a word) list#('a word) list)#bool`;;
+
+let int_op_rep_def = define_cases
+  `(int_op_rep multiword_Add = (((n2w 0)):'a word)) /\
+   (int_op_rep multiword_Sub = (((n2w 1)):'a word)) /\
+   (int_op_rep multiword_Lt = (((n2w 2)):'a word)) /\
+   (int_op_rep multiword_Eq = (((n2w 3)):'a word)) /\
+   (int_op_rep multiword_Mul = (((n2w 4)):'a word)) /\
+   (int_op_rep multiword_Div = (((n2w 5)):'a word)) /\
+   (int_op_rep multiword_Mod = (((n2w 6)):'a word)) /\
+   (int_op_rep multiword_Dec = ((n2w 7):'a word))`;;
 
 let mc_isub_flip_def,mc_isub_flip_pre_def =
   tailrec_define "mc_isub_flip"

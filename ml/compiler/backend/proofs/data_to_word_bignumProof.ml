@@ -116,17 +116,16 @@ let heap_lookup_Unused_Bignum = prove
     heap_lookup (a - (k + 1)) hb = SOME (Bignum j)`,
   CHEAT_TAC);;
 
-make_size "dataSem_stack";;
 let push_env_insert_0 = prove
  (`wordSem_push_env (sptree_insert 0 x LN,LN) NONE t =
   wordSem_state_permute_fupd (K (\n. wordSem_state_permute t (n + 1)))
   (wordSem_state_stack_max_fupd (K
                 (OPTION_MAP2 MAX (wordSem_state_stack_max t)
-                  (dataSem_stack_size (CONS (StackFrame
+                  (stack_size (CONS (StackFrame (wordSem_state_locals_size
+                    t) [(0,x)] [] NONE) (wordSem_state_stack t)))))
+                    (wordSem_state_stack_fupd (K (CONS (StackFrame
                     (wordSem_state_locals_size t) [(0,x)] [] NONE)
-                    (wordSem_state_stack t))))) (wordSem_state_stack_fupd (K
-                    (CONS (StackFrame (wordSem_state_locals_size t) [(0,x)] []
-                    NONE) (wordSem_state_stack t)))
+                    (wordSem_state_stack t)))
     t))`,
   CHEAT_TAC);;
 
@@ -220,7 +219,7 @@ let LongDiv1_thm' = prove
           t2))))) /\
        (max' = wordSem_state_stack_max t2 \/ max' = OPTION_MAP2 MAX
          (wordSem_state_stack_max t2)
-          (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack t2))
+          (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t2))
              (sptree_lookup LongDiv1_location (wordSem_state_stack_size
                t2)))))`,
   CHEAT_TAC);;
@@ -251,8 +250,8 @@ let LongDiv1_thm = prove
           (wordSem_state_locals_fupd (K LN) (wordSem_state_clock_fupd (K
           (wordSem_state_clock t2 - k))
           t2))))) /\
-      (option_le (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack
-        t2)) (wordSem_state_locals_size t2)) (wordSem_state_stack_max t2)
+      (option_le (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t2))
+        (wordSem_state_locals_size t2)) (wordSem_state_stack_max t2)
         /\ wordSem_state_locals_size
            t2 = sptree_lookup LongDiv1_location (wordSem_state_stack_size
              t2) ==> max' = wordSem_state_stack_max t2))`,
@@ -390,7 +389,7 @@ let evaluate_LongDiv_code' = prove
            t))))) /\
      (max' = wordSem_state_stack_max t \/ max' = OPTION_MAP2 MAX
        (wordSem_state_stack_max t)
-          (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack t))
+          (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
              (sptree_lookup LongDiv1_location (wordSem_state_stack_size
                t)))))`,
   CHEAT_TAC);;
@@ -414,8 +413,8 @@ let evaluate_LongDiv_code = prove
             28),word_Word m1))) (wordSem_state_locals_size_fupd (K (SOME 0))
             (wordSem_state_locals_fupd (K LN) (wordSem_state_clock_fupd (K ck)
            t))))) /\
-      (option_le (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack
-        t)) (wordSem_state_locals_size t)) (wordSem_state_stack_max t)
+      (option_le (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
+        (wordSem_state_locals_size t)) (wordSem_state_stack_max t)
         /\ wordSem_state_locals_size
        t = sptree_lookup LongDiv1_location (wordSem_state_stack_size t)
          ==> max' = wordSem_state_stack_max t))`,
@@ -490,7 +489,7 @@ let replicate_code_thm = prove
            r))))) /\
         option_le m
           (OPTION_MAP2 MAX (wordSem_state_stack_max r)
-             (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack r))
+             (OPTION_MAP2 (+) (stack_size (wordSem_state_stack r))
                 (sptree_lookup Replicate_location
                   (wordSem_state_stack_size r)))))`,
   CHEAT_TAC);;
@@ -674,8 +673,7 @@ let eval_Call_Arith = prove
                 (SOME (Arith_location index))
                 [adjust_var a1; adjust_var a2] NONE),t)) = (q,r') /\
         (let max' = OPTION_MAP2 MAX (dataSem_state_stack_max s)
-                (OPTION_MAP2 (+) (dataSem_stack_size (wordSem_state_stack
-                  t))
+                (OPTION_MAP2 (+) (stack_size (wordSem_state_stack t))
                   (OPTION_MAP2 (+) (wordSem_state_locals_size t)
                     (OPTION_MAP2 MAX (sptree_lookup (Arith_location index)
                       (wordSem_state_stack_size t))

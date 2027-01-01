@@ -338,8 +338,9 @@ let arm7_proj_def = new_definition
 
 let arm7_target_def = new_definition
   `arm7_target =
-   mk_target arm7_config arm7_next (\s. ?_REG s arm_RName_PC) (\s. ?_REG
-     s o arm_R_mode (arm_PSR_M (arm_state_CPSR s)) o n2w) (\s. arm_FP_REG
+   mk_target arm7_config arm7_next (\s. arm_state_REG s arm_RName_PC) (\s.
+     arm_state_REG s o arm_R_mode (arm_PSR_M (arm_state_CPSR s)) o n2w) (\s.
+     arm_FP_REG
      (arm_state_FP s) o n2w) arm_state_MEM arm7_ok arm7_proj`;;
 
 (* HOL4 arm7_targetScript.sml:314: ML code, not ported *)
