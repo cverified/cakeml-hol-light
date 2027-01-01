@@ -93,6 +93,7 @@ NAME_MAP = {
   'INT_MINw': 'word_L',
   'INT_MAXw': 'word_H',
   'UINT_MAXw': 'word_T',
+  'word_extract': '(><)', 'word_div': 'word_udiv',
   'UNCURRY': 'UNCURRY',
   'I': 'I',
   # combin's flip is its C (the export theories of the targets

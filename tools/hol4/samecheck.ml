@@ -23,6 +23,10 @@ exception Cake_fuel;;
 type same_step = Same_yes of (term * term) list | Same_no | Same_done
                | Same_con of term * term | Same_prop of term;;
 
+(* expand every let, and a lambda over a pair at what is no pair: the
+   second try, as it may blow a term up *)
+let same_lets = ref false;;
+
 let hol4_eqterm =
   (* ---- normal form ---- *)
   let rec strip tm =
@@ -53,7 +57,12 @@ let hol4_eqterm =
     | _ -> "" in
   let rec nf tm =
     match tm with
-      Var _ -> tm
+      Var("hol4_C",ty) ->
+        (match ty with
+           Tyapp("fun",[Tyapp("fun",[a;Tyapp("fun",[b;c])]);_]) ->
+             mk_const("C",[a,aty;b,bty;c,mk_vartype "C"])
+         | _ -> tm)
+    | Var _ -> tm
     | Const("UNCURRY",ty) -> mk_var("UNCURRY",ty)
     | Const _ -> tm
     | Abs(x,b) ->
@@ -76,8 +85,46 @@ let hol4_eqterm =
     | Comb(Comb(Const("o",_),g),h),_ -> red g (red h x)
     | Comb(Var("UNCURRY",_),g),Comb(Comb(Const(",",_),a),b) ->
         red (red g a) b
+    | Comb(Var("UNCURRY",_),g),_ when !same_lets ->
+        let a,b = match type_of x with
+            Tyapp("prod",[a;b]) -> a,b | _ -> failwith "UNCURRY" in
+        red (red g (red (mk_const("FST",[a,aty;b,bty])) x))
+            (red (mk_const("SND",[a,aty;b,bty])) x)
+    | Const("FST",_),Comb(Comb(Const(",",_),a),_) -> a
+    | Const("SND",_),Comb(Comb(Const(",",_),_),b) -> b
+    | Comb(Const(",",_),Comb(Const("FST",_),p)),Comb(Const("SND",_),q)
+        when p = q -> p
+    | Const("LET_END",_),_ -> x
+    | Comb(Const("LET",_),g),_ when !same_lets -> red g x
+    | Comb(Const("K",_),a),_ -> a
+    | Const("I",_),_ -> x
+    | Comb(Comb(Const("C",_),g),a),_ -> red (red g x) a
+    | Comb((Const("literal_case",_) | Var("literal_case",_)),g),_ ->
+        red g x
+    | Comb(Const("pair_CASE",_),p),_ ->
+        red (uncurry_tm x ()) p
+    | Const("SINGL",_),_ -> mk_list([x],type_of x)
+    | Const("HD",_),Comb(Comb(Const("CONS",_),a),_) -> a
+    | Comb(Const("APPEND",_),Const("NIL",_)),_ -> x
+    | Comb((Const("APPEND",_) as c),Comb(Comb(cn,a),l)),_
+        when is_const cn && fst(dest_const cn) = "CONS" ->
+        mk_comb(mk_comb(cn,a),red (red c l) x)
+    | Comb(Const("MAP",_),g),_ when is_list x ->
+        let l = dest_list x in
+        mk_list(map (red g) l,snd(dest_fun_ty(type_of g)))
     | Comb(Const("IN",_),y),Comb(Const("set_of_list",_),l) ->
         list_mk_comb(mk_const("MEM",[type_of y,aty]),[y;l])
+    | Comb(Const("IS_PREFIX",_),l),_ ->
+        list_mk_comb(mk_const("isPREFIX",[hd(snd(dest_type(type_of l))),aty]),
+                     [x;l])
+    | Comb(Comb(Const("FOLDR",_),g),e),_ ->
+        (match type_of g with
+           Tyapp("fun",[a;Tyapp("fun",[b;_])]) ->
+             red (red (red (mk_const("ITLIST",[a,aty;b,bty])) g) x) e
+         | _ -> failwith "FOLDR")
+    | Const("INFINITE",_),_ ->
+        mk_neg(mk_comb(mk_const("FINITE",
+                 [hd(snd(dest_type(type_of x))),aty]),x))
     | Const("CHR",_),_ when is_numeral x ->
         (try let n = dest_small_numeral x in
              let bit i = if (n / i) mod 2 = 1 then `T` else `F` in
@@ -128,6 +175,21 @@ let hol4_eqterm =
          is_numeral n
      | Comb(Const("implode",_),_) -> frees tm = []
      | _ -> type_of tm = `:char` && frees tm = []) in
+  (* a constructor at the type arguments of its datatype *)
+  let con_at k tyl =
+    let gt = get_const_type k in
+    let rec res t = match t with
+        Tyapp("fun",[_;b]) -> res b | _ -> t in
+    mk_const(k,map2 (fun a b -> b,a) (snd(dest_type(res gt))) tyl) in
+  let is_case tm =
+    let h,args = strip_comb tm in
+    match h with
+      Const(c,_) when args <> [] ->
+        let n = String.length c in
+        n > 5 && String.sub c (n - 5) 5 = "_CASE" &&
+        (let cs = constructors (type_of (hd args)) in
+         cs <> [] && length args = length cs + 1)
+    | _ -> false in
   (* ---- what a side needs to go on ---- *)
   let fuel = ref 0 in
   let burn () = decr fuel; if !fuel < 0 then raise Cake_fuel in
@@ -217,6 +279,26 @@ let hol4_eqterm =
            Same_yes _ -> whnf (st,pr) a
          | Same_no -> whnf (st,pr) b
          | s -> tm,s)
+    | Comb(_,_) when is_case tm ->
+        let _,args = strip_comb tm in
+        let e,s = whnf (st,pr) (hd args) in
+        if s <> Same_done then tm,s else
+        let cons = constructors (type_of e) in
+        let rec app f l = match l with [] -> f | a::l -> app (red f a) l in
+        (match head e with
+           Some(c,es,_) ->
+             whnf (st,pr) (app (el (index c cons) (tl args)) es)
+         | None ->
+             if is_numeral e then
+               whnf (st,pr) (red (el 2 args)
+                 (mk_numeral(dest_numeral e -/ num_1)))
+             else
+             let seen = try snd(find (fun (t,_) -> aconv t e) st)
+                        with Failure _ -> [] in
+             let c = find (fun c -> not (mem c seen)) cons in
+             if c = "_0" then tm,Same_con(e,`0`) else
+             let tyl = snd(dest_type(type_of e)) in
+             tm,Same_con(e,con_at c tyl))
     | Comb(f,x) ->
         let f',s = whnf (st,pr) f in
         if s <> Same_done then tm,s else
@@ -307,17 +389,23 @@ let hol4_eqterm =
     and split (st,pr) a b s =
       match s with
         Same_con(e,h) ->
-          let c,hty = dest_const h in
-          let tys,_ = splitlist dest_fun_ty hty in
-          let xs = map genvar tys in
-          let ce = if is_numeral h then h else list_mk_comb(h,xs) in
-          let r t = nf (subst [ce,e] t) in
+          let c = if is_numeral h then "_0" else fst(dest_const h) in
           let both = filter (fun (t,_) -> not (aconv t e)) st in
-          same (both,map (fun (p,v) -> r p,v) pr) (r a) (r b);
+          let try_con h =
+            let rec ap t = if type_of t = type_of e then t else
+              ap (mk_comb(t,genvar(fst(dest_fun_ty(type_of t))))) in
+            let ce = ap h in
+            let r t = nf (subst [ce,e] t) in
+            same (both,map (fun (p,v) -> r p,v) pr) (r a) (r b) in
+          try_con h;
           let ex = c :: (try snd(find (fun (t,_) -> aconv t e) st)
                          with Failure _ -> []) in
-          let all = constructors (type_of e) in
-          if subset all ex then () else same ((e,ex)::both,pr) a b
+          (match subtract (constructors (type_of e)) ex with
+             [] -> ()
+           | [d] when d <> "_0" ->
+               (* the only one that is left is what it is *)
+               try_con (con_at d (snd(dest_type(type_of e))))
+           | _ -> same ((e,ex)::both,pr) a b)
       | Same_prop p ->
           same (st,(p,true)::pr) a b;
           same (st,(p,false)::pr) a b
@@ -356,37 +444,55 @@ let hol4_eqterm =
              | None -> raise(Cake_differ(a,b)))
           else
             (match hf,hg with
-               Const(c,_),Const(d,_) when c <> d ->
+               Const(c,_),Const(d,_) when c <> d || has_upd c ->
                  (match record a b with
                     Some(l,m) -> List.iter2 (same st) l m
                   | None -> raise(Cake_differ(a,b)))
              | _ -> struc st hf hg; List.iter2 (same st) l m)
-      | _ -> raise(Cake_differ(a,b))
+      | _ -> (match record a b with
+                Some(l,m) -> List.iter2 (same st) l m
+              | None -> raise(Cake_differ(a,b)))
+    and has_upd c =
+      let n = String.length c in
+      n > 5 && String.sub c (n - 5) 5 = "_fupd"
     and is_fun t = match t with Tyapp("fun",_) -> true | _ -> false
     and record a b =
-      (* mk_r x y z against the updates of ARB, in their order *)
-      let rec ups tm =
-        match tm with
-          Const("ARB",_) -> []
-        | Comb(Comb(Const(u,_),Comb(Const("K",_),v)),r)
-            when String.length u > 5 &&
-                 String.sub u (String.length u - 5) 5 = "_fupd" ->
-            v :: ups r
-        | _ -> failwith "ups" in
-      let mk tm =
-        let h,l = strip_comb tm in
-        match h with
-          Const(c,_) when String.length c > 3 && String.sub c 0 3 = "mk_"
-            -> l
-        | _ -> failwith "mk" in
-      let side t = try mk t with Failure _ -> ups t in
-      if not (ty (type_of a) (type_of b)) then None else
-      try let l = side a and m = side b in
-          if length l = length m && l <> [] then Some(l,m) else None
-      with Failure _ -> None in
+      (* two values of a record type, field by field: written out, an
+         update of another one, or any other term *)
+      match type_of a with
+        Tyapp(n,_) when can (assoc n) !the_records &&
+                        ty (type_of a) (type_of b) ->
+          let flds = map fst (assoc n !the_records) in
+          let mk tm = match strip_comb tm with
+              Const(c,_),l when c = "mk_" ^ n && length l = length flds ->
+                Some l
+            | _ -> None in
+          let upd_of tm = match tm with
+              Comb(Comb(Const(u,_),f),r) ->
+                (try Some(find (fun g -> u = n ^ "_" ^ g ^ "_fupd") flds,
+                          f,r)
+                 with Failure _ -> None)
+            | _ -> None in
+          let rec get tm g =
+            match mk tm with
+              Some l -> assoc g (zip flds l)
+            | None ->
+                (match upd_of tm with
+                   Some(h,f,r) ->
+                     if h = g then red f (get r g) else get r g
+                 | None ->
+                     let c = n ^ "_" ^ g in
+                     let gt = get_const_type c in
+                     let i = type_match (fst(dest_fun_ty gt))
+                               (type_of tm) [] in
+                     mk_comb(mk_const(c,i),tm)) in
+          if mk a = None && upd_of a = None &&
+             mk b = None && upd_of b = None then None else
+          Some(map (get a) flds,map (get b) flds)
+      | _ -> None in
     let clear () = do_list Hashtbl.reset [tv1;tv2];
                    do_list Hashtbl.reset [v1;v2] in
-    let pair a b = clear (); fuel := 20000; same ([],[]) a b in
+    let pair a b = clear (); fuel := 50000; same ([],[]) a b in
     let a = nf a and b = nf b in
     let l = conjs a and m = conjs b in
     (* the clauses of a definition: HOL4's clause against the one of
@@ -399,11 +505,44 @@ let hol4_eqterm =
       | _ -> failwith "eqn" in
     let rec insts l m =
       (* every clause of m is an instance of one of l *)
-      do_list (fun t ->
-        let u,r,c = eqn t in
+      let left = ref 2000 in
+      let rec one (u,r,c) =
+        decr left; if !left < 0 then raise Cake_fuel;
+        (* a variable of u where a clause of l has a constructor *)
+        let rec spot p e =
+          match p,e with
+            _,Var _ -> (match head p with
+                          Some(_,_,h) -> [e,h]
+                        | None -> if is_numeral p then [e,`SUC`] else [])
+          | _ when is_numeral p || is_numeral e -> []
+          | _ ->
+            (match head p,head e with
+               Some(c,ps,_),Some(d,es,_) when c = d ->
+                 itlist2 (fun p e l -> spot p e @ l) ps es []
+             | _ -> []) in
+        let deeper () =
+          let cand = itlist (fun s l -> l @
+            (try let u',_,c' = eqn s in
+                 let a = snd(strip_comb u') and b = snd(strip_comb u) in
+                 if c <> c' || length a <> length b then [] else
+                 itlist2 (fun p e l -> spot p e @ l) a b []
+             with Failure _ -> [])) l [] in
+          match cand with
+            [] -> raise(Cake_differ(u,mk_var("no clause",bool_ty)))
+          | (v,_)::_ ->
+              let tyl = snd(dest_type(type_of v)) in
+              do_list (fun k ->
+                let h = if k = "_0" then `0` else con_at k tyl in
+                let rec app t = if type_of t = type_of v then t else
+                  app (mk_comb(t,genvar(fst(dest_fun_ty(type_of t))))) in
+                let t = app h in
+                one (vsubst [t,v] u,nf (vsubst [t,v] r),c))
+                (match constructors (type_of v) with
+                   [] -> raise(Cake_differ(u,mk_var("no clause",bool_ty)))
+                 | ks -> ks) in
         let rec try_ cs =
           match cs with
-            [] -> raise(Cake_differ(u,mk_var("no clause",bool_ty)))
+            [] -> deeper ()
           | s::cs ->
               let u',r',c' = eqn s in
               if c <> c' then try_ cs else
@@ -429,14 +568,25 @@ let hol4_eqterm =
                   do_list (fun v -> ignore(bij tv1 tv2 v v))
                           (type_vars_in_term u);
                   same ([],[]) r' r in
-        try_ l) m in
+        try_ l in
+      do_list (fun t -> one (eqn t)) m in
     try if length l = length m then List.iter2 pair l m else pair a b
     with (Cake_differ _ | Cake_fuel) as e ->
       (match (try Some(map eqn l,map eqn m) with Failure _ -> None) with
          None -> raise e
        | Some _ ->
-           (try insts l m with (Cake_differ _ | Failure _ | Cake_fuel) ->
-             (try insts m l with Failure _ -> raise e)));;
+           (try insts l m with
+              (Cake_differ _ | Failure _ | Cake_fuel) as e ->
+             (try insts m l with (Cake_differ _ | Failure _ | Cake_fuel) ->
+                raise e)));;
+
+let hol4_eqterm a b =
+  same_lets := false;
+  try hol4_eqterm a b with (Cake_differ _ | Cake_fuel | Failure _) as e ->
+  same_lets := true;
+  try hol4_eqterm a b; same_lets := false
+  with (Cake_differ _ | Cake_fuel | Failure _) ->
+    same_lets := false; raise e;;
 
 let hol4_check (nm,a,b) =
   let say s = print_string ("HOL4SAME " ^ s ^ "\n") in
@@ -452,14 +602,77 @@ let hol4_check (nm,a,b) =
    | Failure s -> say ("DIFF " ^ nm ^ " | failure " ^ s ^ " | ")
    | Invalid_argument s -> say ("DIFF " ^ nm ^ " | invalid " ^ s ^ " | "));;
 
-(* all of them, and none of them for longer than two seconds *)
+(* all of them or the ones that a file names, and none of them for longer
+   than some seconds.  (Loading this file again makes another Cake_slow,
+   so the handler is set here and not once.) *)
 exception Cake_slow;;
-let hol4_check_all () =
+let hol4_check_if secs p =
   Sys.set_signal Sys.sigalrm
     (Sys.Signal_handle (fun _ -> raise Cake_slow));
-  do_list (fun ((n,_,_) as p) ->
-      ignore(Unix.alarm 2);
-      (try hol4_check p with Cake_slow ->
-         print_string ("HOL4SAME DIFF " ^ n ^ " | slow | \n"));
-      ignore(Unix.alarm 0))
+  let n = ref 0 in
+  do_list (fun ((nm,_,_) as q) ->
+      if p nm then
+       (incr n;
+        (try ignore(Unix.alarm secs); hol4_check q; ignore(Unix.alarm 0)
+         with Cake_slow ->
+           print_string ("\nHOL4SAME DIFF " ^ nm ^ " | slow | \n"))))
+    (rev !hol4_pairs);
+  print_string ("HOL4CHECKED " ^ string_of_int !n ^ "\n");;
+
+let hol4_check_all () = hol4_check_if 3 (fun _ -> true);;
+
+let hol4_check_file f =
+  let t = Hashtbl.create 1000 in
+  let ic = open_in f in
+  (try while true do Hashtbl.replace t (input_line ic) () done
+   with End_of_file -> close_in ic);
+  hol4_check_if 3 (Hashtbl.mem t);;
+
+(* a statement of the port that is the one of HOL4 but for being about more
+   types: the variables that say so when they get the type they have in HOL4
+   (tools/hol4/types.py), each of them only if it is needed:
+
+     HOL4TYPE theory.name var type ... (tabs)                           *)
+let hol4_types_of (nm,a,b) =
+  let vb = variables b in
+  let rec go a used n =
+    if n > 8 then failwith "hol4_types_of" else
+    match (try Some(tryfind (fun v ->
+             let w = find (fun w -> fst(dest_var w) = fst(dest_var v)) vb in
+             let i = type_match (type_of v) (type_of w) [] in
+             if forall (fun (t,_) -> is_vartype t) i then fail ()
+             else (let s = string_of_type (type_of w) in
+                   fst(dest_var v) ^ "\t" ^ s),inst i a) (variables a))
+           with Failure _ -> None) with
+      None -> hol4_eqterm a b; rev used
+    | Some(v,a') -> go a' (v::used) (n + 1) in
+  go a [] 0;;
+
+let hol4_types_file f =
+  let t = Hashtbl.create 1000 in
+  let ic = open_in f in
+  (try while true do Hashtbl.replace t (input_line ic) () done
+   with End_of_file -> close_in ic);
+  Sys.set_signal Sys.sigalrm
+    (Sys.Signal_handle (fun _ -> raise Cake_slow));
+  do_list (fun ((nm,_,_) as q) ->
+      if Hashtbl.mem t nm then
+        (try ignore(Unix.alarm 2);
+             let l = hol4_types_of q in
+             ignore(Unix.alarm 0);
+             if l <> [] then
+               print_string ("\nHOL4TYPE\t" ^ nm ^ "\t" ^
+                             String.concat "\t" l ^ "\n")
+         with Cake_slow -> ()
+            | _ -> ignore(Unix.alarm 0)))
+    (rev !hol4_pairs);;
+
+(* the free variables of what HOL4 prints: tools/hol4/free.py says which
+   of them are no variables in HOL4, but constants that the port has not *)
+let hol4_frees () =
+  do_list (fun (nm,_,b) ->
+      match frees b with
+        [] -> ()
+      | l -> print_string ("HOL4FREE " ^ nm ^ " " ^
+               String.concat " " (map (fst o dest_var) l) ^ "\n"))
     (rev !hol4_pairs);;

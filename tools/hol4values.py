@@ -38,7 +38,21 @@ def made():
   return out
 
 
+def types():
+  """the variables whose type a statement of a source does not say and
+     its HOL4 theory does (a theorem about characters that the port would
+     have about anything), from tools/hol4/types.py"""
+  out = {}
+  f = F.replace('values.txt', 'types.txt')
+  if os.path.exists(f):
+    for l in open(f):
+      thy, nm, *vs = l.rstrip('\n').split('\t')
+      out[thy, nm] = list(zip(vs[::2], vs[1::2]))
+  return out
+
+
 VALUES = read()
+TYPES = types()
 MADE = made()
 PRINTED = printed()
 # the texts that are HOL4's print and not a source's

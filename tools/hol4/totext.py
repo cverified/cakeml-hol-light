@@ -74,6 +74,7 @@ for _t, _q, _ns in (
      'word_rol #<<'),
     ('words', 650, 'word_and && word_or || word_xor ??'),
     ('words', 700, 'word_concat @@'),
+    ('words', 600, 'word_quot /'),
     ('set_sep', 600, 'STAR *'),
     ('finite_map', 500, 'FUPDATE |+ FUPDATE_LIST |++'),
     ('finite_map', 600, 'fdomsub \\\\'),
@@ -165,8 +166,17 @@ def subst(t, old, new):
   return t
 
 
+SIZED = {('words', 'n2w'): 1, ('words', 'w2w'): 1, ('words', 'sw2sw'): 1,
+         ('words', 'word_concat'): 2, ('words', 'word_extract'): 3,
+         ('words', 'word_T'): 0, ('words', 'word_L'): 0,
+         ('words', 'word_H'): 0, ('byte', 'bytes_in_word'): 0}
+
+
 class Text:
-  def __init__(self): self.free = set()
+  def __init__(self, sizes=False):
+    # sizes: say the types of the words that are of no variable's (for
+    # the comparison, tools/hol4/same.ml)
+    self.free, self.sizes, self.said = set(), sizes, False
 
   def var(self, v, bind=False):
     """a variable, with its type where it is bound, and a free one
@@ -338,7 +348,9 @@ class Text:
           else: break
         return par(5, '%s%s. %s' % (BINDER[k], ' '.join(
           self.var(v, True) for v in vs), self.tm(b)))
-      if k in INFIX and k[1] != ',' and len(a) == 2:
+      if k in INFIX and k[1] != ',' and len(a) == 2 and \
+         not (self.sizes and k in SIZED and not self.said):
+        self.said = False
         s, q, assoc = INFIX[k]
         if s == '=' and h[3][3] == ('t', 'min', 'bool'): s, q = '<=>', 100
         return par(q, '%s %s %s' % (
@@ -384,6 +396,14 @@ class Text:
       if k[1].endswith('_CASE') and a:
         s = self.cased(h, a)
         if s: return s
+    # the size of a word that only its constant has in its type
+    if self.sizes and h[0] == 'C' and len(a) == SIZED.get(h[1:3]) and \
+       not self.said:
+      self.said = True
+      s = self.tm(t, 0)
+      self.said = False
+      return '(%s:%s)' % (s, typ(self.result(h[3], len(a))))
+    self.said = False
     hd = self.var(h) if h[0] == 'V' else self.const(h) if h[0] == 'C' \
          else '(%s)' % self.tm(h)
     if not a: return hd

@@ -4,7 +4,7 @@
 
 writes ml/<path>/<theory>.ml and reports what it could not do.
 """
-import sys, os, re, subprocess
+import collections, sys, os, re, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hol4, hterm, db as dbmod, overrides, grammardef
 import fieldvars, strategies, unstated
@@ -611,8 +611,9 @@ class Porter:
     b2.src = getattr(b, 'src', 0)
     self.state(b2, b2.name, [], text)
     t = '\n'.join(self.out); self.out = out
-    m = re.match(r'(let \S+ =)\s+prove\s*\(`(.*)`,\s*CHEAT_TAC\);;\s*$',
-                 t, re.S)
+    # (a name that is another one here has HOL4's in a comment first)
+    m = re.match(r'(?:\(\*[^*]*\*\)\s*)?(let \S+ =)\s+prove\s*'
+                 r'\(`(.*)`,\s*CHEAT_TAC\);;\s*$', t, re.S)
     if not m:
       self.warn.append('%s: HOL4 makes it, and its statement is no'
                        ' statement here' % c)
@@ -818,6 +819,8 @@ class Porter:
       hterm.TYVAR_SEEN.clear()
       try:
         want = fieldvars.VARS.get(nm, [])
+        # (and the ones that make it about the types it has in HOL4)
+        want = want + hol4values.TYPES.get((self.thy, nm), [])
         self.varannot = set()
         stmt = fmt(self.term(body, defn=False, varty=want),
                    indent=3, width=79, last=2)
@@ -2081,7 +2084,10 @@ class Porter:
       # of the derived rules of the logic, which HOL Light has as
       # well: the port computes the theorem the same way, so it
       # is there with a proof and not with a pointer
-      e = self.derived(b)
+      # (one that comes out as another statement is HOL4's print)
+      said = (self.thy, b.name) in hol4values.PRINTED and \
+             (self.thy, b.name) in hol4values.VALUES
+      e = None if said else self.derived(b)
       if e and b.name:
         nm = self.bindname(b.name)
         simp = 'simp' in b.attrs
@@ -2516,6 +2522,11 @@ class Porter:
        compares the two terms (CAKE_SAME, ml/lib/../tools/hol4/same.ml)"""
     if self.h4 is None:
       self.h4 = {}
+      # a name that the source binds again is in the dump as the last of
+      # them only
+      self.h4left = collections.Counter(re.findall(
+        r'^(?:Theorem|Triviality|Definition)\s+([^\s:\[=(]+)',
+        open(self.path).read(), re.M))
       try: d = totext.dump(self.thy)
       except OSError: d = {}
       for n, t in d.items():
@@ -2526,13 +2537,15 @@ class Porter:
     for m in BINDING.finditer('\n'.join(new)):
       if m.group(1) not in self.h4: continue
       n, t = self.h4[m.group(1)]
+      self.h4left[n] -= 1
+      if self.h4left[n] > 0: continue
       self.ctx.printed = True
       self.ctx.intnums = self.ints((self.thy, n))
       self.ctx.intneg = False
       self.ctx.reclits, self.ctx.reclit = [], None
       self.conof_said, self.contys, self.defkey = {}, set(), None
       try:
-        t = totext.Text().theorem(totext.read(t))
+        t = totext.Text(sizes=True).theorem(totext.read(t))
         s = fmt(self.term(t, defn=False), indent=3, width=79, last=2)
         out.append('hol4_same "%s.%s" %s (fun () ->\n  `%s`);;'
                    % (self.thy, n, m.group(1), s))

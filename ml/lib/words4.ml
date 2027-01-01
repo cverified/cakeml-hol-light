@@ -84,9 +84,10 @@ overload_interface("<=",`word_ile:(N)word->(N)word->bool`);;
 overload_interface(">",`word_igt:(N)word->(N)word->bool`);;
 overload_interface(">=",`word_ige:(N)word->(N)word->bool`);;
 overload_interface("--",`word_neg:(N)word->(N)word`);;
-(* HOL4's / of two words is the unsigned division (asmSem's
-   arith_upd divides the two registers of a Div) *)
-overload_interface("/",`word_udiv:(N)word->(N)word->(N)word`);;
+(* HOL4's / of two words is word_quot, the signed division that rounds
+   to zero (asmSem's arith_upd divides the two registers of a Div);
+   word_div, the unsigned one, is // *)
+overload_interface("/",`word_jdiv:(N)word->(N)word->(N)word`);;
 
 (* HOL4 writes the bit of a word as w ' i (the index of fcp),
    which ml/lib/finite_map.ml overloads FAPPLY with *)
