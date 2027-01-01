@@ -759,17 +759,17 @@ let abs_v_thm = prove
 
 (* [local] *)
 let axioms_eq = prove
- (`axioms u = 1_CASE u get_the_axioms`,
+ (`axioms u = (\(u:1). get_the_axioms) u`,
   CHEAT_TAC);;
 
 (* [local] *)
 let types_eq = prove
- (`types u = 1_CASE u get_the_type_constants`,
+ (`types u = (\(u:1). get_the_type_constants) u`,
   CHEAT_TAC);;
 
 (* [local] *)
 let constants_eq = prove
- (`constants u = 1_CASE u get_the_term_constants`,
+ (`constants u = (\(u:1). get_the_term_constants) u`,
   CHEAT_TAC);;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:541-543: ML code, not ported *)

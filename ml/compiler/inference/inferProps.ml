@@ -1779,7 +1779,8 @@ let infer_d_wfs = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["id";
+  ["C";
+   "id";
    "inst"];;
 
 (* and the interface *)

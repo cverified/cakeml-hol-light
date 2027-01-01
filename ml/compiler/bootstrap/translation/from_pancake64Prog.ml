@@ -11,8 +11,8 @@
 
 needs "compiler/backend/backend.ml";;
 needs "compiler/backend/word_to_word.ml";;
-needs "compiler/bootstrap/translation/from_pancake32Prog.ml";;
 needs "compiler/bootstrap/translation/to_target64Prog.ml";;
+needs "lib/grammar.ml";;
 needs "lib/integer_word.ml";;
 needs "pancake/crepLang.ml";;
 needs "pancake/crep_arith.ml";;
@@ -29,6 +29,8 @@ needs "pancake/pan_structs.ml";;
 needs "pancake/pan_to_crep.ml";;
 needs "pancake/pan_to_target.ml";;
 needs "pancake/pan_to_word.ml";;
+needs "pancake/parser/panLexer.ml";;
+needs "pancake/parser/panPEG.ml";;
 needs "pancake/parser/panPtreeConversion.ml";;
 needs "translator/ml_translator.ml";;
 needs "translator/std_prelude.ml";;
@@ -40,9 +42,6 @@ let _ = cake_theory "from_pancake64Prog"
    "panLang"; "panPtreeConversion"; "pan_globals"; "pan_simp"; "pan_structs";
    "pan_to_crep"; "pan_to_target"; "pan_to_word"; "std_prelude";
    "to_target64Prog"; "word_to_word"];;
-
-let _ = do_list hide_constant ["panptreeconversion_conv_nat_side";
-       "panptreeconversion_conv_shape_side"];;
 
 (* HOL4 from_pancake64ProgScript.sml:14-16: ML code, not ported *)
 
@@ -417,9 +416,12 @@ let from_pancake64Prog_conv_const_thm = prove
 
 (* HOL4 from_pancake64ProgScript.sml:438: ML code, not ported *)
 
+cake_declare "from_pancake64Prog_panptreeconversion_conv_nat_side"
+  `:(panLexer_token,A,B)parsetree->bool`;;
+
 (* conv_nat_side[local] *)
 let from_pancake64Prog_conv_nat_side = prove
- (`!x. panptreeconversion_conv_nat_side x`,
+ (`!x. from_pancake64Prog_panptreeconversion_conv_nat_side x`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake64ProgScript.sml:447: ML code, not ported *)
@@ -443,9 +445,12 @@ let from_pancake64Prog_OPT_MMAP_eq_MAP = prove
 
 (* HOL4 from_pancake64ProgScript.sml:466-469: ML code, not ported *)
 
+cake_declare "from_pancake64Prog_panptreeconversion_conv_shape_side"
+  `:(panLexer_token,pancakeNT,A)parsetree->bool`;;
+
 (* panptreeconversion_conv_shape_side[local] *)
 let from_pancake64Prog_panptreeconversion_conv_shape_side = prove
- (`!sh. panptreeconversion_conv_shape_side sh`,
+ (`!sh. from_pancake64Prog_panptreeconversion_conv_shape_side sh`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake64ProgScript.sml:481: ML code, not ported *)
@@ -569,11 +574,6 @@ let from_pancake64Prog_panptreeconversion_localise_prog_ind = prove
 (* HOL4 from_pancake64ProgScript.sml:622: ML code, not ported *)
 
 (* HOL4 from_pancake64ProgScript.sml:624: ML code, not ported *)
-
-(* and the names it reads as variables are constants again *)
-let _ = do_list unhide_constant
-  ["panptreeconversion_conv_nat_side";
-   "panptreeconversion_conv_shape_side"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

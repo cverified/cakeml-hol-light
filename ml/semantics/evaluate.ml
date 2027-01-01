@@ -354,46 +354,36 @@ let full_evaluate_ind =
 (* HOL4 evaluateScript.sml:340: HOL4 computes this statement *)
 (* evaluate_def[allow_rebind] *)
 let evaluate_evaluate_def = prove
- (`(!(st:'ffi semanticPrimitives_state) (env:semanticPrimitives_v sem_env).
-  evaluate st env [] = (st,Rval [])) /\ (!(st:'ffi semanticPrimitives_state)
-  (es:ast_exp list) (env:semanticPrimitives_v sem_env) (e2:ast_exp)
-  (e1:ast_exp). evaluate st env (CONS e1 (CONS e2 es)) = (match evaluate st
-  env [e1] with (st',v3) -> (match v3 with Rval v1 -> (match evaluate st' env
-  (CONS e2 es) with (st'',v2) -> (match v2 with Rval vs -> (st'',Rval (CONS
-  (HD v1) vs)) | Rerr v8 -> (st'',Rerr v8))) | Rerr v101 -> (st',Rerr
-  v101)))) /\ (!(st:'ffi semanticPrimitives_state) (l1:lit)
-  (env:semanticPrimitives_v sem_env). evaluate st env [ast_Lit l1] = (st,Rval
-  [semanticPrimitives_Litv l1])) /\ (!(st:'ffi semanticPrimitives_state)
-  (env:semanticPrimitives_v sem_env) (e:ast_exp). evaluate st env [ast_Raise
-  e] = (match evaluate st env [e] with (st',v2) -> (match v2 with Rval v6 ->
-  (st',Rerr (Rraise (HD v6))) | Rerr v8 -> (st',Rerr v8)))) /\ (!(st:'ffi
-  semanticPrimitives_state) (pes:(ast_pat#ast_exp) list)
-  (env:semanticPrimitives_v sem_env) (e:ast_exp). evaluate st env [ast_Handle
-  e pes] = (match evaluate st env [e] with (st',v2) -> (match v2 with Rval
+ (`evaluate (st:'ffi semanticPrimitives_state) (env:semanticPrimitives_v
+  sem_env) [] = (st,Rval []) /\ evaluate st env (CONS (e1:ast_exp) (CONS
+  (e2:ast_exp) (es:ast_exp list))) = (match evaluate st env [e1] with
+  (st',v3) -> (match v3 with Rval v1 -> (match evaluate st' env (CONS e2 es)
+  with (st'',v2) -> (match v2 with Rval vs -> (st'',Rval (CONS (HD v1) vs)) |
+  Rerr v8 -> (st'',Rerr v8))) | Rerr v101 -> (st',Rerr v101))) /\ evaluate st
+  env [ast_Lit (l1:lit)] = (st,Rval [semanticPrimitives_Litv l1]) /\ evaluate
+  st env [ast_Raise (e:ast_exp)] = (match evaluate st env [e] with (st',v2)
+  -> (match v2 with Rval v6 -> (st',Rerr (Rraise (HD v6))) | Rerr v8 ->
+  (st',Rerr v8))) /\ evaluate st env [ast_Handle e (pes:(ast_pat#ast_exp)
+  list)] = (match evaluate st env [e] with (st',v2) -> (match v2 with Rval
   v71 -> (st',Rval v71) | Rerr v4 -> (match v4 with Rraise v -> (if
   can_pmatch_all (sem_env_c env) (semanticPrimitives_state_refs st') (MAP FST
-  pes) v then evaluate_evaluate_match st' env v pes v else (st',Rerr (Rabort
-  Rtype_error))) | Rabort v12 -> (st',Rerr (Rabort v12)))))) /\ (!(st:'ffi
-  semanticPrimitives_state) (es:ast_exp list) (env:semanticPrimitives_v
-  sem_env) (cn:((mlstring,mlstring)namespace_id) option). evaluate st env
-  [ast_Con cn es] = (if do_con_check (sem_env_c env) cn (LENGTH es) then
-  (match evaluate st env (REVERSE es) with (st',v2) -> (match v2 with Rval vs
-  -> (match build_conv (sem_env_c env) cn (REVERSE vs) with NONE -> (st',Rerr
+  pes) (v:semanticPrimitives_v) then evaluate_evaluate_match st' env v pes v
+  else (st',Rerr (Rabort Rtype_error))) | Rabort v12 -> (st',Rerr (Rabort
+  v12))))) /\ evaluate st env [ast_Con (cn:((mlstring,mlstring)namespace_id)
+  option) es] = (if do_con_check (sem_env_c env) cn (LENGTH es) then (match
+  evaluate st env (REVERSE es) with (st',v2) -> (match v2 with Rval vs ->
+  (match build_conv (sem_env_c env) cn (REVERSE vs) with NONE -> (st',Rerr
   (Rabort Rtype_error)) | SOME v -> (st',Rval [v])) | Rerr v8 -> (st',Rerr
-  v8))) else (st,Rerr (Rabort Rtype_error)))) /\ (!(st:'ffi
-  semanticPrimitives_state) (n:(mlstring,mlstring)namespace_id)
-  (env:semanticPrimitives_v sem_env). evaluate st env [ast_Var n] = (match
-  nsLookup (sem_env_v env) n with NONE -> (st,Rerr (Rabort Rtype_error)) |
-  SOME v -> (st,Rval [v]))) /\ (!(x:mlstring) (st:'ffi
-  semanticPrimitives_state) (env:semanticPrimitives_v sem_env) (e:ast_exp).
-  evaluate st env [ast_Fun x e] = (st,Rval [semanticPrimitives_Closure env x
-  e])) /\ (!(st:'ffi semanticPrimitives_state) (op:ast_op) (es:ast_exp list)
-  (env:semanticPrimitives_v sem_env). evaluate st env [ast_App op es] =
-  (match evaluate st env (REVERSE es) with (st',v10) -> (match v10 with Rval
-  vs -> (match getOpClass op with ast_EvalOp -> (match do_eval_res (REVERSE
-  vs) st' with (st1,v31) -> (match v31 with Rval v5 -> (match v5 with
-  (env1,decs) -> (if semanticPrimitives_state_clock st1 = 0 then (st1,Rerr
-  (Rabort Rtimeout_error)) else (match evaluate_evaluate_decs
+  v8))) else (st,Rerr (Rabort Rtype_error))) /\ evaluate st env [ast_Var
+  (n:(mlstring,mlstring)namespace_id)] = (match nsLookup (sem_env_v env) n
+  with NONE -> (st,Rerr (Rabort Rtype_error)) | SOME v -> (st,Rval [v]))
+  /\ evaluate st env [ast_Fun (x:mlstring) e] = (st,Rval
+  [semanticPrimitives_Closure env x e]) /\ evaluate st env [ast_App
+  (op:ast_op) es] = (match evaluate st env (REVERSE es) with (st',v10) ->
+  (match v10 with Rval vs -> (match getOpClass op with ast_EvalOp -> (match
+  do_eval_res (REVERSE vs) st' with (st1,v31) -> (match v31 with Rval v5 ->
+  (match v5 with (env1,decs) -> (if semanticPrimitives_state_clock st1 = 0
+  then (st1,Rerr (Rabort Rtimeout_error)) else (match evaluate_evaluate_decs
   (evaluate_dec_clock st1) env1 decs with (st2,v22) -> (match v22 with Rval
   env2 -> (match declare_env (semanticPrimitives_state_eval_state st2)
   (extend_dec_env env2 env1) with NONE -> (st2,Rerr (Rabort Rtype_error)) |
@@ -427,52 +417,38 @@ let evaluate_evaluate_def = prove
   (match v11 with (v16,r) -> (match v16 with (refs,ffi) ->
   (semanticPrimitives_state_refs_fupd (K refs)
   (semanticPrimitives_state_ffi_fupd (K ffi) st'),list_result r))))) | Rerr
-  v14 -> (st',Rerr v14)))) /\ (!(st:'ffi semanticPrimitives_state) (lop:lop)
-  (env:semanticPrimitives_v sem_env) (e2:ast_exp) (e1:ast_exp). evaluate st
-  env [ast_Log lop e1 e2] = (match evaluate st env [e1] with (st',v3) ->
-  (match v3 with Rval v1 -> (match do_log lop (HD v1) e2 with NONE ->
-  (st',Rerr (Rabort Rtype_error)) | SOME v1' -> (match v1' with
-  semanticPrimitives_Exp e -> evaluate st' env [e] | semanticPrimitives_Val v
-  -> (st',Rval [v]))) | Rerr v9 -> (st',Rerr v9)))) /\ (!(st:'ffi
-  semanticPrimitives_state) (env:semanticPrimitives_v sem_env) (e3:ast_exp)
-  (e2:ast_exp) (e1:ast_exp). evaluate st env [ast_If e1 e2 e3] = (match
-  evaluate st env [e1] with (st',v2) -> (match v2 with Rval v6 -> (match
+  v14 -> (st',Rerr v14))) /\ evaluate st env [ast_Log (lop:lop) e1 e2] =
+  (match evaluate st env [e1] with (st',v3) -> (match v3 with Rval v1 ->
+  (match do_log lop (HD v1) e2 with NONE -> (st',Rerr (Rabort Rtype_error)) |
+  SOME v1' -> (match v1' with semanticPrimitives_Exp e -> evaluate st' env
+  [e] | semanticPrimitives_Val v -> (st',Rval [v]))) | Rerr v9 -> (st',Rerr
+  v9))) /\ evaluate st env [ast_If e1 e2 (e3:ast_exp)] = (match evaluate st
+  env [e1] with (st',v2) -> (match v2 with Rval v6 -> (match
   semanticPrimitives_do_if (HD v6) e2 e3 with NONE -> (st',Rerr (Rabort
   Rtype_error)) | SOME e -> evaluate st' env [e]) | Rerr v8 -> (st',Rerr
-  v8)))) /\ (!(st:'ffi semanticPrimitives_state) (pes:(ast_pat#ast_exp) list)
-  (env:semanticPrimitives_v sem_env) (e:ast_exp). evaluate st env [ast_Mat e
-  pes] = (match evaluate st env [e] with (st',v2) -> (match v2 with Rval v6
-  -> (if can_pmatch_all (sem_env_c env) (semanticPrimitives_state_refs st')
-  (MAP FST pes) (HD v6) then evaluate_evaluate_match st' env (HD v6) pes
-  semanticPrimitives_bind_exn_v else (st',Rerr (Rabort Rtype_error))) | Rerr
-  v8 -> (st',Rerr v8)))) /\ (!(xo:mlstring option) (st:'ffi
-  semanticPrimitives_state) (env:semanticPrimitives_v sem_env) (e2:ast_exp)
-  (e1:ast_exp). evaluate st env [ast_Let xo e1 e2] = (match evaluate st env
-  [e1] with (st',v2) -> (match v2 with Rval v6 -> evaluate st'
+  v8))) /\ evaluate st env [ast_Mat e pes] = (match evaluate st env [e] with
+  (st',v2) -> (match v2 with Rval v6 -> (if can_pmatch_all (sem_env_c env)
+  (semanticPrimitives_state_refs st') (MAP FST pes) (HD v6) then
+  evaluate_evaluate_match st' env (HD v6) pes semanticPrimitives_bind_exn_v
+  else (st',Rerr (Rabort Rtype_error))) | Rerr v8 -> (st',Rerr v8)))
+  /\ evaluate st env [ast_Let (xo:mlstring option) e1 e2] = (match evaluate
+  st env [e1] with (st',v2) -> (match v2 with Rval v6 -> evaluate st'
   (sem_env_v_fupd (K (nsOptBind xo (HD v6) (sem_env_v env))) env) [e2] | Rerr
-  v8 -> (st',Rerr v8)))) /\ (!(st:'ffi semanticPrimitives_state)
-  (funs:(mlstring#mlstring#ast_exp) list) (env:semanticPrimitives_v sem_env)
-  (e:ast_exp). evaluate st env [ast_Letrec funs e] = (if ALL_DISTINCT (MAP
+  v8 -> (st',Rerr v8))) /\ evaluate st env [ast_Letrec
+  (funs:(mlstring#mlstring#ast_exp) list) e] = (if ALL_DISTINCT (MAP
   (\((x:mlstring),(y:mlstring),(z:ast_exp)). x) funs) then evaluate st
   (sem_env_v_fupd (K (semanticPrimitives_build_rec_env funs env (sem_env_v
-  env))) env) [e] else (st,Rerr (Rabort Rtype_error)))) /\ (!(t:ast_t)
-  (st:'ffi semanticPrimitives_state) (env:semanticPrimitives_v sem_env)
-  (e:ast_exp). evaluate st env [ast_Tannot e t] = evaluate st env [e])
-  /\ (!(st:'ffi semanticPrimitives_state) (l:locs) (env:semanticPrimitives_v
-  sem_env) (e:ast_exp). evaluate st env [ast_Lannot e l] = evaluate st env
-  [e]) /\ (!(v:semanticPrimitives_v) (st:'ffi semanticPrimitives_state)
-  (err_v:semanticPrimitives_v) (env:semanticPrimitives_v sem_env).
-  evaluate_evaluate_match st env v [] err_v = (st,Rerr (Rraise err_v)))
-  /\ (!(v:semanticPrimitives_v) (st:'ffi semanticPrimitives_state)
-  (pes:(ast_pat#ast_exp) list) (p:ast_pat) (err_v:semanticPrimitives_v)
-  (env:semanticPrimitives_v sem_env) (e:ast_exp). evaluate_evaluate_match st
-  env v (CONS (p,e) pes) err_v = (if ALL_DISTINCT (ast_pat_bindings p) then
-  (match semanticPrimitives_pmatch (sem_env_c env)
-  (semanticPrimitives_state_refs st) p v [] with No_match ->
+  env))) env) [e] else (st,Rerr (Rabort Rtype_error))) /\ evaluate st env
+  [ast_Tannot e (t:ast_t)] = evaluate st env [e] /\ evaluate st env
+  [ast_Lannot e (l:locs)] = evaluate st env [e] /\ evaluate_evaluate_match st
+  env v [] (err_v:semanticPrimitives_v) = (st,Rerr (Rraise err_v))
+  /\ evaluate_evaluate_match st env v (CONS ((p:ast_pat),e) pes) err_v = (if
+  ALL_DISTINCT (ast_pat_bindings p) then (match semanticPrimitives_pmatch
+  (sem_env_c env) (semanticPrimitives_state_refs st) p v [] with No_match ->
   evaluate_evaluate_match st env v pes err_v | Match_type_error -> (st,Rerr
   (Rabort Rtype_error)) | Match env_v' -> evaluate st (sem_env_v_fupd (K
   (nsAppend (alist_to_ns env_v') (sem_env_v env))) env) [e]) else (st,Rerr
-  (Rabort Rtype_error))))`,
+  (Rabort Rtype_error)))`,
   CHEAT_TAC);;
 
 (* HOL4 evaluateScript.sml:342: HOL4 computes this statement *)

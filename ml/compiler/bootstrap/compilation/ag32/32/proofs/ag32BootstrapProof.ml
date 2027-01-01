@@ -110,9 +110,9 @@ let target_state_rel_cake_start_asm_state = prove
             (lab_to_target_config_ffi_names (backend_config_lab_conf
             ag32Bootstrap_info))) (cl,inp))
           (ITER n Next ms) /\
-       (io_events (ITER n Next ms) = io_events ms) /\
+       (ag32_state_io_events (ITER n Next ms) = ag32_state_io_events ms) /\
        (!x. ~(x IN (ag32_startup_addresses)) ==>
-         (?_MEM (ITER n Next ms) x = ?_MEM ms x)))`,
+         (ag32_state_MEM (ITER n Next ms) x = ag32_state_MEM ms x)))`,
   CHEAT_TAC);;
 
 (* HOL4 ag32BootstrapProofScript.sml:109-112: ML code, not ported *)
@@ -246,16 +246,18 @@ let cake_ag32_next = prove
      (backend_config_lab_conf ag32Bootstrap_info))) (cl,inp)) ms0 ==>
    (?k1. !k. k1 <= k ==>
      (let ms = ITER k Next ms0 in
-     let outs = MAP (get_ag32_io_event) (io_events ms) in
-       (?_PC ms = machine_config_halt_pc ((ag32_machine_config (extcalls
+     let outs = MAP (get_ag32_io_event) (ag32_state_io_events ms) in
+       (ag32_state_PC ms = machine_config_halt_pc ((ag32_machine_config
+         (extcalls
          (lab_to_target_config_ffi_names (backend_config_lab_conf
          ag32Bootstrap_info))) (LENGTH ag32Bootstrap_code) (LENGTH
          ag32Bootstrap_data)))) /\
-       (get_mem_word (?_MEM ms) (?_PC ms) = Encode (ag32_Jump (fAdd,(n2w
-         0),ag32_Imm (n2w 0)))) /\
+       (get_mem_word (ag32_state_MEM ms) (ag32_state_PC ms) = Encode (ag32_Jump
+         (fAdd,(n2w 0),ag32_Imm (n2w 0)))) /\
        outs <<= MAP get_output_io_event (cake_io_events cl (stdin_fs inp))
          /\
-       ((?_R ms (n2w (machine_config_ptr_reg ((ag32_machine_config (extcalls
+       ((ag32_state_R ms (n2w (machine_config_ptr_reg ((ag32_machine_config
+         (extcalls
          (lab_to_target_config_ffi_names (backend_config_lab_conf
          ag32Bootstrap_info))) (LENGTH ag32Bootstrap_code) (LENGTH
          ag32Bootstrap_data))))) = (n2w 0)) ==>

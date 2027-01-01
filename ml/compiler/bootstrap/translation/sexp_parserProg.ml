@@ -26,6 +26,8 @@ needs "translator/ml_translator.ml";;
 let _ = cake_theory "sexp_parserProg"
   ["decodeProg"; "fromSexp"; "ml_translator"];;
 
+let _ = do_list hide_constant ["C"];;
+
 (* HOL4 sexp_parserProgScript.sml:11-13: ML code, not ported *)
 
 (* HOL4 sexp_parserProgScript.sml:17: ML code, not ported *)
@@ -285,6 +287,10 @@ let num_to_hex_string_alt_intro = prove
 (* HOL4 sexp_parserProgScript.sml:466-478: ML code, not ported *)
 
 (* HOL4 sexp_parserProgScript.sml:480: ML code, not ported *)
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["C"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

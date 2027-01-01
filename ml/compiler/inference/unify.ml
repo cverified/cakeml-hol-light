@@ -600,7 +600,7 @@ let kcoc_thm = prove
   CHEAT_TAC);;
 
 let cwc_OR = prove
- (`cwc (bool (\/) b) k = if b then k (K T) else k I`,
+ (`cwc ((\/) b) k = if b then k (K T) else k I`,
   CHEAT_TAC);;
 
 let kcocl_Ky = prove

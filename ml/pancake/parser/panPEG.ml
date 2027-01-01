@@ -2,8 +2,7 @@
 (*  panPEG: ported from HOL4's
     pancake/parser/panPEGScript.sml
     A definition theory, with 23 definitions, 1 datatype and 18
-    theorems.  Needed by from_pancake32Prog.ml,
-    panPtreeConversion.ml and pancake_parseProg.ml.  *)
+    theorems.  Needed by 4 files of the port.  *)
 (* ======================================================== *)
 
 (**

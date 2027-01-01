@@ -26,7 +26,7 @@ needs "semantics/tokens.ml";;
 let _ = cake_theory "pegComplete"
   ["cmlNTProps"; "cmlPEG"; "gram"; "gramProps"; "pegSound"];;
 
-let _ = do_list hide_constant ["cf"; "sub"];;
+let _ = do_list hide_constant ["C"; "cf"; "sub"];;
 
 (* Set up ML bindings *)
 (* HOL4 pegCompleteScript.sml:13-14: ML code, not ported *)
@@ -1264,7 +1264,8 @@ let cmlG_unambiguous = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["cf";
+  ["C";
+   "cf";
    "sub"];;
 
 (* and the interface *)

@@ -369,7 +369,7 @@ let riscv_target_def = new_definition
   `riscv_target =
    mk_target riscv_config riscv_next (\s. riscv_state_c_PC s
      (riscv_state_procID s)) (\s. riscv_state_c_gpr s (riscv_state_procID s)
-     o n2w) ARB riscv_state_MEM8 riscv_ok riscv_proj`;;
+     o n2w) (target_get_fp_reg ARB) riscv_state_MEM8 riscv_ok riscv_proj`;;
 
 (* HOL4 riscv_targetScript.sml:329: ML code, not ported *)
 

@@ -44,7 +44,7 @@ let _ = cake_theory "basis_ffi"
   ["CommandLineProof"; "RuntimeProof"; "TextIOProg"; "TextIOProof"; "cf";
    "clFFI"; "fsFFI"; "fsFFIProps"; "ml_prog"; "ml_translator"; "runtimeFFI"];;
 
-let _ = do_list hide_constant ["conf"; "fv"; "main_v"];;
+let _ = do_list hide_constant ["C"; "conf"; "fv"; "main_v"];;
 
 (*---------------------------------------------------------------------------*)
 (* GENERALISED FFI *)
@@ -319,31 +319,31 @@ let RUNTIME_precond = prove
    below antiquote *)
 
 let whole_prog_spec_def = new_definition
-  `whole_prog_spec fv' cl fs sprop post' <=>
+  `whole_prog_spec fv' cl fs sprop post <=>
      (?fs'.
      app (basis_proj1,basis_proj2) fv' [semanticPrimitives_Conv NONE []]
        (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> cond T | SOME
          p -> p))
        (POSTv (\uv. cond (UNIT_TYPE one uv) * STDIO fs')) /\
-     post' (IO_fs_numchars_fupd (K (IO_fs_numchars fs)) fs'))`;;
+     post (IO_fs_numchars_fupd (K (IO_fs_numchars fs)) fs'))`;;
 
 let whole_prog_ffidiv_spec_def = new_definition
-  `whole_prog_ffidiv_spec fv' cl fs post' <=>
+  `whole_prog_ffidiv_spec fv' cl fs post <=>
      (?fs' n' c' b'.
      app (basis_proj1,basis_proj2) fv' [semanticPrimitives_Conv NONE []]
        (COMMANDLINE cl * STDIO fs * RUNTIME)
        (POSTf (\n. \c b. STDIO fs' * RUNTIME * cond (n = n' /\ c = c' /\ b =
          b'))) /\
-     post' n' c' b' (IO_fs_numchars_fupd (K (IO_fs_numchars fs)) fs'))`;;
+     post n' c' b' (IO_fs_numchars_fupd (K (IO_fs_numchars fs)) fs'))`;;
 
 let whole_prog_spec2_def = new_definition
-  `whole_prog_spec2 fv' cl fs sprop post' <=>
+  `whole_prog_spec2 fv' cl fs sprop post <=>
      app (basis_proj1,basis_proj2) fv' [semanticPrimitives_Conv NONE []]
        (COMMANDLINE cl * STDIO fs * (match sprop with NONE -> cond T | SOME
          p -> p))
        (POSTv (\uv. cond (UNIT_TYPE one uv) *
        SEP_EXISTS (\fs'.
-         STDIO fs' * cond (post' (IO_fs_numchars_fupd (K (IO_fs_numchars
+         STDIO fs' * cond (post (IO_fs_numchars_fupd (K (IO_fs_numchars
            fs)) fs')))))`;;
 
 let whole_prog_spec2_semantics_prog = prove
@@ -532,7 +532,7 @@ let IMP_STDIO_RUNTIME = prove
   CHEAT_TAC);;
 
 let whole_prog_spec_IMP' = prove
- (`whole_prog_spec main_v cl fs NONE basis_ffi_post /\
+ (`whole_prog_spec main_v cl fs NONE post /\
    Decls init_env (semanticPrimitives_state_eval_state_fupd (K es)
      (ml_prog_init_state (basis_ffi ext cl fs))) decs res_env res_st ==>
    (!main_name.
@@ -551,11 +551,11 @@ let whole_prog_spec_IMP' = prove
          all_decs
          (ffi_Terminate ffi_Success io_events') /\
        extract_fs ext (cl,fs) io_events' = SOME result /\
-       basis_ffi_post result))`,
+       post result))`,
   CHEAT_TAC);;
 
 let whole_prog_spec_IMP = prove
- (`whole_prog_spec main_v cl fs NONE basis_ffi_post /\
+ (`whole_prog_spec main_v cl fs NONE post /\
    Decls init_env (ml_prog_init_state (basis_ffi ext cl fs)) decs res_env
      res_st ==>
    (!main_name.
@@ -573,11 +573,11 @@ let whole_prog_spec_IMP = prove
          all_decs
          (ffi_Terminate ffi_Success io_events') /\
        extract_fs ext (cl,fs) io_events' = SOME result /\
-       basis_ffi_post result))`,
+       post result))`,
   CHEAT_TAC);;
 
 let whole_prog_spec_SOME_IMP = prove
- (`whole_prog_spec main_v cl fs (SOME p) basis_ffi_post /\
+ (`whole_prog_spec main_v cl fs (SOME p) post /\
    Decls init_env (ml_prog_init_state (basis_ffi ext cl fs)) decs res_env
      res_st ==>
    (!main_name.
@@ -597,11 +597,11 @@ let whole_prog_spec_SOME_IMP = prove
          all_decs
          (ffi_Terminate ffi_Success io_events') /\
        extract_fs ext (cl,fs) io_events' = SOME result /\
-       basis_ffi_post result))`,
+       post result))`,
   CHEAT_TAC);;
 
 let whole_prog_spec2_IMP = prove
- (`whole_prog_spec2 main_v cl fs NONE basis_ffi_post /\
+ (`whole_prog_spec2 main_v cl fs NONE post /\
    Decls init_env (ml_prog_init_state (basis_ffi ext cl fs)) decs res_env
      res_st ==>
    (!main_name.
@@ -619,7 +619,7 @@ let whole_prog_spec2_IMP = prove
          all_decs
          (ffi_Terminate ffi_Success io_events') /\
        extract_fs ext (cl,fs) io_events' = SOME result /\
-       basis_ffi_post result))`,
+       post result))`,
   CHEAT_TAC);;
 
 let whole_prog_spec_ffidiv_IMP = prove
@@ -660,7 +660,8 @@ let basis_refs_eqs = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["conf";
+  ["C";
+   "conf";
    "fv";
    "main_v"];;
 

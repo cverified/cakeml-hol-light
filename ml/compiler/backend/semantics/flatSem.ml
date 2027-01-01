@@ -1009,54 +1009,67 @@ let flatSem_evaluate_def,flatSem_evaluate_ind = assume_definition_rec_clauses
 (* HOL4 flatSemScript.sml:952-953: HOL4 computes this statement *)
 (* case_eq_thms *)
 let flatSem_case_eq_thms = prove
- (`(flat_op_CASE (x10:flat_op) (f19:ast_op->'a) (f16:num->'a) (f23:num->'a)
-  (f33:num->'a) (f42:num->num->'a) (f52:num->'a) (f6:num->'a) (v2:'a) =
+ (`((match (x10:flat_op) with flat_Src y1 -> (f19:ast_op->'a) y1 |
+  flat_GlobalVarAlloc y1 -> (f16:num->'a) y1 | flat_GlobalVarInit y1 ->
+  (f23:num->'a) y1 | flat_GlobalVarLookup y1 -> (f33:num->'a) y1 |
+  flat_TagLenEq y1 y2 -> (f42:num->num->'a) y1 y2 | flat_LenEq y1 ->
+  (f52:num->'a) y1 | flat_El y1 -> (f6:num->'a) y1 | flat_Id -> (v2:'a)) =
   (v':'a) <=> (?(o1:ast_op). x10 = flat_Src o1 /\ f19 o1 = v') \/ (?(n:num).
   x10 = flat_GlobalVarAlloc n /\ f16 n = v') \/ (?(n:num). x10 =
   flat_GlobalVarInit n /\ f23 n = v') \/ (?(n:num). x10 =
   flat_GlobalVarLookup n /\ f33 n = v') \/ (?(n:num) (n0:num). x10 =
   flat_TagLenEq n n0 /\ f42 n n0 = v') \/ (?(n:num). x10 = flat_LenEq n
   /\ f52 n = v') \/ (?(n:num). x10 = flat_El n /\ f6 n = v') \/ x10 = flat_Id
-  /\ v2 = v') /\ (list_CASE (x9:'a list) v (f18:'a->'a list->'b) = (v4:'b)
-  <=> x9 = [] /\ v = v4 \/ (?(a1:'a) (l1:'a list). x9 = CONS a1 l1 /\ f18 a1
-  l1 = v4)) /\ (option_CASE (x8:'a option) v (f:'a->'b) = v4 <=> x8 = NONE
-  /\ v = v4 \/ (?(a1:'a). x8 = SOME a1 /\ f a1 = v4)) /\ (flatSem_v_CASE
-  (x7:flatSem_v) (f17:lit->'a) (f15:(num#num option) option->flatSem_v
-  list->'a) (f22:flatSem_v flatSem_environment->mlstring->flat_exp->'a)
-  (f32:flatSem_v flatSem_environment->(mlstring#mlstring#flat_exp)
-  list->mlstring->'a) (f41:bool->num->'a) (f51:flatSem_v list->'a) = v2 <=>
-  (?(l4:lit). x7 = flatSem_Litv l4 /\ f17 l4 = v2) \/ (?(o':(num#num option)
-  option) (l2:flatSem_v list). x7 = flatSem_Conv o' l2 /\ f15 o' l2 = v2) \/
-  (?(e1:flatSem_v flatSem_environment) (m:mlstring) (e0:flat_exp). x7 =
-  flatSem_Closure e1 m e0 /\ f22 e1 m e0 = v2) \/ (?(e1:flatSem_v
-  flatSem_environment) (l3:(mlstring#mlstring#flat_exp) list) (m:mlstring).
-  x7 = flatSem_Recclosure e1 l3 m /\ f32 e1 l3 m = v2) \/ (?(b:bool) (n:num).
-  x7 = flatSem_Loc b n /\ f41 b n = v2) \/ (?(l2:flatSem_v list). x7 =
-  flatSem_Vectorv l2 /\ f51 l2 = v2)) /\ (store_v_CASE (x6:'a store_v) f
-  (f14:(8 word) list->'b) (f21:'a list->'b) (f31:thunk_mode->'a->'b) = v <=>
-  (?(a1:'a). x6 = semanticPrimitives_Refv a1 /\ f a1 = v) \/ (?(l:(8 word)
-  list). x6 = semanticPrimitives_W8array l /\ f14 l = v) \/ (?(l1:'a list).
-  x6 = semanticPrimitives_Varray l1 /\ f21 l1 = v) \/ (?(t:thunk_mode)
-  (a1:'a). x6 = semanticPrimitives_Thunk t a1 /\ f31 t a1 = v)) /\ (lit_CASE
-  (x5:lit) (f10:int->'a) (f13:char->'a) (f2:mlstring->'a) (f3:8 word->'a)
-  (f4:64 word->'a) (f5:64 word->'a) = v2 <=> (?(i:int). x5 = ast_IntLit i
-  /\ f10 i = v2) \/ (?(c2:char). x5 = ast_Char c2 /\ f13 c2 = v2) \/
+  /\ v2 = v') /\ ((match (x9:'a list) with [] -> (v:'b) | (CONS y1 y2) ->
+  (f18:'a->'a list->'b) y1 y2) = (v4:'b) <=> x9 = [] /\ v = v4 \/ (?(a1:'a)
+  (l1:'a list). x9 = CONS a1 l1 /\ f18 a1 l1 = v4)) /\ ((match (x8:'a option)
+  with NONE -> v | SOME y1 -> (f:'a->'b) y1) = v4 <=> x8 = NONE /\ v = v4 \/
+  (?(a1:'a). x8 = SOME a1 /\ f a1 = v4)) /\ ((match (x7:flatSem_v) with
+  flatSem_Litv y1 -> (f17:lit->'a) y1 | flatSem_Conv y1 y2 -> (f15:(num#num
+  option) option->flatSem_v list->'a) y1 y2 | flatSem_Closure y1 y2 y3 ->
+  (f22:flatSem_v flatSem_environment->mlstring->flat_exp->'a) y1 y2 y3 |
+  flatSem_Recclosure y1 y2 y3 -> (f32:flatSem_v
+  flatSem_environment->(mlstring#mlstring#flat_exp) list->mlstring->'a) y1 y2
+  y3 | flatSem_Loc y1 y2 -> (f41:bool->num->'a) y1 y2 | flatSem_Vectorv y1 ->
+  (f51:flatSem_v list->'a) y1) = v2 <=> (?(l4:lit). x7 = flatSem_Litv l4
+  /\ f17 l4 = v2) \/ (?(o':(num#num option) option) (l2:flatSem_v list). x7 =
+  flatSem_Conv o' l2 /\ f15 o' l2 = v2) \/ (?(e1:flatSem_v
+  flatSem_environment) (m:mlstring) (e0:flat_exp). x7 = flatSem_Closure e1 m
+  e0 /\ f22 e1 m e0 = v2) \/ (?(e1:flatSem_v flatSem_environment)
+  (l3:(mlstring#mlstring#flat_exp) list) (m:mlstring). x7 =
+  flatSem_Recclosure e1 l3 m /\ f32 e1 l3 m = v2) \/ (?(b:bool) (n:num). x7 =
+  flatSem_Loc b n /\ f41 b n = v2) \/ (?(l2:flatSem_v list). x7 =
+  flatSem_Vectorv l2 /\ f51 l2 = v2)) /\ ((match (x6:'a store_v) with
+  semanticPrimitives_Refv y1 -> f y1 | semanticPrimitives_W8array y1 ->
+  (f14:(8 word) list->'b) y1 | semanticPrimitives_Varray y1 -> (f21:'a
+  list->'b) y1 | semanticPrimitives_Thunk y1 y2 -> (f31:thunk_mode->'a->'b)
+  y1 y2) = v <=> (?(a1:'a). x6 = semanticPrimitives_Refv a1 /\ f a1 = v) \/
+  (?(l:(8 word) list). x6 = semanticPrimitives_W8array l /\ f14 l = v) \/
+  (?(l1:'a list). x6 = semanticPrimitives_Varray l1 /\ f21 l1 = v) \/
+  (?(t:thunk_mode) (a1:'a). x6 = semanticPrimitives_Thunk t a1 /\ f31 t a1 =
+  v)) /\ ((match (x5:lit) with ast_IntLit y1 -> (f10:int->'a) y1 | ast_Char
+  y1 -> (f13:char->'a) y1 | ast_StrLit y1 -> (f2:mlstring->'a) y1 | ast_Word8
+  y1 -> (f3:8 word->'a) y1 | ast_Word64 y1 -> (f4:64 word->'a) y1 |
+  ast_Float64 y1 -> (f5:64 word->'a) y1) = v2 <=> (?(i:int). x5 = ast_IntLit
+  i /\ f10 i = v2) \/ (?(c2:char). x5 = ast_Char c2 /\ f13 c2 = v2) \/
   (?(m:mlstring). x5 = ast_StrLit m /\ f2 m = v2) \/ (?(c1:8 word). x5 =
   ast_Word8 c1 /\ f3 c1 = v2) \/ (?(c:64 word). x5 = ast_Word64 c /\ f4 c =
-  v2) \/ (?(c:64 word). x5 = ast_Float64 c /\ f5 c = v2)) /\ (eq_result_CASE
-  (x4:eq_result) (f9:bool->'a) v2 = v' <=> (?(b:bool). x4 = Eq_val b /\ f9 b
-  = v') \/ x4 = Eq_type_error /\ v2 = v') /\ ((match (x3:word_size) with
-  ast_W8 -> (v0:'a) | ast_W64 -> (v1:'a)) = v2 <=> x3 = ast_W8 /\ v0 = v2 \/
-  x3 = ast_W64 /\ v1 = v2) /\ (semanticPrimitives_result_CASE
-  (x2:('a,'b)semanticPrimitives_result) (f8:'a->'c) (f12:'b error_result->'c)
-  = (v3:'c) <=> (?(a1:'a). x2 = Rval a1 /\ f8 a1 = v3) \/ (?(e:'b
-  error_result). x2 = Rerr e /\ f12 e = v3)) /\ (ffi_ffi_result_CASE (x1:'ffi
-  ffi_ffi_result) (f7:'ffi ffi_state->(8 word) list->'a)
-  (f11:final_event->'a) = v2 <=> (?(f20:'ffi ffi_state) (l:(8 word) list). x1
-  = FFI_return f20 l /\ f7 f20 l = v2) \/ (?(f':final_event). x1 = FFI_final
-  f' /\ f11 f' = v2)) /\ (error_result_CASE (x:'a error_result) f
-  (f1:semanticPrimitives_abort->'b) = v <=> (?(a1:'a). x = Rraise a1 /\ f a1
-  = v) \/ (?(a:semanticPrimitives_abort). x = Rabort a /\ f1 a = v))`,
+  v2) \/ (?(c:64 word). x5 = ast_Float64 c /\ f5 c = v2)) /\ ((match
+  (x4:eq_result) with Eq_val y1 -> (f9:bool->'a) y1 | Eq_type_error -> v2) =
+  v' <=> (?(b:bool). x4 = Eq_val b /\ f9 b = v') \/ x4 = Eq_type_error /\ v2
+  = v') /\ ((match (x3:word_size) with ast_W8 -> (v0:'a) | ast_W64 ->
+  (v1:'a)) = v2 <=> x3 = ast_W8 /\ v0 = v2 \/ x3 = ast_W64 /\ v1 = v2)
+  /\ ((match (x2:('a,'b)semanticPrimitives_result) with Rval y1 ->
+  (f8:'a->'c) y1 | Rerr y1 -> (f12:'b error_result->'c) y1) = (v3:'c) <=>
+  (?(a1:'a). x2 = Rval a1 /\ f8 a1 = v3) \/ (?(e:'b error_result). x2 = Rerr
+  e /\ f12 e = v3)) /\ ((match (x1:'ffi ffi_ffi_result) with FFI_return y1 y2
+  -> (f7:'ffi ffi_state->(8 word) list->'a) y1 y2 | FFI_final y1 ->
+  (f11:final_event->'a) y1) = v2 <=> (?(f20:'ffi ffi_state) (l:(8 word)
+  list). x1 = FFI_return f20 l /\ f7 f20 l = v2) \/ (?(f':final_event). x1 =
+  FFI_final f' /\ f11 f' = v2)) /\ ((match (x:'a error_result) with Rraise y1
+  -> f y1 | Rabort y1 -> (f1:semanticPrimitives_abort->'b) y1) = v <=>
+  (?(a1:'a). x = Rraise a1 /\ f a1 = v) \/ (?(a:semanticPrimitives_abort). x
+  = Rabort a /\ f1 a = v))`,
   CHEAT_TAC);;
 
 (* do_app_const *)

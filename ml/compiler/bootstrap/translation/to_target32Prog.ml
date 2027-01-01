@@ -192,7 +192,7 @@ let to_target32Prog_NOT_NIL_AND_LEMMA = prove
 (* HOL4 to_target32ProgScript.sml:294: ML code, not ported *)
 
 cake_declare "monadic_enc32_enc_line_hash_32_ls_side"
-  `:((32)asm->((8)word)list)->num->num->((32)line)list->enc_state_32->bool`;;
+  `:enc_state_32->((32)asm->((8)word)list)->num->num->((32)line)list->bool`;;
 
 (* [local] *)
 let monadic_enc32_enc_line_hash_32_ls_side_def = prove
@@ -201,7 +201,7 @@ let monadic_enc32_enc_line_hash_32_ls_side_def = prove
   CHEAT_TAC);;
 
 cake_declare "monadic_enc32_enc_sec_hash_32_ls_side"
-  `:((32)asm->((8)word)list)->num->num->((32)sec)list->enc_state_32->bool`;;
+  `:enc_state_32->((32)asm->((8)word)list)->num->num->((32)sec)list->bool`;;
 
 (* [local] *)
 let monadic_enc32_enc_sec_hash_32_ls_side_def = prove

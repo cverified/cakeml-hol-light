@@ -1717,8 +1717,8 @@ let inst_lemma = prove
     (pos_val (labSem_state_pc s1 + 1) 0 code2 = pos_val (labSem_state_pc s1)
       0 code2 + LENGTH bytes') ==>
     ~(asm_state_failed (asmSem_inst i t1)) /\
-     (!a. ~(a IN labSem_state_mem_domain s1) ==> asm_state_asm_state_mem
-       (asmSem_inst i t1) a = asm_state_mem t1 a) /\
+     (!a. ~(a IN labSem_state_mem_domain s1) ==> asm_state_mem (asmSem_inst
+       i t1) a = asm_state_mem t1 a) /\
     (target_state_rel (machine_config_target mc_conf)
        (asmSem_upd_pc (asm_state_pc t1 + n2w (LENGTH bytes')) (asmSem_inst i
          t1)) ms2 ==>

@@ -21,6 +21,8 @@ needs "translator/ml_translator.ml";;
 (* the theory of this file, and the ones its statements read *)
 let _ = cake_theory "x64Prog"
   ["evaluate"; "from_pancake64Prog"; "ml_translator"; "x64_target"];;
+
+let _ = do_list hide_constant ["C"];;
 (* HOL4 ancestors outside the port: x64 *)
 
 (* HOL4 x64ProgScript.sml:10-15: ML code, not ported *)
@@ -276,6 +278,10 @@ let x64_enc_Const_def = new_definition
 (* HOL4 x64ProgScript.sml:611: ML code, not ported *)
 
 (* HOL4 x64ProgScript.sml:613: ML code, not ported *)
+
+(* and the names it reads as variables are constants again *)
+let _ = do_list unhide_constant
+  ["C"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

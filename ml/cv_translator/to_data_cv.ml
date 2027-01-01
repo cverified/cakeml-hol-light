@@ -383,6 +383,11 @@ let compile_pat_bindings_clocked_eq = prove
 
 (* HOL4 to_data_cvScript.sml:325: ML code, not ported *)
 
+cake_declare "flatLang_pat_size_pre"
+  `:flat_pat->bool`;;
+cake_declare "flatLang_pat1_size_pre"
+  `:(flat_pat)list->bool`;;
+
 (* [cv_pre] *)
 let flatLang_pat_size_pre = prove
  (`(!v. flatLang_pat_size_pre v) /\
@@ -1054,6 +1059,9 @@ let exp_size_alt_def,exp_size_alt_ind = define_guess_clauses
    source; no theorem of HOL4 is its definition *)
 cake_declare "exp_sizes_alt_pre" `:clos_exp list->bool`;;
 
+cake_declare "exp_size_alt_pre"
+  `:clos_exp->bool`;;
+
 (* [cv_pre] *)
 let exp_size_alt_pre = prove
  (`(!v. exp_size_alt_pre v) /\
@@ -1221,6 +1229,11 @@ let get_size_sc_aux_alt_def,get_size_sc_aux_alt_ind = define_guess_clauses
              = 0 then n else get_size_sc_aux_alts n xs)`];;
 
 (* HOL4 to_data_cvScript.sml:1160-1166: a proof *)
+
+cake_declare "get_size_sc_aux_alt_pre"
+  `:num->clos_exp->bool`;;
+cake_declare "get_size_sc_aux_alts_pre"
+  `:num->(clos_exp)list->bool`;;
 
 (* [cv_pre] *)
 let get_size_sc_aux_alt_pre = prove

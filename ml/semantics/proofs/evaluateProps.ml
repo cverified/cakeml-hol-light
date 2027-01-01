@@ -569,24 +569,28 @@ let evaluate_next_exn_stamp_mono = prove
 
 (* HOL4 evaluatePropsScript.sml:744-746: HOL4 computes this statement *)
 let evaluate_case_eqs = prove
- (`(pair_CASE (p:'b#'c) (f5:'b->'c->'a) = (v3:'a) <=> (?(x7:'b) (y:'c). p =
-  (x7,y) /\ f5 x7 y = v3)) /\ (semanticPrimitives_result_CASE
-  (x6:('a,'b)semanticPrimitives_result) (f4:'a->'c) (f12:'b error_result->'c)
-  = (v4:'c) <=> (?(a:'a). x6 = Rval a /\ f4 a = v4) \/ (?(e1:'b
-  error_result). x6 = Rerr e1 /\ f12 e1 = v4)) /\ (error_result_CASE (x5:'a
-  error_result) (f:'a->'b) (f11:semanticPrimitives_abort->'b) = (v:'b) <=>
-  (?(a:'a). x5 = Rraise a /\ f a = v) \/ (?(a1:semanticPrimitives_abort). x5
-  = Rabort a1 /\ f11 a1 = v)) /\ ((if (x4:bool) then (t1:'a) else (t2:'a)) =
-  v3 <=> (x4 <=> T) /\ t1 = v3 \/ (x4 <=> F) /\ t2 = v3) /\ (option_CASE
-  (opt:'a option) nc (sc:'a->'b) = v <=> opt = NONE /\ nc = v \/ (?(x3:'a).
-  opt = SOME x3 /\ sc x3 = v)) /\ (list_CASE (x2:'a list) v (f3:'a->'a
-  list->'b) = (v':'b) <=> x2 = [] /\ v = v' \/ (?(a:'a) (l:'a list). x2 =
-  CONS a l /\ f3 a l = v')) /\ (exp_or_val_CASE (x1:exp_or_val)
-  (f2:ast_exp->'a) (f1:semanticPrimitives_v->'a) = v3 <=> (?(e:ast_exp). x1 =
+ (`((match (p:'b#'c) with (y1,y2) -> (f5:'b->'c->'a) y1 y2) = (v3:'a) <=>
+  (?(x7:'b) (y:'c). p = (x7,y) /\ f5 x7 y = v3)) /\ ((match
+  (x6:('a,'b)semanticPrimitives_result) with Rval y1 -> (f4:'a->'c) y1 | Rerr
+  y1 -> (f12:'b error_result->'c) y1) = (v4:'c) <=> (?(a:'a). x6 = Rval a
+  /\ f4 a = v4) \/ (?(e1:'b error_result). x6 = Rerr e1 /\ f12 e1 = v4))
+  /\ ((match (x5:'a error_result) with Rraise y1 -> (f:'a->'b) y1 | Rabort y1
+  -> (f11:semanticPrimitives_abort->'b) y1) = (v:'b) <=> (?(a:'a). x5 =
+  Rraise a /\ f a = v) \/ (?(a1:semanticPrimitives_abort). x5 = Rabort a1
+  /\ f11 a1 = v)) /\ ((if (x4:bool) then (t1:'a) else (t2:'a)) = v3 <=> (x4
+  <=> T) /\ t1 = v3 \/ (x4 <=> F) /\ t2 = v3) /\ ((match (opt:'a option) with
+  NONE -> (nc:'b) | SOME y1 -> (sc:'a->'b) y1) = v <=> opt = NONE /\ nc = v
+  \/ (?(x3:'a). opt = SOME x3 /\ sc x3 = v)) /\ ((match (x2:'a list) with []
+  -> v | (CONS y1 y2) -> (f3:'a->'a list->'b) y1 y2) = (v':'b) <=> x2 = []
+  /\ v = v' \/ (?(a:'a) (l:'a list). x2 = CONS a l /\ f3 a l = v'))
+  /\ ((match (x1:exp_or_val) with semanticPrimitives_Exp y1 ->
+  (f2:ast_exp->'a) y1 | semanticPrimitives_Val y1 ->
+  (f1:semanticPrimitives_v->'a) y1) = v3 <=> (?(e:ast_exp). x1 =
   semanticPrimitives_Exp e /\ f2 e = v3) \/ (?(v2:semanticPrimitives_v). x1 =
-  semanticPrimitives_Val v2 /\ f1 v2 = v3)) /\ (match_result_CASE (x:'a
-  match_result) v v1 f = v' <=> x = No_match /\ v = v' \/ x =
-  Match_type_error /\ v1 = v' \/ (?(a:'a). x = Match a /\ f a = v'))`,
+  semanticPrimitives_Val v2 /\ f1 v2 = v3)) /\ ((match (x:'a match_result)
+  with No_match -> v | Match_type_error -> (v1:'b) | Match y1 -> f y1) = v'
+  <=> x = No_match /\ v = v' \/ x = Match_type_error /\ v1 = v' \/ (?(a:'a).
+  x = Match a /\ f a = v'))`,
   CHEAT_TAC);;
 
 let evaluate_set_next_stamps = prove

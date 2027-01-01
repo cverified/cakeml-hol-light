@@ -28,25 +28,25 @@ let _ = cake_theory "ml_monadStore"
   ["cf"; "cfApp"; "cfHeapsBase"; "cfStore"; "cfTactics"; "evaluate";
    "ml_monad_translatorBase"; "semanticPrimitives"];;
 
-let _ = do_list hide_constant ["TYPE"];;
+let _ = do_list hide_constant ["C"; "TYPE"];;
 
 (* HOL4 ml_monadStoreScript.sml:11-12: HOL4 computes this statement *)
 let HCOND_EXTRACT = prove
- (`(STAR (cond (A:bool)) (H:('a->bool)->bool) (s:'a->bool) <=> A /\ H s)
-  /\ (STAR H (cond A) s <=> H s /\ A) /\ (STAR (STAR H (cond A))
-  (H':('a->bool)->bool) s <=> STAR H H' s /\ A)`,
+ (`((cond (A:bool) * (H:('a->bool)->bool)) (s:'a->bool) <=> A /\ H s) /\ ((H
+  * cond A) s <=> H s /\ A) /\ ((H * cond A * (H':('a->bool)->bool)) s <=> (H
+  * H') s /\ A)`,
   CHEAT_TAC);;
 
 (* HOL4 ml_monadStoreScript.sml:14-15: HOL4 computes this statement *)
 let SEP_EXISTS_SEPARATE = prove
- (`!(q:('b->bool)->bool) (p:'a->('b->bool)->bool). SEP_EXISTS (\(v:'a). STAR
-  (p v) q) = STAR (SEP_EXISTS (\(v:'a). p v)) q`,
+ (`!(q:('b->bool)->bool) (p:'a->('b->bool)->bool). SEP_EXISTS (\(v:'a). p v *
+  q) = SEP_EXISTS (\(v:'a). p v) * q`,
   CHEAT_TAC);;
 
 (* HOL4 ml_monadStoreScript.sml:17-18: HOL4 computes this statement *)
 let SEP_EXISTS_INWARD = prove
- (`!(q:('b->bool)->bool) (p:'a->('b->bool)->bool). SEP_EXISTS (\(v:'a). STAR
-  q (p v)) = STAR q (SEP_EXISTS (\(v:'a). p v))`,
+ (`!(q:('b->bool)->bool) (p:'a->('b->bool)->bool). SEP_EXISTS (\(v:'a). q * p
+  v) = q * SEP_EXISTS (\(v:'a). p v)`,
   CHEAT_TAC);;
 
 let ALLOCATE_ARRAY_evaluate = prove
@@ -172,7 +172,8 @@ let ml_monadStore_H_STAR_TRUE = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["TYPE"];;
+  ["C";
+   "TYPE"];;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

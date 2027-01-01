@@ -283,7 +283,7 @@ let ag32_proj_def = new_definition
 let ag32_target_def = new_definition
   `ag32_target =
    mk_target ag32_config Next ag32_state_PC (\s. ag32_state_R s o n2w)
-     ARB ag32_state_MEM ag32_ok ag32_target_ag32_proj`;;
+     (target_get_fp_reg ARB) ag32_state_MEM ag32_ok ag32_target_ag32_proj`;;
 
 (* HOL4 ag32_targetScript.sml:284: ML code, not ported *)
 

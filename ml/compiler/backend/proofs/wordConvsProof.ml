@@ -32,7 +32,7 @@ let _ = cake_theory "wordConvsProof"
    "word_elim"; "word_inst"; "word_remove"; "word_simp"; "word_to_word";
    "word_unreach"];;
 
-let _ = do_list hide_constant ["comp"; "conf"; "data"; "dummy"];;
+let _ = do_list hide_constant ["C"; "comp"; "conf"; "data"; "dummy"];;
 
 (***
   This theory should serve also as documentation for
@@ -1522,7 +1522,8 @@ let word_good_code_labels_word_to_word = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["comp";
+  ["C";
+   "comp";
    "conf";
    "data";
    "dummy"];;

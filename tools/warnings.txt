@@ -134,8 +134,8 @@ clos_ticks	ML code skipped: val remove_ticks_ind = theorem "remove_ticks_ind";
 clos_known	ML code skipped: val get_size_aux_ind = theorem "get_size_aux_ind";
 clos_known	ML code skipped: val val_approx_size_def = definition "val_approx_size_def"
 clos_known	derive merge_def: '++ ETA_ss) ['
-clos_known	line 528 is 87 characters
-clos_known	line 529 is 80 characters
+clos_known	line 518 is 87 characters
+clos_known	line 519 is 80 characters
 clos_mti	ML code skipped: val collect_args_ind = theorem "collect_args_ind";
 clos_mti	ML code skipped: val collect_apps_ind = theorem "collect_apps_ind";
 clos_mti	ML code skipped: val intro_multi_ind = theorem "intro_multi_ind";
@@ -2591,8 +2591,8 @@ sexp_parserProg	ML code skipped: val _ = translate SEXSTR_def;
 sexp_parserProg	ML code skipped: val _ = translate litsexp_def;
 sexp_parserProg	ML code skipped: val _ = translate optsexp_def; val _ = translate idsexp_def;
 sexp_parserProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.close_mo
-sexp_parserProg	line 136 is 87 characters
-sexp_parserProg	line 181 is 94 characters
+sexp_parserProg	line 138 is 87 characters
+sexp_parserProg	line 183 is 94 characters
 basis_defProg	ML code skipped: open preamble ml_translatorLib ml_translatorTheory; open sex
 basis_defProg	ML code skipped: val _ = translation_extends "sexp_parserProg"; val _ = ml_tr
 basis_defProg	ML code skipped: val _ = ml_translatorLib.ml_prog_update (ml_progLib.open_mod
@@ -4219,8 +4219,8 @@ to_data_cv	ML code skipped: val _ = cv_auto_trans (presLangTheory.data_prog_to_d
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_exp_to_display_def
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.word_prog_to_display_de
 to_data_cv	ML code skipped: val _ = cv_auto_trans presLangTheory.stack_prog_to_display_d
-to_data_cv	line 1528 is 87 characters
-to_data_cv	line 1529 is 80 characters
+to_data_cv	line 1541 is 87 characters
+to_data_cv	line 1542 is 80 characters
 backend_cv	ML code skipped: val _ = cv_memLib.use_long_names := true;
 backend_cv	ML code skipped: val pre = cv_trans_pre "" $ measure_args [1,1,1,1] collect_c
 backend_cv	ML code skipped: val pre = cv_trans_pre "" do_con_checks_def;
@@ -5850,9 +5850,9 @@ word_instProof	ML code skipped: Resume inst_select_thm[Call]:   gvs [inst_select
 word_instProof	ML code skipped: PairCases_on`x` >> fs[add_ret_loc_def] >>   drule locals_rel
 word_instProof	ML code skipped: Resume inst_select_thm[Loop]:   gvs [every_var_def, inst_sel
 word_instProof	ML code skipped: Finalise inst_select_thm;
-word_instProof	line 51 is 154 characters
-word_instProof	line 214 is 155 characters
-word_instProof	line 248 is 145 characters
+word_instProof	line 53 is 154 characters
+word_instProof	line 216 is 155 characters
+word_instProof	line 250 is 145 characters
 word_removeProof	ML code skipped: Resume word_remove_correct[Loop]:   Cases_on `cut_state (nam
 word_removeProof	ML code skipped: Finalise word_remove_correct;
 word_unreachProof	ML code skipped: val s = ``s:('a,'c,'ffi) wordSem$state``

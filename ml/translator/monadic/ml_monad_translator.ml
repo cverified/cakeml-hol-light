@@ -651,8 +651,9 @@ let nsAppend_append = prove
 let write_list_eq = prove
  (`!bind_names paramsv l1 l2 cenv.
    LENGTH paramsv = LENGTH bind_names ==>
-   ml_monad_translator_write_list bind_names paramsv (sem_env (Bind l1 l2)
-     cenv) = sem_env (Bind (APPEND (REVERSE (ZIP bind_names paramsv)) l1) l2)
+   ml_monad_translator_write_list bind_names paramsv (mk_sem_env (Bind l1 l2)
+     cenv) = mk_sem_env (Bind (APPEND (REVERSE (ZIP bind_names paramsv)) l1)
+       l2)
      cenv`,
   CHEAT_TAC);;
 

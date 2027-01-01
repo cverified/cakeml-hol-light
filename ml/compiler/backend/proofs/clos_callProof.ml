@@ -1396,7 +1396,8 @@ let calls_no_Labels = prove
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant
-  ["data";
+  ["C";
+   "data";
    "exps"];;
 
 (* and the interface *)

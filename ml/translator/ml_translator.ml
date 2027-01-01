@@ -1080,7 +1080,7 @@ let eval_word_hi = prove
   (ast_Compare ast_Lt) (ast_WordT ast_W8)) [x2; x1] else ast_App (ast_Test
   (ast_Compare ast_Lt) ast_IntT) [ast_App (ast_FromTo (ast_WordT ast_W64)
   ast_IntT) [x2]; ast_App (ast_FromTo (ast_WordT ast_W64) ast_IntT) [x1]])
-  (BOOL (word_hi w1 w2))`,
+  (BOOL (w1 >+ w2))`,
   CHEAT_TAC);;
 
 (* HOL4 ml_translatorScript.sml:1459-1462: HOL4 computes this statement *)
@@ -1092,7 +1092,7 @@ let eval_word_hs = prove
   (ast_Compare ast_Leq) (ast_WordT ast_W8)) [x2; x1] else ast_App (ast_Test
   (ast_Compare ast_Leq) ast_IntT) [ast_App (ast_FromTo (ast_WordT ast_W64)
   ast_IntT) [x2]; ast_App (ast_FromTo (ast_WordT ast_W64) ast_IntT) [x1]])
-  (BOOL (word_hs w1 w2))`,
+  (BOOL (w1 >=+ w2))`,
   CHEAT_TAC);;
 
 (* [local] *)

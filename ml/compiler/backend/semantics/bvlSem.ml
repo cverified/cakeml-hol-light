@@ -892,86 +892,113 @@ let bvlSem_evaluate_def,bvlSem_evaluate_ind = assume_definition_rec
 (* HOL4 bvlSemScript.sml:674-681: HOL4 computes this statement *)
 (* case_eq_thms *)
 let bvlSem_case_eq_thms = prove
- (`(pair_CASE (p:'b#'c) (f27:'b->'c->'a) = (v:'a) <=> (?(x13:'b) (y:'c). p =
-  (x13,y) /\ f27 x13 y = v)) /\ ((if (x12:bool) then (t1:'a) else (t2:'a)) =
-  v <=> (x12 <=> T) /\ t1 = v \/ (x12 <=> F) /\ t2 = v) /\ (list_CASE (x11:'a
-  list) v18 (f26:'a->'a list->'b) = (v19:'b) <=> x11 = [] /\ v18 = v19 \/
-  (?(a:'a) (l2:'a list). x11 = CONS a l2 /\ f26 a l2 = v19)) /\ (option_CASE
-  (x10:'a option) v18 (f25:'a->'b) = v19 <=> x10 = NONE /\ v18 = v19 \/
-  (?(a:'a). x10 = SOME a /\ f25 a = v19)) /\ (clos_op_CASE (x9:clos_op)
-  (f21:num->'a) (f111:mlstring->'a) (f212:clos_int_op->'a)
-  (f33:clos_word_op->'a) (f44:block_op->'a) (f52:glob_op->'a)
-  (f62:clos_mem_op->'a) v (f72:ast_thunk_op->'a) = (v':'a) <=> (?(n:num). x9
-  = clos_Label n /\ f21 n = v') \/ (?(m1:mlstring). x9 = clos_FFI m1 /\ f111
-  m1 = v') \/ (?(i1:clos_int_op). x9 = clos_IntOp i1 /\ f212 i1 = v') \/
+ (`((match (p:'b#'c) with (y1,y2) -> (f27:'b->'c->'a) y1 y2) = (v:'a) <=>
+  (?(x13:'b) (y:'c). p = (x13,y) /\ f27 x13 y = v)) /\ ((if (x12:bool) then
+  (t1:'a) else (t2:'a)) = v <=> (x12 <=> T) /\ t1 = v \/ (x12 <=> F) /\ t2 =
+  v) /\ ((match (x11:'a list) with [] -> (v18:'b) | (CONS y1 y2) ->
+  (f26:'a->'a list->'b) y1 y2) = (v19:'b) <=> x11 = [] /\ v18 = v19 \/
+  (?(a:'a) (l2:'a list). x11 = CONS a l2 /\ f26 a l2 = v19)) /\ ((match
+  (x10:'a option) with NONE -> v18 | SOME y1 -> (f25:'a->'b) y1) = v19 <=>
+  x10 = NONE /\ v18 = v19 \/ (?(a:'a). x10 = SOME a /\ f25 a = v19))
+  /\ ((match (x9:clos_op) with clos_Label y1 -> (f21:num->'a) y1 | clos_FFI
+  y1 -> (f111:mlstring->'a) y1 | clos_IntOp y1 -> (f212:clos_int_op->'a) y1 |
+  clos_WordOp y1 -> (f33:clos_word_op->'a) y1 | clos_BlockOp y1 ->
+  (f44:block_op->'a) y1 | clos_GlobOp y1 -> (f52:glob_op->'a) y1 | clos_MemOp
+  y1 -> (f62:clos_mem_op->'a) y1 | clos_Install -> v | clos_ThunkOp y1 ->
+  (f72:ast_thunk_op->'a) y1) = (v':'a) <=> (?(n:num). x9 = clos_Label n
+  /\ f21 n = v') \/ (?(m1:mlstring). x9 = clos_FFI m1 /\ f111 m1 = v') \/
+  (?(i1:clos_int_op). x9 = clos_IntOp i1 /\ f212 i1 = v') \/
   (?(w1:clos_word_op). x9 = clos_WordOp w1 /\ f33 w1 = v') \/
   (?(b1:block_op). x9 = clos_BlockOp b1 /\ f44 b1 = v') \/ (?(g:glob_op). x9
   = clos_GlobOp g /\ f52 g = v') \/ (?(m:clos_mem_op). x9 = clos_MemOp m
   /\ f62 m = v') \/ x9 = clos_Install /\ v = v' \/ (?(t4:ast_thunk_op). x9 =
-  clos_ThunkOp t4 /\ f72 t4 = v')) /\ (bvlSem_v_CASE (x8:bvlSem_v)
-  (f24:int->'a) (f110:64 word->'a) (f211:num->bvlSem_v list->'a)
-  (f31:num->'a) (f43:bool->num->'a) = v <=> (?(i:int). x8 = bvlSem_Number i
-  /\ f24 i = v) \/ (?(c2:64 word). x8 = bvlSem_Word64 c2 /\ f110 c2 = v) \/
-  (?(n:num) (l3:bvlSem_v list). x8 = bvlSem_Block n l3 /\ f211 n l3 = v) \/
-  (?(n:num). x8 = bvlSem_CodePtr n /\ f31 n = v) \/ (?(b:bool) (n:num). x8 =
-  bvlSem_RefPtr b n /\ f43 b n = v)) /\ (bvlSem_ref_CASE (x7:'a bvlSem_ref)
-  (f23:'a list->'b) (f19:bool->(8 word) list->'b) (f210:thunk_mode->'a->'b)
-  (f32:num->bool->'a list->'a->'a list->'b) = v18 <=> (?(l2:'a list). x7 =
-  bvlSem_ValueArray l2 /\ f23 l2 = v18) \/ (?(b:bool) (l:(8 word) list). x7 =
-  bvlSem_ByteArray b l /\ f19 b l = v18) \/ (?(t3:thunk_mode) (a:'a). x7 =
-  bvlSem_Thunk t3 a /\ f210 t3 a = v18) \/ (?(n:num) (b:bool) (l2:'a list)
-  (a:'a) (l0:'a list). x7 = bvlSem_MutBlock n b l2 a l0 /\ f32 n b l2 a l0 =
-  v18)) /\ (clos_word_op_CASE (x6:clos_word_op) (f22:word_size->opw->'a)
-  (f18:word_size->ast_shift->num->'a) (f29:word_size->ast_test->'a) v (v1:'a)
-  (f3:bool->'a) (f42:fp_cmp->'a) (f51:fp_uop->'a) (f61:fp_bop->'a)
-  (f71:fp_top->'a) = v' <=> (?(w:word_size) (o1:opw). x6 = WordOpw w o1
-  /\ f22 w o1 = v') \/ (?(w:word_size) (s:ast_shift) (n:num). x6 = WordShift
-  w s n /\ f18 w s n = v') \/ (?(w:word_size) (t:ast_test). x6 = WordTest w t
-  /\ f29 w t = v') \/ x6 = WordFromInt /\ v = v' \/ x6 = WordToInt /\ v1 = v'
-  \/ (?(b:bool). x6 = WordFromWord b /\ f3 b = v') \/ (?(f15:fp_cmp). x6 =
-  FP_cmp f15 /\ f42 f15 = v') \/ (?(f14:fp_uop). x6 = FP_uop f14 /\ f51 f14 =
-  v') \/ (?(f13:fp_bop). x6 = FP_bop f13 /\ f61 f13 = v') \/ (?(f12:fp_top).
-  x6 = FP_top f12 /\ f71 f12 = v')) /\ (block_op_CASE (x5:block_op) f21
-  (f17:num->'a) (f28:num->num->'a) f31 (f41:num->'a) v (f5:ast_test->'a) v1
-  (v2:'a) (f6:num->'a) (f7:num->'a) (v3:'a) (f8:const->'a) (v4:'a)
-  (f9:const_part->'a) (f10:const_part list->'a) = v' <=> (?(n:num). x5 =
-  clos_Cons n /\ f21 n = v') \/ (?(n:num). x5 = clos_ElemAt n /\ f17 n = v')
-  \/ (?(n:num) (n0:num). x5 = clos_TagLenEq n n0 /\ f28 n n0 = v') \/
-  (?(n:num). x5 = clos_LenEq n /\ f31 n = v') \/ (?(n:num). x5 = clos_TagEq n
-  /\ f41 n = v') \/ x5 = clos_LengthBlock /\ v = v' \/ (?(t:ast_test). x5 =
-  clos_BoolTest t /\ f5 t = v') \/ x5 = clos_BoolNot /\ v1 = v' \/ x5 =
-  clos_BoundsCheckBlock /\ v2 = v' \/ (?(n:num). x5 = clos_ConsExtend n /\ f6
-  n = v') \/ (?(n:num). x5 = clos_FromList n /\ f7 n = v') \/ x5 =
-  clos_ListAppend /\ v3 = v' \/ (?(c1:const). x5 = clos_Constant c1 /\ f8 c1
-  = v') \/ x5 = clos_Equal /\ v4 = v' \/ (?(c:const_part). x5 =
-  clos_EqualConst c /\ f9 c = v') \/ (?(l1:const_part list). x5 = clos_Build
-  l1 /\ f10 l1 = v')) /\ (glob_op_CASE (x4:glob_op) f21 f17 v v1 v2 = v' <=>
-  (?(n:num). x4 = clos_Global n /\ f21 n = v') \/ (?(n:num). x4 =
+  clos_ThunkOp t4 /\ f72 t4 = v')) /\ ((match (x8:bvlSem_v) with
+  bvlSem_Number y1 -> (f24:int->'a) y1 | bvlSem_Word64 y1 -> (f110:64
+  word->'a) y1 | bvlSem_Block y1 y2 -> (f211:num->bvlSem_v list->'a) y1 y2 |
+  bvlSem_CodePtr y1 -> (f31:num->'a) y1 | bvlSem_RefPtr y1 y2 ->
+  (f43:bool->num->'a) y1 y2) = v <=> (?(i:int). x8 = bvlSem_Number i /\ f24 i
+  = v) \/ (?(c2:64 word). x8 = bvlSem_Word64 c2 /\ f110 c2 = v) \/ (?(n:num)
+  (l3:bvlSem_v list). x8 = bvlSem_Block n l3 /\ f211 n l3 = v) \/ (?(n:num).
+  x8 = bvlSem_CodePtr n /\ f31 n = v) \/ (?(b:bool) (n:num). x8 =
+  bvlSem_RefPtr b n /\ f43 b n = v)) /\ ((match (x7:'a bvlSem_ref) with
+  bvlSem_ValueArray y1 -> (f23:'a list->'b) y1 | bvlSem_ByteArray y1 y2 ->
+  (f19:bool->(8 word) list->'b) y1 y2 | bvlSem_Thunk y1 y2 ->
+  (f210:thunk_mode->'a->'b) y1 y2 | bvlSem_MutBlock y1 y2 y3 y4 y5 ->
+  (f32:num->bool->'a list->'a->'a list->'b) y1 y2 y3 y4 y5) = v18 <=>
+  (?(l2:'a list). x7 = bvlSem_ValueArray l2 /\ f23 l2 = v18) \/ (?(b:bool)
+  (l:(8 word) list). x7 = bvlSem_ByteArray b l /\ f19 b l = v18) \/
+  (?(t3:thunk_mode) (a:'a). x7 = bvlSem_Thunk t3 a /\ f210 t3 a = v18) \/
+  (?(n:num) (b:bool) (l2:'a list) (a:'a) (l0:'a list). x7 = bvlSem_MutBlock n
+  b l2 a l0 /\ f32 n b l2 a l0 = v18)) /\ ((match (x6:clos_word_op) with
+  WordOpw y1 y2 -> (f22:word_size->opw->'a) y1 y2 | WordShift y1 y2 y3 ->
+  (f18:word_size->ast_shift->num->'a) y1 y2 y3 | WordTest y1 y2 ->
+  (f29:word_size->ast_test->'a) y1 y2 | WordFromInt -> v | WordToInt ->
+  (v1:'a) | WordFromWord y1 -> (f3:bool->'a) y1 | FP_cmp y1 ->
+  (f42:fp_cmp->'a) y1 | FP_uop y1 -> (f51:fp_uop->'a) y1 | FP_bop y1 ->
+  (f61:fp_bop->'a) y1 | FP_top y1 -> (f71:fp_top->'a) y1) = v' <=>
+  (?(w:word_size) (o1:opw). x6 = WordOpw w o1 /\ f22 w o1 = v') \/
+  (?(w:word_size) (s:ast_shift) (n:num). x6 = WordShift w s n /\ f18 w s n =
+  v') \/ (?(w:word_size) (t:ast_test). x6 = WordTest w t /\ f29 w t = v') \/
+  x6 = WordFromInt /\ v = v' \/ x6 = WordToInt /\ v1 = v' \/ (?(b:bool). x6 =
+  WordFromWord b /\ f3 b = v') \/ (?(f15:fp_cmp). x6 = FP_cmp f15 /\ f42 f15
+  = v') \/ (?(f14:fp_uop). x6 = FP_uop f14 /\ f51 f14 = v') \/
+  (?(f13:fp_bop). x6 = FP_bop f13 /\ f61 f13 = v') \/ (?(f12:fp_top). x6 =
+  FP_top f12 /\ f71 f12 = v')) /\ ((match (x5:block_op) with clos_Cons y1 ->
+  f21 y1 | clos_ElemAt y1 -> (f17:num->'a) y1 | clos_TagLenEq y1 y2 ->
+  (f28:num->num->'a) y1 y2 | clos_LenEq y1 -> f31 y1 | clos_TagEq y1 ->
+  (f41:num->'a) y1 | clos_LengthBlock -> v | clos_BoolTest y1 ->
+  (f5:ast_test->'a) y1 | clos_BoolNot -> v1 | clos_BoundsCheckBlock ->
+  (v2:'a) | clos_ConsExtend y1 -> (f6:num->'a) y1 | clos_FromList y1 ->
+  (f7:num->'a) y1 | clos_ListAppend -> (v3:'a) | clos_Constant y1 ->
+  (f8:const->'a) y1 | clos_Equal -> (v4:'a) | clos_EqualConst y1 ->
+  (f9:const_part->'a) y1 | clos_Build y1 -> (f10:const_part list->'a) y1) =
+  v' <=> (?(n:num). x5 = clos_Cons n /\ f21 n = v') \/ (?(n:num). x5 =
+  clos_ElemAt n /\ f17 n = v') \/ (?(n:num) (n0:num). x5 = clos_TagLenEq n n0
+  /\ f28 n n0 = v') \/ (?(n:num). x5 = clos_LenEq n /\ f31 n = v') \/
+  (?(n:num). x5 = clos_TagEq n /\ f41 n = v') \/ x5 = clos_LengthBlock /\ v =
+  v' \/ (?(t:ast_test). x5 = clos_BoolTest t /\ f5 t = v') \/ x5 =
+  clos_BoolNot /\ v1 = v' \/ x5 = clos_BoundsCheckBlock /\ v2 = v' \/
+  (?(n:num). x5 = clos_ConsExtend n /\ f6 n = v') \/ (?(n:num). x5 =
+  clos_FromList n /\ f7 n = v') \/ x5 = clos_ListAppend /\ v3 = v' \/
+  (?(c1:const). x5 = clos_Constant c1 /\ f8 c1 = v') \/ x5 = clos_Equal /\ v4
+  = v' \/ (?(c:const_part). x5 = clos_EqualConst c /\ f9 c = v') \/
+  (?(l1:const_part list). x5 = clos_Build l1 /\ f10 l1 = v')) /\ ((match
+  (x4:glob_op) with clos_Global y1 -> f21 y1 | clos_SetGlobal y1 -> f17 y1 |
+  clos_AllocGlobal -> v | clos_GlobalsPtr -> v1 | clos_SetGlobalsPtr -> v2) =
+  v' <=> (?(n:num). x4 = clos_Global n /\ f21 n = v') \/ (?(n:num). x4 =
   clos_SetGlobal n /\ f17 n = v') \/ x4 = clos_AllocGlobal /\ v = v' \/ x4 =
   clos_GlobalsPtr /\ v1 = v' \/ x4 = clos_SetGlobalsPtr /\ v2 = v')
-  /\ (clos_mem_op_CASE (x3:clos_mem_op) v v1 v2 v3 v4 (f20:bool->'a) (v5:'a)
-  (v6:'a) (v7:'a) (v8:'a) (f16:bool->'a) (v9:'a) (v10:'a) (v11:'a) (v12:'a)
-  (f2:bool->opb->'a) (v13:'a) (v14:'a) f3 (f4:num->num->'a) (v15:'a) (v16:'a)
-  (v17:'a) = v' <=> x3 = clos_Ref /\ v = v' \/ x3 = clos_Update /\ v1 = v' \/
-  x3 = clos_El /\ v2 = v' \/ x3 = clos_Length /\ v3 = v' \/ x3 =
-  clos_LengthByte /\ v4 = v' \/ (?(b:bool). x3 = clos_RefByte b /\ f20 b =
-  v') \/ x3 = clos_RefArray /\ v5 = v' \/ x3 = clos_DerefByte /\ v6 = v' \/
-  x3 = clos_UpdateByte /\ v7 = v' \/ x3 = clos_ConcatByteVec /\ v8 = v' \/
-  (?(b:bool). x3 = clos_CopyByte b /\ f16 b = v') \/ x3 = clos_FromListByte
-  /\ v9 = v' \/ x3 = clos_ToListByte /\ v10 = v' \/ x3 = clos_LengthByteVec
-  /\ v11 = v' \/ x3 = clos_DerefByteVec /\ v12 = v' \/ (?(b:bool) (o':opb).
-  x3 = clos_StringCmp b o' /\ f2 b o' = v') \/ x3 = clos_XorByte /\ v13 = v'
-  \/ x3 = clos_BoundsCheckArray /\ v14 = v' \/ (?(b:bool). x3 =
-  clos_BoundsCheckByte b /\ f3 b = v') \/ (?(n:num) (n0:num). x3 =
-  clos_MutCons n n0 /\ f4 n n0 = v') \/ x3 = clos_UpdateCons /\ v15 = v' \/
-  x3 = clos_FinaliseCons /\ v16 = v' \/ x3 = clos_ConfigGC /\ v17 = v')
-  /\ ((match (x2:word_size) with ast_W8 -> (v0:'a) | ast_W64 -> v1) = v <=>
-  x2 = ast_W8 /\ v0 = v \/ x2 = ast_W64 /\ v1 = v) /\ (eq_result_CASE
-  (x1:eq_result) f20 v = v' <=> (?(b:bool). x1 = Eq_val b /\ f20 b = v') \/
-  x1 = Eq_type_error /\ v = v') /\ (ffi_ffi_result_CASE (x:'ffi
-  ffi_ffi_result) (f:'ffi ffi_state->(8 word) list->'a) (f1:final_event->'a)
-  = v <=> (?(f11:'ffi ffi_state) (l:(8 word) list). x = FFI_return f11 l /\ f
-  f11 l = v) \/ (?(f':final_event). x = FFI_final f' /\ f1 f' = v))`,
+  /\ ((match (x3:clos_mem_op) with clos_Ref -> v | clos_Update -> v1 |
+  clos_El -> v2 | clos_Length -> v3 | clos_LengthByte -> v4 | clos_RefByte y1
+  -> (f20:bool->'a) y1 | clos_RefArray -> (v5:'a) | clos_DerefByte -> (v6:'a)
+  | clos_UpdateByte -> (v7:'a) | clos_ConcatByteVec -> (v8:'a) |
+  clos_CopyByte y1 -> (f16:bool->'a) y1 | clos_FromListByte -> (v9:'a) |
+  clos_ToListByte -> (v10:'a) | clos_LengthByteVec -> (v11:'a) |
+  clos_DerefByteVec -> (v12:'a) | clos_StringCmp y1 y2 -> (f2:bool->opb->'a)
+  y1 y2 | clos_XorByte -> (v13:'a) | clos_BoundsCheckArray -> (v14:'a) |
+  clos_BoundsCheckByte y1 -> f3 y1 | clos_MutCons y1 y2 -> (f4:num->num->'a)
+  y1 y2 | clos_UpdateCons -> (v15:'a) | clos_FinaliseCons -> (v16:'a) |
+  clos_ConfigGC -> (v17:'a)) = v' <=> x3 = clos_Ref /\ v = v' \/ x3 =
+  clos_Update /\ v1 = v' \/ x3 = clos_El /\ v2 = v' \/ x3 = clos_Length /\ v3
+  = v' \/ x3 = clos_LengthByte /\ v4 = v' \/ (?(b:bool). x3 = clos_RefByte b
+  /\ f20 b = v') \/ x3 = clos_RefArray /\ v5 = v' \/ x3 = clos_DerefByte
+  /\ v6 = v' \/ x3 = clos_UpdateByte /\ v7 = v' \/ x3 = clos_ConcatByteVec
+  /\ v8 = v' \/ (?(b:bool). x3 = clos_CopyByte b /\ f16 b = v') \/ x3 =
+  clos_FromListByte /\ v9 = v' \/ x3 = clos_ToListByte /\ v10 = v' \/ x3 =
+  clos_LengthByteVec /\ v11 = v' \/ x3 = clos_DerefByteVec /\ v12 = v' \/
+  (?(b:bool) (o':opb). x3 = clos_StringCmp b o' /\ f2 b o' = v') \/ x3 =
+  clos_XorByte /\ v13 = v' \/ x3 = clos_BoundsCheckArray /\ v14 = v' \/
+  (?(b:bool). x3 = clos_BoundsCheckByte b /\ f3 b = v') \/ (?(n:num)
+  (n0:num). x3 = clos_MutCons n n0 /\ f4 n n0 = v') \/ x3 = clos_UpdateCons
+  /\ v15 = v' \/ x3 = clos_FinaliseCons /\ v16 = v' \/ x3 = clos_ConfigGC
+  /\ v17 = v') /\ ((match (x2:word_size) with ast_W8 -> (v0:'a) | ast_W64 ->
+  v1) = v <=> x2 = ast_W8 /\ v0 = v \/ x2 = ast_W64 /\ v1 = v) /\ ((match
+  (x1:eq_result) with Eq_val y1 -> f20 y1 | Eq_type_error -> v) = v' <=>
+  (?(b:bool). x1 = Eq_val b /\ f20 b = v') \/ x1 = Eq_type_error /\ v = v')
+  /\ ((match (x:'ffi ffi_ffi_result) with FFI_return y1 y2 -> (f:'ffi
+  ffi_state->(8 word) list->'a) y1 y2 | FFI_final y1 -> (f1:final_event->'a)
+  y1) = v <=> (?(f11:'ffi ffi_state) (l:(8 word) list). x = FFI_return f11 l
+  /\ f f11 l = v) \/ (?(f':final_event). x = FFI_final f' /\ f1 f' = v))`,
   CHEAT_TAC);;
 
 (* do_app_const *)

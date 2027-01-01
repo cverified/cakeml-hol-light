@@ -52,7 +52,7 @@ let arm8_encode_def = new_definition
   `arm8_encode i =
    match arm8_Encode i with
       arm8_ARM8 w -> [(7 >< 0) w; (15 >< 8) w; (23 >< 16) w; (31 >< 24) w]
-    | _ -> [(n2w 0); (n2w 0); (n2w 0); (n2w 0)]`;;
+    | _ -> [(n2w 0); (n2w 0); (n2w 0); (n2w 0)]:word8 list`;;
 
 let bop_enc_def = define_cases
   `(bop_enc asm_And = arm8_LogicalOp_AND) /\
@@ -372,7 +372,7 @@ let arm8_proj_def = new_definition
 let arm8_target_def = new_definition
   `arm8_target =
    mk_target arm8_config arm8_next arm8_state_PC (\s. arm8_state_REG s o
-     n2w) ARB arm8_state_MEM arm8_ok arm8_proj`;;
+     n2w) (target_get_fp_reg ARB) arm8_state_MEM arm8_ok arm8_proj`;;
 
 (* HOL4 arm8_targetScript.sml:361-364: ML code, not ported *)
 

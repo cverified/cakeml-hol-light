@@ -1000,6 +1000,10 @@ ALSO_NEEDED = set([
 # hand written constants of ml/lib, so sptree's needs a name of
 # its own
 RENAME = {
+  ('from_pancake32Prog', 'panptreeconversion_conv_shape_side'):
+    'from_pancake32Prog_panptreeconversion_conv_shape_side',
+  ('from_pancake32Prog', 'panptreeconversion_conv_nat_side'):
+    'from_pancake32Prog_panptreeconversion_conv_nat_side',
   ('from_pancake64Prog', 'panptreeconversion_conv_shape_side'):
     'from_pancake64Prog_panptreeconversion_conv_shape_side',
   ('from_pancake64Prog', 'panptreeconversion_conv_nat_side'):

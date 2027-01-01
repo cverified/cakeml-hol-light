@@ -89,7 +89,7 @@ let do_binop_value = prove
 let compute_eval_value = prove
  (`(!ck ceqs cv s x (s':hol_refs).
      compute_eval ck ceqs cv s = (M_success x,s') ==> cexp_value x) /\
-   (!ck ceqs cvs s xs s'.
+   (!ck ceqs cvs s xs (s':hol_refs).
      compute_eval_list ck ceqs cvs s = (M_success xs,s') ==> ALL
        cexp_value xs)`,
   CHEAT_TAC);;

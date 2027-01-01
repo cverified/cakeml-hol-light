@@ -2,7 +2,7 @@
 (*  from_pancake32Prog: ported from HOL4's
     compiler/bootstrap/translation/from_pancake32ProgScript.sml
     A definition theory, with no definitions and 14 theorems.
-    Needed by arm7Prog.ml and from_pancake64Prog.ml.  *)
+    Needed by arm7Prog.ml.  *)
 (* ======================================================== *)
 
 (*
@@ -413,12 +413,12 @@ let conv_const_thm = prove
 
 (* HOL4 from_pancake32ProgScript.sml:432: ML code, not ported *)
 
-cake_declare "panptreeconversion_conv_nat_side"
+cake_declare "from_pancake32Prog_panptreeconversion_conv_nat_side"
   `:(panLexer_token,A,B)parsetree->bool`;;
 
 (* [local] *)
 let conv_nat_side = prove
- (`!x. panptreeconversion_conv_nat_side x`,
+ (`!x. from_pancake32Prog_panptreeconversion_conv_nat_side x`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake32ProgScript.sml:441: ML code, not ported *)
@@ -441,12 +441,12 @@ let OPT_MMAP_eq_MAP = prove
 
 (* HOL4 from_pancake32ProgScript.sml:459-462: ML code, not ported *)
 
-cake_declare "panptreeconversion_conv_shape_side"
+cake_declare "from_pancake32Prog_panptreeconversion_conv_shape_side"
   `:(panLexer_token,pancakeNT,A)parsetree->bool`;;
 
 (* [local] *)
 let panptreeconversion_conv_shape_side = prove
- (`!sh. panptreeconversion_conv_shape_side sh`,
+ (`!sh. from_pancake32Prog_panptreeconversion_conv_shape_side sh`,
   CHEAT_TAC);;
 
 (* HOL4 from_pancake32ProgScript.sml:474: ML code, not ported *)

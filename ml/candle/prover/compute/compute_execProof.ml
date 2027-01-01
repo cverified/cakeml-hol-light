@@ -189,7 +189,7 @@ let exec_thm = prove
      (?res1.
        exec (build_funs eqs) (MAP SND env) ck e1 s = (res1,s1) /\
        res = from_res from_cv res1)) /\
-   (!ck eqs e res env e1 s s1 acc.
+   (!ck eqs e res env e1 s (s1:hol_refs) acc.
      compute_eval_list ck eqs (MAP (compute_eval_subst (MAP (\(x,y).
        (x,from_cv y)) env)) e) s = (res,s1) /\
      ALL (\e. cexp_vars e SUBSET set_of_list (MAP FST env)) e /\ eqs_ok eqs
