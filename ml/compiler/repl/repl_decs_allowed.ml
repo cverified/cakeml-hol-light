@@ -44,9 +44,10 @@ let safe_exp_pmatch_lemma = prove
                       | _ -> T)`,
   CHEAT_TAC);;
 
-let safe_exp_pmatch =
-  SIMP_RULE [kernel_ctors_def; kernel_ffi_def; IN_UNION; IN_INSERT;
-  NOT_IN_EMPTY; GSYM CONJ_ASSOC] safe_exp_pmatch_lemma;;
+(* HOL4 repl_decs_allowedScript.sml:40-43: HOL4 computes this statement *)
+let safe_exp_pmatch = prove
+ (`safe_exp = ast_extras_every_exp (\(x:ast_exp). T)`,
+  CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

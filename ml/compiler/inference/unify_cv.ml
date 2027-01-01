@@ -62,6 +62,16 @@ let tcocwl_pre = prove
 
 (* HOL4 unify_cvScript.sml:46: ML code, not ported *)
 
+(* tcwalkstar_p1_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "tcwalkstar_p1_pre"
+  `:infer_t spt->infer_t list->kclkont list->bool`;;
+
+(* tcwalkstar_p2_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "tcwalkstar_p2_pre"
+  `:infer_t spt->infer_t list->kclkont list->bool`;;
+
 let tcwalkstar_p1_pre_thm = prove
  (`cwfs s ==> (tcwalkstar_p1_pre s its ks <=>
                (!v its' ks'. kcwalkstarwl_code s (F,its,ks) =
@@ -82,6 +92,10 @@ let tcwalkstar_pre = prove
  (`!s its ks. cwfs s ==>
               tcwalkstar_p1_pre s its ks /\ tcwalkstar_p2_pre s its ks`,
   CHEAT_TAC);;
+
+(* cwalkstar_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "cwalkstar_pre" `:infer_t spt->infer_t->bool`;;
 
 (* HOL4 unify_cvScript.sml:90: HOL4 computes this statement *)
 let tcwalkstar_pre_def = prove
@@ -257,6 +271,10 @@ let cv_rep_t_unify = prove
 let cv_cwalkstar_def = new_definition
   `cv_cwalkstar (cv_s:cv) (cv_it:cv) = cv_fst (cv_tcwalkstar_p1 cv_s (cv_Pair
   cv_it (cv_Num 0)) (cv_Num 0))`;;
+
+(* cv_tcwalkstar_p1, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "cv_tcwalkstar_p1" `:cv->cv->cv->cv`;;
 
 (* [cv_rep] *)
 let cv_rep_t_walkstar = prove

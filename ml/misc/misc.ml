@@ -2514,7 +2514,7 @@ let TotOrd_sum = prove
   CHEAT_TAC);;
 
 let TotOrd_num_cmp = prove
- (`TotOrd comparison_num_cmp`,
+ (`TotOrd num_compare`,
   CHEAT_TAC);;
 
 (* the shape num_cmp shares with mlint$int_cmp *)

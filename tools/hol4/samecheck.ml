@@ -620,13 +620,19 @@ let hol4_sametypes a b =
   with Failure _ -> b;;
 
 let hol4_eqterm a b =
-  let b = hol4_sametypes a b in
   same_lets := false;
   try hol4_eqterm a b with (Cake_differ _ | Cake_fuel | Failure _) as e ->
   same_lets := true;
   try hol4_eqterm a b; same_lets := false
   with (Cake_differ _ | Cake_fuel | Failure _) ->
     same_lets := false; raise e;;
+
+let hol4_eqterm a b =
+  try hol4_eqterm a b with (Cake_differ _ | Cake_fuel | Failure _) as e ->
+  let b' = hol4_sametypes a b in
+  if b' = b then raise e else
+  try hol4_eqterm a b'
+  with (Cake_differ _ | Cake_fuel | Failure _) -> raise e;;
 
 let hol4_check (nm,a,b) =
   let say s = print_string ("HOL4SAME " ^ s ^ "\n") in

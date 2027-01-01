@@ -177,8 +177,21 @@ let collect_conses_acc_lemma = prove
         set_of_list q)`,
   CHEAT_TAC);;
 
+(* HOL4 backend_cvScript.sml:117-118: HOL4 computes this statement *)
 (* [local] *)
-let collect_conses_acc = GSYM (SIMP_RULE [] collect_conses_acc_lemma);;
+let collect_conses_acc = prove
+ (`(!(v3:ast_exp) (p:((mlstring,mlstring)namespace_id#num) list). set_of_list
+  (collect_conses p v3) = set_of_list p UNION set_of_list (collect_conses []
+  v3)) /\ (!(v2:ast_exp list) (p:((mlstring,mlstring)namespace_id#num) list).
+  set_of_list (collect_conses_list p v2) = set_of_list p UNION set_of_list
+  (collect_conses_list [] v2)) /\ (!(v1:(ast_pat#ast_exp) list)
+  (p:((mlstring,mlstring)namespace_id#num) list). set_of_list
+  (collect_conses_list2 p v1) = set_of_list p UNION set_of_list
+  (collect_conses_list2 [] v1)) /\ (!(v:(mlstring#mlstring#ast_exp) list)
+  (p:((mlstring,mlstring)namespace_id#num) list). set_of_list
+  (collect_conses_list3 p v) = set_of_list p UNION set_of_list
+  (collect_conses_list3 [] v))`,
+  CHEAT_TAC);;
 
 let do_con_checks_set = prove
  (`!xs. do_con_checks cenv xs =
@@ -578,9 +591,18 @@ let max_var_exp_list_thm = prove
        es))`,
   CHEAT_TAC);;
 
-let max_var_exp_eq =
-  REWRITE_RULE [GSYM max_var_exp_list_def] (end_itlist CONJ (CONJUNCTS (CONJ
-  max_var_exp_def max_var_exp_list_thm)));;
+(* HOL4 backend_cvScript.sml:511-513: HOL4 computes this statement *)
+let max_var_exp_eq = prove
+ (`(!(num':num). max_var_exp (word_Var num') = num') /\ (!(exp:'a word_exp).
+  max_var_exp (word_Load exp) = max_var_exp exp) /\ (!(wop:asm_binop) (ls:('a
+  word_exp) list). max_var_exp (word_Op wop ls) = max_var_exp_list ls)
+  /\ (!(sh:ast_shift) (exp2:'a word_exp) (exp1:'a word_exp). max_var_exp
+  (word_Shift sh exp1 exp2) = MAX (max_var_exp exp1) (max_var_exp exp2))
+  /\ (!(v:'a word). max_var_exp (word_Const v) = 0) /\ (!(v2:store_name).
+  max_var_exp (word_Lookup v2) = 0) /\ max_var_exp_list [] = 0 /\ (!(e:'a
+  word_exp) (es:('a word_exp) list). max_var_exp_list (CONS e es) = MAX
+  (max_var_exp e) (max_var_exp_list es))`,
+  CHEAT_TAC);;
 
 (* HOL4 backend_cvScript.sml:515-517: ML code, not ported *)
 
@@ -1002,9 +1024,40 @@ let pull_exp_list_thm = prove
      pull_exp_list (CONS x xs) = CONS (pull_exp x) (pull_exp_list xs))`,
   CHEAT_TAC);;
 
-let pull_exp_eq =
-  REWRITE_RULE [GSYM pull_exp_list_def] (end_itlist CONJ (CONJUNCTS (CONJ
-  pull_exp_def pull_exp_list_thm)));;
+(* HOL4 backend_cvScript.sml:692-694: HOL4 computes this statement *)
+let pull_exp_eq = prove
+ (`(!(ls:('a word_exp) list). pull_exp (word_Op asm_Sub ls) = (let new_ls =
+  pull_exp_list ls in convert_sub new_ls)) /\ pull_exp (word_Op asm_Add []) =
+  op_consts asm_Add /\ pull_exp (word_Op asm_And []) = op_consts asm_And
+  /\ pull_exp (word_Op asm_Or []) = op_consts asm_Or /\ pull_exp (word_Op
+  asm_Xor []) = op_consts asm_Xor /\ (!(x:'a word_exp). pull_exp (word_Op
+  asm_Add [x]) = pull_exp x) /\ (!(x:'a word_exp). pull_exp (word_Op asm_And
+  [x]) = pull_exp x) /\ (!(x:'a word_exp). pull_exp (word_Op asm_Or [x]) =
+  pull_exp x) /\ (!(x:'a word_exp). pull_exp (word_Op asm_Xor [x]) = pull_exp
+  x) /\ (!(v25:('a word_exp) list) (v24:'a word_exp) (v18:'a word_exp).
+  pull_exp (word_Op asm_Add (CONS v18 (CONS v24 v25))) = (let new_ls =
+  pull_exp_list (CONS v18 (CONS v24 v25)) in (let pull_ls = pull_ops asm_Add
+  new_ls [] in optimize_consts asm_Add pull_ls))) /\ (!(v37:('a word_exp)
+  list) (v36:'a word_exp) (v30:'a word_exp). pull_exp (word_Op asm_And (CONS
+  v30 (CONS v36 v37))) = (let new_ls = pull_exp_list (CONS v30 (CONS v36
+  v37)) in (let pull_ls = pull_ops asm_And new_ls [] in optimize_consts
+  asm_And pull_ls))) /\ (!(v49:('a word_exp) list) (v48:'a word_exp) (v42:'a
+  word_exp). pull_exp (word_Op asm_Or (CONS v42 (CONS v48 v49))) = (let
+  new_ls = pull_exp_list (CONS v42 (CONS v48 v49)) in (let pull_ls = pull_ops
+  asm_Or new_ls [] in optimize_consts asm_Or pull_ls))) /\ (!(v61:('a
+  word_exp) list) (v60:'a word_exp) (v54:'a word_exp). pull_exp (word_Op
+  asm_Xor (CONS v54 (CONS v60 v61))) = (let new_ls = pull_exp_list (CONS v54
+  (CONS v60 v61)) in (let pull_ls = pull_ops asm_Xor new_ls [] in
+  optimize_consts asm_Xor pull_ls))) /\ (!(exp:'a word_exp). pull_exp
+  (word_Load exp) = word_Load (pull_exp exp)) /\ (!(shift':ast_shift)
+  (nexp:'a word_exp) (exp:'a word_exp). pull_exp (word_Shift shift' exp nexp)
+  = word_Shift shift' (pull_exp exp) (pull_exp nexp)) /\ (!(v:'a word).
+  pull_exp (word_Const v) = word_Const v) /\ (!(v1:num). pull_exp (word_Var
+  v1) = word_Var v1) /\ (!(v2:store_name). pull_exp (word_Lookup v2) =
+  word_Lookup v2) /\ pull_exp_list [] = [] /\ (!(x:'a word_exp) (xs:('a
+  word_exp) list). pull_exp_list (CONS x xs) = CONS (pull_exp x)
+  (pull_exp_list xs))`,
+  CHEAT_TAC);;
 
 let flatten_exp_list_def = new_definition
   `flatten_exp_list ls = MAP (\a. flatten_exp a) ls`;;
@@ -1017,9 +1070,37 @@ let flatten_exp_list_thm = prove
        xs))`,
   CHEAT_TAC);;
 
-let flatten_exp_eq =
-  REWRITE_RULE [GSYM flatten_exp_list_def] (end_itlist CONJ (CONJUNCTS (CONJ
-  flatten_exp_def flatten_exp_list_thm)));;
+(* HOL4 backend_cvScript.sml:708-710: HOL4 computes this statement *)
+let flatten_exp_eq = prove
+ (`(!(exps:('a word_exp) list). flatten_exp (word_Op asm_Sub exps) = word_Op
+  asm_Sub (flatten_exp_list exps)) /\ flatten_exp (word_Op asm_Add []) =
+  op_consts asm_Add /\ flatten_exp (word_Op asm_And []) = op_consts asm_And
+  /\ flatten_exp (word_Op asm_Or []) = op_consts asm_Or /\ flatten_exp
+  (word_Op asm_Xor []) = op_consts asm_Xor /\ (!(x:'a word_exp). flatten_exp
+  (word_Op asm_Add [x]) = flatten_exp x) /\ (!(x:'a word_exp). flatten_exp
+  (word_Op asm_And [x]) = flatten_exp x) /\ (!(x:'a word_exp). flatten_exp
+  (word_Op asm_Or [x]) = flatten_exp x) /\ (!(x:'a word_exp). flatten_exp
+  (word_Op asm_Xor [x]) = flatten_exp x) /\ (!(x:'a word_exp) (v23:('a
+  word_exp) list) (v22:'a word_exp). flatten_exp (word_Op asm_Add (CONS x
+  (CONS v22 v23))) = word_Op asm_Add [flatten_exp (word_Op asm_Add (CONS v22
+  v23)); flatten_exp x]) /\ (!(x:'a word_exp) (v33:('a word_exp) list)
+  (v32:'a word_exp). flatten_exp (word_Op asm_And (CONS x (CONS v32 v33))) =
+  word_Op asm_And [flatten_exp (word_Op asm_And (CONS v32 v33)); flatten_exp
+  x]) /\ (!(x:'a word_exp) (v43:('a word_exp) list) (v42:'a word_exp).
+  flatten_exp (word_Op asm_Or (CONS x (CONS v42 v43))) = word_Op asm_Or
+  [flatten_exp (word_Op asm_Or (CONS v42 v43)); flatten_exp x]) /\ (!(x:'a
+  word_exp) (v53:('a word_exp) list) (v52:'a word_exp). flatten_exp (word_Op
+  asm_Xor (CONS x (CONS v52 v53))) = word_Op asm_Xor [flatten_exp (word_Op
+  asm_Xor (CONS v52 v53)); flatten_exp x]) /\ (!(exp:'a word_exp).
+  flatten_exp (word_Load exp) = word_Load (flatten_exp exp))
+  /\ (!(shift':ast_shift) (nexp:'a word_exp) (exp:'a word_exp). flatten_exp
+  (word_Shift shift' exp nexp) = word_Shift shift' (flatten_exp exp)
+  (flatten_exp nexp)) /\ (!(v:'a word). flatten_exp (word_Const v) =
+  word_Const v) /\ (!(v1:num). flatten_exp (word_Var v1) = word_Var v1)
+  /\ (!(v2:store_name). flatten_exp (word_Lookup v2) = word_Lookup v2)
+  /\ flatten_exp_list [] = [] /\ (!(x:'a word_exp) (xs:('a word_exp) list).
+  flatten_exp_list (CONS x xs) = CONS (flatten_exp x) (flatten_exp_list xs))`,
+  CHEAT_TAC);;
 
 (* HOL4 backend_cvScript.sml:712: ML code, not ported *)
 
@@ -1099,9 +1180,22 @@ let list_thm = prove
        (ssa_cc_trans_exp_list t xs))`,
   CHEAT_TAC);;
 
-let ssa_cc_trans_exp_eq =
-  SIMP_RULE [GSYM ssa_cc_trans_exp_list_def] (end_itlist CONJ (CONJUNCTS
-  (CONJ ssa_cc_trans_exp_def list_thm)));;
+(* HOL4 backend_cvScript.sml:823-825: HOL4 computes this statement *)
+let ssa_cc_trans_exp_eq = prove
+ (`(!(t:num spt) (num':num). ssa_cc_trans_exp t (word_Var num') = word_Var
+  (option_lookup t num')) /\ (!(t:num spt) (exp:'a word_exp).
+  ssa_cc_trans_exp t (word_Load exp) = word_Load (ssa_cc_trans_exp t exp))
+  /\ (!(wop:asm_binop) (t:num spt) (ls:('a word_exp) list). ssa_cc_trans_exp
+  t (word_Op wop ls) = word_Op wop (ssa_cc_trans_exp_list t ls)) /\ (!(t:num
+  spt) (sh:ast_shift) (nexp:'a word_exp) (exp:'a word_exp). ssa_cc_trans_exp
+  t (word_Shift sh exp nexp) = word_Shift sh (ssa_cc_trans_exp t exp)
+  (ssa_cc_trans_exp t nexp)) /\ (!(v2:'a word) (t:num spt). ssa_cc_trans_exp
+  t (word_Const v2) = word_Const v2) /\ (!(v4:store_name) (t:num spt).
+  ssa_cc_trans_exp t (word_Lookup v4) = word_Lookup v4) /\ (!(t:num spt).
+  ssa_cc_trans_exp_list t [] = []) /\ (!(x:'a word_exp) (xs:('a word_exp)
+  list) (t:num spt). ssa_cc_trans_exp_list t (CONS x xs) = CONS
+  (ssa_cc_trans_exp t x) (ssa_cc_trans_exp_list t xs))`,
+  CHEAT_TAC);;
 
 let const_fp_exp_list_def = new_definition
   `const_fp_exp_list ls cs = MAP (\a. const_fp_exp a cs) ls`;;
@@ -1174,11 +1268,13 @@ let to_map_compile_part = prove
 
 let sort_canonize_def = new_definition
   `sort_canonize ls =
-     sort (total_colour colour) ls`;;
+     sort ((\(p1,x1,y1) (p2,x2,y2). if x1 = x2 then (if y1 = y2 then p1 <
+       p2 else y1 < y2) else x1 < x2)) ls`;;
 
 let merge_tail_canonize_def = new_definition
   `merge_tail_canonize b ls accl accr =
-     merge_tail b (total_colour colour) ls accl accr`;;
+     merge_tail b ((\(p1,x1,y1) (p2,x2,y2). if x1 = x2 then (if y1 = y2
+       then p1 < p2 else y1 < y2) else x1 < x2)) ls accl accr`;;
 
 (* HOL4 backend_cvScript.sml:926-929: ML code, not ported *)
 
@@ -1201,7 +1297,8 @@ let merge_tail_canonize_pre = prove
 
 let mergesortN_tail_canonize_def = new_definition
   `mergesortN_tail_canonize b n ls =
-     mergesortN_tail b (total_colour colour) n ls`;;
+     mergesortN_tail b ((\(p1,x1,y1) (p2,x2,y2). if x1 = x2 then (if y1 =
+       y2 then p1 < p2 else y1 < y2) else x1 < x2)) n ls`;;
 
 (* HOL4 backend_cvScript.sml:951-954: ML code, not ported *)
 

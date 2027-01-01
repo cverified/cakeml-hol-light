@@ -1429,7 +1429,7 @@ let cexp_consts_def,cexp_consts_ind = define_guess
     q UNION cexp_consts r) /\
    (cexp_consts (compute_syntax_Let s p q) = cexp_consts p UNION
     cexp_consts q) /\
-   (cexp_consts (compute_syntax_App s cs) = {s,LENGTH cs} UNION UNIONS
+   (cexp_consts (compute_syntax_App s cs) = {(s,LENGTH cs)} UNION UNIONS
     (set_of_list (MAP cexp_consts cs)))`;;
 
 (* the termination relation that HOL4 gives is

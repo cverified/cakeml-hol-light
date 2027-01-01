@@ -2707,7 +2707,8 @@ class Porter:
     self.ctx.qualfields = thy or ''
     self.ctx.ovlthy = thy
     self.ctx.ovldefs = {n for n, v in self.db.defs.items()
-                        if (thy, 'def') in v or (thy, 'con') in v}
+                        if (thy, 'def') in v or
+                        (thy, 'con') in v and not self.later(thy, nm, n)}
     mine = {}
     for n, t in self.shadowed.items():
       if (n != nm and nm not in self.shadowed and
@@ -2721,6 +2722,23 @@ class Porter:
       for n in mine: del self.ctx.overloads[n]
       self.ctx.qualfields = ''
       self.ctx.ovlthy, self.ctx.ovldefs = None, ()
+
+  def later(self, thy, nm, c):
+    """does the theory make the constructor c after the overload nm, whose
+       body means another one then?  (compute_syntax's _P1 has the Var of
+       holSyntax, and its own Var comes after it)"""
+    at = self.db.__dict__.setdefault('con_at', {})
+    if thy not in at:
+      src = open(self.db.thy_of_file[thy], encoding='utf-8').read()
+      cs, os_ = {}, {}
+      for m in re.finditer(r'^Datatype:?(.*?)^End', src, re.S | re.M):
+        for w in re.findall(r"[\w']+", m.group(1)):
+          cs.setdefault(w, m.start())
+      for m in re.finditer(r'^\s*Overload\s+"?([^\s"=\[]+)', src, re.M):
+        os_[m.group(1)] = m.start()
+      at[thy] = cs, os_
+    cs, os_ = at[thy]
+    return nm in os_ and cs.get(c, -1) > os_[nm]
 
   def in_thy(self, thy, f):
     """run f with the record fields of another theory, which is

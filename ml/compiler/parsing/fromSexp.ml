@@ -273,7 +273,7 @@ let strip_sxcons_FAIL_sexplist_FAIL = prove
   CHEAT_TAC);;
 
 let monad_bind_FAIL = prove
- (`monad_bind m1 (\x. NONE) = NONE`,
+ (`OPTION_BIND m1 (\x. NONE) = NONE`,
   CHEAT_TAC);;
 
 (* [defncong] *)

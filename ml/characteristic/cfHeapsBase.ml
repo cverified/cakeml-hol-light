@@ -2,7 +2,7 @@
 (*  cfHeapsBase: ported from HOL4's
     characteristic/cfHeapsBaseScript.sml
     A definition theory, with 34 definitions, 3 datatypes and 99
-    theorems.  Needed by 47 files of the port.  *)
+    theorems.  Needed by 46 files of the port.  *)
 (* ======================================================== *)
 
 (*

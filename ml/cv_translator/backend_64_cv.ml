@@ -240,9 +240,14 @@ let backend_64_cv_backend_cv_apply_colour_exp'_pre = prove
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:270: ML code, not ported *)
+(* backend_cv_apply_colour'_pre, which the next block uses, is made by ML
+   code of the source; no theorem of HOL4 is its definition *)
+cake_declare "backend_64_cv_backend_cv_apply_colour'_pre"
+  `:num spt->64 word_prog->bool`;;
+
 (* apply_colour'_pre[cv_pre] *)
 let backend_64_cv_apply_colour'_pre = prove
- (`!v colour. backend_cv_apply_colour'_pre colour v`,
+ (`!v colour. backend_64_cv_backend_cv_apply_colour'_pre colour v`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:279: ML code, not ported *)
@@ -292,9 +297,15 @@ let backend_64_cv_word_alloc_remove_dead_pre = prove
 (* HOL4 backend_64_cvScript.sml:306: ML code, not ported *)
 
 (* HOL4 backend_64_cvScript.sml:308: ML code, not ported *)
+(* word_inst_optimize_consts_pre, which the next block uses, is made by ML
+   code of the source; no theorem of HOL4 is its definition *)
+cake_declare "backend_64_cv_word_inst_optimize_consts_pre"
+  `:asm_binop->(64 word_exp) list->bool`;;
+
 (* optimize_consts_pre *)
 let backend_64_cv_optimize_consts_pre = prove
- (`!op ls. ~(op = asm_Sub) ==> word_inst_optimize_consts_pre op ls`,
+ (`!op ls. ~(op = asm_Sub) ==> backend_64_cv_word_inst_optimize_consts_pre op
+  ls`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:319: ML code, not ported *)
@@ -427,9 +438,13 @@ let backend_64_cv_word_simp_const_fp_loop_pre = prove
 (* HOL4 backend_64_cvScript.sml:458-460: ML code, not ported *)
 
 (* HOL4 backend_64_cvScript.sml:462-465: a proof *)
+(* multiword_n2mw_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "backend_64_cv_multiword_n2mw_pre" `:num->bool`;;
+
 (* multiword_2mw_pre[cv_pre] *)
 let backend_64_cv_multiword_2mw_pre = prove
- (`!n. multiword_n2mw_pre n`,
+ (`!n. backend_64_cv_multiword_n2mw_pre n`,
   CHEAT_TAC);;
 
 (* lemma[local] *)

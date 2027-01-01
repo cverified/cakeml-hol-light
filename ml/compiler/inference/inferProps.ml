@@ -28,7 +28,7 @@ let _ = cake_theory "inferProps"
   ["ast"; "infer"; "infer_t"; "ml_monadBase"; "namespaceProps";
    "semanticPrimitives"; "typeSysProps"; "typeSystem"; "unify"];;
 
-let _ = do_list hide_constant ["C"; "id"; "inst"];;
+let _ = do_list hide_constant ["id"; "inst"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these

@@ -47,10 +47,8 @@ let _ = cake_theory "clos_to_bvlProof"
   ["backendProps"; "bvlProps"; "bvlSem"; "closProps"; "closSem";
    "clos_to_bvl"; "ffi"];;
 
-let _ = do_list hide_constant ["C"; "Num"; "all"; "app"; "build_const'";
-       "concl"; "exps"; "globals_approx_every_Fn_SOME";
-       "globals_approx_every_Fn_vs_NONE"; "known_co"; "parts"; "rand";
-       "syntax_ok"; "update_tag"; "updates"];;
+let _ = do_list hide_constant ["C"; "Num"; "all"; "app"; "concl"; "exps";
+       "parts"; "rand"; "updates"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these

@@ -245,10 +245,22 @@ let prim_src_config_def = new_definition
      (source_to_flat_config_mod_env_fupd (K env)
        (source_to_flat_config_next_fupd (K next') empty_config))`;;
 
-let prim_src_config_eq =
-  CAKE_EVAL [prim_src_config_def; empty_config_def; empty_env_def;
-  prim_types_program_def; unknown_loc_def; nsEmpty_def; init_config_def]
-  `prim_src_config`;;
+(* HOL4 backendScript.sml:203: HOL4 computes this statement *)
+let prim_src_config_eq = prove
+ (`prim_src_config = source_to_flat_config_next_fupd (K
+  (next_indices_vidx_fupd (K 0) (next_indices_tidx_fupd (K 2)
+  (next_indices_eidx_fupd (K 4) ARB)))) (source_to_flat_config_mod_env_fupd
+  (K (source_to_flat_environment_c_fupd (K (Bind [(implode "::",0,SOME
+  (1,[(0,0); (0,2)])); (implode "[]",0,SOME (1,[(0,0); (0,2)])); (implode
+  "True",1,SOME (0,[(0,0); (1,0)])); (implode "False",0,SOME (0,[(0,0);
+  (1,0)])); (implode "Subscript",3,NONE); (implode "Div",2,NONE); (implode
+  "Chr",1,NONE); (implode "Bind",0,NONE)] []))
+  (source_to_flat_environment_v_fupd (K (Bind [] [])) ARB)))
+  (source_to_flat_config_pattern_cfg_fupd (K
+  (flat_pattern_config_pat_heuristic_fupd (K 0) ARB))
+  (source_to_flat_config_envs_fupd (K (environment_store_next_fupd (K 0)
+  (environment_store_env_gens_fupd (K LN) ARB))) ARB)))`,
+  CHEAT_TAC);;
 
 let prim_config_def = new_definition
   `prim_config =

@@ -77,9 +77,7 @@ let some_chars_vector_refs_def = new_definition
 
 (* isspace_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let isspace_v_def = new_specification ["isspace_v"] (prove
- (`?(isspace_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "isspace_v" `:semanticPrimitives_v`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

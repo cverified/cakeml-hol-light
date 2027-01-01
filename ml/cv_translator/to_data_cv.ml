@@ -186,10 +186,10 @@ let compile_decs_alt_def,compile_decs_alt_ind = define_guess_clauses
   [`(compile_dec_alt (t:mlstring list) n next'' env envs''' (Dlet locs p e) =
          match simple_dlet p e with SOME (pv,v) ->
              (match nsLookup (source_to_flat_environment_v env) v with SOME
-                 (source_to_flat_Glob t i) ->
+               (source_to_flat_Glob t' i) ->
                      (n,next'',mk_source_to_flat_environment nsEmpty
-                         (alist_to_ns [(pv,source_to_flat_Glob t
-                         i)]),envs''',[])
+                         (alist_to_ns [(pv,source_to_flat_Glob t'
+                           i)]),envs''',[])
               | _ -> (n,next'',mk_source_to_flat_environment nsEmpty
                   nsEmpty,envs''',[]))
          | NONE ->
@@ -1050,6 +1050,10 @@ let exp_size_alt_def,exp_size_alt_ind = define_guess_clauses
     (exp_sizes_alt (CONS x xs) = 1 + exp_size_alt x + exp_sizes_alt xs)`];;
 
 (* HOL4 to_data_cvScript.sml:974-982: a proof *)
+
+(* exp_sizes_alt_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "exp_sizes_alt_pre" `:clos_exp list->bool`;;
 
 (* [cv_pre] *)
 let exp_size_alt_pre = prove

@@ -38,16 +38,11 @@ let _ = cake_theory "Word8ArrayProg"
 
 (* Word8Array_findi_aux_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let Word8Array_findi_aux_v_def = new_specification
-  ["Word8Array_findi_aux_v"] (prove
- (`?(Word8Array_findi_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Word8Array_findi_aux_v" `:semanticPrimitives_v`;;
 
 (* Word8Array_findi_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let Word8Array_findi_v_def = new_specification ["Word8Array_findi_v"] (prove
- (`?(Word8Array_findi_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Word8Array_findi_v" `:semanticPrimitives_v`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

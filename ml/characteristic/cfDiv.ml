@@ -1627,9 +1627,7 @@ let evaluate_IMP_io_events_mono = prove
 
 (* repeat_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let repeat_v_def = new_specification ["repeat_v"] (prove
- (`?(repeat_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "repeat_v" `:semanticPrimitives_v`;;
 
 let repeat_POSTd = prove
  (`!p fv' xv H Q.

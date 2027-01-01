@@ -315,9 +315,7 @@ let real_to_str_lemma = prove
 
 (* tostring_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let RatProg_tostring_v_def = new_specification ["RatProg_tostring_v"] (prove
- (`?(tostring_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "RatProg_tostring_v" `:semanticPrimitives_v`;;
 
 (* HOL4 RatProgScript.sml:705-707: HOL4 computes this statement *)
 let real_to_str_v_thm = prove
@@ -349,8 +347,8 @@ let num_le = prove
   CHEAT_TAC);;
 
 let int_divides_ABS = prove
- (`x int_divides y ==>
-   x int_divides (abs y)`,
+ (`x divides (y:int) ==>
+   x divides (abs y)`,
   CHEAT_TAC);;
 
 let gcd_RATND = prove

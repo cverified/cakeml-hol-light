@@ -27,7 +27,7 @@ needs "semantics/semanticPrimitives.ml";;
 let _ = cake_theory "clos_callProof"
   ["backendProps"; "closProps"; "closSem"; "clos_call"; "db_vars"];;
 
-let _ = do_list hide_constant ["C"; "exps"];;
+let _ = do_list hide_constant ["exps"];;
 
 (* this file reads the name of a record field as a variable and
    needs the accessors of that field as well, so only these

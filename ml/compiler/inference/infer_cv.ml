@@ -105,9 +105,19 @@ let ty_var_name_pre = prove
 
 (* HOL4 infer_cvScript.sml:85-86: ML code, not ported *)
 
+(* add_constraint_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "add_constraint_pre"
+  `:loc_err_info->infer_t->infer_t->infer_st->bool`;;
+
 let add_constraint_pre_eq = prove
  (`add_constraint_pre l t1 t2 s = t_wfs (infer_st_subst s)`,
   CHEAT_TAC);;
+
+(* add_constraints_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "add_constraints_pre"
+  `:loc_err_info->infer_t list->infer_t list->infer_st->bool`;;
 
 let add_constraints_pre_eq = prove
  (`!ts1 ts2 l s.
@@ -310,14 +320,31 @@ let type_name_check_sub_success = prove
      r,s1))`,
   CHEAT_TAC);;
 
+(* infer_p_pre, which the next block uses, is made by ML code of the source;
+   no theorem of HOL4 is its definition *)
+cake_declare "infer_p_pre" `:loc_err_info->inf_env->ast_pat->infer_st->bool`;;
+
+(* infer_ps_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "infer_ps_pre"
+  `:loc_err_info->inf_env->ast_pat list->infer_st->bool`;;
+
 let IMP_infer_p_pre = prove
  (`(!d l ienv s. t_wfs (infer_st_subst s) ==> infer_p_pre l ienv d s) /\
    (!ds l ienv s. t_wfs (infer_st_subst s) ==> infer_ps_pre l ienv ds s)`,
   CHEAT_TAC);;
 
+(* map_t_walkstar_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "map_t_walkstar_pre" `:(num,infer_t)fmap->infer_t list->bool`;;
+
 let IMP_map_t_walkstar_pre = prove
  (`!xs s. t_wfs s ==> map_t_walkstar_pre s xs`,
   CHEAT_TAC);;
+
+(* apply_subst_list_pre, which the next block uses, is made by ML code of
+   the source; no theorem of HOL4 is its definition *)
+cake_declare "apply_subst_list_pre" `:infer_t list->infer_st->bool`;;
 
 let IMP_apply_subst_list_pre = prove
  (`t_wfs (infer_st_subst s) ==> apply_subst_list_pre xs s`,
@@ -333,9 +360,34 @@ let add_constraints_wfs = prove
   t_wfs (infer_st_subst s1)`,
   CHEAT_TAC);;
 
+(* constrain_op_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "constrain_op_pre"
+  `:loc_err_info->ast_op->infer_t list->infer_st->bool`;;
+
 let IMP_constrain_op_pre = prove
  (`t_wfs (infer_st_subst s) ==> constrain_op_pre l op ts s`,
   CHEAT_TAC);;
+
+(* infer_e_pre, which the next block uses, is made by ML code of the source;
+   no theorem of HOL4 is its definition *)
+cake_declare "infer_e_pre" `:loc_err_info->inf_env->ast_exp->infer_st->bool`;;
+
+(* infer_es_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "infer_es_pre"
+  `:loc_err_info->inf_env->ast_exp list->infer_st->bool`;;
+
+(* infer_funs_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "infer_funs_pre"
+  `:loc_err_info->inf_env->(mlstring#mlstring#ast_exp) list->infer_st->bool`;;
+
+(* infer_pes_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "infer_pes_pre"
+  `:loc_err_info->inf_env->(ast_pat#ast_exp)
+    list->infer_t->infer_t->infer_st->bool`;;
 
 let IMP_infer_e_pre = prove
  (`(!l ienv e s. t_wfs (infer_st_subst s) ==> infer_e_pre l ienv e s) /\
@@ -346,10 +398,22 @@ let IMP_infer_e_pre = prove
      funs s)`,
   CHEAT_TAC);;
 
+(* infer_d_pre, which the next block uses, is made by ML code of the source;
+   no theorem of HOL4 is its definition *)
+cake_declare "infer_d_pre" `:inf_env->dec->infer_st->bool`;;
+
+(* infer_ds_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "infer_ds_pre" `:inf_env->dec list->infer_st->bool`;;
+
 let IMP_infer_d_pre = prove
  (`(!d ienv s. t_wfs (infer_st_subst s) ==> infer_d_pre ienv d s) /\
    (!ds ienv s. t_wfs (infer_st_subst s) ==> infer_ds_pre ienv ds s)`,
   CHEAT_TAC);;
+
+(* call_infer_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "call_infer_pre" `:inf_env->dec list->num->bool`;;
 
 (* [cv_pre,local] *)
 let call_infer_pre_thm = prove

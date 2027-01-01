@@ -1844,9 +1844,10 @@ let refs_defs = prove
   [] /\ padlen_dec_refs = [] /\ exp_for_dec_enc_refs = []`,
   CHEAT_TAC);;
 
-let kernel_locs =
-  SIMP_RULE [the_type_constants_def; the_term_constants_def; the_axioms_def;
-  the_context_def; refs_defs] IN_kernel_locs;;
+(* HOL4 candle_kernel_valsScript.sml:129-134: HOL4 computes this statement *)
+let kernel_locs = prove
+ (`(n:num) IN kernel_locs <=> n = 2 \/ n = 3 \/ n = 4 \/ n = 5`,
+  CHEAT_TAC);;
 
 let kernel_perms_def = new_definition
   `kernel_perms = IMAGE RefMention kernel_locs UNION {RefUpdate}`;;

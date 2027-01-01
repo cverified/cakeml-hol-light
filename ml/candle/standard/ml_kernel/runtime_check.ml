@@ -37,25 +37,35 @@ let pure_seq_intro = prove
 
 let check_ty_def,check_ty_ind = define_guess
   `(check_ty [] = one) /\
-   (check_ty (CONS t1 l) = pure_seq (t1:type) (check_ty l))`;;
+   (check_ty (CONS t1 l) = pure_seq ((match t1 with holSyntax_Tyvar v3 ->
+    one | holSyntax_Tyapp v4 v5 -> one)) (check_ty l))`;;
 
 let check_tm_def,check_tm_ind = define_guess
   `(check_tm [] = one) /\
-   (check_tm (CONS tm l) = pure_seq (tm:holSyntax_term) (check_tm l))`;;
+   (check_tm (CONS tm l) = pure_seq ((match tm with holSyntax_Var v8 v9 ->
+    one | holSyntax_Const v10 v11 -> one | holSyntax_Comb v12 v13 -> one |
+    holSyntax_Abs v14 v15 -> one)) (check_tm l))`;;
 
 let check_thm_def,check_thm_ind = define_guess
   `(check_thm [] = one) /\
-   (check_thm (CONS th l) = pure_seq (th:thm) (check_thm l))`;;
+   (check_thm (CONS th l) = pure_seq ((match th with holKernel_Sequent v
+    v1 -> one)) (check_thm l))`;;
 
 let check_ty_ty_def,check_ty_ty_ind = define_guess
   `(check_ty_ty [] = one) /\
-   (check_ty_ty (CONS (t1,t2) l) = pure_seq (t1:type) (pure_seq (t2:type)
-    (check_ty_ty l)))`;;
+   (check_ty_ty (CONS (t1,t2) l) = pure_seq ((match t1 with
+    holSyntax_Tyvar v3 -> one | holSyntax_Tyapp v4 v5 -> one)) (pure_seq
+    ((match t2 with holSyntax_Tyvar v3 -> one | holSyntax_Tyapp v4 v5 ->
+    one)) (check_ty_ty l)))`;;
 
 let check_tm_tm_def,check_tm_tm_ind = define_guess
   `(check_tm_tm [] = one) /\
-   (check_tm_tm (CONS (tm,tm') l) = pure_seq (tm:holSyntax_term) (pure_seq
-    (tm':holSyntax_term) (check_tm_tm l)))`;;
+   (check_tm_tm (CONS (tm,tm') l) = pure_seq ((match tm with holSyntax_Var
+    v8 v9 -> one | holSyntax_Const v10 v11 -> one | holSyntax_Comb v12 v13
+    -> one | holSyntax_Abs v14 v15 -> one)) (pure_seq ((match tm' with
+    holSyntax_Var v8 v9 -> one | holSyntax_Const v10 v11 -> one |
+    holSyntax_Comb v12 v13 -> one | holSyntax_Abs v14 v15 -> one))
+    (check_tm_tm l)))`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

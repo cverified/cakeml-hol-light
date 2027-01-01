@@ -21,9 +21,9 @@ needs "candle/prover/candle_kernel_vals.ml";;
 needs "candle/prover/candle_prover_inv.ml";;
 needs "candle/prover/perms.ml";;
 needs "candle/standard/ml_kernel/ml_hol_kernel_funsProg.ml";;
-needs "characteristic/cfHeapsBase.ml";;
 needs "lib/sptree.ml";;
 needs "misc/misc.ml";;
+needs "semantics/ast.ml";;
 needs "semantics/evaluate.ml";;
 needs "semantics/proofs/evaluateProps.ml";;
 needs "semantics/proofs/namespaceProps.ml";;
@@ -1156,12 +1156,34 @@ let evaluate_kernel_perms_lemma = prove
      s' = semanticPrimitives_state_eval_state s`,
   CHEAT_TAC);;
 
-let evaluate_kernel_perms =
-  REWRITE_RULE [GSYM kernel_perms_def] (SIMP_RULE [kernel_perms_def]
-  (CAKE_SPEC `kernel_perms` evaluate_kernel_perms_lemma));;
+(* HOL4 candle_kernel_permsScript.sml:1694-1698: HOL4 computes this
+   statement *)
+let evaluate_kernel_perms = prove
+ (`evaluate (s:'a semanticPrimitives_state) (env:semanticPrimitives_v
+  sem_env) [(exp:ast_exp)] = ((s':'a
+  semanticPrimitives_state),(res:(semanticPrimitives_v
+  list,semanticPrimitives_v)semanticPrimitives_result)) /\ perms_ok_exp
+  kernel_perms exp /\ perms_ok_env kernel_perms (freevars exp) env
+  /\ perms_ok_state kernel_perms s ==> LENGTH (semanticPrimitives_state_refs
+  s') = LENGTH (semanticPrimitives_state_refs s)
+  /\ semanticPrimitives_state_ffi s' = semanticPrimitives_state_ffi s
+  /\ semanticPrimitives_state_eval_state s' =
+  semanticPrimitives_state_eval_state s`,
+  CHEAT_TAC);;
 
-let evaluate_empty_perms =
-  SIMP_RULE [] (CAKE_SPEC `{}` evaluate_kernel_perms_lemma);;
+(* HOL4 candle_kernel_permsScript.sml:1700-1703: HOL4 computes this
+   statement *)
+let evaluate_empty_perms = prove
+ (`evaluate (s:'a semanticPrimitives_state) (env:semanticPrimitives_v
+  sem_env) [(exp:ast_exp)] = ((s':'a
+  semanticPrimitives_state),(res:(semanticPrimitives_v
+  list,semanticPrimitives_v)semanticPrimitives_result)) /\ perms_ok_exp EMPTY
+  exp /\ perms_ok_env EMPTY (freevars exp) env /\ perms_ok_state EMPTY s ==>
+  LENGTH (semanticPrimitives_state_refs s') = LENGTH
+  (semanticPrimitives_state_refs s) /\ semanticPrimitives_state_ffi s' =
+  semanticPrimitives_state_ffi s /\ semanticPrimitives_state_eval_state s' =
+  semanticPrimitives_state_eval_state s`,
+  CHEAT_TAC);;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

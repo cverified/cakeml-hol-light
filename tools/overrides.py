@@ -6341,7 +6341,8 @@ DEF_PATCH = {
   # (a t of its own, next to the list t)
   ('to_data_cv', 'compile_decs_alt_def'): [
     ('SOME (source_to_flat_Glob t i)', "SOME (source_to_flat_Glob t' i)"),
-    ('(pv,source_to_flat_Glob t i)', "(pv,source_to_flat_Glob t' i)")],
+    ('(pv,source_to_flat_Glob t i)', "(pv,source_to_flat_Glob t' i)"),
+    ('(Dtabbrev locs tvs tn t)', "(Dtabbrev locs tvs tn t')")],
   # the first expression is one of compute_syntax, and the second the
   # one that compute_exec makes of it
   ('compute_execProof', 'code_rel'): [

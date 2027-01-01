@@ -415,170 +415,99 @@ add_simp call_new_type_def;;
    port expands *)
 (* abs_1_v, which the next block uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let abs_1_v_def = new_specification ["abs_1_v"] (prove
- (`?(abs_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "abs_1_v" `:semanticPrimitives_v`;;
 
 (* ml_hol_kernel_funsProg_env_111, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_111_def = new_specification
-  ["ml_hol_kernel_funsProg_env_111"] (prove
- (`?(ml_hol_kernel_funsProg_env_111':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_111" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_108, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_108_def = new_specification
-  ["ml_hol_kernel_funsProg_env_108"] (prove
- (`?(ml_hol_kernel_funsProg_env_108':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_108" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_105, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_105_def = new_specification
-  ["ml_hol_kernel_funsProg_env_105"] (prove
- (`?(ml_hol_kernel_funsProg_env_105':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_105" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_104, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_104_def = new_specification
-  ["ml_hol_kernel_funsProg_env_104"] (prove
- (`?(ml_hol_kernel_funsProg_env_104':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_104" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_103, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_103_def = new_specification
-  ["ml_hol_kernel_funsProg_env_103"] (prove
- (`?(ml_hol_kernel_funsProg_env_103':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_103" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_98, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_98_def = new_specification
-  ["ml_hol_kernel_funsProg_env_98"] (prove
- (`?(ml_hol_kernel_funsProg_env_98':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_98" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_96, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_96_def = new_specification
-  ["ml_hol_kernel_funsProg_env_96"] (prove
- (`?(ml_hol_kernel_funsProg_env_96':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_96" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_95, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_95_def = new_specification
-  ["ml_hol_kernel_funsProg_env_95"] (prove
- (`?(ml_hol_kernel_funsProg_env_95':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_95" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_92, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_92_def = new_specification
-  ["ml_hol_kernel_funsProg_env_92"] (prove
- (`?(ml_hol_kernel_funsProg_env_92':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_92" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_88, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_88_def = new_specification
-  ["ml_hol_kernel_funsProg_env_88"] (prove
- (`?(ml_hol_kernel_funsProg_env_88':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_88" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_81, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_81_def = new_specification
-  ["ml_hol_kernel_funsProg_env_81"] (prove
- (`?(ml_hol_kernel_funsProg_env_81':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_81" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_69, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_69_def = new_specification
-  ["ml_hol_kernel_funsProg_env_69"] (prove
- (`?(ml_hol_kernel_funsProg_env_69':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_69" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_57, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_57_def = new_specification
-  ["ml_hol_kernel_funsProg_env_57"] (prove
- (`?(ml_hol_kernel_funsProg_env_57':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_57" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_54, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_54_def = new_specification
-  ["ml_hol_kernel_funsProg_env_54"] (prove
- (`?(ml_hol_kernel_funsProg_env_54':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_54" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_53, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_53_def = new_specification
-  ["ml_hol_kernel_funsProg_env_53"] (prove
- (`?(ml_hol_kernel_funsProg_env_53':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_53" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_46, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_46_def = new_specification
-  ["ml_hol_kernel_funsProg_env_46"] (prove
- (`?(ml_hol_kernel_funsProg_env_46':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_46" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_39, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_39_def = new_specification
-  ["ml_hol_kernel_funsProg_env_39"] (prove
- (`?(ml_hol_kernel_funsProg_env_39':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_39" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_34, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_34_def = new_specification
-  ["ml_hol_kernel_funsProg_env_34"] (prove
- (`?(ml_hol_kernel_funsProg_env_34':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_34" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_31, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_31_def = new_specification
-  ["ml_hol_kernel_funsProg_env_31"] (prove
- (`?(ml_hol_kernel_funsProg_env_31':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_31" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_30, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_30_def = new_specification
-  ["ml_hol_kernel_funsProg_env_30"] (prove
- (`?(ml_hol_kernel_funsProg_env_30':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_30" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_28, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_28_def = new_specification
-  ["ml_hol_kernel_funsProg_env_28"] (prove
- (`?(ml_hol_kernel_funsProg_env_28':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_28" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_25, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_25_def = new_specification
-  ["ml_hol_kernel_funsProg_env_25"] (prove
- (`?(ml_hol_kernel_funsProg_env_25':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_25" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_4, which the next block uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_4_def = new_specification
-  ["ml_hol_kernel_funsProg_env_4"] (prove
- (`?(ml_hol_kernel_funsProg_env_4':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_4" `:semanticPrimitives_v sem_env`;;
 
 (* HOL4 ml_hol_kernel_funsProgScript.sml:502: HOL4 computes this statement *)
 let abs_v_def = prove
@@ -852,29 +781,19 @@ let constants_eq = prove
 
 (* init_type_constants_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let init_type_constants_v_def = new_specification
-  ["init_type_constants_v"] (prove
- (`?(init_type_constants_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "init_type_constants_v" `:semanticPrimitives_v`;;
 
 (* init_term_constants_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let init_term_constants_v_def = new_specification
-  ["init_term_constants_v"] (prove
- (`?(init_term_constants_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "init_term_constants_v" `:semanticPrimitives_v`;;
 
 (* init_axioms_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let init_axioms_v_def = new_specification ["init_axioms_v"] (prove
- (`?(init_axioms_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "init_axioms_v" `:semanticPrimitives_v`;;
 
 (* init_context_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let init_context_v_def = new_specification ["init_context_v"] (prove
- (`?(init_context_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "init_context_v" `:semanticPrimitives_v`;;
 
 (* bool_ty_refs, which another file uses, is made by ML code of the source;
    this is its definition *)
@@ -893,962 +812,607 @@ let bty_refs_def = new_definition
 
 (* types_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let types_v_def = new_specification ["types_v"] (prove
- (`?(types_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "types_v" `:semanticPrimitives_v`;;
 
 (* get_type_arity_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let get_type_arity_v_def = new_specification ["get_type_arity_v"] (prove
- (`?(get_type_arity_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "get_type_arity_v" `:semanticPrimitives_v`;;
 
 (* call_new_type_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let call_new_type_v_def = new_specification ["call_new_type_v"] (prove
- (`?(call_new_type_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_new_type_v" `:semanticPrimitives_v`;;
 
 (* mk_type_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let mk_type_v_def = new_specification ["mk_type_v"] (prove
- (`?(mk_type_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_type_v" `:semanticPrimitives_v`;;
 
 (* mk_vartype_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let mk_vartype_v_def = new_specification ["mk_vartype_v"] (prove
- (`?(mk_vartype_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_vartype_v" `:semanticPrimitives_v`;;
 
 (* dest_type_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let dest_type_v_def = new_specification ["dest_type_v"] (prove
- (`?(dest_type_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "dest_type_v" `:semanticPrimitives_v`;;
 
 (* dest_vartype_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let dest_vartype_v_def = new_specification ["dest_vartype_v"] (prove
- (`?(dest_vartype_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "dest_vartype_v" `:semanticPrimitives_v`;;
 
 (* is_type_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let is_type_v_def = new_specification ["is_type_v"] (prove
- (`?(is_type_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "is_type_v" `:semanticPrimitives_v`;;
 
 (* is_vartype_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let is_vartype_v_def = new_specification ["is_vartype_v"] (prove
- (`?(is_vartype_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "is_vartype_v" `:semanticPrimitives_v`;;
 
 (* call_tyvars_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let call_tyvars_v_def = new_specification ["call_tyvars_v"] (prove
- (`?(call_tyvars_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_tyvars_v" `:semanticPrimitives_v`;;
 
 (* call_type_subst_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let call_type_subst_v_def = new_specification ["call_type_subst_v"] (prove
- (`?(call_type_subst_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_type_subst_v" `:semanticPrimitives_v`;;
 
 (* constants_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let constants_v_def = new_specification ["constants_v"] (prove
- (`?(constants_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "constants_v" `:semanticPrimitives_v`;;
 
 (* get_const_type_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let get_const_type_v_def = new_specification ["get_const_type_v"] (prove
- (`?(get_const_type_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "get_const_type_v" `:semanticPrimitives_v`;;
 
 (* new_constant_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let new_constant_v_def = new_specification ["new_constant_v"] (prove
- (`?(new_constant_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "new_constant_v" `:semanticPrimitives_v`;;
 
 (* call_type_of_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let call_type_of_v_def = new_specification ["call_type_of_v"] (prove
- (`?(call_type_of_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_type_of_v" `:semanticPrimitives_v`;;
 
 (* is_var_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let is_var_v_def = new_specification ["is_var_v"] (prove
- (`?(is_var_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "is_var_v" `:semanticPrimitives_v`;;
 
 (* is_const_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let is_const_v_def = new_specification ["is_const_v"] (prove
- (`?(is_const_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "is_const_v" `:semanticPrimitives_v`;;
 
 (* is_abs_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let is_abs_v_def = new_specification ["is_abs_v"] (prove
- (`?(is_abs_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "is_abs_v" `:semanticPrimitives_v`;;
 
 (* is_comb_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let is_comb_v_def = new_specification ["is_comb_v"] (prove
- (`?(is_comb_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "is_comb_v" `:semanticPrimitives_v`;;
 
 (* mk_var_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let mk_var_v_def = new_specification ["mk_var_v"] (prove
- (`?(mk_var_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_var_v" `:semanticPrimitives_v`;;
 
 (* mk_const_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let mk_const_v_def = new_specification ["mk_const_v"] (prove
- (`?(mk_const_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_const_v" `:semanticPrimitives_v`;;
 
 (* mk_abs_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let mk_abs_v_def = new_specification ["mk_abs_v"] (prove
- (`?(mk_abs_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_abs_v" `:semanticPrimitives_v`;;
 
 (* mk_comb_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let mk_comb_v_def = new_specification ["mk_comb_v"] (prove
- (`?(mk_comb_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_comb_v" `:semanticPrimitives_v`;;
 
 (* dest_var_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let dest_var_v_def = new_specification ["dest_var_v"] (prove
- (`?(dest_var_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "dest_var_v" `:semanticPrimitives_v`;;
 
 (* dest_const_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let dest_const_v_def = new_specification ["dest_const_v"] (prove
- (`?(dest_const_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "dest_const_v" `:semanticPrimitives_v`;;
 
 (* dest_comb_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let dest_comb_v_def = new_specification ["dest_comb_v"] (prove
- (`?(dest_comb_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "dest_comb_v" `:semanticPrimitives_v`;;
 
 (* dest_abs_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let dest_abs_v_def = new_specification ["dest_abs_v"] (prove
- (`?(dest_abs_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "dest_abs_v" `:semanticPrimitives_v`;;
 
 (* call_frees_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let call_frees_v_def = new_specification ["call_frees_v"] (prove
- (`?(call_frees_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_frees_v" `:semanticPrimitives_v`;;
 
 (* freesl_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let freesl_v_def = new_specification ["freesl_v"] (prove
- (`?(freesl_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "freesl_v" `:semanticPrimitives_v`;;
 
 (* call_freesin_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let call_freesin_v_def = new_specification ["call_freesin_v"] (prove
- (`?(call_freesin_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_freesin_v" `:semanticPrimitives_v`;;
 
 (* call_vfree_in_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let call_vfree_in_v_def = new_specification ["call_vfree_in_v"] (prove
- (`?(call_vfree_in_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_vfree_in_v" `:semanticPrimitives_v`;;
 
 (* call_type_vars_in_term_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let call_type_vars_in_term_v_def = new_specification
-  ["call_type_vars_in_term_v"] (prove
- (`?(call_type_vars_in_term_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_type_vars_in_term_v" `:semanticPrimitives_v`;;
 
 (* call_variant_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let call_variant_v_def = new_specification ["call_variant_v"] (prove
- (`?(call_variant_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "call_variant_v" `:semanticPrimitives_v`;;
 
 (* vsubst_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let vsubst_v_def = new_specification ["vsubst_v"] (prove
- (`?(vsubst_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "vsubst_v" `:semanticPrimitives_v`;;
 
 (* inst_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let inst_v_def = new_specification ["inst_v"] (prove
- (`?(inst_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "inst_v" `:semanticPrimitives_v`;;
 
 (* rand_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let rand_v_def = new_specification ["rand_v"] (prove
- (`?(rand_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "rand_v" `:semanticPrimitives_v`;;
 
 (* rator_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let rator_v_def = new_specification ["rator_v"] (prove
- (`?(rator_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "rator_v" `:semanticPrimitives_v`;;
 
 (* dest_eq_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let dest_eq_v_def = new_specification ["dest_eq_v"] (prove
- (`?(dest_eq_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "dest_eq_v" `:semanticPrimitives_v`;;
 
 (* dest_thm_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let dest_thm_v_def = new_specification ["dest_thm_v"] (prove
- (`?(dest_thm_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "dest_thm_v" `:semanticPrimitives_v`;;
 
 (* hyp_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let hyp_v_def = new_specification ["hyp_v"] (prove
- (`?(hyp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "hyp_v" `:semanticPrimitives_v`;;
 
 (* concl_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let concl_v_def = new_specification ["concl_v"] (prove
- (`?(concl_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "concl_v" `:semanticPrimitives_v`;;
 
 (* refl_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let refl_v_def = new_specification ["refl_v"] (prove
- (`?(refl_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "refl_v" `:semanticPrimitives_v`;;
 
 (* trans_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let trans_v_def = new_specification ["trans_v"] (prove
- (`?(trans_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "trans_v" `:semanticPrimitives_v`;;
 
 (* mk_comb_1_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let mk_comb_1_v_def = new_specification ["mk_comb_1_v"] (prove
- (`?(mk_comb_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_comb_1_v" `:semanticPrimitives_v`;;
 
 (* beta_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let beta_v_def = new_specification ["beta_v"] (prove
- (`?(beta_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "beta_v" `:semanticPrimitives_v`;;
 
 (* assume_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let assume_v_def = new_specification ["assume_v"] (prove
- (`?(assume_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "assume_v" `:semanticPrimitives_v`;;
 
 (* eq_mp_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let eq_mp_v_def = new_specification ["eq_mp_v"] (prove
- (`?(eq_mp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "eq_mp_v" `:semanticPrimitives_v`;;
 
 (* deduct_antisym_rule_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let deduct_antisym_rule_v_def = new_specification
-  ["deduct_antisym_rule_v"] (prove
- (`?(deduct_antisym_rule_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "deduct_antisym_rule_v" `:semanticPrimitives_v`;;
 
 (* inst_type_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let inst_type_v_def = new_specification ["inst_type_v"] (prove
- (`?(inst_type_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "inst_type_v" `:semanticPrimitives_v`;;
 
 (* inst_1_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let inst_1_v_def = new_specification ["inst_1_v"] (prove
- (`?(inst_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "inst_1_v" `:semanticPrimitives_v`;;
 
 (* axioms_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let axioms_v_def = new_specification ["axioms_v"] (prove
- (`?(axioms_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "axioms_v" `:semanticPrimitives_v`;;
 
 (* new_axiom_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let new_axiom_v_def = new_specification ["new_axiom_v"] (prove
- (`?(new_axiom_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "new_axiom_v" `:semanticPrimitives_v`;;
 
 (* new_basic_definition_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let new_basic_definition_v_def = new_specification
-  ["new_basic_definition_v"] (prove
- (`?(new_basic_definition_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "new_basic_definition_v" `:semanticPrimitives_v`;;
 
 (* new_basic_type_definition_v, which another file uses, is made by ML code
    of the source; its value is a program that the port leaves out *)
-let new_basic_type_definition_v_def = new_specification
-  ["new_basic_type_definition_v"] (prove
- (`?(new_basic_type_definition_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "new_basic_type_definition_v" `:semanticPrimitives_v`;;
 
 (* new_specification_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let new_specification_v_def = new_specification ["new_specification_v"] (prove
- (`?(new_specification_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "new_specification_v" `:semanticPrimitives_v`;;
 
 (* ml_hol_kernel_funsProg_env_122, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_122_def = new_specification
-  ["ml_hol_kernel_funsProg_env_122"] (prove
- (`?(ml_hol_kernel_funsProg_env_122':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_122" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_120, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_120_def = new_specification
-  ["ml_hol_kernel_funsProg_env_120"] (prove
- (`?(ml_hol_kernel_funsProg_env_120':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_120" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_119, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_119_def = new_specification
-  ["ml_hol_kernel_funsProg_env_119"] (prove
- (`?(ml_hol_kernel_funsProg_env_119':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_119" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_123, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_123_def = new_specification
-  ["ml_hol_kernel_funsProg_env_123"] (prove
- (`?(ml_hol_kernel_funsProg_env_123':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_123" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_114, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_114_def = new_specification
-  ["ml_hol_kernel_funsProg_env_114"] (prove
- (`?(ml_hol_kernel_funsProg_env_114':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_114" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_118, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_118_def = new_specification
-  ["ml_hol_kernel_funsProg_env_118"] (prove
- (`?(ml_hol_kernel_funsProg_env_118':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_118" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_115, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_115_def = new_specification
-  ["ml_hol_kernel_funsProg_env_115"] (prove
- (`?(ml_hol_kernel_funsProg_env_115':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_115" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_101, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_101_def = new_specification
-  ["ml_hol_kernel_funsProg_env_101"] (prove
- (`?(ml_hol_kernel_funsProg_env_101':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_101" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_117, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_117_def = new_specification
-  ["ml_hol_kernel_funsProg_env_117"] (prove
- (`?(ml_hol_kernel_funsProg_env_117':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_117" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_116, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_116_def = new_specification
-  ["ml_hol_kernel_funsProg_env_116"] (prove
- (`?(ml_hol_kernel_funsProg_env_116':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_116" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_113, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_113_def = new_specification
-  ["ml_hol_kernel_funsProg_env_113"] (prove
- (`?(ml_hol_kernel_funsProg_env_113':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_113" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_99, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_99_def = new_specification
-  ["ml_hol_kernel_funsProg_env_99"] (prove
- (`?(ml_hol_kernel_funsProg_env_99':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_99" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_100, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_100_def = new_specification
-  ["ml_hol_kernel_funsProg_env_100"] (prove
- (`?(ml_hol_kernel_funsProg_env_100':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_100" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_112, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_112_def = new_specification
-  ["ml_hol_kernel_funsProg_env_112"] (prove
- (`?(ml_hol_kernel_funsProg_env_112':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_112" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_110, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_110_def = new_specification
-  ["ml_hol_kernel_funsProg_env_110"] (prove
- (`?(ml_hol_kernel_funsProg_env_110':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_110" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_109, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_109_def = new_specification
-  ["ml_hol_kernel_funsProg_env_109"] (prove
- (`?(ml_hol_kernel_funsProg_env_109':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_109" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_56, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_56_def = new_specification
-  ["ml_hol_kernel_funsProg_env_56"] (prove
- (`?(ml_hol_kernel_funsProg_env_56':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_56" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_55, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_55_def = new_specification
-  ["ml_hol_kernel_funsProg_env_55"] (prove
- (`?(ml_hol_kernel_funsProg_env_55':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_55" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_77, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_77_def = new_specification
-  ["ml_hol_kernel_funsProg_env_77"] (prove
- (`?(ml_hol_kernel_funsProg_env_77':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_77" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_75, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_75_def = new_specification
-  ["ml_hol_kernel_funsProg_env_75"] (prove
- (`?(ml_hol_kernel_funsProg_env_75':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_75" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_76, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_76_def = new_specification
-  ["ml_hol_kernel_funsProg_env_76"] (prove
- (`?(ml_hol_kernel_funsProg_env_76':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_76" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_102, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_102_def = new_specification
-  ["ml_hol_kernel_funsProg_env_102"] (prove
- (`?(ml_hol_kernel_funsProg_env_102':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_102" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_52, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_52_def = new_specification
-  ["ml_hol_kernel_funsProg_env_52"] (prove
- (`?(ml_hol_kernel_funsProg_env_52':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_52" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_51, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_51_def = new_specification
-  ["ml_hol_kernel_funsProg_env_51"] (prove
- (`?(ml_hol_kernel_funsProg_env_51':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_51" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_47, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_47_def = new_specification
-  ["ml_hol_kernel_funsProg_env_47"] (prove
- (`?(ml_hol_kernel_funsProg_env_47':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_47" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_49, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_49_def = new_specification
-  ["ml_hol_kernel_funsProg_env_49"] (prove
- (`?(ml_hol_kernel_funsProg_env_49':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_49" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_48, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_48_def = new_specification
-  ["ml_hol_kernel_funsProg_env_48"] (prove
- (`?(ml_hol_kernel_funsProg_env_48':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_48" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_74, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_74_def = new_specification
-  ["ml_hol_kernel_funsProg_env_74"] (prove
- (`?(ml_hol_kernel_funsProg_env_74':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_74" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_73, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_73_def = new_specification
-  ["ml_hol_kernel_funsProg_env_73"] (prove
- (`?(ml_hol_kernel_funsProg_env_73':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_73" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_72, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_72_def = new_specification
-  ["ml_hol_kernel_funsProg_env_72"] (prove
- (`?(ml_hol_kernel_funsProg_env_72':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_72" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_71, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_71_def = new_specification
-  ["ml_hol_kernel_funsProg_env_71"] (prove
- (`?(ml_hol_kernel_funsProg_env_71':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_71" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_90, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_90_def = new_specification
-  ["ml_hol_kernel_funsProg_env_90"] (prove
- (`?(ml_hol_kernel_funsProg_env_90':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_90" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_78, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_78_def = new_specification
-  ["ml_hol_kernel_funsProg_env_78"] (prove
- (`?(ml_hol_kernel_funsProg_env_78':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_78" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_91, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_91_def = new_specification
-  ["ml_hol_kernel_funsProg_env_91"] (prove
- (`?(ml_hol_kernel_funsProg_env_91':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_91" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_38, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_38_def = new_specification
-  ["ml_hol_kernel_funsProg_env_38"] (prove
- (`?(ml_hol_kernel_funsProg_env_38':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_38" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_37, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_37_def = new_specification
-  ["ml_hol_kernel_funsProg_env_37"] (prove
- (`?(ml_hol_kernel_funsProg_env_37':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_37" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_36, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_36_def = new_specification
-  ["ml_hol_kernel_funsProg_env_36"] (prove
- (`?(ml_hol_kernel_funsProg_env_36':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_36" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_35, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_35_def = new_specification
-  ["ml_hol_kernel_funsProg_env_35"] (prove
- (`?(ml_hol_kernel_funsProg_env_35':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_35" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_89, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_89_def = new_specification
-  ["ml_hol_kernel_funsProg_env_89"] (prove
- (`?(ml_hol_kernel_funsProg_env_89':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_89" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_50, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_50_def = new_specification
-  ["ml_hol_kernel_funsProg_env_50"] (prove
- (`?(ml_hol_kernel_funsProg_env_50':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_50" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_27, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_27_def = new_specification
-  ["ml_hol_kernel_funsProg_env_27"] (prove
- (`?(ml_hol_kernel_funsProg_env_27':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_27" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_26, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_26_def = new_specification
-  ["ml_hol_kernel_funsProg_env_26"] (prove
- (`?(ml_hol_kernel_funsProg_env_26':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_26" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_70, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_70_def = new_specification
-  ["ml_hol_kernel_funsProg_env_70"] (prove
- (`?(ml_hol_kernel_funsProg_env_70':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_70" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_80, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_80_def = new_specification
-  ["ml_hol_kernel_funsProg_env_80"] (prove
- (`?(ml_hol_kernel_funsProg_env_80':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_80" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_79, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_79_def = new_specification
-  ["ml_hol_kernel_funsProg_env_79"] (prove
- (`?(ml_hol_kernel_funsProg_env_79':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_79" `:semanticPrimitives_v sem_env`;;
 
 (* ml_hol_kernel_funsProg_env_121, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_env_121_def = new_specification
-  ["ml_hol_kernel_funsProg_env_121"] (prove
- (`?(ml_hol_kernel_funsProg_env_121':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_env_121" `:semanticPrimitives_v sem_env`;;
 
 (* check_tm_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let check_tm_v_def = new_specification ["check_tm_v"] (prove
- (`?(check_tm_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "check_tm_v" `:semanticPrimitives_v`;;
 
 (* check_ty_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let check_ty_v_def = new_specification ["check_ty_v"] (prove
- (`?(check_ty_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "check_ty_v" `:semanticPrimitives_v`;;
 
 (* check_thm_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let check_thm_v_def = new_specification ["check_thm_v"] (prove
- (`?(check_thm_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "check_thm_v" `:semanticPrimitives_v`;;
 
 (* check_tm_tm_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let check_tm_tm_v_def = new_specification ["check_tm_tm_v"] (prove
- (`?(check_tm_tm_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "check_tm_tm_v" `:semanticPrimitives_v`;;
 
 (* check_ty_ty_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let check_ty_ty_v_def = new_specification ["check_ty_ty_v"] (prove
- (`?(check_ty_ty_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "check_ty_ty_v" `:semanticPrimitives_v`;;
 
 (* string_lt_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let string_lt_v_def = new_specification ["string_lt_v"] (prove
- (`?(string_lt_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "string_lt_v" `:semanticPrimitives_v`;;
 
 (* string_le_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let string_le_v_def = new_specification ["string_le_v"] (prove
- (`?(string_le_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "string_le_v" `:semanticPrimitives_v`;;
 
 (* map_1_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_map_1_v_def = new_specification
-  ["ml_hol_kernel_funsProg_map_1_v"] (prove
- (`?(map_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_map_1_v" `:semanticPrimitives_v`;;
 
 (* vfree_in_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let vfree_in_v_def = new_specification ["vfree_in_v"] (prove
- (`?(vfree_in_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "vfree_in_v" `:semanticPrimitives_v`;;
 
 (* variant_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let variant_v_def = new_specification ["variant_v"] (prove
- (`?(variant_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "variant_v" `:semanticPrimitives_v`;;
 
 (* assoc_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let assoc_v_def = new_specification ["assoc_v"] (prove
- (`?(assoc_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "assoc_v" `:semanticPrimitives_v`;;
 
 (* alphavars_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let alphavars_v_def = new_specification ["alphavars_v"] (prove
- (`?(alphavars_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "alphavars_v" `:semanticPrimitives_v`;;
 
 (* raconv_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let raconv_v_def = new_specification ["raconv_v"] (prove
- (`?(raconv_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "raconv_v" `:semanticPrimitives_v`;;
 
 (* aconv_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let aconv_v_def = new_specification ["aconv_v"] (prove
- (`?(aconv_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "aconv_v" `:semanticPrimitives_v`;;
 
 (* try_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let try_v_def = new_specification ["try_v"] (prove
- (`?(try_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "try_v" `:semanticPrimitives_v`;;
 
 (* rev_assocd_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let rev_assocd_v_def = new_specification ["rev_assocd_v"] (prove
- (`?(rev_assocd_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "rev_assocd_v" `:semanticPrimitives_v`;;
 
 (* type_subst_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let type_subst_v_def = new_specification ["type_subst_v"] (prove
- (`?(type_subst_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "type_subst_v" `:semanticPrimitives_v`;;
 
 (* itlist_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let itlist_v_def = new_specification ["itlist_v"] (prove
- (`?(itlist_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "itlist_v" `:semanticPrimitives_v`;;
 
 (* insert_1_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_insert_1_v_def = new_specification
-  ["ml_hol_kernel_funsProg_insert_1_v"] (prove
- (`?(insert_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_insert_1_v" `:semanticPrimitives_v`;;
 
 (* union_1_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let ml_hol_kernel_funsProg_union_1_v_def = new_specification
-  ["ml_hol_kernel_funsProg_union_1_v"] (prove
- (`?(union_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "ml_hol_kernel_funsProg_union_1_v" `:semanticPrimitives_v`;;
 
 (* subtract_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let subtract_v_def = new_specification ["subtract_v"] (prove
- (`?(subtract_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "subtract_v" `:semanticPrimitives_v`;;
 
 (* forall_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let forall_v_def = new_specification ["forall_v"] (prove
- (`?(forall_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "forall_v" `:semanticPrimitives_v`;;
 
 (* tyvars_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let tyvars_v_def = new_specification ["tyvars_v"] (prove
- (`?(tyvars_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "tyvars_v" `:semanticPrimitives_v`;;
 
 (* frees_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let frees_v_def = new_specification ["frees_v"] (prove
- (`?(frees_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "frees_v" `:semanticPrimitives_v`;;
 
 (* freesin_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let freesin_v_def = new_specification ["freesin_v"] (prove
- (`?(freesin_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "freesin_v" `:semanticPrimitives_v`;;
 
 (* type_vars_in_term_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let type_vars_in_term_v_def = new_specification ["type_vars_in_term_v"] (prove
- (`?(type_vars_in_term_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "type_vars_in_term_v" `:semanticPrimitives_v`;;
 
 (* vsubst_aux_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let vsubst_aux_v_def = new_specification ["vsubst_aux_v"] (prove
- (`?(vsubst_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "vsubst_aux_v" `:semanticPrimitives_v`;;
 
 (* inst_aux_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let inst_aux_v_def = new_specification ["inst_aux_v"] (prove
- (`?(inst_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "inst_aux_v" `:semanticPrimitives_v`;;
 
 (* type_cmp_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let type_cmp_v_def = new_specification ["type_cmp_v"] (prove
- (`?(type_cmp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "type_cmp_v" `:semanticPrimitives_v`;;
 
 (* term_cmp_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let term_cmp_v_def = new_specification ["term_cmp_v"] (prove
- (`?(term_cmp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "term_cmp_v" `:semanticPrimitives_v`;;
 
 (* ordav_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let ordav_v_def = new_specification ["ordav_v"] (prove
- (`?(ordav_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "ordav_v" `:semanticPrimitives_v`;;
 
 (* codomain_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let codomain_v_def = new_specification ["codomain_v"] (prove
- (`?(codomain_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "codomain_v" `:semanticPrimitives_v`;;
 
 (* typeof_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let typeof_v_def = new_specification ["typeof_v"] (prove
- (`?(typeof_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "typeof_v" `:semanticPrimitives_v`;;
 
 (* orda_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let orda_v_def = new_specification ["orda_v"] (prove
- (`?(orda_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "orda_v" `:semanticPrimitives_v`;;
 
 (* term_union_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let term_union_v_def = new_specification ["term_union_v"] (prove
- (`?(term_union_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "term_union_v" `:semanticPrimitives_v`;;
 
 (* image_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let image_v_def = new_specification ["image_v"] (prove
- (`?(image_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "image_v" `:semanticPrimitives_v`;;
 
 (* term_remove_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let term_remove_v_def = new_specification ["term_remove_v"] (prove
- (`?(term_remove_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "term_remove_v" `:semanticPrimitives_v`;;
 
 (* can_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let can_v_def = new_specification ["can_v"] (prove
- (`?(can_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "can_v" `:semanticPrimitives_v`;;
 
 (* subset_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let subset_v_def = new_specification ["subset_v"] (prove
- (`?(subset_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "subset_v" `:semanticPrimitives_v`;;
 
 (* bool_ty_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let bool_ty_v_def = new_specification ["bool_ty_v"] (prove
- (`?(bool_ty_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "bool_ty_v" `:semanticPrimitives_v`;;
 
 (* aty_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let aty_v_def = new_specification ["aty_v"] (prove
- (`?(aty_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "aty_v" `:semanticPrimitives_v`;;
 
 (* mk_fun_ty_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let mk_fun_ty_v_def = new_specification ["mk_fun_ty_v"] (prove
- (`?(mk_fun_ty_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_fun_ty_v" `:semanticPrimitives_v`;;
 
 (* type_of_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let type_of_v_def = new_specification ["type_of_v"] (prove
- (`?(type_of_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "type_of_v" `:semanticPrimitives_v`;;
 
 (* mk_eq_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let mk_eq_v_def = new_specification ["mk_eq_v"] (prove
- (`?(mk_eq_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mk_eq_v" `:semanticPrimitives_v`;;
 
 (* safe_mk_eq_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let safe_mk_eq_v_def = new_specification ["safe_mk_eq_v"] (prove
- (`?(safe_mk_eq_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "safe_mk_eq_v" `:semanticPrimitives_v`;;
 
 (* check_for_dups_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let check_for_dups_v_def = new_specification ["check_for_dups_v"] (prove
- (`?(check_for_dups_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "check_for_dups_v" `:semanticPrimitives_v`;;
 
 (* add_constants_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let add_constants_v_def = new_specification ["add_constants_v"] (prove
- (`?(add_constants_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "add_constants_v" `:semanticPrimitives_v`;;
 
 (* add_def_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let add_def_v_def = new_specification ["add_def_v"] (prove
- (`?(add_def_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "add_def_v" `:semanticPrimitives_v`;;
 
 (* add_type_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let add_type_v_def = new_specification ["add_type_v"] (prove
- (`?(add_type_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "add_type_v" `:semanticPrimitives_v`;;
 
 (* new_type_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let new_type_v_def = new_specification ["new_type_v"] (prove
- (`?(new_type_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "new_type_v" `:semanticPrimitives_v`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

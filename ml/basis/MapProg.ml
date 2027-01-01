@@ -228,27 +228,19 @@ let IMP_FMAP_TYPE_ops = prove
 
 (* lookup_1_v_0, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let lookup_1_v_0_def = new_specification ["lookup_1_v_0"] (prove
- (`?(lookup_1_v_0':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "lookup_1_v_0" `:semanticPrimitives_v`;;
 
 (* union_1_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let union_1_v_def = new_specification ["MapProg_union_1_v"] (prove
- (`?(union_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "MapProg_union_1_v" `:semanticPrimitives_v`;;
 
 (* delete_1_v_0, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let delete_1_v_0_def = new_specification ["delete_1_v_0"] (prove
- (`?(delete_1_v_0':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "delete_1_v_0" `:semanticPrimitives_v`;;
 
 (* insert_1_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let insert_1_v_def = new_specification ["MapProg_insert_1_v"] (prove
- (`?(insert_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "MapProg_insert_1_v" `:semanticPrimitives_v`;;
 
 (* HOL4 MapProgScript.sml:285-289: HOL4 computes this statement *)
 let mlmap_op_v_thms = prove

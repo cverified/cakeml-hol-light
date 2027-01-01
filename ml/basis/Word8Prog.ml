@@ -173,9 +173,7 @@ let WORD_n2w_UNICITY_L = prove
 
 (* word8_fromint_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let word8_fromint_v_def = new_specification ["word8_fromint_v"] (prove
- (`?(word8_fromint_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "word8_fromint_v" `:semanticPrimitives_v`;;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

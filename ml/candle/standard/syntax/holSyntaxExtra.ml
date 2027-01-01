@@ -1808,10 +1808,10 @@ let ConstDef_updates = prove
 (* HOL4 holSyntaxExtraScript.sml:3676-3685: this statement as HOL4 prints it *)
 let FLOOKUP_tmsof_updates = prove
  (`!(upd:holSyntax_update) (ctxt:holSyntax_update list). updates upd ctxt ==>
-  FLOOKUP ((o) SND FST ((alist_to_fmap (FLAT (MAP types_of_upd
+  FLOOKUP ((SND o FST) ((alist_to_fmap (FLAT (MAP types_of_upd
   ctxt)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt))),set_of_list (FLAT
   (MAP (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd
-  upd)) ctxt)))) (name:mlstring) = SOME (ty:type) ==> FLOOKUP ((o) SND FST
+  upd)) ctxt)))) (name:mlstring) = SOME (ty:type) ==> FLOOKUP ((SND o FST)
   ((alist_to_fmap (FLAT (MAP types_of_upd (CONS upd ctxt))),alist_to_fmap
   (FLAT (MAP consts_of_upd (CONS upd ctxt)))),set_of_list (FLAT (MAP
   (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd upd))
@@ -1821,10 +1821,10 @@ let FLOOKUP_tmsof_updates = prove
 (* HOL4 holSyntaxExtraScript.sml:3687-3696: this statement as HOL4 prints it *)
 let FLOOKUP_tysof_updates = prove
  (`!(upd:holSyntax_update) (ctxt:holSyntax_update list). updates upd ctxt ==>
-  FLOOKUP ((o) FST FST ((alist_to_fmap (FLAT (MAP types_of_upd
+  FLOOKUP ((FST o FST) ((alist_to_fmap (FLAT (MAP types_of_upd
   ctxt)),alist_to_fmap (FLAT (MAP consts_of_upd ctxt))),set_of_list (FLAT
   (MAP (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd
-  upd)) ctxt)))) (name:mlstring) = SOME (a:num) ==> FLOOKUP ((o) FST FST
+  upd)) ctxt)))) (name:mlstring) = SOME (a:num) ==> FLOOKUP ((FST o FST)
   ((alist_to_fmap (FLAT (MAP types_of_upd (CONS upd ctxt))),alist_to_fmap
   (FLAT (MAP consts_of_upd (CONS upd ctxt)))),set_of_list (FLAT (MAP
   (\(upd:holSyntax_update). APPEND (axexts_of_upd upd) (conexts_of_upd upd))

@@ -55,9 +55,7 @@ let debugMsg_def = new_definition
 
 (* Runtime_exit_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let runtime_exit_v_def = new_specification ["Runtime_exit_v"] (prove
- (`?(Runtime_exit_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Runtime_exit_v" `:semanticPrimitives_v`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

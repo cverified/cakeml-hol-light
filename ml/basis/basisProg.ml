@@ -53,10 +53,7 @@ let _ = cake_theory "basisProg"
 
 (* print_app_list_aux_v, which the next block uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let print_app_list_aux_v_def = new_specification
-  ["print_app_list_aux_v"] (prove
- (`?(print_app_list_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "print_app_list_aux_v" `:semanticPrimitives_v`;;
 
 (* [local] *)
 let print_app_list_aux_spec = prove
@@ -70,9 +67,7 @@ let print_app_list_aux_spec = prove
 
 (* print_app_list_v, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let print_app_list_v_def = new_specification ["print_app_list_v"] (prove
- (`?(print_app_list_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "print_app_list_v" `:semanticPrimitives_v`;;
 
 let print_app_list_spec = prove
  (`!ls lv out. APP_LIST_TYPE STRING_TYPE ls lv ==>
@@ -119,15 +114,11 @@ let basis_def = assume_definition
 
 (* basisProg_env_9, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let basisProg_env_9_def = new_specification ["basisProg_env_9"] (prove
- (`?(basisProg_env_9':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "basisProg_env_9" `:semanticPrimitives_v sem_env`;;
 
 (* basisProg_st_0, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let basisProg_st_0_def = new_specification ["basisProg_st_0"] (prove
- (`?(basisProg_st_0':'a ffi_state->'a semanticPrimitives_state). T`,
-  CHEAT_TAC));;
+cake_declare "basisProg_st_0" `:'a ffi_state->'a semanticPrimitives_state`;;
 
 (* HOL4 basisProgScript.sml:135-137: HOL4 computes this statement *)
 let basis_Decls_thm = prove

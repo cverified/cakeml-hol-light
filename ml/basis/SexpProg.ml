@@ -191,10 +191,7 @@ let read_string_aux_imp_post_def = new_definition
 
 (* Sexp_read_string_aux_imp_v, which the next block uses, is made by ML code
    of the source; its value is a program that the port leaves out *)
-let sexp_read_string_aux_imp_v_def = new_specification
-  ["Sexp_read_string_aux_imp_v"] (prove
- (`?(Sexp_read_string_aux_imp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Sexp_read_string_aux_imp_v" `:semanticPrimitives_v`;;
 
 (* [local] *)
 let read_string_aux_imp_spec = prove
@@ -209,10 +206,7 @@ let read_string_aux_imp_spec = prove
 
 (* Sexp_read_string_imp_v, which the next block uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let sexp_read_string_imp_v_def = new_specification
-  ["Sexp_read_string_imp_v"] (prove
- (`?(Sexp_read_string_imp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Sexp_read_string_imp_v" `:semanticPrimitives_v`;;
 
 let read_string_imp_spec = prove
  (`app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
@@ -232,10 +226,7 @@ let read_string_imp_spec = prove
 
 (* Sexp_read_symbol_imp_v, which the next block uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let sexp_read_symbol_imp_v_def = new_specification
-  ["Sexp_read_symbol_imp_v"] (prove
- (`?(Sexp_read_symbol_imp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Sexp_read_symbol_imp_v" `:semanticPrimitives_v`;;
 
 (* [local] *)
 let read_symbol_imp_spec = prove
@@ -284,9 +275,7 @@ let lex_aux_imp_post_def = new_definition
 
 (* Sexp_lex_aux_imp_v, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let sexp_lex_aux_imp_v_def = new_specification ["Sexp_lex_aux_imp_v"] (prove
- (`?(Sexp_lex_aux_imp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Sexp_lex_aux_imp_v" `:semanticPrimitives_v`;;
 
 let lex_aux_imp_spec = prove
  (`!depth s acc depthv accv p is fs fd.
@@ -300,9 +289,7 @@ let lex_aux_imp_spec = prove
 
 (* Sexp_lex_imp_v, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let sexp_lex_imp_v_def = new_specification ["Sexp_lex_imp_v"] (prove
- (`?(Sexp_lex_imp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Sexp_lex_imp_v" `:semanticPrimitives_v`;;
 
 let lex_imp_spec = prove
  (`app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
@@ -322,9 +309,7 @@ let lex_imp_spec = prove
 
 (* Sexp_inputSexp_v, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let Sexp_inputSexp_v_def = new_specification ["Sexp_inputSexp_v"] (prove
- (`?(Sexp_inputSexp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Sexp_inputSexp_v" `:semanticPrimitives_v`;;
 
 (* SEXP_TYPE, which the next block uses, is made by ML code of the source;
    this is what HOL4 knows of it *)
@@ -357,76 +342,51 @@ let inputSexp_spec = prove
 
 (* flatten_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let flatten_v_def = new_specification ["flatten_v"] (prove
- (`?(flatten_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "flatten_v" `:semanticPrimitives_v`;;
 
 (* remove_all_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let remove_all_v_def = new_specification ["remove_all_v"] (prove
- (`?(remove_all_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "remove_all_v" `:semanticPrimitives_v`;;
 
 (* smart_remove_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let smart_remove_v_def = new_specification ["smart_remove_v"] (prove
- (`?(smart_remove_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "smart_remove_v" `:semanticPrimitives_v`;;
 
 (* annotate_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let annotate_v_def = new_specification ["annotate_v"] (prove
- (`?(annotate_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "annotate_v" `:semanticPrimitives_v`;;
 
 (* newlines_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let newlines_v_def = new_specification ["newlines_v"] (prove
- (`?(newlines_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "newlines_v" `:semanticPrimitives_v`;;
 
 (* v2pretty_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let v2pretty_v_def = new_specification ["v2pretty_v"] (prove
- (`?(v2pretty_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "v2pretty_v" `:semanticPrimitives_v`;;
 
 (* str_tree_to_strs_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let str_tree_to_strs_v_def = new_specification ["str_tree_to_strs_v"] (prove
- (`?(str_tree_to_strs_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "str_tree_to_strs_v" `:semanticPrimitives_v`;;
 
 (* str_every_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let str_every_v_def = new_specification ["str_every_v"] (prove
- (`?(str_every_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "str_every_v" `:semanticPrimitives_v`;;
 
 (* is_safe_char_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let is_safe_char_v_def = new_specification ["is_safe_char_v"] (prove
- (`?(is_safe_char_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "is_safe_char_v" `:semanticPrimitives_v`;;
 
 (* make_str_safe_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let make_str_safe_v_def = new_specification ["make_str_safe_v"] (prove
- (`?(make_str_safe_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "make_str_safe_v" `:semanticPrimitives_v`;;
 
 (* sexp2tree_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let sexp2tree_v_def = new_specification ["sexp2tree_v"] (prove
- (`?(sexp2tree_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "sexp2tree_v" `:semanticPrimitives_v`;;
 
 (* sexp_to_pretty_string_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let sexp_to_pretty_string_v_def = new_specification
-  ["sexp_to_pretty_string_v"] (prove
- (`?(sexp_to_pretty_string_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "sexp_to_pretty_string_v" `:semanticPrimitives_v`;;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

@@ -81,6 +81,14 @@ let _ = cake_theory "repl_moduleProg"
 (* HOL4 repl_moduleProgScript.sml:73-88: the ML values that the definitions
    below antiquote *)
 
+(* count_init_val, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "count_init_val" `:semanticPrimitives_v`;;
+
+(* count_loc, which the next block uses, is made by ML code of the source;
+   no theorem of HOL4 is its definition *)
+cake_declare "count_loc" `:semanticPrimitives_v`;;
+
 (* HOL4 repl_moduleProgScript.sml:90: HOL4 computes this statement *)
 let count_eval_thm = prove
  (`INT (&1000) count_init_val /\ count_loc = semanticPrimitives_Loc T (LENGTH
@@ -323,6 +331,14 @@ let count_eval_thm = prove
   CHEAT_TAC);;
 
 (* HOL4 repl_moduleProgScript.sml:92: ML code, not ported *)
+
+(* freq_init_val, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "freq_init_val" `:semanticPrimitives_v`;;
+
+(* freq_loc, which the next block uses, is made by ML code of the source; no
+   theorem of HOL4 is its definition *)
+cake_declare "freq_loc" `:semanticPrimitives_v`;;
 
 (* HOL4 repl_moduleProgScript.sml:94: HOL4 computes this statement *)
 let freq_eval_thm = prove
@@ -596,17 +612,41 @@ let exn_def = new_definition
 let repl_moduleProg_exn_def = prove
  (`exn = semanticPrimitives_Loc T 9`,
   CHEAT_TAC);;
+(* isEOF_init_val, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "isEOF_init_val" `:semanticPrimitives_v`;;
+
+(* isEOF_loc, which the next block uses, is made by ML code of the source;
+   no theorem of HOL4 is its definition *)
+cake_declare "isEOF_loc" `:semanticPrimitives_v`;;
+
 (* HOL4 repl_moduleProgScript.sml:149: HOL4 computes this statement *)
 (* [allow_rebind] *)
 let isEOF_def = prove
  (`BOOL F isEOF_init_val /\ isEOF_loc = semanticPrimitives_Loc T 10`,
   CHEAT_TAC);;
+(* nextString_init_val, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "nextString_init_val" `:semanticPrimitives_v`;;
+
+(* nextString_loc, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "nextString_loc" `:semanticPrimitives_v`;;
+
 (* HOL4 repl_moduleProgScript.sml:150: HOL4 computes this statement *)
 (* [allow_rebind] *)
 let nextString_def = prove
  (`STRING_TYPE (implode []) nextString_init_val /\ nextString_loc =
   semanticPrimitives_Loc T 11`,
   CHEAT_TAC);;
+(* errorMessage_init_val, which the next block uses, is made by ML code of
+   the source; no theorem of HOL4 is its definition *)
+cake_declare "errorMessage_init_val" `:semanticPrimitives_v`;;
+
+(* errorMessage_loc, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "errorMessage_loc" `:semanticPrimitives_v`;;
+
 (* HOL4 repl_moduleProgScript.sml:151: HOL4 computes this statement *)
 (* [allow_rebind] *)
 let errorMessage_def = prove
@@ -644,17 +684,12 @@ let repl_prog_def,repl_prog_ind = define_guess
 
 (* repl_moduleProg_env_24, which the next block uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let repl_moduleProg_env_24_def = new_specification
-  ["repl_moduleProg_env_24"] (prove
- (`?(repl_moduleProg_env_24':semanticPrimitives_v sem_env). T`,
-  CHEAT_TAC));;
+cake_declare "repl_moduleProg_env_24" `:semanticPrimitives_v sem_env`;;
 
 (* repl_moduleProg_st_7, which the next block uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let repl_moduleProg_st_7_def = new_specification
-  ["repl_moduleProg_st_7"] (prove
- (`?(repl_moduleProg_st_7':'a ffi_state->'a semanticPrimitives_state). T`,
-  CHEAT_TAC));;
+cake_declare "repl_moduleProg_st_7"
+  `:'a ffi_state->'a semanticPrimitives_state`;;
 
 (* HOL4 repl_moduleProgScript.sml:202-204: HOL4 computes this statement *)
 (* HOL4 repl_moduleProgScript.sml:202-204: a theorem whose statement the
@@ -669,9 +704,7 @@ let foldl_char_cons = prove
 
 (* Repl_charsFrom_v, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let Repl_charsFrom_v_def = new_specification ["Repl_charsFrom_v"] (prove
- (`?(Repl_charsFrom_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "Repl_charsFrom_v" `:semanticPrimitives_v`;;
 
 let charsFrom_spec = prove
  (`file_content fs fname = SOME content /\ CARD (set_of_list (MAP FST

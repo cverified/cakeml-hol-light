@@ -189,9 +189,7 @@ let fromchars_side_thm = prove
 
 (* int_gcd_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let int_gcd_v_def = new_specification ["int_gcd_v"] (prove
- (`?(int_gcd_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "int_gcd_v" `:semanticPrimitives_v`;;
 
 let gcd_v_thm = prove
  (`(Arrow NUM (Arrow NUM NUM)) (\x y. gcd(x,y)) int_gcd_v`,
@@ -205,9 +203,7 @@ let gcd_v_thm = prove
 
 (* int_cmp_v, which the next block uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let int_cmp_v_def = new_specification ["int_cmp_v"] (prove
- (`?(int_cmp_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "int_cmp_v" `:semanticPrimitives_v`;;
 
 (* HOL4 IntProgScript.sml:185-198: this statement as HOL4 prints it *)
 let num_cmp_v_thm = prove
@@ -237,33 +233,23 @@ let maxsmall_dec_refs_def = new_definition
 
 (* exp_for_dec_enc_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let exp_for_dec_enc_v_def = new_specification ["exp_for_dec_enc_v"] (prove
- (`?(exp_for_dec_enc_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "exp_for_dec_enc_v" `:semanticPrimitives_v`;;
 
 (* tochar_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let tochar_v_def = new_specification ["tochar_v"] (prove
- (`?(tochar_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "tochar_v" `:semanticPrimitives_v`;;
 
 (* num_to_chars_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let num_to_chars_v_def = new_specification ["num_to_chars_v"] (prove
- (`?(num_to_chars_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "num_to_chars_v" `:semanticPrimitives_v`;;
 
 (* int_to_string_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let int_to_string_v_def = new_specification ["int_to_string_v"] (prove
- (`?(int_to_string_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "int_to_string_v" `:semanticPrimitives_v`;;
 
 (* tostring_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let tostring_v_def = new_specification ["IntProg_tostring_v"] (prove
- (`?(tostring_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "IntProg_tostring_v" `:semanticPrimitives_v`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -1934,8 +1934,8 @@ let force_out_of_memory_error_def = new_definition
 let eval_force_out_of_memory_error = prove
  (`ml_translator_Eval env x (a i) ==>
    ml_translator_Eval env (ast_Let (SOME (implode "a")) x
-            (ast_Let (SOME (implode "n")) (ast_Lit (ast_IntLit (&((&2:int)
-              EXP 64))))
+            (ast_Let (SOME (implode "n")) (ast_Lit (ast_IntLit (&(2 EXP
+              64))))
             (ast_Let NONE (ast_App ast_Aalloc [ast_Var (Short (implode
               "n")); ast_Var (Short (implode "n"))])
               (ast_Var (Short (implode "a")))))) (a

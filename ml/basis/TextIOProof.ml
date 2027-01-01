@@ -156,15 +156,15 @@ let FILENAME_STRING_UNICITY_L = prove
 (* [xlet_auto_match] *)
 let STRING_FILENAME_UNICITY_R = prove
  (`!f fv'' fv'. STRING_TYPE f fv'' ==>
-     (FILENAME f fv' <=> fv' = fv'' /\ ~(MEM (CHR 94) (explode f))
+     (FILENAME f fv' <=> fv' = fv'' /\ ~(MEM (CHR 0) (explode f))
        /\ strlen f < 256 * 256)`,
   CHEAT_TAC);;
 
 (* [xlet_auto_match] *)
 let STRING_FILENAME_UNICITY_L = prove
  (`!f f' fv'. STRING_TYPE f fv' ==>
-     (FILENAME f' fv' <=> f' = f /\ ~(MEM (CHR 94) (explode f)) /\ strlen
-       f < 256 * 256)`,
+     (FILENAME f' fv' <=> f' = f /\ ~(MEM (CHR 0) (explode f)) /\ strlen f
+       < 256 * 256)`,
   CHEAT_TAC);;
 
 (* exception refinement invariant lemmas *)
@@ -1592,12 +1592,12 @@ let take_drop_eq_hd_cons = prove
 
 (* HOL4 TextIOProofScript.sml:3513-3519: this statement as HOL4 prints it *)
 let chr_neq_ord_o_w8_neq = prove
- (`~((a:char) = (b:char)) ==> ~((o) n2w ORD a = (o) n2w ORD b)`,
+ (`~((a:char) = (b:char)) ==> ~((n2w o ORD) a = (n2w o ORD) b)`,
   CHEAT_TAC);;
 
 (* HOL4 TextIOProofScript.sml:3521-3527: this statement as HOL4 prints it *)
 let chr_eq_ord_o_w8_eq = prove
- (`(a:char) = (b:char) ==> (o) n2w ORD a = (o) n2w ORD b`,
+ (`(a:char) = (b:char) ==> (n2w o ORD) a = (n2w o ORD) b`,
   CHEAT_TAC);;
 
 let takeUntilIncl_length_gt_0 = prove
@@ -1662,32 +1662,32 @@ let exists_eq_o_map = prove
 
 (* HOL4 TextIOProofScript.sml:3718-3738: this statement as HOL4 prints it *)
 let exists_eq_o_map2 = prove
- (`!(P:'a) (l:char list). EX ((=) ((o) n2w ORD (x:char))) (MAP (n2w o ORD) l)
+ (`!(P:'a) (l:char list). EX ((=) ((n2w o ORD) (x:char))) (MAP (n2w o ORD) l)
   <=> EX ((=) x) l`,
   CHEAT_TAC);;
 
 (* HOL4 TextIOProofScript.sml:3740-3755: this statement as HOL4 prints it *)
 let map_w82c_takeUntilIncl_eq_takeUntilIncl_map_c2w8 = prove
  (`!(P:'a) (l:(8 word) list). takeUntilIncl ((=) (c:char)) (MAP (CHR o w2n)
-  l) = MAP (CHR o w2n) (takeUntilIncl ((=) ((o) n2w ORD c)) l)`,
+  l) = MAP (CHR o w2n) (takeUntilIncl ((=) ((n2w o ORD) c)) l)`,
   CHEAT_TAC);;
 
 (* HOL4 TextIOProofScript.sml:3757-3773: this statement as HOL4 prints it *)
 let map_w82c_takeUntilIncl_eq_takeUntilIncl_map_c2w8_2 = prove
  (`!(P:'a) (l:char list). takeUntilIncl ((=) (c:char)) l = MAP (CHR o w2n)
-  (takeUntilIncl ((=) ((o) n2w ORD c)) (MAP (n2w o ORD) l))`,
+  (takeUntilIncl ((=) ((n2w o ORD) c)) (MAP (n2w o ORD) l))`,
   CHEAT_TAC);;
 
 (* HOL4 TextIOProofScript.sml:3775-3790: this statement as HOL4 prints it *)
 let map_w82c_dropUntilIncl_eq_dropUntilIncl_map_c2w8 = prove
  (`!(P:'a) (l:(8 word) list). dropUntilIncl ((=) (c:char)) (MAP (CHR o w2n)
-  l) = MAP (CHR o w2n) (dropUntilIncl ((=) ((o) n2w ORD c)) l)`,
+  l) = MAP (CHR o w2n) (dropUntilIncl ((=) ((n2w o ORD) c)) l)`,
   CHEAT_TAC);;
 
 (* HOL4 TextIOProofScript.sml:3792-3809: this statement as HOL4 prints it *)
 let map_w82c_dropUntilIncl_eq_dropUntilIncl_map_c2w8_2 = prove
  (`!(P:'a) (l:char list). dropUntilIncl ((=) (c:char)) l = MAP (CHR o w2n)
-  (dropUntilIncl ((=) ((o) n2w ORD c)) (MAP (n2w o ORD) l))`,
+  (dropUntilIncl ((=) ((n2w o ORD) c)) (MAP (n2w o ORD) l))`,
   CHEAT_TAC);;
 
 let takeUntilIncl_exists = prove

@@ -291,9 +291,7 @@ let raw_stdin_refs_def = new_definition
 
 (* TextIOProg_st_9, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIOProg_st_9_def = new_specification ["TextIOProg_st_9"] (prove
- (`?(TextIOProg_st_9':'a ffi_state->'a semanticPrimitives_state). T`,
-  CHEAT_TAC));;
+cake_declare "TextIOProg_st_9" `:'a ffi_state->'a semanticPrimitives_state`;;
 
 (* iobuff_loc, which another file uses, is made by ML code of the source;
    this is its definition *)
@@ -328,358 +326,223 @@ let OUTSTREAM_TYPE_def = new_specification ["OUTSTREAM_TYPE"] (prove
 
 (* raw_stdin_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let raw_stdin_v_def = new_specification ["raw_stdin_v"] (prove
- (`?(raw_stdin_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "raw_stdin_v" `:semanticPrimitives_v`;;
 
 (* stdout_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let stdout_v_def = new_specification ["stdout_v"] (prove
- (`?(stdout_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "stdout_v" `:semanticPrimitives_v`;;
 
 (* stderr_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let stderr_v_def = new_specification ["stderr_v"] (prove
- (`?(stderr_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "stderr_v" `:semanticPrimitives_v`;;
 
 (* TextIO_raw_openIn_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_raw_openIn_v_def = new_specification ["TextIO_raw_openIn_v"] (prove
- (`?(TextIO_raw_openIn_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_raw_openIn_v" `:semanticPrimitives_v`;;
 
 (* TextIO_raw_closeIn_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_raw_closeIn_v_def = new_specification
-  ["TextIO_raw_closeIn_v"] (prove
- (`?(TextIO_raw_closeIn_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_raw_closeIn_v" `:semanticPrimitives_v`;;
 
 (* TextIO_closeOut_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_closeOut_v_def = new_specification ["TextIO_closeOut_v"] (prove
- (`?(TextIO_closeOut_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_closeOut_v" `:semanticPrimitives_v`;;
 
 (* TextIO_writei_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_writei_v_def = new_specification ["TextIO_writei_v"] (prove
- (`?(TextIO_writei_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_writei_v" `:semanticPrimitives_v`;;
 
 (* TextIO_write_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_write_v_def = new_specification ["TextIO_write_v"] (prove
- (`?(TextIO_write_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_write_v" `:semanticPrimitives_v`;;
 
 (* TextIO_output1_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_output1_v_def = new_specification ["TextIO_output1_v"] (prove
- (`?(TextIO_output1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_output1_v" `:semanticPrimitives_v`;;
 
 (* TextIO_output_aux_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_output_aux_v_def = new_specification ["TextIO_output_aux_v"] (prove
- (`?(TextIO_output_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_output_aux_v" `:semanticPrimitives_v`;;
 
 (* TextIO_output_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_output_v_def = new_specification ["TextIO_output_v"] (prove
- (`?(TextIO_output_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_output_v" `:semanticPrimitives_v`;;
 
 (* TextIO_print_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_print_v_def = new_specification ["TextIO_print_v"] (prove
- (`?(TextIO_print_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_print_v" `:semanticPrimitives_v`;;
 
 (* TextIO_print_err_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_print_err_v_def = new_specification ["TextIO_print_err_v"] (prove
- (`?(TextIO_print_err_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_print_err_v" `:semanticPrimitives_v`;;
 
 (* TextIO_read_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let TextIO_read_v_def = new_specification ["TextIO_read_v"] (prove
- (`?(TextIO_read_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_read_v" `:semanticPrimitives_v`;;
 
 (* TextIO_read_into_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_read_into_v_def = new_specification ["TextIO_read_into_v"] (prove
- (`?(TextIO_read_into_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_read_into_v" `:semanticPrimitives_v`;;
 
 (* TextIO_raw_input_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_raw_input_v_def = new_specification ["TextIO_raw_input_v"] (prove
- (`?(TextIO_raw_input_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_raw_input_v" `:semanticPrimitives_v`;;
 
 (* TextIO_openStdInSetBufferSize_v, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let TextIO_openStdInSetBufferSize_v_def = new_specification
-  ["TextIO_openStdInSetBufferSize_v"] (prove
- (`?(TextIO_openStdInSetBufferSize_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_openStdInSetBufferSize_v" `:semanticPrimitives_v`;;
 
 (* TextIO_openStdIn_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_openStdIn_v_def = new_specification ["TextIO_openStdIn_v"] (prove
- (`?(TextIO_openStdIn_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_openStdIn_v" `:semanticPrimitives_v`;;
 
 (* TextIO_openInSetBufferSize_v, which another file uses, is made by ML code
    of the source; its value is a program that the port leaves out *)
-let TextIO_openInSetBufferSize_v_def = new_specification
-  ["TextIO_openInSetBufferSize_v"] (prove
- (`?(TextIO_openInSetBufferSize_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_openInSetBufferSize_v" `:semanticPrimitives_v`;;
 
 (* TextIO_openIn_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_openIn_v_def = new_specification ["TextIO_openIn_v"] (prove
- (`?(TextIO_openIn_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_openIn_v" `:semanticPrimitives_v`;;
 
 (* TextIO_closeIn_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_closeIn_v_def = new_specification ["TextIO_closeIn_v"] (prove
- (`?(TextIO_closeIn_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_closeIn_v" `:semanticPrimitives_v`;;
 
 (* TextIO_refillBuffer_with_read_v, which another file uses, is made by ML
    code of the source; its value is a program that the port leaves out *)
-let TextIO_refillBuffer_with_read_v_def = new_specification
-  ["TextIO_refillBuffer_with_read_v"] (prove
- (`?(TextIO_refillBuffer_with_read_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_refillBuffer_with_read_v" `:semanticPrimitives_v`;;
 
 (* TextIO_input1_aux_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_input1_aux_v_def = new_specification ["TextIO_input1_aux_v"] (prove
- (`?(TextIO_input1_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_input1_aux_v" `:semanticPrimitives_v`;;
 
 (* TextIO_peekChar_aux_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_peekChar_aux_v_def = new_specification
-  ["TextIO_peekChar_aux_v"] (prove
- (`?(TextIO_peekChar_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_peekChar_aux_v" `:semanticPrimitives_v`;;
 
 (* TextIO_input1_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_input1_v_def = new_specification ["TextIO_input1_v"] (prove
- (`?(TextIO_input1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_input1_v" `:semanticPrimitives_v`;;
 
 (* TextIO_peekChar_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_peekChar_v_def = new_specification ["TextIO_peekChar_v"] (prove
- (`?(TextIO_peekChar_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_peekChar_v" `:semanticPrimitives_v`;;
 
 (* TextIO_input_aux_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_input_aux_v_def = new_specification ["TextIO_input_aux_v"] (prove
- (`?(TextIO_input_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_input_aux_v" `:semanticPrimitives_v`;;
 
 (* TextIO_input_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_input_v_def = new_specification ["TextIO_input_v"] (prove
- (`?(TextIO_input_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_input_v" `:semanticPrimitives_v`;;
 
 (* TextIO_print_list_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_print_list_v_def = new_specification ["TextIO_print_list_v"] (prove
- (`?(TextIO_print_list_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_print_list_v" `:semanticPrimitives_v`;;
 
 (* TextIO_find_surplus_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_find_surplus_v_def = new_specification
-  ["TextIO_find_surplus_v"] (prove
- (`?(TextIO_find_surplus_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_find_surplus_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputUntil_1_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_inputUntil_1_v_def = new_specification
-  ["TextIO_inputUntil_1_v"] (prove
- (`?(TextIO_inputUntil_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputUntil_1_v" `:semanticPrimitives_v`;;
 
 (* TextIO_refillBuffer_with_read_guard_v, which another file uses, is made
    by ML code of the source; its value is a program that the port leaves out *)
-let TextIO_refillBuffer_with_read_guard_v_def = new_specification
-  ["TextIO_refillBuffer_with_read_guard_v"] (prove
- (`?(TextIO_refillBuffer_with_read_guard_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_refillBuffer_with_read_guard_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputUntil_2_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_inputUntil_2_v_def = new_specification
-  ["TextIO_inputUntil_2_v"] (prove
- (`?(TextIO_inputUntil_2_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputUntil_2_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputLineWith_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let TextIO_inputLineWith_v_def = new_specification
-  ["TextIO_inputLineWith_v"] (prove
- (`?(TextIO_inputLineWith_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputLineWith_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputLineTokens_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let TextIO_inputLineTokens_v_def = new_specification
-  ["TextIO_inputLineTokens_v"] (prove
- (`?(TextIO_inputLineTokens_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputLineTokens_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputAllTokens_aux_v, which another file uses, is made by ML code
    of the source; its value is a program that the port leaves out *)
-let TextIO_inputAllTokens_aux_v_def = new_specification
-  ["TextIO_inputAllTokens_aux_v"] (prove
- (`?(TextIO_inputAllTokens_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputAllTokens_aux_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputAllTokens_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let TextIO_inputAllTokens_v_def = new_specification
-  ["TextIO_inputAllTokens_v"] (prove
- (`?(TextIO_inputAllTokens_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputAllTokens_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputAllTokensFile_v, which another file uses, is made by ML code
    of the source; its value is a program that the port leaves out *)
-let TextIO_inputAllTokensFile_v_def = new_specification
-  ["TextIO_inputAllTokensFile_v"] (prove
- (`?(TextIO_inputAllTokensFile_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputAllTokensFile_v" `:semanticPrimitives_v`;;
 
 (* TextIO_open_option_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_open_option_v_def = new_specification
-  ["TextIO_open_option_v"] (prove
- (`?(TextIO_open_option_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_open_option_v" `:semanticPrimitives_v`;;
 
 (* TextIO_consume_rest_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_consume_rest_v_def = new_specification
-  ["TextIO_consume_rest_v"] (prove
- (`?(TextIO_consume_rest_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_consume_rest_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputAllTokensFrom_v, which another file uses, is made by ML code
    of the source; its value is a program that the port leaves out *)
-let TextIO_inputAllTokensFrom_v_def = new_specification
-  ["TextIO_inputAllTokensFrom_v"] (prove
- (`?(TextIO_inputAllTokensFrom_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputAllTokensFrom_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputLine_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_inputLine_v_def = new_specification ["TextIO_inputLine_v"] (prove
- (`?(TextIO_inputLine_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputLine_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputLines_aux_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let TextIO_inputLines_aux_v_def = new_specification
-  ["TextIO_inputLines_aux_v"] (prove
- (`?(TextIO_inputLines_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputLines_aux_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputLines_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_inputLines_v_def = new_specification ["TextIO_inputLines_v"] (prove
- (`?(TextIO_inputLines_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputLines_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputLinesFile_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let TextIO_inputLinesFile_v_def = new_specification
-  ["TextIO_inputLinesFile_v"] (prove
- (`?(TextIO_inputLinesFile_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputLinesFile_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputLinesStdIn_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let TextIO_inputLinesStdIn_v_def = new_specification
-  ["TextIO_inputLinesStdIn_v"] (prove
- (`?(TextIO_inputLinesStdIn_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputLinesStdIn_v" `:semanticPrimitives_v`;;
 
 (* TextIO_extend_array_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_extend_array_v_def = new_specification
-  ["TextIO_extend_array_v"] (prove
- (`?(TextIO_extend_array_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_extend_array_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputBuff_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_inputBuff_v_def = new_specification ["TextIO_inputBuff_v"] (prove
- (`?(TextIO_inputBuff_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputBuff_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputAll_aux_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_inputAll_aux_v_def = new_specification
-  ["TextIO_inputAll_aux_v"] (prove
- (`?(TextIO_inputAll_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputAll_aux_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputAll_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_inputAll_v_def = new_specification ["TextIO_inputAll_v"] (prove
- (`?(TextIO_inputAll_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputAll_v" `:semanticPrimitives_v`;;
 
 (* TextIO_inputAllFrom_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_inputAllFrom_v_def = new_specification
-  ["TextIO_inputAllFrom_v"] (prove
- (`?(TextIO_inputAllFrom_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_inputAllFrom_v" `:semanticPrimitives_v`;;
 
 (* TextIO_fold_chars_loop_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let TextIO_fold_chars_loop_v_def = new_specification
-  ["TextIO_fold_chars_loop_v"] (prove
- (`?(TextIO_fold_chars_loop_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_fold_chars_loop_v" `:semanticPrimitives_v`;;
 
 (* TextIO_fold_lines_loop_v, which another file uses, is made by ML code of
    the source; its value is a program that the port leaves out *)
-let TextIO_fold_lines_loop_v_def = new_specification
-  ["TextIO_fold_lines_loop_v"] (prove
- (`?(TextIO_fold_lines_loop_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_fold_lines_loop_v" `:semanticPrimitives_v`;;
 
 (* TextIO_foldChars_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_foldChars_v_def = new_specification ["TextIO_foldChars_v"] (prove
- (`?(TextIO_foldChars_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_foldChars_v" `:semanticPrimitives_v`;;
 
 (* TextIO_foldLines_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let TextIO_foldLines_v_def = new_specification ["TextIO_foldLines_v"] (prove
- (`?(TextIO_foldLines_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "TextIO_foldLines_v" `:semanticPrimitives_v`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

@@ -45,9 +45,17 @@ let strsub_pre = prove
 
 (* HOL4 basis_cvScript.sml:36-37: ML code, not ported *)
 
+(* mlint_toChar_pre, which the next block uses, is made by ML code of the
+   source; no theorem of HOL4 is its definition *)
+cake_declare "mlint_toChar_pre" `:num->bool`;;
+
 let IMP_toChar_pre = prove
  (`n < 16 ==> mlint_toChar_pre n`,
   CHEAT_TAC);;
+
+(* mlint_num_to_chars_pre, which the next block uses, is made by ML code of
+   the source; no theorem of HOL4 is its definition *)
+cake_declare "mlint_num_to_chars_pre" `:num->num->num->char list->bool`;;
 
 (* [cv_pre,local] *)
 let num_to_chars_pre = prove

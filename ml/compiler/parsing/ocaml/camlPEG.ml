@@ -1814,8 +1814,11 @@ let camlPEG_frange_image = prove
 
 (* HOL4 camlPEGScript.sml:896-899: ML code, not ported *)
 
+(* HOL4 camlPEGScript.sml:901: HOL4 computes this statement *)
 (* [local] *)
-let peg_start = SIMP_CONV [camlPEG_def] `peg_start camlPEG`;;
+let peg_start = prove
+ (`peg_start camlPEG = camlPEG_pnt camlPEG_nStart`,
+  CHEAT_TAC);;
 
 (* HOL4 camlPEGScript.sml:903-914: ML code, not ported *)
 

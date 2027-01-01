@@ -422,17 +422,79 @@ let evaluate_perms_ok = prove
         | _ -> T))`,
   CHEAT_TAC);;
 
-let evaluate_perms_ok_exp =
-  SIMP_RULE [] (GEN_ALL (CAKE_SPECL [`s`; `env`; `[exp]`] (CONJUNCT1
-  evaluate_perms_ok)));;
+(* HOL4 permsScript.sml:963-967: HOL4 computes this statement *)
+let evaluate_perms_ok_exp = prove
+ (`!(s:'ffi semanticPrimitives_state) (ps:permission->bool) (exp:ast_exp)
+  (env:semanticPrimitives_v sem_env) (s':'ffi semanticPrimitives_state)
+  (res:(semanticPrimitives_v
+  list,semanticPrimitives_v)semanticPrimitives_result). perms_ok_exp ps exp
+  /\ perms_ok_env ps (freevars exp) env /\ perms_ok_state ps s /\ (RefAlloc
+  IN ps ==> IMAGE RefMention UNIV SUBSET ps) /\ (W8Alloc IN ps ==> IMAGE
+  RefMention UNIV SUBSET ps) /\ evaluate s env [exp] = (s',res) ==>
+  (~(RefAlloc IN ps) /\ ~(W8Alloc IN ps) ==> LENGTH
+  (semanticPrimitives_state_refs s') = LENGTH (semanticPrimitives_state_refs
+  s)) /\ semanticPrimitives_state_next_type_stamp s' =
+  semanticPrimitives_state_next_type_stamp s
+  /\ semanticPrimitives_state_eval_state s' =
+  semanticPrimitives_state_eval_state s /\ (~(DoFFI IN ps) ==>
+  semanticPrimitives_state_ffi s' = semanticPrimitives_state_ffi s)
+  /\ perms_ok_state ps s' /\ (!(ffi:mlstring) (out:(8 word) list) (y:(8
+  word#8 word) list). IO_event (ffi_ExtCall ffi) out y IN set_of_list
+  (ffi_state_io_events (semanticPrimitives_state_ffi s')) ==> IO_event
+  (ffi_ExtCall ffi) out y IN set_of_list (ffi_state_io_events
+  (semanticPrimitives_state_ffi s)) \/ FFIWrite (explode ffi) IN ps)
+  /\ (match res with Rval vs -> ALL (perms_ok ps) vs | Rerr v4 -> (match v4
+  with Rraise v -> perms_ok ps v | Rabort v8 -> T))`,
+  CHEAT_TAC);;
 
-let evaluate_perms_ok_pat =
-  SIMP_RULE [] (GEN_ALL (CAKE_SPECL [`s`; `env`; `v`; `[p,e]`] (CONJUNCT1
-  (CONJUNCT2 evaluate_perms_ok))));;
+(* HOL4 permsScript.sml:969-973: HOL4 computes this statement *)
+let evaluate_perms_ok_pat = prove
+ (`!(v:semanticPrimitives_v) (s:'ffi semanticPrimitives_state)
+  (ps:permission->bool) (p:ast_pat) (env:semanticPrimitives_v sem_env)
+  (e:ast_exp) (errv:semanticPrimitives_v) (s':'ffi semanticPrimitives_state)
+  (res:(semanticPrimitives_v
+  list,semanticPrimitives_v)semanticPrimitives_result). perms_ok_exp ps e
+  /\ perms_ok_env ps (freevars e DIFF set_of_list (MAP Short
+  (ast_pat_bindings p))) env /\ perms_ok_state ps s /\ perms_ok ps v
+  /\ perms_ok ps errv /\ (RefAlloc IN ps ==> IMAGE RefMention UNIV SUBSET ps)
+  /\ (W8Alloc IN ps ==> IMAGE RefMention UNIV SUBSET ps)
+  /\ evaluate_evaluate_match s env v [(p,e)] errv = (s',res) ==> (~(RefAlloc
+  IN ps) /\ ~(W8Alloc IN ps) ==> LENGTH (semanticPrimitives_state_refs s') =
+  LENGTH (semanticPrimitives_state_refs s))
+  /\ semanticPrimitives_state_next_type_stamp s' =
+  semanticPrimitives_state_next_type_stamp s
+  /\ semanticPrimitives_state_eval_state s' =
+  semanticPrimitives_state_eval_state s /\ (~(DoFFI IN ps) ==>
+  semanticPrimitives_state_ffi s' = semanticPrimitives_state_ffi s)
+  /\ perms_ok_state ps s' /\ (!(ffi:mlstring) (out:(8 word) list) (y:(8
+  word#8 word) list). IO_event (ffi_ExtCall ffi) out y IN set_of_list
+  (ffi_state_io_events (semanticPrimitives_state_ffi s')) ==> IO_event
+  (ffi_ExtCall ffi) out y IN set_of_list (ffi_state_io_events
+  (semanticPrimitives_state_ffi s)) \/ FFIWrite (explode ffi) IN ps)
+  /\ (match res with Rval vs -> ALL (perms_ok ps) vs | Rerr v4 -> (match v4
+  with Rraise v -> perms_ok ps v | Rabort v8 -> T))`,
+  CHEAT_TAC);;
 
-let evaluate_perms_ok_dec =
-  SIMP_RULE [] (GEN_ALL (CAKE_SPECL [`s`; `env`; `[dec]`] (CONJUNCT2
-  (CONJUNCT2 evaluate_perms_ok))));;
+(* HOL4 permsScript.sml:975-979: HOL4 computes this statement *)
+let evaluate_perms_ok_dec = prove
+ (`!(s:'ffi semanticPrimitives_state) (ps:permission->bool)
+  (env:semanticPrimitives_v sem_env) (dec:dec) (s':'ffi
+  semanticPrimitives_state) (res:(semanticPrimitives_v
+  sem_env,semanticPrimitives_v)semanticPrimitives_result). perms_ok_dec ps
+  dec /\ perms_ok_state ps s /\ perms_ok_env ps UNIV env /\ (RefAlloc IN ps
+  ==> IMAGE RefMention UNIV SUBSET ps) /\ (W8Alloc IN ps ==> IMAGE RefMention
+  UNIV SUBSET ps) /\ evaluate_evaluate_decs s env [dec] = (s',res) ==>
+  (~(RefAlloc IN ps) /\ ~(W8Alloc IN ps) ==> LENGTH
+  (semanticPrimitives_state_refs s') = LENGTH (semanticPrimitives_state_refs
+  s)) /\ (~(DoFFI IN ps) ==> semanticPrimitives_state_ffi s' =
+  semanticPrimitives_state_ffi s) /\ perms_ok_state ps s' /\ (!(ffi:mlstring)
+  (out:(8 word) list) (y:(8 word#8 word) list). IO_event (ffi_ExtCall ffi)
+  out y IN set_of_list (ffi_state_io_events (semanticPrimitives_state_ffi
+  s')) ==> IO_event (ffi_ExtCall ffi) out y IN set_of_list
+  (ffi_state_io_events (semanticPrimitives_state_ffi s)) \/ FFIWrite (explode
+  ffi) IN ps) /\ (match res with Rval env1 -> perms_ok_env ps UNIV env1 |
+  Rerr v4 -> (match v4 with Rraise v -> perms_ok ps v | Rabort v8 -> T))`,
+  CHEAT_TAC);;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

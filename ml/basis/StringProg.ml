@@ -219,33 +219,23 @@ let StringProg_collate_aux_side_thm = prove
 
 (* strcat_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let strcat_v_def = new_specification ["strcat_v"] (prove
- (`?(strcat_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "strcat_v" `:semanticPrimitives_v`;;
 
 (* compare_1_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let compare_1_v_def = new_specification ["compare_1_v"] (prove
- (`?(compare_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "compare_1_v" `:semanticPrimitives_v`;;
 
 (* char_escape_seq_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let char_escape_seq_v_def = new_specification ["char_escape_seq_v"] (prove
- (`?(char_escape_seq_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "char_escape_seq_v" `:semanticPrimitives_v`;;
 
 (* char_escaped_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let char_escaped_v_def = new_specification ["char_escaped_v"] (prove
- (`?(char_escaped_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "char_escaped_v" `:semanticPrimitives_v`;;
 
 (* escape_str_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let escape_str_v_def = new_specification ["escape_str_v"] (prove
- (`?(escape_str_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "escape_str_v" `:semanticPrimitives_v`;;
 
 (* and the interface *)
 let _ = unhide_overloads ();;

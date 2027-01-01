@@ -49,9 +49,7 @@ let _ = do_list hide_constant ["fv"];;
 (* HOL4 ListProgScript.sml:45: ML code, not ported *)
 (* list_append_v, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let list_append_v_def = new_specification ["list_append_v"] (prove
- (`?(list_append_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "list_append_v" `:semanticPrimitives_v`;;
 
 (* HOL4 ListProgScript.sml:46-47: HOL4 computes this statement *)
 (* [allow_rebind] *)
@@ -151,9 +149,7 @@ cake_declare "List_tabulate_v" `:semanticPrimitives_v`;;
 
 (* tabulate_aux_v, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let tabulate_aux_v_def = new_specification ["tabulate_aux_v"] (prove
- (`?(tabulate_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "tabulate_aux_v" `:semanticPrimitives_v`;;
 
 let tabulate_aux_inv_spec = prove
  (`!f fv' A heap_inv n m nv mv acc accv ls.
@@ -164,7 +160,7 @@ let tabulate_aux_inv_spec = prove
                heap_inv))) ==>
      app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
-       (List_tabulate_v) [nv; mv; fv'; accv] heap_inv
+       (tabulate_aux_v) [nv; mv; fv'; accv] heap_inv
        (POSTv (\lv. cond (LIST_TYPE A ls lv) * heap_inv))`,
   CHEAT_TAC);;
 (* HOL4 ListProgScript.sml:218: ML code, not ported *)
@@ -174,9 +170,7 @@ let tabulate_aux_inv_spec = prove
 (* HOL4 ListProgScript.sml:223-225: ML code, not ported *)
 (* tabulate_1_v, which the next block uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let tabulate_1_v_def = new_specification ["tabulate_1_v"] (prove
- (`?(tabulate_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "tabulate_1_v" `:semanticPrimitives_v`;;
 
 let tabulate_inv_spec = prove
  (`!f fv' A heap_inv n nv ls.
@@ -185,7 +179,7 @@ let tabulate_inv_spec = prove
        (A (f i) v) * heap_inv))) ==>
      app (p:('ffi->(mlstring,ffi)fmap)#(mlstring list#(mlstring->word8
        list->word8 list->ffi->(ffi cfHeapsBase_ffi_result) option)) list)
-       (List_tabulate_v) [nv; fv'] heap_inv (POSTv (\lv. cond (LIST_TYPE A ls
+       (tabulate_1_v) [nv; fv'] heap_inv (POSTv (\lv. cond (LIST_TYPE A ls
        lv) * heap_inv))`,
   CHEAT_TAC);;
 (* HOL4 ListProgScript.sml:242: ML code, not ported *)
@@ -431,147 +425,99 @@ let FMAP_EQ_ALIST_ADEL = prove
 
 (* exists_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let exists_v_def = new_specification ["exists_v"] (prove
- (`?(exists_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "exists_v" `:semanticPrimitives_v`;;
 
 (* length_aux_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let length_aux_v_def = new_specification ["length_aux_v"] (prove
- (`?(length_aux_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "length_aux_v" `:semanticPrimitives_v`;;
 
 (* length_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let length_v_def = new_specification ["length_v"] (prove
- (`?(length_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "length_v" `:semanticPrimitives_v`;;
 
 (* map_1_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let map_1_v_def = new_specification ["ListProg_map_1_v"] (prove
- (`?(map_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "ListProg_map_1_v" `:semanticPrimitives_v`;;
 
 (* member_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let member_v_def = new_specification ["member_v"] (prove
- (`?(member_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "member_v" `:semanticPrimitives_v`;;
 
 (* filter_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let ListProg_filter_v_def = new_specification ["ListProg_filter_v"] (prove
- (`?(filter_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "ListProg_filter_v" `:semanticPrimitives_v`;;
 
 (* every_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let every_v_def = new_specification ["every_v"] (prove
- (`?(every_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "every_v" `:semanticPrimitives_v`;;
 
 (* sort2_tail_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let sort2_tail_v_def = new_specification ["sort2_tail_v"] (prove
- (`?(sort2_tail_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "sort2_tail_v" `:semanticPrimitives_v`;;
 
 (* sort3_tail_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let sort3_tail_v_def = new_specification ["sort3_tail_v"] (prove
- (`?(sort3_tail_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "sort3_tail_v" `:semanticPrimitives_v`;;
 
 (* div2_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let div2_v_def = new_specification ["div2_v"] (prove
- (`?(div2_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "div2_v" `:semanticPrimitives_v`;;
 
 (* rev_1_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let rev_1_v_def = new_specification ["rev_1_v"] (prove
- (`?(rev_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "rev_1_v" `:semanticPrimitives_v`;;
 
 (* drop_1_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let drop_1_v_def = new_specification ["drop_1_v"] (prove
- (`?(drop_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "drop_1_v" `:semanticPrimitives_v`;;
 
 (* merge_tail_v, which another file uses, is made by ML code of the source;
    its value is a program that the port leaves out *)
-let merge_tail_v_def = new_specification ["merge_tail_v"] (prove
- (`?(merge_tail_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "merge_tail_v" `:semanticPrimitives_v`;;
 
 (* mergesortn_tail_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let mergesortn_tail_v_def = new_specification ["mergesortn_tail_v"] (prove
- (`?(mergesortn_tail_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mergesortn_tail_v" `:semanticPrimitives_v`;;
 
 (* mergesort_tail_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let mergesort_tail_v_def = new_specification ["mergesort_tail_v"] (prove
- (`?(mergesort_tail_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "mergesort_tail_v" `:semanticPrimitives_v`;;
 
 (* sort_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let sort_v_def = new_specification ["sort_v"] (prove
- (`?(sort_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "sort_v" `:semanticPrimitives_v`;;
 
 (* null_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let null_v_def = new_specification ["null_v"] (prove
- (`?(null_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "null_v" `:semanticPrimitives_v`;;
 
 (* flat_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let flat_v_def = new_specification ["flat_v"] (prove
- (`?(flat_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "flat_v" `:semanticPrimitives_v`;;
 
 (* alookup_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let alookup_v_def = new_specification ["alookup_v"] (prove
- (`?(alookup_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "alookup_v" `:semanticPrimitives_v`;;
 
 (* zip_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let zip_v_def = new_specification ["zip_v"] (prove
- (`?(zip_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "zip_v" `:semanticPrimitives_v`;;
 
 (* rev_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let rev_v_def = new_specification ["rev_v"] (prove
- (`?(rev_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "rev_v" `:semanticPrimitives_v`;;
 
 (* reverse_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let reverse_v_def = new_specification ["reverse_v"] (prove
- (`?(reverse_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "reverse_v" `:semanticPrimitives_v`;;
 
 (* hd_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let hd_v_def = new_specification ["hd_v"] (prove
- (`?(hd_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "hd_v" `:semanticPrimitives_v`;;
 
 (* all_distinct_v, which another file uses, is made by ML code of the
    source; its value is a program that the port leaves out *)
-let all_distinct_v_def = new_specification ["all_distinct_v"] (prove
- (`?(all_distinct_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "all_distinct_v" `:semanticPrimitives_v`;;
 
 (* and the names it reads as variables are constants again *)
 let _ = do_list unhide_constant

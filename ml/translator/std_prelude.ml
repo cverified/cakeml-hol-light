@@ -155,39 +155,27 @@ let APP_LIST_TYPE_def = new_specification ["APP_LIST_TYPE"] (prove
 
 (* fst_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let fst_v_def = new_specification ["fst_v"] (prove
- (`?(fst_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "fst_v" `:semanticPrimitives_v`;;
 
 (* snd_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let snd_v_def = new_specification ["snd_v"] (prove
- (`?(snd_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "snd_v" `:semanticPrimitives_v`;;
 
 (* o_1_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let o_1_v_def = new_specification ["o_1_v"] (prove
- (`?(o_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "o_1_v" `:semanticPrimitives_v`;;
 
 (* exp_1_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let exp_1_v_def = new_specification ["exp_1_v"] (prove
- (`?(exp_1_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "exp_1_v" `:semanticPrimitives_v`;;
 
 (* funpow_v, which another file uses, is made by ML code of the source; its
    value is a program that the port leaves out *)
-let funpow_v_def = new_specification ["funpow_v"] (prove
- (`?(funpow_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "funpow_v" `:semanticPrimitives_v`;;
 
 (* i_v, which another file uses, is made by ML code of the source; its value
    is a program that the port leaves out *)
-let i_v_def = new_specification ["i_v"] (prove
- (`?(i_v':semanticPrimitives_v). T`,
-  CHEAT_TAC));;
+cake_declare "i_v" `:semanticPrimitives_v`;;
 
 (* SUM_TYPE, which another file uses, is made by ML code of the source; this
    is what HOL4 knows of it *)
