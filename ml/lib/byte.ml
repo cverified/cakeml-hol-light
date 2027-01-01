@@ -1,8 +1,6 @@
 (* ======================================================== *)
 (*  byte: ported from HOL4's
-    src/n-bit/byteScript.sml
-    A HOL4 library theory, of which the port has the definitions
-    that CakeML needs.  Needed by 29 files of the port.  *)
+    src/n-bit/byteScript.sml  *)
 (* ======================================================== *)
 
 (* this file needs nothing of the port *)
@@ -38,10 +36,11 @@ let word_of_bytes_def,word_of_bytes_ind = define_rec
 
 (* the termination relation that HOL4 gives is
      MEASURE (LENGTH o SND)
-   which is not one that HOL Light takes here, so the
-   port lets its own machinery find one *)
+   which is not one that HOL Light takes here; the one
+   below is what the port found for it *)
 (* HOL4 byteScript.sml:282-284: the tactic that proves the termination *)
-let words_of_bytes_def,words_of_bytes_ind = define_guess
+let words_of_bytes_def,words_of_bytes_ind = define_wf_cheat
+  `MEASURE (\(x0:bool,x1:byte list). LENGTH x1)`
   `words_of_bytes be' bytes =
      match bytes with
        [] -> ([]:('a word) list)

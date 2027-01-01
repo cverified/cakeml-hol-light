@@ -13,8 +13,8 @@ let arm_GoodMode_def = new_definition
 
 let arm_R_mode_def = new_definition
   `arm_R_mode (m:(5)word) (n:(4)word) =
-     let fiq a b = if m = n2w 17 then a else b in
-     let bank f i s v a h u r =
+     let fiq = \a b. if m = n2w 17 then a else b in
+     let bank = \f i s v a h u r.
        if m = n2w 17 then f else if m = n2w 18 then i else
        if m = n2w 19 then s else if m = n2w 22 then v else
        if m = n2w 23 then a else if m = n2w 26 then h else

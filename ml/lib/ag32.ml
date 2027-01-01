@@ -82,6 +82,57 @@ let ag32_state_FIELDS = define_record "ag32_state"
    "data_out","(10)word";
    "io_events","((32)word->(8)word)list"];;
 
+(* the numbers of the constants of the two enumerated types, and the
+   parts of an encoded instruction (ag32Script.sml) *)
+
+let funcT2num_def = define_cases
+  `(funcT2num fAdd = 0) /\
+   (funcT2num fAddWithCarry = 1) /\
+   (funcT2num fSub = 2) /\
+   (funcT2num fCarry = 3) /\
+   (funcT2num fOverflow = 4) /\
+   (funcT2num fInc = 5) /\
+   (funcT2num fDec = 6) /\
+   (funcT2num fMul = 7) /\
+   (funcT2num fMulHU = 8) /\
+   (funcT2num fAnd = 9) /\
+   (funcT2num fOr = 10) /\
+   (funcT2num fXor = 11) /\
+   (funcT2num fEqual = 12) /\
+   (funcT2num fLess = 13) /\
+   (funcT2num fLower = 14) /\
+   (funcT2num fSnd = 15)`;;
+
+let num2funcT_def = new_definition
+  `num2funcT n = @x. funcT2num x = n`;;
+
+let shiftT2num_def = define_cases
+  `(shiftT2num shiftLL = 0) /\
+   (shiftT2num shiftLR = 1) /\
+   (shiftT2num shiftAR = 2) /\
+   (shiftT2num shiftRor = 3)`;;
+
+let num2shiftT_def = new_definition
+  `num2shiftT n = @x. shiftT2num x = n`;;
+
+let ri2bits_def = define_cases
+  `(ri2bits (ag32_Reg i) = ((n2w 0:(1)word) @@ i):(7)word) /\
+   (ri2bits (ag32_Imm v) = ((n2w 1:(1)word) @@ v):(7)word)`;;
+
+let ag32_enc_fields_def = new_definition
+  `ag32_enc_fields (n:num,w,a,b,opc:(6)word) =
+     (w2w (ri2bits w) << 25 || w2w (ri2bits a) << 17 ||
+      w2w (ri2bits b) << 10 || w2w (n2w n:(4)word) << 6 ||
+      w2w opc):(32)word`;;
+
+let ag32_enc__def = new_definition
+  `ag32__enc (func,w,a,b,opc) =
+     ag32_enc_fields (funcT2num func,w,a,b,opc)`;;
+
+let encShift_def = new_definition
+  `encShift (shift,w,a,b,opc) =
+     ag32_enc_fields (shiftT2num shift,w,a,b,opc)`;;
+
 (* the four functions of the model that the sources of the port
    name.  Their value is the ML that L3 generated, which the port
    does not have, so they are declared and not defined -- four

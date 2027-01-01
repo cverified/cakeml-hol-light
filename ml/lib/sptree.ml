@@ -1274,7 +1274,7 @@ let domain_eq = prove
   REWRITE_TAC[EXTENSION; lookup_NONE_domain] THEN MESON_TAC[]);;
 
 let wf_filter_v = prove
- (`!t:A spt f. sptree_wf t ==> sptree_wf (filter_v f t)`,
+ (`!t:A spt f. sptree_wf t ==> sptree_wf (sptree_filter_v f t)`,
   MATCH_MP_TAC spt_INDUCT THEN REPEAT STRIP_TAC THEN
   RULE_ASSUM_TAC(REWRITE_RULE[wf_def]) THEN
   REWRITE_TAC[filter_v_def] THEN REPEAT COND_CASES_TAC THEN

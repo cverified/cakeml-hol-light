@@ -49,7 +49,6 @@ holKernelProof	safe_mk_eq_not_clash	refs	hol_refs
 holKernelProof	type_of_not_clash	refs	hol_refs
 holKernelProof	type_of_state	s	hol_refs
 holKernelProof	vsubst_not_clash	refs	hol_refs
-lexer_fun	lem1	f	'b#'c->bool
 misc	EVERY_TOKENS	ls	(char)list
 misc	FIELDS_NEQ_NIL	ls	(char)list
 misc	FIELDS_full	l2	((char)list)list

@@ -1078,7 +1078,10 @@ let define_prim_rec tm =
   (* the instantiation of the result type variables *)
   let tyins =
     itlist (fun (fn,(f,r)) ins ->
-             let tys,ty = splitlist dest_fun_ty (type_of f) in
+             (* (the result can be a function itself) *)
+             let tys,_ = splitlist dest_fun_ty (type_of f) in
+             let ty = itlist (fun _ ty -> snd (dest_fun_ty ty))
+                             (1--arity f) (type_of f) in
              let others = filter (fun i -> i <> r) (0--(arity f - 1)) in
              let rty = itlist (fun i ty -> mk_fun_ty (el i tys) ty)
                               others ty in
@@ -1173,7 +1176,9 @@ let define_prim_rec tm =
         (* a constructor that the definition has no clause for: the
            value is ARB, as a function of the other arguments *)
         (try let f,r = assoc fn assign in
-             let tys,ty = splitlist dest_fun_ty (type_of f) in
+             let tys,_ = splitlist dest_fun_ty (type_of f) in
+             let ty = itlist (fun _ ty -> snd (dest_fun_ty ty))
+                             (1--arity f) (type_of f) in
              let others = filter (fun i -> i <> r)
                                  (0--(arity f - 1)) in
              let ovars = map (fun i -> mk_var("z" ^ string_of_int i,
@@ -2228,8 +2233,65 @@ let parse_datatype_spec s =
          | _ -> failwith "parse_datatype_spec")
       parts;;
 
+(* A record of many fields.  What HOL Light does for a constructor gets
+   slower with every argument it has, and at twenty of them (the machine
+   states that L3 makes) it does not come back.  So a type with one
+   constructor of many arguments is made as a copy of the type of the
+   tuples, with the same two theorems *)
+
+let define_wide_type (tyname,con,argtys) =
+  let tupty = end_itlist (fun a b -> mk_type("prod",[a;b])) argtys in
+  let t = mk_var("t",tupty) in
+  let inhab = EQT_ELIM(BETA_CONV(mk_comb(mk_abs(t,`T`),t))) in
+  let ar,ra = new_basic_type_definition tyname
+                ("_mk_" ^ tyname,"_dest_" ^ tyname) inhab in
+  let mk = rator(lhand(concl ar)) in
+  let dest = rator(rand(lhand(concl ar))) in
+  let ra = GEN (rand(rand(concl ra)))
+             (EQ_MP ra (EQT_ELIM(BETA_CONV(lhand(concl ra))))) in
+  let args = make_args "a" [] argtys in
+  let tup = end_itlist (curry mk_pair) args in
+  let cdef = new_definition
+    (mk_eq(mk_var(con,itlist mk_fun_ty argtys (type_of(mk_comb(mk,tup)))),
+           list_mk_abs(args,mk_comb(mk,tup)))) in
+  let capp = list_mk_comb(mk_const(con,[]),args) in
+  let cth = GENL args (RIGHT_BETAS args cdef) in
+  let rty = type_of capp in
+  let p = mk_var("P",mk_fun_ty rty bool_ty) and x = mk_var("x",rty) in
+  let ith = prove
+    (mk_forall(p,mk_imp(list_mk_forall(args,mk_comb(p,capp)),
+                        mk_forall(x,mk_comb(p,x)))),
+     GEN_TAC THEN REWRITE_TAC[cth] THEN DISCH_TAC THEN GEN_TAC THEN
+     SUBGOAL_THEN (mk_forall(t,mk_comb(p,mk_comb(mk,t)))) MP_TAC THENL
+      [PURE_REWRITE_TAC[FORALL_PAIR_THM] THEN FIRST_ASSUM ACCEPT_TAC;
+       DISCH_THEN(MP_TAC o SPEC(mk_comb(dest,x))) THEN
+       PURE_REWRITE_TAC[ar] THEN DISCH_THEN ACCEPT_TAC]) in
+  let z = genvar (mk_vartype "Z") in
+  let f = mk_var("f",itlist mk_fun_ty argtys (type_of z)) in
+  let fn = mk_var("fn",mk_fun_ty rty (type_of z)) in
+  let rec projs tm = function
+      [_] -> [tm]
+    | _::l -> mk_fst tm :: projs (mk_snd tm) l
+    | [] -> [] in
+  let wit = mk_abs(x,list_mk_comb(f,projs (mk_comb(dest,x)) argtys)) in
+  let rth = prove
+    (mk_forall(f,mk_exists(fn,list_mk_forall(args,
+       mk_eq(mk_comb(fn,capp),list_mk_comb(f,args))))),
+     GEN_TAC THEN EXISTS_TAC wit THEN REWRITE_TAC[cth; ra; FST; SND]) in
+  let entry = tyname,(1,ith,rth) in
+  inductive_type_store := entry :: (!inductive_type_store);
+  extend_rectype_net entry;
+  ith,rth;;
+
 let define_datatype spec =
-  let ith,rth = define_type_raw (parse_datatype_spec spec) in
+  let ith,rth =
+    match parse_datatype_spec spec with
+      [ty,[con,argtys]]
+        when length argtys > 15 &
+             itlist (union o tyvars) argtys [] = [] &
+             not (exists (occurs_in ty) argtys) ->
+          define_wide_type (dest_vartype ty,con,argtys)
+    | d -> define_type_raw d in
   register_rec_thm rth;
   ith,rth;;
 

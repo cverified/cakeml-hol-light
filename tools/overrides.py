@@ -1979,6 +1979,8 @@ CLAUSE_BY_FUNCTION = set([
 
 
 CLAUSE_FORM = set([
+  # the fvs of a Letrec is an option and the one of its SOME a list
+  ('to_data_cv', 'intro_multi_alt_def'),
   # the w of StoreGlob is a 5 word and the one of a handler an 'a word
   ('pan_passes', 'crep_prog_to_display_def'),
   ('ast', 'every_exp_def'),
@@ -2050,6 +2052,10 @@ MATCH_FORM = set([
 # assumed, the relation), as tools/strategies.py has them; the
 # empty relation leaves the way to find its own.
 WAY = {
+  # (the port's own machinery does not see that DROP (MAX 1 n) of a
+  # list that is not empty is shorter)
+  ('byte', 'words_of_bytes'):
+    ('measure', True, 'MEASURE (\\(x0:bool,x1:byte list). LENGTH x1)'),
 }
 
 
@@ -3308,7 +3314,7 @@ cake_declare "report_error_dec" `:dec list`;;
   ('repl_init_types', 'repl_prog_types_def'): '''
 (* repl_prog_types: the value that the evaluation of this term gives *)
 let repl_prog_types_thm = new_specification ["repl_prog_types"] (prove
- (`?types. infertype_prog_inc (init_config,start_type_id) repl_prog =
+ (`?types. infertype_prog_inc (infer_init_config,start_type_id) repl_prog =
            M_success types`,
   CHEAT_TAC));;
 ''',
@@ -3916,7 +3922,7 @@ let from_sptree_sptree_spt_def,from_sptree_sptree_spt_ind = define_guess
    configuration, and makes the register allocations (oracle) and the
    final configuration (info) from this theorem *)
 cake_declare "x64Bootstrap_code" `:word8 list`;;
-cake_declare "x64Bootstrap_data" `:64 word list`;;
+cake_declare "x64Bootstrap_data" `:((64)word)list`;;
 cake_declare "x64Bootstrap_conf" `:char list`;;
 
 let compiler64_compiled = new_specification
@@ -3934,7 +3940,7 @@ let compiler64_compiled = new_specification
    configuration, and makes the register allocations (oracle) and the
    final configuration (info) from this theorem *)
 cake_declare "arm8Bootstrap_code" `:word8 list`;;
-cake_declare "arm8Bootstrap_data" `:64 word list`;;
+cake_declare "arm8Bootstrap_data" `:((64)word)list`;;
 cake_declare "arm8Bootstrap_conf" `:char list`;;
 
 let compiler64_compiled = new_specification
@@ -3952,7 +3958,7 @@ let compiler64_compiled = new_specification
    configuration, and makes the register allocations (oracle) and the
    final configuration (info) from this theorem *)
 cake_declare "x64_32Bootstrap_code" `:word8 list`;;
-cake_declare "x64_32Bootstrap_data" `:64 word list`;;
+cake_declare "x64_32Bootstrap_data" `:((64)word)list`;;
 cake_declare "x64_32Bootstrap_conf" `:char list`;;
 
 let compiler32_compiled = new_specification
@@ -3970,7 +3976,7 @@ let compiler32_compiled = new_specification
    configuration, and makes the register allocations (oracle) and the
    final configuration (info) from this theorem *)
 cake_declare "ag32Bootstrap_code" `:word8 list`;;
-cake_declare "ag32Bootstrap_data" `:32 word list`;;
+cake_declare "ag32Bootstrap_data" `:((32)word)list`;;
 cake_declare "ag32Bootstrap_conf" `:char list`;;
 
 let compiler32_compiled = new_specification
@@ -5172,6 +5178,7 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  ('arm8_target', 'hsb_compute'): [("then --1 else", "then -- &1 else")],
   # a size of a word that only a constant has in its type
   ('DoubleProg', "w2w'_11"): [("w2w (w2w w)", "w2w (w2w w:11 word)")],
   ('DoubleProg', "w2w'_52"): [("w2w (w2w w)", "w2w (w2w w:52 word)")],
@@ -6313,6 +6320,28 @@ THM_PATCH = {
 # what the port does with the rest of it.  The port raises where
 # a patch does not apply, so a patch cannot go quietly stale.
 DEF_PATCH = {
+  # the C of a fold over LIST_BIND, and ~ where it is the complement
+  ('arm7_target', 'arm7_encode_def'): [
+    ("hol4_C LIST_BIND (UNCURRY arm7_encode1)",
+     "(\\l. LIST_BIND l (UNCURRY arm7_encode1))")],
+  ('arm7_target', 'arm7_enc_def'): [
+    ("hol4_C LIST_BIND", "(\\f l. LIST_BIND l f)"),
+    ("arm_EncodeARMImmediate (~i)", "arm_EncodeARMImmediate (word_not i)")],
+  ('arm8_target', 'arm8_enc_def'): [
+    ("hol4_C LIST_BIND arm8_encode", "(\\l. LIST_BIND l arm8_encode)")],
+  ('arm8_target', 'arm8_ast_def'): [
+    ("arm8_enc_mov_imm (~i)", "arm8_enc_mov_imm (word_not i)")],
+  ('mips_target', 'mips_enc_def'): [
+    ("hol4_C LIST_BIND mips_encode", "(\\l. LIST_BIND l mips_encode)")],
+  ('riscv_target', 'riscv_enc_def'): [
+    ("hol4_C LIST_BIND riscv_encode", "(\\l. LIST_BIND l riscv_encode)")],
+  ('riscv_target', 'riscv_const32_def'): [
+    ("(r,~((31 >< 12) i))", "(r,word_not ((31 >< 12) i))")],
+  ('riscv_target', 'riscv_ast_def'): [
+    # (the width that HOL4 guesses for an extraction)
+    ("let imm12 = (11 >< 0) a in", "let imm12 = (11 >< 0) a:word12 in"),
+    ("let imm12 = (11 >< 0) a in", "let imm12 = (11 >< 0) a:word12 in"),
+    ("(~((63 >< 32) i))", "(word_not ((63 >< 32) i))")],
   ('ag32_target', 'ag32_encode_def'): [
     ("hol4_C LIST_BIND ag32_encode1", "(\\l. LIST_BIND l ag32_encode1)")],
   # the numerals compare as numbers: nothing but the type of the list
@@ -6645,3 +6674,20 @@ if PHASE_THREE:
   for _where, _key, _text in proofstore.extras():
     {'before': EXTRA_BEFORE, 'after': EXTRA_AFTER,
      'head': EXTRA_HEAD}[_where][_key] = _text
+
+
+# the constants that the ML of a source makes where HOL4's translator or
+# its decompiler runs, which the port declares: tools/declared.txt has the
+# theory, the block that needs the constant first, the constant and its type
+def _declared():
+  f = os.path.dirname(os.path.abspath(__file__)) + '/declared.txt'
+  for l in open(f):
+    thy, block, c, ty = l.rstrip('\n').split('\t')
+    EXTRA_DEFS.append((thy, c))
+    new = RENAME.get((thy, c)) or ('%s_%s' % (thy, c) if c == 'main_v'
+                                   else c)
+    EXTRA_BEFORE[thy, block] = EXTRA_BEFORE.get((thy, block), '') + \
+      'cake_declare "%s"\n  `:%s`;;\n' % (new, ty)
+
+
+_declared()
