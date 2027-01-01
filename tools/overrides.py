@@ -1092,6 +1092,8 @@ RENAME_CONST = {
 # fromList of data_to_word and flat_pattern is sptree's, the one
 # of the semantics theories is llist's)
 LOCAL_NAMES = {
+  ('compiler64Prog', 'backend_passes_to_bvi_all_side'):
+    'compiler64Prog_backend_passes_to_bvi_all_side',
   ('to_word64Prog', 'word_cse_word_cse_ind'): 'to_word64Prog_word_cse_word_cse_ind',
   ('to_word64Prog', 'misc_anub_ind'): 'to_word64Prog_misc_anub_ind',
   ('to_word64Prog', 'word_inst_inst_select_exp_ind'): 'to_word64Prog_word_inst_inst_select_exp_ind',
@@ -1345,6 +1347,9 @@ INT_NUMERALS = set([
 # The library layer has them under a name of their own and the
 # statements that mean them say so here.
 THM_NAMES = {
+  ('inferProg', 'ty_var_name_eq'): {'concat': 'mlstring_concat'},
+  ('candle_kernel_perms', 'perms_ok_filter_v'):
+    {'filter_v': 'ListProg_filter_v'},
   ('to_closProg', 'num_abs_intro'): {'Num': 'num_of_int'},
   # the const_list of a compute expression, next to holSyntax's
   ('computeProof', 'const_list_imp_cexp_consts_ok'):
@@ -3794,6 +3799,17 @@ TYPE_TEXT = {
 # are put just after the needs of the file
 # EXTRA_BEFORE: text that the port writes before a definition
 EXTRA_BEFORE = {
+  # the side conditions that the translator leaves to the user
+  ('caml_parserProg', 'camlptreeconversion_partition_types_side'):
+    'cake_declare "camlptreeconversion_partition_types_side"\n'
+    '  (mk_fun_ty (type_of (rand (lhand (concl (SPEC_ALL\n'
+    '     partition_types_def))))) bool_ty);;',
+  ('compiler32Prog', 'backend_passes_to_bvi_all_side'):
+    'cake_declare "backend_passes_to_bvi_all_side"\n'
+    '  `:backend_config->ast_dec list->bool`;;',
+  ('compiler64Prog', 'backend_passes_to_bvi_all_side'):
+    'cake_declare "compiler64Prog_backend_passes_to_bvi_all_side"\n'
+    '  `:backend_config->ast_dec list->bool`;;',
   # the constants that HOL4's translator makes for an induction
   # theorem that it cannot prove by itself (translate_no_ind)
   ('to_closProg', 'clos_known_get_size_sc_aux_ind'): 'let clos_known_get_size_sc_aux_ind_def = translator_ind "clos_known_get_size_sc_aux_ind"\n  [] get_size_sc_aux_ind;;',
@@ -5095,6 +5111,7 @@ CON_FILE = {
 # toString of an integer and num_to_str of a number -- and the
 # port writes the constant, so the definition says which.
 DEF_NAMES = {
+  ('sexp_parserProg', 'print_sexp_alt_def'): {'toString': 'num_to_str'},
   # the canonical registers are a num_map, so the lookup of one is
   # sptree's and takes two arguments; balanced_map's takes three
   ('word_cse', 'keep_data_def'): {'lookup': 'sptree_lookup'},
@@ -5153,6 +5170,38 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  ('reg_allocProg', 'reg_alloc_aux_trans_def'): [
+    ("mk_ra_state", "mk_ira_state")],
+  ('inferProg', 'ty_var_name_eq'): [
+    ("mlint_toString (CHR", "chr_to_str (CHR")],
+  ('inferProg', 'option_case_apply'): [
+    ("oo option_CASE (x1 x2 x) = oo option_CASE ((x1 x) (\\y. x2 y x))",
+     "(match oo with NONE -> x1 | SOME y -> x2 y) x ="
+     " (match oo with NONE -> x1 x | SOME y -> x2 y x)")],
+  ('sexp_parserProg', 'toString_toString_explode'): [
+    ("integer_word_toString n = explode (integer_word_toString (n:num))",
+     "num_to_dec_string n = explode (num_to_str (n:num))")],
+  ('compute_evalProof', 'VSUBST_FOLDL_Comb_push'): [
+    ("(holSyntax_Comb:holSyntax_term)", "holSyntax_Comb")],
+  ('x64_targetProof', 'fp_to_int_lem'): [
+    ("--2147483648 <= i", "-- &2147483648 <= i"),
+    ("i <= 2147483647", "i <= &2147483647")],
+  ('compiler64Prog', 'main_spec'): [
+    ("&(UNIT_TYPE one uv)", "cond (UNIT_TYPE one uv)")],
+  ('ag32BootstrapProof', 'cake_ag32_next'): [
+    ("asm_Jump (fAdd,(n2w 0),asm_Imm (n2w 0))",
+     "ag32_Jump (fAdd,(n2w 0),ag32_Imm (n2w 0))")],
+  ('word_to_stackProof', 'evaluate_const_inst_clock'): [
+    ("wordSem_evaluate", "stackSem_evaluate"),
+    ("wordSem_state_clock_fupd", "stackSem_state_clock_fupd")],
+  ('word_to_stackProof', 'word_to_stack_compile_lab_pres'): [
+    ("ALL (\\(n,p). let labs = wordConvs_extract_labels p",
+     "ALL (\\(n,p). let labs = stackProps_extract_labels p")],
+  # the second comp is the one of stack_remove
+  ('stack_to_labProof', 'get_code_labels_comp'): [
+    ("data_to_word_comp a b c p", "stack_remove_comp a b c p")],
+  ('stack_to_labProof', 'stack_to_labProof_get_code_labels_comp'): [
+    ("data_to_word_comp a b c p", "stack_remove_comp a b c p")],
   ('wordProps', 'evaluate_clock_const'): [
     ("(!r l1 s r s'. wordSem_evaluate ((word_LocValue r l1)",
      "(!r1 l1 s r s'. wordSem_evaluate ((word_LocValue r1 l1)")],
@@ -5312,13 +5361,11 @@ THM_PATCH = {
     ('clos_known_free', 'free'),
     ('clos_known_free', 'free'),
   ],
-  # the closure this builds goes into a source-level value, so
-  # the Recclosure is semanticPrimitives' and not flatSem's
+  # env_rel relates a namespace of source closures, in a source
+  # environment, to the flat closures of a flat one
   ('source_to_flatProof', 'do_app_rec_help'): [
-    ('flatSem_Recclosure env_v_local\'',
-     'semanticPrimitives_Recclosure env_v_local\''),
-    # and the one of the namespace that env_rel relates to those
-    # flat values is a source closure, in a source environment
+    ('semanticPrimitives_Recclosure env_v_local\'',
+     'flatSem_Recclosure env_v_local\''),
     ('flatSem_Recclosure (sem_env_v_fupd',
      'semanticPrimitives_Recclosure (sem_env_v_fupd'),
   ],
@@ -5680,10 +5727,6 @@ THM_PATCH = {
   # the first extract_labels of these two is on the programs of
   # wordLang that the pass is given and the second on the ones
   # of stackLang it gives back
-  ('word_to_stackProof', 'word_to_stack_compile_lab_pres'): [
-    ('let labs = stackProps_extract_labels p in',
-     'let labs = wordConvs_extract_labels p in'),
-  ],
   ('word_to_stackProof', 'compile_word_to_stack_lab_pres'): [
     ('ALL (\\(l,m,e). ALL (\\(l1,l2). (l1 = l) /\\ (~(l2 = 0))'
      ' /\\ (~(l2 = 1))) (stackProps_extract_labels e)'

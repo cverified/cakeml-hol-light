@@ -99,3 +99,4 @@ unify dfkcwalkstarl_thm
 unify kcocwl0_thm
 unify kcunifywl_thm
 unify kcwalkstarl_thm
+unify dfkcunifyl_thm
