@@ -2649,7 +2649,7 @@ let evaluate_const_inst = prove
 let evaluate_const_inst_clock = prove
  (`stackSem_evaluate ((\r w. stack_Inst (asm_Const r w)) k
   i,stackSem_state_clock_fupd (K clk) t) =
-   (I ## (\t. wordSem_state_clock_fupd (K clk) t)) (wordSem_evaluate ((\r
+   (I ## (\t. stackSem_state_clock_fupd (K clk) t)) (stackSem_evaluate ((\r
      w. stack_Inst (asm_Const r w)) k i,t))`,
   CHEAT_TAC);;
 

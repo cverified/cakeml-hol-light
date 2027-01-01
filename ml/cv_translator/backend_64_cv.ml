@@ -181,19 +181,22 @@ let backend_64_cv_cv_rep_if_lt = prove
 (* HOL4 backend_64_cvScript.sml:238: ML code, not ported *)
 
 (* HOL4 backend_64_cvScript.sml:240: ML code, not ported *)
-(* wordLang_max_var_exp_pre, which the next block uses, is made by ML code
-   of the source; this is what HOL4 knows of it *)
+(* wordLang_max_var_exp_pre and backend_cv_max_var_exp_list_pre, which the
+   next block uses, are made by ML code of the source; this is what HOL4
+   knows of it *)
 let backend_64_cv_wordLang_max_var_exp_pre_def = new_specification
-  ["backend_64_cv_wordLang_max_var_exp_pre"] (prove
- (`?(wordLang_max_var_exp_pre':64 word_exp->bool). (!(v1:64 word_exp).
-  wordLang_max_var_exp_pre' v1) /\ (!(v:(64 word_exp) list).
-  backend_cv_max_var_exp_list_pre v)`,
+  ["backend_64_cv_wordLang_max_var_exp_pre";
+  "backend_64_cv_backend_cv_max_var_exp_list_pre"] (prove
+ (`?(wordLang_max_var_exp_pre':64 word_exp->bool)
+  (backend_cv_max_var_exp_list_pre':(64 word_exp) list->bool). (!(v1:64
+  word_exp). wordLang_max_var_exp_pre' v1) /\ (!(v:(64 word_exp) list).
+  backend_cv_max_var_exp_list_pre' v)`,
   CHEAT_TAC));;
 
 (* wordLang_max_var_exp_pre[cv_pre] *)
 let backend_64_cv_wordLang_max_var_exp_pre = prove
  (`(!v. backend_64_cv_wordLang_max_var_exp_pre v) /\
-   (!v. backend_cv_max_var_exp_list_pre v)`,
+   (!v. backend_64_cv_backend_cv_max_var_exp_list_pre v)`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:248: ML code, not ported *)
@@ -216,21 +219,24 @@ let backend_64_cv_backend_cv_every_stack_var'_pre = prove
 (* HOL4 backend_64_cvScript.sml:259-260: ML code, not ported *)
 
 (* HOL4 backend_64_cvScript.sml:262: ML code, not ported *)
-(* backend_cv_apply_colour_exp'_pre, which the next block uses, is made by
-   ML code of the source; this is what HOL4 knows of it *)
+(* backend_cv_apply_colour_exp'_pre and
+   backend_cv_apply_colour_exp'_list_pre, which the next block uses, are
+   made by ML code of the source; this is what HOL4 knows of it *)
 let backend_64_cv_backend_cv_apply_colour_exp'_pre_def =
-  new_specification ["backend_64_cv_backend_cv_apply_colour_exp'_pre"]
-  (prove
- (`?(backend_cv_apply_colour_exp'_pre':num spt->64 word_exp->bool). (!(v1:64
-  word_exp) (colour:num spt). backend_cv_apply_colour_exp'_pre' colour v1)
-  /\ (!(v:(64 word_exp) list) (colour:num spt).
-  backend_cv_apply_colour_exp'_list_pre colour v)`,
+  new_specification ["backend_64_cv_backend_cv_apply_colour_exp'_pre";
+  "backend_64_cv_backend_cv_apply_colour_exp'_list_pre"] (prove
+ (`?(backend_cv_apply_colour_exp'_pre':num spt->64 word_exp->bool)
+  (backend_cv_apply_colour_exp'_list_pre':num spt->(64 word_exp) list->bool).
+  (!(v1:64 word_exp) (colour:num spt). backend_cv_apply_colour_exp'_pre'
+  colour v1) /\ (!(v:(64 word_exp) list) (colour:num spt).
+  backend_cv_apply_colour_exp'_list_pre' colour v)`,
   CHEAT_TAC));;
 
 (* backend_cv_apply_colour_exp'_pre[cv_pre] *)
 let backend_64_cv_backend_cv_apply_colour_exp'_pre = prove
  (`(!v colour. backend_64_cv_backend_cv_apply_colour_exp'_pre colour v) /\
-   (!v colour. backend_cv_apply_colour_exp'_list_pre colour v)`,
+   (!v colour. backend_64_cv_backend_cv_apply_colour_exp'_list_pre colour
+     v)`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:270: ML code, not ported *)
@@ -242,19 +248,22 @@ let backend_64_cv_apply_colour'_pre = prove
 (* HOL4 backend_64_cvScript.sml:279: ML code, not ported *)
 
 (* HOL4 backend_64_cvScript.sml:281: ML code, not ported *)
-(* word_alloc_get_reads_exp_pre, which the next block uses, is made by ML
-   code of the source; this is what HOL4 knows of it *)
+(* word_alloc_get_reads_exp_pre and backend_cv_get_reads_exp_list_pre, which
+   the next block uses, are made by ML code of the source; this is what HOL4
+   knows of it *)
 let backend_64_cv_word_alloc_get_reads_exp_pre_def = new_specification
-  ["backend_64_cv_word_alloc_get_reads_exp_pre"] (prove
- (`?(word_alloc_get_reads_exp_pre':64 word_exp->bool). (!(v1:64 word_exp).
-  word_alloc_get_reads_exp_pre' v1) /\ (!(v:(64 word_exp) list).
-  backend_cv_get_reads_exp_list_pre v)`,
+  ["backend_64_cv_word_alloc_get_reads_exp_pre";
+  "backend_64_cv_backend_cv_get_reads_exp_list_pre"] (prove
+ (`?(word_alloc_get_reads_exp_pre':64 word_exp->bool)
+  (backend_cv_get_reads_exp_list_pre':(64 word_exp) list->bool). (!(v1:64
+  word_exp). word_alloc_get_reads_exp_pre' v1) /\ (!(v:(64 word_exp) list).
+  backend_cv_get_reads_exp_list_pre' v)`,
   CHEAT_TAC));;
 
 (* word_alloc_get_reads_exp_pre[cv_pre] *)
 let backend_64_cv_word_alloc_get_reads_exp_pre = prove
  (`(!v. backend_64_cv_word_alloc_get_reads_exp_pre v) /\
-   (!v. backend_cv_get_reads_exp_list_pre v)`,
+   (!v. backend_64_cv_backend_cv_get_reads_exp_list_pre v)`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:289-291: ML code, not ported *)
@@ -291,35 +300,41 @@ let backend_64_cv_optimize_consts_pre = prove
 (* HOL4 backend_64_cvScript.sml:319: ML code, not ported *)
 
 (* HOL4 backend_64_cvScript.sml:321: ML code, not ported *)
-(* word_inst_pull_exp_pre, which the next block uses, is made by ML code of
-   the source; this is what HOL4 knows of it *)
+(* word_inst_pull_exp_pre and backend_cv_pull_exp_list_pre, which the next
+   block uses, are made by ML code of the source; this is what HOL4 knows of
+   it *)
 let backend_64_cv_word_inst_pull_exp_pre_def = new_specification
-  ["backend_64_cv_word_inst_pull_exp_pre"] (prove
- (`?(word_inst_pull_exp_pre':64 word_exp->bool). (!(v1:64 word_exp).
-  word_inst_pull_exp_pre' v1) /\ (!(v:(64 word_exp) list).
-  backend_cv_pull_exp_list_pre v)`,
+  ["backend_64_cv_word_inst_pull_exp_pre";
+  "backend_64_cv_backend_cv_pull_exp_list_pre"] (prove
+ (`?(word_inst_pull_exp_pre':64 word_exp->bool)
+  (backend_cv_pull_exp_list_pre':(64 word_exp) list->bool). (!(v1:64
+  word_exp). word_inst_pull_exp_pre' v1) /\ (!(v:(64 word_exp) list).
+  backend_cv_pull_exp_list_pre' v)`,
   CHEAT_TAC));;
 
 (* word_inst_pull_exp_pre[cv_pre] *)
 let backend_64_cv_word_inst_pull_exp_pre = prove
  (`(!v. backend_64_cv_word_inst_pull_exp_pre v) /\
-   (!v. backend_cv_pull_exp_list_pre v)`,
+   (!v. backend_64_cv_backend_cv_pull_exp_list_pre v)`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:331: ML code, not ported *)
-(* word_inst_flatten_exp_pre, which the next block uses, is made by ML code
-   of the source; this is what HOL4 knows of it *)
+(* word_inst_flatten_exp_pre and backend_cv_flatten_exp_list_pre, which the
+   next block uses, are made by ML code of the source; this is what HOL4
+   knows of it *)
 let backend_64_cv_word_inst_flatten_exp_pre_def = new_specification
-  ["backend_64_cv_word_inst_flatten_exp_pre"] (prove
- (`?(word_inst_flatten_exp_pre':64 word_exp->bool). (!(v1:64 word_exp).
-  word_inst_flatten_exp_pre' v1) /\ (!(v:(64 word_exp) list).
-  backend_cv_flatten_exp_list_pre v)`,
+  ["backend_64_cv_word_inst_flatten_exp_pre";
+  "backend_64_cv_backend_cv_flatten_exp_list_pre"] (prove
+ (`?(word_inst_flatten_exp_pre':64 word_exp->bool)
+  (backend_cv_flatten_exp_list_pre':(64 word_exp) list->bool). (!(v1:64
+  word_exp). word_inst_flatten_exp_pre' v1) /\ (!(v:(64 word_exp) list).
+  backend_cv_flatten_exp_list_pre' v)`,
   CHEAT_TAC));;
 
 (* word_inst_flatten_exp_pre[cv_pre] *)
 let backend_64_cv_word_inst_flatten_exp_pre = prove
  (`(!v. backend_64_cv_word_inst_flatten_exp_pre v) /\
-   (!v. backend_cv_flatten_exp_list_pre v)`,
+   (!v. backend_64_cv_backend_cv_flatten_exp_list_pre v)`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:344: ML code, not ported *)
@@ -331,20 +346,23 @@ let backend_64_cv_word_inst_flatten_exp_pre = prove
 (* HOL4 backend_64_cvScript.sml:361-363: ML code, not ported *)
 
 (* HOL4 backend_64_cvScript.sml:365: ML code, not ported *)
-(* word_alloc_ssa_cc_trans_exp_pre, which the next block uses, is made by ML
-   code of the source; this is what HOL4 knows of it *)
+(* word_alloc_ssa_cc_trans_exp_pre and backend_cv_ssa_cc_trans_exp_list_pre,
+   which the next block uses, are made by ML code of the source; this is
+   what HOL4 knows of it *)
 let backend_64_cv_word_alloc_ssa_cc_trans_exp_pre_def =
-  new_specification ["backend_64_cv_word_alloc_ssa_cc_trans_exp_pre"]
-  (prove
- (`?(word_alloc_ssa_cc_trans_exp_pre':num spt->64 word_exp->bool). (!(v1:64
-  word_exp) (t:num spt). word_alloc_ssa_cc_trans_exp_pre' t v1) /\ (!(v:(64
-  word_exp) list) (t:num spt). backend_cv_ssa_cc_trans_exp_list_pre t v)`,
+  new_specification ["backend_64_cv_word_alloc_ssa_cc_trans_exp_pre";
+  "backend_64_cv_backend_cv_ssa_cc_trans_exp_list_pre"] (prove
+ (`?(word_alloc_ssa_cc_trans_exp_pre':num spt->64 word_exp->bool)
+  (backend_cv_ssa_cc_trans_exp_list_pre':num spt->(64 word_exp) list->bool).
+  (!(v1:64 word_exp) (t:num spt). word_alloc_ssa_cc_trans_exp_pre' t v1)
+  /\ (!(v:(64 word_exp) list) (t:num spt).
+  backend_cv_ssa_cc_trans_exp_list_pre' t v)`,
   CHEAT_TAC));;
 
 (* word_alloc_ssa_cc_trans_exp_pre[cv_pre,local] *)
 let backend_64_cv_word_alloc_ssa_cc_trans_exp_pre = prove
  (`(!v t. backend_64_cv_word_alloc_ssa_cc_trans_exp_pre t v) /\
-   (!v t. backend_cv_ssa_cc_trans_exp_list_pre t v)`,
+   (!v t. backend_64_cv_backend_cv_ssa_cc_trans_exp_list_pre t v)`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:373: ML code, not ported *)
@@ -367,19 +385,23 @@ let backend_64_cv_word_alloc_ssa_cc_trans_pre = prove
 (* HOL4 backend_64_cvScript.sml:382-387: ML code, not ported *)
 
 (* HOL4 backend_64_cvScript.sml:389: ML code, not ported *)
-(* word_simp_const_fp_exp_pre, which the next block uses, is made by ML code
-   of the source; this is what HOL4 knows of it *)
+(* word_simp_const_fp_exp_pre and backend_cv_const_fp_exp_list_pre, which
+   the next block uses, are made by ML code of the source; this is what HOL4
+   knows of it *)
 let backend_64_cv_word_simp_const_fp_exp_pre_def = new_specification
-  ["backend_64_cv_word_simp_const_fp_exp_pre"] (prove
- (`?(word_simp_const_fp_exp_pre':64 word_exp->(64 word) spt->bool). (!(t1:64
-  word_exp) (v:(64 word) spt). word_simp_const_fp_exp_pre' t1 v) /\ (!(t:(64
-  word_exp) list) (v:(64 word) spt). backend_cv_const_fp_exp_list_pre t v)`,
+  ["backend_64_cv_word_simp_const_fp_exp_pre";
+  "backend_64_cv_backend_cv_const_fp_exp_list_pre"] (prove
+ (`?(word_simp_const_fp_exp_pre':64 word_exp->(64 word) spt->bool)
+  (backend_cv_const_fp_exp_list_pre':(64 word_exp) list->(64 word)
+  spt->bool). (!(t1:64 word_exp) (v:(64 word) spt).
+  word_simp_const_fp_exp_pre' t1 v) /\ (!(t:(64 word_exp) list) (v:(64 word)
+  spt). backend_cv_const_fp_exp_list_pre' t v)`,
   CHEAT_TAC));;
 
 (* word_simp_const_fp_exp_pre[cv_pre,local] *)
 let backend_64_cv_word_simp_const_fp_exp_pre = prove
  (`(!t v. backend_64_cv_word_simp_const_fp_exp_pre t v) /\
-   (!t v. backend_cv_const_fp_exp_list_pre t v)`,
+   (!t v. backend_64_cv_backend_cv_const_fp_exp_list_pre t v)`,
   CHEAT_TAC);;
 
 (* HOL4 backend_64_cvScript.sml:397: ML code, not ported *)

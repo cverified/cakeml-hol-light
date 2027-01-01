@@ -136,7 +136,7 @@ let is_pure_def1 = prove
   v17) <=> F)`,
   CHEAT_TAC);;
 
-(* the clauses in 4 quotations: es is (exp list) and (_)list; fs is
+(* the clauses in 5 quotations: es is (exp list) and (_)list; fs is
    (_#_#_)list and (_)list; pes is ((pat # exp) list), (_)list and (_#_)list,
    which one quotation cannot typecheck *)
 let has_Eval_def,has_Eval_ind = assume_definition_rec_clauses
@@ -157,8 +157,8 @@ let has_Eval_def,has_Eval_ind = assume_definition_rec_clauses
     (has_Eval_list (CONS e es) <=> has_Eval e \/ has_Eval_list es) /\
     (has_Eval_pats [] <=> F)`;
    `(has_Eval_pats (CONS (p,e) pes) <=> has_Eval e \/ has_Eval_pats pes) /\
-    (has_Eval_funs [] <=> F) /\
-    (has_Eval_funs (CONS (_,_,e) fs) <=> has_Eval e \/ has_Eval_funs fs)`];;
+    (has_Eval_funs [] <=> F)`;
+   `has_Eval_funs (CONS (_,_,e) fs) <=> has_Eval e \/ has_Eval_funs fs`];;
 
 let dest_GlobalVarInit_def = new_definition
   `dest_GlobalVarInit x1 =

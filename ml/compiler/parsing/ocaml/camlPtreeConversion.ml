@@ -3459,10 +3459,12 @@ let sort_records_def = new_definition
         | INR (cn,fds) -> INR (cn,sort (\(l,_) (r,_). mlstring_lt l r)
           fds)) tds)`;;
 
-let MAP_OUTR_def,MAP_OUTR_ind = define_guess
-  `(MAP_OUTR f [] = []) /\
-   (MAP_OUTR f (CONS (INR x) xs) = CONS (f x) (MAP_OUTR f xs)) /\
-   (MAP_OUTR f (CONS (INL x) xs) = MAP_OUTR f xs)`;;
+(* the clauses in two quotations: x is (_)INR and (_)INL, which one quotation
+   cannot typecheck *)
+let MAP_OUTR_def,MAP_OUTR_ind = define_guess_clauses
+  [`(MAP_OUTR f [] = []) /\
+    (MAP_OUTR f (CONS (INR x) xs) = CONS (f x) (MAP_OUTR f xs))`;
+   `MAP_OUTR f (CONS (INL x) xs) = MAP_OUTR f xs`];;
 
 let extract_record_defns_def = new_definition
   `extract_record_defns (locs,tvs,tn,tds) =

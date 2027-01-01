@@ -22,7 +22,7 @@ let _ = cake_theory "backend_arm8"
 (* fp_reg_ok_arm8, which another file uses, is made by ML code of the
    source; this is what HOL4 knows of it *)
 let fp_reg_ok_arm8_def = new_specification ["fp_reg_ok_arm8"] (prove
- (`?(fp_reg_ok_arm8':num->bool). ~(fp_reg_ok_arm8' (d:num))`,
+ (`?(fp_reg_ok_arm8':num->bool). !(d:num). ~(fp_reg_ok_arm8' d)`,
   CHEAT_TAC));;
 
 (* and the interface *)

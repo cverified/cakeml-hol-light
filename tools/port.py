@@ -642,13 +642,23 @@ class Porter:
     c = ' and '.join(cs)
     what = {'def': 'this is its definition',
             'spec': 'this is what HOL4 knows of it',
-            'decl': 'its value is a program that the port leaves out'}
+            'decl': 'its value is a program that the port leaves out',
+            'name': 'no theorem of HOL4 is its definition'}
     who = 'the next block uses' if b else 'another file uses'
     note = ('%s, which %s, %s made by ML code of the source; %s'
             % (c, who, 'is' if len(cs) == 1 else 'are', what[kind]))
     self.out.append('\n'.join(fill('(*', note.split(), 76)) + ' *)')
+    d = re.match(r"\?\([\w']+:(.*)\)\. T$", m.group(2), re.S)
     if kind == 'def':
       self.out.append('%s new_definition\n  `%s`;;\n' % m.groups())
+    elif d:
+      s = 'cake_declare "%s" `:%s`;;\n' % (nm, ' '.join(d.group(1).split()))
+      if len(s) > 80:
+        s = s.replace('" `:', '"\n  `:')
+      if max(map(len, s.split('\n'))) > 79:
+        s = 'cake_declare "%s"\n  `:%s`;;\n' % (
+          nm, re.sub(r'\n ', '\n   ', d.group(1)))
+      self.out.append(s)
     else:
       self.out.append('%s new_specification ["%s"] (prove\n (`%s`,\n'
                       '  CHEAT_TAC));;\n' % (m.group(1), nm, m.group(2)))

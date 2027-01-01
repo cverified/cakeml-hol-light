@@ -314,7 +314,7 @@ let termsem_and = prove
   holSyntax_Tyapp (implode "bool") [] /\ typeof p2 = holSyntax_Tyapp (implode
   "bool") [] /\ is_and_sig (SND s) /\ is_and_interpretation0 mem' (SND i) ==>
   termsem0 mem' (SND s) i v (holSyntax_Comb (holSyntax_Comb (holSyntax_Const
-  (implode [CHR' 47; CHR' 92]) (holSyntax_Tyapp (implode "fun")
+  (implode [CHR 47; CHR 92]) (holSyntax_Tyapp (implode "fun")
   [holSyntax_Tyapp (implode "bool") []; holSyntax_Tyapp (implode "fun")
   [holSyntax_Tyapp (implode "bool") []; holSyntax_Tyapp (implode "bool")
   []]])) p1) p2) = boolean mem' (termsem0 mem' (SND s) i v p1 = setSpec_true

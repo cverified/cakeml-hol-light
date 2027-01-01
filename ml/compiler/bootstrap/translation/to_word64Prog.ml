@@ -122,9 +122,10 @@ let to_word64Prog_i2w_eq_n2w_lemma = prove
 
 (* assign_rw[local] *)
 let to_word64Prog_assign_rw = prove
- (`(i < 0 ==> n2w (num_of_int ((&4) * ((&0) - i))) = n2w (num_of_int (abs ((&4)
+ (`(i < (&0) ==> n2w (num_of_int ((&4) * ((&0) - i))) = n2w (num_of_int
+   (abs ((&4)
   * ((&0) - i))))) /\
-   (~(i < 0) ==> n2w (num_of_int ((&4) * i)) = n2w (num_of_int (abs ((&4)
+   (~(i < (&0)) ==> n2w (num_of_int ((&4) * i)) = n2w (num_of_int (abs ((&4)
      * i))))`,
   CHEAT_TAC);;
 

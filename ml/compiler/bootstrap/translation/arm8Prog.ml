@@ -9,7 +9,6 @@
   Translate the ARMv8 instruction encoder and ARMv8-specific config.
 *)
 
-needs "candle/prover/compute/compute_syntax.ml";;
 needs "compiler/bootstrap/translation/x64Prog.ml";;
 needs "compiler/encoders/asm/asm.ml";;
 needs "lib/bitstring.ml";;
@@ -209,10 +208,10 @@ let arm8Prog_notw = prove
 
 (* Num_rw[local] *)
 let num_rw = prove
- (`(if len < 1 then NONE
-   else f (compute_syntax_Num len)) =
-   if len < 1 then NONE
-     else f (compute_syntax_Num (abs len))`,
+ (`(if len < (&1) then NONE
+   else f (num_of_int len)) =
+   if len < (&1) then NONE
+     else f (num_of_int (abs len))`,
   CHEAT_TAC);;
 
 (* HOL4 arm8ProgScript.sml:348-354: ML code, not ported *)

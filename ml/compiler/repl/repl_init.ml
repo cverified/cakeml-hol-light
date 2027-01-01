@@ -16,7 +16,6 @@ needs "basis/basis_ffi.ml";;
 needs "basis/fsFFIProps.ml";;
 needs "basis/pure/mlstring.ml";;
 needs "candle/standard/monadic/holKernel.ml";;
-needs "candle/standard/syntax/holSyntax.ml";;
 needs "candle/standard/syntax/holSyntaxExtra.ml";;
 needs "characteristic/cfApp.ml";;
 needs "characteristic/cfHeapsBase.ml";;
@@ -65,8 +64,8 @@ let the_Loc_def = new_definition
   `the_Loc (semanticPrimitives_Loc _ n) = n`;;
 
 let repl_rs_def = new_definition
-  `repl_rs = [(Long (implode "Repl") (Short (implode "isEOF")),(holSyntax_Tyapp
-  (implode "bool") []),the_Loc isEOF_loc);
+  `repl_rs = [(Long (implode "Repl") (Short (implode
+  "isEOF")),repl_types_Bool,the_Loc isEOF_loc);
               (Long (implode "Repl") (Short (implode
                 "nextString")),repl_types_Str,the_Loc nextString_loc);
               (Long (implode "Repl") (Short (implode

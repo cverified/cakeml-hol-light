@@ -116,10 +116,9 @@ let every_dec_def,every_dec_ind = define_guess
         f d`;;
 add_simp every_dec_def;;
 
-(* the clauses in three quotations: f is ((varN # varN # exp) list),
-   (_#_#_)list and (_#_)list; l is lit and locs; n is ((modN , varN) id) and
-   varN; pes is ((pat # exp) list) and (_#_)list, which one quotation cannot
-   typecheck *)
+(* the clauses in 4 quotations: f is ((varN # varN # exp) list), (_#_#_)list
+   and (_#_)list; l is lit and locs; n is ((modN , varN) id) and varN; pes is
+   ((pat # exp) list) and (_#_)list, which one quotation cannot typecheck *)
 let freevars_def,freevars_ind = define_guess_clauses
   [`(freevars (ast_Lit l) = {}) /\
     (freevars (ast_Raise e) = freevars e) /\
@@ -142,11 +141,11 @@ let freevars_def,freevars_ind = define_guess_clauses
         (freevars x UNION
          (freevars y DIFF (match opt with SOME n -> {Short n} | _ ->
              {}))))`;
-   `(freevars (ast_Letrec f x) =
+   `freevars (ast_Letrec f x) =
         (UNIONS (set_of_list (MAP (\(fn,vn,x). freevars x DIFF
                               {Short fn,Short vn}) f)) UNION
-         (freevars x DIFF set_of_list (MAP (Short o FST) f)))) /\
-    (freevars (ast_Tannot x t) = freevars x) /\
+         (freevars x DIFF set_of_list (MAP (Short o FST) f)))`;
+   `(freevars (ast_Tannot x t) = freevars x) /\
     (freevars (ast_Lannot x l) = freevars x)`];;
 add_simp freevars_def;;
 

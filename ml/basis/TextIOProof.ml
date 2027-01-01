@@ -2131,7 +2131,7 @@ let forwardFD_lineForwardFD_not_in_buffer = prove
   get_file_content fs fd = SOME ((content:char list),(pos:num)) /\ (isPREFIX
   extra (dropUntilIncl ((=) (n2w 10)) (MAP (n2w o ORD) (DROP pos content)))
   \/ extra = []) /\ ~(EX ((=) (n2w 10)) buff) ==> forwardFD fs fd (LENGTH
-  extra + LENGTH (takeUntilIncl ((=) (CHR' 10)) (DROP pos content))) =
+  extra + LENGTH (takeUntilIncl ((=) (CHR 10)) (DROP pos content))) =
   TextIOProof_lineForwardFD buff fs fd extra`,
   CHEAT_TAC);;
 

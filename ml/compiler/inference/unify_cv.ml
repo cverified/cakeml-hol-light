@@ -39,8 +39,8 @@ let tcvwalk_pre = prove
 (* tcwalk_pre, which the next block uses, is made by ML code of the source;
    this is what HOL4 knows of it *)
 let tcwalk_pre_def = new_specification ["tcwalk_pre"] (prove
- (`?(tcwalk_pre':infer_t spt->infer_t->bool). cwfs (s:infer_t spt) ==>
-  tcwalk_pre' s (t:infer_t)`,
+ (`?(tcwalk_pre':infer_t spt->infer_t->bool). !(s:infer_t spt) (t:infer_t).
+  cwfs s ==> tcwalk_pre' s t`,
   CHEAT_TAC));;
 
 let tcwalk_pre = prove
@@ -139,20 +139,23 @@ let t_wfs_IMP_cwfs = prove
  (`t_wfs s ==> cwfs (fromAList (fmap_to_alist s))`,
   CHEAT_TAC);;
 
-(* from_infer_t_infer_t_infer_t, which the next block uses, is made by ML
-   code of the source; this is what HOL4 knows of it *)
+(* from_infer_t_infer_t_infer_t and from_infer_t_infer_t_infer_t___1, which
+   the next block uses, are made by ML code of the source; this is what HOL4
+   knows of it *)
 let from_infer_t_infer_t_infer_t_def = new_specification
-  ["from_infer_t_infer_t_infer_t"] (prove
- (`?(from_infer_t_infer_t_infer_t':infer_t->cv). (!(v01:num).
+  ["from_infer_t_infer_t_infer_t"; "from_infer_t_infer_t_infer_t___1"]
+  (prove
+ (`?(from_infer_t_infer_t_infer_t':infer_t->cv)
+  (from_infer_t_infer_t_infer_t___1':infer_t list->cv). (!(v01:num).
   from_infer_t_infer_t_infer_t' (Infer_Tvar_db v01) = cv_Pair (cv_Num 0)
   (cv_Num v01)) /\ (!(v02:infer_t list) (v11:num).
   from_infer_t_infer_t_infer_t' (Infer_Tapp v02 v11) = cv_Pair (cv_Num 1)
-  (cv_Pair (from_infer_t_infer_t_infer_t___1 v02) (cv_Num v11)))
+  (cv_Pair (from_infer_t_infer_t_infer_t___1' v02) (cv_Num v11)))
   /\ (!(v01:num). from_infer_t_infer_t_infer_t' (Infer_Tuvar v01) = cv_Pair
-  (cv_Num 2) (cv_Num v01)) /\ from_infer_t_infer_t_infer_t___1 [] = cv_Num 0
-  /\ (!(v0:infer_t) (v1:infer_t list). from_infer_t_infer_t_infer_t___1 (CONS
-  v0 v1) = cv_Pair (from_infer_t_infer_t_infer_t' v0)
-  (from_infer_t_infer_t_infer_t___1 v1))`,
+  (cv_Num 2) (cv_Num v01)) /\ from_infer_t_infer_t_infer_t___1' [] = cv_Num 0
+  /\ (!(v0:infer_t) (v1:infer_t list). from_infer_t_infer_t_infer_t___1'
+  (CONS v0 v1) = cv_Pair (from_infer_t_infer_t_infer_t' v0)
+  (from_infer_t_infer_t_infer_t___1' v1))`,
   CHEAT_TAC));;
 
 (* cv_tcvwalk, which the next block uses, is made by ML code of the source;

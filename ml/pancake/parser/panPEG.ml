@@ -145,9 +145,11 @@ let keep_nat_def = new_definition
                          panLexer_IntT n -> if n >= (&0) then T else F
                        | _ -> F) mkleaf`;;
 
-let extract_sum_def = define_cases
-  `(extract_sum (INL x) = x) /\
-   (extract_sum (INR x) = x)`;;
+(* the clauses in two quotations: x is (_)INL and (_)INR, which one quotation
+   cannot typecheck *)
+let extract_sum_def = define_cases_clauses
+  [`extract_sum (INL x) = x`;
+   `extract_sum (INR x) = x`];;
 
 let panPEG_choicel_def,panPEG_choicel_ind = define_guess
   `(panPEG_choicel [] = peg_not (peg_empty []) []) /\

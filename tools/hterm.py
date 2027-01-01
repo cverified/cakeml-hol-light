@@ -1960,6 +1960,8 @@ def sml_char(s):
   if len(s) > 1 and s[0] == '\\':
     if s[1:].isdigit(): return chr(int(s[1:]))
     if s[1] == 'u': return chr(int(s[2:], 16))
+    # a control character
+    if s[1] == '^' and len(s) == 3: return chr(ord(s[2]) - 64)
     return esc.get(s[1], s[1])
   return s
 
@@ -1978,7 +1980,8 @@ def sml_string_bytes(s):
       if s[j] == 'u':
         out.extend(chr(int(s[j+1:j+5], 16)).encode('utf-8'))
         i = j + 5; continue
-      out.extend(sml_char(s[i:i+2]).encode('utf-8')); i += 2; continue
+      n = 3 if s[j] == '^' else 2
+      out.extend(sml_char(s[i:i+n]).encode('utf-8')); i += n; continue
     out.extend(s[i].encode('utf-8')); i += 1
   return out
 
@@ -3395,7 +3398,10 @@ class Printer:
                         self.pr(e.body, 0) + ')', PRE_APP, prec)
     if k == 'set':
       if not e.items: return '{}'
-      return '{' + ','.join(self.pr(i, 0) for i in e.items) + '}'
+      # (HOL4 has a ; between two elements: {s, n} is the set of a pair)
+      return '{' + ','.join(
+        '(%s)' % self.pr(i, 0) if i.kind == 'infix' and i.op == ','
+        else self.pr(i, 0) for i in e.items) + '}'
     if k == 'setabs':
       return '{' + self.pr(e.e, 0) + ' | ' + self.pr(e.p, 0) + '}'
     if k == 'setabs2':

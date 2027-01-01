@@ -2,7 +2,7 @@
 (*  compute_syntax: ported from HOL4's
     candle/prover/compute/compute_syntaxScript.sml
     A definition theory, with 10 definitions, 3 datatypes and 1
-    theorem.  Needed by 10 files of the port.  *)
+    theorem.  Needed by 9 files of the port.  *)
 (* ======================================================== *)
 
 (*

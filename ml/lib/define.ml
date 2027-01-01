@@ -3880,11 +3880,27 @@ let cake_cheat tm =
 (* ------------------------------------------------------------------ *)
 
 let translator_ind name width th =
-  let rec widths ty =
+  (* the type variables of a type that are the width of a word, also one
+     inside a datatype (the 'a of Pancake's 'a prog) *)
+  let rec widths seen ty =
     if is_vartype ty then [] else
     match dest_type ty with
       "word",[n] when is_vartype n -> [n]
-    | _,l -> unions (map widths l) in
+    | c,l -> unions (params seen c l :: map (widths seen) l)
+  and params seen c l =
+    if l = [] || mem c seen then [] else
+    try let _,ind,_ = assoc c !inductive_type_store in
+        let vs = variables (concl ind) in
+        let gen = find (fun t -> not (is_vartype t) &&
+                                 fst(dest_type t) = c &&
+                                 forall is_vartype (snd(dest_type t)))
+                    (map type_of vs) in
+        let ws = unions (map (widths (c::seen) o type_of) vs) in
+        filter is_vartype
+          (mapfilter (fun (v,t) -> if mem v ws then t else fail ())
+                     (zip (snd(dest_type gen)) l))
+    with Failure _ -> [] in
+  let widths = widths [] in
   let tm = concl th in
   let tys = unions (map type_of (find_terms (fun t -> is_var t || is_const t)
                       tm) |> map widths) in

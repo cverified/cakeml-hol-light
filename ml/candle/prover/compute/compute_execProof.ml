@@ -54,7 +54,8 @@ let code_rel = cake_inductive
   `(!eqs v1 n v2.
       ~(MEM n v1) ==>
       compute_execProof_code_rel eqs (APPEND (APPEND v1 [n]) v2)
-        ((compute_exec_Var n):compute_exp) ((compute_exec_Var (LENGTH v1)):ce))
+        ((compute_syntax_Var n):compute_exp) ((compute_exec_Var (LENGTH
+          v1)):ce))
         /\
    (!eqs vars n.
       compute_execProof_code_rel eqs vars (compute_syntax_Num n)
@@ -62,13 +63,13 @@ let code_rel = cake_inductive
    (!eqs vars x y x1 y1.
       compute_execProof_code_rel eqs vars x x1 /\
       compute_execProof_code_rel eqs vars y y1 ==>
-      compute_execProof_code_rel eqs vars (compute_exec_Pair x y)
+      compute_execProof_code_rel eqs vars (compute_syntax_Pair x y)
         (compute_exec_Binop compute_exec_Pair x1 y1)) /\
    (!eqs vars x y z x1 y1 z1.
       compute_execProof_code_rel eqs vars x x1 /\
       compute_execProof_code_rel eqs vars y y1 /\
       compute_execProof_code_rel eqs vars z z1 ==>
-      compute_execProof_code_rel eqs vars (compute_exec_If x y z)
+      compute_execProof_code_rel eqs vars (compute_syntax_If x y z)
         (compute_exec_If x1 y1 z1)) /\
    (!eqs vars s x y x1 y1.
       compute_execProof_code_rel eqs vars x x1 /\
@@ -80,7 +81,7 @@ let code_rel = cake_inductive
       n < LENGTH eqs /\ EL n eqs = (f,l,body) /\
       LENGTH l = LENGTH xs /\
       (!k. k < n ==> ~(FST (EL k eqs) = f)) ==>
-      compute_execProof_code_rel eqs vars (compute_exec_App f xs)
+      compute_execProof_code_rel eqs vars (compute_syntax_App f xs)
         (compute_exec_App n xs1)) /\
    (!eqs vars x x1 m.
       compute_execProof_code_rel eqs vars x x1 ==>
@@ -89,7 +90,7 @@ let code_rel = cake_inductive
    (!eqs vars x y x1 y1 b.
       compute_execProof_code_rel eqs vars x x1 /\
       compute_execProof_code_rel eqs vars y y1 ==>
-      compute_execProof_code_rel eqs vars (compute_exec_Binop b x y)
+      compute_execProof_code_rel eqs vars (compute_syntax_Binop b x y)
         (compute_exec_Binop (compute_exec_binop b) x1 y1))`;;
 
 let option_ALOOKUP = prove

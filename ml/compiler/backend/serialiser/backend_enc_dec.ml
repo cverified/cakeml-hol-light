@@ -703,8 +703,8 @@ add_simp clos_known_val_approx_enc'_thm;;
    code of the source; this is its definition *)
 let source_to_flat_next_indices_dec_def = new_definition
   `source_to_flat_next_indices_dec (x:num list) = (##)
-  (\((p1:num),(p1':num),(p2:num)). ?_next_indices recordtype p1 p1' p2) I
-  (prod_dec num_dec (prod_dec num_dec num_dec) x)`;;
+  (\((p1:num),(p1':num),(p2:num)). mk_next_indices p1 p1' p2) I (prod_dec
+  num_dec (prod_dec num_dec num_dec) x)`;;
 
 (* source_to_flat_var_name_dec', which the next block uses, is made by ML
    code of the source; this is what HOL4 knows of it *)
@@ -730,22 +730,22 @@ let source_to_flat_environment_dec_def = new_definition
   `source_to_flat_environment_dec (x:num list) = (##)
   (\((p1:(mlstring,mlstring,num#(num#(num#num) list)
   option)namespace),(p2:(mlstring,mlstring,var_name)namespace)).
-  ?_environment recordtype p1 p2) I (prod_dec (namespace_dec (prod_dec
+  mk_source_to_flat_environment p1 p2) I (prod_dec (namespace_dec (prod_dec
   num_dec (option_dec (prod_dec num_dec (list_dec (prod_dec num_dec
   num_dec)))))) (namespace_dec source_to_flat_var_name_dec) x)`;;
 
 (* flat_pattern_config_dec, which the next block uses, is made by ML code of
    the source; this is its definition *)
 let flat_pattern_config_dec_def = new_definition
-  `flat_pattern_config_dec (x:num list) = (##) (\(y:num). ?_config recordtype
-  y) I (num_dec x)`;;
+  `flat_pattern_config_dec (x:num list) = (##) (\(y:num).
+  mk_flat_pattern_config y) I (num_dec x)`;;
 
 (* source_to_flat_environment_store_dec, which the next block uses, is made
    by ML code of the source; this is its definition *)
 let source_to_flat_environment_store_dec_def = new_definition
   `source_to_flat_environment_store_dec (x:num list) = (##)
-  (\((p1:num),(p2:(source_to_flat_environment spt) spt)). ?_environment_store
-  recordtype p1 p2) I (prod_dec num_dec (spt_dec (spt_dec
+  (\((p1:num),(p2:(source_to_flat_environment spt) spt)).
+  mk_environment_store p1 p2) I (prod_dec num_dec (spt_dec (spt_dec
   source_to_flat_environment_dec)) x)`;;
 
 (* source_to_flat_config_dec, which the next block uses, is made by ML code
@@ -753,10 +753,11 @@ let source_to_flat_environment_store_dec_def = new_definition
 let source_to_flat_config_dec_def = new_definition
   `source_to_flat_config_dec (x:num list) = (##)
   (\((p1:next_indices),(p1':source_to_flat_environment),
-  (p1'':flat_pattern_config),(p2:environment_store)). ?_config recordtype p1
-  p1' p1'' p2) I (prod_dec source_to_flat_next_indices_dec (prod_dec
-  source_to_flat_environment_dec (prod_dec flat_pattern_config_dec
-  source_to_flat_environment_store_dec)) x)`;;
+  (p1'':flat_pattern_config),(p2:environment_store)).
+  mk_source_to_flat_config p1 p1' p1'' p2) I (prod_dec
+  source_to_flat_next_indices_dec (prod_dec source_to_flat_environment_dec
+  (prod_dec flat_pattern_config_dec
+    source_to_flat_environment_store_dec)) x)`;;
 
 (* clos_known_val_approx_dec, which the next block uses, is made by ML code
    of the source; this is its definition *)
@@ -768,7 +769,7 @@ let clos_known_val_approx_dec_def = new_definition
    the source; this is its definition *)
 let clos_known_config_dec_def = new_definition
   `clos_known_config_dec (x:num list) = (##)
-  (\((p1:num),(p1':num),(p1'':num),(p2:val_approx spt)). ?_config recordtype
+  (\((p1:num),(p1':num),(p1'':num),(p2:val_approx spt)). mk_clos_known_config
   p1 p1' p1'' p2) I (prod_dec num_dec (prod_dec num_dec (prod_dec num_dec
   (spt_dec clos_known_val_approx_dec))) x)`;;
 
@@ -783,7 +784,7 @@ let clos_to_bvl_config_dec_def = new_definition
   `clos_to_bvl_config_dec (x:num list) = (##)
   (\((p1:num),(p1':num),(p1'':bool),(p13:clos_known_config
   option),(p12:bool),((p11:1 spt),(p2:(num#num#clos_exp) list)),(p2':num)).
-  ?_config recordtype p1 p1' p1'' p13 p12 (p11,p2) p2') I (prod_dec num_dec
+  mk_clos_to_bvl_config p1 p1' p1'' p13 p12 (p11,p2) p2') I (prod_dec num_dec
   (prod_dec num_dec (prod_dec bool_dec (prod_dec (option_dec
   clos_known_config_dec) (prod_dec bool_dec (prod_dec (prod_dec (spt_dec
   unit_dec) (list_dec (prod_dec num_dec (prod_dec num_dec
@@ -804,11 +805,11 @@ let bvi_exp_dec_def = new_definition
 let bvl_to_bvi_config_dec_def = new_definition
   `bvl_to_bvi_config_dec (x:num list) = (##)
   (\((p1:num),(p1':num),(p1'':bool),(p16:num),(p15:num),(p14:num),(p13:bool),
-  (p12:bool),(p11:(num#bvl_exp) spt),(p2:(num#bvi_exp) spt)). ?_config
-  recordtype p1 p1' p1'' p16 p15 p14 p13 p12 p11 p2) I (prod_dec num_dec
-  (prod_dec num_dec (prod_dec bool_dec (prod_dec num_dec (prod_dec num_dec
-  (prod_dec num_dec (prod_dec bool_dec (prod_dec bool_dec (prod_dec (spt_dec
-  (prod_dec num_dec bvl_exp_dec)) (spt_dec (prod_dec num_dec
+  (p12:bool),(p11:(num#bvl_exp) spt),(p2:(num#bvi_exp) spt)).
+  mk_bvl_to_bvi_config p1 p1' p1'' p16 p15 p14 p13 p12 p11 p2) I (prod_dec
+  num_dec (prod_dec num_dec (prod_dec bool_dec (prod_dec num_dec (prod_dec
+  num_dec (prod_dec num_dec (prod_dec bool_dec (prod_dec bool_dec (prod_dec
+  (spt_dec (prod_dec num_dec bvl_exp_dec)) (spt_dec (prod_dec num_dec
   bvi_exp_dec)))))))))) x)`;;
 
 (* data_to_word_gc_kind_dec', which the next block uses, is made by ML code
@@ -833,30 +834,30 @@ let data_to_word_gc_kind_dec_def = new_definition
 let data_to_word_config_dec_def = new_definition
   `data_to_word_config_dec (x:num list) = (##)
   (\((p1:num),(p1':num),(p1'':num),(p17:num),(p16:bool),(p15:bool),(p14:bool)
-  ,(p13:bool),(p12:bool),(p11:bool),(p2:gc_kind)). ?_config recordtype p1 p1'
-  p1'' p17 p16 p15 p14 p13 p12 p11 p2) I (prod_dec num_dec (prod_dec num_dec
-  (prod_dec num_dec (prod_dec num_dec (prod_dec bool_dec (prod_dec bool_dec
-  (prod_dec bool_dec (prod_dec bool_dec (prod_dec bool_dec (prod_dec bool_dec
-  data_to_word_gc_kind_dec))))))))) x)`;;
+  ,(p13:bool),(p12:bool),(p11:bool),(p2:gc_kind)). mk_data_to_word_config p1
+  p1' p1'' p17 p16 p15 p14 p13 p12 p11 p2) I (prod_dec num_dec (prod_dec
+  num_dec (prod_dec num_dec (prod_dec num_dec (prod_dec bool_dec (prod_dec
+  bool_dec (prod_dec bool_dec (prod_dec bool_dec (prod_dec bool_dec (prod_dec
+  bool_dec data_to_word_gc_kind_dec))))))))) x)`;;
 
 (* word_to_word_config_dec, which the next block uses, is made by ML code of
    the source; this is its definition *)
 let word_to_word_config_dec_def = new_definition
   `word_to_word_config_dec (x:num list) = (##) (\((p1:num),(p2:((num spt)
-  option) list)). ?_config recordtype p1 p2) I (prod_dec num_dec (list_dec
+  option) list)). mk_word_to_word_config p1 p2) I (prod_dec num_dec (list_dec
   (option_dec (spt_dec num_dec))) x)`;;
 
 (* word_to_stack_config_dec, which the next block uses, is made by ML code
    of the source; this is its definition *)
 let word_to_stack_config_dec_def = new_definition
   `word_to_stack_config_dec (x:num list) = (##) (\((p1:num),(p2:num spt)).
-  ?_config recordtype p1 p2) I (prod_dec num_dec (spt_dec num_dec) x)`;;
+  mk_word_to_stack_config p1 p2) I (prod_dec num_dec (spt_dec num_dec) x)`;;
 
 (* stack_to_lab_config_dec, which the next block uses, is made by ML code of
    the source; this is its definition *)
 let stack_to_lab_config_dec_def = new_definition
   `stack_to_lab_config_dec (x:num list) = (##) (\((p1:num
-  spt),(p1':bool),(p2:bool)). ?_config recordtype p1 p1' p2) I (prod_dec
+  spt),(p1':bool),(p2:bool)). mk_stack_to_lab_config p1 p1' p2) I (prod_dec
   (spt_dec num_dec) (prod_dec bool_dec bool_dec) x)`;;
 
 (* ffi_shmem_op_dec', which the next block uses, is made by ML code of the
@@ -885,16 +886,16 @@ let ffi_ffiname_dec_def = new_definition
    ML code of the source; this is its definition *)
 let lab_to_target_shmem_info_num_dec_def = new_definition
   `lab_to_target_shmem_info_num_dec (x:num list) = (##) (\((p1:num),(p1':8
-  word),(p1'':num),(p12:num),(p11:num),(p2:num)). ?_shmem_info_num recordtype
-  p1 p1' p1'' p12 p11 p2) I (prod_dec num_dec (prod_dec word_dec (prod_dec
-  num_dec (prod_dec num_dec (prod_dec num_dec num_dec)))) x)`;;
+  word),(p1'':num),(p12:num),(p11:num),(p2:num)). mk_shmem_info_num p1 p1'
+  p1'' p12 p11 p2) I (prod_dec num_dec (prod_dec word_dec (prod_dec num_dec
+  (prod_dec num_dec (prod_dec num_dec num_dec)))) x)`;;
 
 (* lab_to_target_config_dec, which the next block uses, is made by ML code
    of the source; this is its definition *)
 let lab_to_target_config_dec_def = new_definition
   `lab_to_target_config_dec (x:num list) = (##) (\((p1:(num spt)
   spt),(p1':(num#num#num) list),(p1'':num),(p13:num),(p12:(ffiname list)
-  option),(p11:shmem_info_num list),(p2:num)). ?_config recordtype p1 p1'
+  option),(p11:shmem_info_num list),(p2:num)). mk_lab_to_target_config p1 p1'
   p1'' p13 p12 p11 p2) I (prod_dec (spt_dec (spt_dec num_dec)) (prod_dec
   (list_dec (prod_dec num_dec (prod_dec num_dec num_dec))) (prod_dec num_dec
   (prod_dec num_dec (prod_dec (option_dec (list_dec ffi_ffiname_dec))
@@ -905,8 +906,8 @@ let lab_to_target_config_dec_def = new_definition
 let presLang_tap_config_dec'_def = new_specification
   ["presLang_tap_config_dec'"] (prove
  (`?(presLang_tap_config_dec'':num_tree->tap_config). !(n:num) (xs:num_tree
-  list). presLang_tap_config_dec'' (Tree n xs) = ?_tap_config recordtype
-  (bool_dec' (num_tree_enc_dec_nth 0 xs))`,
+  list). presLang_tap_config_dec'' (Tree n xs) = mk_tap_config (bool_dec'
+  (num_tree_enc_dec_nth 0 xs))`,
   CHEAT_TAC));;
 
 (* presLang_tap_config_dec, which the next block uses, is made by ML code of
@@ -922,14 +923,14 @@ let backend_config_dec_def = new_definition
   (p1'':bvl_to_bvi_config),(p17:data_to_word_config),
   (p16:word_to_word_config),(p15:word_to_stack_config),
   (p14:stack_to_lab_config),(p13:lab_to_target_config),(p12:(mlstring#num
-  #num) list),(p11:tap_config),(p2:mlstring list)). ?_config recordtype p1
-  p1' p1'' p17 p16 p15 p14 p13 p12 p11 p2) I (prod_dec
-  source_to_flat_config_dec (prod_dec clos_to_bvl_config_dec (prod_dec
-  bvl_to_bvi_config_dec (prod_dec data_to_word_config_dec (prod_dec
-  word_to_word_config_dec (prod_dec word_to_stack_config_dec (prod_dec
-  stack_to_lab_config_dec (prod_dec lab_to_target_config_dec (prod_dec
-  (list_dec (prod_dec mlstring_dec (prod_dec num_dec num_dec))) (prod_dec
-  presLang_tap_config_dec (list_dec mlstring_dec)))))))))) x)`;;
+  #num) list),(p11:tap_config),(p2:mlstring list)). mk_backend_config p1 p1'
+  p1'' p17 p16 p15 p14 p13 p12 p11 p2) I (prod_dec source_to_flat_config_dec
+  (prod_dec clos_to_bvl_config_dec (prod_dec bvl_to_bvi_config_dec (prod_dec
+  data_to_word_config_dec (prod_dec word_to_word_config_dec (prod_dec
+  word_to_stack_config_dec (prod_dec stack_to_lab_config_dec (prod_dec
+  lab_to_target_config_dec (prod_dec (list_dec (prod_dec mlstring_dec
+  (prod_dec num_dec num_dec))) (prod_dec presLang_tap_config_dec (list_dec
+  mlstring_dec)))))))))) x)`;;
 
 (* source_to_flat_next_indices_enc, which the next block uses, is made by ML
    code of the source; this is its definition *)
@@ -1145,8 +1146,7 @@ let lab_to_target_config_enc_def = new_definition
 let presLang_tap_config_enc'_def = new_specification
   ["presLang_tap_config_enc'"] (prove
  (`?(presLang_tap_config_enc'':tap_config->num_tree). !(v0:bool).
-  presLang_tap_config_enc'' (?_tap_config recordtype v0) = Tree 0 [bool_enc'
-  v0]`,
+  presLang_tap_config_enc'' (mk_tap_config v0) = Tree 0 [bool_enc' v0]`,
   CHEAT_TAC));;
 
 (* presLang_tap_config_enc, which the next block uses, is made by ML code of

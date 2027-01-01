@@ -101,7 +101,7 @@ let mk_inr_def = new_definition
    ast_Let (SOME (implode "x")) e (ast_Con (SOME (Short (implode "Inr")))
      [ast_Var (Short (implode "x"))])`;;
 
-(* the clauses in 6 quotations: es is (exp list) and (_)list; l is lit and
+(* the clauses in 7 quotations: es is (exp list) and (_)list; l is lit and
    locs; pes is ((pat # exp) list), (_)list and (_#_)list; recfuns is ((varN
    # varN # exp) list), (_#_)list, (_)list and (_#_#_)list; v is 'n and
    ((modN , varN) id), which one quotation cannot typecheck *)
@@ -223,8 +223,8 @@ let mk_single_app_def,mk_single_app_ind = define_guess_clauses
             (mk_single_appps fname allow_fname pes) (\pes.
           SOME (CONS (p,e) pes)))) /\
     (mk_single_appps fname allow_fname [] =
-        SOME []) /\
-    (mk_single_appr fname allow_fname (CONS (f,x,e) recfuns) =
+        SOME [])`;
+   `(mk_single_appr fname allow_fname (CONS (f,x,e) recfuns) =
         let fname' = (if SOME x = fname then NONE else fname) in
         OPTION_BIND (mk_single_app fname allow_fname e) (\e. OPTION_BIND
             (mk_single_appr fname allow_fname recfuns) (\recfun.
@@ -1038,7 +1038,7 @@ let then_tyerr_def = new_definition
   `then_tyerr e =
    ast_Let NONE e cause_type_error`;;
 
-(* the clauses in 6 quotations: es is (exp list) and (_)list; l is lit and
+(* the clauses in 7 quotations: es is (exp list) and (_)list; l is lit and
    locs; pes is ((pat # exp) list), (_)list and (_#_)list; recfuns is ((varN
    # varN # exp) list), (_#_)list, (_)list and (_#_#_)list; v is 'n and
    ((modN , varN) id), which one quotation cannot typecheck *)
@@ -1162,8 +1162,8 @@ let make_single_app_def,make_single_app_ind = define_guess_clauses
             (make_single_appps fname allow_fname pes) (\pes.
           SOME (CONS (p,e) pes)))) /\
     (make_single_appps fname allow_fname [] =
-        SOME []) /\
-    (make_single_appr fname (CONS (f,x,e) recfuns) =
+        SOME [])`;
+   `(make_single_appr fname (CONS (f,x,e) recfuns) =
         let fname' = (if SOME x = fname then NONE else fname) in
         OPTION_BIND (make_single_app fname F e) (\e. OPTION_BIND
             (make_single_appr fname recfuns) (\recfun.

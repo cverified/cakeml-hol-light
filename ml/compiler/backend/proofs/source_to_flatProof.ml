@@ -2239,17 +2239,17 @@ let source_to_flatProof_compile_prog_semantics = prove
     `precondition1 interp g s1 env1 conf eval_conf prog ==>
       ~(semantics_prog s1 env1 prog ffi_Fail) ==>
       semantics_prog s1 env1 prog
-         (semantics_semantics eval_conf (semanticPrimitives_state_ffi s1)
+         (flatSem_semantics eval_conf (semanticPrimitives_state_ffi s1)
              (SND (source_to_flat_compile_prog conf prog)))`),
   CHEAT_TAC);;
 
 (* - connect semantics theorems of flat-to-flat passes --------------------- *)
 
 let compile_flat_correct = prove
- (`install_conf_rel cfg ec1 ec2 /\ ~(semantics_semantics ec1 ffi prog =
+ (`install_conf_rel cfg ec1 ec2 /\ ~(flatSem_semantics ec1 ffi prog =
   ffi_Fail) ==>
-   semantics_semantics ec1 ffi prog =
-   semantics_semantics ec2 ffi (compile_flat cfg prog)`,
+   flatSem_semantics ec1 ffi prog =
+   flatSem_semantics ec2 ffi (compile_flat cfg prog)`,
   CHEAT_TAC);;
 
 let precondition_def = new_definition
@@ -2265,7 +2265,7 @@ let source_to_flatProof_compile_semantics = prove
     `precondition interp s env cfg ec prog ==>
      ~(semantics_prog s env prog ffi_Fail) ==>
      semantics_prog s env prog
-        (semantics_semantics ec (semanticPrimitives_state_ffi s) (SND
+        (flatSem_semantics ec (semanticPrimitives_state_ffi s) (SND
           (source_to_flat_compile cfg prog)))`),
   CHEAT_TAC);;
 

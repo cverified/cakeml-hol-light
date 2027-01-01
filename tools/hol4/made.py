@@ -116,7 +116,7 @@ def main():
       for c in v[2].split(): out[v[0], c] = v
   totext.read_types()
   db = dbmod.Db()
-  lost, lib, gone = [], collections.Counter(), set()
+  lost, lib, gone, at = [], collections.Counter(), set(), {}
   kinds = {thy: (path, kind) for thy, path, kind in db.order}
   rows, blocks, done = {}, {}, set()
 
@@ -178,7 +178,7 @@ def main():
       k, t = 'decl', exists(('C', 'bool', 'T', ('t', 'min', 'bool')),
                             (thy, c), ty)
     elif n is None:
-      gone.add((thy, c)); return
+      gone.add((thy, c)); at.setdefault((thy, c), block); return
     else:
       for a, d in uses(row[n], thy):
         need(a, d, block if a == thy else '*end*')
@@ -208,10 +208,19 @@ def main():
     for b in blocks[thy]:
       if b in row:
         for a, c in uses(row[b], thy): need(a, c, b if a == thy else '*end*')
+  # what no theorem is the definition of has a name and a type
+  for thy, c in sorted(gone):
+    x = next((x for x in dump(thy).values() if (thy, c) in uses(x, thy)),
+             None)
+    if x is None: lost.append('%s.%s' % (thy, c)); continue
+    out[thy, c] = [thy, at[thy, c], c, 'name', totext.Text().theorem(
+      exists(('C', 'bool', 'T', ('t', 'min', 'bool')), (thy, c),
+             typeof(totext.read(x), (thy, c))))]
+    order.append((thy, c))
   with open(T + 'made.txt', 'w') as g:
     for k in order: g.write('\t'.join(out[k]) + '\n')
   print('%d constants' % len(order))
-  for x in lost + sorted('.'.join(x) for x in gone): print('  nothing of ' + x)
+  for x in lost: print('  nothing of ' + x)
   print('of the library and not in the port:', ' '.join(sorted(lib)))
 
 

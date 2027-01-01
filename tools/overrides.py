@@ -3655,6 +3655,11 @@ check_type = checked('Tyvar v3 | Tyapp v4 v5')
 check_term = checked('Var v8 v9 | Const v10 v11 | Comb v12 v13 | Abs v14 v15')
 
 ANTIQUOTE = {
+  # the order that word_alloc's canonize_moves sorts by, which the source
+  # takes out of its definition
+  ('backend_cv', 'tm'):
+    '(\\(p1,x1,y1) (p2,x2,y2). if x1 = x2 then (if y1 = y2 then p1 < p2 '
+    'else y1 < y2) else x1 < x2)',
   ('runtime_check', 't1'): check_type('t1'),
   ('runtime_check', 't2'): check_type('t2'),
   ('runtime_check', 'tm'): check_term('tm'),
@@ -5200,6 +5205,11 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  # the program defines tabulate twice, and each is what the theorem after
+  # it is about
+  ('ListProg', 'tabulate_aux_inv_spec'): [
+    ('List_tabulate_v', 'tabulate_aux_v')],
+  ('ListProg', 'tabulate_inv_spec'): [('List_tabulate_v', 'tabulate_1_v')],
   ('fromSexp', 'monad_bind_FAIL'): [('monad_bind m1', 'OPTION_BIND m1')],
   ('RatProg', 'int_divides_ABS'): [
     ('x int_divides y', 'x divides (y:int)'),
@@ -6320,6 +6330,10 @@ THM_PATCH = {
 # what the port does with the rest of it.  The port raises where
 # a patch does not apply, so a patch cannot go quietly stale.
 DEF_PATCH = {
+  # (a t of its own, next to the list t)
+  ('to_data_cv', 'compile_decs_alt_def'): [
+    ('SOME (source_to_flat_Glob t i)', "SOME (source_to_flat_Glob t' i)"),
+    ('(pv,source_to_flat_Glob t i)', "(pv,source_to_flat_Glob t' i)")],
   # the first expression is one of compute_syntax, and the second the
   # one that compute_exec makes of it
   ('compute_execProof', 'code_rel'): [

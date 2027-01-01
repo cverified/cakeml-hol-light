@@ -141,8 +141,8 @@ let check_consts_thm = prove
    check_consts ars f r s = (res,s') ==>
      s = s' /\
      (!tm. ~(res = M_failure (holKernel_Clash tm))) /\
-     (!u. res = M_success u ==> ALL (\(c,n). MEM (c,n) ars) ((\ctxt. FLAT
-       (MAP consts_of_upd ctxt)) r))`,
+     (!u. res = M_success u ==> ALL (\(c,n). MEM (c,n) ars) (compute_const_list
+       r))`,
   CHEAT_TAC);;
 
 let map_check_consts_thm = prove
@@ -155,8 +155,7 @@ let map_check_consts_thm = prove
        (!u. res = M_success u ==>
          (!f vs cv.
            MEM (f,vs,cv) ceqs ==>
-           ALL (\(c,n). MEM (c,n) ars) ((\ctxt. FLAT (MAP consts_of_upd
-             ctxt)) cv)))`,
+           ALL (\(c,n). MEM (c,n) ars) (compute_const_list cv)))`,
   CHEAT_TAC);;
 
 let check_consts_ok = prove

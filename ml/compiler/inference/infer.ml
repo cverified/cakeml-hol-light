@@ -1052,7 +1052,7 @@ let constrain_op_error_msg_sanity = prove
      IS_PREFIX (explode msg) "Thunk"`,
   CHEAT_TAC);;
 
-(* the clauses in 6 quotations: es is (exp list) and (_)list; funs is ((varN
+(* the clauses in 7 quotations: es is (exp list) and (_)list; funs is ((varN
    # varN # exp) list), (_#_)list, (_)list and (_#_#_)list; pes is ((pat #
    exp) list), (_)list and (_#_)list; x is varN and (varN option), which one
    quotation cannot typecheck *)
@@ -1207,12 +1207,12 @@ let infer_e_def,infer_e_ind = assume_definition_rec_clauses
                         (add_constraint l t2 t2') (\one. st_ex_bind (infer_pes
                         l ienv pes t1 t2) (\one.
            st_ex_return one))))))) /\
-    (infer_funs l ienv [] = st_ex_return []) /\
-    (infer_funs l ienv (CONS (f,x,e) funs) =
+    (infer_funs l ienv [] = st_ex_return [])`;
+   `infer_funs l ienv (CONS (f,x,e) funs) =
         st_ex_bind fresh_uvar (\uvar. st_ex_bind (infer_e l
             (inf_env_inf_v_fupd (K (nsBind x (0,uvar) (inf_env_inf_v ienv)))
             ienv) e) (\t. st_ex_bind (infer_funs l ienv funs) (\ts.
-           st_ex_return (CONS (Infer_Tapp [uvar; t] Tfn_num) ts)))))`];;
+           st_ex_return (CONS (Infer_Tapp [uvar; t] Tfn_num) ts))))`];;
 
 (* [local] *)
 let FUN_EQ_THM_state = prove

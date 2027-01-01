@@ -54,7 +54,7 @@ let _ = do_list hide_constant ["id"];;
 
 (* HOL4 backend_cvScript.sml:11: ML code, not ported *)
 
-(* the clauses in 6 quotations: a is ast_t and locs; es is (exp list),
+(* the clauses in 7 quotations: a is ast_t and locs; es is (exp list),
    (_)list, (_#_)list and (_#_#_)list; funs is ((varN # varN # exp) list) and
    (_)list; pes is ((pat # exp) list) and (_)list; x is varN and (varN
    option), which one quotation cannot typecheck *)
@@ -99,23 +99,34 @@ let collect_conses_def,collect_conses_ind = define_guess_clauses
     (collect_conses_list2 p [] = p)`;
    `(collect_conses_list2 p (CONS (v,e) es) =
          collect_conses_list2 (collect_conses p e) es) /\
-    (collect_conses_list3 p [] = p) /\
-    (collect_conses_list3 p (CONS (v,x,e) es) =
-         collect_conses_list3 (collect_conses p e) es)`];;
+    (collect_conses_list3 p [] = p)`;
+   `collect_conses_list3 p (CONS (v,x,e) es) =
+         collect_conses_list3 (collect_conses p e) es`];;
 
 (* HOL4 backend_cvScript.sml:58: ML code, not ported *)
 
-(* collect_conses_pre, which the next block uses, is made by ML code of the
-   source; this is what HOL4 knows of it *)
-let collect_conses_pre_def = new_specification ["collect_conses_pre"] (prove
+(* collect_conses_pre and collect_conses_list_pre and
+   collect_conses_list2_pre and collect_conses_list3_pre, which the next
+   block uses, are made by ML code of the source; this is what HOL4 knows of
+   it *)
+let collect_conses_pre_def = new_specification ["collect_conses_pre";
+  "collect_conses_list_pre"; "collect_conses_list2_pre";
+  "collect_conses_list3_pre"] (prove
  (`?(collect_conses_pre':((mlstring,mlstring)namespace_id#num)
-  list->ast_exp->bool). (!(p:((mlstring,mlstring)namespace_id#num) list)
-  (v3:ast_exp). collect_conses_pre' p v3)
-  /\ (!(p:((mlstring,mlstring)namespace_id#num) list) (v2:ast_exp list).
-  collect_conses_list_pre p v2) /\ (!(p:((mlstring,mlstring)namespace_id#num)
-  list) (v1:(ast_pat#ast_exp) list). collect_conses_list2_pre p v1)
+  list->ast_exp->bool)
+  (collect_conses_list_pre':((mlstring,mlstring)namespace_id#num)
+  list->ast_exp list->bool)
+  (collect_conses_list2_pre':((mlstring,mlstring)namespace_id#num)
+  list->(ast_pat#ast_exp) list->bool)
+  (collect_conses_list3_pre':((mlstring,mlstring)namespace_id#num)
+  list->(mlstring#mlstring#ast_exp) list->bool).
+  (!(p:((mlstring,mlstring)namespace_id#num) list) (v3:ast_exp).
+  collect_conses_pre' p v3) /\ (!(p:((mlstring,mlstring)namespace_id#num)
+  list) (v2:ast_exp list). collect_conses_list_pre' p v2)
+  /\ (!(p:((mlstring,mlstring)namespace_id#num) list) (v1:(ast_pat#ast_exp)
+  list). collect_conses_list2_pre' p v1)
   /\ (!(p:((mlstring,mlstring)namespace_id#num) list)
-  (v:(mlstring#mlstring#ast_exp) list). collect_conses_list3_pre p v)`,
+  (v:(mlstring#mlstring#ast_exp) list). collect_conses_list3_pre' p v)`,
   CHEAT_TAC));;
 
 (* [cv_pre] *)
@@ -203,16 +214,20 @@ let to_do_con_checks = prove
 
 (* HOL4 backend_cvScript.sml:179-181: ML code, not ported *)
 
-(* evaluate_dec_check_cons_dec_list_pre, which the next block uses, is made
-   by ML code of the source; this is what HOL4 knows of it *)
+(* evaluate_dec_check_cons_dec_list_pre and evaluate_dec_check_cons_dec_pre,
+   which the next block uses, are made by ML code of the source; this is
+   what HOL4 knows of it *)
 let evaluate_dec_check_cons_dec_list_pre_def = new_specification
-  ["evaluate_dec_check_cons_dec_list_pre"] (prove
+  ["evaluate_dec_check_cons_dec_list_pre";
+  "evaluate_dec_check_cons_dec_pre"] (prove
  (`?(evaluate_dec_check_cons_dec_list_pre':(mlstring,mlstring,num
-  #stamp)namespace->dec list->bool).
+  #stamp)namespace->dec list->bool)
+  (evaluate_dec_check_cons_dec_pre':(mlstring,mlstring,num
+  #stamp)namespace->dec->bool).
   (!(env_c:(mlstring,mlstring,num#stamp)namespace) (v1:dec list).
   evaluate_dec_check_cons_dec_list_pre' env_c v1)
   /\ (!(env_c:(mlstring,mlstring,num#stamp)namespace) (v:dec).
-  evaluate_dec_check_cons_dec_pre env_c v)`,
+  evaluate_dec_check_cons_dec_pre' env_c v)`,
   CHEAT_TAC));;
 
 (* [cv_pre] *)
@@ -277,18 +292,19 @@ let backend_cv_spt_enc_def = spt_enc_def;;
 (* HOL4 backend_cvScript.sml:286-290: the ML values that the definitions
    below antiquote *)
 
-(* const_enc_aux, which the next block uses, is made by ML code of the
-   source; this is what HOL4 knows of it *)
-let const_enc_aux_def = new_specification ["const_enc_aux"] (prove
- (`?(const_enc_aux':const->num_tree). (!(v03:num) (v1:const list).
-  const_enc_aux' (ConstCons v03 v1) = Tree 0 [num_enc' v03; Tree 0
-  (const_enc_aux_list v1)]) /\ (!(v02:int). const_enc_aux' (ConstInt v02) =
-  Tree 1 [int_enc' v02]) /\ (!(v01:mlstring). const_enc_aux' (ConstStr v01) =
-  Tree 2 [backend_enc_dec_mlstring_enc' v01]) /\ (!(v0:64 word).
-  const_enc_aux' (ConstWord64 v0) = Tree 3 [word64_enc' v0])
-  /\ const_enc_aux_list [] = [] /\ (!(h:const) (t:const list).
-  const_enc_aux_list (CONS h t) = CONS (const_enc_aux' h) (const_enc_aux_list
-  t))`,
+(* const_enc_aux and const_enc_aux_list, which the next block uses, are made
+   by ML code of the source; this is what HOL4 knows of it *)
+let const_enc_aux_def = new_specification ["const_enc_aux";
+  "const_enc_aux_list"] (prove
+ (`?(const_enc_aux':const->num_tree) (const_enc_aux_list':const
+  list->num_tree list). (!(v03:num) (v1:const list). const_enc_aux'
+  (ConstCons v03 v1) = Tree 0 [num_enc' v03; Tree 0 (const_enc_aux_list'
+  v1)]) /\ (!(v02:int). const_enc_aux' (ConstInt v02) = Tree 1 [int_enc'
+  v02]) /\ (!(v01:mlstring). const_enc_aux' (ConstStr v01) = Tree 2
+  [backend_enc_dec_mlstring_enc' v01]) /\ (!(v0:64 word). const_enc_aux'
+  (ConstWord64 v0) = Tree 3 [word64_enc' v0]) /\ const_enc_aux_list' [] = []
+  /\ (!(h:const) (t:const list). const_enc_aux_list' (CONS h t) = CONS
+  (const_enc_aux' h) (const_enc_aux_list' t))`,
   CHEAT_TAC));;
 
 (* HOL4 backend_cvScript.sml:292-295: the definition *)
@@ -308,28 +324,30 @@ let const_enc_aux_thm = prove
 (* HOL4 backend_cvScript.sml:314-318: the ML values that the definitions
    below antiquote *)
 
-(* bvl_exp_enc_aux, which the next block uses, is made by ML code of the
-   source; this is what HOL4 knows of it *)
-let bvl_exp_enc_aux_def = new_specification ["bvl_exp_enc_aux"] (prove
- (`?(bvl_exp_enc_aux':bvl_exp->num_tree). (!(v01:num). bvl_exp_enc_aux'
-  (bvl_Var v01) = Tree 0 [num_enc' v01]) /\ (!(v02:bvl_exp) (v13:bvl_exp)
-  (v21:bvl_exp). bvl_exp_enc_aux' (bvl_If v02 v13 v21) = Tree 1
-  [bvl_exp_enc_aux' v02; bvl_exp_enc_aux' v13; bvl_exp_enc_aux' v21])
-  /\ (!(v03:bvl_exp list) (v13:bvl_exp). bvl_exp_enc_aux' (bvl_Let v03 v13) =
-  Tree 2 [Tree 0 (bvl_exp_enc_aux_list v03); bvl_exp_enc_aux' v13])
-  /\ (!(v02:bvl_exp). bvl_exp_enc_aux' (bvl_Raise v02) = Tree 3
-  [bvl_exp_enc_aux' v02]) /\ (!(v02:bvl_exp) (v13:bvl_exp). bvl_exp_enc_aux'
-  (bvl_Handle v02 v13) = Tree 4 [bvl_exp_enc_aux' v02; bvl_exp_enc_aux' v13])
-  /\ (!(v02:bvl_exp). bvl_exp_enc_aux' (bvl_Tick v02) = Tree 5
-  [bvl_exp_enc_aux' v02]) /\ (!(v01:num) (v12:num option) (v2:bvl_exp list).
-  bvl_exp_enc_aux' (bvl_Call v01 v12 v2) = Tree 6 [num_enc' v01; option_enc'
-  num_enc' v12; Tree 0 (bvl_exp_enc_aux_list v2)]) /\ (!(v01:num) (v11:num).
+(* bvl_exp_enc_aux and bvl_exp_enc_aux_list, which the next block uses, are
+   made by ML code of the source; this is what HOL4 knows of it *)
+let bvl_exp_enc_aux_def = new_specification ["bvl_exp_enc_aux";
+  "bvl_exp_enc_aux_list"] (prove
+ (`?(bvl_exp_enc_aux':bvl_exp->num_tree) (bvl_exp_enc_aux_list':bvl_exp
+  list->num_tree list). (!(v01:num). bvl_exp_enc_aux' (bvl_Var v01) = Tree 0
+  [num_enc' v01]) /\ (!(v02:bvl_exp) (v13:bvl_exp) (v21:bvl_exp).
+  bvl_exp_enc_aux' (bvl_If v02 v13 v21) = Tree 1 [bvl_exp_enc_aux' v02;
+  bvl_exp_enc_aux' v13; bvl_exp_enc_aux' v21]) /\ (!(v03:bvl_exp list)
+  (v13:bvl_exp). bvl_exp_enc_aux' (bvl_Let v03 v13) = Tree 2 [Tree 0
+  (bvl_exp_enc_aux_list' v03); bvl_exp_enc_aux' v13]) /\ (!(v02:bvl_exp).
+  bvl_exp_enc_aux' (bvl_Raise v02) = Tree 3 [bvl_exp_enc_aux' v02])
+  /\ (!(v02:bvl_exp) (v13:bvl_exp). bvl_exp_enc_aux' (bvl_Handle v02 v13) =
+  Tree 4 [bvl_exp_enc_aux' v02; bvl_exp_enc_aux' v13]) /\ (!(v02:bvl_exp).
+  bvl_exp_enc_aux' (bvl_Tick v02) = Tree 5 [bvl_exp_enc_aux' v02])
+  /\ (!(v01:num) (v12:num option) (v2:bvl_exp list). bvl_exp_enc_aux'
+  (bvl_Call v01 v12 v2) = Tree 6 [num_enc' v01; option_enc' num_enc' v12;
+  Tree 0 (bvl_exp_enc_aux_list' v2)]) /\ (!(v01:num) (v11:num).
   bvl_exp_enc_aux' (bvl_Force v01 v11) = Tree 7 [num_enc' v01; num_enc' v11])
   /\ (!(v0:clos_op) (v1:bvl_exp list). bvl_exp_enc_aux' (bvl_Op v0 v1) = Tree
-  8 [closLang_op_enc' v0; Tree 0 (bvl_exp_enc_aux_list v1)])
-  /\ bvl_exp_enc_aux_list [] = [] /\ (!(h:bvl_exp) (t:bvl_exp list).
-  bvl_exp_enc_aux_list (CONS h t) = CONS (bvl_exp_enc_aux' h)
-  (bvl_exp_enc_aux_list t))`,
+  8 [closLang_op_enc' v0; Tree 0 (bvl_exp_enc_aux_list' v1)])
+  /\ bvl_exp_enc_aux_list' [] = [] /\ (!(h:bvl_exp) (t:bvl_exp list).
+  bvl_exp_enc_aux_list' (CONS h t) = CONS (bvl_exp_enc_aux' h)
+  (bvl_exp_enc_aux_list' t))`,
   CHEAT_TAC));;
 
 (* HOL4 backend_cvScript.sml:320-323: the definition *)
@@ -351,32 +369,34 @@ let bvl_exp_enc_aux_thm = prove
 (* HOL4 backend_cvScript.sml:345-349: the ML values that the definitions
    below antiquote *)
 
-(* bvi_exp_enc_aux, which the next block uses, is made by ML code of the
-   source; this is what HOL4 knows of it *)
-let bvi_exp_enc_aux_def = new_specification ["bvi_exp_enc_aux"] (prove
- (`?(bvi_exp_enc_aux':bvi_exp->num_tree). (!(v01:num). bvi_exp_enc_aux'
-  (bvi_Var v01) = Tree 0 [num_enc' v01]) /\ (!(v22:bvi_exp) (v13:bvi_exp)
-  (v03:bvi_exp). bvi_exp_enc_aux' (bvi_If v03 v13 v22) = Tree 1
-  [bvi_exp_enc_aux' v03; bvi_exp_enc_aux' v13; bvi_exp_enc_aux' v22])
-  /\ (!(v13:bvi_exp) (v0:bvi_exp list). bvi_exp_enc_aux' (bvi_Let v0 v13) =
-  Tree 2 [Tree 0 (bvi_exp_enc_aux_list v0); bvi_exp_enc_aux' v13])
-  /\ (!(v03:bvi_exp). bvi_exp_enc_aux' (bvi_Raise v03) = Tree 3
-  [bvi_exp_enc_aux' v03]) /\ (!(v03:bvi_exp). bvi_exp_enc_aux' (bvi_Tick v03)
-  = Tree 4 [bvi_exp_enc_aux' v03]) /\ (!(v31:bvi_exp option) (v21:bvi_exp
-  list) (v12:num option) (v01:num). bvi_exp_enc_aux' (bvi_Call v01 v12 v21
-  v31) = Tree 5 [num_enc' v01; (match v12 with NONE -> Tree 0 [] | SOME x ->
-  Tree 1 [num_enc' x]); Tree 0 (bvi_exp_enc_aux_list v21); (match v31 with
-  NONE -> Tree 0 [] | SOME a -> Tree 1 [bvi_exp_enc_aux' a])]) /\ (!(v1:num)
+(* bvi_exp_enc_aux and bvi_exp_enc_aux_list, which the next block uses, are
+   made by ML code of the source; this is what HOL4 knows of it *)
+let bvi_exp_enc_aux_def = new_specification ["bvi_exp_enc_aux";
+  "bvi_exp_enc_aux_list"] (prove
+ (`?(bvi_exp_enc_aux':bvi_exp->num_tree) (bvi_exp_enc_aux_list':bvi_exp
+  list->num_tree list). (!(v01:num). bvi_exp_enc_aux' (bvi_Var v01) = Tree 0
+  [num_enc' v01]) /\ (!(v22:bvi_exp) (v13:bvi_exp) (v03:bvi_exp).
+  bvi_exp_enc_aux' (bvi_If v03 v13 v22) = Tree 1 [bvi_exp_enc_aux' v03;
+  bvi_exp_enc_aux' v13; bvi_exp_enc_aux' v22]) /\ (!(v13:bvi_exp) (v0:bvi_exp
+  list). bvi_exp_enc_aux' (bvi_Let v0 v13) = Tree 2 [Tree 0
+  (bvi_exp_enc_aux_list' v0); bvi_exp_enc_aux' v13]) /\ (!(v03:bvi_exp).
+  bvi_exp_enc_aux' (bvi_Raise v03) = Tree 3 [bvi_exp_enc_aux' v03])
+  /\ (!(v03:bvi_exp). bvi_exp_enc_aux' (bvi_Tick v03) = Tree 4
+  [bvi_exp_enc_aux' v03]) /\ (!(v31:bvi_exp option) (v21:bvi_exp list)
+  (v12:num option) (v01:num). bvi_exp_enc_aux' (bvi_Call v01 v12 v21 v31) =
+  Tree 5 [num_enc' v01; (match v12 with NONE -> Tree 0 [] | SOME x -> Tree 1
+  [num_enc' x]); Tree 0 (bvi_exp_enc_aux_list' v21); (match v31 with NONE ->
+  Tree 0 [] | SOME a -> Tree 1 [bvi_exp_enc_aux' a])]) /\ (!(v1:num)
   (v01:num). bvi_exp_enc_aux' (bvi_Force v01 v1) = Tree 6 [num_enc' v01;
   num_enc' v1]) /\ (!(v11:bvi_exp list) (v02:clos_op). bvi_exp_enc_aux'
   (bvi_Op v02 v11) = Tree 7 [closLang_op_enc' v02; Tree 0
-  (bvi_exp_enc_aux_list v11)]) /\ (!(v4:bvi_exp) (v3:bvi_exp list) (v2:num)
+  (bvi_exp_enc_aux_list' v11)]) /\ (!(v4:bvi_exp) (v3:bvi_exp list) (v2:num)
   (v1:num) (v01:num). bvi_exp_enc_aux' (bvi_LetCall v01 v1 v2 v3 v4) = Tree 8
-  [num_enc' v01; num_enc' v1; num_enc' v2; Tree 0 (bvi_exp_enc_aux_list v3);
+  [num_enc' v01; num_enc' v1; num_enc' v2; Tree 0 (bvi_exp_enc_aux_list' v3);
   bvi_exp_enc_aux' v4]) /\ (!(v0:bvi_exp list). bvi_exp_enc_aux' (bvi_Return
-  v0) = Tree 9 [Tree 0 (bvi_exp_enc_aux_list v0)]) /\ bvi_exp_enc_aux_list []
-  = [] /\ (!(t:bvi_exp list) (h:bvi_exp). bvi_exp_enc_aux_list (CONS h t) =
-  CONS (bvi_exp_enc_aux' h) (bvi_exp_enc_aux_list t))`,
+  v0) = Tree 9 [Tree 0 (bvi_exp_enc_aux_list' v0)]) /\ bvi_exp_enc_aux_list'
+  [] = [] /\ (!(t:bvi_exp list) (h:bvi_exp). bvi_exp_enc_aux_list' (CONS h t)
+  = CONS (bvi_exp_enc_aux' h) (bvi_exp_enc_aux_list' t))`,
   CHEAT_TAC));;
 
 (* HOL4 backend_cvScript.sml:351-354: the definition *)
@@ -398,32 +418,36 @@ let bvi_exp_enc_aux_thm = prove
 (* HOL4 backend_cvScript.sml:378-384: the ML values that the definitions
    below antiquote *)
 
-(* closLang_exp_enc_aux, which the next block uses, is made by ML code of
-   the source; this is what HOL4 knows of it *)
+(* closLang_exp_enc_aux and closLang_exp_enc_aux_list and
+   closLang_exp_enc_aux_list1, which the next block uses, are made by ML
+   code of the source; this is what HOL4 knows of it *)
 let closLang_exp_enc_aux_def = new_specification
-  ["closLang_exp_enc_aux"] (prove
- (`?(closLang_exp_enc_aux':clos_exp->num_tree). (!(v12:num) (v0:tra).
-  closLang_exp_enc_aux' (clos_Var v0 v12) = Tree 0 [backend_common_tra_enc'
-  v0; num_enc' v12]) /\ (!(v33:clos_exp) (v22:clos_exp) (v13:clos_exp)
-  (v0:tra). closLang_exp_enc_aux' (clos_If v0 v13 v22 v33) = Tree 1
-  [backend_common_tra_enc' v0; closLang_exp_enc_aux' v13;
-  closLang_exp_enc_aux' v22; closLang_exp_enc_aux' v33]) /\ (!(v22:clos_exp)
-  (v14:clos_exp list) (v0:tra). closLang_exp_enc_aux' (clos_Let v0 v14 v22) =
-  Tree 2 [backend_common_tra_enc' v0; Tree 0 (closLang_exp_enc_aux_list v14);
-  closLang_exp_enc_aux' v22]) /\ (!(v13:clos_exp) (v0:tra).
-  closLang_exp_enc_aux' (clos_Raise v0 v13) = Tree 3 [backend_common_tra_enc'
-  v0; closLang_exp_enc_aux' v13]) /\ (!(v22:clos_exp) (v13:clos_exp)
-  (v0:tra). closLang_exp_enc_aux' (clos_Handle v0 v13 v22) = Tree 4
-  [backend_common_tra_enc' v0; closLang_exp_enc_aux' v13;
-  closLang_exp_enc_aux' v22]) /\ (!(v13:clos_exp) (v0:tra).
-  closLang_exp_enc_aux' (clos_Tick v0 v13) = Tree 5 [backend_common_tra_enc'
-  v0; closLang_exp_enc_aux' v13]) /\ (!(v32:clos_exp list) (v23:num)
-  (v12:num) (v0:tra). closLang_exp_enc_aux' (clos_Call v0 v12 v23 v32) = Tree
-  6 [backend_common_tra_enc' v0; num_enc' v12; num_enc' v23; Tree 0
-  (closLang_exp_enc_aux_list v32)]) /\ (!(v32:clos_exp list) (v22:clos_exp)
-  (v11:num option) (v0:tra). closLang_exp_enc_aux' (clos_App v0 v11 v22 v32)
-  = Tree 7 [backend_common_tra_enc' v0; option_enc' num_enc' v11;
-  closLang_exp_enc_aux' v22; Tree 0 (closLang_exp_enc_aux_list v32)])
+  ["closLang_exp_enc_aux"; "closLang_exp_enc_aux_list";
+  "closLang_exp_enc_aux_list1"] (prove
+ (`?(closLang_exp_enc_aux':clos_exp->num_tree)
+  (closLang_exp_enc_aux_list':clos_exp list->num_tree list)
+  (closLang_exp_enc_aux_list1':(num#clos_exp) list->num_tree list).
+  (!(v12:num) (v0:tra). closLang_exp_enc_aux' (clos_Var v0 v12) = Tree 0
+  [backend_common_tra_enc' v0; num_enc' v12]) /\ (!(v33:clos_exp)
+  (v22:clos_exp) (v13:clos_exp) (v0:tra). closLang_exp_enc_aux' (clos_If v0
+  v13 v22 v33) = Tree 1 [backend_common_tra_enc' v0; closLang_exp_enc_aux'
+  v13; closLang_exp_enc_aux' v22; closLang_exp_enc_aux' v33])
+  /\ (!(v22:clos_exp) (v14:clos_exp list) (v0:tra). closLang_exp_enc_aux'
+  (clos_Let v0 v14 v22) = Tree 2 [backend_common_tra_enc' v0; Tree 0
+  (closLang_exp_enc_aux_list' v14); closLang_exp_enc_aux' v22])
+  /\ (!(v13:clos_exp) (v0:tra). closLang_exp_enc_aux' (clos_Raise v0 v13) =
+  Tree 3 [backend_common_tra_enc' v0; closLang_exp_enc_aux' v13])
+  /\ (!(v22:clos_exp) (v13:clos_exp) (v0:tra). closLang_exp_enc_aux'
+  (clos_Handle v0 v13 v22) = Tree 4 [backend_common_tra_enc' v0;
+  closLang_exp_enc_aux' v13; closLang_exp_enc_aux' v22]) /\ (!(v13:clos_exp)
+  (v0:tra). closLang_exp_enc_aux' (clos_Tick v0 v13) = Tree 5
+  [backend_common_tra_enc' v0; closLang_exp_enc_aux' v13]) /\ (!(v32:clos_exp
+  list) (v23:num) (v12:num) (v0:tra). closLang_exp_enc_aux' (clos_Call v0 v12
+  v23 v32) = Tree 6 [backend_common_tra_enc' v0; num_enc' v12; num_enc' v23;
+  Tree 0 (closLang_exp_enc_aux_list' v32)]) /\ (!(v32:clos_exp list)
+  (v22:clos_exp) (v11:num option) (v0:tra). closLang_exp_enc_aux' (clos_App
+  v0 v11 v22 v32) = Tree 7 [backend_common_tra_enc' v0; option_enc' num_enc'
+  v11; closLang_exp_enc_aux' v22; Tree 0 (closLang_exp_enc_aux_list' v32)])
   /\ (!(v4:clos_exp) (v31:num) (v21:(num list) option) (v11:num option)
   (v02:mlstring). closLang_exp_enc_aux' (clos_Fn v02 v11 v21 v31 v4) = Tree 8
   [backend_enc_dec_mlstring_enc' v02; option_enc' num_enc' v11; option_enc'
@@ -432,30 +456,34 @@ let closLang_exp_enc_aux_def = new_specification
   (v11:num option) (v01:mlstring list). closLang_exp_enc_aux' (clos_Letrec
   v01 v11 v21 v3 v4) = Tree 9 [Tree 0 (MAP backend_enc_dec_mlstring_enc'
   v01); option_enc' num_enc' v11; option_enc' (list_enc' num_enc') v21; Tree
-  0 (closLang_exp_enc_aux_list1 v3); closLang_exp_enc_aux' v4])
+  0 (closLang_exp_enc_aux_list1' v3); closLang_exp_enc_aux' v4])
   /\ (!(v2:clos_exp list) (v1:clos_op) (v0:tra). closLang_exp_enc_aux'
   (clos_Op v0 v1 v2) = Tree 10 [backend_common_tra_enc' v0; closLang_op_enc'
-  v1; Tree 0 (closLang_exp_enc_aux_list v2)]) /\ closLang_exp_enc_aux_list []
-  = [] /\ (!(t1:clos_exp list) (h:clos_exp). closLang_exp_enc_aux_list (CONS
-  h t1) = CONS (closLang_exp_enc_aux' h) (closLang_exp_enc_aux_list t1))
-  /\ closLang_exp_enc_aux_list1 [] = [] /\ (!(t:(num#clos_exp) list)
-  (p_2:clos_exp) (p_1:num). closLang_exp_enc_aux_list1 (CONS (p_1,p_2) t) =
+  v1; Tree 0 (closLang_exp_enc_aux_list' v2)]) /\ closLang_exp_enc_aux_list'
+  [] = [] /\ (!(t1:clos_exp list) (h:clos_exp). closLang_exp_enc_aux_list'
+  (CONS h t1) = CONS (closLang_exp_enc_aux' h) (closLang_exp_enc_aux_list'
+  t1)) /\ closLang_exp_enc_aux_list1' [] = [] /\ (!(t:(num#clos_exp) list)
+  (p_2:clos_exp) (p_1:num). closLang_exp_enc_aux_list1' (CONS (p_1,p_2) t) =
   CONS (Tree 0 [num_enc' p_1; closLang_exp_enc_aux' p_2])
-  (closLang_exp_enc_aux_list1 t))`,
+  (closLang_exp_enc_aux_list1' t))`,
   CHEAT_TAC));;
 
 (* HOL4 backend_cvScript.sml:386-391: the definition *)
 
 (* HOL4 backend_cvScript.sml:393: ML code, not ported *)
 
-(* closLang_exp_enc_aux_pre, which the next block uses, is made by ML code
-   of the source; this is what HOL4 knows of it *)
+(* closLang_exp_enc_aux_pre and closLang_exp_enc_aux_list_pre and
+   closLang_exp_enc_aux_list1_pre, which the next block uses, are made by ML
+   code of the source; this is what HOL4 knows of it *)
 let closLang_exp_enc_aux_pre_def = new_specification
-  ["closLang_exp_enc_aux_pre"] (prove
- (`?(closLang_exp_enc_aux_pre':clos_exp->bool). (!(v2:clos_exp).
-  closLang_exp_enc_aux_pre' v2) /\ (!(v1:clos_exp list).
-  closLang_exp_enc_aux_list_pre v1) /\ (!(v:(num#clos_exp) list).
-  closLang_exp_enc_aux_list1_pre v)`,
+  ["closLang_exp_enc_aux_pre"; "closLang_exp_enc_aux_list_pre";
+  "closLang_exp_enc_aux_list1_pre"] (prove
+ (`?(closLang_exp_enc_aux_pre':clos_exp->bool)
+  (closLang_exp_enc_aux_list_pre':clos_exp list->bool)
+  (closLang_exp_enc_aux_list1_pre':(num#clos_exp) list->bool).
+  (!(v2:clos_exp). closLang_exp_enc_aux_pre' v2) /\ (!(v1:clos_exp list).
+  closLang_exp_enc_aux_list_pre' v1) /\ (!(v:(num#clos_exp) list).
+  closLang_exp_enc_aux_list1_pre' v)`,
   CHEAT_TAC));;
 
 (* [cv_pre,local] *)
@@ -479,21 +507,24 @@ let closLang_exp_enc_aux_thm = prove
 (* HOL4 backend_cvScript.sml:421-425: the ML values that the definitions
    below antiquote *)
 
-(* val_approx_enc_aux, which the next block uses, is made by ML code of the
-   source; this is what HOL4 knows of it *)
-let val_approx_enc_aux_def = new_specification ["val_approx_enc_aux"] (prove
- (`?(val_approx_enc_aux':val_approx->num_tree). (!(v01:num) (v11:num).
-  val_approx_enc_aux' (clos_known_ClosNoInline v01 v11) = Tree 0 [num_enc'
-  v01; num_enc' v11]) /\ (!(v01:num) (v11:num) (v2:clos_exp) (v3:num).
-  val_approx_enc_aux' (clos_known_Clos v01 v11 v2 v3) = Tree 1 [num_enc' v01;
-  num_enc' v11; closLang_exp_enc' v2; num_enc' v3]) /\ (!(v01:num)
-  (v1:val_approx list). val_approx_enc_aux' (clos_known_Tuple v01 v1) = Tree
-  2 [num_enc' v01; Tree 0 (val_approx_enc_aux_list v1)]) /\ (!(v0:int).
-  val_approx_enc_aux' (clos_known_Int v0) = Tree 3 [int_enc' v0])
-  /\ val_approx_enc_aux' clos_known_Other = Tree 4 [] /\ val_approx_enc_aux'
-  clos_known_Impossible = Tree 5 [] /\ val_approx_enc_aux_list [] = []
-  /\ (!(h:val_approx) (t:val_approx list). val_approx_enc_aux_list (CONS h t)
-  = CONS (val_approx_enc_aux' h) (val_approx_enc_aux_list t))`,
+(* val_approx_enc_aux and val_approx_enc_aux_list, which the next block
+   uses, are made by ML code of the source; this is what HOL4 knows of it *)
+let val_approx_enc_aux_def = new_specification ["val_approx_enc_aux";
+  "val_approx_enc_aux_list"] (prove
+ (`?(val_approx_enc_aux':val_approx->num_tree)
+  (val_approx_enc_aux_list':val_approx list->num_tree list). (!(v01:num)
+  (v11:num). val_approx_enc_aux' (clos_known_ClosNoInline v01 v11) = Tree 0
+  [num_enc' v01; num_enc' v11]) /\ (!(v01:num) (v11:num) (v2:clos_exp)
+  (v3:num). val_approx_enc_aux' (clos_known_Clos v01 v11 v2 v3) = Tree 1
+  [num_enc' v01; num_enc' v11; closLang_exp_enc' v2; num_enc' v3])
+  /\ (!(v01:num) (v1:val_approx list). val_approx_enc_aux' (clos_known_Tuple
+  v01 v1) = Tree 2 [num_enc' v01; Tree 0 (val_approx_enc_aux_list' v1)])
+  /\ (!(v0:int). val_approx_enc_aux' (clos_known_Int v0) = Tree 3 [int_enc'
+  v0]) /\ val_approx_enc_aux' clos_known_Other = Tree 4 []
+  /\ val_approx_enc_aux' clos_known_Impossible = Tree 5 []
+  /\ val_approx_enc_aux_list' [] = [] /\ (!(h:val_approx) (t:val_approx
+  list). val_approx_enc_aux_list' (CONS h t) = CONS (val_approx_enc_aux' h)
+  (val_approx_enc_aux_list' t))`,
   CHEAT_TAC));;
 
 (* HOL4 backend_cvScript.sml:427-430: the definition *)
@@ -944,13 +975,13 @@ let get_live_exp_eq = prove
 
 (* HOL4 backend_cvScript.sml:668: ML code, not ported *)
 
-(* word_alloc_get_live_exp_pre, which the next block uses, is made by ML
-   code of the source; this is what HOL4 knows of it *)
+(* word_alloc_get_live_exp_pre and get_live_exps_pre, which the next block
+   uses, are made by ML code of the source; this is what HOL4 knows of it *)
 let word_alloc_get_live_exp_pre_def = new_specification
-  ["word_alloc_get_live_exp_pre"] (prove
- (`?(word_alloc_get_live_exp_pre':'a word_exp->bool). (!(v1:'a word_exp).
-  word_alloc_get_live_exp_pre' v1) /\ (!(v:('a word_exp) list).
-  get_live_exps_pre v)`,
+  ["word_alloc_get_live_exp_pre"; "get_live_exps_pre"] (prove
+ (`?(word_alloc_get_live_exp_pre':'a word_exp->bool) (get_live_exps_pre':('a
+  word_exp) list->bool). (!(v1:'a word_exp). word_alloc_get_live_exp_pre' v1)
+  /\ (!(v:('a word_exp) list). get_live_exps_pre' v)`,
   CHEAT_TAC));;
 
 (* [cv_pre] *)

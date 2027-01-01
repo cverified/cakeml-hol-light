@@ -2365,12 +2365,14 @@ let LENGTH_EQ_SUC_IMP = prove
 
 (* pattern match translation *)
 
-let mat_cases_def = define_cases
-  `(Mat_cases (INL (vars,(x:ast_exp))) = [(ast_Pcon NONE (MAP ast_Pvar
-    vars),x)]) /\
-   (Mat_cases (INR ps) =
+(* the clauses in two quotations: ps is (_)INR and (_#_#_#_)list, which one
+   quotation cannot typecheck *)
+let mat_cases_def = define_cases_clauses
+  [`Mat_cases (INL (vars,(x:ast_exp))) = [(ast_Pcon NONE (MAP ast_Pvar
+    vars),x)]`;
+   `Mat_cases (INR ps) =
       MAP (\(name,vars,(x:ast_exp),(t:stamp)).
-        (ast_Pcon (SOME name) (MAP ast_Pvar vars),x)) ps)`;;
+        (ast_Pcon (SOME name) (MAP ast_Pvar vars),x)) ps`];;
 
 let good_cons_env_def = new_definition
   `good_cons_env ps env <=>

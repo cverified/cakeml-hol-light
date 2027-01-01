@@ -119,13 +119,16 @@ let add_constraints_pre_eq = prove
 
 (* HOL4 infer_cvScript.sml:110: ML code, not ported *)
 
-(* infer_deBruijn_subst_pre, which the next block uses, is made by ML code
-   of the source; this is what HOL4 knows of it *)
+(* infer_deBruijn_subst_pre and infer_deBruijn_subst_list_pre, which the
+   next block uses, are made by ML code of the source; this is what HOL4
+   knows of it *)
 let infer_deBruijn_subst_pre_def = new_specification
-  ["infer_deBruijn_subst_pre"] (prove
- (`?(infer_deBruijn_subst_pre':infer_t list->infer_t->bool). (!(a1:infer_t)
-  (a0:infer_t list). infer_deBruijn_subst_pre' a0 a1) /\ (!(a3:infer_t list)
-  (a2:infer_t list). infer_deBruijn_subst_list_pre a2 a3)`,
+  ["infer_deBruijn_subst_pre"; "infer_deBruijn_subst_list_pre"] (prove
+ (`?(infer_deBruijn_subst_pre':infer_t list->infer_t->bool)
+  (infer_deBruijn_subst_list_pre':infer_t list->infer_t list->bool).
+  (!(a1:infer_t) (a0:infer_t list). infer_deBruijn_subst_pre' a0 a1)
+  /\ (!(a3:infer_t list) (a2:infer_t list). infer_deBruijn_subst_list_pre' a2
+  a3)`,
   CHEAT_TAC));;
 
 (* [cv_pre,local] *)
@@ -156,16 +159,19 @@ let type_subst_alist_to_fmap = prove
 
 (* HOL4 infer_cvScript.sml:152-154: ML code, not ported *)
 
-(* type_name_check_sub_pre, which the next block uses, is made by ML code of
-   the source; this is what HOL4 knows of it *)
+(* type_name_check_sub_pre and type_name_check_sub_list_pre, which the next
+   block uses, are made by ML code of the source; this is what HOL4 knows of
+   it *)
 let type_name_check_sub_pre_def = new_specification
-  ["type_name_check_sub_pre"] (prove
+  ["type_name_check_sub_pre"; "type_name_check_sub_list_pre"] (prove
  (`?(type_name_check_sub_pre':loc_err_info->(mlstring,mlstring,mlstring
-  list#t)namespace->mlstring list->ast_t->'a->bool). (!(t1:ast_t)
+  list#t)namespace->mlstring list->ast_t->'a->bool)
+  (type_name_check_sub_list_pre':loc_err_info->(mlstring,mlstring,mlstring
+  list#t)namespace->mlstring list->ast_t list->'a->bool). (!(t1:ast_t)
   (a0:loc_err_info) (a1:(mlstring,mlstring,mlstring list#t)namespace)
   (a2:mlstring list) (a4:'a). type_name_check_sub_pre' a0 a1 a2 t1 a4)
   /\ (!(t:ast_t list) (a5:loc_err_info) (a6:(mlstring,mlstring,mlstring
-  list#t)namespace) (a7:mlstring list) (a9:'a). type_name_check_sub_list_pre
+  list#t)namespace) (a7:mlstring list) (a9:'a). type_name_check_sub_list_pre'
   a5 a6 a7 t a9)`,
   CHEAT_TAC));;
 

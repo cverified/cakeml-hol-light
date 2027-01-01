@@ -767,3 +767,39 @@ TextIOProg	*end*	TextIO_fold_chars_loop_v	decl	?(TextIO_fold_chars_loop_v:semant
 TextIOProg	*end*	TextIO_fold_lines_loop_v	decl	?(TextIO_fold_lines_loop_v:semanticPrimitives$v). T
 TextIOProg	*end*	TextIO_foldChars_v	decl	?(TextIO_foldChars_v:semanticPrimitives$v). T
 TextIOProg	*end*	TextIO_foldLines_v	decl	?(TextIO_foldLines_v:semanticPrimitives$v). T
+backend_32_cv	apply_colour'_pre	backend_cv_apply_colour'_pre	name	?(backend_cv_apply_colour'_pre:num sptree$spt -> 32 wordLang$prog -> bool). T
+backend_32_cv	multiword_2mw_pre	multiword_n2mw_pre	name	?(multiword_n2mw_pre:num -> bool). T
+backend_32_cv	optimize_consts_pre	word_inst_optimize_consts_pre	name	?(word_inst_optimize_consts_pre:asm$binop -> 32 wordLang$exp list -> bool). T
+backend_64_cv	apply_colour'_pre	backend_cv_apply_colour'_pre	name	?(backend_cv_apply_colour'_pre:num sptree$spt -> 64 wordLang$prog -> bool). T
+backend_64_cv	multiword_2mw_pre	multiword_n2mw_pre	name	?(multiword_n2mw_pre:num -> bool). T
+backend_64_cv	optimize_consts_pre	word_inst_optimize_consts_pre	name	?(word_inst_optimize_consts_pre:asm$binop -> 64 wordLang$exp list -> bool). T
+basis_cv	num_to_chars_pre	mlint_num_to_chars_pre	name	?(mlint_num_to_chars_pre:num -> num -> num -> string$char list -> bool). T
+basis_cv	IMP_toChar_pre	mlint_toChar_pre	name	?(mlint_toChar_pre:num -> bool). T
+infer_cv	add_constraint_pre_eq	add_constraint_pre	name	?(add_constraint_pre:infer$loc_err_info -> infer_t$infer_t -> infer_t$infer_t -> infer$infer_st -> bool). T
+infer_cv	add_constraints_pre_eq	add_constraints_pre	name	?(add_constraints_pre:infer$loc_err_info -> infer_t$infer_t list -> infer_t$infer_t list -> infer$infer_st -> bool). T
+infer_cv	IMP_apply_subst_list_pre	apply_subst_list_pre	name	?(apply_subst_list_pre:infer_t$infer_t list -> infer$infer_st -> bool). T
+infer_cv	call_infer_pre_thm	call_infer_pre	name	?(call_infer_pre:infer$inf_env -> ast$dec list -> num -> bool). T
+infer_cv	IMP_constrain_op_pre	constrain_op_pre	name	?(constrain_op_pre:infer$loc_err_info -> ast$op -> infer_t$infer_t list -> infer$infer_st -> bool). T
+infer_cv	IMP_infer_d_pre	infer_d_pre	name	?(infer_d_pre:infer$inf_env -> ast$dec -> infer$infer_st -> bool). T
+infer_cv	IMP_infer_d_pre	infer_ds_pre	name	?(infer_ds_pre:infer$inf_env -> ast$dec list -> infer$infer_st -> bool). T
+infer_cv	IMP_infer_e_pre	infer_e_pre	name	?(infer_e_pre:infer$loc_err_info -> infer$inf_env -> ast$exp -> infer$infer_st -> bool). T
+infer_cv	IMP_infer_e_pre	infer_es_pre	name	?(infer_es_pre:infer$loc_err_info -> infer$inf_env -> ast$exp list -> infer$infer_st -> bool). T
+infer_cv	IMP_infer_e_pre	infer_funs_pre	name	?(infer_funs_pre:infer$loc_err_info -> infer$inf_env -> (mlstring$mlstring # mlstring$mlstring # ast$exp) list -> infer$infer_st -> bool). T
+infer_cv	IMP_infer_p_pre	infer_p_pre	name	?(infer_p_pre:infer$loc_err_info -> infer$inf_env -> ast$pat -> infer$infer_st -> bool). T
+infer_cv	IMP_infer_e_pre	infer_pes_pre	name	?(infer_pes_pre:infer$loc_err_info -> infer$inf_env -> (ast$pat # ast$exp) list -> infer_t$infer_t -> infer_t$infer_t -> infer$infer_st -> bool). T
+infer_cv	IMP_infer_p_pre	infer_ps_pre	name	?(infer_ps_pre:infer$loc_err_info -> infer$inf_env -> ast$pat list -> infer$infer_st -> bool). T
+infer_cv	IMP_map_t_walkstar_pre	map_t_walkstar_pre	name	?(map_t_walkstar_pre:(num, infer_t$infer_t) finite_map$fmap -> infer_t$infer_t list -> bool). T
+repl_moduleProg	count_eval_thm	count_init_val	name	?(count_init_val:semanticPrimitives$v). T
+repl_moduleProg	count_eval_thm	count_loc	name	?(count_loc:semanticPrimitives$v). T
+repl_moduleProg	errorMessage_def	errorMessage_init_val	name	?(errorMessage_init_val:semanticPrimitives$v). T
+repl_moduleProg	errorMessage_def	errorMessage_loc	name	?(errorMessage_loc:semanticPrimitives$v). T
+repl_moduleProg	freq_eval_thm	freq_init_val	name	?(freq_init_val:semanticPrimitives$v). T
+repl_moduleProg	freq_eval_thm	freq_loc	name	?(freq_loc:semanticPrimitives$v). T
+repl_moduleProg	isEOF_def	isEOF_init_val	name	?(isEOF_init_val:semanticPrimitives$v). T
+repl_moduleProg	isEOF_def	isEOF_loc	name	?(isEOF_loc:semanticPrimitives$v). T
+repl_moduleProg	nextString_def	nextString_init_val	name	?(nextString_init_val:semanticPrimitives$v). T
+repl_moduleProg	nextString_def	nextString_loc	name	?(nextString_loc:semanticPrimitives$v). T
+to_data_cv	exp_size_alt_pre	exp_sizes_alt_pre	name	?(exp_sizes_alt_pre:closLang$exp list -> bool). T
+unify_cv	tcwalkstar_pre_def	cwalkstar_pre	name	?(cwalkstar_pre:infer_t$infer_t sptree$spt -> infer_t$infer_t -> bool). T
+unify_cv	tcwalkstar_p1_pre_thm	tcwalkstar_p1_pre	name	?(tcwalkstar_p1_pre:infer_t$infer_t sptree$spt -> infer_t$infer_t list -> unify$kclkont list -> bool). T
+unify_cv	tcwalkstar_p1_pre_thm	tcwalkstar_p2_pre	name	?(tcwalkstar_p2_pre:infer_t$infer_t sptree$spt -> infer_t$infer_t list -> unify$kclkont list -> bool). T
