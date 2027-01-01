@@ -612,6 +612,8 @@ STOP = {')', ']', '}', '|', ';', '=>', 'of', 'then', 'else', 'in',
         'od', '|>', 'and', '.', '->', ':=', '<-', '<<-', '»', '⟫', ','}
 
 # where a type stops: everything that only occurs in terms
+# the infixes of types; every other infix goes on with the term
+TYPE_INFIX = {'->', '#', '+', '|->', '**', '$'}
 TYPE_STOP = (STOP - {'->'}) | {'=', '<=>', '==>', '/\\', '\\/', '<',
         '>', '<=', '>=', '~', '::', '++', '*', '@', '$', '!', '?',
         '\\', '&', '%%', "'", "''", '--', '|+', '|++'}
@@ -674,7 +676,8 @@ class Parser:
       elif t.text in (')', ']'):
         if depth == 0: break
         depth -= 1
-      elif depth == 0 and (t.text in TYPE_STOP or t.kind == 'key'):
+      elif depth == 0 and (t.text in TYPE_STOP or t.kind == 'key' or
+                           t.text in INFIX and t.text not in TYPE_INFIX):
         break
       elif (stop_unknown and depth == 0 and out and t.kind == 'id'
             and self.ctx is not None and self.ctx.tyops
@@ -1353,7 +1356,9 @@ def pattern_vars(e, cons, lam=False):
     for a in args: out += pattern_vars(a, cons)
     return out
   if e.kind == 'infix':
-    return pattern_vars(e.l, cons) + pattern_vars(e.r, cons)
+    # (a binder of a pair binds both, whatever their names)
+    lam = lam and e.op == ','
+    return pattern_vars(e.l, cons, lam) + pattern_vars(e.r, cons, lam)
   if e.kind in ('list', 'set'):
     return [v for i in e.items for v in pattern_vars(i, cons)]
   return []
@@ -2702,7 +2707,7 @@ class Printer:
         # (source_evalProof antiquotes (ci:'cfg compiler_instance))
         if re.match(r"^\([A-Za-z_][A-Za-z0-9_']*:[^()]*\)$", c):
           return c
-        return c if re.match(r"^[A-Za-z_][A-Za-z0-9_']*$", c) \
+        return c if re.match(r"^([A-Za-z_][A-Za-z0-9_']*|\d+)$", c) \
                else '(' + c + ')'
       hf = self.ctx.head_for
       if hf and hf[0] is e:

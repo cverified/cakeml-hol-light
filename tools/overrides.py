@@ -252,6 +252,23 @@ THM_ACCESSORS = {
     {'ffi_names': 'machine_config_ffi_names'},
 }
 
+# OVERLOAD_TEXT: what an overload stands for where the source says it
+# with ML code: the constructors and the type stamps that the
+# TYPE_TYPE, the TERM_TYPE and the THM_TYPE of the Candle kernel have,
+# and the environment and the state after the basis program
+# (basisProg's basis_Decls_thm)
+OVERLOAD_TEXT = {
+  ('candle_kernel_vals', 'type_ctors_set'): '{«Tyvar»; «Tyapp»}',
+  ('candle_kernel_vals', 'term_ctors_set'):
+    '{«Var»; «Const»; «Comb»; «Abs»}',
+  ('candle_kernel_vals', 'thm_ctors_set'): '{«Sequent»}',
+  ('candle_kernel_vals', 'type_stamp_n'): '21n',
+  ('candle_kernel_vals', 'term_stamp_n'): '22n',
+  ('candle_kernel_vals', 'thm_stamp_n'): '23n',
+  ('candle_prover_semantics', 'basis_env'): 'basisProg_env_9',
+  ('candle_prover_semantics', 'basis_state'): 'basisProg_st_0',
+}
+
 # UPDATERS: the field updates that HOL4 declares with ML code
 # (add_record_fupdate)
 UPDATERS = {
@@ -1075,6 +1092,14 @@ RENAME_CONST = {
 # fromList of data_to_word and flat_pattern is sptree's, the one
 # of the semantics theories is llist's)
 LOCAL_NAMES = {
+  ('to_word64Prog', 'word_cse_word_cse_ind'): 'to_word64Prog_word_cse_word_cse_ind',
+  ('to_word64Prog', 'misc_anub_ind'): 'to_word64Prog_misc_anub_ind',
+  ('to_word64Prog', 'word_inst_inst_select_exp_ind'): 'to_word64Prog_word_inst_inst_select_exp_ind',
+  ('from_pancake64Prog', 'pan_globals_compile_decs_ind'): 'from_pancake64Prog_pan_globals_compile_decs_ind',
+  ('from_pancake64Prog', 'panptreeconversion_conv_arglist_ind'): 'from_pancake64Prog_panptreeconversion_conv_arglist_ind',
+  ('from_pancake64Prog', 'panptreeconversion_conv_prog_ind'): 'from_pancake64Prog_panptreeconversion_conv_prog_ind',
+  ('from_pancake64Prog', 'panptreeconversion_conv_topdeclist_ind'): 'from_pancake64Prog_panptreeconversion_conv_topdeclist_ind',
+  ('from_pancake64Prog', 'panptreeconversion_localise_prog_ind'): 'from_pancake64Prog_panptreeconversion_localise_prog_ind',
   # the mapi of word_alloc maps over a num_map, so it is sptree's
   ('word_alloc', 'mapi'): 'sptree_mapi',
   # the toList of these two is sptree's, on a num_map; HOL Light
@@ -1320,6 +1345,23 @@ INT_NUMERALS = set([
 # The library layer has them under a name of their own and the
 # statements that mean them say so here.
 THM_NAMES = {
+  ('to_closProg', 'num_abs_intro'): {'Num': 'num_of_int'},
+  # the const_list of a compute expression, next to holSyntax's
+  ('computeProof', 'const_list_imp_cexp_consts_ok'):
+    {'const_list': 'compute_const_list'},
+  # the variable free, where clos_known has a function of the name
+  ('data_to_word_memoryProof', 'memory_rel_do_build_const'):
+    {'free': 'free'},
+  ('word_to_stackProof', 'word_to_stack_compile_lab_pres'):
+    {'extract_labels': 'extract_labels'},
+  ('compiler64Prog', 'semantics_compiler64_prog'):
+    {'init_state': 'ml_prog_init_state'},
+  # the Num of an integer, where the scope has the one of compute_syntax
+  ('to_word32Prog', 'assign_rw'): {'Num': 'num_of_int'},
+  ('to_word32Prog', 'Smallnum_alt'): {'Num': 'num_of_int'},
+  ('to_word64Prog', 'assign_rw'): {'Num': 'num_of_int'},
+  ('to_word64Prog', 'Smallnum_alt'): {'Num': 'num_of_int'},
+  ('arm8Prog', 'num_rw'): {'Num': 'num_of_int'},
   # the list that LPREFIX takes is a lazy one, so the fromList of
   # this is llist's and not sptree's
   ('dataProps', 'semantics_Div_IMP_LPREFIX'): {'fromList': 'fromList'},
@@ -1872,6 +1914,9 @@ PLAIN_APPEND = {
 }
 
 WORD_NOT = set([
+  ('arm7Prog', 'notw'),
+  ('arm8Prog', 'notw'),
+  ('riscvProg', 'notw2w'),
   ('binary_ieee', 'float_negate_def'),
   ('wordLang', 'word_op_def'),
   # these state the word of all ones as ~0w
@@ -3749,6 +3794,35 @@ TYPE_TEXT = {
 # are put just after the needs of the file
 # EXTRA_BEFORE: text that the port writes before a definition
 EXTRA_BEFORE = {
+  # the constants that HOL4's translator makes for an induction
+  # theorem that it cannot prove by itself (translate_no_ind)
+  ('to_closProg', 'clos_known_get_size_sc_aux_ind'): 'let clos_known_get_size_sc_aux_ind_def = translator_ind "clos_known_get_size_sc_aux_ind"\n  [] get_size_sc_aux_ind;;',
+  ('to_bvlProg', 'bvl_jump_jumplist_ind'): 'let bvl_jump_jumplist_ind_def = translator_ind "bvl_jump_jumplist_ind"\n  [] JumpList_ind;;',
+  ('to_bvlProg', 'bvl_inline_is_small_aux_ind'): 'let bvl_inline_is_small_aux_ind_def = translator_ind "bvl_inline_is_small_aux_ind"\n  [] is_small_aux_ind;;',
+  ('to_dataProg', 'bvi_to_data_compile_ind'): 'let bvi_to_data_compile_ind_def = translator_ind "bvi_to_data_compile_ind"\n  [] bvi_to_data_compile_ind;;',
+  ('parserProg', 'ind_lemma'): 'let ptree_decl_ind_def = translator_ind "ptree_decl_ind"\n  [] ptree_Decl_ind;;',
+  ('explorerProg', 'json_to_mlstring_ind'): 'let json_to_mlstring_ind_def = translator_ind "json_to_mlstring_ind"\n  [] json_to_mlstring_ind;;',
+  ('sexp_parserProg', 'decode_control_ind'): 'let decode_control_ind_def = translator_ind "decode_control_ind"\n  [] decode_control_ind;;',
+  ('to_word32Prog', 'word_cse_ind'): 'let word_cse_word_cse_ind_def = translator_ind "word_cse_word_cse_ind"\n  [`:32`] word_cse_ind;;',
+  ('to_word32Prog', 'misc_anub_ind'): 'let misc_anub_ind_def = translator_ind "misc_anub_ind"\n  [] anub_ind;;',
+  ('to_word32Prog', 'inst_select_exp_ind'): 'let word_inst_inst_select_exp_ind_def = translator_ind "word_inst_inst_select_exp_ind"\n  [`:32`] inst_select_exp_ind;;',
+  ('from_pancake32Prog', 'pan_globals_compile_decs_ind'): 'let pan_globals_compile_decs_ind_def = translator_ind "pan_globals_compile_decs_ind"\n  [`:32`] pan_globals_compile_decs_ind;;',
+  ('from_pancake32Prog', 'panptreeconversion_conv_arglist_ind'): 'let panptreeconversion_conv_arglist_ind_def = translator_ind "panptreeconversion_conv_arglist_ind"\n  [`:32`] conv_Exp_ind;;',
+  ('from_pancake32Prog', 'conv_Prog_ind'): 'let panptreeconversion_conv_prog_ind_def = translator_ind "panptreeconversion_conv_prog_ind"\n  [`:32`] conv_Prog_ind;;',
+  ('from_pancake32Prog', 'panptreeconversion_conv_topdeclist_ind'): 'let panptreeconversion_conv_topdeclist_ind_def = translator_ind "panptreeconversion_conv_topdeclist_ind"\n  [`:32`] conv_TopDecList_ind;;',
+  ('from_pancake32Prog', 'panptreeconversion_localise_prog_ind'): 'let panptreeconversion_localise_prog_ind_def = translator_ind "panptreeconversion_localise_prog_ind"\n  [`:32`] localise_prog_ind;;',
+  ('to_word64Prog', 'word_cse_ind'): 'let to_word64Prog_word_cse_word_cse_ind_def = translator_ind "to_word64Prog_word_cse_word_cse_ind"\n  [`:64`] word_cse_ind;;',
+  ('to_word64Prog', 'misc_anub_ind'): 'let to_word64Prog_misc_anub_ind_def = translator_ind "to_word64Prog_misc_anub_ind"\n  [] anub_ind;;',
+  ('to_word64Prog', 'inst_select_exp_ind'): 'let to_word64Prog_word_inst_inst_select_exp_ind_def = translator_ind "to_word64Prog_word_inst_inst_select_exp_ind"\n  [`:64`] inst_select_exp_ind;;',
+  ('from_pancake64Prog', 'pan_globals_compile_decs_ind'): 'let from_pancake64Prog_pan_globals_compile_decs_ind_def = translator_ind "from_pancake64Prog_pan_globals_compile_decs_ind"\n  [`:64`] pan_globals_compile_decs_ind;;',
+  ('from_pancake64Prog', 'panptreeconversion_conv_arglist_ind'): 'let from_pancake64Prog_panptreeconversion_conv_arglist_ind_def = translator_ind "from_pancake64Prog_panptreeconversion_conv_arglist_ind"\n  [`:64`] conv_Exp_ind;;',
+  ('from_pancake64Prog', 'conv_Prog_ind'): 'let from_pancake64Prog_panptreeconversion_conv_prog_ind_def = translator_ind "from_pancake64Prog_panptreeconversion_conv_prog_ind"\n  [`:64`] conv_Prog_ind;;',
+  ('from_pancake64Prog', 'panptreeconversion_conv_topdeclist_ind'): 'let from_pancake64Prog_panptreeconversion_conv_topdeclist_ind_def = translator_ind "from_pancake64Prog_panptreeconversion_conv_topdeclist_ind"\n  [`:64`] conv_TopDecList_ind;;',
+  ('from_pancake64Prog', 'panptreeconversion_localise_prog_ind'): 'let from_pancake64Prog_panptreeconversion_localise_prog_ind_def = translator_ind "from_pancake64Prog_panptreeconversion_localise_prog_ind"\n  [`:64`] localise_prog_ind;;',
+  ('decodeProg', "bvi_exp_dec'_ind"):
+    'cake_declare "bvi_exp_dec\'_ind" `:bool`;;',
+  ('decodeProg', "closlang_exp_dec'_ind"):
+    'cake_declare "closlang_exp_dec\'_ind" `:bool`;;',
   ('fsFFI', 'fs_ffi_part_def'): """
 let fsFFI_decode_encode = new_specification ["fsFFI_decode"]
   fsFFI_encode_decode_exists;;
@@ -4698,7 +4772,8 @@ AUX_SIZE = {
   ('holSyntaxExtra', 'type1_size'): 'list_size type_size',
   # flatSem's v1_size is the size of the record of an environment,
   # and v2, v3 and v4 those of what is in one and of a v list
-  ('flatProps', 'v1_size'): 'flatSem_environment_size',
+  ('flatProps', 'v1_size'):
+    'flatSem_environment_size flatSem_v_size',
   ('flatProps', 'v2_size'):
     'list_size (pair_size mlstring_size flatSem_v_size)',
   ('flatProps', 'v3_size'): 'pair_size mlstring_size flatSem_v_size',
@@ -4845,6 +4920,12 @@ MAIN_THEORY = {
 # this says the exceptions: a proof about bvl that names asm's Xor
 # or backend_common's word_shift wants that one wherever it stands.
 CON_FILE = {
+  # the program that the repl evaluates is a term of ast, and what
+  # it gives is a value of semanticPrimitives
+  'replProof': {'App': 'ast', 'Var': 'ast', 'IntLit': 'ast',
+                'Conv': 'semanticPrimitives',
+                'Litv': 'semanticPrimitives',
+                'Env': 'semanticPrimitives'},
   # the Inst of `<target>_enc (Inst (Const n c))' is asm's: what
   # the file builds is the assembly that the target's encoder
   # takes.  The port declares <target>_enc in compiler, which
@@ -5072,6 +5153,13 @@ DEF_NAMES = {
 # is not a definition, so it has a table of its own; what a patch
 # is and what happens when one does not apply is the same.
 THM_PATCH = {
+  ('wordProps', 'evaluate_clock_const'): [
+    ("(!r l1 s r s'. wordSem_evaluate ((word_LocValue r l1)",
+     "(!r1 l1 s r s'. wordSem_evaluate ((word_LocValue r1 l1)")],
+  ('data_to_word_assignProof', 'state_rel_IMP_test_zero'): [
+    ("dataSem_get_var (adjust_var i) t", "wordSem_get_var (adjust_var i) t")],
+  ('evaluate_skip', 'do_arith_update'): [
+    ("OPTREL (extend_dec_env", "OPTREL (SUM_REL")],
   # the Num of an integer, next to the one of cv
   ('basis_cv', 'Num_ABS'): [
     ('cv_Num (abs i) = cv_Num i', 'num_of_int (abs i) = num_of_int i')],

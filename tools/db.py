@@ -383,7 +383,10 @@ class Db:
             local = 'local' in b.attrs
             if not local:
               self.defs[b.name].append((thy, 'overload'))
-            self.overloads[(thy, b.name)] = (strip_quote(b.body), local)
+            # (the value of an overload that ML code of HOL4 computes)
+            self.overloads[(thy, b.name)] = (
+              overrides.OVERLOAD_TEXT.get((thy, b.name)) or
+              strip_quote(b.body), local)
 
   def monad_funs(self, thy, text):
     """the constants that the monadic machinery of ml_monadBaseLib

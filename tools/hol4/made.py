@@ -127,7 +127,14 @@ def main():
                 for t, k in db.defs.get(c, []))
             or re.match(r'recordtype|.*_(CASE|size)(_\w+)?$', c)
             or re.search(r'2num$|^num2', c)
-            or {c, db.rename.get((thy, c), c), thy + '_' + c} & consts)
+            # (the constant of that name can be another theory's: the
+            # filter_v of sptree and the one of ListProg)
+            or {db.rename.get((thy, c), c if not others(thy, c) else ''),
+                thy + '_' + c} & consts)
+
+  def others(thy, c):
+    return any(t != thy and k not in ('type', 'tyabbrev')
+               for t, k in db.defs.get(c, []))
 
   def need(thy, c, block):
     """put the constant before that block of its theory, or at the end

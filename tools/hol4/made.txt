@@ -764,3 +764,6 @@ TextIOProg	*end*	TextIO_fold_chars_loop_v	decl	?(TextIO_fold_chars_loop_v:semant
 TextIOProg	*end*	TextIO_fold_lines_loop_v	decl	?(TextIO_fold_lines_loop_v:semanticPrimitives$v). T
 TextIOProg	*end*	TextIO_foldChars_v	decl	?(TextIO_foldChars_v:semanticPrimitives$v). T
 TextIOProg	*end*	TextIO_foldLines_v	decl	?(TextIO_foldLines_v:semanticPrimitives$v). T
+backend_enc_dec	closLang_const_enc'_def	mlstring_enc'	spec	?(mlstring_enc':mlstring$mlstring -> num_tree_enc_dec$num_tree). !(v0:string$char list). mlstring_enc' (mlstring$implode v0) = num_tree_enc_dec$Tree 0 [num_tree_enc_dec$list_enc' num_tree_enc_dec$chr_enc' v0]
+backend_enc_dec	closLang_const_dec'_def	mlstring_dec'	spec	?(mlstring_dec':num_tree_enc_dec$num_tree -> mlstring$mlstring). !(n:num) (xs:num_tree_enc_dec$num_tree list). mlstring_dec' (num_tree_enc_dec$Tree n xs) = mlstring$implode (num_tree_enc_dec$list_dec' num_tree_enc_dec$chr_dec' (num_tree_enc_dec$nth 0 xs))
+ListProg	*end*	filter_v	decl	?(filter_v:semanticPrimitives$v). T

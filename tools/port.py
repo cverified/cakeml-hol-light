@@ -393,6 +393,12 @@ class Porter:
     for nm, t in overrides.SIZE_OF.get(thy, {}).items():
       base = nm[:-len('_size')]
       names[(thy, nm)] = tynames0.get((t, base), base) + '_size'
+    # a name of HOL4's library that a theory of CakeML has as well (the
+    # ABS of holKernel): HOL4's print of it means that one
+    for nm in overrides.NAME_MAP:
+      for t, k in db.defs.get(nm, []):
+        if k in ('def', 'con') and db.kind_of_thy.get(t) == 'cakeml':
+          names.setdefault((t, nm), nm)
     fields, amb = db.fields_for(thy)
     self.amb = amb
     flds = {f: t for f, t in fields.items() if t}
@@ -793,7 +799,8 @@ class Porter:
     # the Seq of data_simpProof's evaluate_Seq_Skip is dataLang's,
     # which the evaluate of the statement does not say
     conof = dict(overrides.CON_OF.get((self.thy, nm), {}))
-    self.ctx.conforced = set(conof)
+    self.ctx.conforced = (set(conof) |
+                          set(overrides.THM_NAMES.get((self.thy, nm), {})))
     # a wildcard says the theory of every constructor name of it
     # that the port overloads, as it does for a definition: a
     # statement about one intermediate language has the If, the
@@ -1538,6 +1545,12 @@ class Porter:
     # word_shift)
     names = hterm.bound_names(e, self.ctx.cons | self.con_overloads(),
                               defn)
+    # (HOL4's print has the theory in front of every constant, so that
+    # each name without one is a variable)
+    if self.ctx.printed:
+      names = names | {n for n in hterm.id_names(e)
+                       if '$' not in n and re.match(r'[A-Za-z_]', n)
+                       and n not in ('T', 'F', '_')}
     # a bound variable is not a reference to a constant, so it does
     # not make the file need the theory of a constant of that name
     self.bound |= names
@@ -1589,6 +1602,11 @@ class Porter:
     return ((thy, n) not in self.db.rename and
             overrides.RENAME_CONST.get((thy, n), n) == n)
 
+  # the names that HOL Light itself overloads, which are no constants
+  # but are not read as variables either
+  HL_OVERLOADS = {'abs', 'max', 'min', 'inv', 'pow', 'divides', 'gcd',
+                  'lcm', 'coprime'}
+
   def is_const(self, n):
     # a name that the port overloads the accessors of a record
     # field with is a constant of HOL Light as well.
@@ -1602,6 +1620,7 @@ class Porter:
     # is no descendant of is not in the table and is no constant
     # here, which is the whole point (backend_x64_eval's prog)
     return (n in self.db.hl or n in self.db.provided or
+            n in self.HL_OVERLOADS or
             n in set(self.db.ambiguous_fields().values()) or
             n in self.ctx.names or
             any(k not in ('type', 'tyabbrev') and self.keeps_name(t, n)
@@ -2129,6 +2148,8 @@ class Porter:
       # the port says where the source says it: the statements
       # after it read that name as a variable, as HOL4 does
       hid = self.PARSE_HIDE.findall(b.text)
+      for l in self.PARSE_HIDES.findall(b.text):
+        hid += re.findall(r'"([^"]+)"', l)
       if hid:
         self.ctx.hidden |= set(hid)
         self.hidmore = True
@@ -2613,6 +2634,7 @@ class Porter:
     return out
 
   PARSE_HIDE = re.compile(r'Parse\.hide\s*"([^"]+)"')
+  PARSE_HIDES = re.compile(r'map\s+Parse\.hide\s*\[([^\]]*)\]')
 
   NUMERAL_FORM = re.compile(r'add_numeral_form\s*\(\s*#"."\s*,'
                            r'\s*SOME\s*"([A-Za-z0-9_\']+)"')
