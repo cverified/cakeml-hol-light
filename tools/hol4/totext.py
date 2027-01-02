@@ -81,6 +81,7 @@ for _t, _q, _ns in (
     ('finite_map', 500, 'FUPDATE_LIST |++'),
     ('finite_map', 600, 'fdomsub \\\\'),
     ('integer', 700, 'int_exp pow'), ('real', 700, 'pow pow'),
+    ('realax', 700, 'pow pow'), ('finite_map', 950, 'f_o_f f_o_f'),
     ('pair', 490, '## ##')):
   _v = _ns.split()
   for _n, _s in zip(_v[::2], _v[1::2]):
@@ -437,6 +438,8 @@ class Text:
       self.said = True
       s = self.tm(t, 0)
       self.said = False
+      # (a type after an infix is the one of its second argument)
+      if h[1:3] in INFIX: s = '(%s)' % s
       return '(%s:%s)' % (s, typ(self.result(h[3], len(a))))
     self.said = False
     hd = self.var(h) if h[0] == 'V' else self.const(h) if h[0] == 'C' \

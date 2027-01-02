@@ -88,7 +88,6 @@ let hol4_eqterm =
     match f,x with
       Abs(v,b),_ -> nf (vsubst [x,v] b)
     | Comb(Comb(Const("o",_),g),h),_ -> red g (red h x)
-    | Comb(Comb(Const("C",_),g),y),_ -> red (red g x) y
     | Comb(Var("UNCURRY",_),g),Comb(Comb(Const(",",_),a),b) ->
         red (red g a) b
     | Comb(Var("UNCURRY",_),g),_ when !same_lets ->
@@ -461,12 +460,12 @@ let hol4_eqterm =
           if not (ty (type_of a) (type_of b)) then
             raise(Cake_differ(a,b));
           struc st a (mk_abs(let y = genvar(fst(dest_fun_ty(type_of b)))
-                             in y,mk_comb(b,y)))
+                             in y,nf (mk_comb(b,y))))
       | _,Abs(x,_) when is_fun (type_of a) ->
           if not (ty (type_of a) (type_of b)) then
             raise(Cake_differ(a,b));
           struc st (mk_abs(let y = genvar(fst(dest_fun_ty(type_of a)))
-                           in y,mk_comb(a,y))) b
+                           in y,nf (mk_comb(a,y)))) b
       | Comb(f,x),Comb(g,y) ->
           let hf,l = strip_comb a and hg,m = strip_comb b in
           if length l <> length m then

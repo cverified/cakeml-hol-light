@@ -36,8 +36,6 @@ WAY = {
     ('new_definition', False, ''),
   ('NTproperties', 'firstSet'):
     ('new_definition', False, ''),
-  ('NTproperties', 'firstSetML'):
-    ('', False, ''),
   ('NTproperties', 'nullable'):
     ('new_definition', False, ''),
   ('NTproperties', 'nullableML'):
@@ -574,8 +572,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bviProps', 'bviProps_adj_orac_rel'):
     ('new_definition', False, ''),
-  ('bviProps', 'bviProps_get_code_labels'):
-    ('', False, ''),
   ('bviProps', 'bviProps_good_code_labels'):
     ('new_definition', False, ''),
   ('bviProps', 'bviProps_inc_clock'):
@@ -590,8 +586,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bviSem', 'bviSem_do_install'):
     ('new_definition', False, ''),
-  ('bviSem', 'bviSem_evaluate'):
-    ('', False, ''),
   ('bviSem', 'bviSem_finalise_cons'):
     ('measure', True, ''),
   ('bviSem', 'bviSem_fix_clock'):
@@ -614,8 +608,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bvi_inline', 'inline_all'):
     ('prim_rec', False, ''),
-  ('bvi_inline', 'inline_exp'):
-    ('', False, ''),
   ('bvi_inline', 'remove_ticks_exp'):
     ('maplist>measure', False, 'MEASURE (\\x0. bvi_exp_size x0)'),
   ('bvi_inline', 'wrapper_ok'):
@@ -684,8 +676,6 @@ WAY = {
     ('measure', True, ''),
   ('bvi_tailrec', 'has_rec1'):
     ('new_definition', False, ''),
-  ('bvi_tailrec', 'has_rec_sing'):
-    ('', False, ''),
   ('bvi_tailrec', 'id_from_op'):
     ('new_recursive_definition', False, ''),
   ('bvi_tailrec', 'index_of'):
@@ -710,8 +700,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bvi_tailrec', 'rewrite'):
     ('match', False, ''),
-  ('bvi_tailrec', 'scan_expr'):
-    ('', False, ''),
   ('bvi_tailrec', 'scan_expr_sing'):
     ('prim_rec', False, ''),
   ('bvi_tailrec', 'term_ok'):
@@ -762,8 +750,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bvi_tmc', 'bvi_to_cb'):
     ('new_definition', False, ''),
-  ('bvi_tmc', 'bvi_to_cb_aux_sing'):
-    ('', False, ''),
   ('bvi_tmc', 'call_to_cb'):
     ('new_definition', False, ''),
   ('bvi_tmc', 'cb_size'):
@@ -846,16 +832,12 @@ WAY = {
     ('new_definition', False, ''),
   ('bvi_tmcProof', 'state_ref_rel'):
     ('new_definition', False, ''),
-  ('bvi_to_data', 'bvi_to_data_compile'):
-    ('', False, ''),
   ('bvi_to_data', 'bvi_to_data_compile_exp'):
     ('new_definition', False, ''),
   ('bvi_to_data', 'bvi_to_data_compile_part'):
     ('new_definition', False, ''),
   ('bvi_to_data', 'bvi_to_data_compile_prog'):
     ('new_definition', False, ''),
-  ('bvi_to_data', 'bvi_to_data_compile_sing'):
-    ('', False, ''),
   ('bvi_to_data', 'bvi_to_data_optimise'):
     ('new_definition', False, ''),
   ('bvi_to_data', 'iAssign'):
@@ -914,8 +896,6 @@ WAY = {
     ('new_recursive_definition', False, ''),
   ('bvlSem', 'bvlSem_do_word_app'):
     ('new_definition', False, ''),
-  ('bvlSem', 'bvlSem_evaluate'):
-    ('', False, ''),
   ('bvlSem', 'bvlSem_find_code'):
     ('new_recursive_definition', False, ''),
   ('bvlSem', 'bvlSem_fix_clock'):
@@ -992,8 +972,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bvl_handle', 'handle_adj_vars'):
     ('prim_rec', False, ''),
-  ('bvl_handle', 'handle_simp'):
-    ('', False, ''),
   ('bvl_handle', 'handle_size'):
     ('prim_rec', False, ''),
   ('bvl_handleProof', 'bvl_handleProof_env_rel'):
@@ -1010,8 +988,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bvl_inline', 'bvl_inline_is_rec'):
     ('measure', False, 'MEASURE (\\(x0,x1). bvl_exp_size1 x1)'),
-  ('bvl_inline', 'bvl_inline_let_op'):
-    ('', False, ''),
   ('bvl_inline', 'bvl_inline_let_op_sing'):
     ('new_definition', False, ''),
   ('bvl_inline', 'bvl_inline_optimise'):
@@ -1036,8 +1012,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bvl_inline', 'tick_compile_prog'):
     ('new_definition', False, ''),
-  ('bvl_inline', 'tick_inline'):
-    ('', False, ''),
   ('bvl_inline', 'tick_inline_all'):
     ('prim_rec', False, ''),
   ('bvl_inline', 'tick_inline_sing'):
@@ -1108,8 +1082,6 @@ WAY = {
     ('measure', False, 'MEASURE (\\x0. bvl_exp_size1 x0)'),
   ('bvl_to_bvi', 'bvl_to_bvi_compile'):
     ('new_definition', False, ''),
-  ('bvl_to_bvi', 'bvl_to_bvi_compile_exps'):
-    ('', False, ''),
   ('bvl_to_bvi', 'bvl_to_bvi_compile_inc'):
     ('new_definition', False, ''),
   ('bvl_to_bvi', 'bvl_to_bvi_compile_inc_all'):
@@ -1130,8 +1102,6 @@ WAY = {
     ('new_definition', False, ''),
   ('bvl_to_bvi', 'compile_aux'):
     ('new_definition', False, ''),
-  ('bvl_to_bvi', 'compile_exps_sing'):
-    ('', False, ''),
   ('bvl_to_bvi', 'compile_int'):
     ('new_definition', False, ''),
   ('bvl_to_bvi', 'destLet'):
@@ -1182,8 +1152,6 @@ WAY = {
     ('nested', False, ''),
   ('closProps', 'SUBMAP_rel'):
     ('new_definition', False, ''),
-  ('closProps', 'app_call_dests'):
-    ('', False, ''),
   ('closProps', 'check_closures'):
     ('new_definition', False, ''),
   ('closProps', 'clo_add_partial_args'):
@@ -1204,42 +1172,24 @@ WAY = {
     ('nested', False, ''),
   ('closProps', 'closProps_eval_sim'):
     ('new_definition', False, ''),
-  ('closProps', 'closProps_get_code_labels'):
-    ('', False, ''),
   ('closProps', 'closProps_isClos'):
     ('new_definition', False, ''),
   ('closProps', 'closProps_op_gbag'):
     ('new_definition', False, ''),
   ('closProps', 'closProps_ref_rel'):
     ('new_definition', False, ''),
-  ('closProps', 'closProps_set_globals'):
-    ('', False, ''),
   ('closProps', 'closProps_simple_state_rel'):
     ('new_definition', False, ''),
   ('closProps', 'closProps_simple_val_rel'):
     ('new_definition', False, ''),
-  ('closProps', 'code_locs'):
-    ('', False, ''),
   ('closProps', 'contains_App_SOME'):
     ('measure', True, ''),
-  ('closProps', 'every_Fn_SOME'):
-    ('', False, ''),
-  ('closProps', 'every_Fn_vs_NONE'):
-    ('', False, ''),
-  ('closProps', 'every_Fn_vs_SOME'):
-    ('', False, ''),
-  ('closProps', 'fv'):
-    ('', False, ''),
   ('closProps', 'fv1'):
     ('new_definition', False, ''),
   ('closProps', 'is_closure'):
     ('new_definition', False, ''),
-  ('closProps', 'no_Labels'):
-    ('', False, ''),
   ('closProps', 'no_mti'):
     ('nested', False, ''),
-  ('closProps', 'obeys_max_app'):
-    ('', False, ''),
   ('closProps', 'rec_clo_ok'):
     ('new_recursive_definition', False, ''),
   ('closProps', 'rsgc_free'):
@@ -1276,8 +1226,6 @@ WAY = {
     ('new_definition', False, ''),
   ('closSem', 'closSem_do_word_app'):
     ('new_definition', False, ''),
-  ('closSem', 'closSem_evaluate'):
-    ('', False, ''),
   ('closSem', 'closSem_exp_alt_size'):
     ('prim_rec', False, ''),
   ('closSem', 'closSem_find_code'):
@@ -1310,10 +1258,6 @@ WAY = {
     ('define_single', False, ''),
   ('closSem', 'store_thunk'):
     ('new_definition', False, ''),
-  ('clos_annotate', 'alt_free'):
-    ('', False, ''),
-  ('clos_annotate', 'alt_free_sing'):
-    ('', False, ''),
   ('clos_annotate', 'annotate_list'):
     ('new_definition', False, ''),
   ('clos_annotate', 'annotate_sing'):
@@ -1326,14 +1270,10 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_annotate', 'clos_annotate_get_var'):
     ('new_definition', False, ''),
-  ('clos_annotate', 'clos_annotate_shift'):
-    ('', False, ''),
   ('clos_annotate', 'const_0'):
     ('new_definition', False, ''),
   ('clos_annotate', 'no_overlap'):
     ('measure', False, 'MEASURE (\\(x0,x1). (\\n. n) x0)'),
-  ('clos_annotate', 'shift_sing'):
-    ('', False, ''),
   ('clos_annotate', 'shifted_env'):
     ('prim_rec', False, ''),
   ('clos_annotateProof', 'alt_fv'):
@@ -1344,26 +1284,18 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_call', 'GENLIST_Var'):
     ('measure', False, 'MEASURE (\\(x0,x1,x2). (\\n. n) x2)'),
-  ('clos_call', 'calls'):
-    ('', False, ''),
   ('clos_call', 'calls_list'):
     ('prim_rec', False, ''),
-  ('clos_call', 'calls_sing'):
-    ('', False, ''),
   ('clos_call', 'clos_call_closed'):
     ('new_definition', False, ''),
   ('clos_call', 'clos_call_compile'):
     ('define_single', False, ''),
   ('clos_call', 'clos_call_compile_inc'):
     ('new_definition', False, ''),
-  ('clos_call', 'clos_call_free'):
-    ('', False, ''),
   ('clos_call', 'code_list'):
     ('measure', False, 'MEASURE (\\(x0,x1,x2). list_size (pair_size (\\x. 0) (\\x. 0)) x1)'),
   ('clos_call', 'cond_call_compile_inc'):
     ('new_definition', False, ''),
-  ('clos_call', 'free_sing'):
-    ('', False, ''),
   ('clos_call', 'insert_each'):
     ('measure', False, 'MEASURE (\\(x0,x1,x2). (\\n. n) x1)'),
   ('clos_callProof', 'clos_callProof_env_rel'):
@@ -1374,8 +1306,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_callProof', 'clos_callProof_syntax_ok'):
     ('new_definition', False, ''),
-  ('clos_callProof', 'clos_callProof_v_rel'):
-    ('', False, ''),
   ('clos_callProof', 'co_ok'):
     ('measure', False, 'MEASURE (\\(x0,x1,x2,x3). (\\n. n) x3)'),
   ('clos_callProof', 'code_includes'):
@@ -1480,8 +1410,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_interp', 'opt_interp1'):
     ('new_definition', False, ''),
-  ('clos_interp', 'to_constant'):
-    ('', False, ''),
   ('clos_interp', 'to_constant_op'):
     ('new_definition', False, ''),
   ('clos_interpProof', 'clos_interpProof_state_rel'):
@@ -1508,8 +1436,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_known', 'clos_known_default_config'):
     ('new_definition', False, ''),
-  ('clos_known', 'clos_known_free'):
-    ('', False, ''),
   ('clos_known', 'clos_known_get_size'):
     ('new_definition', False, ''),
   ('clos_known', 'clos_known_merge'):
@@ -1532,12 +1458,8 @@ WAY = {
     ('measure', False, 'MEASURE (list_size clos_exp_size)'),
   ('clos_known', 'get_size_sc'):
     ('new_definition', False, ''),
-  ('clos_known', 'get_size_sc_aux'):
-    ('', False, ''),
   ('clos_known', 'isGlobal'):
     ('new_definition', False, ''),
-  ('clos_known', 'known'):
-    ('', False, ''),
   ('clos_known', 'known_compile_inc'):
     ('new_recursive_definition', False, ''),
   ('clos_known', 'known_op'):
@@ -1566,8 +1488,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_knownProof', 'clos_knownProof_syntax_oracle_ok'):
     ('new_definition', False, ''),
-  ('clos_knownProof', 'clos_knownProof_v_rel'):
-    ('', False, ''),
   ('clos_knownProof', 'co_every_Fn_vs_NONE'):
     ('new_definition', False, ''),
   ('clos_knownProof', 'first_n_exps'):
@@ -1638,8 +1558,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_letop', 'clos_letop_dest_op'):
     ('new_definition', False, ''),
-  ('clos_letop', 'clos_letop_let_op'):
-    ('', False, ''),
   ('clos_letop', 'clos_letop_let_op_sing'):
     ('maplist>maplist>nested', False, ''),
   ('clos_letop', 'clos_letop_var_list'):
@@ -1684,8 +1602,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_number', 'ignore_table'):
     ('new_definition', False, ''),
-  ('clos_number', 'renumber_code_locs_list'):
-    ('', False, ''),
   ('clos_numberProof', 'clos_numberProof_state_rel'):
     ('new_definition', False, ''),
   ('clos_op', 'ConjList'):
@@ -1778,8 +1694,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_to_bvl', 'clos_to_bvl_compile'):
     ('new_definition', False, ''),
-  ('clos_to_bvl', 'clos_to_bvl_compile_exps'):
-    ('', False, ''),
   ('clos_to_bvl', 'clos_to_bvl_compile_inc'):
     ('new_definition', False, ''),
   ('clos_to_bvl', "clos_to_bvl_compile_inc'"):
@@ -1796,16 +1710,12 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_to_bvl', 'code_merge'):
     ('measure', False, 'MEASURE (\\(x0,x1).      list_size (pair_size (\\n. n) (\\x. 0)) x0 +      list_size (pair_size (\\n. n) (\\x. 0)) x1)'),
-  ('clos_to_bvl', 'code_sort'):
-    ('', False, ''),
   ('clos_to_bvl', 'code_split'):
     ('prim_rec', False, ''),
   ('clos_to_bvl', 'compile_common'):
     ('new_definition', False, ''),
   ('clos_to_bvl', 'compile_const'):
     ('new_recursive_definition', False, ''),
-  ('clos_to_bvl', 'compile_exp_sing'):
-    ('', False, ''),
   ('clos_to_bvl', 'extract_name'):
     ('new_recursive_definition', False, ''),
   ('clos_to_bvl', 'force_thunk_code'):
@@ -1818,10 +1728,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_to_bvl', 'generic_app_fn_location'):
     ('new_definition', False, ''),
-  ('clos_to_bvl', 'get_src_names'):
-    ('', False, ''),
-  ('clos_to_bvl', 'get_src_names_sing'):
-    ('', False, ''),
   ('clos_to_bvl', 'init_globals'):
     ('new_definition', False, ''),
   ('clos_to_bvl', 'make_name_alist'):
@@ -1878,8 +1784,6 @@ WAY = {
     ('new_definition', False, ''),
   ('clos_to_bvlProof', 'clos_to_bvlProof_state_rel'):
     ('new_definition', False, ''),
-  ('clos_to_bvlProof', 'clos_to_bvlProof_syntax_oracle_ok'):
-    ('', False, ''),
   ('clos_to_bvlProof', 'closure_code_installed'):
     ('new_definition', False, ''),
   ('clos_to_bvlProof', 'compile_common_inc'):
@@ -2038,8 +1942,6 @@ WAY = {
     ('new_definition', False, ''),
   ('cmlPtreeConversion', 'ptree_Eliteral'):
     ('new_recursive_definition', False, ''),
-  ('cmlPtreeConversion', 'ptree_Expr'):
-    ('', False, ''),
   ('cmlPtreeConversion', 'ptree_FQV'):
     ('new_recursive_definition', False, ''),
   ('cmlPtreeConversion', 'ptree_Op'):
@@ -2284,8 +2186,6 @@ WAY = {
     ('new_recursive_definition', False, ''),
   ('dataSem', 'dataSem_do_word_app'):
     ('new_definition', False, ''),
-  ('dataSem', 'dataSem_evaluate'):
-    ('', False, ''),
   ('dataSem', 'dataSem_finalise_cons'):
     ('measure', True, ''),
   ('dataSem', 'dataSem_find_code'):
@@ -2352,8 +2252,6 @@ WAY = {
     ('new_recursive_definition', False, ''),
   ('dataSem', 'no_thunks_in_refs'):
     ('new_definition', False, ''),
-  ('dataSem', 'size_of'):
-    ('', False, ''),
   ('dataSem', 'size_of_heap'):
     ('new_definition', False, ''),
   ('dataSem', 'size_of_heap_args'):
@@ -2836,8 +2734,6 @@ WAY = {
     ('new_definition', False, ''),
   ('data_to_word_gcProof', 'data_to_word_gcProof_stack_rel'):
     ('guess', False, ''),
-  ('data_to_word_gcProof', 'data_to_word_gcProof_state_rel'):
-    ('', False, ''),
   ('data_to_word_gcProof', 'do_partial'):
     ('new_definition', False, ''),
   ('data_to_word_gcProof', 'ends_with_refs'):
@@ -2862,14 +2758,10 @@ WAY = {
     ('new_definition', False, ''),
   ('data_to_word_gcProof', 'mk_loc'):
     ('define_single', False, ''),
-  ('data_to_word_gcProof', 'muttag_header'):
-    ('', False, ''),
   ('data_to_word_gcProof', 'partial_len_inv'):
     ('new_definition', False, ''),
   ('data_to_word_gcProof', 'the_global'):
     ('new_definition', False, ''),
-  ('data_to_word_gcProof', 'word_heap_parts'):
-    ('', False, ''),
   ('data_to_word_memoryProof', 'Bignum'):
     ('new_definition', False, ''),
   ('data_to_word_memoryProof', 'BlockNil'):
@@ -3140,8 +3032,6 @@ WAY = {
     ('new_definition', False, ''),
   ('evaluate', 'do_eval_res'):
     ('new_definition', False, ''),
-  ('evaluate', 'evaluate'):
-    ('', False, ''),
   ('evaluate', 'evaluate_dec_clock'):
     ('new_definition', False, ''),
   ('evaluate', 'evaluate_fix_clock'):
@@ -3274,8 +3164,6 @@ WAY = {
     ('new_definition', False, ''),
   ('flatProps', 'flatProps_op_gbag'):
     ('new_definition', False, ''),
-  ('flatProps', 'flatProps_set_globals'):
-    ('', False, ''),
   ('flatProps', 'flatProps_simple_state_rel'):
     ('new_definition', False, ''),
   ('flatProps', 'flatProps_simple_val_rel'):
@@ -3284,8 +3172,6 @@ WAY = {
     ('new_recursive_definition', False, ''),
   ('flatProps', 'isClosure'):
     ('new_definition', False, ''),
-  ('flatProps', 'no_Mat'):
-    ('', False, ''),
   ('flatProps', 'no_Mat_decs'):
     ('prim_rec', False, ''),
   ('flatProps', 'result_vs'):
@@ -3324,8 +3210,6 @@ WAY = {
     ('new_definition', False, ''),
   ('flatSem', 'flatSem_do_app'):
     ('new_definition', False, ''),
-  ('flatSem', 'flatSem_do_eq'):
-    ('', False, ''),
   ('flatSem', 'flatSem_do_eval'):
     ('new_definition', False, ''),
   ('flatSem', 'flatSem_do_if'):
@@ -3334,8 +3218,6 @@ WAY = {
     ('new_definition', False, ''),
   ('flatSem', 'flatSem_do_test'):
     ('new_recursive_definition', False, ''),
-  ('flatSem', 'flatSem_evaluate'):
-    ('', False, ''),
   ('flatSem', 'flatSem_exp_alt_size'):
     ('prim_rec', False, ''),
   ('flatSem', 'flatSem_fix_clock'):
@@ -3344,8 +3226,6 @@ WAY = {
     ('new_definition', False, ''),
   ('flatSem', 'flatSem_list_to_v'):
     ('prim_rec', False, ''),
-  ('flatSem', 'flatSem_pmatch'):
-    ('', False, ''),
   ('flatSem', 'flatSem_semantics'):
     ('new_definition', False, ''),
   ('flatSem', 'flatSem_the_Litv_Float64'):
@@ -3382,14 +3262,8 @@ WAY = {
     ('new_definition', False, ''),
   ('flat_elim', 'dest_GlobalVarLookup'):
     ('new_definition', False, ''),
-  ('flat_elim', 'find_loc'):
-    ('', False, ''),
-  ('flat_elim', 'find_lookups'):
-    ('', False, ''),
   ('flat_elim', 'flat_elim_is_pure'):
     ('measure', False, 'MEASURE (\\e. flat_exp_size e)'),
-  ('flat_elim', 'has_Eval'):
-    ('', False, ''),
   ('flat_elim', 'has_Eval_dec'):
     ('new_definition', False, ''),
   ('flat_elim', 'is_hidden'):
@@ -3422,8 +3296,6 @@ WAY = {
     ('measure', True, ''),
   ('flat_pattern', 'compile_dec'):
     ('new_definition', False, ''),
-  ('flat_pattern', 'compile_pat_bindings'):
-    ('', False, ''),
   ('flat_pattern', 'compile_pat_rhs'):
     ('new_definition', False, ''),
   ('flat_pattern', 'compile_pats'):
@@ -3442,8 +3314,6 @@ WAY = {
     ('measure', False, 'MEASURE (\\(x0,x1). (\\n. n) x0)'),
   ('flat_pattern', 'encode_pat'):
     ('measure', False, 'MEASURE (\\x0. flat_pat_size x0)'),
-  ('flat_pattern', 'flat_pattern_compile_exp'):
-    ('', False, ''),
   ('flat_pattern', 'flat_pattern_decode_test'):
     ('new_recursive_definition', False, ''),
   ('flat_pattern', 'flat_pattern_init_config'):
@@ -3490,8 +3360,6 @@ WAY = {
     ('new_definition', False, ''),
   ('flat_to_clos', 'flat_to_clos_arg2'):
     ('new_definition', False, ''),
-  ('flat_to_clos', 'flat_to_clos_compile'):
-    ('', False, ''),
   ('flat_to_clos', 'flat_to_clos_compile_decs'):
     ('prim_rec', False, ''),
   ('flat_to_clos', 'flat_to_clos_compile_op'):
@@ -3588,8 +3456,6 @@ WAY = {
     ('measure', True, ''),
   ('fromSexp', 'sexpexp'):
     ('measure', True, ''),
-  ('fromSexp', 'sexpexp_alt'):
-    ('', False, ''),
   ('fromSexp', 'sexpid'):
     ('measure', True, ''),
   ('fromSexp', 'sexplist'):
@@ -3834,22 +3700,16 @@ WAY = {
     ('new_definition', False, ''),
   ('infer', 'inf_env_to_types_string'):
     ('new_definition', False, ''),
-  ('infer', 'infer_d'):
-    ('', False, ''),
   ('infer', 'infer_deBruijn_inc'):
     ('nested', False, ''),
   ('infer', 'infer_deBruijn_subst'):
     ('prim_rec', False, ''),
-  ('infer', 'infer_e'):
-    ('', False, ''),
   ('infer', 'infer_failwith'):
     ('new_definition', False, ''),
   ('infer', 'infer_guard'):
     ('new_definition', False, ''),
   ('infer', 'infer_init_config'):
     ('new_definition', False, ''),
-  ('infer', 'infer_p'):
-    ('', False, ''),
   ('infer', 'infer_subst'):
     ('nested', False, ''),
   ('infer', 'infer_type_subst'):
@@ -4024,8 +3884,6 @@ WAY = {
     ('define_single', False, ''),
   ('labSem', 'labSem_dec_clock'):
     ('new_definition', False, ''),
-  ('labSem', 'labSem_evaluate'):
-    ('', False, ''),
   ('labSem', 'labSem_fp_upd'):
     ('new_recursive_definition', False, ''),
   ('labSem', 'labSem_mem_load'):
@@ -4876,8 +4734,6 @@ WAY = {
     ('new_definition', False, ''),
   ('mloption', 'composePartial'):
     ('new_definition', False, ''),
-  ('mloption', 'getOpt'):
-    ('', False, ''),
   ('mloption', 'mloption_compare'):
     ('new_definition', False, ''),
   ('mloption', 'mloption_filter'):
@@ -5098,8 +4954,6 @@ WAY = {
     ('guess', False, ''),
   ('multiword', 'mw_ok'):
     ('new_definition', False, ''),
-  ('multiword', 'mw_shift'):
-    ('', False, ''),
   ('multiword', 'mw_sub'):
     ('guess', False, ''),
   ('multiword', 'n2mw'):
@@ -5174,8 +5028,6 @@ WAY = {
     ('match', False, ''),
   ('panLang', 'functions'):
     ('measure', False, 'MEASURE (\\x0. list_size (decl_size (\\x. 0)) x0)'),
-  ('panLang', 'global_var_exp'):
-    ('', False, ''),
   ('panLang', 'inlinable'):
     ('new_definition', False, ''),
   ('panLang', 'is_decl'):
@@ -5208,8 +5060,6 @@ WAY = {
     ('nested', False, ''),
   ('panLang', 'store_op'):
     ('new_recursive_definition', False, ''),
-  ('panLang', 'var_exp'):
-    ('', False, ''),
   ('panLang', 'with_shape'):
     ('prim_rec', False, ''),
   ('parmove', 'eqenv'):
@@ -5346,8 +5196,6 @@ WAY = {
     ('new_recursive_definition', False, ''),
   ('pattern_semantics', 'pattern_semantics_match'):
     ('prim_rec', False, ''),
-  ('pattern_semantics', 'pattern_semantics_pmatch'):
-    ('', False, ''),
   ('peg', 'Gexprs'):
     ('new_definition', False, ''),
   ('peg', 'MAXerr'):
@@ -5428,16 +5276,12 @@ WAY = {
     ('new_definition', False, ''),
   ('presLang', 'asm_reg_imm_to_display'):
     ('new_definition', False, ''),
-  ('presLang', 'ast_t_to_display'):
-    ('', False, ''),
   ('presLang', 'attach_name'):
     ('new_recursive_definition', False, ''),
   ('presLang', 'bool_to_display'):
     ('new_definition', False, ''),
   ('presLang', 'bvi_fun_to_display'):
     ('new_definition', False, ''),
-  ('presLang', 'bvi_to_display'):
-    ('', False, ''),
   ('presLang', 'bvi_to_strs'):
     ('new_definition', False, ''),
   ('presLang', 'bvl_fun_to_display'):
@@ -5452,8 +5296,6 @@ WAY = {
     ('new_definition', False, ''),
   ('presLang', 'clos_op_to_display'):
     ('new_definition', False, ''),
-  ('presLang', 'clos_to_display'):
-    ('', False, ''),
   ('presLang', 'clos_to_strs'):
     ('new_definition', False, ''),
   ('presLang', 'const_part_to_display'):
@@ -5474,12 +5316,8 @@ WAY = {
     ('new_definition', False, ''),
   ('presLang', 'empty_item'):
     ('new_definition', False, ''),
-  ('presLang', 'exp_to_display'):
-    ('', False, ''),
   ('presLang', 'flat_op_to_display'):
     ('new_definition', False, ''),
-  ('presLang', 'flat_pat_to_display'):
-    ('', False, ''),
   ('presLang', 'flat_to_display'):
     ('maplist>maplist>maplist>nested', False, ''),
   ('presLang', 'flat_to_strs'):
@@ -5522,8 +5360,6 @@ WAY = {
     ('new_definition', False, ''),
   ('presLang', 'num_to_display'):
     ('new_definition', False, ''),
-  ('presLang', 'num_to_hex'):
-    ('', False, ''),
   ('presLang', 'num_to_hex_mlstring'):
     ('new_definition', False, ''),
   ('presLang', 'num_to_varn'):
@@ -5540,8 +5376,6 @@ WAY = {
     ('new_definition', False, ''),
   ('presLang', 'opw_to_display'):
     ('new_recursive_definition', False, ''),
-  ('presLang', 'pat_to_display'):
-    ('', False, ''),
   ('presLang', 'pres_commas'):
     ('measure', False, 'MEASURE (\\x0. list_size mlstring_size x0)'),
   ('presLang', 'prim_type_to_display'):
@@ -5550,14 +5384,10 @@ WAY = {
     ('new_definition', False, ''),
   ('presLang', 'shift_to_display'):
     ('new_recursive_definition', False, ''),
-  ('presLang', 'source_to_display_dec'):
-    ('', False, ''),
   ('presLang', 'source_to_strs'):
     ('new_definition', False, ''),
   ('presLang', 'stack_fun_to_display'):
     ('new_definition', False, ''),
-  ('presLang', 'stack_prog_to_display'):
-    ('', False, ''),
   ('presLang', 'stack_seqs'):
     ('measure', False, 'MEASURE (\\x0. stack_prog_size (\\x. 0) x0)'),
   ('presLang', 'stack_to_strs'):
@@ -5576,8 +5406,6 @@ WAY = {
     ('prim_rec', False, ''),
   ('presLang', 'word_fun_to_display'):
     ('new_definition', False, ''),
-  ('presLang', 'word_prog_to_display'):
-    ('', False, ''),
   ('presLang', 'word_seqs'):
     ('measure', False, 'MEASURE (\\x0. word_prog_size (\\x. 0) x0)'),
   ('presLang', 'word_size_to_display'):
@@ -5932,8 +5760,6 @@ WAY = {
     ('new_definition', False, ''),
   ('semanticPrimitives', 'compiler_agrees'):
     ('new_definition', False, ''),
-  ('semanticPrimitives', 'concrete_v'):
-    ('', False, ''),
   ('semanticPrimitives', 'copy_array'):
     ('new_definition', False, ''),
   ('semanticPrimitives', 'dec_type_num'):
@@ -6030,8 +5856,6 @@ WAY = {
     ('new_definition', False, ''),
   ('semanticPrimitives', 'semanticPrimitives_do_app'):
     ('new_definition', False, ''),
-  ('semanticPrimitives', 'semanticPrimitives_do_eq'):
-    ('', False, ''),
   ('semanticPrimitives', 'semanticPrimitives_do_eval'):
     ('new_definition', False, ''),
   ('semanticPrimitives', 'semanticPrimitives_do_if'):
@@ -6046,8 +5870,6 @@ WAY = {
     ('prim_rec', False, ''),
   ('semanticPrimitives', 'semanticPrimitives_num_cmp'):
     ('new_recursive_definition', False, ''),
-  ('semanticPrimitives', 'semanticPrimitives_pmatch'):
-    ('', False, ''),
   ('semanticPrimitives', 'semanticPrimitives_the_Litv_Float64'):
     ('define_single', False, ''),
   ('semanticPrimitives', 'semanticPrimitives_thunk_op'):
@@ -6106,8 +5928,6 @@ WAY = {
     ('new_definition', False, ''),
   ('semanticPrimitives', 'xor_bytes'):
     ('guess', False, ''),
-  ('semanticPrimitivesProps', 'FV'):
-    ('', False, ''),
   ('semanticPrimitivesProps', 'FV_dec'):
     ('define_single', False, ''),
   ('semanticPrimitivesProps', 'ctors_of_dec'):
@@ -6350,10 +6170,6 @@ WAY = {
     ('new_definition', False, ''),
   ('source_to_flat', 'source_to_flat_compile'):
     ('new_definition', False, ''),
-  ('source_to_flat', 'source_to_flat_compile_decs'):
-    ('', False, ''),
-  ('source_to_flat', 'source_to_flat_compile_exp'):
-    ('', False, ''),
   ('source_to_flat', 'source_to_flat_compile_prog'):
     ('new_definition', False, ''),
   ('source_to_flat', 'source_to_flat_empty_env'):
@@ -6544,8 +6360,6 @@ WAY = {
     ('measure', False, 'MEASURE (\\x0. stack_prog_size (\\x. 0) x0)'),
   ('stackProps', 'arith_name'):
     ('new_definition', False, ''),
-  ('stackProps', 'call_args'):
-    ('', False, ''),
   ('stackProps', 'clock_neutral'):
     ('match', False, ''),
   ('stackProps', 'fixed_names'):
@@ -6628,8 +6442,6 @@ WAY = {
     ('new_definition', False, ''),
   ('stackSem', 'stackSem_enc_stack'):
     ('measure', True, ''),
-  ('stackSem', 'stackSem_evaluate'):
-    ('', False, ''),
   ('stackSem', 'stackSem_exit_loop'):
     ('new_definition', False, ''),
   ('stackSem', 'stackSem_find_code'):
@@ -7038,8 +6850,6 @@ WAY = {
     ('new_definition', False, ''),
   ('targetSem', 'start_pc_ok'):
     ('new_definition', False, ''),
-  ('targetSem', 'targetSem_evaluate'):
-    ('', False, ''),
   ('targetSem', 'target_configured'):
     ('new_definition', False, ''),
   ('term', 'pair_count'):
@@ -7590,8 +7400,6 @@ WAY = {
     ('measure', False, 'MEASURE (\\(x0,x1). list_size (stack_frame_size (\\x. 0)) x1)'),
   ('wordSem', 'wordSem_enc_stack'):
     ('measure', False, 'MEASURE (\\x0. list_size (stack_frame_size (\\x. 0)) x0)'),
-  ('wordSem', 'wordSem_evaluate'):
-    ('', False, ''),
   ('wordSem', 'wordSem_exit_loop'):
     ('new_definition', False, ''),
   ('wordSem', 'wordSem_find_code'):
@@ -7712,16 +7520,12 @@ WAY = {
     ('prim_rec', False, ''),
   ('word_alloc', 'full_ssa_cc_trans'):
     ('new_definition', False, ''),
-  ('word_alloc', 'get_clash_tree'):
-    ('', False, ''),
   ('word_alloc', 'get_coalescecost'):
     ('new_definition', False, ''),
   ('word_alloc', 'get_delta_inst'):
     ('new_definition', False, ''),
   ('word_alloc', 'get_forced'):
     ('measure', False, 'MEASURE (\\(x0,x1,x2). asm_config_size (\\x. 0) x0 + word_prog_size (\\x. 0) x1)'),
-  ('word_alloc', 'get_heu'):
-    ('', False, ''),
   ('word_alloc', 'get_heu_inst'):
     ('new_definition', False, ''),
   ('word_alloc', 'get_heuristics'):
@@ -7774,8 +7578,6 @@ WAY = {
     ('new_definition', False, ''),
   ('word_alloc', 'priority'):
     ('new_definition', False, ''),
-  ('word_alloc', 'remove_dead'):
-    ('', False, ''),
   ('word_alloc', 'remove_dead_inst'):
     ('new_definition', False, ''),
   ('word_alloc', 'remove_dead_prog'):
@@ -7786,8 +7588,6 @@ WAY = {
     ('new_definition', False, ''),
   ('word_alloc', 'setup_ssa'):
     ('new_definition', False, ''),
-  ('word_alloc', 'ssa_cc_trans'):
-    ('', False, ''),
   ('word_alloc', 'ssa_cc_trans_exp'):
     ('measure', False, 'MEASURE (\\(x0,x1). word_exp_size (\\x. 0) x1)'),
   ('word_alloc', 'ssa_cc_trans_inst'):
@@ -8032,8 +7832,6 @@ WAY = {
     ('new_definition', False, ''),
   ('word_cseProof', 'wf_data'):
     ('new_definition', False, ''),
-  ('word_depth', 'call_graph'):
-    ('', False, ''),
   ('word_depth', 'full_call_graph'):
     ('new_definition', False, ''),
   ('word_depth', 'max_depth'):
@@ -8306,8 +8104,6 @@ WAY = {
     ('prim_rec', False, ''),
   ('word_to_stack', 'wStackStore'):
     ('prim_rec', False, ''),
-  ('word_to_stack', 'word_to_stack_comp'):
-    ('', False, ''),
   ('word_to_stack', 'word_to_stack_compile'):
     ('new_definition', False, ''),
   ('word_to_stack', 'word_to_stack_compile_prog'):
@@ -8324,8 +8120,6 @@ WAY = {
     ('new_definition', False, ''),
   ('word_to_stackProof', 'abs_frame_eq'):
     ('new_definition', False, ''),
-  ('word_to_stackProof', 'abs_stack'):
-    ('', False, ''),
   ('word_to_stackProof', 'adjust_names'):
     ('new_definition', False, ''),
   ('word_to_stackProof', 'compile_result'):
